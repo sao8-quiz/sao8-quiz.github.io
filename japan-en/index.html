@@ -518,6 +518,10 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .mode-toggle .mode-btn[data-mode="flag"]{ flex:0.7; }
 .mode-toggle .mode-btn[data-mode="silhouette"]{ flex:1.3; }
 @media (max-width:380px){ .mode-toggle .mode-row:first-child .mode-btn{ font-size:0.64rem; letter-spacing:-0.05em; padding-left:1px; padding-right:1px; } }
+/* EN: name pill sits in the Pacific, lower right of the map, above the verdict */
+.map-stage .map-instruction{ position:absolute; right:6px; bottom:52px; z-index:5; margin:0;
+  max-width:62%; font-size:1.4rem; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+@media (max-width:600px){ svg.jpmap{ max-height:min(100%, 300px); } .map-stage .map-instruction{ font-size:1.2rem; padding:3px 12px; } }
 </style>
 </head>
 <body>
@@ -600,9 +604,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       <div class="flag-badge" id="flagBadge"></div>
       <div class="flag-question" id="flagQuestion"></div>
       <div class="level-rule" id="levelRule" aria-live="polite"></div>
+      <div class="map-instruction" id="mapInstruction"></div>
       <div class="map-credit">Map: <a href="https://github.com/geolonia/japanese-prefectures" target="_blank" rel="noopener">geolonia</a> (Wikipedia, GFDL)<br>Flags: <a href="https://commons.wikimedia.org/wiki/Flags_of_Japanese_prefectures" target="_blank" rel="noopener">Commons</a></div>
     </div>
-    <div class="map-instruction" id="mapInstruction"></div>
     <div class="tour-comment" id="tourComment"></div>
   </div>
 
