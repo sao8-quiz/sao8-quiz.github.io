@@ -3859,6 +3859,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 .tts-btn.on{background:var(--study-accent);border-color:var(--study-accent);color:#fff}
 .tts-btn.speaking{outline:2px solid var(--study-accent);outline-offset:1px}
 .tts-bar.unsupported{display:none!important}
+.tts-note{font-size:0.72rem;color:var(--ink-dim);margin-top:2px}
 </style>
 <script>
 (function(){
@@ -3877,14 +3878,29 @@ svg.usmap.zoomed{ overflow:hidden; }
   function syncAuto(){ autoBtn.classList.toggle('on',auto); autoBtn.textContent=auto?'Auto ✓':'Auto'; autoBtn.setAttribute('aria-pressed',auto?'true':'false'); }
   syncAuto();
   var voice=null;
+  function score(v){
+    var n=v.name, l=(v.lang||'').replace('_','-');
+    if(!/^en/i.test(l)) return -1;
+    var s=0;
+    if(/Natural|Neural|Online/i.test(n)) s+=60;          // Edge: Microsoft Aria/Jenny/Guy Online (Natural)
+    if(/Google US English/i.test(n)) s+=50;               // Chrome
+    if(/Premium|Enhanced|Siri/i.test(n)) s+=45;           // Apple high-quality voices
+    if(/Samantha|Ava|Allison|Susan|Tom|Alex/i.test(n)) s+=30;
+    if(/Aria|Jenny|Guy|Ana|Michelle/i.test(n)) s+=20;
+    if(/^en-US/i.test(l)) s+=10; else if(/^en-(GB|AU|CA)/i.test(l)) s+=5;
+    if(/Zira|David|Mark|Hazel|George/i.test(n)) s-=5;    // old Windows desktop voices
+    return s;
+  }
   function pickVoice(){
-    var vs=synth.getVoices()||[]; if(!vs.length) return;
-    var en=vs.filter(function(v){return /^en[-_]US/i.test(v.lang);});
-    if(!en.length) en=vs.filter(function(v){return /^en/i.test(v.lang);});
-    var pref=en.filter(function(v){return /Samantha|Google US English|Microsoft (Aria|Jenny|Zira)|Natural/i.test(v.name);});
-    voice=(pref[0]||en[0]||null);
+    var vs=(synth.getVoices()||[]).filter(function(v){return score(v)>=0;});
+    vs.sort(function(a,b){return score(b)-score(a);});
+    voice=vs[0]||null;
+    return voice;
   }
   pickVoice(); if('onvoiceschanged' in synth) synth.onvoiceschanged=pickVoice;
+  var note=document.createElement('div'); note.className='tts-note'; note.hidden=true;
+  note.textContent='No English voice on this device. Open this page in Chrome or Edge, or add an English voice in your system speech settings.';
+  fb.appendChild(note);
   function clean(s){ return (s||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu,'').replace(/\s·\s/g,'. ').replace(/\s+/g,' ').trim(); }
   function currentText(){
     if(fb.classList.contains('is-tour')){
@@ -3898,10 +3914,13 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
   function speak(text){
     if(!text) return;
+    if(!voice) pickVoice();
+    if(!voice){ note.hidden=false; return; }
+    note.hidden=true;
     try{
       synth.cancel();
       var u=new SpeechSynthesisUtterance(text);
-      u.lang='en-US'; if(voice) u.voice=voice; u.rate=0.95;
+      u.voice=voice; u.lang=voice.lang||'en-US'; u.rate=0.95;
       u.onstart=function(){speakBtn.classList.add('speaking');};
       u.onend=u.onerror=function(){speakBtn.classList.remove('speaking');};
       synth.speak(u);
