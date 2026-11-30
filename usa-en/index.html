@@ -3847,5 +3847,79 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
 })();
 </script>
+<style>
+/* EN: read-aloud (Web Speech API) */
+.feedback{position:relative}
+.feedback.show .verdict:not(:empty),.feedback.show .meta{padding-right:92px}
+.feedback.show .verdict:empty + .meta{min-height:28px}
+.tts-bar{position:absolute;top:4px;right:6px;display:none;gap:4px;align-items:center;z-index:2}
+.feedback.show .tts-bar{display:flex}
+.tts-btn{height:26px;min-width:26px;padding:0 7px;border-radius:14px;border:1px solid var(--choice-border);background:var(--surface);color:var(--ink);
+  font:600 0.68rem/1 'IBM Plex Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.tts-btn.on{background:var(--study-accent);border-color:var(--study-accent);color:#fff}
+.tts-btn.speaking{outline:2px solid var(--study-accent);outline-offset:1px}
+.tts-bar.unsupported{display:none!important}
+</style>
+<script>
+(function(){
+  var fb=document.getElementById('feedback'), verdict=document.getElementById('verdictText'),
+      meta=document.getElementById('metaText'), fact=document.getElementById('factText');
+  if(!fb||!fact) return;
+  var synth=window.speechSynthesis;
+  var bar=document.createElement('div'); bar.className='tts-bar';
+  bar.innerHTML='<button type="button" class="tts-btn" id="ttsSpeak" aria-label="Read aloud">🔈</button>'+
+                '<button type="button" class="tts-btn" id="ttsAuto" aria-label="Read every answer aloud automatically">Auto</button>';
+  fb.insertBefore(bar, fb.firstChild);
+  if(!synth || typeof SpeechSynthesisUtterance==='undefined'){ bar.classList.add('unsupported'); return; }
+  var speakBtn=bar.querySelector('#ttsSpeak'), autoBtn=bar.querySelector('#ttsAuto');
+  var KEY='usqen_tts_auto_v1', auto=false;
+  try{ auto=localStorage.getItem(KEY)==='1'; }catch(e){}
+  function syncAuto(){ autoBtn.classList.toggle('on',auto); autoBtn.textContent=auto?'Auto ✓':'Auto'; autoBtn.setAttribute('aria-pressed',auto?'true':'false'); }
+  syncAuto();
+  var voice=null;
+  function pickVoice(){
+    var vs=synth.getVoices()||[]; if(!vs.length) return;
+    var en=vs.filter(function(v){return /^en[-_]US/i.test(v.lang);});
+    if(!en.length) en=vs.filter(function(v){return /^en/i.test(v.lang);});
+    var pref=en.filter(function(v){return /Samantha|Google US English|Microsoft (Aria|Jenny|Zira)|Natural/i.test(v.name);});
+    voice=(pref[0]||en[0]||null);
+  }
+  pickVoice(); if('onvoiceschanged' in synth) synth.onvoiceschanged=pickVoice;
+  function clean(s){ return (s||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️]/gu,'').replace(/\s·\s/g,'. ').replace(/\s+/g,' ').trim(); }
+  function currentText(){
+    if(fb.classList.contains('is-tour')){
+      return clean(verdict.textContent)+'. '+clean(fact.textContent);
+    }
+    var name=(meta.textContent||'').split(' (')[0].trim();
+    var lead='';
+    if(fb.classList.contains('is-wrong')) lead='The answer is '+name+'. ';
+    else if(name) lead=name+'. ';
+    return lead+clean(fact.textContent);
+  }
+  function speak(text){
+    if(!text) return;
+    try{
+      synth.cancel();
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang='en-US'; if(voice) u.voice=voice; u.rate=0.95;
+      u.onstart=function(){speakBtn.classList.add('speaking');};
+      u.onend=u.onerror=function(){speakBtn.classList.remove('speaking');};
+      synth.speak(u);
+    }catch(e){}
+  }
+  speakBtn.addEventListener('click',function(e){ e.stopPropagation(); if(synth.speaking){ synth.cancel(); speakBtn.classList.remove('speaking'); } else speak(currentText()); });
+  autoBtn.addEventListener('click',function(e){ e.stopPropagation(); auto=!auto; try{localStorage.setItem(KEY,auto?'1':'0');}catch(_){} syncAuto(); if(auto) speak(currentText()); else synth.cancel(); });
+  var last='', timer=null;
+  new MutationObserver(function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(!fb.classList.contains('show')){ synth.cancel(); last=''; return; }
+      var t=currentText(); if(!t||t===last) return; last=t;
+      if(auto) speak(t);
+    },60);
+  }).observe(fb,{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
