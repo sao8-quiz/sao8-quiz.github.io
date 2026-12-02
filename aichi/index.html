@@ -1496,5 +1496,6 @@ b.addEventListener('click',function(){
   try{gtag('event','share',{method:'x',content_type:'quiz_result',item_id:app+(r?'_'+r.v:'')});}catch(e){}
 });
 })();</script>
+<script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 </body>
 </html>

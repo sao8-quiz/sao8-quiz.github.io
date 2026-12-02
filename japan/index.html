@@ -5,12 +5,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>都道府県地図クイズ｜47都道府県の場所を覚える無料ゲーム</title>
+<title>都道府県地図クイズ｜47都道府県を地図で覚える無料テスト</title>
 <meta name="description" content="日本地図で47都道府県の位置を当てるクイズ。ランダム・漢字入力・地域順・シルエット・県旗当てを無料で遊べます。スマホ対応、登録不要。">
 <link rel="canonical" href="https://sao8-quiz.github.io/japan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 地図クイズ">
-<meta property="og:title" content="都道府県地図クイズ｜47都道府県の場所を覚える無料ゲーム">
+<meta property="og:title" content="都道府県地図クイズ｜47都道府県を地図で覚える無料テスト">
 <meta property="og:description" content="日本地図で47都道府県の位置を当てるクイズ。ランダム・漢字入力・地域順・シルエット・県旗当てを無料で遊べます。スマホ対応、登録不要。">
 <meta property="og:url" content="https://sao8-quiz.github.io/japan/">
 <meta property="og:image" content="https://sao8-quiz.github.io/img/japan.jpg">
@@ -516,6 +516,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .mode-toggle .mode-btn[data-mode="silhouette"]{ flex:1.3; }
 @media (max-width:380px){ .mode-toggle .mode-row:first-child .mode-btn{ font-size:0.64rem; letter-spacing:-0.05em; padding-left:1px; padding-right:1px; } }
 </style>
+<style>.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -628,6 +629,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       <button class="restart-btn" id="restartBtn" type="button">もう一度</button>
       <button class="region-nav-btn" id="nextRegionBtn" type="button" hidden>次の地方 →</button>
     </div>
+    <a class="x-share-btn" id="xShareBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener">𝕏 結果をシェア</a>
     <a class="support-link" href="https://ofuse.me/a97d1286" target="_blank" rel="noopener noreferrer">☕ 制作者を応援する（Ofuse）</a>
   </div>
 
@@ -3400,7 +3402,7 @@ var TRIVIA_DATA = {
   function isRegionFiltered(m) {
     return reverseRegion !== "all" && REGION_MODES.indexOf(m) !== -1;
   }
-  var lastRegionMode = "reverse";
+  var lastRegionMode = TRIAL_BUILD ? "reverseEasy" : "reverse";
   function clearRegionModeStates() {
     REGION_MODES.forEach(function (m) { delete allStates.states[m]; });
   }
@@ -4894,5 +4896,47 @@ var TRIVIA_DATA = {
   document.addEventListener("DOMContentLoaded", init);
 })();
 </script>
+<script>(function(){
+var RM=['reverseEasy','reverseBlock','reverseMid','reverse'];
+var sel=document.getElementById('reverseRegionSelect');
+function canon(){var c=document.querySelector('link[rel=canonical]');return c?c.href:location.href.split('?')[0];}
+function curRegion(){
+  if(!sel||!sel.value||sel.value==='all')return null;
+  var a=document.querySelector('[data-mode].active');
+  if(a&&RM.indexOf(a.dataset.mode)===-1)return null;
+  var o=sel.options[sel.selectedIndex];
+  return {v:sel.value,t:(o?o.textContent:sel.value).trim()};
+}
+/* ?region=四国 で開いたら、その地域の逆引きLv.1から始める */
+try{
+  var q=new URLSearchParams(location.search).get('region');
+  if(q&&sel){
+    var ok=[].some.call(sel.options,function(o){return o.value===q;});
+    if(ok){setTimeout(function(){
+      var lv1=document.querySelector('[data-mode="reverseEasy"]');
+      if(lv1&&!lv1.classList.contains('active'))lv1.click();
+      setTimeout(function(){
+        if(sel.value!==q){sel.value=q;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+        try{gtag('event','region_link',{region:q});}catch(e){}
+      },150);
+    },300);}
+  }
+}catch(e){}
+var b=document.getElementById('xShareBtn');if(!b)return;
+b.addEventListener('click',function(){
+  var s=document.getElementById('finalScore')||document.getElementById('completeScore');
+  var t=s?s.textContent:'';var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+  var app=(document.title.split('｜')[0]||'地図クイズ').trim();
+  var r=curRegion();var url=canon();
+  var name=app+(r?'（'+r.t+'）':'');
+  if(r)url+='?region='+encodeURIComponent(r.v);
+  var msg=m?name+'で '+m[1]+'/'+m[2]+' 正解'+(m[1]===m[2]?'！全問正解🎉':'！'):name+'で遊びました！';
+  msg+=r?'\n同じ地域にブラウザで無料で挑戦できます':'\nブラウザで無料で遊べます';
+  msg+='\n#地図クイズ #地理';
+  b.href='https://x.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(url)+'&via=sao830ih';
+  try{gtag('event','share',{method:'x',content_type:'quiz_result',item_id:app+(r?'_'+r.v:'')});}catch(e){}
+});
+})();</script>
+<script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 </body>
 </html>

@@ -5,18 +5,19 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>アメリカ50州 地図クイズ｜全米50州の場所を覚える無料ゲーム</title>
+<title>アメリカ50州 地図クイズ｜州の場所と名前を覚える無料ゲーム</title>
 <meta name="description" content="アメリカ合衆国の50州の位置を地図で当てるクイズ。州旗当てモードつき。無料・登録不要、スマホ対応。">
 <link rel="canonical" href="https://sao8-quiz.github.io/usa/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 地図クイズ">
-<meta property="og:title" content="アメリカ50州 地図クイズ｜全米50州の場所を覚える無料ゲーム">
+<meta property="og:title" content="アメリカ50州 地図クイズ｜州の場所と名前を覚える無料ゲーム">
 <meta property="og:description" content="アメリカ合衆国の50州の位置を地図で当てるクイズ。州旗当てモードつき。無料・登録不要、スマホ対応。">
 <meta property="og:url" content="https://sao8-quiz.github.io/usa/">
 <meta property="og:image" content="https://sao8-quiz.github.io/img/usa.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1458,6 +1459,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button class="restart-btn" id="restartBtn" type="button">もう一度挑戦する</button>
       <button class="region-nav-btn" id="nextRegionBtn" type="button" hidden>次の地域 →</button>
     </div>
+    <a class="x-share-btn" id="xShareBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener">𝕏 結果をシェア</a>
     <a class="support-link" href="https://ofuse.me/a97d1286" target="_blank" rel="noopener noreferrer">☕ 制作者を応援する（Ofuse）</a>
   </div>
 </div>
@@ -1598,7 +1600,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     var rr = localStorage.getItem('usq_reverse_region_v1');
     if (rr && DIVISIONS.some(function(d){ return d.key === rr; })) reverseRegion = rr;
   }catch(e){}
-  var lastRegionMode = 'reverse';
+  var lastRegionMode = TRIAL_BUILD ? 'reverseEasy' : 'reverse';
   function currentDivision(){
     for (var i=0;i<DIVISIONS.length;i++){ if (DIVISIONS[i].key === reverseRegion) return DIVISIONS[i]; }
     return null;
@@ -3361,11 +3363,9 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
   if (regionSelectEl){
     regionSelectEl.addEventListener('change', function(){
-      if (isLockedMode('reverse')) { regionSelectEl.value = reverseRegion; openTrialLock(); return; }
       reverseRegion = regionSelectEl.value;
       applyRegionChange();
     });
-    if (isLockedMode('reverse')) regionSelectEl.disabled = true;
   }
   var prevRegionEl = document.getElementById('prevRegionBtn');
   var nextRegionEl = document.getElementById('nextRegionBtn');
@@ -3834,5 +3834,47 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
 })();
 </script>
+<script>(function(){
+var RM=['reverseEasy','reverseBlock','reverseMid','reverse'];
+var sel=document.getElementById('reverseRegionSelect');
+function canon(){var c=document.querySelector('link[rel=canonical]');return c?c.href:location.href.split('?')[0];}
+function curRegion(){
+  if(!sel||!sel.value||sel.value==='all')return null;
+  var a=document.querySelector('[data-mode].active');
+  if(a&&RM.indexOf(a.dataset.mode)===-1)return null;
+  var o=sel.options[sel.selectedIndex];
+  return {v:sel.value,t:(o?o.textContent:sel.value).trim()};
+}
+/* ?region=四国 で開いたら、その地域の逆引きLv.1から始める */
+try{
+  var q=new URLSearchParams(location.search).get('region');
+  if(q&&sel){
+    var ok=[].some.call(sel.options,function(o){return o.value===q;});
+    if(ok){setTimeout(function(){
+      var lv1=document.querySelector('[data-mode="reverseEasy"]');
+      if(lv1&&!lv1.classList.contains('active'))lv1.click();
+      setTimeout(function(){
+        if(sel.value!==q){sel.value=q;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+        try{gtag('event','region_link',{region:q});}catch(e){}
+      },150);
+    },300);}
+  }
+}catch(e){}
+var b=document.getElementById('xShareBtn');if(!b)return;
+b.addEventListener('click',function(){
+  var s=document.getElementById('finalScore')||document.getElementById('completeScore');
+  var t=s?s.textContent:'';var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+  var app=(document.title.split('｜')[0]||'地図クイズ').trim();
+  var r=curRegion();var url=canon();
+  var name=app+(r?'（'+r.t+'）':'');
+  if(r)url+='?region='+encodeURIComponent(r.v);
+  var msg=m?name+'で '+m[1]+'/'+m[2]+' 正解'+(m[1]===m[2]?'！全問正解🎉':'！'):name+'で遊びました！';
+  msg+=r?'\n同じ地域にブラウザで無料で挑戦できます':'\nブラウザで無料で遊べます';
+  msg+='\n#地図クイズ #地理';
+  b.href='https://x.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(url)+'&via=sao830ih';
+  try{gtag('event','share',{method:'x',content_type:'quiz_result',item_id:app+(r?'_'+r.v:'')});}catch(e){}
+});
+})();</script>
+<script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 </body>
 </html>
