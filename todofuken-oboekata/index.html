@@ -36,7 +36,8 @@ th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);verti
 tr:last-child td{border-bottom:0}
 th{background:#f3ecdf;font-size:13px;color:var(--sub)}
 td:first-child{font-weight:700;min-width:6.5em}
-td:last-child{white-space:nowrap}
+td:last-child:has(a){white-space:nowrap}
+.memo td:nth-child(2){white-space:nowrap}
 @media (max-width:560px){th,td{padding:8px 8px;font-size:14px}}
 .tbl{overflow-x:auto}
 footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub)}
@@ -73,6 +74,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <h2>クイズでできること</h2>
 <p>都道府県地図クイズでは、色のついた県の名前を3択で答えます。ランダム・地域順・シルエット当て・県旗当てのほか、漢字で入力するモードもあります。県庁所在地や豆知識も、答えるたびに表示されます。</p>
 <ul class="cta"><li><a href="../japan/">都道府県地図クイズを始める</a></li><li><a class="sub" href="../japan/?mode=silhouette">シルエット当てで腕試し</a></li></ul>
+<p>県庁所在地は<a href="../kenchoshozaichi-oboekata/">県庁所在地の覚え方</a>、都市がどの県にあるかは<a href="../nani-ken/">この都市は何県？</a>にまとめています。</p>
 <h3>市町村まで覚えたい方へ</h3>
 <p><a href="../tokyo/">東京都</a>・<a href="../kanagawa/">神奈川県</a>・<a href="../saitama/">埼玉県</a>・<a href="../aichi/">愛知県</a>・<a href="../akita/">秋田県</a>の市町村クイズもあります。</p>
 <h2>ほかの地図クイズ</h2>
