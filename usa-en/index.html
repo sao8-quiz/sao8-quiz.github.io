@@ -20,6 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style id="site-share-css">.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
+<style id="site-next-css">.site-next{margin:14px auto 6px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}.site-next-t{flex-basis:100%;font-size:.85rem;font-weight:700;opacity:.75}.site-next a{font-size:.85rem;font-weight:700;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.45);border-radius:999px;padding:6px 12px}.site-next a:hover{border-color:currentColor}</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1474,6 +1476,8 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button class="restart-btn" id="restartBtn" type="button">Play again</button>
       <button class="region-nav-btn" id="nextRegionBtn" type="button" hidden>Next region →</button>
     </div>
+    <a class="x-share-btn" id="xShareBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener">𝕏 Share your score</a>
+    <div class="site-next" id="siteNext"><div class="site-next-t">Try these next (free)</div><a href="../japan-en/">Japan prefectures quiz</a><a href="../us-state-flags/">State flags</a><a href="../50-states-and-capitals/">State capitals</a><a href="../how-to-memorize-50-states/">Memory tips</a></div>
     <a class="support-link" href="https://ofuse.me/a97d1286" target="_blank" rel="noopener noreferrer">☕ Support the creator (Ofuse)</a>
   </div>
 </div>
@@ -3940,5 +3944,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <script id="site-region-link">(function(){try{var q=new URLSearchParams(location.search).get("region");var sel=document.getElementById("reverseRegionSelect");if(!q||!sel)return;var ok=[].some.call(sel.options,function(o){return o.value===q;});if(!ok)return;setTimeout(function(){var lv1=document.querySelector('[data-mode="reverseEasy"]');if(lv1&&!lv1.classList.contains("active"))lv1.click();setTimeout(function(){if(sel.value!==q){sel.value=q;sel.dispatchEvent(new Event("change",{bubbles:true}));}try{gtag("event","region_link",{region:q});}catch(e){}},150);},300);}catch(e){}})();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
+<script id="site-share-js">(function(){var b=document.getElementById("xShareBtn");if(!b)return;var sel=document.getElementById("reverseRegionSelect");var RM=["reverseEasy","reverseBlock","reverseMid","reverse"];b.addEventListener("click",function(){var s=document.getElementById("finalScore");var t=s?s.textContent:"";var m=t.match(/(\d+)\s*\/\s*(\d+)/);var c=document.querySelector("link[rel=canonical]");var url=c?c.href:location.href.split("?")[0];var r=null;var a=document.querySelector("[data-mode].active");if(sel&&sel.value&&sel.value!=="all"&&a&&RM.indexOf(a.dataset.mode)!==-1){var o=sel.options[sel.selectedIndex];r={v:sel.value,t:(o?o.textContent:sel.value).trim()};}var name="US States Map Quiz"+(r?" ("+r.t+")":"");if(r)url+="?region="+encodeURIComponent(r.v);var msg=m?"I got "+m[1]+"/"+m[2]+" on "+name+(m[1]===m[2]?" - perfect score! 🎉":"!"):"I played "+name+"!";msg+="\nFree in your browser, no sign-up\n#MapQuiz #Geography";b.href="https://x.com/intent/tweet?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(url)+"&via=sao830ih";try{gtag("event","share",{method:"x",content_type:"quiz_result",item_id:"usa-en"+(r?"_"+r.v:"")});}catch(e){}});})();</script>
+<script id="site-next-js">(function(){var n=document.getElementById("siteNext");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;try{gtag("event","next_quiz",{from:"usa-en",to:a.getAttribute("href")});}catch(e){}});})();</script>
 </body>
 </html>
