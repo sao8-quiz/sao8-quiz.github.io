@@ -1614,7 +1614,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     var rr = localStorage.getItem('usqen_reverse_region_v1');
     if (rr && DIVISIONS.some(function(d){ return d.key === rr; })) reverseRegion = rr;
   }catch(e){}
-  var lastRegionMode = 'reverse';
+  var lastRegionMode = TRIAL_BUILD ? 'reverseEasy' : 'reverse';
   function currentDivision(){
     for (var i=0;i<DIVISIONS.length;i++){ if (DIVISIONS[i].key === reverseRegion) return DIVISIONS[i]; }
     return null;
@@ -3374,11 +3374,9 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
   if (regionSelectEl){
     regionSelectEl.addEventListener('change', function(){
-      if (isLockedMode('reverse')) { regionSelectEl.value = reverseRegion; openTrialLock(); return; }
       reverseRegion = regionSelectEl.value;
       applyRegionChange();
     });
-    if (isLockedMode('reverse')) regionSelectEl.disabled = true;
   }
   var prevRegionEl = document.getElementById('prevRegionBtn');
   var nextRegionEl = document.getElementById('nextRegionBtn');
@@ -3940,5 +3938,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 })();
 </script>
 
+<script id="site-region-link">(function(){try{var q=new URLSearchParams(location.search).get("region");var sel=document.getElementById("reverseRegionSelect");if(!q||!sel)return;var ok=[].some.call(sel.options,function(o){return o.value===q;});if(!ok)return;setTimeout(function(){var lv1=document.querySelector('[data-mode="reverseEasy"]');if(lv1&&!lv1.classList.contains("active"))lv1.click();setTimeout(function(){if(sel.value!==q){sel.value=q;sel.dispatchEvent(new Event("change",{bubbles:true}));}try{gtag("event","region_link",{region:q});}catch(e){}},150);},300);}catch(e){}})();</script>
+<script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 </body>
 </html>
