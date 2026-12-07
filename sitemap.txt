@@ -3,6 +3,7 @@ https://sao8-quiz.github.io/japan/
 https://sao8-quiz.github.io/japan-en/
 https://sao8-quiz.github.io/tokyo/
 https://sao8-quiz.github.io/kanagawa/
+https://sao8-quiz.github.io/chiba/
 https://sao8-quiz.github.io/saitama/
 https://sao8-quiz.github.io/aichi/
 https://sao8-quiz.github.io/akita/
