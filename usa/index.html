@@ -3745,6 +3745,7 @@ svg.usmap.zoomed{ overflow:hidden; }
           if (el) el.classList.add('fourcolor-'+gi);
         });
       });
+      abbrs.forEach(showStateLabel); // 4色塗り分けは全50州に略号
       els.mapInstruction.textContent = '4色';
     } else {
       var labelAbbrs = cat.abbrs;
@@ -3758,10 +3759,8 @@ svg.usmap.zoomed{ overflow:hidden; }
         var el = document.getElementById('st-'+ab);
         if (el) el.classList.add('tour-highlight');
       });
-      // 対象が1〜10州のときは、州の略号を地図に表示する（隣の州は合計16州まで）
-      if (cat.abbrs.length <= 10){
-        (labelAbbrs.length <= 16 ? labelAbbrs : cat.abbrs).forEach(showStateLabel);
-      }
+      // 対象の州には、数にかかわらず略号を地図に表示する（2026-12-09。以前は10州まで）。隣の州は合計16州まで
+      (labelAbbrs.length <= 16 ? labelAbbrs : cat.abbrs).forEach(showStateLabel);
       els.mapInstruction.textContent = '';
     }
     // The commentary lives below the map, in the same card style as the
