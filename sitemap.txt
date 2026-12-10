@@ -10,6 +10,7 @@ https://sao8-quiz.github.io/akita/
 https://sao8-quiz.github.io/usa/
 https://sao8-quiz.github.io/usa-en/
 https://sao8-quiz.github.io/europe/
+https://sao8-quiz.github.io/europe-en/
 https://sao8-quiz.github.io/asia/
 https://sao8-quiz.github.io/middle-east/
 https://sao8-quiz.github.io/africa/
