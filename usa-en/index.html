@@ -1260,6 +1260,17 @@ svg.usmap.zoomed{ overflow:hidden; }
   .mode-btn[data-mode="autoTour"]{ flex:1.3; }
 }
 @media (max-width:360px){ .mode-btn{ font-size:0.66rem; letter-spacing:-0.04em; padding-left:1px; padding-right:1px; } }
+/* Capitals mode (2026-12-10): five buttons in the Quiz row */
+.mode-row .mode-btn[data-mode="random"]{ flex:7; }
+.mode-row .mode-btn[data-mode="regional"]{ flex:8.4; }
+.mode-row .mode-btn[data-mode="silhouette"]{ flex:8.6; }
+.mode-row .mode-btn[data-mode="flag"]{ flex:5; }
+.mode-row .mode-btn[data-mode="capital"]{ flex:7.6; }
+.mode-row .mode-btn[data-mode="random"], .mode-row .mode-btn[data-mode="regional"], .mode-row .mode-btn[data-mode="silhouette"], .mode-row .mode-btn[data-mode="flag"], .mode-row .mode-btn[data-mode="capital"]{ padding-left:1px; padding-right:1px; min-width:0; }
+.flag-question .cap-q{ text-align:center; padding:14px 22px; border-radius:14px; background:var(--surface); border:1.5px solid var(--choice-border); box-shadow:0 3px 14px rgba(0,0,0,.22); max-width:86%; }
+.flag-question .cap-q .cap-l{ font-size:0.72rem; font-weight:700; color:var(--ink-dim); letter-spacing:.1em; }
+.flag-question .cap-q .cap-n{ font-size:1.7rem; font-weight:800; color:var(--ink); line-height:1.3; }
+@media (max-width:420px){ .mode-row .mode-btn[data-mode="random"], .mode-row .mode-btn[data-mode="regional"], .mode-row .mode-btn[data-mode="silhouette"], .mode-row .mode-btn[data-mode="flag"], .mode-row .mode-btn[data-mode="capital"]{ font-size:0.66rem !important; letter-spacing:-0.02em; } }
 </style>
 <div class="wrap">
   <div class="header">
@@ -1288,6 +1299,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button class="mode-btn" type="button" data-mode="regional">By region</button>
       <button class="mode-btn" type="button" data-mode="silhouette">Silhouette</button>
       <button class="mode-btn" type="button" data-mode="flag">Flags</button>
+      <button class="mode-btn" type="button" data-mode="capital">Capitals</button>
     </div>
     <div class="mode-row">
       <span class="mode-row-label study-label">Learn</span>
@@ -2281,7 +2293,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     return a;
   }
 
-  var VALID_MODES = ['random','alpha','kana','regional','weak','reverse','reverseEasy','reverseBlock','reverseMid','silhouette','flag'];
+  var VALID_MODES = ['random','alpha','kana','regional','weak','reverse','reverseEasy','reverseBlock','reverseMid','silhouette','flag','capital'];
 
   // Each mode keeps its own saved progress (queue/idx/correct/answered/etc.),
   // under allStates.states[mode], so switching modes mid-play no longer wipes
@@ -2666,7 +2678,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     // 終了後(フィードバック表示中)に他の未習得の州を押すと素通りしてしまい、
     // 答えを事前に見てクイズを無効化できてしまう問題があったため、
     // isQuizTestModeの対象に含める。
-    var isQuizTestMode = (game.mode === 'random' || game.mode === 'regional' || game.mode === 'silhouette' || game.mode === 'flag' || isReverseGameMode(game.mode));
+    var isQuizTestMode = (game.mode === 'random' || game.mode === 'regional' || game.mode === 'silhouette' || game.mode === 'flag' || game.mode === 'capital' || isReverseGameMode(game.mode));
     if (isQuizTestMode && !game.answered[abbr]) return false;
     return true;
   }
@@ -2919,6 +2931,22 @@ svg.usmap.zoomed{ overflow:hidden; }
       });
       setMapZoom(true, [currentAbbr]);
       if (els.zoomToggle) els.zoomToggle.hidden = true;
+    } else if (game.mode === 'capital'){
+      // Capitals mode: show only the capital's name, pick the state from 3 choices; the state and capital marker appear after answering
+      els.mapPrompt.textContent = 'Which state has this capital?';
+      if (els.mapInstruction) els.mapInstruction.textContent = '';
+      setMapZoom(false);
+      if (els.zoomToggle) els.zoomToggle.hidden = true;
+      els.hintBtn.hidden = true;
+      var cq = document.getElementById('flagQuestion');
+      if (cq){
+        cq.innerHTML = '';
+        var cbox = document.createElement('div'); cbox.className = 'cap-q';
+        var cl = document.createElement('div'); cl.className = 'cap-l'; cl.textContent = 'STATE CAPITAL';
+        var cn = document.createElement('div'); cn.className = 'cap-n'; cn.textContent = DATA[currentAbbr].capital;
+        cbox.appendChild(cl); cbox.appendChild(cn); cq.appendChild(cbox);
+        cq.classList.add('show');
+      }
     } else if (game.mode === 'flag'){
       // 州旗当て：州旗だけを大きく見せて3択。答えた後に地図上で場所を見せる
       els.mapPrompt.textContent = 'Whose flag is this?';
@@ -3125,6 +3153,12 @@ svg.usmap.zoomed{ overflow:hidden; }
       // mastered at once when only truly-done ones should.
       var paintClass = !isCorrect ? 'wrong-flash' : (markAsDone ? 'done-correct' : 'partial-correct');
       el.classList.add(paintClass);
+    }
+
+    if (game.mode === 'capital'){
+      hideFlagQuestion();
+      if (els.zoomToggle) els.zoomToggle.hidden = false;
+      showCapitalMarker(currentAbbr);
     }
 
     if (game.mode === 'flag'){
