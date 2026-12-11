@@ -1194,6 +1194,41 @@ svg.usmap.zoomed{ overflow:hidden; }
   box-shadow:0 1px 5px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.7);
 }
 .flag-badge[hidden]{ display:none; }
+/* Statehood tour: a larger flag at the top right (2026-12-11) */
+.flag-badge.in-tour{ left:auto; right:clamp(62px, 13%, 110px); top:6px; width:clamp(59px, 16.2%, 108px); height:auto; }
+.flag-badge.in-tour img{ height:auto; max-height:81px; object-fit:contain; }
+.tour-year{ position:absolute; right:12px; bottom:6px; z-index:5; pointer-events:none; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:600; font-size:clamp(19px, 4.8vw, 39px); line-height:1; color:color-mix(in srgb, var(--ink) 72%, var(--surface)); paint-order:stroke; -webkit-text-stroke:5px var(--surface); letter-spacing:-0.02em; }
+.tour-year[hidden]{ display:none; }
+/* Keep rapid taps from selecting the page (it tinted flags and the map blue) */
+.map-card, .tour-controls, .mode-toggle, .header{ -webkit-user-select:none; user-select:none; }
+/* Six header icons: tighten on narrow phones */
+@media (max-width:380px){
+  .sound-toggle{ width:20px; height:20px; font-size:0.6rem; }
+  .header-controls{ gap:2px; }
+  .stats{ gap:3px; }
+}
+/* Progress map (full version) */
+.mastery-body{ padding:0 14px calc(14px + env(safe-area-inset-bottom, 0px)); overflow-y:auto; }
+.mastery-map{ display:block; width:100%; height:auto; }
+.mastery-map path{ stroke:var(--map-stroke); stroke-width:1.1; fill:var(--map-fill); cursor:pointer; }
+.mastery-map path.mk-3{ fill:var(--map-correct); }
+.mastery-map path.mk-2{ fill:#e6c65a; }
+.mastery-map path.mk-1{ fill:var(--map-wrong); }
+.mastery-map path.sel{ stroke:var(--ink); stroke-width:2.6; }
+#masteryOverlay{ align-items:center; padding:12px; }
+#masteryOverlay .ency-panel{ border-radius:16px; max-height:calc(100dvh - 24px); }
+.mastery-map .mk-labels{ pointer-events:none; }
+.mastery-map .mk-labels text{ font-family:system-ui,-apple-system,sans-serif; font-size:24px; font-weight:800; fill:#1a1a1a; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:#fffaf2; stroke-width:4.5px; stroke-linejoin:round; }
+.mastery-map .mk-labels text.callout{ text-anchor:start; font-size:22px; }
+.mastery-map .mk-labels line{ stroke:#8a8275; stroke-width:1.4; }
+.mastery-legend{ display:flex; justify-content:center; gap:12px; font-size:0.74rem; font-weight:700; color:var(--ink-dim); margin:4px 0 8px; }
+.mastery-legend span{ display:inline-flex; align-items:center; gap:4px; }
+.mastery-legend i{ width:12px; height:12px; border-radius:3px; border:1px solid var(--line); background:var(--map-fill); display:inline-block; }
+.mastery-legend i.mk-3{ background:var(--map-correct); }
+.mastery-legend i.mk-2{ background:#e6c65a; }
+.mastery-legend i.mk-1{ background:var(--map-wrong); }
+.mastery-detail{ text-align:center; font-size:0.86rem; font-weight:700; color:var(--ink); background:var(--surface-2); border-radius:10px; padding:7px 10px; }
+.mastery-note{ margin-top:8px; font-size:0.7rem; line-height:1.5; color:var(--ink-dim); }
 /* 逆引き各レベルの開始時に、そのレベルのルールを少しだけ表示する */
 .level-rule{
   /* 2026-11-26 地図の邪魔にならないよう右下の角に小さく出す */
@@ -1234,7 +1269,11 @@ svg.usmap.zoomed{ overflow:hidden; }
   border-radius:999px; padding:4px 8px; cursor:pointer; white-space:nowrap; font-family:inherit; flex-shrink:0;
 }
 .tour-controls{ flex-wrap:wrap; row-gap:5px; justify-content:center; }
-.tour-controls .tour-progress-track{ order:9; flex:1 1 100%; }
+/* ⏪⏩ added: keep the buttons on one row on narrow phones */
+@media (max-width:400px){ .tour-controls{ column-gap:3px; padding-left:6px; padding-right:6px; } .tour-ctrl-btn{ padding:4px 3px; } }
+.tour-controls .tour-progress-track{ order:9; flex:1 1 100%; gap:1px; }
+.tour-controls .tour-segment.sh{ background:color-mix(in srgb, var(--map-correct) 40%, transparent); }
+.tour-segment.sh .tour-segment-fill{ background:var(--correct-text); }
 .tour-controls .tour-segment{ background:color-mix(in srgb, var(--ink) 14%, transparent); }
 .tour-index-list{ display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:8px; overflow-y:auto; }
 .tour-index-list button{
@@ -1276,7 +1315,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   <div class="header">
     <div class="title">
       <span class="title-main">US States <span class="title-main2">Map Quiz</span></span>
-      <span class="title-sub"><span class="version-tag">Ver1.1</span><span class="streak-badge" id="streakBadge"></span></span>
+      <span class="title-sub"><span class="version-tag">Ver2.0</span><span class="streak-badge" id="streakBadge"></span></span>
     </div>
     <div class="stats">
       <div class="stat"><span class="num" id="statCorrect">0</span><span class="lbl">Correct</span></div>
@@ -1286,6 +1325,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <div class="header-controls">
       <button class="sound-toggle" id="soundToggle" type="button" aria-label="Sound on/off">🔊</button>
       <button class="sound-toggle theme-toggle" id="themeToggle" type="button" aria-label="Theme (auto / light / dark)">🌓</button>
+      <button class="sound-toggle" id="masteryBtn" type="button" aria-label="Open progress map">📊</button>
       <button class="sound-toggle" id="encyBtn" type="button" aria-label="Open fact book">📖</button>
       <button class="sound-toggle" id="restartIconBtn" type="button" aria-label="Restart this mode">🔄</button>
       <button class="sound-toggle" id="resetAllBtn" type="button" aria-label="Reset all progress">🗑️</button>
@@ -1462,10 +1502,12 @@ svg.usmap.zoomed{ overflow:hidden; }
 
   <div class="tour-controls" id="tourControls">
     <button class="tour-text-btn" id="tourIndexBtn" type="button" aria-label="Contents">☰ Contents</button>
+    <button class="tour-ctrl-btn" id="tourGroupPrevBtn" type="button" aria-label="Previous group">⏪</button>
     <button class="tour-ctrl-btn" id="tourPrevBtn" type="button" aria-label="Previous topic">⏮️</button>
     <button class="tour-ctrl-btn" id="tourPlayPauseBtn" type="button" aria-label="Pause">⏸️</button>
     <div class="tour-progress-track" id="tourProgressTrack"></div>
     <button class="tour-ctrl-btn" id="tourNextBtn" type="button" aria-label="Next topic">⏭️</button>
+    <button class="tour-ctrl-btn" id="tourGroupNextBtn" type="button" aria-label="Next group">⏩</button>
     <button class="tour-text-btn" id="tourSpeedBtn" type="button" aria-label="Speed">⏱ Normal</button>
   </div>
 
@@ -1501,6 +1543,22 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button class="ency-close" id="tourIndexClose" type="button" aria-label="Close">✕</button>
     </div>
     <div class="tour-index-list" id="tourIndexList"></div>
+  </div>
+</div>
+
+<div class="ency-overlay" id="masteryOverlay">
+  <div class="ency-panel">
+    <div class="ency-header">
+      <div class="ency-title">📊 Progress Map</div>
+      <button class="ency-close" id="masteryCloseBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="ency-summary" id="masterySummary"></div>
+    <div class="mastery-body">
+      <svg class="mastery-map" id="masteryMap" viewBox="0 0 990 600" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="mastery-legend"><span><i class="mk-3"></i>Mastered</span><span><i class="mk-2"></i>Practicing</span><span><i class="mk-1"></i>Needs work</span><span><i class="mk-0"></i>Not yet</span></div>
+      <div class="mastery-detail" id="masteryDetail">Tap a state to see how many times you got it right or wrong.</div>
+      <div class="mastery-note">Answers in the Quiz and Find modes are recorded. A state is "Mastered" once you have answered it correctly at least twice with 80% or more right.</div>
+    </div>
   </div>
 </div>
 
@@ -1764,6 +1822,22 @@ svg.usmap.zoomed{ overflow:hidden; }
     try{ localStorage.setItem('usqen_weakness_v1', JSON.stringify(w)); }catch(e){}
   }
   var weakness = loadWeakness();
+  // Progress map: [right, wrong] per state. Kept on reset, like the weak-state record.
+  var mastery = (function(){
+    try{ var o = JSON.parse(localStorage.getItem('usqen_mastery_v1') || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+  })();
+  function bumpMastery(abbr, ok){
+    var m = mastery[abbr]; if (!Array.isArray(m)) m = mastery[abbr] = [0, 0];
+    m[ok ? 0 : 1]++;
+    try{ localStorage.setItem('usqen_mastery_v1', JSON.stringify(mastery)); }catch(e){}
+  }
+  function masteryLevel(abbr){
+    var m = mastery[abbr], c = m ? (m[0] || 0) : 0, w = m ? (m[1] || 0) : 0;
+    if (weakness[abbr] > 0) return 1;
+    if (c + w === 0) return 0;
+    if (c >= 2 && c / (c + w) >= 0.8) return 3;
+    return c > 0 ? 2 : 1;
+  }
   function weakAbbrs(){
     return Object.keys(weakness).filter(function(a){ return weakness[a] > 0 && DATA[a]; });
   }
@@ -2093,6 +2167,65 @@ svg.usmap.zoomed{ overflow:hidden; }
       abbrs: groups[0].concat(groups[1], groups[2], groups[3]),
       fourColor: groups
     };
+  }));
+  // Statehood (2026-12-11): one state per slide, in the order they joined (the first 13 by the date they ratified the
+  // Constitution, the rest by the date they were admitted). Each step colors the earlier states and drops a flag pin on the capital.
+  var STATEHOOD = [
+    ['DE','Dec 7, 1787','The first of the 13 colonies to ratify the Constitution, and it did so unanimously, so it is called "The First State". Flag: a buff diamond with the state coat of arms on blue, with the date of ratification below.'],
+    ['PA','Dec 12, 1787','Home of Philadelphia, where the Declaration of Independence and the Constitution were written. Philadelphia was also the national capital from 1790 to 1800. Flag: the state coat of arms held by two black horses on blue.'],
+    ['NJ','Dec 18, 1787','A former British colony that ratified unanimously. The Revolutionary War battles of Trenton and Princeton were fought here. Flag: goddesses of Liberty and Agriculture beside a shield with three plows, on buff.'],
+    ['GA','Jan 2, 1788','The last of the 13 colonies to be founded (1732, by James Oglethorpe), named after King George II. It ratified unanimously. Flag: red-white-red stripes with the state seal and 13 stars on blue.'],
+    ['CT','Jan 9, 1788','A former British colony. Its early "Fundamental Orders" give it the nickname "The Constitution State". Flag: a shield with three grapevines and a ribbon with a Latin motto, on blue.'],
+    ['MA','Feb 6, 1788','Home of the Boston Tea Party and the battles of Lexington and Concord. It ratified while proposing amendments that led to the Bill of Rights. Flag: a Native American with a bow and a star on a blue shield, on white.'],
+    ['MD','Apr 28, 1788','A former colony that later gave up land for the new capital, Washington, D.C. Flag: the arms of the Calvert family (gold and black) and the Crossland family (red and white), the founders of the colony.'],
+    ['SC','May 23, 1788','A former British colony. In 1860 it became the first state to leave the Union, just before the Civil War. Flag: a white palmetto tree and a crescent on dark blue.'],
+    ['NH','Jun 21, 1788','The 9th state to ratify, which put the Constitution into effect. In January 1776 it was the first colony to adopt its own constitution. Flag: the state seal with the ship Raleigh, on blue.'],
+    ['VA','Jun 25, 1788','Site of Jamestown, the first permanent English colony, and birthplace of early presidents such as Washington, Jefferson and Madison. Flag: the goddess Virtus standing over a defeated tyrant, on blue.'],
+    ['NY','Jul 26, 1788','First a Dutch colony, New Netherland, then English. New York City was the first capital, where Washington took office in 1789. Flag: Liberty and Justice on either side of a shield, on blue.'],
+    ['NC','Nov 21, 1789','Its first convention (1788) ended without ratifying; it waited for the Bill of Rights and joined after the new government had begun. Flag: a blue band with a white star and the letters N and C, with red and white stripes.'],
+    ['RI','May 29, 1790','The last of the 13 to ratify. Facing treatment as a foreign country, it finally approved by just two votes, 34 to 32. Flag: a gold anchor, 13 stars and the word "HOPE" on white.'],
+    ['VT','Mar 4, 1791','An independent "Vermont Republic" for about 14 years and the first state after the 13 colonies. It joined once New York gave up its claim for $30,000. Flag: a coat of arms with a pine tree, a cow and wheat, on blue.'],
+    ['KY','Jun 1, 1792','Split off from western Virginia (the Kentucky District), land opened by pioneers such as Daniel Boone, who crossed the Appalachians. Flag: the state seal of two men shaking hands, on blue.'],
+    ['TN','Jun 1, 1796','Formed from land North Carolina gave up (the Southwest Territory). Earlier, settlers had tried to create a separate "State of Franklin". Flag: three white stars (East, Middle and West Tennessee) in a blue circle, on red.'],
+    ['OH','Mar 1, 1803','The first state carved from the Northwest Territory, south of the Great Lakes. Congress only confirmed its official statehood date 150 years later, in 1953. Flag: the only state flag that is not a rectangle (a swallowtail).'],
+    ['LA','Apr 30, 1812','Made from part of the Louisiana Purchase, bought from France in 1803. French place names and a French-based legal system remain today. Flag: a pelican feeding its young, on blue.'],
+    ['IN','Dec 11, 1816','Formed from the Indiana Territory. The first capital was Corydon; it moved to Indianapolis in 1825. Flag: a gold torch and 19 stars on blue (it was the 19th state).'],
+    ['MS','Dec 10, 1817','Formed from the western half of the Mississippi Territory (the eastern half became Alabama), as cotton farming drew settlers. Flag: a new flag since 2021, a magnolia on blue between red and gold bands.'],
+    ['IL','Dec 3, 1818','Formed from part of the Illinois Territory. It is said the population count was stretched to reach the 40,000 people needed. Flag: a bald eagle holding a shield and the word "ILLINOIS", on white.'],
+    ['AL','Dec 14, 1819','Formed from the Alabama Territory, the eastern half of the old Mississippi Territory. Its first capital was Huntsville, where its constitution was written. Flag: a red diagonal cross on white.'],
+    ['ME','Mar 15, 1820','Part of Massachusetts until the Missouri Compromise, which paired it with Missouri as a free state. Its capital moved from Portland to Augusta in 1832. Flag: a farmer and a sailor beside a shield, on blue.'],
+    ['MO','Aug 10, 1821','Joined as a slave state under the Missouri Compromise. Its towns became starting points for the trip west, such as the Oregon Trail. Flag: red, white and blue stripes with the state seal in a ring of 24 stars.'],
+    ['AR','Jun 15, 1836','Formed from the Arkansas Territory. It joined as a slave state, paired with Michigan the next year. Flag: a white diamond with stars and the word "ARKANSAS" on red.'],
+    ['MI','Jan 26, 1837','After a border dispute with Ohio (the Toledo War), it gave up Toledo and got the Upper Peninsula. It joined as a free state, paired with Arkansas. Flag: an elk and a moose beside a shield, on blue.'],
+    ['FL','Mar 3, 1845','Formed from the Florida Territory, which Spain gave up in an 1819 treaty. It joined as a slave state, and Texas followed later that year. Flag: a red diagonal cross and the state seal on white.'],
+    ['TX','Dec 29, 1845','The Republic of Texas, independent from Mexico, joined the United States. Its admission led to the Mexican-American War the next year. Flag: the Lone Star flag, one white star on blue with white and red stripes.'],
+    ['IA','Dec 28, 1846','Formed from part of the Iowa Territory. It joined as a free state, paired with Florida. Flag: blue, white and red vertical stripes with an eagle holding a ribbon.'],
+    ['WI','May 29, 1848','Formed from part of the Wisconsin Territory. Many immigrants from Germany and other parts of Europe settled here. Flag: the state coat of arms with the words "WISCONSIN" and "1848", on blue.'],
+    ['CA','Sep 9, 1850','Won from Mexico in the Mexican-American War. The Gold Rush grew its population so fast that it skipped being a territory, and it joined as a free state in the Compromise of 1850. Flag: a grizzly bear and a red star on white.'],
+    ['MN','May 11, 1858','Formed from part of the Minnesota Territory. Called the "Land of 10,000 Lakes", it drew many settlers from Scandinavia. Flag: a new flag since 2024, a white eight-point star in a dark blue Minnesota shape, with light blue.'],
+    ['OR','Feb 14, 1859','Settled by pioneers who came on the Oregon Trail, and it joined on Valentine\'s Day, the same date as Arizona later. Flag: a gold seal on navy, and the only state flag with a different picture (a beaver) on the back.'],
+    ['KS','Jan 29, 1861','After fighting over slavery ("Bleeding Kansas"), it joined as a free state, just three months before the Civil War began. Flag: the state seal, a sunflower and the word "KANSAS" on blue.'],
+    ['WV','Jun 20, 1863','During the Civil War, Virginia sided with the South, and its western counties, loyal to the Union, split off. President Lincoln signed its admission. Flag: a miner and a farmer on white with a blue border.'],
+    ['NV','Oct 31, 1864','Became a state in the middle of the Civil War, so it is "Battle Born". Its whole constitution was sent to Washington by telegraph, said to be the longest telegram of its day. Flag: a silver star with "NEVADA" and "Battle Born" on blue.'],
+    ['NE','Mar 1, 1867','Formed from the Nebraska Territory as the transcontinental railroad pushed west from Omaha. It has the only one-house state legislature in the U.S. Flag: the state seal in gold on blue.'],
+    ['CO','Aug 1, 1876','It joined 100 years after the Declaration of Independence, so it is the "Centennial State". The 1858 Pikes Peak Gold Rush had brought settlers. Flag: blue-white-blue stripes with a red "C" around a gold disc.'],
+    ['ND','Nov 2, 1889','The Dakota Territory was split in two, and North and South Dakota became states on the same day. The Northern Pacific Railway brought settlers. Flag: a bald eagle on blue.'],
+    ['SD','Nov 2, 1889','Joined on the same day as North Dakota. The order was kept secret, so it is counted 40th by alphabetical order. Gold found in the Black Hills in 1874 brought settlers. Flag: the state seal inside a blazing sun, on sky blue.'],
+    ['MT','Nov 8, 1889','Formed from the Montana Territory, settled through its gold and silver mines. The 1876 Battle of the Little Bighorn took place here. Flag: the state seal and the word "MONTANA" on blue.'],
+    ['WA','Nov 11, 1889','Formed from the Washington Territory, and the only state named after a president. With the Dakotas and Montana, four states joined within 10 days. Flag: a portrait of George Washington on green.'],
+    ['ID','Jul 3, 1890','A gold rush drew settlers, and it became a territory in 1863. The name of its capital, Boise, is said to come from the French for "wooded". Flag: the state seal and the words "STATE OF IDAHO" on blue.'],
+    ['WY','Jul 10, 1890','As a territory in 1869, it was the first place in the U.S. to give women the vote, so it is the "Equality State". Flag: the state seal inside a white bison, on blue with white and red borders.'],
+    ['UT','Jan 4, 1896','Settled by Mormon pioneers led by Brigham Young in 1847. It became a state after the church gave up polygamy. Flag: a new flag since 2024, white, blue and red mountains with a beehive in a central hexagon.'],
+    ['OK','Nov 16, 1907','Formed by joining the Oklahoma Territory and the Indian Territory, where Native nations had been forced to move. The 1889 Land Rush began with a starting signal. Flag: an Osage shield and a peace pipe on blue.'],
+    ['NM','Jan 6, 1912','It took more than 60 years to go from territory to state. Its capital, Santa Fe, founded by the Spanish, is the oldest state capital in the U.S. Flag: the red sun symbol of the Zia people on yellow.'],
+    ['AZ','Feb 14, 1912','The last of the 48 contiguous states, admitted on Valentine\'s Day after it removed a rule for recalling judges that President Taft objected to. Flag: 13 red and gold rays over blue, with a copper star.'],
+    ['AK','Jan 3, 1959','Bought from Russia in 1867 for $7.2 million. Once mocked as "Seward\'s Folly", it later proved rich in gold and oil. Flag: the Big Dipper and the North Star on blue, designed by a 13-year-old boy.'],
+    ['HI','Aug 21, 1959','The Kingdom of Hawaii was annexed in 1898 and became a territory, then the 50th state. Over 90% of voters approved statehood in 1959. Flag: eight stripes for the eight main islands and the British Union Jack in the corner.']
+  ];
+  // The free trial shows one preview slide instead of the 50 statehood slides (full version only)
+  AUTO_TOUR_CATEGORIES = AUTO_TOUR_CATEGORIES.concat(TRIAL_BUILD ? [{ title: '🔒 Statehood: all 50 states (full version)', abbrs: STATEHOOD.map(function(s){ return s[0]; }), statehoodTeaser: true,
+    note: 'In the full version, the tour walks through all 50 states in the order they joined, from Delaware in 1787 to Hawaii in 1959. With each step the map fills in and another state flag is pinned.' }] : STATEHOOD.map(function(s, i){
+    return { title: '🏛️ Statehood #'+(i+1)+': '+DATA[s[0]].name, abbrs: [s[0]], statehood: i+1, date: s[1], year: parseInt(s[1].slice(-4), 10), note: s[2] };
   }));
   var autoTourActive = false;
   var autoTourTimer = null;
@@ -2652,7 +2785,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   // .map-card基準の固定位置に置くだけのシンプルな要素。
   function hideFlagBadge(){
     var fb = document.getElementById('flagBadge');
-    if (fb) fb.hidden = true;
+    if (fb){ fb.hidden = true; fb.classList.remove('in-tour'); }
   }
   function showFlagBadge(abbr){
     var uri = FLAG_DATA_URI[abbr];
@@ -3034,6 +3167,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     // state is marked complete (game.answered[...]); for every mode but weak
     // that's simply "isCorrect".
     var markAsDone = isCorrect;
+    if (trackWeakness && (isCorrect || countThisMiss)) bumpMastery(currentAbbr, isCorrect);
     if (trackWeakness){
       if (isCorrect){
         // A wrong answer in random/regional gets auto-requeued a few rounds
@@ -3554,6 +3688,52 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.encySummary.textContent = statesFound+' / '+abbrs.length+' states · '+totalItems+' facts found';
   }
 
+  // Progress map (full version)
+  (function(){
+    var btn = document.getElementById('masteryBtn'), ov = document.getElementById('masteryOverlay');
+    var svg = document.getElementById('masteryMap'), det = document.getElementById('masteryDetail'), sum = document.getElementById('masterySummary');
+    if (!btn || !ov || !svg) return;
+    var HINT = 'Tap a state to see how many times you got it right or wrong.';
+    function render(){
+      var n = [0,0,0,0];
+      svg.innerHTML = '';
+      abbrs.forEach(function(ab){
+        var src = document.getElementById('st-'+ab); if (!src) return;
+        var lv = masteryLevel(ab); n[lv]++;
+        var p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', src.getAttribute('d'));
+        if (src.getAttribute('transform')) p.setAttribute('transform', src.getAttribute('transform'));
+        if (lv) p.setAttribute('class', 'mk-'+lv);
+        p.addEventListener('click', function(){
+          var m = mastery[ab] || [0,0];
+          var prev = svg.querySelector('.sel'); if (prev) prev.classList.remove('sel');
+          p.classList.add('sel'); svg.appendChild(p);
+          var lg2 = svg.querySelector('.mk-labels'); if (lg2) svg.appendChild(lg2);
+          var lv2 = masteryLevel(ab);
+          det.textContent = DATA[ab].name+' ('+ab+'): '+(lv2 === 0 ? 'not answered yet' : (m[0]||0)+' right, '+(m[1]||0)+' wrong ('+['','needs work','practicing','mastered'][lv2]+')');
+        });
+        svg.appendChild(p);
+      });
+      // State abbreviations, with leader lines for the small states (same positions as the main map)
+      var lg = document.createElementNS(SVG_NS, 'g'); lg.setAttribute('class', 'mk-labels');
+      abbrs.forEach(function(ab){
+        var ldr = document.getElementById('ldr-'+ab), lbl = document.getElementById('lbl-'+ab);
+        if (ldr){ var l = document.createElementNS(SVG_NS, 'line'); ['x1','y1','x2','y2'].forEach(function(k){ l.setAttribute(k, ldr.getAttribute(k)); }); lg.appendChild(l); }
+        if (lbl){ var t = document.createElementNS(SVG_NS, 'text'); t.setAttribute('x', lbl.getAttribute('x')); t.setAttribute('y', lbl.getAttribute('y')); if (lbl.classList.contains('callout')) t.setAttribute('class', 'callout'); t.textContent = ab; lg.appendChild(t); }
+      });
+      svg.appendChild(lg);
+      sum.textContent = 'Mastered '+n[3]+' / '+abbrs.length+' (practicing '+n[2]+' · needs work '+n[1]+' · not yet '+n[0]+')';
+      det.textContent = HINT;
+    }
+    btn.addEventListener('click', function(){
+      if (TRIAL_BUILD) { openTrialLock(); return; }
+      render(); ov.classList.add('show');
+    });
+    document.getElementById('masteryCloseBtn').addEventListener('click', function(){ ov.classList.remove('show'); });
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.classList.remove('show'); });
+    if (TRIAL_BUILD) btn.classList.add('trial-locked');
+  })();
+
   if (els.encyBtn && els.encyOverlay){
     els.encyBtn.addEventListener('click', function(){
       if (TRIAL_BUILD) { openTrialLock(); return; }
@@ -3584,9 +3764,9 @@ svg.usmap.zoomed{ overflow:hidden; }
   function buildTourProgressSegments(){
     if (!els.tourProgressTrack) return;
     els.tourProgressTrack.innerHTML = '';
-    tourSegmentFills = AUTO_TOUR_CATEGORIES.map(function(){
+    tourSegmentFills = AUTO_TOUR_CATEGORIES.map(function(cat){
       var seg = document.createElement('div');
-      seg.className = 'tour-segment';
+      seg.className = 'tour-segment' + ((cat.statehood || cat.statehoodTeaser) ? ' sh' : '');
       var fill = document.createElement('div');
       fill.className = 'tour-segment-fill';
       seg.appendChild(fill);
@@ -3643,16 +3823,48 @@ svg.usmap.zoomed{ overflow:hidden; }
     }, ms);
   }
 
+  // Statehood: the year counts up in the bottom-right corner of the map (2026-12-11)
+  var tourYearCur = null, tourYearRaf = 0;
+  function setTourYear(y){
+    var el = document.getElementById('tourYear');
+    if (!el){ el = document.createElement('div'); el.id = 'tourYear'; el.className = 'tour-year'; el.hidden = true; var mc = document.querySelector('.map-card'); if (!mc) return; mc.appendChild(el); }
+    cancelAnimationFrame(tourYearRaf);
+    if (y == null){ el.hidden = true; tourYearCur = null; return; }
+    var from = (tourYearCur == null) ? 1776 : tourYearCur;
+    el.hidden = false;
+    var t0 = performance.now(), dur = Math.min(1500, 450 + Math.abs(y - from) * 25);
+    (function step(now){
+      var k = Math.min(1, (now - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+      tourYearCur = Math.round(from + (y - from) * k);
+      el.textContent = String(tourYearCur);
+      if (k < 1) tourYearRaf = requestAnimationFrame(step);
+    })(t0);
+  }
   function renderAutoTourSlide(){
     var cat = AUTO_TOUR_CATEGORIES[autoTourIdx % AUTO_TOUR_CATEGORIES.length];
     var all = els.svg.querySelectorAll('.state');
-    all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3'); });
+    all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3','done-correct','active'); });
     els.svg.querySelectorAll('.state-label, .leader-line').forEach(function(l){ l.classList.remove('show'); });
+    clearFlagPins(); hideFlagBadge();
+    if (!cat.statehood) setTourYear(null);
     var tourLegend = document.getElementById('tourLegend');
     if (tourLegend) tourLegend.hidden = !cat.showNeighbors;
     syncTourGeoLabels(cat);
     els.mapPrompt.textContent = '';
-    if (cat.fourColor){
+    if (cat.statehood){
+      // Statehood: earlier states green, the current one blinks red; a flag pin drops on its capital
+      STATEHOOD.slice(0, cat.statehood).forEach(function(s, i){
+        var cur = (i === cat.statehood - 1);
+        var el = document.getElementById('st-'+s[0]);
+        if (el) el.classList.add(cur ? 'active' : 'done-correct');
+        addFlagPin(s[0], cur);
+      });
+      showStateLabel(cat.abbrs[0]);
+      showFlagBadge(cat.abbrs[0]);
+      setTourYear(cat.year);
+      var fbT = document.getElementById('flagBadge'); if (fbT) fbT.classList.add('in-tour');
+      els.mapInstruction.textContent = '';
+    } else if (cat.fourColor){
       cat.fourColor.forEach(function(group, gi){
         group.forEach(function(ab){
           var el = document.getElementById('st-'+ab);
@@ -3698,7 +3910,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.feedback.classList.remove('is-correct','is-wrong');
     els.feedback.classList.add('is-tour','show');
     els.verdictText.textContent = cat.title;
-    els.metaText.textContent = cat.abbrs.length+' states ('+((autoTourIdx % AUTO_TOUR_CATEGORIES.length)+1)+' / '+AUTO_TOUR_CATEGORIES.length+')';
+    els.metaText.textContent = cat.statehood ? (cat.date+' · '+cat.statehood+'/50') : (cat.abbrs.length+' states ('+((autoTourIdx % AUTO_TOUR_CATEGORIES.length)+1)+' / '+AUTO_TOUR_CATEGORIES.length+')');
     els.factText.textContent = sentence;
     els.nextBtn.hidden = true;
     updateTourPlayPauseIcon();
@@ -3735,6 +3947,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     clearNeighborMarks();
     autoTourActive = true;
     autoTourIdx = 0;
+    // Hide the Find-mode rule card (Lv.x) if it is still showing
+    clearTimeout(levelRuleTimer); var lrBox = document.getElementById('levelRule'); if (lrBox) lrBox.classList.remove('show');
     autoTourPaused = false;
     hideMapTooltip();
     hideCapitalMarker();
@@ -3767,6 +3981,9 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.svg.querySelectorAll('.state-label, .leader-line').forEach(function(l){ l.classList.remove('show'); });
     var tourLegend = document.getElementById('tourLegend');
     if (tourLegend) tourLegend.hidden = true;
+    clearFlagPins(); hideFlagBadge();
+    all.forEach(function(p){ p.classList.remove('done-correct','active'); });
+    setTourYear(null);
     syncTourGeoLabels(null);
     els.hintBtn.hidden = false;
     els.feedback.classList.remove('show','is-tour');
@@ -3776,6 +3993,22 @@ svg.usmap.zoomed{ overflow:hidden; }
 
   if (els.tourPrevBtn) els.tourPrevBtn.addEventListener('click', function(){ goToAutoTourSlide(-1); });
   if (els.tourNextBtn) els.tourNextBtn.addEventListener('click', function(){ goToAutoTourSlide(1); });
+  // ⏪⏩ jump to the start of a group of topics (2026-12-11). Groups: seas & lakes / landforms & borders /
+  // time zones / names, people, sports, heritage / original 13 / size, people, rivers / four colors /
+  // statehood (first 13, 1791-1821, 1836-1867, 1876-1959). Fix these numbers if topics are added or reordered.
+  function tourGroupStarts(){
+    var base = AUTO_TOUR_CATEGORIES.length - (TRIAL_BUILD ? 1 : STATEHOOD.length);
+    return TRIAL_BUILD ? [0, 5, 15, 21, 27, 28, base - 3, base] : [0, 5, 15, 21, 27, 28, base - 3, base, base + 13, base + 24, base + 37];
+  }
+  function jumpTourGroup(dir){
+    var len = AUTO_TOUR_CATEGORIES.length, cur = autoTourIdx % len, gs = tourGroupStarts(), g = 0;
+    for (var i = 0; i < gs.length; i++){ if (gs[i] <= cur) g = i; }
+    var target = gs[((g + dir) % gs.length + gs.length) % gs.length];
+    goToAutoTourSlide(target - cur);
+  }
+  var tgp = document.getElementById('tourGroupPrevBtn'), tgn = document.getElementById('tourGroupNextBtn');
+  if (tgp) tgp.addEventListener('click', function(){ jumpTourGroup(-1); });
+  if (tgn) tgn.addEventListener('click', function(){ jumpTourGroup(1); });
   if (els.tourPlayPauseBtn) els.tourPlayPauseBtn.addEventListener('click', toggleAutoTourPlayPause);
   // 自動解説の目次：見たいテーマへ直接ジャンプ
   (function(){
