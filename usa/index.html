@@ -1192,6 +1192,11 @@ svg.usmap.zoomed{ overflow:hidden; }
   box-shadow:0 1px 5px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.7);
 }
 .flag-badge[hidden]{ display:none; }
+/* 自動解説（州の成り立ち）の州旗は0.9倍 */
+.flag-badge.in-tour{ width:clamp(59px, 16.2%, 108px); }
+.flag-badge.in-tour img{ max-height:81px; }
+/* ボタンの連打などで画面が選択されると、州旗や地図が青く塗られて見えるのを防ぐ */
+.map-card, .tour-controls, .mode-toggle, .header{ -webkit-user-select:none; user-select:none; }
 /* 上のアイコンが6つになったので、幅の狭いスマホではタイトルが切れないよう少し詰める */
 @media (max-width:380px){
   .sound-toggle{ width:20px; height:20px; font-size:0.6rem; }
@@ -1269,7 +1274,12 @@ svg.usmap.zoomed{ overflow:hidden; }
   border-radius:999px; padding:4px 8px; cursor:pointer; white-space:nowrap; font-family:inherit; flex-shrink:0;
 }
 .tour-controls{ flex-wrap:wrap; row-gap:5px; justify-content:center; }
-.tour-controls .tour-progress-track{ order:9; flex:1 1 100%; }
+/* ⏪⏩を足したので、幅の狭いスマホでは1行に収まるよう詰める */
+@media (max-width:400px){ .tour-controls{ column-gap:3px; padding-left:6px; padding-right:6px; } .tour-ctrl-btn{ padding:4px 3px; } }
+.tour-controls .tour-progress-track{ order:9; flex:1 1 100%; gap:1px; }
+/* 州の成り立ち（後半50枚）の目盛りは緑 */
+.tour-controls .tour-segment.sh{ background:color-mix(in srgb, var(--map-correct) 40%, transparent); }
+.tour-segment.sh .tour-segment-fill{ background:var(--correct-text); }
 .tour-controls .tour-segment{ background:color-mix(in srgb, var(--ink) 14%, transparent); }
 .tour-index-list{ display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:8px; overflow-y:auto; }
 .tour-index-list button{
@@ -1474,10 +1484,12 @@ svg.usmap.zoomed{ overflow:hidden; }
 
   <div class="tour-controls" id="tourControls">
     <button class="tour-text-btn" id="tourIndexBtn" type="button" aria-label="目次">☰ 目次</button>
+    <button class="tour-ctrl-btn" id="tourGroupPrevBtn" type="button" aria-label="前のグループへ">⏪</button>
     <button class="tour-ctrl-btn" id="tourPrevBtn" type="button" aria-label="前のカテゴリへ">⏮️</button>
     <button class="tour-ctrl-btn" id="tourPlayPauseBtn" type="button" aria-label="一時停止">⏸️</button>
     <div class="tour-progress-track" id="tourProgressTrack"></div>
     <button class="tour-ctrl-btn" id="tourNextBtn" type="button" aria-label="次のカテゴリへ">⏭️</button>
+    <button class="tour-ctrl-btn" id="tourGroupNextBtn" type="button" aria-label="次のグループへ">⏩</button>
     <button class="tour-text-btn" id="tourSpeedBtn" type="button" aria-label="切り替えの速さ">⏱ ふつう</button>
   </div>
 
@@ -2144,6 +2156,116 @@ svg.usmap.zoomed{ overflow:hidden; }
       fourColor: groups
     };
   }));
+  // 州の成り立ち（2026-12-11）：州になった順（最初の13州は合衆国憲法を批准した日、ほかは連邦に加わった日）に1州ずつ解説。
+  // 進むごとに、それまでの州が色づき、州都に州旗のピンが1本ずつ増える。日付は米議会調査局・ブリタニカ等の一覧で確認。
+  var STATEHOOD = [
+    ['DE','1787年12月7日','13植民地の中で最初に合衆国憲法を批准し「最初の州」になりました。州旗：青地に黄褐色のひし形と州の紋章、下に批准の日付。'],
+    ['PA','1787年12月12日','独立宣言と憲法が作られたフィラデルフィアがある元植民地です。州旗：青地に、州の紋章を2頭の黒い馬がはさむ絵。'],
+    ['NJ','1787年12月18日','元イギリス植民地で、全会一致で憲法を批准しました。州旗：黄褐色の地に、自由と農業の女神が3つのすきの盾をはさむ紋章。'],
+    ['GA','1788年1月2日','13植民地で最後に作られた植民地で、全会一致で批准しました。州旗：赤・白・赤の横じまに、青地の州の紋章と13の星。'],
+    ['CT','1788年1月9日','元イギリス植民地です。州旗：青地に、3本のぶどうの木を描いた盾と、ラテン語の標語のリボン。'],
+    ['MA','1788年2月6日','元マサチューセッツ湾植民地。権利章典のもとになる修正を提案したうえで批准しました。州旗：白地に、弓矢を持つ先住民と星の青い盾。'],
+    ['MD','1788年4月28日','元植民地です。州旗：植民地を開いたカルバート家（黄と黒）とクロスランド家（赤と白）の紋章を組み合わせた模様。'],
+    ['SC','1788年5月23日','元イギリス植民地です。州旗：紺色の地に、白いパルメット（ヤシの木）と三日月。'],
+    ['NH','1788年6月21日','9番目の批准で、憲法が効力を持つのに必要な9州がそろいました。州旗：青地に、帆船ローリー号を描いた紋章。'],
+    ['VA','1788年6月25日','最初のイギリス植民地ジェームズタウンがあった土地です。州旗：青地に、暴君を踏みつける女神の紋章。'],
+    ['NY','1788年7月26日','もとはオランダのニューネーデルラントで、のちにイギリス植民地になりました。州旗：青地に、自由と正義の女神が盾をはさむ紋章。'],
+    ['NC','1789年11月21日','権利章典が出るまで批准を見送り、新しい政府が始まったあとに批准しました。州旗：青い帯に白い星とN・Cの文字、赤と白の横じま。'],
+    ['RI','1790年5月29日','最後まで批准をしぶり、13植民地で最後に批准しました。州旗：白地に、金色のいかりと13の星、「HOPE（希望）」の文字。'],
+    ['VT','1791年3月4日','約14年間「バーモント共和国」という独立国でした。13植民地以外で最初の新しい州です。州旗：青地に、松の木・牛・麦を描いた紋章。'],
+    ['KY','1792年6月1日','バージニア州の西部（ケンタッキー地区）が分かれて州になりました。州旗：青地に、握手する2人の紋章。'],
+    ['TN','1796年6月1日','ノースカロライナ州が手放した土地（南西部領土）から州になりました。州旗：赤地の青い円に、白い3つの星（東・中・西の3地域）。'],
+    ['OH','1803年3月1日','五大湖の南の北西部領土から、最初に生まれた州です。州旗：50州で唯一、長方形ではない燕尾形の旗。'],
+    ['LA','1812年4月30日','1803年にフランスから買ったルイジアナの一部（オーリンズ準州）から州になりました。州旗：青地に、ひなにえさを与えるペリカン。'],
+    ['IN','1816年12月11日','インディアナ準州から州になりました。州旗：青地に金色のたいまつと19個の星（19番目の州だから）。'],
+    ['MS','1817年12月10日','ミシシッピ準州の西半分から州になりました（東半分はのちのアラバマ州）。州旗：2021年からの新しい旗で、赤と金の帯の間の青地にモクレンの花。'],
+    ['IL','1818年12月3日','イリノイ準州の一部から州になりました。州旗：白地に、盾をつかむハクトウワシと「ILLINOIS」の文字。'],
+    ['AL','1819年12月14日','ミシシッピ準州の東半分からできたアラバマ準州から州になりました。州旗：白地に、赤いななめ十字。'],
+    ['ME','1820年3月15日','マサチューセッツ州の一部でしたが、ミズーリ州と組にする「ミズーリ妥協」で、奴隷制のない州として分かれました。州旗：青地に、農夫と船乗りが盾をはさむ紋章。'],
+    ['MO','1821年8月10日','ミズーリ妥協により、奴隷制を認める州として加わりました。州旗：赤・白・青の横じまの中央に、24個の星の輪と州の紋章。'],
+    ['AR','1836年6月15日','アーカンソー準州から州になりました。州旗：赤地に白いひし形と星、中に「ARKANSAS」の文字。'],
+    ['MI','1837年1月26日','オハイオ州との境界争い（トレド戦争）のあと、代わりに北の半島を得て州になりました。州旗：青地に、ヘラジカとシカが盾をはさむ紋章。'],
+    ['FL','1845年3月3日','1819年の条約でスペインから得たフロリダ準州から州になりました。州旗：白地に、赤いななめ十字と州の紋章。'],
+    ['TX','1845年12月29日','メキシコから独立した「テキサス共和国」が合衆国に加わりました。州旗：青い帯に白い星1つ、白と赤の横じま（ローンスター旗）。'],
+    ['IA','1846年12月28日','アイオワ準州の一部から州になりました。州旗：青・白・赤の縦じまの中央に、リボンをくわえたワシ。'],
+    ['WI','1848年5月29日','ウィスコンシン準州の一部から州になりました。州旗：青地に州の紋章と「WISCONSIN」「1848」の文字。'],
+    ['CA','1850年9月9日','米墨戦争でメキシコから得た土地です。ゴールドラッシュで人口が急に増え、準州を経ずに州になりました。州旗：白地にハイイログマと赤い星。'],
+    ['MN','1858年5月11日','ミネソタ準州の一部から州になりました。州旗：2024年からの新しい旗で、紺色のミネソタの形に白い8本の光の星、右側は水色。'],
+    ['OR','1859年2月14日','オレゴン・トレイルを通った人々の開拓で生まれた州です。州旗：紺地に金色の紋章。裏はビーバーで、表と裏の絵が違う唯一の州旗。'],
+    ['KS','1861年1月29日','奴隷制をめぐる争い（流血のカンザス）のあと、奴隷制のない州として加わりました。州旗：青地に州の紋章とヒマワリ、「KANSAS」の文字。'],
+    ['WV','1863年6月20日','南北戦争中、南部側についたバージニア州から、北部を支持する西部が分かれて州になりました。州旗：白地に青い縁、鉱夫と農夫の紋章。'],
+    ['NV','1864年10月31日','南北戦争のさなかに州になり、「Battle Born（戦いの中で生まれた）」と呼ばれます。州旗：青地に銀色の星と「NEVADA」、「Battle Born」の文字。'],
+    ['NE','1867年3月1日','ネブラスカ準州から州になりました。州旗：青地に、金色の州の紋章。'],
+    ['CO','1876年8月1日','独立宣言から100年の年に加わったので「センテニアル（100周年）・ステート」と呼ばれます。州旗：青・白・青の横じまに、赤い「C」と金色の円。'],
+    ['ND','1889年11月2日','ダコタ準州を南北に分け、サウスダコタと同じ日に州になりました。州旗：青地に、ハクトウワシ。'],
+    ['SD','1889年11月2日','ノースダコタと同じ日に州になりました。どちらが先かは分からないようにされ、ABC順で40番目とされます。州旗：水色の地に、太陽の光に囲まれた州の紋章。'],
+    ['MT','1889年11月8日','金や銀の鉱山で開拓が進んだモンタナ準州から州になりました。州旗：青地に、州の紋章と「MONTANA」の文字。'],
+    ['WA','1889年11月11日','ワシントン準州から州になりました。大統領の名前がついた唯一の州です。州旗：緑地に、初代大統領ワシントンの肖像。'],
+    ['ID','1890年7月3日','アイダホ準州から州になりました。州旗：青地に、州の紋章と「STATE OF IDAHO」の文字。'],
+    ['WY','1890年7月10日','準州だった1869年に、全米で初めて女性の選挙権を認めました。州旗：青地に白と赤の縁、白いバイソンの中に州の紋章。'],
+    ['UT','1896年1月4日','モルモン教会が一夫多妻をやめたあと、州として認められました。州旗：2024年からの新しい旗で、白・青・赤の山並みと、中央の六角形に蜂の巣。'],
+    ['OK','1907年11月16日','オクラホマ準州と、先住民が移住させられたインディアン準州を合わせて州になりました。州旗：青地に、オーセージ族の盾と平和のパイプ。'],
+    ['NM','1912年1月6日','ニューメキシコ準州から州になりました。州旗：黄色地に、先住民ジア族の赤い太陽のしるし。'],
+    ['AZ','1912年2月14日','本土48州の最後に、バレンタインデーに州になりました。州旗：上は赤と黄の13本の光、下は青、中央に銅色の星。'],
+    ['AK','1959年1月3日','1867年にロシアから720万ドルで買った土地です。州旗：紺地に北斗七星と北極星（13歳の少年のデザイン）。'],
+    ['HI','1959年8月21日','ハワイ王国が1898年に併合され、ハワイ準州を経て50番目の州になりました。州旗：8本の横じま（8つの主な島）と、左上にイギリスの国旗。']
+  ];
+  // 2026-12-11 解説を3行ほどにするための追加の1文（経緯のあと・州旗の前に入る）
+  var STATEHOOD_MORE = {
+    DE:'ニックネームも「ファースト・ステート」で、全会一致の批准でした。',
+    PA:'憲法制定会議もフィラデルフィアで開かれ、1790年からは一時、合衆国の首都にもなりました。',
+    NJ:'独立戦争では、トレントンやプリンストンの戦いの舞台になりました。',
+    GA:'1732年にオグルソープらが開いた植民地で、名前は国王ジョージ2世にちなみます。',
+    CT:'植民地時代に作られた「基本法」から、ニックネームは「憲法の州」です。',
+    MA:'ボストン茶会事件やレキシントン・コンコードの戦いなど、独立のきっかけの舞台です。',
+    MD:'批准のあと、首都ワシントンD.C.のための土地を差し出しました。',
+    SC:'のちの1860年には、南北戦争の前に最初に合衆国から離れた州になりました。',
+    NH:'1776年1月に、13植民地で最初に自分たちの憲法を作りました。',
+    VA:'ワシントン、ジェファーソン、マディソンなど、初期の大統領を多く出しました。',
+    NY:'憲法ができた直後はニューヨーク市が首都で、1789年にワシントンが大統領に就任しました。',
+    NC:'批准の会議は2回開かれ、1回目（1788年）は決めずに終わりました。',
+    RI:'合衆国から外国と同じあつかいを受けそうになり、34対32の2票差で批准しました。',
+    VT:'ニューヨークが3万ドルを受け取って土地の争いから手を引き、州になれました。',
+    KY:'開拓者ダニエル・ブーンらが、アパラチア山脈を越えて切り開いた土地です。',
+    TN:'州になる前には、「フランクリン州」という別の州を作ろうとする動きもありました。',
+    OH:'州になった正式な日は、150年後の1953年に議会があらためて決めました。',
+    LA:'フランス語の地名や、フランス流の法律のしくみが今も残っています。',
+    IN:'州都は最初コリドンで、1825年にインディアナポリスへ移りました。',
+    MS:'綿花の栽培が盛んになって人が集まり、州になりました。',
+    IL:'州になるのに必要な人口4万人に届くよう、数え方を工夫したと言われます。',
+    AL:'最初の州都はハンツビルで、州の憲法もそこで作られました。',
+    ME:'州都は1832年に、ポートランドからオーガスタへ移りました。',
+    MO:'西部への出発点で、のちにオレゴン・トレイルなどの起点の町が栄えました。',
+    AR:'翌年のミシガンと組にして、奴隷制を認める州として加わりました。',
+    MI:'前年のアーカンソーと組にして、奴隷制のない州として加わりました。',
+    FL:'奴隷制を認める州として加わり、同じ年の暮れにはテキサスも続きました。',
+    TX:'テキサスの加入がきっかけになり、翌年メキシコとの戦争（米墨戦争）が起こりました。',
+    IA:'前年のフロリダと組で、奴隷制のない州として加わりました。',
+    WI:'ドイツなどヨーロッパからの移民が多く住みつきました。',
+    CA:'「1850年の妥協」で、奴隷制のない州として加わりました。',
+    MN:'「1万の湖の国」と呼ばれ、北欧などからの移民が多く住みつきました。',
+    OR:'州になった2月14日はバレンタインデーで、のちのアリゾナと同じ日付です。',
+    KS:'加入は、南北戦争が始まるわずか3か月前でした。',
+    WV:'リンカーン大統領が署名して、加入が決まりました。',
+    NV:'州の憲法の全文を電報で首都に送り、当時いちばん長い電報と言われました。',
+    NE:'大陸横断鉄道の建設が進み、オマハから西へ線路がのびていきました。州の議会は全米で唯一、1つの院だけです。',
+    CO:'1858年に金が見つかり（パイクスピーク・ゴールドラッシュ）、人が集まりました。',
+    ND:'大陸横断鉄道（ノーザン・パシフィック鉄道）の開通で、入植する人が増えました。',
+    SD:'1874年にブラックヒルズで金が見つかり、開拓が進みました。',
+    MT:'1876年のリトルビッグホーンの戦いの舞台になった土地です。',
+    WA:'1889年11月は、ノースダコタ・サウスダコタ・モンタナと合わせて10日間で4州が生まれました。',
+    ID:'金が見つかって人が集まり、1863年に準州になっていました。州都ボイシの名前は、フランス語の「木々の茂った」が由来とされます。',
+    WY:'このことから、ニックネームは「平等の州」です。',
+    UT:'1847年にブリガム・ヤングらモルモン教徒が移り住んだのが始まりです。',
+    OK:'1889年の「ランドラッシュ」では、合図とともに人々が土地を取り合いました。',
+    NM:'準州になってから州になるまで60年以上かかりました。スペイン人が開いた州都サンタフェは、全米で最も古い州都です。',
+    AZ:'裁判官をやめさせられる条項にタフト大統領が反対し、州の憲法を直してから認められました。',
+    AK:'買った当時は「スワードの愚行」と呼ばれましたが、のちに金や石油が見つかりました。',
+    HI:'1959年の住民投票では、9割以上の人が州になることに賛成しました。'
+  };
+  AUTO_TOUR_CATEGORIES = AUTO_TOUR_CATEGORIES.concat(STATEHOOD.map(function(s, i){
+    return { title: '🏛️ 州の成り立ち '+(i+1)+'番目：'+DATA[s[0]].nameJa+'州', abbrs: [s[0]], statehood: i+1, date: s[1], note: s[2].replace('州旗：', (STATEHOOD_MORE[s[0]] || '') + '州旗：') };
+  }));
   var autoTourActive = false;
   var autoTourTimer = null;
   var autoTourIdx = 0;
@@ -2701,7 +2823,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   // .map-card基準の固定位置に置くだけのシンプルな要素。
   function hideFlagBadge(){
     var fb = document.getElementById('flagBadge');
-    if (fb) fb.hidden = true;
+    if (fb){ fb.hidden = true; fb.classList.remove('in-tour'); }
   }
   function showFlagBadge(abbr){
     var uri = FLAG_DATA_URI[abbr];
@@ -3670,9 +3792,9 @@ svg.usmap.zoomed{ overflow:hidden; }
   function buildTourProgressSegments(){
     if (!els.tourProgressTrack) return;
     els.tourProgressTrack.innerHTML = '';
-    tourSegmentFills = AUTO_TOUR_CATEGORIES.map(function(){
+    tourSegmentFills = AUTO_TOUR_CATEGORIES.map(function(cat){
       var seg = document.createElement('div');
-      seg.className = 'tour-segment';
+      seg.className = 'tour-segment' + (cat.statehood ? ' sh' : '');
       var fill = document.createElement('div');
       fill.className = 'tour-segment-fill';
       seg.appendChild(fill);
@@ -3732,13 +3854,26 @@ svg.usmap.zoomed{ overflow:hidden; }
   function renderAutoTourSlide(){
     var cat = AUTO_TOUR_CATEGORIES[autoTourIdx % AUTO_TOUR_CATEGORIES.length];
     var all = els.svg.querySelectorAll('.state');
-    all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3'); });
+    all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3','done-correct','active'); });
     els.svg.querySelectorAll('.state-label, .leader-line').forEach(function(l){ l.classList.remove('show'); });
+    clearFlagPins(); hideFlagBadge();
     var tourLegend = document.getElementById('tourLegend');
     if (tourLegend) tourLegend.hidden = !cat.showNeighbors;
     syncTourGeoLabels(cat);
     els.mapPrompt.textContent = '';
-    if (cat.fourColor){
+    if (cat.statehood){
+      // 州の成り立ち：それまでの州は緑、今の州は青。州旗のピンは今の州だけ落ちてくる
+      STATEHOOD.slice(0, cat.statehood).forEach(function(s, i){
+        var cur = (i === cat.statehood - 1);
+        var el = document.getElementById('st-'+s[0]);
+        if (el) el.classList.add(cur ? 'active' : 'done-correct'); // 今の州は赤で点滅
+        addFlagPin(s[0], cur);
+      });
+      showStateLabel(cat.abbrs[0]);
+      showFlagBadge(cat.abbrs[0]);
+      var fbT = document.getElementById('flagBadge'); if (fbT) fbT.classList.add('in-tour');
+      els.mapInstruction.textContent = '';
+    } else if (cat.fourColor){
       cat.fourColor.forEach(function(group, gi){
         group.forEach(function(ab){
           var el = document.getElementById('st-'+ab);
@@ -3783,7 +3918,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.feedback.classList.remove('is-correct','is-wrong');
     els.feedback.classList.add('is-tour','show');
     els.verdictText.textContent = cat.title;
-    els.metaText.textContent = cat.abbrs.length+'州 ('+((autoTourIdx % AUTO_TOUR_CATEGORIES.length)+1)+' / '+AUTO_TOUR_CATEGORIES.length+')';
+    els.metaText.textContent = (cat.statehood ? cat.date+'　'+cat.statehood+'/50州 ' : cat.abbrs.length+'州 ')+'('+((autoTourIdx % AUTO_TOUR_CATEGORIES.length)+1)+' / '+AUTO_TOUR_CATEGORIES.length+')';
     els.factText.textContent = sentence;
     els.nextBtn.hidden = true;
     updateTourPlayPauseIcon();
@@ -3852,6 +3987,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.svg.querySelectorAll('.state-label, .leader-line').forEach(function(l){ l.classList.remove('show'); });
     var tourLegend = document.getElementById('tourLegend');
     if (tourLegend) tourLegend.hidden = true;
+    clearFlagPins(); hideFlagBadge();
+    all.forEach(function(p){ p.classList.remove('done-correct','active'); });
     syncTourGeoLabels(null);
     els.hintBtn.hidden = false;
     els.feedback.classList.remove('show','is-tour');
@@ -3861,6 +3998,22 @@ svg.usmap.zoomed{ overflow:hidden; }
 
   if (els.tourPrevBtn) els.tourPrevBtn.addEventListener('click', function(){ goToAutoTourSlide(-1); });
   if (els.tourNextBtn) els.tourNextBtn.addEventListener('click', function(){ goToAutoTourSlide(1); });
+  // 早送り⏩・早戻し⏪（2026-12-11）：テーマのまとまり（グループ）の先頭へ飛ぶ。
+  // 海・湖／地形・国境／時間帯／名前・人・スポーツ・世界遺産／独立13州／広さ・人口・川／4色／
+  // 州の成り立ち（最初の13州・1791〜1821年・1836〜1867年・1876〜1959年）
+  function tourGroupStarts(){
+    var base = AUTO_TOUR_CATEGORIES.length - STATEHOOD.length;
+    return [0, 5, 15, 21, 27, 32, base - 3, base, base + 13, base + 24, base + 37];
+  }
+  function jumpTourGroup(dir){
+    var len = AUTO_TOUR_CATEGORIES.length, cur = autoTourIdx % len, gs = tourGroupStarts(), g = 0;
+    for (var i = 0; i < gs.length; i++){ if (gs[i] <= cur) g = i; }
+    var target = gs[((g + dir) % gs.length + gs.length) % gs.length];
+    goToAutoTourSlide(target - cur);
+  }
+  var tgp = document.getElementById('tourGroupPrevBtn'), tgn = document.getElementById('tourGroupNextBtn');
+  if (tgp) tgp.addEventListener('click', function(){ jumpTourGroup(-1); });
+  if (tgn) tgn.addEventListener('click', function(){ jumpTourGroup(1); });
   if (els.tourPlayPauseBtn) els.tourPlayPauseBtn.addEventListener('click', toggleAutoTourPlayPause);
   // 自動解説の目次：見たいテーマへ直接ジャンプ
   (function(){
