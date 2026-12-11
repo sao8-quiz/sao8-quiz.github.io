@@ -2263,7 +2263,9 @@ svg.usmap.zoomed{ overflow:hidden; }
     AK:'買った当時は「スワードの愚行」と呼ばれましたが、のちに金や石油が見つかりました。',
     HI:'1959年の住民投票では、9割以上の人が州になることに賛成しました。'
   };
-  AUTO_TOUR_CATEGORIES = AUTO_TOUR_CATEGORIES.concat(STATEHOOD.map(function(s, i){
+  // 体験版は「州の成り立ち」を1枚の予告だけにする（2026-12-11 購入版限定）
+  AUTO_TOUR_CATEGORIES = AUTO_TOUR_CATEGORIES.concat(TRIAL_BUILD ? [{ title: '🔒 州の成り立ち 50州（購入版）', abbrs: STATEHOOD.map(function(s){ return s[0]; }), statehoodTeaser: true,
+    note: '購入版では、州になった順に50州を1州ずつ解説します（1787年のデラウェア〜1959年のハワイ）。進むごとに地図が色づき、州旗のピンが1本ずつ増えていきます。' }] : STATEHOOD.map(function(s, i){
     return { title: '🏛️ 州の成り立ち '+(i+1)+'番目：'+DATA[s[0]].nameJa+'州', abbrs: [s[0]], statehood: i+1, date: s[1], note: s[2].replace('州旗：', (STATEHOOD_MORE[s[0]] || '') + '州旗：') };
   }));
   var autoTourActive = false;
@@ -3794,7 +3796,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     els.tourProgressTrack.innerHTML = '';
     tourSegmentFills = AUTO_TOUR_CATEGORIES.map(function(cat){
       var seg = document.createElement('div');
-      seg.className = 'tour-segment' + (cat.statehood ? ' sh' : '');
+      seg.className = 'tour-segment' + ((cat.statehood || cat.statehoodTeaser) ? ' sh' : '');
       var fill = document.createElement('div');
       fill.className = 'tour-segment-fill';
       seg.appendChild(fill);
@@ -4002,8 +4004,8 @@ svg.usmap.zoomed{ overflow:hidden; }
   // 海・湖／地形・国境／時間帯／名前・人・スポーツ・世界遺産／独立13州／広さ・人口・川／4色／
   // 州の成り立ち（最初の13州・1791〜1821年・1836〜1867年・1876〜1959年）
   function tourGroupStarts(){
-    var base = AUTO_TOUR_CATEGORIES.length - STATEHOOD.length;
-    return [0, 5, 15, 21, 27, 32, base - 3, base, base + 13, base + 24, base + 37];
+    var base = AUTO_TOUR_CATEGORIES.length - (TRIAL_BUILD ? 1 : STATEHOOD.length);
+    return TRIAL_BUILD ? [0, 5, 15, 21, 27, 32, base - 3, base] : [0, 5, 15, 21, 27, 32, base - 3, base, base + 13, base + 24, base + 37];
   }
   function jumpTourGroup(dir){
     var len = AUTO_TOUR_CATEGORIES.length, cur = autoTourIdx % len, gs = tourGroupStarts(), g = 0;
