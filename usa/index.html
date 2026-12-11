@@ -1214,6 +1214,10 @@ svg.usmap.zoomed{ overflow:hidden; }
 .mastery-map path.mk-2{ fill:#e6c65a; }
 .mastery-map path.mk-1{ fill:var(--map-wrong); }
 .mastery-map path.sel{ stroke:var(--ink); stroke-width:2.6; }
+.mastery-map .mk-labels{ pointer-events:none; }
+.mastery-map .mk-labels text{ font-family:system-ui,-apple-system,sans-serif; font-size:24px; font-weight:800; fill:#1a1a1a; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:#fffaf2; stroke-width:4.5px; stroke-linejoin:round; }
+.mastery-map .mk-labels text.callout{ text-anchor:start; font-size:22px; }
+.mastery-map .mk-labels line{ stroke:#8a8275; stroke-width:1.4; }
 .mastery-legend{ display:flex; justify-content:center; gap:12px; font-size:0.74rem; font-weight:700; color:var(--ink-dim); margin:4px 0 8px; }
 .mastery-legend span{ display:inline-flex; align-items:center; gap:4px; }
 .mastery-legend i{ width:12px; height:12px; border-radius:3px; border:1px solid var(--line); background:var(--map-fill); display:inline-block; }
@@ -3749,11 +3753,21 @@ svg.usmap.zoomed{ overflow:hidden; }
           var m = mastery[ab] || [0,0];
           var prev = svg.querySelector('.sel'); if (prev) prev.classList.remove('sel');
           p.classList.add('sel'); svg.appendChild(p);
+          var lg2 = svg.querySelector('.mk-labels'); if (lg2) svg.appendChild(lg2); // 略号は選んだ州より手前に
           var lv2 = masteryLevel(ab);
           det.textContent = DATA[ab].nameJa+'（'+ab+'）：'+(lv2 === 0 ? 'まだ答えていません' : '正解 '+(m[0]||0)+'回・まちがい '+(m[1]||0)+'回（'+['','苦手','練習中','習得'][lv2]+'）');
         });
         svg.appendChild(p);
       });
+      // 州の略号（イニシャル）を地図に重ねる。小さい州は本体の地図と同じ引き出し線つき（2026-12-11）
+      var lg = document.createElementNS(SVG_NS, 'g'); lg.setAttribute('class', 'mk-labels');
+      abbrs.forEach(function(ab){
+        var ldr = document.getElementById('ldr-'+ab), lbl = document.getElementById('lbl-'+ab);
+        if (ldr){ var l = document.createElementNS(SVG_NS, 'line'); ['x1','y1','x2','y2'].forEach(function(k){ l.setAttribute(k, ldr.getAttribute(k)); }); lg.appendChild(l); }
+        if (lbl){ var t = document.createElementNS(SVG_NS, 'text'); t.setAttribute('x', lbl.getAttribute('x')); t.setAttribute('y', lbl.getAttribute('y')); if (lbl.classList.contains('callout')) t.setAttribute('class', 'callout'); t.textContent = ab; lg.appendChild(t); }
+      });
+      svg.appendChild(lg);
+      svg.setAttribute('viewBox', '0 0 990 600');
       sum.textContent = '習得 '+n[3]+' / '+abbrs.length+'州（練習中 '+n[2]+'・苦手 '+n[1]+'・まだ '+n[0]+'）';
       det.textContent = '州をタップすると、正解とまちがいの回数が出ます。';
     }
