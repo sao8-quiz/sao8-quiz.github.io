@@ -1214,6 +1214,9 @@ svg.usmap.zoomed{ overflow:hidden; }
 .mastery-map path.mk-2{ fill:#e6c65a; }
 .mastery-map path.mk-1{ fill:var(--map-wrong); }
 .mastery-map path.sel{ stroke:var(--ink); stroke-width:2.6; }
+/* 習得マップは画面の真ん中に出す（2026-12-11。豆知識図鑑は下からのまま） */
+#masteryOverlay{ align-items:center; padding:12px; }
+#masteryOverlay .ency-panel{ border-radius:16px; max-height:calc(100dvh - 24px); }
 .mastery-map .mk-labels{ pointer-events:none; }
 .mastery-map .mk-labels text{ font-family:system-ui,-apple-system,sans-serif; font-size:24px; font-weight:800; fill:#1a1a1a; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:#fffaf2; stroke-width:4.5px; stroke-linejoin:round; }
 .mastery-map .mk-labels text.callout{ text-anchor:start; font-size:22px; }
