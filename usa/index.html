@@ -3957,6 +3957,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     clearNeighborMarks();
     autoTourActive = true;
     autoTourIdx = 0;
+    // 逆引きのルール札（Lv.◯）が出たまま自動解説に入ったら消す
+    clearTimeout(levelRuleTimer); var lrBox = document.getElementById('levelRule'); if (lrBox) lrBox.classList.remove('show');
     autoTourPaused = false;
     hideMapTooltip();
     hideCapitalMarker();
