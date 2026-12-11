@@ -1195,6 +1195,8 @@ svg.usmap.zoomed{ overflow:hidden; }
 /* 自動解説（州の成り立ち）の州旗は0.9倍 */
 .flag-badge.in-tour{ width:clamp(59px, 16.2%, 108px); }
 .flag-badge.in-tour img{ max-height:81px; }
+.tour-year{ position:absolute; right:12px; bottom:6px; z-index:5; pointer-events:none; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; font-weight:600; font-size:clamp(26px, 6.6vw, 54px); line-height:1; color:var(--accent); paint-order:stroke; -webkit-text-stroke:5px var(--surface); letter-spacing:-0.02em; }
+.tour-year[hidden]{ display:none; }
 /* ボタンの連打などで画面が選択されると、州旗や地図が青く塗られて見えるのを防ぐ */
 .map-card, .tour-controls, .mode-toggle, .header{ -webkit-user-select:none; user-select:none; }
 /* 上のアイコンが6つになったので、幅の狭いスマホではタイトルが切れないよう少し詰める */
@@ -3853,12 +3855,30 @@ svg.usmap.zoomed{ overflow:hidden; }
     }, ms);
   }
 
+  // 州の成り立ち：地図の右下に年を大きく出し、前の州の年からカウントアップする（2026-12-11）
+  var tourYearCur = null, tourYearRaf = 0;
+  function setTourYear(y){
+    var el = document.getElementById('tourYear');
+    if (!el){ el = document.createElement('div'); el.id = 'tourYear'; el.className = 'tour-year'; el.hidden = true; var mc = document.querySelector('.map-card'); if (!mc) return; mc.appendChild(el); }
+    cancelAnimationFrame(tourYearRaf);
+    if (y == null){ el.hidden = true; tourYearCur = null; return; }
+    var from = (tourYearCur == null) ? 1776 : tourYearCur; // 最初は独立宣言の1776年から
+    el.hidden = false;
+    var t0 = performance.now(), dur = Math.min(1500, 450 + Math.abs(y - from) * 25);
+    (function step(now){
+      var k = Math.min(1, (now - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+      tourYearCur = Math.round(from + (y - from) * k);
+      el.textContent = tourYearCur + '年';
+      if (k < 1) tourYearRaf = requestAnimationFrame(step);
+    })(t0);
+  }
   function renderAutoTourSlide(){
     var cat = AUTO_TOUR_CATEGORIES[autoTourIdx % AUTO_TOUR_CATEGORIES.length];
     var all = els.svg.querySelectorAll('.state');
     all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3','done-correct','active'); });
     els.svg.querySelectorAll('.state-label, .leader-line').forEach(function(l){ l.classList.remove('show'); });
     clearFlagPins(); hideFlagBadge();
+    if (!cat.statehood) setTourYear(null);
     var tourLegend = document.getElementById('tourLegend');
     if (tourLegend) tourLegend.hidden = !cat.showNeighbors;
     syncTourGeoLabels(cat);
@@ -3873,6 +3893,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       });
       showStateLabel(cat.abbrs[0]);
       showFlagBadge(cat.abbrs[0]);
+      setTourYear(parseInt(cat.date, 10));
       var fbT = document.getElementById('flagBadge'); if (fbT) fbT.classList.add('in-tour');
       els.mapInstruction.textContent = '';
     } else if (cat.fourColor){
@@ -3993,6 +4014,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     if (tourLegend) tourLegend.hidden = true;
     clearFlagPins(); hideFlagBadge();
     all.forEach(function(p){ p.classList.remove('done-correct','active'); });
+    setTourYear(null);
     syncTourGeoLabels(null);
     els.hintBtn.hidden = false;
     els.feedback.classList.remove('show','is-tour');
