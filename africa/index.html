@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
@@ -563,7 +564,11 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 
 <div class="overlay" id="trialLockOverlay">
   <div class="overlay-card">
-    <p>🔒 この機能は購入版でお楽しみいただけます<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">（スマホ・PCでそのまま使える単体ファイル、オフラインでも遊べます）</span></p>
+    <p>🔒 この機能は購入版でお楽しみいただけます<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">（購入後に届くコードを入れると、このページのまま全部遊べます）</span></p>
+    <div style="margin:10px 0 4px;font-size:0.85rem;">購入済みの方はコードを入力</div>
+    <div style="display:flex;gap:6px;justify-content:center;"><input id="unlockInput" type="text" autocomplete="off" inputmode="numeric" maxlength="7" placeholder="6桁の数字" style="width:60%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;"><button id="unlockBtn" type="button" style="font-size:15px;padding:6px 12px;border-radius:8px;border:0;background:#2E6BC6;color:#fff;">解除</button></div>
+    <div id="unlockMsg" role="status" style="min-height:1.2em;font-size:0.8rem;color:#c0392b;margin-bottom:6px;"></div>
+
     <div class="overlay-actions">
       <button class="overlay-btn" id="trialLockClose">とじる</button>
       <a class="overlay-btn danger" id="trialLockBuy" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">購入版を見る</a>
@@ -593,7 +598,25 @@ var JAPAN_OVERLAY_DATA = {"d":"M386.8,443.1L386.4,443.5L385.6,443.3L385.2,442.7L
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
 var TRIAL_BUILD = true;
-var BOOTH_URL = "";
+var UNLOCK_KEY = "sao8_africa_unlock", UNLOCK_HASH = "13bbe0ee77bdb049ebe5aa5e919754122c124e087dda4e9e1be85e8068d48b88";
+try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+function tryUnlock(code, msgEl){
+  code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
+  if (!code) return;
+  if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
+  crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
+    var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+    if (hh === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, hh); } catch(e) {} location.reload(); }
+    else if (msgEl) msgEl.textContent = "コードが違います。もう一度お確かめください";
+  });
+}
+try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionStorage.removeItem("sao8_pending_code"); if (TRIAL_BUILD) tryUnlock(pc, null); } } catch(e) {}
+(function(){ function bind(){ var ub = document.getElementById("unlockBtn"), ui = document.getElementById("unlockInput"), um = document.getElementById("unlockMsg");
+  if (ub) ub.addEventListener("click", function(e){ e.stopPropagation(); tryUnlock(ui.value, um); });
+  if (ui) ui.addEventListener("keydown", function(e){ if (e.key === "Enter") tryUnlock(ui.value, um); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
+
+var BOOTH_URL = "https://sao8.booth.pm/items/9134980";
 var LOCKED_MODES = ["alpha","weak","reverseBlock","reverseMid","reverse"];
 function isLockedMode(mode){ return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1; }
 function openTrialLock(){
