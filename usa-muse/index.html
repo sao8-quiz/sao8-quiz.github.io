@@ -82,7 +82,7 @@
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style></head>
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style></head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
@@ -1294,14 +1294,16 @@ svg.usmap.zoomed{ overflow:hidden; }
 .mastery-note{ margin-top:8px; font-size:0.7rem; line-height:1.5; color:var(--ink-dim); }
 /* 逆引き各レベルの開始時に、そのレベルのルールを少しだけ表示する */
 .level-rule{
-  /* 2026-11-26 地図の邪魔にならないよう右下の角に小さく出す */
-  position:absolute; right:6px; bottom:6px; z-index:6; transform:translateY(6px);
-  max-width:70%; padding:5px 10px; border-radius:10px; text-align:left; pointer-events:none;
+  /* 2026-12-16 ミューちゃんや地図に重ならないよう、地図枠のすぐ下の中央に出す */
+  position:absolute; left:50%; top:calc(100% + 8px); z-index:6; transform:translate(-50%,6px);
+  width:max-content; max-width:96%; padding:5px 10px; border-radius:10px; text-align:left; pointer-events:none;
   background:color-mix(in srgb, var(--surface) 94%, transparent); border:1.5px solid var(--choice-border);
   box-shadow:0 2px 8px rgba(0,0,0,.18); color:var(--ink);
   opacity:0; transition:opacity .35s ease, transform .35s ease;
 }
-.level-rule.show{ opacity:1; transform:none; }
+.level-rule.show{ opacity:1; transform:translate(-50%,0); }
+/* 答えの解説や完了画面が下に出ているときは隠す */
+.wrap:has(#feedback.show, .complete-card.show) .level-rule{ display:none; }
 .level-rule .lr-title{ font-size:0.8rem; font-weight:800; color:var(--hard-accent); margin-bottom:1px; }
 .level-rule .lr-line{ font-size:0.7rem; font-weight:700; line-height:1.4; white-space:nowrap; }
 /* 州旗当てモード（ヨーロッパ版の国旗当てから移植）：地図を薄くして州旗を大きく表示 */
@@ -1620,12 +1622,12 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <text id="giftNote" x="947" y="307" text-anchor="end" font-size="24" font-weight="bold" fill="#164576" stroke="white" paint-order="stroke" stroke-width="5"></text></svg><div class="map-flash" id="mapFlash"></div>
       <div class="flag-question" id="flagQuestion"></div>
-      <div class="level-rule" id="levelRule" aria-live="polite"></div>
       <button class="sound-toggle zoom-toggle" id="zoomToggle" type="button" aria-label="北東部の州を拡大表示">🔍</button>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>対象</span><span><i class="lg-n"></i>隣の州</span></div>
     </div>
     <div class="map-verdict" id="mapVerdict" hidden></div>
     <div class="map-instruction" id="mapInstruction"></div>
+      <div class="level-rule" id="levelRule" aria-live="polite"></div>
     <div class="flag-badge" id="flagBadge" hidden><img id="flagBadgeImg" alt=""></div>
   </div>
 
@@ -4082,6 +4084,11 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     hideFlagBadge();
     clearTransientClasses();
     els.completeCard.classList.add('show');
+    // 完了済みのモードへ切り替えたとき、前のモードの数字・問題文が残らないようにする
+    setStats();
+    els.mapPrompt.textContent = '';
+    if (els.mapInstruction) els.mapInstruction.textContent = '';
+    els.hintBtn.hidden = true;
     var total = game.total || 50;
     // Weak mode's game.correct counts every correct TAP, including repeats
     // of the same state (see buildQueue/weakProgress) - the score shown
