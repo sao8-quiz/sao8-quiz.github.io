@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
@@ -350,7 +351,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 }
 .confirm-text{ font-size:0.92rem; font-weight:700; color:var(--ink); line-height:1.5; margin-bottom:16px; }
 .confirm-actions{ display:flex; gap:8px; }
-.confirm-actions button{ flex:1; font-weight:700; font-size:0.86rem; border-radius:999px; padding:9px 10px; cursor:pointer; }
+.confirm-actions button,.confirm-actions a{ flex:1; font-weight:700; font-size:0.86rem; border-radius:999px; padding:9px 10px; cursor:pointer; }
 .confirm-yes{ background:var(--accent); color:var(--accent-ink); border:none; }
 .confirm-no{ background:var(--choice-bg); color:var(--ink-dim); border:1px solid var(--choice-border); }
 
@@ -495,12 +496,12 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 /* ---- ヨーロッパ版から移した県旗まわり ---- */
 .region-select option{ color:var(--ink); background:var(--surface); }
 .flag-badge{
-  position:absolute; top:14px; left:6px; z-index:4; line-height:1;
+  position:absolute; top:6px; right:clamp(80px,19%,145px); width:clamp(66px,18%,120px); z-index:4; line-height:1;
   background:var(--surface); border:1px solid var(--line); border-radius:9px;
   padding:3px 5px; box-shadow:0 1px 4px color-mix(in srgb, var(--ink) 12%, transparent);
   opacity:0; transform:scale(0.8); transition:opacity .18s ease, transform .18s ease; pointer-events:none;
 }
-.flag-badge img{ display:block; height:40px; width:auto; border-radius:3px; }
+.flag-badge img{ display:block; width:100%; height:auto; max-height:90px; object-fit:contain; border-radius:3px; }
 .flag-badge.show{ opacity:1; transform:scale(1); }
 .flag-question{ position:absolute; inset:0; z-index:3; display:none; align-items:center; justify-content:center; pointer-events:none;
   background:color-mix(in srgb, var(--surface) 80%, transparent); border-radius:10px; }
@@ -515,13 +516,33 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .mode-toggle .mode-btn[data-mode="flag"]{ flex:0.7; }
 .mode-toggle .mode-btn[data-mode="silhouette"]{ flex:1.3; }
 @media (max-width:380px){ .mode-toggle .mode-row:first-child .mode-btn{ font-size:0.64rem; letter-spacing:-0.05em; padding-left:1px; padding-right:1px; } }
+
+/* ---- 習得マップ（全米版Ver2.0から） ---- */
+.mastery-body{ overflow-y:auto; padding:0 14px calc(14px + env(safe-area-inset-bottom,0px)); flex:1; min-height:0; }
+.mastery-map{ display:block; width:100%; max-height:52vh; height:auto; }
+.mastery-map path{ fill:var(--map-fill); stroke:var(--surface); stroke-width:1.5; cursor:pointer; }
+.mastery-map path.m-ok{ fill:#4fae78; }
+.mastery-map path.m-mid{ fill:#e6c65a; }
+.mastery-map path.m-weak{ fill:#d9654f; }
+.mastery-map path.m-sel{ stroke:var(--ink); stroke-width:4; }
+.mastery-legend{ display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:center; font-size:0.76rem; font-weight:700; color:var(--ink-dim); margin-top:4px; }
+.mastery-legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line); }
+.mastery-legend .l-ok{ background:#4fae78; } .mastery-legend .l-mid{ background:#e6c65a; } .mastery-legend .l-weak{ background:#d9654f; } .mastery-legend .l-none{ background:var(--map-fill); }
+.mastery-detail{ margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--surface-2); font-size:0.92rem; font-weight:700; text-align:center; color:var(--ink); }
+.mastery-note{ margin-top:6px; font-size:0.68rem; color:var(--ink-dim); text-align:center; line-height:1.4; }
+@media (max-width:380px){
+  .header-controls{ gap:3px; }
+  .header-controls .icon-btn{ width:20px; height:20px; font-size:0.66rem; }
+  .title-main{ font-size:0.78rem; }
+  .stats{ gap:5px; }
+}
 </style>
 <style>.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver1.9</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver2.0</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -530,6 +551,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     <div class="header-controls">
       <button class="icon-btn" id="soundToggle" type="button" aria-label="効果音のオン・オフ">🔊</button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="表示モード切り替え">🌓</button>
+      <button class="icon-btn" id="masteryBtn" type="button" aria-label="習得マップを開く">📊</button>
       <button class="icon-btn" id="encyBtn" type="button" aria-label="豆知識図鑑を開く">📖</button>
       <button class="icon-btn" id="restartIconBtn" type="button" aria-label="現在のモードをやり直す">🔄</button>
       <button class="icon-btn" id="clearAllBtn" type="button" aria-label="全データ消去">🗑️</button>
@@ -647,7 +669,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 
 <div class="confirm-overlay" id="clearAllConfirmOverlay">
   <div class="confirm-panel">
-    <div class="confirm-text">⚠️ すべてのモードの進捗（どこまで進んだか）を<br>リセットして最初からやり直しますか？<br>（苦手県・苦手県庁・豆知識図鑑の記録は消えません）</div>
+    <div class="confirm-text">⚠️ すべてのモードの進捗（どこまで進んだか）を<br>リセットして最初からやり直しますか？<br>（苦手県・苦手県庁・豆知識図鑑・習得マップの記録は消えません）</div>
     <div class="confirm-actions">
       <button class="confirm-no" id="clearAllConfirmNo" type="button">キャンセル</button>
       <button class="confirm-yes" id="clearAllConfirmYes" type="button">はい、全消去する</button>
@@ -657,7 +679,11 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 
 <div class="confirm-overlay" id="trialLockOverlay">
   <div class="confirm-panel">
-    <div class="confirm-text">🔒 この機能は購入版でお楽しみいただけます<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">（スマホ・PCでそのまま使える単体ファイル、オフラインでも遊べます）</span></div>
+    <div class="confirm-text">🔒 この機能は購入版でお楽しみいただけます<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">（購入後に届くコードを入れると、このページのまま全部遊べます）</span></div>
+    <div style="margin:10px 0 4px;font-size:0.85rem;">購入済みの方はコードを入力</div>
+    <div style="display:flex;gap:6px;justify-content:center;"><input id="unlockInput" type="text" autocomplete="off" inputmode="numeric" maxlength="7" placeholder="6桁の数字" style="width:60%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;"><button id="unlockBtn" type="button" style="font-size:15px;padding:6px 12px;border-radius:8px;border:0;background:#2E6BC6;color:#fff;">解除</button></div>
+    <div id="unlockMsg" role="status" style="min-height:1.2em;font-size:0.8rem;color:#c0392b;margin-bottom:6px;"></div>
+
     <div class="confirm-actions">
       <button class="confirm-no" id="trialLockClose" type="button">とじる</button>
       <a class="confirm-yes" id="trialLockBuy" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">購入版を見る</a>
@@ -672,6 +698,22 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       <button class="icon-btn" id="tourIndexClose" type="button" aria-label="閉じる">✕</button>
     </div>
     <div class="tour-index-list" id="tourIndexList"></div>
+  </div>
+</div>
+
+<div class="ency-overlay" id="masteryOverlay">
+  <div class="ency-panel">
+    <div class="ency-header">
+      <div class="ency-title">📊 習得マップ</div>
+      <button class="icon-btn" id="masteryClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="ency-summary" id="masterySummary"></div>
+    <div class="mastery-body">
+      <svg class="mastery-map" id="masteryMap" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="mastery-legend"><span><i class="l-ok"></i>習得</span><span><i class="l-mid"></i>練習中</span><span><i class="l-weak"></i>苦手</span><span><i class="l-none"></i>まだ</span></div>
+      <div class="mastery-detail" id="masteryDetail">都道府県をタップすると記録が見られます</div>
+      <div class="mastery-note">県名・場所のクイズ（県庁クイズと50音順をのぞく）の正解・まちがいを記録します。<br>習得＝正解2回以上で正解率8割以上</div>
+    </div>
   </div>
 </div>
 
@@ -3064,6 +3106,24 @@ var TRIVIA_DATA = {
   // 2種類のHTMLを生成する。true: クイズ（ランダム/地域順/シルエット）のみ無料で、
   // 県庁・学習・逆引き・豆知識図鑑はロックして購入版へ誘導する。
   var TRIAL_BUILD = true;
+var UNLOCK_KEY = "sao8_japan_unlock", UNLOCK_HASH = "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a";
+try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+function tryUnlock(code, msgEl){
+  code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
+  if (!code) return;
+  if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
+  crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
+    var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+    if (hh === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, hh); } catch(e) {} location.reload(); }
+    else if (msgEl) msgEl.textContent = "コードが違います。もう一度お確かめください";
+  });
+}
+try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionStorage.removeItem("sao8_pending_code"); if (TRIAL_BUILD) tryUnlock(pc, null); } } catch(e) {}
+(function(){ function bind(){ var ub = document.getElementById("unlockBtn"), ui = document.getElementById("unlockInput"), um = document.getElementById("unlockMsg");
+  if (ub) ub.addEventListener("click", function(e){ e.stopPropagation(); tryUnlock(ui.value, um); });
+  if (ui) ui.addEventListener("keydown", function(e){ if (e.key === "Enter") tryUnlock(ui.value, um); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
+
   var BOOTH_URL = "https://sao8.booth.pm/items/9101123";
   var LOCKED_MODES = [
     "capitalRandom", "capitalKana", "capitalWeak", "capitalReverse",
@@ -3996,6 +4056,8 @@ var TRIVIA_DATA = {
       }
     }
 
+    if (trackWeak && !isCapModeNow && (isCorrect || countThisMiss)) recordMastery(currentCode, isCorrect);
+
     if (btnEl) {
       if (isCorrect) {
         btnEl.classList.add("correct", "celebrate");
@@ -4399,20 +4461,70 @@ var TRIVIA_DATA = {
   }
   function hideVerdict() { if (els.mapVerdict) els.mapVerdict.hidden = true; }
 
-  // ---------- Ver1.7：自動解説で、対象が1〜10都道府県のときは名前を地図に表示 ----------
+  // ---------- 習得マップ（jpq_mastery_v1 = {県コード:[正解数, まちがい数]}） ----------
+  function loadMastery() {
+    try { var m = JSON.parse(localStorage.getItem("jpq_mastery_v1") || "{}"); return (m && typeof m === "object") ? m : {}; } catch (e) { return {}; }
+  }
+  var mastery = loadMastery();
+  function saveMastery() {
+    try { localStorage.setItem("jpq_mastery_v1", JSON.stringify(mastery)); } catch (e) {}
+  }
+  function recordMastery(code, ok) {
+    var r = mastery[code]; if (!r || r.length !== 2) r = [0, 0];
+    r[ok ? 0 : 1]++; mastery[code] = r; saveMastery();
+  }
+  function masteryLevel(code) {
+    var r = mastery[code] || [0, 0], c = r[0] || 0, w = r[1] || 0;
+    if (weakness[code] > 0) return "weak";
+    if (c + w === 0) return "none";
+    if (c >= 2 && c / (c + w) >= 0.8) return "ok";
+    if (c > 0) return "mid";
+    return "weak";
+  }
+  var MASTERY_LABEL = { ok: "習得", mid: "練習中", weak: "苦手", none: "まだ" };
+  function renderMastery() {
+    var svg = document.getElementById("masteryMap"); if (!svg) return;
+    var vb = els.svg && els.svg.getAttribute("viewBox"); if (vb) svg.setAttribute("viewBox", vb);
+    svg.innerHTML = "";
+    var tally = { ok: 0, mid: 0, weak: 0, none: 0 };
+    var detail = document.getElementById("masteryDetail");
+    if (detail) detail.textContent = "都道府県をタップすると記録が見られます";
+    codes.forEach(function (c) {
+      var src = document.getElementById("pref-" + c); if (!src) return;
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", src.getAttribute("d"));
+      var tf = src.getAttribute("transform"); if (tf) p.setAttribute("transform", tf);
+      var lv = masteryLevel(c); tally[lv]++;
+      if (lv !== "none") p.setAttribute("class", "m-" + lv);
+      p.addEventListener("click", function () {
+        Array.prototype.forEach.call(svg.querySelectorAll(".m-sel"), function (o) { o.classList.remove("m-sel"); });
+        p.classList.add("m-sel"); svg.appendChild(p);
+        var r = mastery[c] || [0, 0];
+        if (detail) detail.textContent = fullName(c) + "：正解" + (r[0] || 0) + "回・まちがい" + (r[1] || 0) + "回（" + MASTERY_LABEL[lv] + "）";
+      });
+      svg.appendChild(p);
+    });
+    var sum = document.getElementById("masterySummary");
+    if (sum) sum.textContent = "習得 " + tally.ok + " / " + codes.length + "都道府県（練習中 " + tally.mid + "・苦手 " + tally.weak + "・まだ " + tally.none + "）";
+  }
+
+  // ---------- 自動解説：対象の都道府県すべてに名前を地図に表示（多いときは文字を小さく） ----------
   function clearTourLabels() {
     var old = document.getElementById("tourPrefLabels");
     if (old && old.parentNode) old.parentNode.removeChild(old);
   }
   function showTourLabels(cat) {
     clearTourLabels();
-    if (!cat || cat.fourColor || !cat.codes || cat.codes.length < 1 || cat.codes.length > 10) return;
-    var list = cat._labelCodes || cat.codes;
-    if (list.length > 10) list = cat.codes; // 隣が多すぎるときは対象の名前だけ
+    if (!cat) return;
+    var targets = cat.fourColor ? codes : cat.codes;
+    if (!targets || targets.length < 1) return;
+    var list = cat.fourColor ? targets : (cat._labelCodes || targets);
+    if (list.length > 16 && list.length > targets.length) list = targets; // 隣が多すぎるときは対象の名前だけ
+    var many = list.length > 10;
     var g = document.createElementNS(SVG_NS, "g");
     g.setAttribute("id", "tourPrefLabels");
     els.svg.appendChild(g);
-    var FS = 28, PADX = 5;
+    var FS = list.length <= 10 ? 28 : (list.length <= 16 ? 24 : (list.length <= 28 ? 21 : 19)), PADX = many ? 2 : 5;
     var placed = [];
     Array.prototype.forEach.call(document.querySelectorAll("#geoLabels .geo-label.on"), function (t) {
       var b = t.getBBox(); placed.push([b.x, b.y, b.x + b.width, b.y + b.height]);
@@ -4430,12 +4542,13 @@ var TRIVIA_DATA = {
       var bb = shapes[c], d = DATA[c];
       var t = document.createElementNS(SVG_NS, "text");
       t.setAttribute("class", "tour-pref-label");
-      t.textContent = d.name;
+      if (many) { t.style.fontSize = FS + "px"; t.style.strokeWidth = "5px"; }
+      t.textContent = list.length > 16 ? PREF_DATA[c].name : d.name;
       g.appendChild(t);
       var w = t.getComputedTextLength() + PADX * 2, h = FS * 1.15;
       var cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
       var cands = [];
-      if (bb.width > w * 1.1 && bb.height > h * 1.5) cands.push([d.cx, d.cy + FS * 0.35]); // 大きい県は中に
+      if (many || (bb.width > w * 1.1 && bb.height > h * 1.5)) cands.push([d.cx, d.cy + FS * 0.35]); // 大きい県は中に（多いときはまず中に）
       cands.push([cx, bb.y - FS * 0.3]);
       cands.push([bb.x + bb.width + w / 2, cy + FS * 0.35]);
       cands.push([bb.x - w / 2, cy + FS * 0.35]);
@@ -4830,6 +4943,17 @@ var TRIVIA_DATA = {
     els.clearAllBtn.addEventListener("click", openClearAllConfirm);
     els.clearAllConfirmNo.addEventListener("click", closeClearAllConfirm);
     els.clearAllConfirmYes.addEventListener("click", clearAllProgress);
+
+    var mBtn = document.getElementById("masteryBtn"), mOv = document.getElementById("masteryOverlay"), mClose = document.getElementById("masteryClose");
+    if (mBtn && mOv) {
+      if (TRIAL_BUILD) mBtn.classList.add("trial-locked");
+      mBtn.addEventListener("click", function () {
+        if (TRIAL_BUILD) { openTrialLock(); return; }
+        renderMastery(); mOv.classList.add("show");
+      });
+      if (mClose) mClose.addEventListener("click", function () { mOv.classList.remove("show"); });
+      mOv.addEventListener("click", function (e) { if (e.target === mOv) mOv.classList.remove("show"); });
+    }
 
     els.encyBtn.addEventListener("click", function () {
       if (TRIAL_BUILD) { openTrialLock(); return; }
