@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" translate="no">
 <head>
+<script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
@@ -956,7 +957,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   display:flex;
   gap:8px;
 }
-.restart-confirm-actions button{
+.restart-confirm-actions button,.restart-confirm-actions a{
   flex:1;
   font-family:'IBM Plex Sans JP','IBM Plex Sans',sans-serif;
   font-weight:600;
@@ -1596,7 +1597,11 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <div class="restart-confirm-overlay" id="trialLockOverlay">
   <div class="restart-confirm-panel">
-    <div class="restart-confirm-text">🔒 This mode is available in the full version<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">(A single file that runs on phones and PCs — works offline, too.)</span></div>
+    <div class="restart-confirm-text">🔒 This mode is available in the full version<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">(Enter the code you get after buying to unlock everything on this page.)</span></div>
+    <div style="margin:10px 0 4px;font-size:0.85rem;">Already bought? Enter your unlock code</div>
+    <div style="display:flex;gap:6px;justify-content:center;"><input id="unlockInput" type="text" autocomplete="off" inputmode="numeric" maxlength="7" placeholder="6-digit code" style="width:60%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;"><button id="unlockBtn" type="button" style="font-size:15px;padding:6px 12px;border-radius:8px;border:0;background:#2E6BC6;color:#fff;">Unlock</button></div>
+    <div id="unlockMsg" role="status" style="min-height:1.2em;font-size:0.8rem;color:#c0392b;margin-bottom:6px;"></div>
+
     <div class="restart-confirm-actions">
       <button class="restart-confirm-no" id="trialLockClose" type="button">Close</button>
       <a class="restart-confirm-yes" id="trialLockBuy" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">Get the full version</a>
@@ -1608,6 +1613,24 @@ svg.usmap.zoomed{ overflow:hidden; }
 (function(){
   // ---------- 体験版/購入版ビルド分岐 ----------
   var TRIAL_BUILD = true;
+var UNLOCK_KEY = "sao8_usaen_unlock", UNLOCK_HASH = "25fc2b51b3103bef9177a35b81688ad64403e068b0f6e91dc48c42b1317c6409";
+try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+function tryUnlock(code, msgEl){
+  code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
+  if (!code) return;
+  if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "This browser cannot check the code"; return; }
+  crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
+    var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+    if (hh === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, hh); } catch(e) {} location.reload(); }
+    else if (msgEl) msgEl.textContent = "That code is not correct. Please check it again.";
+  });
+}
+try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionStorage.removeItem("sao8_pending_code"); if (TRIAL_BUILD) tryUnlock(pc, null); } } catch(e) {}
+(function(){ function bind(){ var ub = document.getElementById("unlockBtn"), ui = document.getElementById("unlockInput"), um = document.getElementById("unlockMsg");
+  if (ub) ub.addEventListener("click", function(e){ e.stopPropagation(); tryUnlock(ui.value, um); });
+  if (ui) ui.addEventListener("keydown", function(e){ if (e.key === "Enter") tryUnlock(ui.value, um); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
+
   var BOOTH_URL = "https://sao8.booth.pm/items/9258613";
   var LOCKED_MODES = ["alpha","kana","weak","reverseBlock","reverseMid","reverse"];
   function isLockedMode(mode){ return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1; }
