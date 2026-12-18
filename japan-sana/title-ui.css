@@ -1,0 +1,40 @@
+/* Japan Sana title only; keep the quiz styles untouched. */
+#sanaTitle[hidden],.wrap[data-sana-title-hidden],#sanaTitle [hidden]{display:none!important}
+#sanaTitle{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;height:100dvh;background:radial-gradient(ellipse at 55% 40%,#8e285c,#42102d 66%,#20091c);font-family:system-ui,sans-serif;color:#fff}
+.sana-splash{position:relative;isolation:isolate;width:min(100vw,56.28dvh);aspect-ratio:941/1672;max-height:100dvh;overflow:hidden;container-type:inline-size;box-shadow:0 0 32px #210819}
+.sana-splash-art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#sanaTitleLookback{z-index:1}
+#sanaTitleWink{position:absolute;pointer-events:none;left:77.895856%;top:36.004785%;width:7.120085%;height:4.066986%;z-index:2;opacity:0;mask-image:radial-gradient(ellipse at center,#000 45%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 78%)}
+#sanaTitleWink.is-winking{opacity:1}
+.sana-splash-menu{position:absolute;z-index:5;top:32.5%;bottom:28.2%;left:3.5%;right:45%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,.8dvh,8px)}
+.sana-plaque{position:relative;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;border:2px solid #e3b962;border-radius:9px 4px 9px 4px;background:linear-gradient(180deg,#762d52,#3c102d 55%,#571a3b);box-shadow:inset 0 0 0 2px #49132f,inset 0 0 13px #bf8a4f38,0 3px 8px #10021ac0;color:#fff0cd;text-shadow:0 2px 2px #321024;padding:5px 7px;text-align:center;font-family:inherit;line-height:1.12;-webkit-tap-highlight-color:transparent}
+.sana-plaque:before,.sana-plaque:after{content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(6px,1.9cqw,10px);color:#e9bd68;pointer-events:none}
+.sana-plaque:before{left:4px}.sana-plaque:after{right:4px}
+.sana-plaque span{font-weight:900;font-size:clamp(10px,5.35cqw,26px);line-height:1.12;pointer-events:none}
+.sana-plaque small{font-size:clamp(8px,3.5cqw,17px);font-weight:650;color:#f1d9e6;margin-top:5px;line-height:1.2;pointer-events:none}
+.sana-start{background:linear-gradient(#a26d2c,#702449 45%,#4a122e);border-color:#ffe496;animation:sanaStartGlow 1.85s ease-in-out infinite}
+.sana-reset{background:linear-gradient(#733b4c,#3e172d);border-color:#d8a579}
+.sana-reset span{font-size:clamp(10px,4.55cqw,23px)}
+.sana-plaque:active{filter:brightness(1.18)}.sana-plaque:focus-visible,.sana-series-trigger:focus-visible,.sana-paid-badge:focus-visible,.sana-title-voice:focus-visible{outline:3px solid #fff9cf;outline-offset:2px}
+@keyframes sanaStartGlow{0%,100%{box-shadow:inset 0 0 0 2px #642846,0 3px 8px #1c081eaa}50%{box-shadow:inset 0 0 0 2px #a66a35,0 0 13px #ffd875aa}}
+.sana-series-trigger{position:absolute;z-index:7;top:72.5%;height:6%;left:3.5%;right:45%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.35em;border:1.5px solid #d8b66e;border-radius:8px 4px 8px 4px;background:linear-gradient(180deg,#7b3756,#42152e 70%,#5f2241);color:#ffeab7;text-shadow:0 2px 2px #321024;box-shadow:inset 0 0 0 2px #4a1d36,0 3px 8px #10021aaa;font-family:inherit;font-size:clamp(10px,4.25cqw,25px);font-weight:800;cursor:pointer;touch-action:manipulation;list-style:none;user-select:none}
+.sana-series-trigger::-webkit-details-marker{display:none}.sana-series-caret{font-size:.8em;transition:transform .18s}
+#sanaSeries[open] .sana-series-caret{transform:rotate(90deg)}
+.sana-series-panel{position:absolute;z-index:9;left:3.5%;right:45%;top:61.5%;bottom:27.6%;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;padding:5px;background:#351129f7;border:1.5px solid #e1b568;border-radius:9px;box-shadow:0 5px 18px #18071faa}
+#sanaSeries:not([open]) .sana-series-panel{display:none}
+.sana-series-link{display:flex;align-items:center;gap:5px;color:#fff0cd;text-decoration:none;min-width:0;background:linear-gradient(#4f366d,#332144);padding:3px 5px;border:1px solid #d9b882;border-radius:6px}
+.sana-series-link:first-child{background:linear-gradient(#284975,#203754)}
+.sana-series-flag{font-size:clamp(11px,4.2cqw,23px)}.sana-series-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.sana-series-name strong{font-size:clamp(9px,3.1cqw,17px)}.sana-series-name small{font-size:clamp(7px,2.45cqw,14px);white-space:nowrap;color:#f0e6f8}
+.sana-paid-badge{position:absolute;z-index:3;right:-.8%;top:72.5%;width:22.5%;aspect-ratio:1;display:block;box-sizing:border-box;border:0;padding:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent url('title-badge.webp') center/contain no-repeat}
+.sana-paid-badge span{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91;font:900 clamp(8px,3.35cqw,22px)/1.15 system-ui,sans-serif}
+.sana-paid-badge.is-sparkling{animation:sanaBadgeShine .55s ease-out}
+@keyframes sanaBadgeShine{50%{filter:brightness(1.45) drop-shadow(0 0 9px #ffe8a2)}}
+.sana-title-voice{position:absolute;z-index:7;left:15%;width:28%;top:79%;height:4.6%;min-height:24px;border:1px solid #e0ba75;border-radius:6px;background:linear-gradient(#813a60,#44182f);color:#fff1ce;font:800 clamp(8px,3.05cqw,16px)/1.2 system-ui;padding:1px 2px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sana-title-voice[aria-pressed=true]{background:linear-gradient(#a56e2b,#6e2650);border-color:#fff1bc}
+#sanaTitleStatus{position:absolute;z-index:10;left:3.5%;right:45%;bottom:10%;padding:5px;text-align:center;border:1px solid #e0ba75;border-radius:6px;background:#381128ec;font-size:clamp(9px,3cqw,15px);margin:0}
+#sanaTitleBack{background:#b54767;color:#fff;border:1px solid #b54767;font-weight:800;padding:3px 5px;white-space:nowrap}
+@media(max-width:350px){.sana-plaque{padding:3px 6px}.sana-plaque small{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.sana-start,.sana-paid-badge.is-sparkling{animation:none}}
+#sanaTitleBack{flex:1;min-width:0;border-radius:999px;cursor:pointer;touch-action:manipulation;font-family:inherit;font-size:.74rem;line-height:1.2}
+@media(max-width:400px){#sanaTitleBack{font-size:.65rem}}
