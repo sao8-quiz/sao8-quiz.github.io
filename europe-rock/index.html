@@ -771,7 +771,7 @@ function playRockVoice(text){
  stopRockVoice();
  try{
   const u=new window.SpeechSynthesisUtterance(text);
-  u.lang='ja-JP';u.rate=1.11;u.pitch=1.48;u.volume=.75;
+  u.lang='ja-JP';u.rate=1.15;u.pitch=1.60;u.volume=.75;
   const voices=window.speechSynthesis.getVoices().filter(v=>/^ja(?:-|_)/i.test(v.lang));
   if(voices.length){
     // Prefer a Japanese feminine voice when the device provides one; fall back gracefully.
@@ -821,7 +821,7 @@ function toggleRockTitleCostume(){
 rockSecretCostume.addEventListener('click',toggleRockTitleCostume);
 rockPaidBadge.addEventListener('click',()=>{
  toggleRockTitleCostume();
- playRockVoice('ふふっ、ロックちゃんだよ！');
+ playRockVoice('ふふっ！ ロックちゃんだよっ！');
 });
 window.addEventListener('pageshow',updateRockTitlePurchase);
 window.addEventListener('storage',e=>{
