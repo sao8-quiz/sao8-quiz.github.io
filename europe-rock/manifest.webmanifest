@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "ロックちゃんと行く！ヨーロッパ地図クイズ",
+  "short_name": "欧州地図クイズ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6eafa",
+  "theme_color": "#7651a0",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
