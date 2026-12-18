@@ -814,10 +814,12 @@ function toggleRockTitleCostume(){
  // Badge sparkles on deliberate tap, still never overlapping an active wink.
  if(!rockWinkFrames.some(frame=>frame.classList.contains('is-winking')))playRockBadgeSparkle();
  if(!rockLookbackArt.hidden)setTimeout(()=>{if(!rockLookbackArt.hidden)playRandomRockWink();},1200);
- playRockVoice(rockTitlePose==='secret'?'あっ、見つかっちゃった！':rockTitlePose==='premium'?'ふふっ、びっくりした？':rockTitlePose==='lookback'?'どう？ このポーズも似合うかな？':'いつものロックちゃんだよ。');
 }
 rockSecretCostume.addEventListener('click',toggleRockTitleCostume);
-rockPaidBadge.addEventListener('click',toggleRockTitleCostume);
+rockPaidBadge.addEventListener('click',()=>{
+ toggleRockTitleCostume();
+ playRockVoice('ふふっ、ロックちゃんだよ！');
+});
 window.addEventListener('pageshow',updateRockTitlePurchase);
 window.addEventListener('storage',e=>{
  if(e.key===ROCK_TITLE_COSTUME_KEY){rockTitlePose=normalizeRockPose(e.newValue);rockTitlePoseSeen=e.newValue!==null;}
