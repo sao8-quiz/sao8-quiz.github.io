@@ -82,7 +82,7 @@
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-3"></head>
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-4"></head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
@@ -1383,11 +1383,12 @@ svg.usmap.zoomed{ overflow:hidden; }
       </nav>
     </details>
     <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="購入版限定イラストを切り替える" hidden><span class="muse-badge-label">購入版</span></button>
+    <button id="museTitleVoice" class="muse-title-voice" type="button" aria-label="タイトルボイスのオン・オフ" aria-pressed="false" hidden>🔇 ボイスOFF</button>
     <p id="museTitleStatus" role="status" hidden></p>
     <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">本当に良いですか？<br>すべての記録・設定がリセットされます。<br>購入版の解除状態は維持します。</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">キャンセル</button><button id="museTitleConfirmYes" type="button">リセット</button></div></div></div>
   </div>
 </section>
-<script src="title-ui.js?v=20261219-2"></script>
+<script src="title-ui.js?v=20261219-4"></script>
 
 <div class="wrap">
   <div class="header">
@@ -4820,7 +4821,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
-      var keys=['museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook'];
+      var keys=['museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_title_voice'];
       try{keys.forEach(function(k){localStorage.removeItem(k);});sessionStorage.setItem('museTitleSkipOnce','1');}catch(e){}
       location.reload();
     }});
