@@ -82,7 +82,7 @@
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style></head>
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-1"></head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
@@ -1366,6 +1366,29 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap">
 
+<section id="museTitle" aria-label="ミューちゃんと行く！全米50州地図クイズ" hidden>
+  <div class="muse-splash">
+    <img id="museTitleArt" class="muse-splash-art" src="title-lookback.webp" alt="ミューちゃんと行く！全米50州地図クイズ 通常衣装・見返り" width="941" height="1670">
+    <button id="musePoseTap" class="muse-pose-tap" type="button" aria-label="通常衣装のポーズを切り替える"></button>
+    <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
+      <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
+      <button type="button" id="museFresh" class="muse-plaque"><span>最初から</span><small>記録を残してやり直す</small></button>
+      <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
+    </nav>
+    <details id="museSeries">
+      <summary id="museSeriesToggle" class="muse-series-trigger">他シリーズ <span class="muse-series-caret" aria-hidden="true">▶</span></summary>
+      <nav class="muse-series-panel" aria-label="地図クイズの他シリーズ">
+        <a class="muse-series-link" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer" aria-label="ロックちゃんと行く！ヨーロッパ地図クイズ"><span class="muse-series-flag" aria-hidden="true">🇪🇺</span><span class="muse-series-name"><strong>ロックちゃん</strong><small>ヨーロッパ地図クイズ</small></span><img class="muse-series-avatar" src="series-europe-rock-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
+        <a class="muse-series-link muse-sana" href="https://sao8-quiz.github.io/japan-sana/" target="_blank" rel="noopener noreferrer" aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ"><span class="muse-series-flag" aria-hidden="true">🇯🇵</span><span class="muse-series-name"><strong>サナちゃん</strong><small>47都道府県地図クイズ</small></span><img class="muse-series-avatar" src="series-japan-sana-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
+      </nav>
+    </details>
+    <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="購入版限定イラストを切り替える" hidden><span class="muse-badge-ribbon one" aria-hidden="true"></span><span class="muse-badge-ribbon two" aria-hidden="true"></span><span class="muse-badge-medal"><i aria-hidden="true">★</i><b>購入版</b></span></button>
+    <p id="museTitleStatus" role="status" hidden></p>
+    <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">本当に良いですか？<br>すべての記録・設定がリセットされます。<br>購入版の解除状態は維持します。</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">キャンセル</button><button id="museTitleConfirmYes" type="button">リセット</button></div></div></div>
+  </div>
+</section>
+<script src="title-ui.js?v=20261219-1"></script>
+
 <div class="wrap">
   <div class="header">
     <div class="title">
@@ -1402,6 +1425,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button class="mode-btn study" type="button" data-mode="kana">50音順</button>
       <button class="mode-btn study weak-btn" type="button" data-mode="weak" id="weakModeBtn">苦手州</button>
       <button class="mode-btn study" type="button" data-mode="autoTour" id="autoTourBtn">🎬 自動解説</button>
+      <button id="museTitleBack" type="button">タイトル</button>
     </div>
     <div class="mode-row">
       <span class="mode-row-label hard-label">逆引きモード</span>
@@ -4786,6 +4810,20 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     window.claude.hot.ready(function(data){ start(data); });
   } else {
     start(window.claude && window.claude.hot ? window.claude.hot.data : null);
+  }
+  if(window.museTitleController){
+    document.getElementById('museTitleBack').addEventListener('click',function(){
+      if(autoTourActive){stopAutoTour();setModeButtons(game.mode);paintAnsweredStates();renderRound();showGeoLabels();}
+      window.museTitleController.show();
+    });
+    window.museTitleController.ready({paid:!TRIAL_BUILD,launch:function(mode){
+      if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
+    },fullReset:function(){
+      // Exact app-owned keys only. Keep entitlement and other site apps intact.
+      var keys=['museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook'];
+      try{keys.forEach(function(k){localStorage.removeItem(k);});sessionStorage.setItem('museTitleSkipOnce','1');}catch(e){}
+      location.reload();
+    }});
   }
 })();
 </script>

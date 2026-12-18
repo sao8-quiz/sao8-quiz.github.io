@@ -1,0 +1,48 @@
+/* Title UI, independent from the existing quiz layout. */
+#museTitle[hidden],#museTitle [hidden]{display:none!important}
+.wrap[data-muse-title-hidden]{visibility:hidden;pointer-events:none}
+html.muse-title-open{overflow:hidden}
+#museTitle{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at center,#1746b1,#061744 75%);font-family:system-ui,sans-serif;color:#fff}
+.muse-splash{position:relative;isolation:isolate;width:min(100vw,56.3dvh);aspect-ratio:941/1670;max-height:100dvh;overflow:hidden;container-type:inline-size;box-shadow:0 0 35px #020b2e}
+.muse-splash-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.muse-splash-menu{position:absolute;z-index:5;top:35.1%;bottom:29%;left:4.3%;right:48%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,1.1cqw,9px)}
+.muse-plaque{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;padding:4px 7px;box-sizing:border-box;cursor:pointer;touch-action:manipulation;color:#fff2cf;font-family:inherit;text-shadow:0 2px 3px #040c2f;border:2px solid #e9bb62;box-shadow:inset 0 0 0 2px #274a89,inset 0 0 15px #2465b944,0 4px 6px #010927b0;border-radius:10px 5px 10px 5px;background:linear-gradient(180deg,#163d89,#081b55 55%,#143d87);text-align:center;line-height:1.13;-webkit-tap-highlight-color:transparent}
+.muse-plaque:before,.muse-plaque:after{content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(5px,1.8cqw,10px);color:#ffce6c;pointer-events:none}
+.muse-plaque:before{left:4px}.muse-plaque:after{right:4px}
+.muse-plaque span{font-weight:900;font-size:clamp(10px,5.0cqw,26px);pointer-events:none}
+.muse-plaque small{font-size:clamp(8px,3.35cqw,17px);font-weight:650;margin-top:4px;line-height:1.2;pointer-events:none;white-space:nowrap}
+.muse-start{background:linear-gradient(#a47731,#173c80 26%,#081b54 70%,#153a83);border-color:#ffe299;animation:museStartGlow 1.85s ease-in-out infinite}
+.muse-reset span{font-size:clamp(10px,4.35cqw,23px)}
+@keyframes museStartGlow{0%,100%{box-shadow:inset 0 0 0 2px #30519a,0 3px 9px #001239cc}50%{box-shadow:inset 0 0 0 2px #ab803c,0 0 14px #ffd775aa}}
+.muse-plaque:active,.muse-series-trigger:active{filter:brightness(1.19)}
+.muse-plaque:focus-visible,.muse-series-trigger:focus-visible,.muse-paid-badge:focus-visible,.muse-pose-tap:focus-visible{outline:3px solid #fff7bc;outline-offset:2px}
+.muse-pose-tap{z-index:2;position:absolute;right:3%;left:53%;top:29%;bottom:16%;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.muse-series-trigger{position:absolute;z-index:7;top:72.5%;height:6%;left:4.3%;right:48%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.35em;border:2px solid #e9bb62;border-radius:9px 5px 9px 5px;background:linear-gradient(#163f86,#071b55 70%,#123a80);color:#fff1c8;text-shadow:0 2px 2px #010b28;box-shadow:inset 0 0 0 2px #244c93,0 3px 8px #020c29aa;font-size:clamp(10px,4.25cqw,25px);font-weight:800;cursor:pointer;touch-action:manipulation;list-style:none;user-select:none}
+.muse-series-trigger::-webkit-details-marker{display:none}.muse-series-caret{font-size:.8em;transition:transform .18s}
+#museSeries[open] .muse-series-caret{transform:rotate(90deg)}
+.muse-series-panel{position:absolute;z-index:9;left:53.6%;right:3.5%;top:71.4%;bottom:13.3%;box-sizing:border-box;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);background:linear-gradient(170deg,#16366d,#07183d);border:1.5px solid #e1b568;border-radius:9px;box-shadow:0 5px 18px #07102caa;transform-origin:left 35%;animation:museSeriesPop .3s cubic-bezier(.22,1.35,.4,1) both}
+.muse-series-panel:before{content:"";position:absolute;left:0;top:27%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
+@keyframes museSeriesPop{from{opacity:0;transform:translateX(-4px) scale(.97)}to{opacity:1;transform:none}}
+#museSeries:not([open]) .muse-series-panel{display:none}
+.muse-series-link{display:flex;align-items:center;gap:clamp(2px,.7cqw,5px);color:#fff0cd;text-decoration:none;min-width:0;background:linear-gradient(#4f366d,#332144);padding:3px clamp(2px,.8cqw,5px);border:1px solid #d9b882;border-radius:6px}
+.muse-series-link.muse-sana{background:linear-gradient(#793b5c,#4c2542)}
+.muse-series-flag{flex:none;font-size:clamp(9px,3.5cqw,19px)}.muse-series-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.muse-series-name strong{font-size:clamp(8px,3.05cqw,17px);overflow-wrap:anywhere}.muse-series-name small{font-size:clamp(6.5px,2.15cqw,13px);white-space:normal;overflow-wrap:anywhere;color:#f0e6f8}
+.muse-series-avatar{display:block;flex:none;width:clamp(17px,7.4cqw,39px);height:clamp(17px,7.4cqw,39px);border:1px solid #e8c98a;border-radius:50%;box-sizing:border-box;object-fit:cover;pointer-events:none}
+.muse-paid-badge{position:absolute;z-index:6;right:3.5%;top:70.5%;width:21%;aspect-ratio:1/1.15;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;isolation:isolate;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 5px #00122b99)}
+.muse-badge-medal{position:absolute;left:1%;right:1%;top:0;aspect-ratio:1;border-radius:50%;border:clamp(2px,1cqw,5px) ridge #f8cf63;color:#502809;background:radial-gradient(circle at 34% 22%,#fff5c2,#ffe38c 35%,#d69225 75%,#f6bc4f);box-shadow:inset 0 0 0 2px #9a5a16,inset 0 0 0 4px #ffe6a1,0 1px 2px #7e440b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;z-index:2}
+.muse-badge-medal b{font:900 clamp(10px,3.8cqw,24px)/1.1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px #fff0a6}
+.muse-badge-medal i{font-style:normal;font-size:clamp(9px,3.9cqw,24px);color:#9a5812;text-shadow:0 1px #fff0ac;line-height:1}
+.muse-badge-ribbon{position:absolute;width:32%;height:34%;bottom:0;background:linear-gradient(#156ad1,#08266c);border:2px solid #efc069;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-sizing:border-box;z-index:1}
+.muse-badge-ribbon.one{left:18%;transform:rotate(20deg)}.muse-badge-ribbon.two{right:18%;transform:rotate(-20deg)}
+.muse-paid-badge.is-sparkling{animation:museBadgeShine .5s ease-out}
+@keyframes museBadgeShine{50%{filter:brightness(1.45) drop-shadow(0 0 7px #ffe7a0)}}
+#museTitleStatus{position:absolute;z-index:11;left:4.3%;right:48%;bottom:11%;margin:0;padding:5px;text-align:center;font-size:clamp(9px,3cqw,15px);border:1px solid #f2ca72;border-radius:6px;background:#0a2056ed;color:#fff0cf}
+.muse-title-confirm{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:8%;background:#020e2aac;box-sizing:border-box}
+.muse-title-confirm-card{max-width:420px;width:100%;padding:20px 14px;background:linear-gradient(#183e78,#071c4b);border:2px solid #f0ca7e;border-radius:12px;text-align:center;color:#fff0cd;box-shadow:0 10px 20px #010a20aa;box-sizing:border-box;font-size:clamp(12px,4.2cqw,20px)}
+.muse-title-confirm-card p{margin:0 0 16px;line-height:1.5}.muse-title-confirm-actions{display:flex;gap:10px;justify-content:center}
+.muse-title-confirm-actions button{flex:1;padding:10px 4px;border:1px solid #deb777;border-radius:6px;background:#153a78;color:#fff3ce;font-weight:800;cursor:pointer;font-family:inherit}
+.muse-title-confirm-actions button:last-child{background:#77451d}
+#museTitleBack{flex:1;min-width:0;padding:3px 5px;border:1px solid #2463ac;border-radius:999px;background:#2463ac;color:#fff;white-space:nowrap;cursor:pointer;font-family:inherit;font-size:.74rem;font-weight:800}
+@media(max-width:400px){#museTitleBack{font-size:.65rem;padding:3px 2px}.muse-plaque small{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.muse-start,.muse-paid-badge.is-sparkling,.muse-series-panel{animation:none}}
