@@ -2,7 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const screen=$('museTitle'),art=$('museTitleArt'),badge=$('musePaidBadge'),series=$('museSeries'),status=$('museTitleStatus'),confirmBox=$('museTitleConfirm');
-  const paths={lookback:'title-lookback.webp',normal:'title-normal.webp',cheer:'title-cheer.webp',jump:'title-jump.webp'};
+  const paths={lookback:'title-lookback.webp?v=20261219-2',normal:'title-normal.webp',cheer:'title-cheer.webp',jump:'title-jump.webp'};
   let app=null,pose='lookback',paid=false,loadingPose=0;
   const labels={lookback:'通常衣装・見返り',normal:'通常衣装・正面',cheer:'購入特典・チア衣装',jump:'購入特典・チアジャンプ'};
   function showStatus(msg){status.textContent=msg;status.hidden=!msg;}
