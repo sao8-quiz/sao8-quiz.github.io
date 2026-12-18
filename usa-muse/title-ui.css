@@ -29,12 +29,8 @@ html.muse-title-open{overflow:hidden}
 .muse-series-flag{flex:none;font-size:clamp(9px,3.5cqw,19px)}.muse-series-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
 .muse-series-name strong{font-size:clamp(8px,3.05cqw,17px);overflow-wrap:anywhere}.muse-series-name small{font-size:clamp(6.5px,2.15cqw,13px);white-space:normal;overflow-wrap:anywhere;color:#f0e6f8}
 .muse-series-avatar{display:block;flex:none;width:clamp(17px,7.4cqw,39px);height:clamp(17px,7.4cqw,39px);border:1px solid #e8c98a;border-radius:50%;box-sizing:border-box;object-fit:cover;pointer-events:none}
-.muse-paid-badge{position:absolute;z-index:6;right:3.5%;top:70.5%;width:21%;aspect-ratio:1/1.15;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;isolation:isolate;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 5px #00122b99)}
-.muse-badge-medal{position:absolute;left:1%;right:1%;top:0;aspect-ratio:1;border-radius:50%;border:clamp(2px,1cqw,5px) ridge #f8cf63;color:#502809;background:radial-gradient(circle at 34% 22%,#fff5c2,#ffe38c 35%,#d69225 75%,#f6bc4f);box-shadow:inset 0 0 0 2px #9a5a16,inset 0 0 0 4px #ffe6a1,0 1px 2px #7e440b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;z-index:2}
-.muse-badge-medal b{font:900 clamp(10px,3.8cqw,24px)/1.1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px #fff0a6}
-.muse-badge-medal i{font-style:normal;font-size:clamp(9px,3.9cqw,24px);color:#9a5812;text-shadow:0 1px #fff0ac;line-height:1}
-.muse-badge-ribbon{position:absolute;width:32%;height:34%;bottom:0;background:linear-gradient(#156ad1,#08266c);border:2px solid #efc069;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-sizing:border-box;z-index:1}
-.muse-badge-ribbon.one{left:18%;transform:rotate(20deg)}.muse-badge-ribbon.two{right:18%;transform:rotate(-20deg)}
+.muse-paid-badge{position:absolute;z-index:6;right:-.8%;top:72.5%;width:22.5%;aspect-ratio:1;display:block;box-sizing:border-box;border:0;padding:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent url('title-badge.webp') center/contain no-repeat}
+.muse-badge-label{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91;font:900 clamp(8px,3.35cqw,22px)/1.15 system-ui,sans-serif}
 .muse-paid-badge.is-sparkling{animation:museBadgeShine .5s ease-out}
 @keyframes museBadgeShine{50%{filter:brightness(1.45) drop-shadow(0 0 7px #ffe7a0)}}
 #museTitleStatus{position:absolute;z-index:11;left:4.3%;right:48%;bottom:11%;margin:0;padding:5px;text-align:center;font-size:clamp(9px,3cqw,15px);border:1px solid #f2ca72;border-radius:6px;background:#0a2056ed;color:#fff0cf}
