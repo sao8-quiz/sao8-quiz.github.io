@@ -771,9 +771,12 @@ function playRockVoice(text){
  stopRockVoice();
  try{
   const u=new window.SpeechSynthesisUtterance(text);
-  u.lang='ja-JP';u.rate=1.04;u.pitch=1.20;u.volume=.75;
+  u.lang='ja-JP';u.rate=1.11;u.pitch=1.48;u.volume=.75;
   const voices=window.speechSynthesis.getVoices().filter(v=>/^ja(?:-|_)/i.test(v.lang));
-  if(voices.length)u.voice=voices.find(v=>/female|haruka|nanami|kyoko|ayumi|sayaka|hikari|mizuki/i.test(v.name))||voices[0];
+  if(voices.length){
+    // Prefer a Japanese feminine voice when the device provides one; fall back gracefully.
+    u.voice=voices.find(v=>/nanami|haruka|hikari|sayaka|ayumi|mizuki|female/i.test(v.name))||voices.find(v=>/kyoko/i.test(v.name))||voices.find(v=>!/otoya|takumi|keita|male/i.test(v.name))||voices[0];
+   }
   rockVoiceUtterance=u;
   u.onend=u.onerror=()=>{if(rockVoiceUtterance===u)rockVoiceUtterance=null;};
   window.speechSynthesis.speak(u);
