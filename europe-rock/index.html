@@ -1525,6 +1525,29 @@ function playWrongSound(){
   if(!soundOn) return; var ctx = getCtx(); if(!ctx) return; var t = ctx.currentTime;
   playTone(220, t, 0.28, "sawtooth", 0.09);
 }
+// Character taps: a soft, playful non-voice pop, quieter than answer feedback.
+// Reuse only the game's sound setting and context, never the title voice control.
+window.rockPlayAvatarTapSound=function(step){
+  if(!soundOn)return;
+  var ctx=getCtx();if(!ctx)return;
+  var pitch=[580,650,550,430][Math.max(0,Math.min(3,(step||1)-1))];
+  function pop(){
+    if(!soundOn||ctx.state!=="running")return;
+    try{
+      var t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(pitch,t);
+      osc.frequency.exponentialRampToValueAtTime(pitch*.56,t+.085);
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(.052,t+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+.13);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.15);
+      osc.onended=function(){try{osc.disconnect();gain.disconnect();}catch(e){}};
+    }catch(e){}
+  }
+  // iOS Safari / home-screen app can suspend a context until a real finger tap.
+  try{if(ctx.state==="suspended"||ctx.state==="interrupted"){ctx.resume().then(pop).catch(function(){});}else pop();}catch(e){}
+};
 
 // ---------- svg paths ----------
 var pathEls = {};
@@ -2943,8 +2966,9 @@ function avatarHit(e){
 let contextPointer=null,avatarClickUntil=0;
 const consume=e=>{if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();};
 function performAvatarTap(){
- if(busy){if(contextTap)contextTap();return;}
+ if(busy){if(contextTap){if(window.rockPlayAvatarTapSound)window.rockPlayAvatarTapSound(1);contextTap();}return;}
  const now=performance.now();taps=now-lastTap<1800?taps+1:1;lastTap=now;
+ if(window.rockPlayAvatarTapSound)window.rockPlayAvatarTapSound(taps);
  if(taps>=4){taps=0;if(tapCleanup)tapCleanup();escapeRock();return;}
  tapReaction(taps===2?'confused':taps===3?'pout':chooseTap());
 }
