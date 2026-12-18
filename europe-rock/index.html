@@ -1548,6 +1548,12 @@ window.rockPlayAvatarTapSound=function(step){
   // iOS Safari / home-screen app can suspend a context until a real finger tap.
   try{if(ctx.state==="suspended"||ctx.state==="interrupted"){ctx.resume().then(pop).catch(function(){});}else pop();}catch(e){}
 };
+// Quiet upward chime for the culture-item launch; follows the game sound toggle.
+window.rockPlayItemBounceSound=function(){
+  if(!soundOn)return;
+  var ctx=getCtx();if(!ctx||ctx.state!=="running")return;
+  try{var t=ctx.currentTime;playTone(440,t,.115,"sine",.038);playTone(740,t+.055,.19,"sine",.034);}catch(e){}
+};
 
 // ---------- svg paths ----------
 var pathEls = {};
@@ -3064,6 +3070,21 @@ function renderCultureCube(host,size){
  canvas.style.cssText='display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #0005);pointer-events:none';
  canvas.setAttribute('aria-hidden','true');host.append(canvas);
 }
+// A quick upward arc, a gravity-like landing and a smaller elastic rebound.
+function cultureBounceFrames(lift,drift,isCube){
+ const angle=isCube?36:9;
+ const tf=(x,y,r=0,sx=1,sy=1)=>`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`;
+ return [
+  {transform:tf(0,4,-angle*.22,.35,.35),opacity:0,offset:0,easing:'ease-out'},
+  {transform:tf(drift*.26,-lift*.38,angle*.24,.98,1.1),opacity:1,offset:.13,easing:'cubic-bezier(.16,.62,.30,1)'},
+  {transform:tf(drift,-lift,angle,1,1),opacity:1,offset:.40,easing:'cubic-bezier(.54,.04,.85,.45)'},
+  {transform:tf(drift*.30,-lift*.18,-angle*.34,1,1.03),opacity:1,offset:.65,easing:'ease-in'},
+  {transform:tf(0,0,-angle*.12,1.10,.87),opacity:1,offset:.72,easing:'ease-out'},
+  {transform:tf(drift*.40,-lift*.32,angle*.25,.98,1.04),opacity:1,offset:.84,easing:'ease-in'},
+  {transform:tf(0,0,0,1.04,.96),opacity:1,offset:.96,easing:'ease-out'},
+  {transform:tf(0,0,0,1,1),opacity:1,offset:1}
+ ];
+}
 async function extraRock(kind){if(tapCleanup)tapCleanup();
  if(busy||drag||a.hidden||(document.hidden||!document.getElementById("rockTitle").hidden))return; const country=['it','ch','gr'].includes(kind)?extraCountries[kind]:null;let target=country?geoAnchor(country[0],kind==='ru'?.18:.5,.55):null;if(country&&!target)target={x:a.offsetLeft+a.offsetWidth*.5,y:a.offsetTop+a.offsetHeight*.85};
  busy=true;stop();let cancelled=false,stepTimer=0;const props=[];const abort=()=>{cancelled=true;if(anim)anim.cancel();};const input=e=>{if(e.target!==a)abort()};document.addEventListener('pointerdown',input,true);document.addEventListener('keydown',abort,true);document.addEventListener('visibilitychange',abort);const obs=new MutationObserver(()=>{if(a.hidden)abort()});obs.observe(a,{attributes:true,attributeFilter:['hidden']});
@@ -3102,8 +3123,13 @@ async function extraRock(kind){if(tapCleanup)tapCleanup();
   const food=effect(icon,itemDx,h*.035,itemSize);
   food.setAttribute('role','img');food.setAttribute('aria-label',cultureItemLabels[kind]);food.title=cultureItemLabels[kind];
   if(kind==='huCube')renderCultureCube(food,itemSize);
-  await food.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:0},{transform:'translate(-50%,-56%) scale(1.15)',opacity:1,offset:.7},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:270,easing:'ease-out'}).finished.catch(()=>{});
-  for(let i=0;i<2&&!cancelled;i++){const an=food.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-45%,-74%)'},{transform:'translate(-50%,-50%)'}],{duration:520,easing:'ease-in-out'});await an.finished.catch(()=>{});}
+  // Launch away from the face; limit travel at the top and right of the map.
+  const itemX=L+w*.5+x+itemDx,itemY=T+h*.515+y;
+  const lift=Math.max(0,Math.min(56,Math.max(23,h*.27),itemY-itemSize*.75-4));
+  const drift=Math.max(0,Math.min(w*.075,stage.clientWidth-itemX-itemSize*.9-4));
+  if(window.rockPlayItemBounceSound)window.rockPlayItemBounceSound();
+  const launch=food.animate(cultureBounceFrames(lift,drift,kind==='huCube'),{duration:1150,fill:'both',easing:'linear'});
+  await launch.finished.catch(()=>{});
   if(cancelled)return;
   if(kind==='fr')effect('☕',Math.min(itemDx+w*.06,stage.clientWidth-18-(L+w*.5+x)),h*.20,Math.max(16,itemSize*.8));
   await pose(sprites.happy);await pause(650);
