@@ -5,7 +5,7 @@
   const paths={lookback:'title-lookback.webp?v=20261219-2',normal:'title-normal.webp',cheer:'title-cheer.webp',jump:'title-jump.webp'};
   let app=null,pose='lookback',paid=false,loadingPose=0,voiceOn=false,audio=null;
   const voiceKey='usa50_muse_title_voice';
-  const voiceFiles={cheer:'title-voice-cheer.mp3',jump:'title-voice-jump.mp3'};
+  const voiceFiles={cheer:'title-voice-cheer.mp3?v=20261219-5',jump:'title-voice-jump.mp3?v=20261219-5'};
   try{voiceOn=localStorage.getItem(voiceKey)==='on';}catch(e){}
   function stopVoice(){if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}audio=null;}}
   function syncVoice(){voice.hidden=!paid;voice.setAttribute('aria-pressed',String(voiceOn));voice.textContent=voiceOn?'🔊 ボイスON':'🔇 ボイスOFF';}
