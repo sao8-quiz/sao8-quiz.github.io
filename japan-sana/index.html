@@ -620,6 +620,10 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .sana-look.sana-maid-look:disabled{cursor:default;opacity:1}
 #sanaMaidNotice{color:var(--accent);font-size:.95rem;font-weight:800;text-align:center;margin:8px 0}
 #sanaMaidNotice[hidden]{display:none}
+#sanaYukataNotice{color:var(--accent);font-weight:800;font-size:.95rem;text-align:center;margin:8px 0}
+#sanaYukataNotice[hidden]{display:none}
+.sana-look:disabled{cursor:default;opacity:1}
+.sana-look:not(.sana-maid-look) .sana-check{line-height:1.45;text-align:center;padding:0 2px;overflow-wrap:anywhere}
 #sanaClosetClose{margin-top:14px;width:100%;border:0;border-radius:20px;padding:9px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 @media(max-width:480px){.header{gap:3px}.sana-tools{gap:2px}#sanaSwitch{height:22px;font-size:9px;padding:0 4px}#sanaHanger{height:22px;width:22px}.header-controls{gap:3px}.header-controls .icon-btn{width:21px;height:21px;font-size:.66rem}.stats{gap:4px}.title-ver{white-space:normal}}
 @media(max-width:359px){.header{grid-template-columns:1fr auto auto auto;grid-template-areas:"main main main main" "sub stats sana ctrl"}.sana-tools{grid-area:sana}}
@@ -745,7 +749,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <noscript>このゲームはJavaScriptに対応したブラウザで開いてください。</noscript>
 <div class="wrap" data-sana-title-hidden>
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.45・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.46・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -854,6 +858,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     <img id="sanaComplete" alt="おめでとう！ サナちゃん"/><div class="title2">このモード、コンプリート！</div>
     <div class="score-big" id="completeScore">0 / 47</div>
     <div id="sanaPerfect" hidden>🏅 ノーミス達成！ おめでとう！</div>
+    <div id="sanaYukataNotice" role="status" hidden></div>
     <div id="sanaMaidNotice" role="status" hidden>🌸 和風メイド服を解放！ ハンガーから着替えられます。</div>
     <div class="restart-row">
       <button class="region-nav-btn" id="prevRegionBtn" type="button" hidden>← 前の地方</button>
@@ -936,7 +941,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   </div>
 </div>
 
-<dialog id="sanaCloset" aria-labelledby="sanaClosetTitle"><h3 id="sanaClosetTitle">🌸 サナちゃんの着せ替え</h3><p>好きな衣装を選んでね！</p><div class="sana-look-list" id="sanaLookList"></div><button type="button" id="sanaClosetClose">閉じる</button></dialog>
+<dialog id="sanaCloset" aria-labelledby="sanaClosetTitle"><h3 id="sanaClosetTitle">🌸 サナちゃんの着せ替え</h3><p>クイズをクリアして衣装を集めよう！</p><div class="sana-look-list" id="sanaLookList"></div><button type="button" id="sanaClosetClose">閉じる</button></dialog>
 <script>
 var PREF_DATA = {
  "01": {
@@ -3335,6 +3340,21 @@ var TRIVIA_DATA = {
     try{localStorage.setItem(SANA_MAID_KEY,'1');}catch(e){}
     return true;
   }
+  // 無料版の浴衣解放：全国クリアの実績はモード別に保持。
+  var SANA_YUKATA_KEY='japan47_sana_yukata_clear', sanaYukataClear={blue:false,violet:false}, sanaYukataNew=[];
+  try{
+    var y=JSON.parse(localStorage.getItem(SANA_YUKATA_KEY)||'{}')||{};
+    sanaYukataClear.blue=y.blue===true;sanaYukataClear.violet=y.violet===true;
+  }catch(e){}
+  function canWearSanaYukata(key){return key==='pink'||sanaYukataClear[key]===true;}
+  function recordSanaYukataClear(state,live){
+    var key=state&&state.mode==='reverseEasy'?'blue':state&&state.mode==='random'?'violet':null;
+    if(!key||sanaYukataClear[key]||state.total!==47||codes.length!==47||!state.answered||!Array.isArray(state.queue)||!codes.every(function(c){return state.answered[c]===true&&state.queue.indexOf(c)>=0;}))return false;
+    sanaYukataClear[key]=true;
+    if(live)sanaYukataNew.push(key==='blue'?'水色の浴衣':'藤色の浴衣');
+    try{localStorage.setItem(SANA_YUKATA_KEY,JSON.stringify(sanaYukataClear));}catch(e){}
+    return true;
+  }
   var sanaLook='pink', sanaEnabled=true;
   try{var savedLook=localStorage.getItem('japan47_sana_look');if(savedLook==='blue'||savedLook==='violet')sanaLook=savedLook;sanaEnabled=localStorage.getItem('japan47_sana_visible')!=='false';}catch(e){}
   function sanaImage(p,still){if(p==='lookback')return SANA_LOOKBACK[sanaLook]||SANA_LOOKBACK.violet;var set=SANA_LOOKS[sanaLook];if(p==='sleep'&&!still&&!sanaReduced.matches)return SANA_NOD[sanaLook];if(p==='idle'&&!still&&!sanaReduced.matches)return set?set.idleMotion:SANA_IDLE_MOTION;return set?set[p]:SANA_ASSETS[p];}
@@ -3646,13 +3666,14 @@ var TRIVIA_DATA = {
     function buildCloset(){
       looksList.replaceChildren();
       [['pink','桜色の浴衣'],['blue','水色の浴衣'],['violet','藤色の浴衣'],['maid','和風メイド服']].forEach(function(pair){
-        var key=pair[0],isMaid=key==='maid',locked=isMaid&&!canWearSanaMaid(),b=document.createElement('button'),pic=document.createElement('img'),label=document.createElement('span'),check=document.createElement('span');
+        var key=pair[0],isMaid=key==='maid',locked=isMaid?!canWearSanaMaid():!canWearSanaYukata(key),b=document.createElement('button'),pic=document.createElement('img'),label=document.createElement('span'),check=document.createElement('span');
         b.type='button';b.className='sana-look'+(isMaid?' sana-maid-look':'');b.setAttribute('aria-pressed',String(sanaLook===key));b.disabled=locked;
         if(!isMaid||sanaMaidReady){pic.src=key==='pink'?SANA_ASSETS.idle:SANA_LOOKS[key].idle;}else{pic.hidden=true;}
         pic.alt=pair[1];label.textContent=pair[1];check.className='sana-check';
-        check.textContent=locked?(!sanaMaidReady?'衣装素材の読み込みに失敗しました。再読み込みしてください。':'🔒 未解放：購入版で全47都道府県のクイズをクリア'):sanaLook===key?'✓ 選択中':isMaid?'解放済み・着替える':'';
+                var condition=key==='blue'?'逆引きLv.1を全国クリア':key==='violet'?'ランダムクイズを全国クリア':'購入版で全47都道府県のクイズをクリア';
+        check.textContent=locked?(isMaid&&!sanaMaidReady?'衣装素材の読み込みに失敗しました。再読み込みしてください。':'🔒 未解放：'+condition):sanaLook===key?'✓ 選択中':key==='pink'?'着替える':'解放済み・着替える';
         b.append(pic,label,check);
-        b.addEventListener('click',function(){if(isMaid&&!canWearSanaMaid())return;sanaLook=key;try{localStorage.setItem('japan47_sana_look',key)}catch(e){}sanaFinish();updateAvatar();buildCloset();closet.close();});
+        b.addEventListener('click',function(){if(isMaid?!canWearSanaMaid():!canWearSanaYukata(key))return;sanaLook=key;try{localStorage.setItem('japan47_sana_look',key)}catch(e){}sanaFinish();updateAvatar();buildCloset();closet.close();});
         looksList.appendChild(b);
       });
     }
@@ -4100,6 +4121,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   var allStates = loadAllStates();
+  // 更新前に既に全国クリアしていたユーザーの実績も反映する。
+  ['reverseEasy','random'].forEach(function(mode){recordSanaYukataClear(allStates.states[mode],false);});
+  if((sanaLook==='blue'||sanaLook==='violet')&&!canWearSanaYukata(sanaLook)){sanaLook='pink';try{localStorage.setItem('japan47_sana_look','pink');}catch(e){}}
   var weakness = loadWeakness();
   var capitalWeakness = loadCapitalWeakness();
   var learned = loadLearned(); // code -> true, for encyclopedia
@@ -4336,6 +4360,11 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   function showComplete() {
+    recordSanaYukataClear(game,true);
+    var yukataNotice=document.getElementById('sanaYukataNotice');
+    yukataNotice.hidden=sanaYukataNew.length===0;
+    yukataNotice.textContent=sanaYukataNew.length?'🌸 '+sanaYukataNew.join('・')+'を解放！ ハンガーから着替えられます。':'';
+    sanaYukataNew=[];
     sanaPose("clear", 2400);
     hideVerdict();
     hideFlagBadge(); hideFlagQuestion();
@@ -5626,7 +5655,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
       // Do not remove the purchase hash or any other series' storage.
       var resetKeys=["jpq_state_v1","jpq_weak_v1","jpq_capital_weak_v1","jpq_learned_v1","jpq_mastery_v1",
         "jpq_sound_v1","jpq_theme_v1","jpq_reverse_region_v1","jpq_tour_speed_v1",
-        "japan47_sana_look","japan47_sana_visible","japan47_sana_title_pose","japan47_sana_title_voice",SANA_MAID_KEY];
+        "japan47_sana_look","japan47_sana_visible","japan47_sana_title_pose","japan47_sana_title_voice",SANA_MAID_KEY,SANA_YUKATA_KEY];
       try{resetKeys.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
       try{sessionStorage.setItem("japan47_sana_title_launch_once","1");}catch(e){}
       location.reload();return;
