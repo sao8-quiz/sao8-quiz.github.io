@@ -118,6 +118,31 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 @keyframes officialLinksPop{from{opacity:0;transform:translateX(-10px) scale(.8)}to{opacity:1;transform:translateX(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.official-link-panel{animation:none!important}.official-link-caret{transition:none}}
 </style>
+
+<style id="purchase-guide-css">
+/* Two compact tabs in the existing series row; neither overlaps the lower controls. */
+#museTitle #purchaseGuide{position:static}
+#museTitle #museSeries .muse-series-trigger,
+#museTitle #purchaseGuide .purchase-guide-trigger{font-size:clamp(9px,3.45cqw,19px);gap:.22em;white-space:nowrap;box-sizing:border-box;min-width:0;padding:2px 3px}
+#museTitle #museSeries .muse-series-trigger{left:29.1%;right:48%}
+#museTitle #purchaseGuide .purchase-guide-trigger{left:4.3%;right:71.5%;top:72.5%;height:6%;list-style:none;background:linear-gradient(180deg,#a47731,#173c80 30%,#071b55 85%);border-color:#e9bb62;color:#fff1ce}
+.purchase-guide-trigger::-webkit-details-marker{display:none}
+.purchase-guide-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
+#purchaseGuide[open] .purchase-guide-caret{transform:rotate(90deg)}
+#museTitle .purchase-guide-panel{position:absolute;z-index:10;left:53.6%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#16366d,#07183d);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
+#purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
+.purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
+.purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(4px,1.3cqw,9px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,3.1cqw,17px)/1.4 system-ui,sans-serif}
+.purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
+.purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
+.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:grid;gap:clamp(3px,1.35cqw,9px);line-height:1.4}
+.purchase-guide-steps li{padding-left:.12em}
+.purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
+.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9.5cqw,50px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+.purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
+.purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
+</style>
 </head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1411,7 +1436,23 @@ svg.usmap.zoomed{ overflow:hidden; }
       <button type="button" id="museFresh" class="muse-plaque"><span>最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </nav>
-    <details id="museSeries">
+    
+    <details id="purchaseGuide">
+      <summary id="purchaseGuideToggle" class="muse-series-trigger purchase-guide-trigger" aria-controls="purchaseGuidePanel">購入方法 <span class="purchase-guide-caret" aria-hidden="true">▶</span></summary>
+      <section id="purchaseGuidePanel" class="purchase-guide-panel" aria-label="購入版の購入方法">
+        <div class="purchase-guide-content">
+          <p class="purchase-guide-price">購入版 300円</p>
+          <p class="purchase-guide-sub">買い切り・追加料金なし</p>
+          <ol class="purchase-guide-steps">
+            <li>BOOTHで購入版を購入。</li>
+            <li>ダウンロードしたPDFで6桁のコードを確認。</li>
+            <li>ゲーム開始後、🔒付き機能を押し、コードを入力して解除。</li>
+          </ol>
+          <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9401255" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
+        </div>
+      </section>
+    </details>
+<details id="museSeries">
       <summary id="museSeriesToggle" class="muse-series-trigger">他シリーズ <span class="muse-series-caret" aria-hidden="true">▶</span></summary>
       <nav class="muse-series-panel" aria-label="地図クイズの他シリーズ">
         <a class="muse-series-link" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer" aria-label="ロックちゃんと行く！ヨーロッパ地図クイズ"><span class="muse-series-flag" aria-hidden="true">🇪🇺</span><span class="muse-series-name"><strong>ロックちゃん</strong><small>ヨーロッパ地図クイズ</small></span><img class="muse-series-avatar" src="series-europe-rock-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
@@ -1435,6 +1476,15 @@ svg.usmap.zoomed{ overflow:hidden; }
       document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;toggle.focus();}});
       new MutationObserver(()=>{if(document.getElementById('museTitle').hidden)menu.open=false;}).observe(document.getElementById('museTitle'),{attributes:true,attributeFilter:['hidden']});
     })();</script>
+<script id="purchase-guide-js">(function(){
+  const guide=document.getElementById('purchaseGuide'), toggle=document.getElementById('purchaseGuideToggle'), series=document.getElementById('museSeries'), official=document.getElementById('officialLinks'), screen=document.getElementById('museTitle');
+  guide.addEventListener('toggle',()=>{if(guide.open){series.open=false;official.open=false;}});
+  [series,official].forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)guide.open=false;}));
+  document.addEventListener('click',e=>{if(guide.open&&!guide.contains(e.target))guide.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.open){guide.open=false;toggle.focus();}});
+  new MutationObserver(()=>{if(screen.hidden)guide.open=false;}).observe(screen,{attributes:true,attributeFilter:['hidden']});
+})();</script>
+
 
     <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="購入版限定イラストを切り替える" hidden><span class="muse-badge-label">購入版</span></button>
     <button id="museTitleVoice" class="muse-title-voice" type="button" aria-label="タイトルボイスのオン・オフ" aria-pressed="false" hidden>🔇 ボイスOFF</button>

@@ -639,6 +639,31 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 @keyframes officialLinksPop{from{opacity:0;transform:translateX(-10px) scale(.8)}to{opacity:1;transform:translateX(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.official-link-panel{animation:none!important}.official-link-caret{transition:none}}
 </style>
+
+<style id="purchase-guide-css">
+/* Two compact tabs in the existing series row; neither overlaps the lower controls. */
+#sanaTitle #purchaseGuide{position:static}
+#sanaTitle #sanaSeries .sana-series-trigger,
+#sanaTitle #purchaseGuide .purchase-guide-trigger{font-size:clamp(9px,3.45cqw,19px);gap:.22em;white-space:nowrap;box-sizing:border-box;min-width:0;padding:2px 3px}
+#sanaTitle #sanaSeries .sana-series-trigger{left:30%;right:45%}
+#sanaTitle #purchaseGuide .purchase-guide-trigger{left:3.5%;right:71%;top:72.5%;height:6%;list-style:none;background:linear-gradient(180deg,#a47731,#813a60 30%,#44182f 85%);border-color:#e9bb62;color:#fff1ce}
+.purchase-guide-trigger::-webkit-details-marker{display:none}
+.purchase-guide-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
+#purchaseGuide[open] .purchase-guide-caret{transform:rotate(90deg)}
+#sanaTitle .purchase-guide-panel{position:absolute;z-index:10;left:56.3%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#4c1838,#2d1028);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
+#purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
+.purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#4c1838;transform:translate(-58%,-50%) rotate(45deg)}
+.purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(4px,1.3cqw,9px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,3.1cqw,17px)/1.4 system-ui,sans-serif}
+.purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
+.purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
+.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:grid;gap:clamp(3px,1.35cqw,9px);line-height:1.4}
+.purchase-guide-steps li{padding-left:.12em}
+.purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
+.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9.5cqw,50px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+.purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
+.purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
+</style>
 </head>
 <body>
 <main id="sanaTitle" aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ">
@@ -653,7 +678,23 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       <button type="button" class="sana-plaque" id="sanaFresh"><span>最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" class="sana-plaque sana-reset" id="sanaFull"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </div>
-    <details id="sanaSeries"><summary class="sana-series-trigger" aria-controls="sanaSeriesPanel">他シリーズ <span class="sana-series-caret" aria-hidden="true">▶</span></summary>
+    
+    <details id="purchaseGuide">
+      <summary id="purchaseGuideToggle" class="sana-series-trigger purchase-guide-trigger" aria-controls="purchaseGuidePanel">購入方法 <span class="purchase-guide-caret" aria-hidden="true">▶</span></summary>
+      <section id="purchaseGuidePanel" class="purchase-guide-panel" aria-label="購入版の購入方法">
+        <div class="purchase-guide-content">
+          <p class="purchase-guide-price">購入版 300円</p>
+          <p class="purchase-guide-sub">買い切り・追加料金なし</p>
+          <ol class="purchase-guide-steps">
+            <li>BOOTHで購入版を購入。</li>
+            <li>ダウンロードしたPDFで6桁のコードを確認。</li>
+            <li>ゲーム開始後、🔒付き機能を押し、コードを入力して解除。</li>
+          </ol>
+          <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9412736" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
+        </div>
+      </section>
+    </details>
+<details id="sanaSeries"><summary class="sana-series-trigger" aria-controls="sanaSeriesPanel">他シリーズ <span class="sana-series-caret" aria-hidden="true">▶</span></summary>
       <nav class="sana-series-panel" id="sanaSeriesPanel" aria-label="地図クイズの他シリーズ">
         <a class="sana-series-link" href="https://sao8-quiz.github.io/usa-muse/" target="_blank" rel="noopener noreferrer"><span class="sana-series-flag" aria-hidden="true">🇺🇸</span><span class="sana-series-name"><strong>ミューちゃん</strong><small>全米50州地図クイズ</small></span><img class="sana-series-avatar" src="series-usa-muse-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
         <a class="sana-series-link" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer"><span class="sana-series-flag" aria-hidden="true">🇪🇺</span><span class="sana-series-name"><strong>ロックちゃん</strong><small>ヨーロッパ地図クイズ</small></span><img class="sana-series-avatar" src="series-europe-rock-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
@@ -676,6 +717,15 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;toggle.focus();}});
       new MutationObserver(()=>{if(document.getElementById('sanaTitle').hidden)menu.open=false;}).observe(document.getElementById('sanaTitle'),{attributes:true,attributeFilter:['hidden']});
     })();</script>
+<script id="purchase-guide-js">(function(){
+  const guide=document.getElementById('purchaseGuide'), toggle=document.getElementById('purchaseGuideToggle'), series=document.getElementById('sanaSeries'), official=document.getElementById('officialLinks'), screen=document.getElementById('sanaTitle');
+  guide.addEventListener('toggle',()=>{if(guide.open){series.open=false;official.open=false;}});
+  [series,official].forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)guide.open=false;}));
+  document.addEventListener('click',e=>{if(guide.open&&!guide.contains(e.target))guide.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.open){guide.open=false;toggle.focus();}});
+  new MutationObserver(()=>{if(screen.hidden)guide.open=false;}).observe(screen,{attributes:true,attributeFilter:['hidden']});
+})();</script>
+
 
     <button type="button" id="sanaPaidBadge" class="sana-paid-badge" aria-label="購入版限定のポーズ切替" aria-pressed="false" hidden><span>購入版</span></button>
     <button type="button" id="sanaTitleVoice" class="sana-title-voice" aria-label="タイトル画面のボイスを切り替える" aria-pressed="false" hidden>🔇 ボイスOFF</button>
