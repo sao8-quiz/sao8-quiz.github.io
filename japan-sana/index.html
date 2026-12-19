@@ -556,6 +556,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 #sanaMap.sana-reward-lookback,#sanaMap.sana-lookback{animation:none;}
 /* 名産品の正解演出は全衣装で共通。地図のタップを遮らないSVGオーバーレイ。 */
 .sana-local-stage,.sana-local-stage *{pointer-events:none!important}
+#sanaProneRest,#sanaProneRest *,#sanaPresenter,#sanaPresenter *{pointer-events:none!important}
+#sanaPresenter{transform-box:fill-box;transform-origin:75% 94%;animation:sana-presenter-lecture 2.5s ease-in-out infinite;}
+#sanaPresenter .sana-presenter-stick{transform-box:view-box;transform-origin:85px 182px;animation:sana-presenter-pointer 1.65s ease-in-out infinite;}
+#sanaPresenter.sana-presenter-paused,#sanaPresenter.sana-presenter-paused .sana-presenter-stick{animation-play-state:paused;}
+@keyframes sana-presenter-pointer{0%,100%{transform:rotate(0deg)}25%{transform:rotate(6deg)}50%{transform:rotate(-5deg)}75%{transform:rotate(4deg)}}
+@keyframes sana-presenter-lecture{0%,100%{transform:rotate(0deg)}15%{transform:rotate(-1.5deg)}31%{transform:rotate(1deg)}47%{transform:rotate(-2deg)}67%{transform:rotate(1.2deg)}82%{transform:rotate(-.8deg)}}
+@media(prefers-reduced-motion:reduce){#sanaPresenter,#sanaPresenter .sana-presenter-stick{animation:none!important}}
 .sana-local-actor,.sana-local-prop{transform-box:fill-box;transform-origin:50% 100%}
 .sana-local-actor.sana-local-wobble,.sana-local-prop.sana-local-wobble{animation:sana-local-wobble .92s ease-in-out 3}
 .sana-local-actor.sana-local-gentle{animation:sana-local-gentle 1.1s ease-in-out 3}
@@ -780,11 +787,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 </main>
 <script src="title-ui.js?v=20261218-5"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
-<script src="sana-local-items.js?v=20261219-1"></script>
+<script src="sana-local-items.js?v=20261219-2"></script>
+<script src="sana-prone-assets.js?v=20261219-1"></script>
+<script src="sana-presenter-assets.js?v=20261219-1"></script>
 <noscript>このゲームはJavaScriptに対応したブラウザで開いてください。</noscript>
 <div class="wrap" data-sana-title-hidden>
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.47・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.48・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -3397,13 +3406,34 @@ var TRIVIA_DATA = {
   function sanaSleepDelay(){return 30000+Math.floor(Math.random()*30001);}
   var sanaState = 'idle', sanaLast = Date.now(), sanaHold = 0;
   var sanaSleepAt=sanaLast+sanaSleepDelay();
-  var sanaLocalActive=false;
+  var sanaLocalActive=false,sanaLocalFollowup=null,sanaProneActive=false;
+  function sanaProneStop(){
+    if(!sanaProneActive)return;
+    sanaProneActive=false;sanaHold=0;
+    if(window.sanaExtraMotion)window.sanaExtraMotion.stop(document.getElementById('jpmap'),'sanaProneRest');
+  }
+  function sanaProneRest(){
+    var fx=window.sanaExtraMotion,svg=document.getElementById('jpmap');
+    if(!fx||!svg||!sanaEnabled||sanaReduced.matches||sanaGesture||sanaJourney||sanaState!=='idle'||document.getElementById('sanaMap').style.visibility==='hidden')return false;
+    if(!fx.prone(svg,sanaLook,sanaReduced.matches))return false;
+    sanaProneActive=true;sanaLast=Date.now();sanaHold=sanaLast+11000+Math.floor(Math.random()*7001);
+    sanaVisibility();return true;
+  }
+  function sanaPresenterSync(hide){
+    var fx=window.sanaExtraMotion,svg=document.getElementById('jpmap');
+    if(!fx||!svg)return false;
+    if(hide||!autoTourState||!autoTourState.active||!game||game.mode!=='autoTour'){
+      fx.stop(svg,'sanaPresenter');return false;
+    }
+    return fx.presenter(svg,sanaLook,sanaReduced.matches,autoTourState.paused);
+  }
   function sanaLocalStop(){
+    sanaLocalFollowup=null;
     if(!sanaLocalActive)return;
     sanaLocalActive=false;
     if(window.sanaLocalMotion)window.sanaLocalMotion.stop(document.getElementById('jpmap'));
   }
-  function sanaLocalReward(code){
+  function sanaLocalReward(code,weak){
     var fx=window.sanaLocalMotion,svg=document.getElementById('jpmap');
     if(!sanaEnabled||!fx||!fx.has(code)||!svg||sanaGesture||(sanaJourney&&sanaJourney.type!=='stroll'))return false;
     // The map has already finished revealing the answer; do not alter zoom, scores or controls.
@@ -3411,6 +3441,7 @@ var TRIVIA_DATA = {
     sanaPose('correct',3400);
     if(!fx.play(svg,code,sanaImage,sanaReduced.matches,compact,sanaLook))return false;
     sanaLocalActive=true;
+    sanaLocalFollowup={code:code,count:game.streak,mode:game.mode,weak:weak};
     sanaVisibility();
     return true;
   }
@@ -3418,7 +3449,7 @@ var TRIVIA_DATA = {
     var img = document.getElementById('sanaMap');
     if (!img) return;
     if (sanaJourney && sanaJourney.type !== 'stroll' && p !== 'clear') return;
-    sanaLocalStop();
+    sanaLocalStop();sanaProneStop();
     if (sanaGesture || sanaJourney) sanaHome();
     if (p === 'correct' || p === 'wrong' || p === 'clear') sanaTaps=[];
     sanaState = p; sanaLast = Date.now(); sanaHold = hold ? sanaLast + hold : 0;
@@ -3466,7 +3497,9 @@ var TRIVIA_DATA = {
     var hide = !sanaEnabled || isMapZoomed || (game && game.mode === 'silhouette') ||
       !!document.querySelector('#flagQuestion.show');
     if(!sanaEnabled)sanaLocalStop();
-    img.style.visibility = (hide||sanaLocalActive) ? 'hidden' : 'visible';
+    if(hide||(autoTourState&&autoTourState.active))sanaProneStop();
+    var presenter=sanaPresenterSync(hide);
+    img.style.visibility = (hide||sanaLocalActive||sanaProneActive||presenter) ? 'hidden' : 'visible';
     var localStage=document.getElementById('sanaLocalStage');
     if(localStage)localStage.setAttribute('transform',hide?'translate(757 710) scale(.74)':'translate(680 620)');
     var strollBtn=document.getElementById('sanaStrollToggle'); if(strollBtn) strollBtn.hidden=hide;
@@ -3474,6 +3507,7 @@ var TRIVIA_DATA = {
   }
   function sanaActivity() {
     if(!document.getElementById("sanaTitle").hidden)return;
+    if(sanaProneActive)sanaFinish();
     if(sanaJourney && sanaJourney.type==='stroll') sanaFinish();
     sanaLast = Date.now();sanaSleepAt=sanaLast+sanaSleepDelay();
     if (sanaState === 'sleep' || sanaState === 'think') sanaPose('idle');
@@ -3485,7 +3519,7 @@ var TRIVIA_DATA = {
   function sanaAsset(p){var img=document.getElementById('sanaMap');img.setAttribute('href',sanaImage(p));}
   function sanaXY(x,y){var img=document.getElementById('sanaMap');img.setAttribute('x',x);img.setAttribute('y',y);}
   function sanaHome(){
-    sanaLocalStop();
+    sanaLocalStop();sanaProneStop();
     var img=document.getElementById('sanaMap'), layer=document.getElementById('mapZoomLayer');
     if(sanaGesture){var g=sanaGesture;sanaGesture=null;clearTimeout(g.timer);try{if(img.hasPointerCapture(g.id))img.releasePointerCapture(g.id)}catch(e){}}
     if(sanaJourney){cancelAnimationFrame(sanaJourney.frame);sanaJourney=null;}
@@ -3648,7 +3682,11 @@ var TRIVIA_DATA = {
           j.y=baseY;
         }else startHidden(now);
       }else if(j.phase==='hidden'){
-        if(now-j.hiddenStart>=hiddenTime) restartLoop(now);
+        if(now-j.hiddenStart>=hiddenTime){
+          // 退場後はときどき定位置に寝転がり、散歩を休憩する。
+          if(Math.random()<.3){sanaFinish();sanaProneRest();return;}
+          restartLoop(now);
+        }
       }else if(j.phase==='peek'){
         // 登場ごとに抽選したポーズを保持し、通常チラ見のときだけ専用の瞬き画像を使う。
         var pt=now-j.peekStart;
@@ -3751,11 +3789,18 @@ var TRIVIA_DATA = {
       if (!document.getElementById("sanaTitle").hidden || !sanaEnabled || closet.open || sanaGesture || sanaJourney || document.hidden || !game || !els.mapCard || els.mapCard.style.display === 'none') return;
       var now = Date.now();
       if (sanaHold && now < sanaHold) return;
-      if (sanaHold) { sanaPose('idle'); return; }
+      if (sanaHold) {
+        var follow=sanaLocalFollowup;
+        if(follow&&answeredThisRound&&currentCode===follow.code&&game.mode===follow.mode){sanaReward(follow.count,follow.mode,follow.weak);return;}
+        sanaPose('idle');return;
+      }
       if (game.mode === 'autoTour') return;
       var elapsed = now - sanaLast;
       if (now >= sanaSleepAt && sanaState !== 'sleep') { var t=sanaLast; sanaPose('sleep'); sanaLast=t; return; }
-      if (elapsed >= 8000 && sanaStrollEnabled && sanaState === 'idle' && !sanaReduced.matches && document.getElementById('sanaMap').style.visibility!=='hidden') { sanaStroll(); return; }
+      if (elapsed >= 8000 && sanaState === 'idle' && !sanaReduced.matches && document.getElementById('sanaMap').style.visibility!=='hidden') {
+        if(Math.random()<.35&&sanaProneRest())return;
+        if(sanaStrollEnabled){sanaStroll();return;}
+      }
       if (elapsed >= 10000 && now < sanaSleepAt && sanaState === 'idle') { var t=sanaLast; sanaPose('think'); sanaLast=t; }
     },500);
   }
@@ -4691,10 +4736,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function handleAnswer(chosenCode, btnEl) {
     if (answeredThisRound) return;
     var isCorrect = chosenCode === currentCode;
-    if(isCorrect){
-      var rewardWeakStore=isCapitalFamily(game.mode)?capitalWeakness:weakness;
-      sanaReward(game.streak+1,game.mode,game.mode==='weak'||game.mode==='capitalWeak'||!!rewardWeakStore[currentCode]);
-    }else sanaPose('wrong',2400);
+    var rewardWeakStore=isCapitalFamily(game.mode)?capitalWeakness:weakness;
+    var rewardWeak=game.mode==='weak'||game.mode==='capitalWeak'||!!rewardWeakStore[currentCode];
+    if(!isCorrect)sanaPose('wrong',2400);
     var isRetry = isReverseMode(game.mode) && game.mode !== "reverse";
     var isRetryMiss = isRetry && !isCorrect;
     if (!isRetryMiss) answeredThisRound = true;
@@ -4844,7 +4888,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
     els.nextBtn.textContent = isLastAnswer ? "終了 →" : "つぎへ →";
     els.nextBtn.classList.add("show");
-    if(isCorrect)sanaLocalReward(currentCode);
+    if(isCorrect&&!sanaLocalReward(currentCode,rewardWeak))sanaReward(game.streak,game.mode,rewardWeak);
   }
 
   function celebrateStat() {
@@ -5264,6 +5308,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   try { var savedSpeed = parseInt(localStorage.getItem("jpq_tour_speed_v1"), 10); if (savedSpeed >= 0 && savedSpeed < TOUR_SPEEDS.length) tourSpeedIdx = savedSpeed; } catch (e) {}
   function stopAutoTour() {
     autoTourState.active = false;
+    sanaVisibility();
     if (autoTourState.timer) { clearTimeout(autoTourState.timer); autoTourState.timer = null; }
     els.tourControls.classList.remove("show");
     if (els.tourComment) els.tourComment.textContent = "";
@@ -5318,6 +5363,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
   function renderTourSlide() {
     clearTransientClasses();
+    if(sanaGesture||sanaJourney||sanaProneActive||sanaLocalActive)sanaFinish();
+    sanaVisibility();
     var cat = AUTO_TOUR_CATEGORIES[autoTourState.idx];
     els.mapPrompt.textContent = cat.title;
     if (els.tourComment) els.tourComment.textContent = cat.comment || "";
@@ -5653,6 +5700,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     });
     els.tourPlayPause.addEventListener("click", function () {
       autoTourState.paused = !autoTourState.paused;
+      sanaVisibility();
       els.tourPlayPause.textContent = autoTourState.paused ? "▶" : "⏸";
       if (autoTourState.paused) { if (autoTourState.timer) clearTimeout(autoTourState.timer); }
       else scheduleTourAdvance();
