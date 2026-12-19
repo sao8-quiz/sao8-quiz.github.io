@@ -99,7 +99,26 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-4"></head>
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-4">
+<style id="official-links-css">
+/* A second title disclosure, using the existing menu colors and bounds. */
+#museTitle .official-link-menu{position:static}
+#museTitle .official-link-trigger{position:absolute;z-index:7;left:4.3%;width:calc(28.5% - 4.3%);top:79%;height:4.6%;min-height:24px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:.25em;padding:1px 2px;border:1px solid #e0ba75;border-radius:6px;background:linear-gradient(#173c80,#071b55);color:#fff1ce;font:800 clamp(8px,3.05cqw,16px)/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.official-link-trigger::-webkit-details-marker{display:none}
+.official-link-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
+#officialLinks[open] .official-link-caret{transform:rotate(90deg)}
+#museTitle .muse-title-voice{left:29.1%;width:22.9%;top:79%;height:4.6%}
+#museTitle .official-link-panel{position:absolute;z-index:10;left:53.6%;right:3.5%;top:56.8%;bottom:12%;box-sizing:border-box;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);background:linear-gradient(170deg,#16366d,#07183d);border:1.5px solid #e1b568;border-radius:8px;box-shadow:0 5px 18px #120c28aa;transform-origin:left 78.5%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both}
+#officialLinks:not([open]) .official-link-panel{display:none!important}
+.official-link-panel:before{content:"";position:absolute;left:0;top:78.5%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
+#museTitle .official-link-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;min-height:0;box-sizing:border-box;padding:3px clamp(5px,2cqw,11px);border:1px solid #d9b882;border-radius:6px;background:linear-gradient(145deg,#173c80,#071b55);color:#fff1ce;text-decoration:none;font:800 clamp(10px,4cqw,21px)/1.1 system-ui,sans-serif;touch-action:manipulation}
+.official-link-card:hover,.official-link-card:active{filter:brightness(1.25);border-color:#fff0b8}
+.official-link-card span{color:#efcb80;font-size:1.05em}
+.official-link-trigger:focus-visible,.official-link-card:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
+@keyframes officialLinksPop{from{opacity:0;transform:translateX(-10px) scale(.8)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.official-link-panel{animation:none!important}.official-link-caret{transition:none}}
+</style>
+</head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
@@ -1399,6 +1418,24 @@ svg.usmap.zoomed{ overflow:hidden; }
         <a class="muse-series-link muse-sana" href="https://sao8-quiz.github.io/japan-sana/" target="_blank" rel="noopener noreferrer" aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ"><span class="muse-series-flag" aria-hidden="true">🇯🇵</span><span class="muse-series-name"><strong>サナちゃん</strong><small>47都道府県地図クイズ</small></span><img class="muse-series-avatar" src="series-japan-sana-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
       </nav>
     </details>
+    <details id="officialLinks" class="official-link-menu">
+      <summary id="officialLinksToggle" class="official-link-trigger" aria-controls="officialLinksPanel">公式リンク <span class="official-link-caret" aria-hidden="true">▶</span></summary>
+      <nav id="officialLinksPanel" class="official-link-panel" aria-label="公式リンク">
+        <a class="official-link-card" href="https://www.pixiv.net/users/130608902" target="_blank" rel="noopener noreferrer" aria-label="pixiv（新しいタブで開く）">pixiv<span aria-hidden="true">›</span></a>
+        <a class="official-link-card" href="https://sao8.booth.pm/items/9401255" target="_blank" rel="noopener noreferrer" aria-label="BOOTH（新しいタブで開く）">BOOTH<span aria-hidden="true">›</span></a>
+        <a class="official-link-card" href="https://x.com/sao830ih" target="_blank" rel="noopener noreferrer" aria-label="X（新しいタブで開く）">X<span aria-hidden="true">›</span></a>
+        <a class="official-link-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer" aria-label="note（新しいタブで開く）">note<span aria-hidden="true">›</span></a>
+      </nav>
+    </details>
+    <script id="official-links-js">(function(){
+      const menu=document.getElementById('officialLinks'), series=document.getElementById('museSeries'), toggle=document.getElementById('officialLinksToggle');
+      menu.addEventListener('toggle',()=>{if(menu.open)series.open=false;});
+      series.addEventListener('toggle',()=>{if(series.open)menu.open=false;});
+      document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;toggle.focus();}});
+      new MutationObserver(()=>{if(document.getElementById('museTitle').hidden)menu.open=false;}).observe(document.getElementById('museTitle'),{attributes:true,attributeFilter:['hidden']});
+    })();</script>
+
     <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="購入版限定イラストを切り替える" hidden><span class="muse-badge-label">購入版</span></button>
     <button id="museTitleVoice" class="muse-title-voice" type="button" aria-label="タイトルボイスのオン・オフ" aria-pressed="false" hidden>🔇 ボイスOFF</button>
     <p id="museTitleStatus" role="status" hidden></p>
