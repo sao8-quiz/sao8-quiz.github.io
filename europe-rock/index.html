@@ -655,8 +655,9 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 #rockTitle .official-link-trigger{position:absolute;z-index:7;left:3.5%;width:calc(29.0% - 3.5%);top:79%;height:4.6%;min-height:24px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:.25em;padding:1px 2px;border:1px solid #e0ba75;border-radius:6px;background:linear-gradient(#55306e,#281435);color:#fff1ce;font:800 clamp(8px,3.05cqw,16px)/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .official-link-trigger::-webkit-details-marker{display:none}
 .official-link-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
-#officialLinks[open] .official-link-caret{transform:rotate(90deg)}
-#rockTitle .rock-reward-controls{left:30.0%;width:25.0%;top:79%;height:4.6%}
+#rockTitle #officialLinksToggle{left:30%;width:25%}
+.official-link-menu[open] .official-link-caret{transform:rotate(90deg)}
+#rockTitle .rock-reward-controls{left:3.5%;width:51.5%;top:max(84.1%,calc(79% + 27px));height:4.6%}
 #rockTitle .official-link-panel{position:absolute;z-index:10;left:56.3%;right:3.5%;top:56.8%;bottom:12%;box-sizing:border-box;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);background:linear-gradient(170deg,#392052,#21112f);border:1.5px solid #e1b568;border-radius:8px;box-shadow:0 5px 18px #120c28aa;transform-origin:left 78.5%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both}
 #officialLinks:not([open]) .official-link-panel{display:none!important}
 .official-link-panel:before{content:"";position:absolute;left:0;top:78.5%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#392052;transform:translate(-58%,-50%) rotate(45deg)}
@@ -684,6 +685,13 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .purchase-guide-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
 #purchaseGuide[open] .purchase-guide-caret{transform:rotate(90deg)}
 #rockTitle .purchase-guide-panel{position:absolute;z-index:10;left:56.3%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#392052,#21112f);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
+#rockHowToPanel .purchase-guide-content{font-size:clamp(10px,3.4cqw,17px);gap:1em}
+#rockHowToPanel .purchase-guide-steps{gap:.75em;line-height:1.45}
+#rockTitle #rockHowToPanel:before{top:84%}
+@media(max-height:500px){
+  #rockTitle #rockHowToPanel{top:30%}
+  #rockTitle #rockHowToPanel:before{top:88%}
+}
 #purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
 .purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#392052;transform:translate(-58%,-50%) rotate(45deg)}
 .purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(3px,1cqw,6px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,2.9cqw,15px)/1.32 system-ui,sans-serif}
@@ -745,6 +753,19 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
         <a class="rock-series-link rock-sana" href="https://sao8-quiz.github.io/japan-sana/" target="_blank" rel="noopener noreferrer" aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ（新しいタブで開く）"><span class="rock-series-flag" aria-hidden="true">🇯🇵</span><span class="rock-series-name"><strong>サナちゃん</strong><small>47都道府県地図クイズ</small></span><img class="rock-series-avatar" src="series-japan-sana-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
       </nav>
     </details>
+    <details id="rockHowTo" class="official-link-menu">
+      <summary class="official-link-trigger" aria-controls="rockHowToPanel">あそび方 <span class="official-link-caret" aria-hidden="true">▶</span></summary>
+      <section id="rockHowToPanel" class="purchase-guide-panel" aria-label="あそび方">
+        <div class="purchase-guide-content">
+          <h2 class="purchase-guide-price">あそび方</h2>
+          <ol class="purchase-guide-steps">
+            <li>「ゲームスタート」をタップ。</li>
+            <li>「ランダム」では、色が変わった国の名前を選ぼう。</li>
+            <li>正解と首都をチェック！</li>
+          </ol>
+        </div>
+      </section>
+    </details>
     <details id="officialLinks" class="official-link-menu">
       <summary id="officialLinksToggle" class="official-link-trigger" aria-controls="officialLinksPanel">公式リンク <span class="official-link-caret" aria-hidden="true">▶</span></summary>
       <nav id="officialLinksPanel" class="official-link-panel" aria-label="公式リンク">
@@ -754,22 +775,24 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
         <a class="official-link-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer" aria-label="note（新しいタブで開く）">note<span aria-hidden="true">›</span></a>
       </nav>
     </details>
-    <script id="official-links-js">(function(){
-      const menu=document.getElementById('officialLinks'), series=document.getElementById('rockSeries'), toggle=document.getElementById('officialLinksToggle');
-      menu.addEventListener('toggle',()=>{if(menu.open)series.open=false;});
-      series.addEventListener('toggle',()=>{if(series.open)menu.open=false;});
-      document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;toggle.focus();}});
-      new MutationObserver(()=>{if(document.getElementById('rockTitle').hidden)menu.open=false;}).observe(document.getElementById('rockTitle'),{attributes:true,attributeFilter:['hidden']});
+    <script id="rock-title-menus-js">(function(){
+      const screen=document.getElementById('rockTitle');
+      const menus=screen.querySelectorAll('details');
+      function closeMenus(except){
+        for(const menu of menus) if(menu!==except) menu.open=false;
+      }
+      for(const menu of menus){
+        menu.addEventListener('toggle',()=>{if(menu.open)closeMenus(menu);});
+      }
+      document.addEventListener('click',e=>closeMenus(e.target.closest('details')));
+      document.addEventListener('keydown',e=>{
+        if(e.key!=='Escape')return;
+        const menu=screen.querySelector('details[open]');
+        if(menu){menu.open=false;menu.querySelector('summary').focus();}
+      });
+      new MutationObserver(()=>{if(screen.hidden)closeMenus();})
+        .observe(screen,{attributes:true,attributeFilter:['hidden']});
     })();</script>
-<script id="purchase-guide-js">(function(){
-  const guide=document.getElementById('purchaseGuide'), toggle=document.getElementById('purchaseGuideToggle'), series=document.getElementById('rockSeries'), official=document.getElementById('officialLinks'), screen=document.getElementById('rockTitle');
-  guide.addEventListener('toggle',()=>{if(guide.open){series.open=false;official.open=false;}});
-  [series,official].forEach(menu=>menu.addEventListener('toggle',()=>{if(menu.open)guide.open=false;}));
-  document.addEventListener('click',e=>{if(guide.open&&!guide.contains(e.target))guide.open=false;});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.open){guide.open=false;toggle.focus();}});
-  new MutationObserver(()=>{if(screen.hidden)guide.open=false;}).observe(screen,{attributes:true,attributeFilter:['hidden']});
-})();</script>
 
 
     <p id="rockLaunchMessage" hidden role="status"></p>
@@ -1204,9 +1227,6 @@ document.getElementById('rockResetCancel').addEventListener('click',()=>resetDia
 document.getElementById('rockResetConfirm').addEventListener('click',()=>{const kind=resetKind;resetDialog.close();if(kind)enterRockGame(kind);});
 resetDialog.addEventListener('close',()=>{resetKind=null;});
 
-const rockSeries=document.getElementById('rockSeries');
-document.addEventListener('click',e=>{if(rockSeries.open&&!rockSeries.contains(e.target))rockSeries.open=false;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rockSeries.open){rockSeries.open=false;document.getElementById('rockSeriesToggle').focus();}});
 function bindRockAvatarToggle(){document.getElementById('rockToggle').addEventListener('click',function(){
  const a=document.getElementById('rockAvatar');a.hidden=!a.hidden;this.textContent=a.hidden?'✦ OFF':'✦ ON';this.setAttribute('aria-pressed',String(!a.hidden));
 });}
