@@ -1,7 +1,7 @@
 ;/* PWA manifest for this title. Keep the game HTML and save data unchanged. */
 (()=>{
  if(!document.head.querySelector('link[rel="manifest"]')){
-  const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='./manifest.webmanifest';document.head.appendChild(manifest);
+  const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='./manifest.webmanifest?v=2';document.head.appendChild(manifest);
  }
 })();
 /* Title interactions, attached before the large game bundle is parsed. */
