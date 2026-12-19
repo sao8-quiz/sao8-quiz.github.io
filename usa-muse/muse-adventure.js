@@ -7,9 +7,9 @@ const root=document.getElementById('museAdventureShow');if(!root)return;
 const specs={
  rappel:{label:'アリゾナ・ロープ探検',h:163,route:[[204,285,'rappel',5.4,215,407]]},
  canoe:{label:'ミシシッピ川・カヌー',h:147,route:[[552,306,'canoe',6.2,586,484]]},
- balloon:{label:'ニューメキシコ・気球',h:184,route:[[305,407,'balloon',6.8,345,406]]},
+ balloon:{label:'ニューメキシコ・気球',h:220.8,route:[[305,407,'balloon',6.8,345,406]]},
  horse:{label:'テキサス・乗馬',h:166,route:[[375,445,'horse',5.4,510,480]]},
- dogsled:{label:'アラスカ・犬ぞり',h:128,route:[[105,529,'dogsled',5.0,192,548]]},
+ dogsled:{label:'アラスカ・犬ぞり',h:153.6,route:[[128,529,'dogsled',5.0,192,548]]},
  bike:{label:'オレゴン・マウンテンバイク',h:143,route:[[90,160,'bike',5.2,165,190]]}
 };
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
