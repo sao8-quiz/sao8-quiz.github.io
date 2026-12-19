@@ -47,6 +47,19 @@ window.SANA_PRONE_ASSETS={"pink":{"src":"data:image/webp;base64,UklGRjDHAABXRUJQ
       // Move the pointer around its grip; the stationary hand is layered above the shaft.
       segment('sanaPresenterStick','M0 0 H91 V183 L75 193 H0 Z','sana-presenter-stick');
       segment('sanaPresenterBody','M86 0 H'+a.w+' V'+a.h+' H0 V190 H74 L86 180 Z','');
+      // Close just the mouth using an independently generated animation frame.
+      // Keep the original head, eyes, pose, and pointer completely unchanged.
+      if(a.closed){
+        var m=a.closed,gradient=make('radialGradient',{id:'sanaPresenterMouthFeather',cx:'50%',cy:'50%',r:'50%'});
+        gradient.appendChild(make('stop',{offset:'0%','stop-color':'white','stop-opacity':'1'}));
+        gradient.appendChild(make('stop',{offset:'82%','stop-color':'white','stop-opacity':'1'}));
+        gradient.appendChild(make('stop',{offset:'100%','stop-color':'white','stop-opacity':'0'}));
+        defs.appendChild(gradient);
+        var mask=make('mask',{id:'sanaPresenterMouthMask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:m.x,y:m.y,width:m.w,height:m.h});
+        mask.appendChild(make('rect',{x:m.x,y:m.y,width:m.w,height:m.h,fill:'url(#sanaPresenterMouthFeather)'}));
+        defs.appendChild(mask);
+        v.appendChild(make('image',{href:m.src,x:m.x,y:m.y,width:m.w,height:m.h,preserveAspectRatio:'none','class':'sana-presenter-mouth','mask':'url(#sanaPresenterMouthMask)','pointer-events':'none'}));
+      }
       stage.appendChild(v);svg.appendChild(stage);
     }
     stage.setAttribute('class','sana-presenter'+(reduced||paused?' sana-presenter-paused':''));
