@@ -3,7 +3,7 @@
   const $=id=>document.getElementById(id);
   const screen=$('museTitle'),art=$('museTitleArt'),badge=$('musePaidBadge'),series=$('museSeries'),status=$('museTitleStatus'),confirmBox=$('museTitleConfirm'),voice=$('museTitleVoice');
   const paths={lookback:'title-lookback.webp?v=20261219-2',normal:'title-normal.webp',cheer:'title-cheer.webp',jump:'title-jump.webp'};
-  let app=null,pose='lookback',paid=false,loadingPose=0,voiceOn=false,audio=null;
+  let app=null,pose='lookback',paid=false,loadingPose=0,voiceOn=false,audio=null,pendingMode=null;
   const voiceKey='usa50_muse_title_voice';
   const voiceFiles={cheer:'title-voice-cheer.mp3?v=20261219-5',jump:'title-voice-jump.mp3?v=20261219-5'};
   try{voiceOn=localStorage.getItem(voiceKey)==='on';}catch(e){}
@@ -31,20 +31,21 @@
     img.src=paths[next];
   }
   function mainWrap(){return document.querySelector('.wrap');}
+  function finishBoot(){document.documentElement.classList.remove('muse-title-boot','muse-title-direct');}
   function show(){
     const wrap=mainWrap();if(wrap){wrap.setAttribute('data-muse-title-hidden','');wrap.setAttribute('inert','');}
     document.documentElement.classList.add('muse-title-open');
     screen.hidden=false;series.open=false;confirmBox.hidden=true;badge.hidden=!paid;syncVoice();showStatus('');
-    setPose('lookback');
+    setPose('lookback');finishBoot();
   }
   function hide(){
     stopVoice();
     const wrap=mainWrap();if(wrap){wrap.removeAttribute('data-muse-title-hidden');wrap.removeAttribute('inert');}
     document.documentElement.classList.remove('muse-title-open');
     screen.hidden=true;series.open=false;confirmBox.hidden=true;showStatus('');
-    window.scrollTo(0,0);
+    finishBoot();window.scrollTo(0,0);
   }
-  function request(mode){if(!app)return;showStatus('');series.open=false;if(mode==='full'){confirmBox.hidden=false;$('museTitleCancel').focus();return;}hide();app.launch(mode);}
+  function request(mode){if(!app){pendingMode=mode;showStatus('ゲームを読み込み中…');return;}showStatus('');series.open=false;if(mode==='full'){confirmBox.hidden=false;$('museTitleCancel').focus();return;}hide();app.launch(mode);}
   $('museStart').addEventListener('click',()=>request('resume'));
   $('museFresh').addEventListener('click',()=>request('fresh'));
   $('museFull').addEventListener('click',()=>request('full'));
@@ -62,7 +63,7 @@
       app=config;paid=config.paid===true;badge.hidden=!paid;syncVoice();
       let skip=false;try{skip=sessionStorage.getItem('museTitleSkipOnce')==='1';sessionStorage.removeItem('museTitleSkipOnce');}catch(e){}
       try{const q=new URLSearchParams(location.search);if(q.has('mode')||q.has('region'))skip=true;}catch(e){}
-      if(!skip)show();else hide();
+      if(!skip){show();const pending=pendingMode;pendingMode=null;if(pending)request(pending);}else{pendingMode=null;hide();}
       // Preload only accessible artwork; do not display paid variants in the trial.
       (paid?['normal','cheer','jump']:['normal']).forEach(p=>{const i=new Image();i.src=paths[p];});
     },
