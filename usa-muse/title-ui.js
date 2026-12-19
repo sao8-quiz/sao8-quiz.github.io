@@ -30,13 +30,14 @@
     img.onerror=()=>{if(ticket===loadingPose)showStatus('画像を読み込めませんでした。もう一度お試しください。');};
     img.src=paths[next];
   }
+  function cheerfulDefault(){return !!(paid&&app&&typeof app.isCheer==='function'&&app.isCheer());}
   function mainWrap(){return document.querySelector('.wrap');}
   function finishBoot(){document.documentElement.classList.remove('muse-title-boot','muse-title-direct');}
   function show(){
     const wrap=mainWrap();if(wrap){wrap.setAttribute('data-muse-title-hidden','');wrap.setAttribute('inert','');}
     document.documentElement.classList.add('muse-title-open');
     screen.hidden=false;series.open=false;confirmBox.hidden=true;badge.hidden=!paid;syncVoice();showStatus('');
-    setPose('lookback');finishBoot();
+    setPose(cheerfulDefault()?'cheer':'lookback');finishBoot();
   }
   function hide(){
     stopVoice();
@@ -51,7 +52,7 @@
   $('museFull').addEventListener('click',()=>request('full'));
   $('museTitleCancel').addEventListener('click',()=>{confirmBox.hidden=true;$('museFull').focus();});
   $('museTitleConfirmYes').addEventListener('click',()=>{if(app){confirmBox.hidden=true;app.fullReset();}});
-  $('musePoseTap').addEventListener('click',()=>{if(!series.open)setPose(pose==='lookback'?'normal':'lookback');});
+  $('musePoseTap').addEventListener('click',()=>{if(!series.open)setPose(cheerfulDefault()?(pose==='cheer'?'jump':'cheer'):(pose==='lookback'?'normal':'lookback'));});
   badge.addEventListener('click',()=>{
     if(!paid)return;
     const cycle=['lookback','cheer','jump','normal'];const next=cycle[(cycle.indexOf(pose)+1)%cycle.length];setPose(next);playVoice(next);badge.classList.remove('is-sparkling');void badge.offsetWidth;badge.classList.add('is-sparkling');
