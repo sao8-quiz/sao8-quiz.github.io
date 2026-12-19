@@ -46,3 +46,12 @@ html.muse-title-open{overflow:hidden}
 .muse-title-voice{position:absolute;z-index:7;left:14.1%;width:28%;top:79%;height:4.6%;min-height:24px;box-sizing:border-box;border:1px solid #e0ba75;border-radius:6px;background:linear-gradient(#173c80,#071b55);color:#fff1ce;font:800 clamp(8px,3.05cqw,16px)/1.2 system-ui;padding:1px 2px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .muse-title-voice[aria-pressed=true]{background:linear-gradient(#a56e2b,#24477f);border-color:#fff1bc}
 .muse-title-voice:focus-visible{outline:2px solid #fff7bd;outline-offset:2px}
+
+/* Game: enlarge only the two airborne cheer correct-answer poses by 20%. */
+#muse[data-cheer].cheerJump #museCheerMotion .cheer-leap-a,
+#muse[data-cheer].cheerJump #museCheerMotion .cheer-leap-b{
+  x:762.336px;
+  y:309.896px;
+  width:211.968px;
+  height:282.624px;
+}
