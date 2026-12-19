@@ -12,7 +12,7 @@ function image(parent,asset,attrs={}){return add(parent,'image',{x:asset.x||0,y:
 function pose(svg,asset,name,still){
  const phase=add(svg,'g',{class:'muse-professor-'+name}),s=235.2/asset.h;
  // Same bottom center for both poses. Horizontal skew is about the floor, never a bounce.
- const positioned=add(phase,'g',{transform:'translate(883 582) scale('+s+') translate('+(-asset.foot)+' '+(-asset.h)+')'});
+ const positioned=add(phase,'g',{transform:'translate(883 596) scale('+s+') translate('+(-asset.foot)+' '+(-asset.h)+')'});
  const floor=add(positioned,'g',{transform:'translate(0 '+asset.h+')'}),sway=add(floor,'g');
  if(!still)add(sway,'animateTransform',{attributeName:'transform',type:'skewX',values:'0;0.55;0;-0.55;0',dur:'4.6s',repeatCount:'indefinite'});
  const art=add(sway,'g',{transform:'translate(0 '+(-asset.h)+')'});
