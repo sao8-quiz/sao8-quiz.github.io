@@ -30,39 +30,51 @@ window.SANA_PRONE_ASSETS={"pink":{"src":"data:image/webp;base64,UklGRjDHAABXRUJQ
   }
   function presenter(svg,look,reduced,paused){
     var a=window.SANA_PRESENTER_ASSETS&&window.SANA_PRESENTER_ASSETS[look];
+    var b=window.SANA_PRESENTER_FRONT_ASSETS&&window.SANA_PRESENTER_FRONT_ASSETS[look];
     if(!svg||!a){stop(svg,'sanaPresenter');return false;}
     var stage=svg.querySelector('#sanaPresenter');
-    if(stage&&stage.getAttribute('data-look')!==look){stage.remove();stage=null;}
+    if(stage&&(stage.getAttribute('data-look')!==look||stage.getAttribute('data-front')!==String(!!b))){stage.remove();stage=null;}
     if(!stage){
-      stage=make('g',{id:'sanaPresenter','data-look':look,'pointer-events':'none','aria-hidden':'true'});
-      var v=make('svg',{x:660,y:634,width:335,height:339,viewBox:'0 0 '+a.w+' '+a.h,preserveAspectRatio:'xMaxYMax meet',overflow:'visible','pointer-events':'none'});
-      var defs=make('defs');v.appendChild(defs);
-      function segment(id,d,cls){
-        var clip=make('clipPath',{id:id,clipPathUnits:'userSpaceOnUse'});clip.appendChild(make('path',{d:d}));defs.appendChild(clip);
-        var outer=make('g',{'class':cls||'','pointer-events':'none'});
-        var inner=make('g',{'clip-path':'url(#'+id+')'});
-        inner.appendChild(make('image',{href:a.src,x:0,y:0,width:a.w,height:a.h,'pointer-events':'none'}));
-        outer.appendChild(inner);v.appendChild(outer);
+      stage=make('g',{id:'sanaPresenter','data-look':look,'data-front':String(!!b),'pointer-events':'none','aria-hidden':'true'});
+      function pose(asset,front){
+        var tag=front?'Front':'Point';
+        var layer=make('g',{'class':front?'sana-presenter-front':'sana-presenter-pointing','pointer-events':'none'});
+        var v=make('svg',{x:front?651:660,y:634,width:335,height:339,viewBox:'0 0 '+asset.w+' '+asset.h,preserveAspectRatio:'xMaxYMax meet',overflow:'visible','pointer-events':'none'});
+        var defs=make('defs');v.appendChild(defs);
+        function raster(){return make('image',{href:asset.src,x:0,y:0,width:asset.w,height:asset.h,'pointer-events':'none'});}
+        function segment(id,d,cls){
+          var clip=make('clipPath',{id:id,clipPathUnits:'userSpaceOnUse'});clip.appendChild(make('path',{d:d}));defs.appendChild(clip);
+          var outer=make('g',{'class':cls||'','pointer-events':'none'});
+          var inner=make('g',{'clip-path':'url(#'+id+')'});
+          inner.appendChild(raster());
+          outer.appendChild(inner);v.appendChild(outer);
+        }
+        if(front){
+          // The lowered pointer and clasped hands are drawn together as one intact pose.
+          v.appendChild(raster());
+        } else {
+          // Move the pointing stick around the grip; the hand is layered above the shaft.
+          segment('sanaPresenterStick','M0 0 H91 V183 L75 193 H0 Z','sana-presenter-stick');
+          segment('sanaPresenterBody','M86 0 H'+asset.w+' V'+asset.h+' H0 V190 H74 L86 180 Z','');
+        }
+        if(asset.closed){
+          var m=asset.closed,gradientId='sanaPresenter'+tag+'MouthFeather',maskId='sanaPresenter'+tag+'MouthMask';
+          var gradient=make('radialGradient',{id:gradientId,cx:'50%',cy:'50%',r:'50%'});
+          gradient.appendChild(make('stop',{offset:'0%','stop-color':'white','stop-opacity':'1'}));
+          gradient.appendChild(make('stop',{offset:'82%','stop-color':'white','stop-opacity':'1'}));
+          gradient.appendChild(make('stop',{offset:'100%','stop-color':'white','stop-opacity':'0'}));
+          defs.appendChild(gradient);
+          var mask=make('mask',{id:maskId,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:m.x,y:m.y,width:m.w,height:m.h});
+          mask.appendChild(make('rect',{x:m.x,y:m.y,width:m.w,height:m.h,fill:'url(#'+gradientId+')'}));
+          defs.appendChild(mask);
+          v.appendChild(make('image',{href:m.src,x:m.x,y:m.y,width:m.w,height:m.h,preserveAspectRatio:'none','class':'sana-presenter-mouth','mask':'url(#'+maskId+')','pointer-events':'none'}));
+        }
+        layer.appendChild(v);stage.appendChild(layer);
       }
-      // Move the pointer around its grip; the stationary hand is layered above the shaft.
-      segment('sanaPresenterStick','M0 0 H91 V183 L75 193 H0 Z','sana-presenter-stick');
-      segment('sanaPresenterBody','M86 0 H'+a.w+' V'+a.h+' H0 V190 H74 L86 180 Z','');
-      // Close just the mouth using an independently generated animation frame.
-      // Keep the original head, eyes, pose, and pointer completely unchanged.
-      if(a.closed){
-        var m=a.closed,gradient=make('radialGradient',{id:'sanaPresenterMouthFeather',cx:'50%',cy:'50%',r:'50%'});
-        gradient.appendChild(make('stop',{offset:'0%','stop-color':'white','stop-opacity':'1'}));
-        gradient.appendChild(make('stop',{offset:'82%','stop-color':'white','stop-opacity':'1'}));
-        gradient.appendChild(make('stop',{offset:'100%','stop-color':'white','stop-opacity':'0'}));
-        defs.appendChild(gradient);
-        var mask=make('mask',{id:'sanaPresenterMouthMask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:m.x,y:m.y,width:m.w,height:m.h});
-        mask.appendChild(make('rect',{x:m.x,y:m.y,width:m.w,height:m.h,fill:'url(#sanaPresenterMouthFeather)'}));
-        defs.appendChild(mask);
-        v.appendChild(make('image',{href:m.src,x:m.x,y:m.y,width:m.w,height:m.h,preserveAspectRatio:'none','class':'sana-presenter-mouth','mask':'url(#sanaPresenterMouthMask)','pointer-events':'none'}));
-      }
-      stage.appendChild(v);svg.appendChild(stage);
+      pose(a,false);if(b)pose(b,true);
+      svg.appendChild(stage);
     }
-    stage.setAttribute('class','sana-presenter'+(reduced||paused?' sana-presenter-paused':''));
+    stage.setAttribute('class','sana-presenter'+(!b?' sana-presenter-single':'')+(reduced||paused?' sana-presenter-paused':''));
     return true;
   }
   window.sanaExtraMotion={prone:prone,presenter:presenter,stop:stop};
