@@ -132,14 +132,14 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museTitle .purchase-guide-panel{position:absolute;z-index:10;left:53.6%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#16366d,#07183d);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
 #purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
 .purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
-.purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(4px,1.3cqw,9px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,3.1cqw,17px)/1.4 system-ui,sans-serif}
+.purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(3px,1cqw,6px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,2.9cqw,15px)/1.32 system-ui,sans-serif}
 .purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
 .purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
-.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:grid;gap:clamp(3px,1.35cqw,9px);line-height:1.4}
+.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:flex;flex-direction:column;gap:clamp(3px,.85cqw,5px);line-height:1.32;min-height:0;overflow:auto;overscroll-behavior:contain}
 .purchase-guide-steps li{padding-left:.12em}
 .purchase-guide-steps li strong{color:#ffe4a8;font-weight:900}
 .purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
-.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9.5cqw,50px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,46px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
 .purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
 .purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
@@ -1445,9 +1445,9 @@ svg.usmap.zoomed{ overflow:hidden; }
           <p class="purchase-guide-price">購入版 300円</p>
           <p class="purchase-guide-sub">買い切り・追加料金なし</p>
           <ol class="purchase-guide-steps">
-            <li>BOOTHで購入版を購入。</li>
-            <li>ダウンロードしたPDFで6桁のコードを確認。</li>
-            <li>ゲーム開始後、🔒付き機能を押し、コードを入力して解除。</li>
+            <li>BOOTHで購入。</li>
+            <li>購入後のPDFで6桁コードを確認。</li>
+            <li>ゲーム内の🔒付き機能でコードを入力・解除。</li>
             <li><strong>購入特典：</strong>全モード解放・チア衣装・限定ボイス。</li>
           </ol>
           <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9401255" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
