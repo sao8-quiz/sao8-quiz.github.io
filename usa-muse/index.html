@@ -1500,7 +1500,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   <div class="header">
     <div class="title">
       <span class="title-main">全米50州 地図クイズ</span>
-      <span class="title-sub"><span class="version-tag">Ver2.9</span><span class="streak-badge" id="streakBadge"></span></span>
+      <span class="title-sub"><span class="version-tag">Ver3.0</span><span class="streak-badge" id="streakBadge"></span></span>
     </div>
     <div class="stats">
       <div class="stat"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
@@ -1770,6 +1770,22 @@ svg.usmap.zoomed{ overflow:hidden; }
   <svg class="cheer-frame cheer-dance-b" x="748" y="363" width="230.4" height="230.4" viewBox="1024 512 512 512" overflow="hidden"><use href="#museCheerAtlas"/></svg>
  </g>
 </g>
+<g id="museCheerRun" clip-path="url(#peekEdge)" pointer-events="none" aria-hidden="true">
+ <defs><image id="museCheerRunAtlas" width="880" height="512" href="muse-cheer-run.webp?v=1"/></defs>
+ <g id="cheerRunTrack">
+ <ellipse cx="872" cy="582" rx="43" ry="5.5" fill="#3a4b69" opacity=".12"/>
+ <g class="cheer-run-bob">
+  <g class="cheer-run-right">
+   <svg class="cheer-run-a" x="762" y="361.5" width="198" height="230.4" viewBox="0 0 440 512" overflow="hidden"><use href="#museCheerRunAtlas"/></svg>
+   <svg class="cheer-run-b" x="762" y="361.5" width="198" height="230.4" viewBox="440 0 440 512" overflow="hidden"><use href="#museCheerRunAtlas"/></svg>
+  </g>
+  <g class="cheer-run-left" transform="translate(1744 0) scale(-1 1)">
+   <svg class="cheer-run-a" x="762" y="361.5" width="198" height="230.4" viewBox="0 0 440 512" overflow="hidden"><use href="#museCheerRunAtlas"/></svg>
+   <svg class="cheer-run-b" x="762" y="361.5" width="198" height="230.4" viewBox="440 0 440 512" overflow="hidden"><use href="#museCheerRunAtlas"/></svg>
+  </g>
+ </g>
+ </g>
+</g>
 <g id="museRelax" pointer-events="none" aria-hidden="true">
  <ellipse cx="870.6" cy="580" rx="79.2" ry="5.4" fill="#3a4b69" opacity=".12"/>
  <image class="relax-a" x="786.6" y="482.73" width="170.4" height="97.6" href="muse-relax-1.webp?v=1"/>
@@ -1820,8 +1836,8 @@ svg.usmap.zoomed{ overflow:hidden; }
   <script src="muse-adventure.js?v=2"></script>
   <script>
 window.buddy=(()=>{
-const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
-const cheerMotionTimes={cheerIdle:4800,cheerJump:1100,cheerKick:1650,cheerDance:7200};
+const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
+const cheerMotionTimes={cheerIdle:4800,cheerJump:1100,cheerKick:1650,cheerDance:7200,cheerRun:8400};
 const adventures=window.museAdventures||null;
 if(adventures)Object.assign(book,adventures.labels);
 const bonus={pet:0,lift:1,land:3,worry:4,yawn:5,clap:6,medal:7,cake:8,hug:0,cheer:6,best:0};
@@ -1936,7 +1952,7 @@ function museum(){
 }
 
 let tapsAt=[],sulkFrame=0;const el=document.getElementById('muse'),trip=document.getElementById('outing'),pose=document.getElementById('pose'),ripple=document.getElementById('ripple');
-let idle,done,n=0,frame=0,relaxNext=true,cheerLeap=0;
+let idle,done,n=0,frame=0,relaxNext=true,cheerLeap=0,cheerRunNext=true;
 let lastStop='',oldStopBag=[],newStopBag=[];
 function pickAdventureStops(pool,count,bag){
  const picked=[],indexes=[];
@@ -2305,11 +2321,15 @@ function relax(){
 }
 function idleAction(){
  if(!enabled||tourPresenting)return;
- if(isCheerSelected()){start();return}
+ if(isCheerSelected()){
+  if(cheerRunNext&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cheerRunNext=false;play('cheerRun',cheerMotionTimes.cheerRun)}
+  else{cheerRunNext=true;start()}
+  return;
+ }
  if(relaxNext){relaxNext=false;relax()}
  else{relaxNext=true;start()}
 }
-function wake(){if(!enabled||tourPresenting)return;if(['special','relax'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
+function wake(){if(!enabled||tourPresenting)return;if(['special','relax','cheerRun'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
 clearTimeout(idle);if(frame){cancelAnimationFrame(frame);frame=0}
 if(['sleep','outing'].includes(el.getAttribute('class')))show('');
 idle=setTimeout(idleAction,15000)
@@ -2380,6 +2400,25 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
 @keyframes mCheerDanceB{0%,33.333%,66.667%,100%{opacity:0}16.667%,50%{opacity:1}}
 @keyframes mCheerDanceKick{0%,83.333%,100%{opacity:0}66.667%{opacity:1}}
 @keyframes mCheerDanceAir{0%,100%{opacity:0}83.333%{opacity:1}}
+
+/* Cheer-only jogging exit, pause outside the map, and mirrored return. */
+#muse #museCheerRun{display:none}
+#muse[data-cheer].cheerRun #museCheerRun{display:inline}
+#muse.cheerRun #museHomeScale,#muse.cheerRun>ellipse,#muse.cheerRun #pat{display:none}
+#museCheerRun .cheer-run-right,#museCheerRun .cheer-run-a{opacity:1}
+#museCheerRun .cheer-run-left,#museCheerRun .cheer-run-b{opacity:0}
+#muse.cheerRun #cheerRunTrack{animation:mCheerRunTrack 8.4s linear both}
+#muse.cheerRun .cheer-run-right{animation:mCheerRunRight 8.4s step-end both}
+#muse.cheerRun .cheer-run-left{animation:mCheerRunLeft 8.4s step-end both}
+#muse.cheerRun .cheer-run-a{animation:mCheerRunStepA .36s step-end infinite}
+#muse.cheerRun .cheer-run-b{animation:mCheerRunStepB .36s step-end infinite}
+#muse.cheerRun .cheer-run-bob{animation:mCheerRunBob .36s ease-in-out infinite}
+@keyframes mCheerRunTrack{0%{transform:translateX(0)}22%,76%{transform:translateX(210px)}100%{transform:translateX(0)}}
+@keyframes mCheerRunRight{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes mCheerRunLeft{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes mCheerRunStepA{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes mCheerRunStepB{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes mCheerRunBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
 #museCheerNotice{font-weight:800;color:var(--accent,#196598);text-align:center;margin:8px 0}
 #museCheerNotice[hidden]{display:none!important}
