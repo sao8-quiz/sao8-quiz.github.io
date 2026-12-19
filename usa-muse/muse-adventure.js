@@ -5,12 +5,12 @@ const MUSE_ADVENTURE_ASSETS={"rappel":{"w":363,"h":470,"src":"data:image/webp;ba
 const assets=MUSE_ADVENTURE_ASSETS,NS='http://www.w3.org/2000/svg';
 const root=document.getElementById('museAdventureShow');if(!root)return;
 const specs={
- rappel:{label:'アリゾナ・ロープ探検',h:163,route:[[204,285,'rappel',5.4,215,407]]},
+ rappel:{label:'アリゾナ・ロープ探検',h:195.6,route:[[204,309,'rappel',5.4,222,478]]},
  canoe:{label:'ミシシッピ川・カヌー',h:147,route:[[552,306,'canoe',6.2,586,484]]},
  balloon:{label:'ニューメキシコ・気球',h:220.8,route:[[305,407,'balloon',6.8,345,406]]},
  horse:{label:'テキサス・乗馬',h:166,route:[[375,445,'horse',5.4,510,480]]},
  dogsled:{label:'アラスカ・犬ぞり',h:153.6,route:[[128,529,'dogsled',5.0,192,548]]},
- bike:{label:'オレゴン・マウンテンバイク',h:143,route:[[90,160,'bike',5.2,165,190]]}
+ bike:{label:'オレゴン・マウンテンバイク',h:171.6,route:[[90,190,'bike',5.2,218,238]]}
 };
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
 function node(tag,attrs,parent=root){const n=document.createElementNS(NS,tag);set(n,attrs);parent.appendChild(n);return n}
@@ -37,12 +37,12 @@ function render(k,x,y,t,u,quiet=false){
  x=clamp(x,w/2+8,952-w/2);const ground=clamp(y,h+8,590);
  let xx=x,yy=ground,angle=0,alt=0;
  const q=quiet?0:1;
- if(k==='rappel'){angle=q*7*Math.sin(t*3.3)*Math.sin(Math.PI*u);xx+=q*8*Math.sin(t*3.3)*Math.sin(Math.PI*u)}
+ if(k==='rappel'){angle=q*10*Math.sin(t*3.3)*Math.sin(Math.PI*u);xx+=q*13*Math.sin(t*3.3)*Math.sin(Math.PI*u)}
  if(k==='canoe'){xx+=q*8*Math.sin(t*2.2);yy+=q*3*Math.sin(t*4.8);angle=q*5*Math.sin(t*4.8)}
  if(k==='balloon'){alt=q*102*Math.sin(Math.PI*u);xx+=q*12*Math.sin(t*1.6)*Math.sin(Math.PI*u);yy-=alt;angle=q*3.6*Math.sin(t*2)}
  if(k==='horse'){yy-=q*14*Math.abs(Math.sin(t*8));angle=q*5*Math.sin(t*8)}
  if(k==='dogsled'){yy-=q*3*Math.abs(Math.sin(t*9));angle=q*2.3*Math.sin(t*7)}
- if(k==='bike'){yy-=q*4*Math.abs(Math.sin(t*7));angle=q*3*Math.sin(t*5)}
+ if(k==='bike'){yy-=q*7*Math.abs(Math.sin(t*7));angle=q*5*Math.sin(t*5)}
  xx=clamp(xx,w/2+8,952-w/2);yy=clamp(yy,h+7,590);
  let pivotX=0,pivotY=0;
  if(k==='rappel'){
