@@ -471,6 +471,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepPanel h2{font-size:1.25em;text-align:center;margin:0 0 .7em}#deepPanel h3{font-size:1.05em;color:#ffda8c;margin:.8em 0 .25em}#deepPanel p{margin:.55em 0}#deepPanel a{color:#ffe3a0}#deepPanel button{font:700 1em system-ui;background:#153f75;color:#fff5db;border:1px solid #e7bd65;border-radius:6px;padding:.55em;margin:.25em 0;cursor:pointer}#deepPanel .deep-close{float:right;padding:.15em .5em;margin:0 0 .4em .4em}
 #deepPanel .deep-danger{background:#7e2935}.deep-link{display:block;padding:.6em 0;border-bottom:1px solid #55668c;text-decoration:none}
 .deep-gamebar{display:flex;gap:5px;justify-content:space-between;flex-shrink:0}.deep-gamebar button{font:700 .74rem system-ui;background:var(--surface);color:var(--ink);padding:3px 8px;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.deep-return-row #deepBack{flex:1;min-width:0;padding:4px 5px;border-radius:999px;border:1px solid #7954a3;background:#7954a3;color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation}.deep-return-row #deepBack:focus-visible{outline:2px solid #bda5e7;outline-offset:2px}@media(max-width:400px){.deep-return-row{gap:3px}.deep-return-row .mode-row-label{width:38px}.deep-return-row button{font-size:.69rem;padding-left:2px;padding-right:2px}.deep-return-row #autoTourBtn{flex:1.25}.deep-return-row #deepBack{font-size:.69rem}}
 .deep-actor{position:absolute;bottom:5%;left:0;height:45%;max-width:28%;object-fit:contain;object-position:bottom left;z-index:3;pointer-events:none;transform-origin:50% 100%;animation:deepIdle 4s ease-in-out infinite;filter:drop-shadow(0 2px 2px #17335825)}
 .deep-actor.deep-small{height:26%;max-width:18%;opacity:.85}
 @media(max-width:700px){.deep-actor{left:-14px;height:49.5%;max-width:30.8%}.deep-actor.deep-small{height:28.6%;max-width:19.8%}}
@@ -508,7 +509,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   <div class="header">
     <div class="title">
       <span>ディープちゃんと行く！アジア地図クイズ</span>
-      <span class="title-ver">Ver1.9</span>
+      <span class="title-ver">Ver2.0</span>
       <span class="title-streak" id="titleStreak"></span>
     </div>
     <div class="stats">
@@ -525,7 +526,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
     </div>
   </div>
 
-  <div class="deep-gamebar"><button id="deepBack" type="button">◀ タイトル</button><button id="deepActorToggle" type="button" aria-pressed="true">🌸 ディープ ON</button></div><div class="mode-toggle">
+  <div class="deep-gamebar"><button id="deepActorToggle" type="button" aria-pressed="true">🌸 ディープ ON</button></div><div class="mode-toggle">
     <div class="mode-row">
       <span class="mode-row-label">クイズ</span>
       <button class="mode-btn" data-mode="random">ランダム</button>
@@ -533,11 +534,11 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
       <button class="mode-btn" data-mode="silhouette">シルエット</button>
       <button class="mode-btn" data-mode="flag">国旗</button>
     </div>
-    <div class="mode-row">
+    <div class="mode-row deep-return-row">
       <span class="mode-row-label study-label">学習</span>
       <button class="mode-btn study" data-mode="alpha">ABC順</button>
       <button class="mode-btn study" data-mode="weak" id="weakModeBtn" disabled>苦手国</button>
-      <button class="mode-btn study" data-mode="autoTour" id="autoTourBtn">🎬 自動解説</button>
+      <button class="mode-btn study" data-mode="autoTour" id="autoTourBtn">🎬 自動解説</button><button id="deepBack" type="button" aria-label="タイトル画面に戻る" title="タイトル画面に戻る">タイトル</button>
     </div>
     <div class="mode-row">
       <span class="mode-row-label hard-label">逆引き</span>
