@@ -1500,7 +1500,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   <div class="header">
     <div class="title">
       <span class="title-main">全米50州 地図クイズ</span>
-      <span class="title-sub"><span class="version-tag">Ver2.1</span><span class="streak-badge" id="streakBadge"></span></span>
+      <span class="title-sub"><span class="version-tag">Ver2.2</span><span class="streak-badge" id="streakBadge"></span></span>
     </div>
     <div class="stats">
       <div class="stat"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
@@ -1680,6 +1680,21 @@ svg.usmap.zoomed{ overflow:hidden; }
 #muse #outing,#muse.outing>.actor,#muse.outing>ellipse{display:none}#muse.outing #outing{display:inline}#muse[data-disabled]{display:none!important}#museSwitch{cursor:pointer;position:relative;font:700 10px/1.4 system-ui;color:white;background:#196598;border:0;border-radius:12px;padding:1px 5px;white-space:nowrap;vertical-align:middle}#museSwitch:after{content:"";position:absolute;inset:-4px 0}#museSwitch[aria-pressed="false"]{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}#muse{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
 #usmap.zoomed~#muse,.wrap:has(#feedback.is-tour.show) #muse,#muse .zz,#muse .win,#muse .nap,#muse.sleep .stand,#muse.jump .stand{display:none}
 #muse.jump .win,#muse.sleep .nap,#muse.sleep .zz{display:inline}
+/* Expedition professor, only during auto-tour; map size and normal avatar unchanged. */
+.muse-professor-active #muse{display:none!important}
+#museTourProfessor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;z-index:2}
+#museTourProfessor .muse-professor-point{opacity:1;animation:muse-professor-point-phase 14s step-end infinite}
+#museTourProfessor .muse-professor-front{opacity:0;animation:muse-professor-front-phase 14s step-end infinite}
+#museTourProfessor .muse-professor-mouth{opacity:1;animation:muse-professor-talk 14s step-end infinite}
+@keyframes muse-professor-point-phase{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@keyframes muse-professor-front-phase{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes muse-professor-talk{
+  0%,5%,8%,11%,15%,18%,21%,25%,28%,32%,35%,38%,42%,50%,55%,58%,61%,65%,68%,71%,75%,78%,81%,85%,100%{opacity:1}
+  3%,6.5%,9.5%,13%,16.5%,19.5%,23%,26.5%,30%,33.5%,36.5%,40%,53%,56.5%,59.5%,63%,66.5%,69.5%,73%,76.5%,79.5%,83%{opacity:0}
+}
+#museTourProfessor.muse-professor-paused .muse-professor-point,#museTourProfessor.muse-professor-paused .muse-professor-front,#museTourProfessor.muse-professor-paused .muse-professor-mouth{animation:none!important}
+#museTourProfessor.muse-professor-paused .muse-professor-point{opacity:0}
+#museTourProfessor.muse-professor-paused .muse-professor-front,#museTourProfessor.muse-professor-paused .muse-professor-mouth{opacity:1}
 #muse .yay,#muse.reward .stand{display:none}
 #muse.thumb .thumb,#muse.fist .fist,#muse.wink .wink,#muse.wink .stars{display:inline}
 #muse.thumb .actor{animation:goodTilt .52s ease-out}
@@ -1773,6 +1788,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <button class="tour-text-btn" id="tourSpeedBtn" type="button" aria-label="切り替えの速さ">⏱ ふつう</button>
   </div>
 
+  <script src="muse-professor.js?v=1"></script>
   <script>
 window.buddy=(()=>{
 const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
@@ -1786,7 +1802,7 @@ function level(){return [10,30,60].filter(t=>journal.xp>=t).length}
 function todayMuse(){const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()}
 function birthday(){if(enabled&&journal.birth===todayMuse()&&!lastBorn){lastBorn=todayMuse();special('cake',4600);return true}}
 function special(key,ms=2100,x=884,y=578,after){
- if(!enabled)return;
+ if(!enabled||tourPresenting)return;
  play('special',ms);clearTimeout(done);discover(key);
  const loc=sea('joyPlace'),pic=sea('joySprite'),label=sea('joyText'),at=performance.now();
  const msgs={pet:'♥',clap:'できたね！',medal:'ノーミス達成！',cake:'お誕生日おめでとう！',hug:'♥ ♥ ♥',cheer:'★  ★  ★',best:'🌈 だいすき！',yawn:'ふぁ〜',worry:'一緒に考えよう'};
@@ -1825,7 +1841,7 @@ function special(key,ms=2100,x=884,y=578,after){
 }
 const places={alaska:[110,524],texas:[422,463],surf:[107,328],chase:[688,477],vegas:[171,301],peak:[233,355],lake:[633,177],swim:[589,559],hula:[295,560],liberty:[855,215],walk:[490,385]};
 function excursion(k,x,y){
- if(!enabled)return;wake();clearTimeout(done);clearTimeout(idle);
+ if(!enabled||tourPresenting)return;wake();clearTimeout(done);clearTimeout(idle);
  if(k==='dive')k='hula';
  const a=k==='swim'&&Number.isFinite(x)?[Math.max(110,Math.min(850,x)),Math.max(210,Math.min(570,y))]:places[k]||[x,y];x=a[0];y=a[1];
  let route=[[0,x,y,k]],time=4;
@@ -1960,7 +1976,7 @@ function voyage(v){
  }
 }
 function show(c){if(enabled)discover(c);if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');el.setAttribute('class',c)}
-function start(custom){if(!enabled)return;
+function start(custom){if(!enabled||tourPresenting)return;
 if(!custom&&matchMedia('(prefers-reduced-motion: reduce)').matches){show('sleep');return}
 if(!custom&&!nightDone&&(new Date().getHours()>=22||new Date().getHours()<5)){nightDone=true;special('yawn',2500,884,578,()=>start());return}
 const path=custom||itinerary();if(!custom&&Math.random()<.05){play('reaction moon',3200);return}show('outing');const t0=performance.now();
@@ -2005,7 +2021,7 @@ frame=requestAnimationFrame(tick)
 tick(t0)
 }
 const button=document.getElementById('museSwitch'),pref='usa50_muse_visible';
-let enabled=true;
+let enabled=true,tourPresenting=false;
 try{enabled=localStorage.getItem(pref)!=='off'}catch{}
 const $m=id=>document.getElementById(id);
 const suits=[['いつもの服',0,-1],['カウボーイ',5,1],['雪国のコート',10,0],['山登り',20,6],['自由の女神',35,4],['ゴールド',50,5],['チア衣装',0,-2]];
@@ -2204,16 +2220,17 @@ button.addEventListener('click',()=>{
  syncMuse()
 });
 syncMuse();
-function wake(){if(!enabled)return;if(el.getAttribute('class')==='special'){clearTimeout(done);show('')}
+function setTourMode(on){tourPresenting=!!on;clearTimeout(idle);clearTimeout(done);if(frame){cancelAnimationFrame(frame);frame=0}if(gesture){clearTimeout(gesture.timer);gesture=null}show('');if(!tourPresenting)wake()}
+function wake(){if(!enabled||tourPresenting)return;if(el.getAttribute('class')==='special'){clearTimeout(done);show('')}
 clearTimeout(idle);if(frame){cancelAnimationFrame(frame);frame=0}
 if(['sleep','outing'].includes(el.getAttribute('class')))show('');
 idle=setTimeout(start,15000)
 }
-function play(c,t){if(!enabled)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);done=setTimeout(()=>show(''),t)}
+function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);done=setTimeout(()=>show(''),t)}
 function reset(){misses=0;clearTimeout(done);n=0;show('');wake()}
 for(const key of ['pointerdown','touchstart','keydown','wheel'])document.addEventListener(key,wake,{passive:true,capture:true});
 reset();
-return {reset,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2)special('worry');else play('miss',800);return}
+return {reset,setTourMode,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2)special('worry');else play('miss',800);return}
 if(graded&&weak){special('clap',1250,884,578,()=>{if(count%5===0)spinAgain();else play('jump',780)});return}
 if(mode==='alpha'||mode==='kana'){play('jump',780);return}if(count%5===3){play('jump',750);clearTimeout(done);done=setTimeout(()=>play('reward fist',1150),750);return}if(count%5===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const body=$m('turnBody'),crop=$m('turnCrop');
@@ -4780,6 +4797,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       pauseTourProgressBar();
     }
     updateTourPlayPauseIcon();
+    if(window.museProfessor)window.museProfessor.set(true,autoTourPaused);
   }
 
   function startAutoTour(){
@@ -4787,6 +4805,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     hideGeoLabels();
     clearNeighborMarks();
     autoTourActive = true;
+    window.buddy.setTourMode(true);
     autoTourIdx = 0;
     // 逆引きのルール札（Lv.◯）が出たまま自動解説に入ったら消す
     clearTimeout(levelRuleTimer); var lrBox = document.getElementById('levelRule'); if (lrBox) lrBox.classList.remove('show');
@@ -4810,12 +4829,15 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     buildTourProgressSegments();
     renderAutoTourSlide();
     scheduleAutoTourAdvance(AUTO_TOUR_INTERVAL_MS);
+    if(window.museProfessor)window.museProfessor.set(true,false);
   }
 
   function stopAutoTour(){
     if (!autoTourActive) return;
     autoTourActive = false;
     autoTourPaused = false;
+    if(window.museProfessor)window.museProfessor.set(false,false);
+    window.buddy.setTourMode(false);
     clearAutoTourTimer();
     var all = els.svg.querySelectorAll('.state');
     all.forEach(function(p){ p.classList.remove('tour-highlight','tour-neighbor','fourcolor-0','fourcolor-1','fourcolor-2','fourcolor-3'); });
