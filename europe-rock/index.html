@@ -806,7 +806,7 @@ function clearRockData(kind){
     try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('rock_wq_'))keys.push(key);}}catch(e){}
     keys.push('rockCostume','rockTitleCostume','rockTitleVoice');
     resetRockWardrobe();
-    rockTitlePose='normal';rockTitlePoseSeen=false;rockVoiceEnabled=false;stopRockVoice();
+    rockTitlePose='normal';rockTitleFollowWardrobe=true;rockTitlePoseSeen=false;rockVoiceEnabled=false;stopRockVoice();
   }else{keys.push('rock_wq_state_v1','rock_wq_last_mode_v1');}
   for(const key of keys){try{localStorage.removeItem(key);}catch(e){}}
 }
@@ -853,7 +853,7 @@ function launchRockGame(){
 function returnToRockTitle(){
  document.getElementById("rockGamePanel").hidden=true;
  entering=false;titleScreen.hidden=false;
- resetRockTitleToMaidDefault();
+ resetRockTitleDefault();
  updateRockTitlePurchase();
  document.getElementById("rockStart").focus({preventScroll:true});
 }
@@ -885,11 +885,11 @@ const ROCK_TITLE_UNLOCK_HASH='7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800f
 const ROCK_TITLE_COSTUME_KEY='rockTitleCostume';
 const ROCK_TITLE_VOICE_KEY='rockTitleVoice';
 const ROCK_RARE_POSE_CHANCE=.08;
-let rockTitlePose='normal',rockTitlePoseSeen=false,rockVoiceEnabled=false;
+let rockTitlePose='normal',rockTitleFollowWardrobe=true,rockTitlePoseSeen=false,rockVoiceEnabled=false;
 function normalizeRockPose(value){return value==='premium'||value==='secret'||value==='lookback'?value:'normal';}
 try{
  const storedPose=localStorage.getItem(ROCK_TITLE_COSTUME_KEY);
- rockTitlePose=normalizeRockPose(storedPose);
+ // Always enter on the current wardrobe's default, not a saved reward pose.
  rockTitlePoseSeen=storedPose!==null;
  rockVoiceEnabled=localStorage.getItem(ROCK_TITLE_VOICE_KEY)==='on';
 }catch(e){}
@@ -1000,14 +1000,16 @@ function rockTitleMaidSelected(){
  try{return localStorage.getItem('rockCostume')==='2';}
  catch(e){const d=document.getElementById('rockDress');return !!(d&&d.dataset.costume==='maid');}
 }
-function resetRockTitleToMaidDefault(){
- if(!rockTitleMaidSelected()||rockTitlePose==='normal')return;
+function resetRockTitleDefault(){
  rockTitlePose='normal';
- try{localStorage.setItem(ROCK_TITLE_COSTUME_KEY,'normal');}catch(e){}
+ rockTitleFollowWardrobe=true;
 }
 function updateRockTitlePurchase(){
  const purchased=hasRockPurchase();
- const showMaid=purchased&&rockTitlePose==='normal'&&rockTitleMaidSelected();
+ if(!purchased){rockTitlePose='normal';rockTitleFollowWardrobe=true;}
+ const showMaid=purchased&&rockTitlePose==='normal'&&rockTitleFollowWardrobe&&rockTitleMaidSelected();
+ // Keep the original art underneath as a fallback until the maid asset has loaded.
+ splashArt.hidden=false;
  rockMaidTitleArt.hidden=!showMaid;
  rockMaidWinkArt.hidden=!showMaid;
  rockPaidBadge.hidden=!purchased;
@@ -1026,10 +1028,15 @@ function updateRockTitlePurchase(){
 }
 function toggleRockTitleCostume(){
  if(!hasRockPurchase())return;
- if(rockTitlePose==='premium')rockTitlePose='lookback';
- else if(rockTitlePose!=='normal')rockTitlePose='normal';
- else if(rockTitlePoseSeen&&Math.random()<ROCK_RARE_POSE_CHANCE)rockTitlePose='secret';
- else rockTitlePose='premium';
+ if(rockTitlePose==='normal'&&!rockTitleFollowWardrobe&&rockTitleMaidSelected()){
+  rockTitleFollowWardrobe=true;
+ }else{
+  rockTitleFollowWardrobe=false;
+  if(rockTitlePose==='premium')rockTitlePose='lookback';
+  else if(rockTitlePose!=='normal')rockTitlePose='normal';
+  else if(rockTitlePoseSeen&&Math.random()<ROCK_RARE_POSE_CHANCE)rockTitlePose='secret';
+  else rockTitlePose='premium';
+ }
  rockTitlePoseSeen=true;
  try{localStorage.setItem(ROCK_TITLE_COSTUME_KEY,rockTitlePose);}catch(e){}
  updateRockTitlePurchase();
@@ -1044,19 +1051,19 @@ rockPaidBadge.addEventListener('click',()=>{
 });
 window.addEventListener('pageshow',updateRockTitlePurchase);
 window.addEventListener('storage',e=>{
- if(e.key===ROCK_TITLE_COSTUME_KEY){rockTitlePose=normalizeRockPose(e.newValue);rockTitlePoseSeen=e.newValue!==null;}
+ if(e.key===ROCK_TITLE_COSTUME_KEY){rockTitlePoseSeen=e.newValue!==null;}
  if(e.key===ROCK_TITLE_VOICE_KEY){rockVoiceEnabled=e.newValue==='on';if(!rockVoiceEnabled)stopRockVoice();}
- if(e.key===null){rockTitlePose='normal';rockTitlePoseSeen=false;rockVoiceEnabled=false;stopRockVoice();}
+ if(e.key===null){rockTitlePose='normal';rockTitleFollowWardrobe=true;rockTitlePoseSeen=false;rockVoiceEnabled=false;stopRockVoice();}
  if(e.key===ROCK_WARDROBE_KEY||e.key===null)rockWardrobe=readRockWardrobe();
- if(e.key==='rockCostume'||e.key===ROCK_WARDROBE_KEY)resetRockTitleToMaidDefault();
+ if(e.key==='rockCostume'||e.key===ROCK_WARDROBE_KEY)resetRockTitleDefault();
  if(e.key===ROCK_TITLE_COSTUME_KEY||e.key===ROCK_TITLE_VOICE_KEY||e.key===ROCK_TITLE_UNLOCK_KEY||e.key==='rockCostume'||e.key===ROCK_WARDROBE_KEY||e.key===null)updateRockTitlePurchase();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRockVoice();});
-resetRockTitleToMaidDefault();
+resetRockTitleDefault();
 updateRockTitlePurchase();
 // Purchased-edition image rewards, generated entirely on device.
 function currentRockRewardArt(){
- return rockTitlePose==='lookback'?rockLookbackArt:rockTitlePose==='secret'?rockSecretArt:rockTitlePose==='premium'?rockPremiumArt:rockTitleMaidSelected()?rockMaidTitleArt:splashArt;
+ return rockTitlePose==='lookback'?rockLookbackArt:rockTitlePose==='secret'?rockSecretArt:rockTitlePose==='premium'?rockPremiumArt:!rockMaidTitleArt.hidden?rockMaidTitleArt:splashArt;
 }
 async function rockLoadImage(src){
  const im=new Image();im.src=src;
@@ -1087,7 +1094,7 @@ function rockWrappedLines(ctx,text,maxWidth,maxLines){
  return lines.length>maxLines?lines.slice(0,maxLines-1).concat(lines[maxLines-1].slice(0,-1)+'…'):lines;
 }
 async function rockRewardCanvas(){
- const art=await rockLoadImage(rockTitlePose==='lookback'?rockLookbackArt.src:rockTitlePose==='normal'&&rockTitleMaidSelected()?rockMaidTitleArt.src:splashArt.src);
+ const art=await rockLoadImage(rockTitlePose==='lookback'?rockLookbackArt.src:rockTitlePose==='normal'&&!rockMaidTitleArt.hidden?rockMaidTitleArt.src:splashArt.src);
  const canvas=document.createElement('canvas');canvas.width=941;canvas.height=1672;
  const ctx=canvas.getContext('2d');ctx.drawImage(art,0,0,941,1672);
  if(rockTitlePose!=='normal'&&rockTitlePose!=='lookback'){
@@ -1211,7 +1218,7 @@ try{const m=location.hash.match(/(?:^#|[&])code=([^&]+)/);if(m){sessionStorage.s
   <div class="header">
     <div class="title">
       <span>ロックちゃんと行く！ヨーロッパ地図クイズ</span>
-      <span class="title-ver">Ver1.83 Rock</span>
+      <span class="title-ver">Ver1.84 Rock</span>
       <span class="title-streak" id="titleStreak"></span>
     </div>
     <div class="stats">
