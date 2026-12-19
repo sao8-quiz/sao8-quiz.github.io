@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/asia-deep/",
   "name": "ディープちゃんと行く！アジア地図クイズ",
   "short_name": "ディープちゃん",
   "lang": "ja",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/asia-deep/",
+  "scope": "/asia-deep/",
   "display": "standalone",
   "background_color": "#071445",
   "theme_color": "#071445",
