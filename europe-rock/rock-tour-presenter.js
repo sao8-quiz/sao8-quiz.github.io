@@ -30,7 +30,7 @@ function pose(svg,asset,name,still){
  img(art,asset.mouth,{class:'rock-tour-mouth'});
 }
 function remove(){if(root){root.remove();root=null;}stage.classList.remove('rock-tour-presenter-active');key='';}
-function position(){if(!root||!stage.clientHeight)return;const h0=Math.min(stage.clientHeight*.4,240),h=h0*461/512;const center=-18+h0*269/512;root.style.cssText='position:absolute;pointer-events:none;z-index:6;overflow:visible;left:'+(center-AX*h/HEIGHT)+'px;bottom:'+(16+h0*44/512)+'px;width:'+(h*WIDTH/HEIGHT)+'px;height:'+h+'px';}
+function position(){if(!root||!stage.clientHeight)return;const baseH=Math.min(stage.clientHeight*.4,240),mobile=window.matchMedia('(max-width: 700px)').matches,h0=baseH*(mobile?.8:1),h=h0*461/512;const center=-18+h0*269/512-(mobile?4:0);root.style.cssText='position:absolute;pointer-events:none;z-index:6;overflow:visible;left:'+(center-AX*h/HEIGHT)+'px;bottom:'+(16+baseH*44/512)+'px;width:'+(h*WIDTH/HEIGHT)+'px;height:'+h+'px';}
 function sync(){
  if(!active||a.hidden||document.hidden||!title.hidden||panel.hidden){remove();return;}
  const look=assets[dress.dataset.costume]?dress.dataset.costume:'black',still=paused||reduced.matches,newKey=look+':'+still;
