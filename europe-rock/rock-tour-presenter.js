@@ -84,13 +84,25 @@ function setup(){
  const button=document.getElementById('mapHelpInstall'),status=document.getElementById('mapHelpInstallStatus');
  if(button&&status){
   const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const ua=window.navigator.userAgent||'';
+  const desktop=!(window.navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/i.test(ua)&&window.navigator.maxTouchPoints>1));
   const say=message=>{status.textContent=message;status.hidden=false;};
+  if(desktop)button.textContent='💻 PCにインストール';
   if(standalone())button.hidden=true;
-  window.addEventListener('appinstalled',()=>{pendingInstall=null;button.hidden=true;say('ホーム画面への追加が完了しました。');});
+  window.addEventListener('beforeinstallprompt',()=>{if(desktop&&!status.hidden&&!button.hidden)say('インストールの準備ができました。もう一度ボタンを押してください。');});
+  window.addEventListener('appinstalled',()=>{pendingInstall=null;button.hidden=true;say(desktop?'PCへのインストールが完了しました。':'ホーム画面への追加が完了しました。');});
   button.addEventListener('click',async()=>{
    if(standalone()){button.hidden=true;return;}
-   if(pendingInstall){const event=pendingInstall;pendingInstall=null;try{await event.prompt();const choice=await event.userChoice;if(choice.outcome==='accepted')say('追加がリクエストされました。');else say('追加を中止しました。いつでも再試行できます。');return;}catch(error){}}
-   say('お使いのブラウザの追加方法は、この下の手順をご覧ください。');
+   if(button.disabled)return;
+   if(pendingInstall){
+    const event=pendingInstall;pendingInstall=null;button.disabled=true;
+    try{
+     await event.prompt();const choice=await event.userChoice;
+     if(!button.hidden)say(choice.outcome==='accepted'?(desktop?'インストールがリクエストされました。':'追加がリクエストされました。'):(desktop?'インストールを中止しました。':'追加を中止しました。'));
+     return;
+    }catch(error){}finally{button.disabled=false;}
+   }
+   say(desktop?'インストール確認が表示されない場合は、少し待って再度押すか、Chrome・Edgeのアドレス欄またはメニューから「アプリをインストール」を選んでください。':'お使いのブラウザの追加方法は、この下の手順をご覧ください。');
   });
  }
 }
