@@ -694,7 +694,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 @media(max-width:480px){.header{gap:3px}.sana-tools{gap:2px}#sanaSwitch{height:22px;font-size:9px;padding:0 4px}#sanaHanger{height:22px;width:22px}.header-controls{gap:3px}.header-controls .icon-btn{width:21px;height:21px;font-size:.66rem}.stats{gap:4px}.title-ver{white-space:normal}}
 @media(max-width:359px){.header{grid-template-columns:1fr auto auto auto;grid-template-areas:"main main main main" "sub stats sana ctrl"}.sana-tools{grid-area:sana}}
 </style>
-<link rel="stylesheet" href="title-ui.css?v=20261218-6">
+<link rel="stylesheet" href="title-ui.css?v=20261219-1">
 <link rel="preload" as="image" href="title-normal.webp">
 
 <style id="official-links-css">
@@ -746,10 +746,12 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <main id="sanaTitle" aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ">
   <div class="sana-splash">
     <img class="sana-splash-art" id="sanaTitleNormal" src="title-normal.webp" alt="サナちゃんと行く！日本全国47都道府県地図クイズ" width="941" height="1672" fetchpriority="high">
+    <img class="sana-splash-art" id="sanaTitleMaid" src="title-maid.webp?v=1" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img class="sana-splash-art" id="sanaTitleLookback" src="title-lookback.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img class="sana-splash-art" id="sanaTitleCrouch" src="title-crouch.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img class="sana-splash-art" id="sanaTitlePeace" src="title-peace.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img id="sanaTitleWink" src="title-wink.webp" alt="" aria-hidden="true">
+    <img id="sanaTitleMaidWink" src="title-maid-wink.webp?v=1" alt="" aria-hidden="true" hidden>
     <div class="sana-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" class="sana-plaque sana-start" id="sanaStart"><span>ゲームスタート</span><small>初回・続きから</small></button>
       <button type="button" class="sana-plaque" id="sanaFresh"><span>最初から</span><small>記録を残してやり直す</small></button>
@@ -810,7 +812,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     <p id="sanaTitleStatus" role="status" hidden></p>
   </div>
 </main>
-<script src="title-ui.js?v=20261218-5"></script>
+<script src="title-ui.js?v=20261219-1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261219-2"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -818,7 +820,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <noscript>このゲームはJavaScriptに対応したブラウザで開いてください。</noscript>
 <div class="wrap" data-sana-title-hidden>
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.51・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.52・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -5824,7 +5826,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
   function sanaConnectTitle(){
     document.getElementById("sanaTitleBack").addEventListener("click",sanaReturnTitle);
-    sanaTitleController.ready({paid:!TRIAL_BUILD,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce});
+    sanaTitleController.ready({paid:!TRIAL_BUILD,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
   }
   document.addEventListener("DOMContentLoaded",sanaConnectTitle);
 })();
