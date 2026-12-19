@@ -180,7 +180,7 @@ h1,h2,h3{margin:0}
   opacity:0; transform:scale(0.8); transition:opacity .18s ease, transform .18s ease;
   pointer-events:none;
 }
-.flag-badge img{ display:block; width:61px; height:auto; border-radius:3px; }
+.flag-badge img{ display:block; width:67.1px; height:auto; border-radius:3px; }
 .flag-badge.show{ opacity:1; transform:scale(1); }
 .map-credit{
   position:absolute; left:4px; bottom:2px; max-width:66%;
@@ -425,7 +425,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .flag-question{ position:absolute; inset:0; z-index:2; display:none; align-items:center; justify-content:center; pointer-events:none;
   background:color-mix(in srgb, var(--surface) 80%, transparent); border-radius:10px; }
 .flag-question.show{ display:flex; }
-.flag-question img{ width:64%; max-width:300px; height:auto; border-radius:6px; border:1px solid var(--line); box-shadow:0 3px 14px rgba(0,0,0,.22); }
+.flag-question img{ width:70.4%; max-width:330px; height:auto; border-radius:6px; border:1px solid var(--line); box-shadow:0 3px 14px rgba(0,0,0,.22); }
 /* 国旗モード：正解した国の首都に国旗のピンを立てていく */
 .flag-pin{ pointer-events:none; }
 .flag-pin line{ stroke:#3b3229; stroke-width:1.6; vector-effect:non-scaling-stroke; }
@@ -508,7 +508,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   <div class="header">
     <div class="title">
       <span>ディープちゃんと行く！アジア地図クイズ</span>
-      <span class="title-ver">Ver1.8</span>
+      <span class="title-ver">Ver1.9</span>
       <span class="title-streak" id="titleStreak"></span>
     </div>
     <div class="stats">
@@ -1412,7 +1412,7 @@ function addFlagPin(code, animate){
   if(!xy || !info || !info.flag) return;
   if(!flagPinLayer){ flagPinLayer = document.createElementNS(SVG_NS, "g"); flagPinLayer.setAttribute("class", "flag-pins"); }
   els.zoomLayer.appendChild(flagPinLayer); // 国の塗りより手前に
-  var PK = Math.max(VIEW_W / 1003, VIEW_H / 980); var FW = 26 * PK, FH = 17 * PK, POLE = 32 * PK;
+  var PK = Math.max(VIEW_W / 1003, VIEW_H / 980); var FW = 28.6 * PK, FH = 18.7 * PK, POLE = 32 * PK;
   var g = document.createElementNS(SVG_NS, "g");
   g.setAttribute("class", "flag-pin" + (animate ? " new" : ""));
   var pole = document.createElementNS(SVG_NS, "line");
