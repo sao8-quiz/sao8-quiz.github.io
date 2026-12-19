@@ -554,6 +554,40 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 #sanaMap.sana-reward-dance{animation:sana-reward-dance 1.9s ease-in-out 1 both;}
 #sanaMap.sana-reward-spin{animation:sana-reward-spin .75s ease-in-out 1 both;}
 #sanaMap.sana-reward-lookback,#sanaMap.sana-lookback{animation:none;}
+/* 名産品の正解演出は全衣装で共通。地図のタップを遮らないSVGオーバーレイ。 */
+.sana-local-stage,.sana-local-stage *{pointer-events:none!important}
+.sana-local-actor,.sana-local-prop{transform-box:fill-box;transform-origin:50% 100%}
+.sana-local-actor.sana-local-wobble,.sana-local-prop.sana-local-wobble{animation:sana-local-wobble .92s ease-in-out 3}
+.sana-local-actor.sana-local-gentle{animation:sana-local-gentle 1.1s ease-in-out 3}
+.sana-local-actor.sana-local-juggle{animation:sana-local-juggle .88s ease-in-out 3}
+.sana-local-actor.sana-local-seat{animation:sana-local-seat 1.5s ease-in-out 2}
+.sana-local-actor.sana-local-sip{animation:sana-local-sip 1.2s ease-in-out 2}
+.sana-local-actor.sana-local-peek{animation:sana-local-peek 2.7s ease-in-out 1 both}
+.sana-local-actor.sana-local-lean{animation:sana-local-lean 2.8s ease-in-out 1 both}
+.sana-local-actor.sana-local-balance{animation:sana-local-balance .9s ease-in-out 3}
+.sana-local-prop.sana-local-toss-a{animation:sana-local-toss-a 1.15s ease-in-out 3}
+.sana-local-prop.sana-local-toss-b{animation:sana-local-toss-b 1.15s ease-in-out 3}
+.sana-local-prop.sana-local-swing{transform-origin:50% 5%;animation:sana-local-swing .72s ease-in-out 4}
+.sana-local-prop.sana-local-sip,.sana-local-prop.sana-local-slurp{animation:sana-local-lift 1.35s ease-in-out 2}
+.sana-local-prop.sana-local-taste{animation:sana-local-lift 1.25s ease-in-out 2}
+.sana-local-prop.sana-local-snack-a{animation:sana-local-snack-a 1.25s ease-in-out 2}
+.sana-local-prop.sana-local-snack-b{animation:sana-local-snack-b 1.25s ease-in-out 2}
+@keyframes sana-local-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateX(-3px)}75%{transform:rotate(4deg) translateX(3px)}}
+@keyframes sana-local-gentle{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@keyframes sana-local-juggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sana-local-seat{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+@keyframes sana-local-sip{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-1.5deg)}}
+@keyframes sana-local-peek{0%{transform:translateY(62px)}30%,72%{transform:translateY(0)}100%{transform:translateY(32px)}}
+@keyframes sana-local-lean{0%{transform:rotate(0)}32%,82%{transform:rotate(-10deg) translateX(-10px)}100%{transform:rotate(-2deg)}}
+@keyframes sana-local-balance{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes sana-local-toss-a{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(28px,-70px) rotate(15deg)}50%{transform:translate(0,0) rotate(0)}}
+@keyframes sana-local-toss-b{0%,50%,100%{transform:translate(0,0) rotate(0)}75%{transform:translate(-28px,-70px) rotate(-15deg)}}
+@keyframes sana-local-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+@keyframes sana-local-lift{0%,100%{transform:translateY(0)}33%,65%{transform:translateY(-24px) rotate(-3deg)}}
+@keyframes sana-local-snack-a{0%,100%{transform:translate(0,0)}30%,52%{transform:translate(34px,-7px)}}
+@keyframes sana-local-snack-b{0%,45%,100%{transform:translate(0,0)}65%,88%{transform:translate(-34px,-7px)}}
+.sana-local-reduced .sana-local-actor,.sana-local-reduced .sana-local-prop{animation:none!important}
+@media(prefers-reduced-motion:reduce){.sana-local-actor,.sana-local-prop{animation:none!important}}
 #sanaMap.sana-lookback{pointer-events:none;}
 /* 見返りは髪先と袖だけを動かす専用WebP。全身の回転はしない。 */
 #sanaMap.sana-reward-big{animation:sana-reward-big 2.25s ease-in-out 1 both;}
@@ -746,10 +780,11 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 </main>
 <script src="title-ui.js?v=20261218-5"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
+<script src="sana-local-items.js?v=20261219-1"></script>
 <noscript>このゲームはJavaScriptに対応したブラウザで開いてください。</noscript>
 <div class="wrap" data-sana-title-hidden>
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.46・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.47・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -3362,10 +3397,28 @@ var TRIVIA_DATA = {
   function sanaSleepDelay(){return 30000+Math.floor(Math.random()*30001);}
   var sanaState = 'idle', sanaLast = Date.now(), sanaHold = 0;
   var sanaSleepAt=sanaLast+sanaSleepDelay();
+  var sanaLocalActive=false;
+  function sanaLocalStop(){
+    if(!sanaLocalActive)return;
+    sanaLocalActive=false;
+    if(window.sanaLocalMotion)window.sanaLocalMotion.stop(document.getElementById('jpmap'));
+  }
+  function sanaLocalReward(code){
+    var fx=window.sanaLocalMotion,svg=document.getElementById('jpmap');
+    if(!sanaEnabled||!fx||!fx.has(code)||!svg||sanaGesture||(sanaJourney&&sanaJourney.type!=='stroll'))return false;
+    // The map has already finished revealing the answer; do not alter zoom, scores or controls.
+    var compact=isMapZoomed||(game&&game.mode==='silhouette');
+    sanaPose('correct',3400);
+    if(!fx.play(svg,code,sanaImage,sanaReduced.matches,compact,sanaLook))return false;
+    sanaLocalActive=true;
+    sanaVisibility();
+    return true;
+  }
   function sanaPose(p, hold) {
     var img = document.getElementById('sanaMap');
     if (!img) return;
     if (sanaJourney && sanaJourney.type !== 'stroll' && p !== 'clear') return;
+    sanaLocalStop();
     if (sanaGesture || sanaJourney) sanaHome();
     if (p === 'correct' || p === 'wrong' || p === 'clear') sanaTaps=[];
     sanaState = p; sanaLast = Date.now(); sanaHold = hold ? sanaLast + hold : 0;
@@ -3412,7 +3465,10 @@ var TRIVIA_DATA = {
     if (!img) return;
     var hide = !sanaEnabled || isMapZoomed || (game && game.mode === 'silhouette') ||
       !!document.querySelector('#flagQuestion.show');
-    img.style.visibility = hide ? 'hidden' : 'visible';
+    if(!sanaEnabled)sanaLocalStop();
+    img.style.visibility = (hide||sanaLocalActive) ? 'hidden' : 'visible';
+    var localStage=document.getElementById('sanaLocalStage');
+    if(localStage)localStage.setAttribute('transform',hide?'translate(757 710) scale(.74)':'translate(680 620)');
     var strollBtn=document.getElementById('sanaStrollToggle'); if(strollBtn) strollBtn.hidden=hide;
     if (hide && (sanaGesture || sanaJourney)) { sanaHome(); sanaPose('idle'); }
   }
@@ -3429,6 +3485,7 @@ var TRIVIA_DATA = {
   function sanaAsset(p){var img=document.getElementById('sanaMap');img.setAttribute('href',sanaImage(p));}
   function sanaXY(x,y){var img=document.getElementById('sanaMap');img.setAttribute('x',x);img.setAttribute('y',y);}
   function sanaHome(){
+    sanaLocalStop();
     var img=document.getElementById('sanaMap'), layer=document.getElementById('mapZoomLayer');
     if(sanaGesture){var g=sanaGesture;sanaGesture=null;clearTimeout(g.timer);try{if(img.hasPointerCapture(g.id))img.releasePointerCapture(g.id)}catch(e){}}
     if(sanaJourney){cancelAnimationFrame(sanaJourney.frame);sanaJourney=null;}
@@ -4787,6 +4844,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
     els.nextBtn.textContent = isLastAnswer ? "終了 →" : "つぎへ →";
     els.nextBtn.classList.add("show");
+    if(isCorrect)sanaLocalReward(currentCode);
   }
 
   function celebrateStat() {
