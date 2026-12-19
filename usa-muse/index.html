@@ -1500,7 +1500,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   <div class="header">
     <div class="title">
       <span class="title-main">全米50州 地図クイズ</span>
-      <span class="title-sub"><span class="version-tag">Ver3.1</span><span class="streak-badge" id="streakBadge"></span></span>
+      <span class="title-sub"><span class="version-tag">Ver3.2</span><span class="streak-badge" id="streakBadge"></span></span>
     </div>
     <div class="stats">
       <div class="stat"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
@@ -1786,6 +1786,14 @@ svg.usmap.zoomed{ overflow:hidden; }
  </g>
  </g>
 </g>
+<g id="museCheerTap" pointer-events="none" aria-hidden="true">
+ <defs><image id="museCheerTapAtlas" width="1024" height="1024" href="muse-cheer-tap.webp?v=1"/></defs>
+ <ellipse cx="867" cy="582" rx="44" ry="6" fill="#3a4b69" opacity=".13"/>
+ <svg class="cheer-tap-frame cheer-tap-surprise" x="748" y="363" width="230.4" height="230.4" viewBox="0 0 512 512" overflow="hidden"><use href="#museCheerTapAtlas"/></svg>
+ <svg class="cheer-tap-frame cheer-tap-pout" x="748" y="363" width="230.4" height="230.4" viewBox="512 0 512 512" overflow="hidden"><use href="#museCheerTapAtlas"/></svg>
+ <svg class="cheer-tap-frame cheer-tap-cry" x="748" y="363" width="230.4" height="230.4" viewBox="0 512 512 512" overflow="hidden"><use href="#museCheerTapAtlas"/></svg>
+ <svg class="cheer-tap-frame cheer-tap-recover" x="748" y="363" width="230.4" height="230.4" viewBox="512 512 512 512" overflow="hidden"><use href="#museCheerTapAtlas"/></svg>
+</g>
 <g id="museRelax" pointer-events="none" aria-hidden="true">
  <ellipse cx="870.6" cy="580" rx="79.2" ry="5.4" fill="#3a4b69" opacity=".12"/>
  <image class="relax-a" x="786.6" y="482.73" width="170.4" height="97.6" href="muse-relax-1.webp?v=1"/>
@@ -1836,8 +1844,8 @@ svg.usmap.zoomed{ overflow:hidden; }
   <script src="muse-adventure.js?v=2"></script>
   <script>
 window.buddy=(()=>{
-const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
-const cheerMotionTimes={cheerIdle:4800,cheerJump:1100,cheerKick:1650,cheerDance:7200,cheerRun:8400};
+const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',cheerSurprise:'チア・びっくり',cheerPout:'チア・しょんぼり',cheerCry:'チア・座り泣き',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
+const cheerMotionTimes={cheerIdle:4800,cheerJump:1100,cheerKick:1650,cheerDance:7200,cheerRun:8400,cheerSurprise:900,cheerPout:1450,cheerCry:7000};
 const adventures=window.museAdventures||null;
 if(adventures)Object.assign(book,adventures.labels);
 const bonus={pet:0,lift:1,land:3,worry:4,yawn:5,clap:6,medal:7,cake:8,hug:0,cheer:6,best:0};
@@ -2052,7 +2060,7 @@ function voyage(v){
  }
 }
 function show(c){if(adventures&&c!=='outing')adventures.clear();if(enabled){discover(c);if((c===''||c==='point')&&isCheerSelected())discover('cheerIdle')}if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');if(c==='cheerJump')el.setAttribute('data-cheer-leap',String(++cheerLeap%2));el.setAttribute('class',c);
- const touch=sea('pat'),area=c==='relax'?[815,483,142,98]:[834,361,122,216];
+ const touch=sea('pat'),area=c==='relax'?[815,483,142,98]:c==='cheerCry'?[834,408,122,169]:[834,361,122,216];
  ['x','y','width','height'].forEach((k,i)=>touch.setAttribute(k,area[i]));
 }
 function start(custom){if(!enabled||tourPresenting)return;
@@ -2186,7 +2194,7 @@ function pickUp(){
  gesture.held=true;tapsAt=[];special('lift')
 }
 pad.addEventListener('pointerdown',e=>{
- if(!enabled||gesture||!e.isPrimary||e.button!==0||el.getAttribute('class')==='sulk')return;
+ if(!enabled||gesture||!e.isPrimary||e.button!==0||['sulk','cheerCry'].includes(el.getAttribute('class')))return;
  const p=position(e);
  gesture={...p,id:e.pointerId,origin:p,head:p.y<467,held:false,distance:0};
  pad.setPointerCapture(e.pointerId);
@@ -2247,10 +2255,15 @@ function sulk(){
  render(startAt)
 }
 bindMuse('pat',()=>{if(performance.now()<blockClick)return;bond(1);
- if(!enabled||el.getAttribute('class')==='sulk')return;
+ if(!enabled||['sulk','cheerCry'].includes(el.getAttribute('class')))return;
  const now=performance.now();
  tapsAt=tapsAt.filter(v=>now-v<=2000);tapsAt.push(now);
  if(window.musePlayAvatarTapSound)window.musePlayAvatarTapSound(tapsAt.length);
+ if(isCheerSelected()){
+  const k=tapsAt.length>=4?'cheerCry':tapsAt.length===1?'cheerSurprise':'cheerPout';
+  if(k==='cheerCry')tapsAt=[];
+  play(k,cheerMotionTimes[k]);return
+ }
  if(tapsAt.length>=4){tapsAt=[];sulk();return}
  if(tapsAt.length===1&&Math.random()<.05)play('reaction moon',3200);
  else play(++taps%2?'reaction wave':'reaction blush',1600)
@@ -2420,6 +2433,24 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
 @keyframes mCheerRunStepA{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes mCheerRunStepB{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes mCheerRunBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Cheer-only tap reactions, seated tears, and recovery. */
+#muse #museCheerTap{display:none}
+#muse[data-cheer]:is(.cheerSurprise,.cheerPout,.cheerCry) #museCheerTap{display:inline}
+#muse[data-cheer]:is(.cheerSurprise,.cheerPout,.cheerCry) #museHomeScale,
+#muse[data-cheer]:is(.cheerSurprise,.cheerPout,.cheerCry)>ellipse{display:none}
+#museCheerTap .cheer-tap-frame{opacity:0}
+#muse.cheerSurprise .cheer-tap-surprise{opacity:1;animation:mCheerTapStartle .35s ease-out both}
+@keyframes mCheerTapStartle{0%,100%{transform:translateY(0)}35%{transform:translateY(-8px)}}
+#muse.cheerPout .cheer-tap-pout{opacity:1;animation:mCheerTapPout .55s ease-in-out both}
+@keyframes mCheerTapPout{0%,100%{transform:translateX(0)}35%{transform:translateX(-2px)}70%{transform:translateX(2px)}}
+#muse.cheerCry .cheer-tap-pout{animation:mCheerCryBefore 7s step-end both}
+#muse.cheerCry .cheer-tap-cry{opacity:1;animation:mCheerCryUntil 7s step-end both,mCheerCryTremble .36s ease-in-out infinite}
+#muse.cheerCry .cheer-tap-recover{animation:mCheerCryRecovery 7s step-end both}
+@keyframes mCheerCryBefore{0%{opacity:1}8%,100%{opacity:0}}
+@keyframes mCheerCryUntil{0%{opacity:0}8%{opacity:1}82%,100%{opacity:0}}
+@keyframes mCheerCryRecovery{0%{opacity:0}82%,100%{opacity:1}}
+@keyframes mCheerCryTremble{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
 
 #museCheerNotice{font-weight:800;color:var(--accent,#196598);text-align:center;margin:8px 0}
 #museCheerNotice[hidden]{display:none!important}
