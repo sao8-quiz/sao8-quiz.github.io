@@ -473,7 +473,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-gamebar{display:flex;gap:5px;justify-content:space-between;flex-shrink:0}.deep-gamebar button{font:700 .74rem system-ui;background:var(--surface);color:var(--ink);padding:3px 8px;border:1px solid var(--line);border-radius:7px;cursor:pointer}
 .deep-actor{position:absolute;bottom:5%;left:0;height:45%;max-width:28%;object-fit:contain;object-position:bottom left;z-index:3;pointer-events:none;transform-origin:50% 100%;animation:deepIdle 4s ease-in-out infinite;filter:drop-shadow(0 2px 2px #17335825)}
 .deep-actor.deep-small{height:26%;max-width:18%;opacity:.85}
-@media(max-width:700px){.deep-actor{left:-14px}}
+@media(max-width:700px){.deep-actor{left:-14px;height:49.5%;max-width:30.8%}.deep-actor.deep-small{height:28.6%;max-width:19.8%}}
 .deep-actor.deep-happy{animation:deepJump .76s ease-in-out}
 .deep-actor.deep-sad{animation:deepSad .6s ease-in-out}
 @keyframes deepIdle{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}@keyframes deepJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px) scale(1.1)}}@keyframes deepSad{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}}
@@ -508,7 +508,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   <div class="header">
     <div class="title">
       <span>ディープちゃんと行く！アジア地図クイズ</span>
-      <span class="title-ver">Ver1.7</span>
+      <span class="title-ver">Ver1.8</span>
       <span class="title-streak" id="titleStreak"></span>
     </div>
     <div class="stats">
