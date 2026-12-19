@@ -79,3 +79,34 @@ function setup(){
 }
 try{if(document.getElementById(rootId))setup();else document.addEventListener('DOMContentLoaded',setup,{once:true});}catch(error){console.warn('Title guide setup',error);}
 })();
+
+;/* Mobile header: preserve native clicks and recover missing Safari tap clicks. */
+(()=>{
+'use strict';
+const header=document.querySelector('#rockGamePanel .header');
+if(!header)return;
+const style=document.createElement('style');
+style.textContent='@media (pointer:coarse),(max-width:700px){#rockGamePanel .header{position:relative;z-index:12}#rockGamePanel .header button{touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}#rockGamePanel .header button svg{pointer-events:none}}';
+document.head.appendChild(style);
+const selector='#rockToggle,#rockDress,#soundBtn,#themeBtn,#encyBtn,#restartIconBtn,#clearAllBtn';
+let start=null,pending=null,lastFallback=null;
+const button=e=>e.target instanceof Element?e.target.closest(selector):null;
+header.addEventListener('touchstart',e=>{
+ const b=button(e),t=e.changedTouches[0];start=b&&!b.disabled&&e.touches.length===1&&t?{b,id:t.identifier,x:t.clientX,y:t.clientY}:null;
+},{passive:true});
+header.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+header.addEventListener('touchend',e=>{
+ const p=start;start=null;if(!p)return;
+ const t=Array.from(e.changedTouches).find(t=>t.identifier===p.id);
+ if(!t||Math.hypot(t.clientX-p.x,t.clientY-p.y)>9||!p.b.contains(document.elementFromPoint(t.clientX,t.clientY)))return;
+ if(pending)clearTimeout(pending.timer);
+ const entry={b:p.b,timer:0};pending=entry;
+ entry.timer=setTimeout(()=>{if(pending!==entry)return;pending=null;if(!entry.b.disabled&&entry.b.isConnected&&!document.getElementById('rockGamePanel').hidden){lastFallback={b:entry.b,at:performance.now()};entry.b.click();}},400);
+},{passive:true});
+header.addEventListener('click',e=>{
+ const b=button(e);if(!b)return;
+ if(pending&&pending.b===b){clearTimeout(pending.timer);pending=null;}
+ if(e.isTrusted&&lastFallback&&lastFallback.b===b&&performance.now()-lastFallback.at<350&&!start){e.preventDefault();e.stopImmediatePropagation();lastFallback=null;}
+},true);
+header.addEventListener('touchstart',()=>{lastFallback=null;},{passive:true});
+})();
