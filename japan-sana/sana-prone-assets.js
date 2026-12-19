@@ -32,26 +32,39 @@ window.SANA_PRONE_ASSETS={"pink":{"src":"data:image/webp;base64,UklGRjDHAABXRUJQ
     var a=window.SANA_PRESENTER_ASSETS&&window.SANA_PRESENTER_ASSETS[look];
     var b=window.SANA_PRESENTER_FRONT_ASSETS&&window.SANA_PRESENTER_FRONT_ASSETS[look];
     if(!svg||!a){stop(svg,'sanaPresenter');return false;}
-    var stage=svg.querySelector('#sanaPresenter');
-    if(stage&&(stage.getAttribute('data-look')!==look||stage.getAttribute('data-front')!==String(!!b))){stage.remove();stage=null;}
+    var still=!!(reduced||paused),stage=svg.querySelector('#sanaPresenter');
+    if(stage&&(stage.getAttribute('data-look')!==look||stage.getAttribute('data-front')!==String(!!b)||stage.getAttribute('data-still')!==String(still))){stage.remove();stage=null;}
     if(!stage){
-      stage=make('g',{id:'sanaPresenter','data-look':look,'data-front':String(!!b),'pointer-events':'none','aria-hidden':'true'});
+      var floorSways=[];
+      stage=make('g',{id:'sanaPresenter','data-look':look,'data-front':String(!!b),'data-still':String(still),'pointer-events':'none','aria-hidden':'true'});
       function pose(asset,front){
         var tag=front?'Front':'Point';
         var layer=make('g',{'class':front?'sana-presenter-front':'sana-presenter-pointing','pointer-events':'none'});
-        var v=make('svg',{x:front?651:660,y:634,width:335,height:339,viewBox:'0 0 '+asset.w+' '+asset.h,preserveAspectRatio:'xMaxYMax meet',overflow:'visible','pointer-events':'none'});
+        // Align the centers of the shoes in both drawings (same floor y=973).
+        var v=make('svg',{x:front?(look==='maid'?642.4:646.3):660,y:634,width:335,height:339,viewBox:'0 0 '+asset.w+' '+asset.h,preserveAspectRatio:'xMaxYMax meet',overflow:'visible','pointer-events':'none'});
         var defs=make('defs');v.appendChild(defs);
+        // Use actual SVG coordinates, not a CSS transform-origin on a nested SVG.
+        // T(floor) * skewX(angle) * T(-floor) preserves every y coordinate and
+        // keeps the feet on the exact baseline. The head only shifts by a few pixels.
+        var floor=make('g',{transform:'translate(0 '+asset.h+')'});
+        var sway=make('g',{'class':'sana-presenter-floor-sway','pointer-events':'none'});
+        var art=make('g',{transform:'translate(0 -'+asset.h+')','pointer-events':'none'});
+        floor.appendChild(sway);sway.appendChild(art);v.appendChild(floor);
+        if(!still){
+          var anim=make('animateTransform',{attributeName:'transform',type:'skewX',values:'0;0.55;0;-0.55;0',keyTimes:'0;.25;.5;.75;1',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1',dur:'4.6s',begin:'indefinite',repeatCount:'indefinite'});
+          sway.appendChild(anim);floorSways.push(anim);
+        }
         function raster(){return make('image',{href:asset.src,x:0,y:0,width:asset.w,height:asset.h,'pointer-events':'none'});}
         function segment(id,d,cls){
           var clip=make('clipPath',{id:id,clipPathUnits:'userSpaceOnUse'});clip.appendChild(make('path',{d:d}));defs.appendChild(clip);
           var outer=make('g',{'class':cls||'','pointer-events':'none'});
           var inner=make('g',{'clip-path':'url(#'+id+')'});
           inner.appendChild(raster());
-          outer.appendChild(inner);v.appendChild(outer);
+          outer.appendChild(inner);art.appendChild(outer);
         }
         if(front){
           // The lowered pointer and clasped hands are drawn together as one intact pose.
-          v.appendChild(raster());
+          art.appendChild(raster());
         } else {
           // Move the pointing stick around the grip; the hand is layered above the shaft.
           segment('sanaPresenterStick','M0 0 H91 V183 L75 193 H0 Z','sana-presenter-stick');
@@ -67,12 +80,13 @@ window.SANA_PRONE_ASSETS={"pink":{"src":"data:image/webp;base64,UklGRjDHAABXRUJQ
           var mask=make('mask',{id:maskId,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:m.x,y:m.y,width:m.w,height:m.h});
           mask.appendChild(make('rect',{x:m.x,y:m.y,width:m.w,height:m.h,fill:'url(#'+gradientId+')'}));
           defs.appendChild(mask);
-          v.appendChild(make('image',{href:m.src,x:m.x,y:m.y,width:m.w,height:m.h,preserveAspectRatio:'none','class':'sana-presenter-mouth','mask':'url(#'+maskId+')','pointer-events':'none'}));
+          art.appendChild(make('image',{href:m.src,x:m.x,y:m.y,width:m.w,height:m.h,preserveAspectRatio:'none','class':'sana-presenter-mouth','mask':'url(#'+maskId+')','pointer-events':'none'}));
         }
         layer.appendChild(v);stage.appendChild(layer);
       }
       pose(a,false);if(b)pose(b,true);
       svg.appendChild(stage);
+      floorSways.forEach(function(anim){try{if(typeof anim.beginElement==='function')anim.beginElement();}catch(e){}});
     }
     stage.setAttribute('class','sana-presenter'+(!b?' sana-presenter-single':'')+(reduced||paused?' sana-presenter-paused':''));
     return true;

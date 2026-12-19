@@ -557,12 +557,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 /* 名産品の正解演出は全衣装で共通。地図のタップを遮らないSVGオーバーレイ。 */
 .sana-local-stage,.sana-local-stage *{pointer-events:none!important}
 #sanaProneRest,#sanaProneRest *,#sanaPresenter,#sanaPresenter *{pointer-events:none!important}
-/* Auto-tour: show the map, lower the pointer, then address the viewer directly.
-   Both drawings retain the pointer. Feet share the same lower-right anchor. */
+/* Auto-tour: both poses share one floor line and have only an anchored horizontal sway. */
 #sanaPresenter .sana-presenter-pointing{opacity:1;animation:sana-presenter-pointing-phase 14s step-end infinite}
 #sanaPresenter .sana-presenter-front{opacity:0;animation:sana-presenter-front-phase 14s step-end infinite}
-#sanaPresenter .sana-presenter-pointing>svg{transform-box:fill-box;transform-origin:75% 94%;animation:sana-presenter-lecture 14s ease-in-out infinite}
-#sanaPresenter .sana-presenter-front>svg{transform-box:fill-box;transform-origin:50% 94%;animation:sana-presenter-front-talk 14s ease-in-out infinite}
 #sanaPresenter .sana-presenter-stick{transform-box:view-box;transform-origin:85px 182px;animation:sana-presenter-pointer 14s ease-in-out infinite}
 #sanaPresenter .sana-presenter-mouth{opacity:1;animation:sana-presenter-talk 14s step-end infinite}
 @keyframes sana-presenter-pointing-phase{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
@@ -578,24 +575,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   29%{transform:rotate(5deg)}35%{transform:rotate(-4deg)}
   42%{transform:rotate(0deg)}49%,51%{transform:rotate(-18deg)}
 }
-@keyframes sana-presenter-lecture{
-  0%,100%{transform:rotate(0deg)}
-  6%{transform:rotate(-2deg)}12%{transform:rotate(.5deg)}
-  19%{transform:rotate(-2.8deg)}26%{transform:rotate(1.5deg)}
-  33%{transform:rotate(-1.6deg)}40%{transform:rotate(.8deg)}
-  46%,100%{transform:rotate(0deg)}
-}
-@keyframes sana-presenter-front-talk{
-  0%,50%,100%{transform:rotate(0deg)}
-  55%{transform:rotate(-.9deg)}61%{transform:rotate(1deg)}
-  68%{transform:rotate(-1.1deg)}75%{transform:rotate(.9deg)}
-  83%{transform:rotate(-.6deg)}87%,100%{transform:rotate(0deg)}
-}
 #sanaPresenter.sana-presenter-single .sana-presenter-pointing{animation:none!important;opacity:1}
 #sanaPresenter.sana-presenter-paused .sana-presenter-pointing,
 #sanaPresenter.sana-presenter-paused .sana-presenter-front,
-#sanaPresenter.sana-presenter-paused .sana-presenter-pointing>svg,
-#sanaPresenter.sana-presenter-paused .sana-presenter-front>svg,
 #sanaPresenter.sana-presenter-paused .sana-presenter-stick,
 #sanaPresenter.sana-presenter-paused .sana-presenter-mouth{animation:none!important}
 #sanaPresenter.sana-presenter-paused:not(.sana-presenter-single) .sana-presenter-pointing{opacity:0}
@@ -831,12 +813,12 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <script src="title-ui.js?v=20261218-5"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261219-2"></script>
-<script src="sana-prone-assets.js?v=20261219-3"></script>
+<script src="sana-prone-assets.js?v=20261219-4"></script>
 <script src="sana-presenter-assets.js?v=20261219-3"></script>
 <noscript>このゲームはJavaScriptに対応したブラウザで開いてください。</noscript>
 <div class="wrap" data-sana-title-hidden>
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.50・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver3.51・サナちゃん</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
