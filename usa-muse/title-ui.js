@@ -135,7 +135,7 @@ function setup(){
   if(desktop)button.textContent='💻 PCにインストール';
   if(standalone())button.hidden=true;
   const fallbackLink=document.getElementById('mapHelpInstallFallback');
-  window.addEventListener('beforeinstallprompt',()=>{if(fallbackLink)fallbackLink.hidden=true;});
+  if(fallbackLink)fallbackLink.hidden=!desktop||standalone();
   window.addEventListener('appinstalled',()=>{if(fallbackLink)fallbackLink.hidden=true;});
   window.addEventListener('beforeinstallprompt',()=>{if(desktop&&!status.hidden&&!button.hidden)say('インストールの準備ができました。もう一度ボタンを押してください。');});
   window.addEventListener('appinstalled',()=>{pendingInstall=null;button.hidden=true;say(desktop?'PCへのインストールが完了しました。':'ホーム画面への追加が完了しました。');});
