@@ -144,7 +144,7 @@ window.createSecretTrips=function(stage,actor,closet,replay){
       const rug=key==='carpet',dragon=key==='dragon',p=smooth(0,1);
       const dx=rug?Math.min(600,765-x):Math.min(260,x-140);
       const a=x+(rug?1:-1)*dx*sin(pi*p);
-      const b=y+(198-y)*pulse+24*sin(4*pi*p);
+      const b=y+((rug?302:198)-y)*pulse+24*sin(4*pi*p);
       if(dragon)for(let i=0;i<4;i++){
         const cx=(i*263+t*70)%1100-90;
         for(let j=-1;j<=1;j++)dot(cx+j*38,245+i*38,42-Math.abs(j)*10,'#d5f2ffca');
@@ -172,7 +172,7 @@ window.createSecretTrips=function(stage,actor,closet,replay){
     case 'elephant':{
       const p=arc(.19,.81);
       cel(u<.18?12:13,x-84,y+32,214);
-      cel(p>.08?14:25,x+35+48*p,y+20-(y-90)*p,155,.37*sin(pi*2*u));break;
+      cel(p>.08?14:25,x+35+48*p,y+20-(y-249)*p,155,.37*sin(pi*2*u));break;
     }
     case 'komodo':{
       const p=smooth(0,.76),a=x-186+296*p;
@@ -222,9 +222,9 @@ window.createSecretTrips=function(stage,actor,closet,replay){
     }
     case 'moon':{
       sky();const p=smooth(.6,.98);
-      if(u<.6)cel(30+flip(2.5),450,181+13*wave,268);
+      if(u<.6)cel(30+flip(2.5),450,292+13*wave,268);
       else{
-        const a=450+284*sin(2*pi*p),b=181+p*(h-330);
+        const a=450+284*sin(2*pi*p),b=292+p*(h-441);
         for(let i=1;i<10;i++)sparkle(a-i*18*cos(2*pi*p),b-i*6,11-i,'#ffe761');
         cel(32,a,b,213,0,p>.25&&p<.75);
       }break;
@@ -232,7 +232,7 @@ window.createSecretTrips=function(stage,actor,closet,replay){
     case 'palace':{
       shade('#034c77cc');
       for(let i=0;i<25;i++)dot(i*153%900,h-((t*52+i*81)%h),4+i%8,'#adf5ff81');
-      if(u<.23)cel(28,620-155*smooth(0,.23),196+u*h*2,222,-.42);
+      if(u<.23)cel(28,545-80*smooth(0,.23),254+u*h*2,222,-.42);
       else{
         cel(33,350,h*.54,337*smooth(.22,.36));
         cel(u<.54?34:u<.8?35:26,566,h*.59,254,.055*wave);
