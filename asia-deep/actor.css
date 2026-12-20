@@ -309,3 +309,6 @@
   23%,72%{opacity:1;transform:translate(0,-39%) rotate(-13deg)}
   42%{transform:translate(35%,7%) rotate(10deg)}
 }
+
+#deepActor[data-idle=dance] .figure:has(canvas) .sprite{visibility:hidden}
+#deepActor .figure canvas{position:absolute;left:-12.5%;bottom:0;width:125%;height:auto;pointer-events:none}
