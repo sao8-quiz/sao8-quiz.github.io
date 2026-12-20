@@ -302,7 +302,7 @@
         const point=new DOMPoint(...country.centroid).matrixTransform(matrix);
         dx=Math.max(bounds.left+9,Math.min(bounds.right-base.width-10,point.x-base.width/2))-base.left;
         if(['398','764','462'].includes(code))dx=Math.max(dx,bounds.left+base.width*.48-base.left);
-        const tools=stage.querySelector('.deep-gamebar').getBoundingClientRect();
+        const tools=stage.querySelector('.map-tools').getBoundingClientRect();
         const top=base.right+dx+base.width*.35>tools.left?tools.bottom:bounds.top;
         dy=Math.min(bounds.bottom-26,Math.max(top+base.height*1.15,point.y))-base.bottom;
         local=country.region==='東南アジア';
