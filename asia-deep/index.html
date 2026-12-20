@@ -526,6 +526,10 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-return-row #deepBack{flex:1;min-width:0;padding:4px 5px;border-radius:999px;border:1px solid #7954a3;background:#7954a3;color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation}.deep-return-row #deepBack:focus-visible{outline:2px solid #bda5e7;outline-offset:2px}@media(max-width:400px){.deep-return-row{gap:3px}.deep-return-row .mode-row-label{width:38px}.deep-return-row button{font-size:.69rem;padding-left:2px;padding-right:2px}.deep-return-row #autoTourBtn{flex:1.25}.deep-return-row #deepBack{font-size:.69rem}}
 </style>
 <link rel="stylesheet" href="./actor.css">
+<link rel="preload" as="image" href="./actor-win.webp">
+<link rel="preload" as="image" href="./actor-action.webp">
+<link rel="preload" as="image" href="./actor-miss.webp">
+<link rel="preload" as="image" href="./actor-lotus-results.webp">
 <style id="deep-link-pop-style">
 .deep-pop[hidden]{display:none!important}
 .deep-pop{position:absolute;z-index:9;left:52%;right:3.5%;display:grid;box-sizing:border-box;gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(165deg,#163863,#091939);box-shadow:0 5px 18px #020b26bb;transform-origin:left var(--arrow-pos,27%);animation:deepLinkPop .32s cubic-bezier(.22,1.35,.4,1) both}
@@ -648,7 +652,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
       <form method="dialog"><button autofocus aria-label="閉じる">×</button></form>
     </header>
     <div id="deepLooks"></div>
-    <p>旅とリアクションのあとは、選んだ衣装に戻ります。</p>
+    <p>正解・不正解のときも選んだ衣装で反応します。</p>
   </dialog><div class="mode-toggle">
     <div class="mode-row">
       <span class="mode-row-label">クイズ</span>

@@ -90,3 +90,12 @@
 #deepActor.paused[data-pose=guide] .sprite{animation:none;background-position-x:100%}
 #deepActor.paused[data-pose=guide] .sprite::before{animation:none;left:38.7%;top:34.5%}
 #deepActor.paused[data-pose=guide] .figure{animation:none}
+
+/* The two result sheets follow the same cell order as actor-travel. */
+#deepActor[data-outfit=travel] .sprite{width:125%;left:-12.5%;background-image:url('./actor-win.webp')}
+#deepActor[data-outfit=travel][data-result=miss] .sprite{background-image:url('./actor-miss.webp')}
+#deepActor[data-outfit=lotus] .sprite{background:url('./actor-lotus-results.webp') no-repeat 0 0/200% 100%}
+
+#deepActor.traveling[data-pose=visit][data-travel-frame=action] .sprite{background-image:url('./actor-action.webp')}
+#deepActor.traveling[data-pose=visit][data-travel-frame=smile] .sprite{background-image:url('./actor-win.webp')}
+#deepActor.traveling[data-pose=lotus][data-travel-frame=smile] .sprite{background:url('./actor-lotus-results.webp') no-repeat left bottom/200% 100%}

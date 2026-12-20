@@ -98,9 +98,25 @@
   function frame(index){
     sprite.style.backgroundPosition=atlasPosition(index);
   }
-  function pose(name,hat=southeast){
+  function pose(name,hat=southeast,result=false){
     actor.dataset.look=look.key;
     delete actor.dataset.outfit;
+    delete actor.dataset.travelFrame;
+    delete actor.dataset.result;
+    // Answer art is separate from the idle trip, even for the same costume.
+    if(result && (look.cell!=null || look.key==='lotus' || (look.key==='auto' && southeast))){
+      actor.classList.remove('hat');
+      actor.dataset.pose=name;
+      actor.dataset.result=name==='cry'?'miss':'win';
+      if(look.cell!=null){
+        actor.dataset.outfit='travel';
+        frame(look.cell);
+      }else{
+        actor.dataset.outfit='lotus';
+        sprite.style.backgroundPosition=name==='cry'?'100% 0':'0 0';
+      }
+      return;
+    }
     const personal=!actor.classList.contains('traveling')&&name!=='walk'&&name!=='visit'&&name!=='lotus';
     if(personal&&look.key==='sailor'&&name in sailorFrames){
       actor.dataset.pose=name;
@@ -159,10 +175,21 @@
     previous=bag.splice(i<0?0:i,1)[0];
     return previous;
   }
+  // The boat, diver and tea picker repeat a two-frame action.
+  // Other stops include a third, smiling frame. Never use the quiz miss sheet.
+  function travelFrames(index){
+    const sequence=index===12?['smile','rest','smile','rest']:
+      [7,8,11].includes(index)?['action','rest','action','rest']:
+      ['action','smile','action','rest'];
+    sequence.forEach((key,i)=>later(490+i*550,()=>{
+      if(actor.classList.contains('traveling'))actor.dataset.travelFrame=key;
+    }));
+  }
   function visit(code){
     const index=outfits.get(code);
     pose(index===12?'lotus':'visit',false);
     if(index!==12)frame(index);
+    travelFrames(index);
     label.textContent=COUNTRY_DATA[code].name;
     if(index===3||index===4)animate(['none','translateY(-9%)','none'],540,4);
     else if(index===2)animate(['none','rotate(7deg) translateY(5%)','none'],1300);
@@ -174,6 +201,7 @@
       pose('sleep');return;
     }
     actor.classList.add('traveling');
+    pose('walk',true);
     const base=actor.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
     let x=0,y=0;
     function leg(remaining){
@@ -202,6 +230,8 @@
         if(!code){cancel();pose('nap',false);later(11000,rest);return}
         if(local&&code!=='704'){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
+          later(540,()=>actor.dataset.travelFrame='smile');
+          later(1230,()=>actor.dataset.travelFrame='rest');
           later(1550,()=>visit(code));
         }else visit(code);
         later(local&&code!=='704'?4300:2800,()=>leg(remaining-1));
@@ -225,8 +255,8 @@
     later(11100,()=>pose('nap',false));
     if(canTravel&&!reduced.matches)later(15000,journey);
   }
-  function react(name,hold=1500,big=false){
-    cancel();pose(name);
+  function react(name,hold=1500,{big=false,result=false}={}){
+    cancel();pose(name,southeast,result);
     if(name==='cry')animate(['none','translateX(-4%) rotate(-4deg)','translateX(4%) rotate(4deg)','none'],350,4);
     else if(name==='jump'||name==='shock'){
       animate(['none','translateY(3%)','translateY('+(big?-36:-21)+'%)','none'],580,big?3:1);
@@ -241,14 +271,14 @@
     if(correct)earn();
     taps=[];
     if(!active())return;
-    if(!correct){react('cry',2100);return}
-    if(streak%10===0){react('jump',2300,true);return}
+    if(!correct){react('cry',2100,{result:true});return}
+    if(streak%10===0){react('jump',2300,{big:true,result:true});return}
     if(streak%5===0){
-      react('wink',1900);
+      react('wink',1900,{result:true});
       animate(['none','translateY(-18%) rotate(-14deg)','translateY(-6%) rotate(12deg)','none'],680,2);
       burst('★',5);return;
     }
-    react(['jump','wink','point','jump'][(streak%5)-1],1550);
+    react(['jump','wink','point','jump'][(streak%5)-1],1550,{result:true});
   }
   function tap(){
     const now=performance.now();
@@ -346,7 +376,7 @@
       taps=[];rest();
     },
     answer,setupCloset,unlockSailor,
-    clear(){canTravel=false;if(active())react('jump',2600,true)}
+    clear(){canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
   };
   sync();
 })();
