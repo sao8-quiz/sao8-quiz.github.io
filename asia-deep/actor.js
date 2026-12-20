@@ -371,9 +371,9 @@
       burst('♥',2);
     });
   }
-  // The dance shares the sailor atlas with the regular reactions.
-  const sailorArt=new Image();
-  sailorArt.src='./actor-sailor.webp';
+  // Nine hand-keyed poses, with the shoes aligned to the idle baseline.
+  const danceArt=new Image();
+  danceArt.src='./actor-dance.webp';
   // Single swings alternate with a second pulse on the same side.
   const swings=[0,-1,1,-1,-1,1,1,-1,1,-1,1,1,0];
   const beatMs=345, danceMs=(swings.length-1)*beatMs;
@@ -383,7 +383,7 @@
     figure.querySelector('canvas')?.remove();
   }
   function sailorDance(){
-    if(!sailorArt.naturalWidth||reduced.matches)return;
+    if(!danceArt.naturalWidth||reduced.matches)return;
     pose('idle',false);
     actor.dataset.idle='dance';
     const canvas=document.createElement('canvas');
@@ -403,66 +403,23 @@
     }
     draw(start);
   }
+  // Shoe midpoints in the 3 x 3 sheet. The center row is slightly taller.
+  const footCenters=[233,631,1048,230,634,1044,219,619,1035];
+  const baselines=[409,827,1246];
+  const tops=[8,420,840];
   function drawStep(c,beat){
-    const sin=Math.sin,pi=Math.PI;
-    const ink='#141a48',skin='#ffdab8',navy='#293c80';
-    function path(d,fill,stroke=ink,width=3){
-      const p=new Path2D(d);
-      if(fill){c.fillStyle=fill;c.fill(p)}
-      c.lineWidth=width;c.strokeStyle=stroke;c.stroke(p);
-    }
-    function line(x,y,u,v,color,width){
-      c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
-      c.strokeStyle=color;c.lineWidth=width;c.stroke();
-    }
-    const i=Math.floor(beat),t=beat-i,ease=(1-Math.cos(pi*t))/2;
-    const pulse=sin(pi*t)**2;
-    const sway=swings[i]===swings[i+1]?swings[i]*(1-.55*pulse)
+    const i=Math.floor(beat),t=beat-i;
+    const ease=(1-Math.cos(Math.PI*t))/2;
+    const sway=swings[i]===swings[i+1]
+      ?swings[i]*(1-.55*Math.sin(Math.PI*t)**2)
       :swings[i]*(1-ease)+swings[i+1]*ease;
-    const x=144-20*sway,y=199+6*pulse;
-    // Shift weight onto one foot while the free heel taps.
-    for(const side of [-1,1]){
-      const lift=Math.max(0,side*sway);
-      const foot=144+side*38,ankle=323-10*lift;
-      const knee=(foot+x+side*20)/2+side*(7+lift*16);
-      const ky=282-lift*11;
-      for(const [color,size] of [[ink,39],[skin,33]]){
-        line(x+side*20,y+28,knee,ky,color,size);
-        line(knee,ky,foot,ankle,color,size-4);
-      }
-      c.save();c.translate(foot,ankle);c.rotate(side*(.08+.18*lift));
-      c.drawImage(sailorArt,side<0?106:141,294,35,66,-21,-33,42,66);
-      c.restore();
-    }
-    c.save();c.translate(x,y);c.rotate(sway*.29);
-    // Hair, pleats, collar and scarf.
-    path('M-56 -127 Q-74 -97 -69 -64 Q-72 -45 -81 -37 L-52 -8 L55 -6 L79 -36 Q61 -65 60 -117Z','#242857');
-    c.drawImage(sailorArt,56,144,176,68,-88,-55,176,68);
-    c.drawImage(sailorArt,85,211,111,44,-55,12,111,44);
-    path('M-33 -14 L-51 30 Q0 48 51 30 L33 -14Z',navy);
-    for(let n=-3;n<=3;n++)line(n*10,-3,n*15,34-absPleat(n),ink,2);
-    function absPleat(n){return Math.abs(n)*1.5}
-    path('M-42 -59 Q0 -78 42 -59 L36 3 Q0 10 -36 3Z',navy);
-    path('M-39 -60 L0 -33 L39 -60 M-35 -51 L0 -26 L35 -51',null,'#fafaff',3);
-    path('M0 -35 Q-18 -27 -23 -6 L0 -19 Q-4 -6 7 3 Q19 -18 0 -35','#fff');
-    // The arm opposite the lean crosses the chest as the other elbow swings out.
-    for(const side of [-1,1]){
-      c.save();c.scale(side,1);
-      const cross=Math.max(0,-side*sway),out=Math.max(0,side*sway);
-      const hx=31-44*cross+56*out,hy=8-58*cross-14*out;
-      const ex=52-19*cross+27*out,ey=-17-26*out;
-      for(const [color,size] of [[ink,39],[navy,33]]){
-        line(34,-49,ex,ey,color,size);line(ex,ey,hx,hy,color,size-2);
-      }
-      c.save();c.translate(hx,hy);c.rotate(Math.atan2(hy-ey,hx-ex)+pi/2);
-      line(-14,9,14,9,'#f3f7ff',4);
-      path('M-12 0 Q-20 -16 -11 -20 Q0 -28 11 -19 Q20 -15 12 -1 Q0 6 -12 0',skin,'#9e5345',2);
-      c.restore();c.restore();
-    }
-    c.translate(0,-119);c.rotate(-sway*.18);
-    c.clip(new Path2D('M-84 -83H84V12L54 39L24 52L-18 54L-41 41L-45 28L-80 23Z'));
-    c.drawImage(sailorArt,0,0,288,360,-144,-80,288,360);
-    c.restore();
+    const frame=Math.round(4+4*sway);
+    const row=Math.floor(frame/3);
+    const left=frame%3*418,top=tops[row]-2;
+    const height=baselines[row]-top+2;
+    const scale=354/height;
+    c.drawImage(danceArt,left,top,418,height,
+      144+(left-footCenters[frame])*scale,5,418*scale,354);
   }
   function rest(){
     cancel();
