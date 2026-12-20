@@ -924,6 +924,7 @@ const splashArt=document.getElementById('rockSplashArt'),splashMenu=document.get
 // Respect the exact same purchase entitlement as the existing quiz.
 const rockMaidTitleArt=document.getElementById('rockMaidTitleArt'),rockMaidWinkArt=document.getElementById('rockMaidWinkArt');
 const rockPremiumArt=document.getElementById('rockPremiumArt');
+const rockPeaceArt=document.getElementById('rockPeaceArt');
 const rockSecretArt=document.getElementById('rockSecretArt');
 const rockLookbackArt=document.getElementById('rockLookbackArt');
 document.getElementById('rockLookbackShiftArt').src=rockLookbackArt.src;
@@ -942,7 +943,7 @@ const ROCK_TITLE_COSTUME_KEY='rockTitleCostume';
 const ROCK_TITLE_VOICE_KEY='rockTitleVoice';
 const ROCK_RARE_POSE_CHANCE=.08;
 let rockTitlePose='normal',rockTitleFollowWardrobe=true,rockTitlePoseSeen=false,rockVoiceEnabled=false;
-function normalizeRockPose(value){return value==='premium'||value==='secret'||value==='lookback'?value:'normal';}
+function normalizeRockPose(value){return value==='premium'||value==='secret'||value==='lookback'||value==='peace'?value:'normal';}
 try{
  const storedPose=localStorage.getItem(ROCK_TITLE_COSTUME_KEY);
  // Always enter on the current wardrobe's default, not a saved reward pose.
@@ -1004,9 +1005,10 @@ const ROCK_BADGE_POSE_VOICES=Object.freeze({
  normal:['curious','shy'],
  premium:['mischief','playful'],
  lookback:['laugh'],
+ peace:['playful','laugh'],
  secret:['secret']
 });
-const rockBadgeVoiceNext={normal:0,premium:0,lookback:0,secret:0};
+const rockBadgeVoiceNext={normal:0,premium:0,lookback:0,peace:0,secret:0};
 let rockBadgeRecording=null,rockBadgeRecordingKey=null;
 function chooseRockBadgeVoice(){
  const pose=normalizeRockPose(rockTitlePose);
@@ -1079,7 +1081,7 @@ function updateRockTitlePurchase(){
  rockPremiumArt.hidden=!(purchased&&rockTitlePose==='premium');
  rockSecretArt.hidden=!(purchased&&rockTitlePose==='secret');
  rockLookbackArt.hidden=!(purchased&&rockTitlePose==='lookback');
- document.getElementById('rockPeaceArt').hidden=!trialPeace;
+ rockPeaceArt.hidden=purchased?rockTitlePose!=='peace':!trialPeace;
  rockLookbackWink.hidden=rockLookbackArt.hidden;
  document.querySelectorAll('.rock-wink-art').forEach(el=>el.classList.remove('is-winking'));
  const special=purchased&&rockTitlePose!=='normal';
@@ -1095,6 +1097,7 @@ function toggleRockTitleCostume(){
  }else{
   rockTitleFollowWardrobe=false;
   if(rockTitlePose==='premium')rockTitlePose='lookback';
+  else if(rockTitlePose==='lookback')rockTitlePose='peace';
   else if(rockTitlePose!=='normal')rockTitlePose='normal';
   else if(rockTitlePoseSeen&&Math.random()<ROCK_RARE_POSE_CHANCE)rockTitlePose='secret';
   else rockTitlePose='premium';
@@ -1149,6 +1152,7 @@ resetRockTitleDefault();
 updateRockTitlePurchase();
 // Purchased-edition image rewards, generated entirely on device.
 function currentRockRewardArt(){
+ if(rockTitlePose==='peace')return rockPeaceArt;
  return rockTitlePose==='lookback'?rockLookbackArt:rockTitlePose==='secret'?rockSecretArt:rockTitlePose==='premium'?rockPremiumArt:!rockMaidTitleArt.hidden?rockMaidTitleArt:splashArt;
 }
 async function rockLoadImage(src){
@@ -1188,9 +1192,17 @@ async function rockRewardCanvas(){
   const layer=document.createElement('canvas');layer.width=941;layer.height=1672;
   const pc=layer.getContext('2d');pc.drawImage(pose,0,0,941,1672);
   pc.globalCompositeOperation='destination-in';
-  const gradient=pc.createLinearGradient(0,0,0,1672);
-  gradient.addColorStop(0,'transparent');gradient.addColorStop(.49,'transparent');gradient.addColorStop(.55,'black');gradient.addColorStop(1,'black');
-  pc.fillStyle=gradient;pc.fillRect(0,0,941,1672);
+  if(pose.src===rockPeaceArt.src){
+   // Match the title's elliptical mask around the face and hand.
+   pc.setTransform(941*.21,0,0,1672*.08,941*.69,1672*.4);
+   const mask=pc.createRadialGradient(0,0,0,0,0,1);
+   mask.addColorStop(.79,'black');mask.addColorStop(1,'transparent');
+   pc.fillStyle=mask;pc.fillRect(-5,-13,10,26);
+  }else{
+   const gradient=pc.createLinearGradient(0,0,0,1672);
+   gradient.addColorStop(0,'transparent');gradient.addColorStop(.49,'transparent');gradient.addColorStop(.55,'black');gradient.addColorStop(1,'black');
+   pc.fillStyle=gradient;pc.fillRect(0,0,941,1672);
+  }
   ctx.drawImage(layer,0,0);
  }
  return canvas;
@@ -1263,7 +1275,7 @@ scheduleSplashMenu();
 const rockWinkFrames=[document.getElementById('rockWinkArt'),document.getElementById('rockWinkArtOther'),rockLookbackWink,rockMaidWinkArt];
 let rockWinkTimer=null;
 function playRandomRockWink(){
- if(trialPeace||document.hidden||titleScreen.hidden)return;
+ if(!rockPeaceArt.hidden||document.hidden||titleScreen.hidden)return;
  if(rockPaidBadge.classList.contains('is-sparkling'))return;
  rockWinkFrames.forEach(frame=>frame.classList.remove('is-winking'));
  const frame=!rockMaidTitleArt.hidden?rockMaidWinkArt:rockLookbackArt.hidden?rockWinkFrames[Math.random()<0.5?0:1]:rockLookbackWink;
