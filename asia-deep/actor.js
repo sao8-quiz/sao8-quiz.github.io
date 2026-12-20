@@ -311,7 +311,7 @@
       if(remaining===breakAt){
         walk((x+dx)/2,(y+dy)/2,duration/2,()=>{
           pose(Math.random()<.5?'seated':'breather',false);
-          tripLater(6400,()=>walk(dx,dy,duration/2,arrive));
+          later(20000,()=>walk(dx,dy,duration/2,arrive));
         });
       }else{
         walk(dx,dy,duration,arrive);
