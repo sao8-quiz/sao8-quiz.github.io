@@ -1,0 +1,32 @@
+#deepActor {
+  position:absolute; bottom:6%; left:1%; width:min(23%,142px); aspect-ratio:4/5;
+  padding:0; border:0; background:none; box-shadow:none; z-index:3;
+  touch-action:none; cursor:grab; -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent; transform:none;
+}
+#deepActor.compact{width:min(15%,94px)}
+#deepActor:active{cursor:grabbing}
+#deepActor span{display:block;position:absolute;inset:0;pointer-events:none}
+#deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830);animation:deepBreathe 3s ease-in-out infinite}
+#deepActor .sprite{background:url('./actor-poses.webp') no-repeat;background-size:400% 300%}
+#deepActor[data-pose=idle] .sprite{background:transparent url('./actor.webp') no-repeat center bottom/132% auto}
+#deepActor[data-pose=lotus] .sprite{background:transparent url('./actor-lotus.webp') no-repeat center bottom/contain}
+#deepActor.hat:not([data-pose=lotus]) .sprite::after{
+  content:'';position:absolute;width:107%;height:32%;left:-3.5%;top:-10%;
+  background:url('./nonla.webp') center bottom/100% auto no-repeat;transform:rotate(-5deg)
+}
+#deepActor.hat[data-pose=think] .sprite::after{transform:rotate(-15deg);left:-7%}
+#deepActor.hat[data-pose=walk] .sprite::after{left:4%;top:-9%}
+#deepActor[data-pose=held] .figure{transform-origin:50% 10%;animation:deepSwing .62s ease-in-out infinite alternate}
+#deepActor[data-pose=sleep] .figure{animation:deepNap 2.6s ease-in-out infinite}
+#deepActor[data-pose=walk] .figure{animation:deepStep .21s ease-in-out infinite}
+#deepActor i{position:absolute;left:40%;top:15%;pointer-events:none;font:700 clamp(15px,3vh,26px)/1 sans-serif;color:#ffbb10;text-shadow:0 1px 2px #8a4700,0 0 3px white}
+@keyframes deepBreathe{50%{transform:translateY(-2%) rotate(2deg)}}
+@keyframes deepStep{50%{transform:translateY(-5%)}}
+@keyframes deepSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes deepNap{50%{transform:rotate(-5deg) translateY(2%)}}
+@media(prefers-reduced-motion:reduce){#deepActor .figure,.deep-medal{animation:none!important}}
+#deepActor.traveling{pointer-events:none}
+#deepActor[data-pose=visit] .sprite{background-image:url('./actor-travel.webp');width:125%;left:-12.5%}
+#deepActor .destination{position:absolute;top:103%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 6px;background:#102859ec;border:1px solid #ffda85;color:white;font:700 clamp(10px,1.5vh,14px)/1.3 system-ui;border-radius:10px}
+#deepActor .destination:empty{display:none}
