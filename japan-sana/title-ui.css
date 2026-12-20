@@ -78,3 +78,5 @@
 
 #sanaKyushu{position:absolute;z-index:4;left:41.1%;top:7.1%;width:6.2%;height:2.85%;border:0;padding:0;background:transparent;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #sanaKyushu:focus-visible{outline:2px dashed #ffeca4;border-radius:50%}
+/* 火種は原画 941×1672 の (341,1420) */
+#sanaFire{position:absolute;z-index:2;pointer-events:none;left:36.24%;top:84.93%;width:25.5%;height:auto;transform:translate(-50%,-50%);mix-blend-mode:screen}
