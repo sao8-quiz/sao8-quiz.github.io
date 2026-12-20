@@ -18,6 +18,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
   if(direct)root.classList.add('muse-title-direct');
   root.classList.add('muse-title-boot');
 })();</script>
+<link rel="preload" as="image" href="title-badge.webp">
 <link rel="preload" as="image" href="title-lookback.webp?v=20261219-2">
 <script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
@@ -99,7 +100,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=20261219-4">
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=seal1">
 <style id="official-links-css">
 /* A second title disclosure, using the existing menu colors and bounds. */
 #museTitle .official-link-menu{position:static}
@@ -129,9 +130,9 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .purchase-guide-trigger::-webkit-details-marker{display:none}
 .purchase-guide-caret{display:inline-block;color:#efcb80;transition:transform .18s ease;font-size:.8em}
 #purchaseGuide[open] .purchase-guide-caret{transform:rotate(90deg)}
-#museTitle .purchase-guide-panel{position:absolute;z-index:10;left:53.6%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#16366d,#07183d);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
+#museTitle .purchase-guide-panel{position:absolute;z-index:10;left:51.3%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#16366d,#07183d);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
 #purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
-.purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
+.purchase-guide-panel:before{content:"";position:absolute;left:0;bottom:calc(29.5cqw - min(.9cqw,6px));width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#16366d;transform:translate(-58%,-50%) rotate(45deg)}
 .purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(3px,1cqw,6px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,2.9cqw,15px)/1.32 system-ui,sans-serif}
 .purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
 .purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
@@ -139,7 +140,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .purchase-guide-steps li{padding-left:.12em}
 .purchase-guide-steps li strong{color:#ffe4a8;font-weight:900}
 .purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
-.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,46px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,54px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
 .purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
 .purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
@@ -1428,7 +1429,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap">
 
-<section id="museTitle" aria-label="ミューちゃんと行く！全米50州地図クイズ" hidden>
+<section id="museTitle" data-loading aria-label="ミューちゃんと行く！全米50州地図クイズ" hidden>
   <div class="muse-splash">
     <img id="museTitleArt" class="muse-splash-art" src="title-lookback.webp?v=20261219-2" alt="ミューちゃんと行く！全米50州地図クイズ 通常衣装・見返り" width="941" height="1670">
     <button id="musePoseTap" class="muse-pose-tap" type="button" aria-label="タイトルポーズを切り替える"></button>
@@ -1446,11 +1447,19 @@ svg.usmap.zoomed{ overflow:hidden; }
           <p class="purchase-guide-sub">買い切り・追加料金なし</p>
           <ol class="purchase-guide-steps">
             <li>BOOTHで購入。</li>
-            <li>購入後のPDFで6桁コードを確認。</li>
-            <li>ゲーム内の🔒付き機能でコードを入力・解除。</li>
-            <li><strong>購入特典：</strong>全モード解放・チア衣装（全50州クリア後）・限定ボイス。</li>
+            <li>PDFで6桁コードを確認。</li>
+            <li id="museUnlockStep">「アンロック」で入力。</li>
+            <li><strong>購入特典：</strong>全モード・限定ポーズ・全ボイス。<br>全50州クリアで追加衣装開放。</li>
           </ol>
           <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9401255" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
+          <button type="button" class="purchase-guide-buy" id="museUnlockOpen" aria-haspopup="dialog">
+            <svg width="1.25em" height="1.25em" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="#ffedb0" stroke-width="3"/>
+              <rect x="3" y="10" width="18" height="13" rx="3" fill="#ffcf63"/>
+              <path d="M11 17a2.4 2.4 0 1 1 2 0l.6 3h-3.2Z" fill="#452351"/>
+            </svg>
+            <span>アンロック</span>
+          </button>
         </div>
       </section>
     </details>
@@ -1488,13 +1497,61 @@ svg.usmap.zoomed{ overflow:hidden; }
 })();</script>
 
 
+    <button type="button" id="museTrialBadge" class="muse-trial-badge" aria-label="体験版：正面と見返りを切り替える" aria-pressed="false" hidden>
+      <svg class="muse-trial-seal" aria-hidden="true" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="waxBody">
+            <stop offset=".66" stop-color="#760015"/>
+            <stop offset=".76" stop-color="#950012"/>
+            <stop offset=".89" stop-color="#e51023"/>
+            <stop offset="1" stop-color="#99000e"/>
+          </radialGradient>
+          <linearGradient id="waxRim" x2=".35" y2="1">
+            <stop stop-color="#78000b"/><stop offset=".12" stop-color="#ff6451"/>
+            <stop offset=".43" stop-color="#ac001b"/><stop offset=".84" stop-color="#76000d"/>
+            <stop offset="1" stop-color="#ff6653"/>
+          </linearGradient>
+          <radialGradient id="waxFace" cx=".48" cy=".58" r=".6">
+            <stop stop-color="#d50529"/><stop offset=".74" stop-color="#c2001e"/>
+            <stop offset=".92" stop-color="#94000d"/><stop offset="1" stop-color="#5d0009"/>
+          </radialGradient>
+          <filter id="waxGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.1"/>
+          </filter>
+          <path id="waxShine" d="M8 37 Q10 20 26 14 Q13 22 8 37 M56 7 Q71 3 84 21 Q70 8 56 7 M12 67 Q14 80 27 85 Q10 83 12 67 M82 79 Q92 71 92 61 Q94 76 82 79 M54 92 Q62 92 72 87 Q65 95 54 92"/>
+        </defs>
+        <path fill="url(#waxBody)" stroke="#780019" stroke-width="1.2" d="M5 51 C-2 32 10 11 26 8 C38 6 42 9 55 4 C73 -2 90 14 94 29 C99 43 92 47 96 60 C101 78 91 81 80 85 C71 89 72 100 57 97 C44 94 46 90 30 92 C14 95 5 84 7 70 Q9 62 5 51Z"/>
+        <circle cx="50" cy="50" r="36" fill="url(#waxFace)" stroke="url(#waxRim)" stroke-width="4"/>
+        <circle cx="50" cy="50" r="33.8" fill="none" stroke="#ff9376" stroke-width="1.2"/>
+        <g fill="#ffb092" filter="url(#waxGlow)" stroke="#ff8466" stroke-width="2"><use href="#waxShine"/></g>
+        <use href="#waxShine" fill="#fff1d6"/>
+        <path fill="none" stroke="#ffd5ab" stroke-linecap="round" stroke-width="1.6" d="M20 34 Q25 23 38 18 M79 67 Q75 75 64 81"/>
+        <g fill="#e8353b" style="filter:drop-shadow(-.4px -.55px .25px #ff7966) drop-shadow(.55px .9px .5px #74000d)">
+          <path d="M41 25 L46 29 50 23 54 29 59 25 57 33 43 33Z M43 34H57V35.5H43Z"/>
+          <path d="M50 65L51.5 69 56 69 52.5 72 54 76 50 73.5 46 76 47.5 72 44 69 48.5 69Z"/>
+        </g>
+      </svg>
+      <span class="muse-trial-glint" aria-hidden="true"></span>
+      <span class="muse-badge-label">体験版</span></button>
     <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="購入版限定イラストを切り替える" hidden><span class="muse-badge-label">購入版</span></button>
     <button id="museTitleVoice" class="muse-title-voice" type="button" aria-label="タイトルボイスのオン・オフ" aria-pressed="false" hidden>🔇 ボイスOFF</button>
     <p id="museTitleStatus" role="status" hidden></p>
     <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">本当に良いですか？<br>すべての記録・設定がリセットされます。<br>購入版の解除状態は維持します。</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">キャンセル</button><button id="museTitleConfirmYes" type="button">リセット</button></div></div></div>
   </div>
 </section>
-<script src="title-ui.js?v=20261219-7" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
+<dialog id="museUnlockDialog" aria-labelledby="museUnlockHeading">
+  <form id="museUnlockForm">
+    <h2 id="museUnlockHeading">購入版のアンロック</h2>
+    <label for="museUnlockCode">購入後のPDFに記載された<br>6桁のコードを入力してください。</label>
+    <input id="museUnlockCode" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="museUnlockMsg" required autofocus>
+    <p id="museUnlockMsg" role="alert"></p>
+    <div class="muse-dialog-actions">
+      <button type="submit">アンロック</button>
+      <button type="button" id="museUnlockCancel">キャンセル</button>
+    </div>
+  </form>
+</dialog>
+<script src="title-ui.js?v=seal1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
 
 <div class="wrap">
   <div class="header">
@@ -2604,11 +2661,11 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   window.buddy.setCheerPaid(!TRIAL_BUILD);
   function tryUnlock(code, msgEl){
     code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
-    if (!code) return;
+    if(code.length!==6){if(msgEl)msgEl.textContent="6桁の数字を入力してください。";return;}
     if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
     crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
       var h = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
-      if (h === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, h); } catch(e) {} location.reload(); }
+      if (h === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, h); } catch(e) {if(msgEl)msgEl.textContent="端末に保存できませんでした。";return;} location.reload(); }
       else if (msgEl) msgEl.textContent = "コードが違います。もう一度お確かめください";
     });
   }
@@ -5222,7 +5279,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       if(autoTourActive){stopAutoTour();setModeButtons(game.mode);paintAnsweredStates();renderRound();showGeoLabels();}
       window.museTitleController.show();
     });
-    window.museTitleController.ready({paid:!TRIAL_BUILD,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
+    window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
