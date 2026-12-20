@@ -273,6 +273,13 @@
     const base=actor.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
     let x=0,y=0;
     const surprise=secrets.pick();
+    const breakAt=2+Math.floor(Math.random()*3);
+    function leaveStop(remaining){
+      if(remaining!==breakAt){leg(remaining-1);return}
+      pose('breather',false);
+      label.textContent='ひと休み';
+      tripLater(4000,()=>leg(remaining-1));
+    }
     function leg(remaining){
       const special=remaining===4&&surprise;
       const code=special?special.code:remaining?nextStop():null;
@@ -306,7 +313,7 @@
           return;
         }
         if(special){
-          secrets.play(special,()=>leg(remaining-1),tripSpeed);
+          secrets.play(special,()=>leaveStop(remaining),tripSpeed);
           return;
         }
         if(local){
@@ -316,7 +323,7 @@
           tripLater(1550,()=>visit(code));
         }else visit(code);
         const stay=scenes[code]?(scenes[code].duration||3900):2800;
-        tripLater(stay+(local?1550:0),()=>leg(remaining-1));
+        tripLater(stay+(local?1550:0),()=>leaveStop(remaining));
       };
     }
     leg(6);
