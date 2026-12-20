@@ -468,7 +468,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   .deep-menu .major small{font-size:3.2cqw;margin-top:1cqw}
 }
 .deep-menu button:focus-visible,.deep-medal:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.deep-trial-badge{position:absolute;z-index:3;left:3.5%;top:77%;width:24%;aspect-ratio:1;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
+.deep-medal,.deep-trial-badge{position:absolute;z-index:3;left:3.5%;top:77%;width:24%;aspect-ratio:1;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
 .deep-trial-badge:focus-visible{outline:2px solid #ffeca4;outline-offset:2px;border-radius:50%}
 .deep-trial-badge::before,.deep-trial-badge::after{
  content:"";position:absolute;top:55%;width:27%;height:43%;left:21%;
@@ -498,11 +498,9 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
  6%,11%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}
  16%{opacity:.8;transform:translate(-50%,-50%) scale(.66) rotate(22deg)}
 }
-.deep-medal{position:absolute;top:67%;right:2%;width:15%;aspect-ratio:1;z-index:3;border:3px ridge #e9b93a;border-radius:50%;background:radial-gradient(ellipse at 34% 25%,#fff4ab 0%,#f8c447 32%,#aa6110 80%,#f9d46e 98%);box-shadow:0 0 0 3px #ae7a1f,0 0 0 5px #f0c858,0 4px 8px #0008;color:#714013;text-shadow:0 1px #ffe99c;font:900 clamp(9px,3cqw,18px) system-ui;cursor:pointer}
-.deep-medal:after,.deep-medal:before{content:"";position:absolute;z-index:-1;top:84%;width:34%;height:45%;background:#142f7b;border:2px solid #e3b84d;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
-.deep-medal:before{left:12%;transform:rotate(18deg)}.deep-medal:after{right:12%;transform:rotate(-18deg)}
-.deep-medal{animation:deepShine 4s 1.2s ease-in-out infinite}
-@keyframes deepShine{0%,20%,100%{filter:none}9%{filter:brightness(1.45)}}
+.deep-medal{background:transparent url('./title-badge.webp') center/contain no-repeat;animation:deepShine 4s 1.2s ease-in-out infinite}
+.deep-medal-label{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91;font:900 3.55cqw/1.15 system-ui,sans-serif}
+@keyframes deepShine{0%,20%,100%{filter:none}9%{filter:brightness(1.12) drop-shadow(0 0 5px #ffe7a0)}}
 #deepPanel{position:absolute;z-index:6;top:7%;left:4%;right:4%;max-height:61%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1.5px solid #dfb970;border-radius:8px;padding:3.2cqw;background:linear-gradient(150deg,#123864,#06163c);color:#fff0cd;box-shadow:0 5px 16px #000a;font:550 clamp(12px,3.4cqw,19px)/1.55 system-ui}
 #deepPanel h2{font-size:1.25em;text-align:center;margin:0 0 .7em}#deepPanel h3{font-size:1.05em;color:#ffda8c;margin:.8em 0 .25em}#deepPanel p{margin:.55em 0}#deepPanel a{color:#ffe3a0}#deepPanel button{font:700 1em system-ui;background:#153f75;color:#fff5db;border:1px solid #e7bd65;border-radius:6px;padding:.55em;margin:.25em 0;cursor:pointer}#deepPanel .deep-close{float:right;padding:.15em .5em;margin:0 0 .4em .4em}
 #deepPanel[data-key="purchase"]{left:51.5%;right:3.5%;top:35.1%;height:39.6%;box-sizing:border-box;padding:2cqw;display:flex;flex-direction:column;font:650 2.65cqw/1.45 system-ui}
@@ -615,7 +613,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
       </svg>
       <span class="deep-trial-glint" aria-hidden="true"></span>
       <span class="deep-badge-label">体験版</span></button>
-    <button id="deepBadge" class="deep-medal" hidden aria-label="限定衣装切り替え">購入版</button><dialog id="deepUnlockDialog" aria-labelledby="deepUnlockHeading">
+    <button id="deepBadge" class="deep-medal" hidden aria-label="限定衣装切り替え"><span class="deep-medal-label">購入版</span><span class="deep-trial-glint" aria-hidden="true"></span></button><dialog id="deepUnlockDialog" aria-labelledby="deepUnlockHeading">
   <form>
     <h2 id="deepUnlockHeading">購入版のアンロック</h2>
     <label for="deepCode">6桁の解除コードを入力してください</label>
