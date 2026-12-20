@@ -525,10 +525,15 @@
     if(!active())return;
     actor.dataset.breathing="";
     if(look.key==="auto"&&homePose==="idle"&&!reduced.matches){
+      // Queue the next idle action only after the full look-back pose.
       later(15000+Math.random()*1500,()=>{
         actor.dataset.pose="lookback";
-        later(3200,()=>{actor.dataset.pose="idle"});
+        later(30000,()=>{
+          actor.dataset.pose="idle";
+          later(Math.max(2000,nextJourneyAt-performance.now()),chooseActivity);
+        });
       });
+      return;
     }
     const quietMs=20000+Math.random()*8000;
     const untilTrip=nextJourneyAt-performance.now();
