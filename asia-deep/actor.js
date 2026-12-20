@@ -379,7 +379,6 @@
     if(curious)later(4200,()=>{
       pose('think',false);
       actor.dataset.idle='curious';
-      animate(['none','rotate(-8deg) scale(1.13)','rotate(-8deg) scale(1.13)','none'],2300);
     });
     const hug=curious?6800:5000;
     const kick=hug+(canTravel&&!reduced.matches?swimDuration+3500:2600);
@@ -400,7 +399,7 @@
     else if(name==='jump'||name==='shock'){
       animate(['none','translateY(3%)','translateY('+(big?-36:-21)+'%)','none'],580,big?3:1);
       if(name==='jump')burst('★',big?7:3);
-    }else{
+    }else if(name!=='think'){
       animate(['none','rotate(-9deg)','rotate(5deg)','none'],760);
       if(name==='kiss'||name==='blush')burst('♥',3);
     }
