@@ -101,19 +101,43 @@
   try{const saved=localStorage.getItem(poseKey);poseSeen=saved!==null;pose=['lookback','crouch','peace'].includes(saved)?saved:'normal';enabled=localStorage.getItem(voiceKey)==='on';}catch(e){}
   function remember(key,value){try{localStorage.setItem(key,value);}catch(e){}}
   function stopVoice(){if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}audio=null;}}
-  function stopWink(){clearTimeout(winkTimer);clearTimeout(winkEnd);trial.classList.remove('is-sparkling');wink.classList.remove('is-winking');maidWink.classList.remove('is-winking');}
+  let glintEnd=0;
+  function sparkleBadge(){
+    if(screen.hidden||document.hidden||reducedMotion.matches)return;
+    const target=paid?badge:trial;
+    target.classList.add('is-sparkling');
+    glintEnd=setTimeout(()=>target.classList.remove('is-sparkling'),800);
+  }
+  function stopWink(){
+    clearInterval(winkTimer);
+    clearTimeout(winkEnd);
+    clearTimeout(glintEnd);
+    for(const el of [trial,badge])el.classList.remove('is-sparkling');
+    for(const el of [wink,maidWink])el.classList.remove('is-winking');
+  }
   function maidSelected(){return !!(paid&&app&&typeof app.isMaid==='function'&&app.isMaid());}
   function resetToMaidDefault(){if(maidSelected()&&pose!=='normal'){pose='normal';remember(poseKey,pose);}}
   function scheduleWink(){
     stopWink();
-    if(screen.hidden||pose!=="normal"||document.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    winkTimer=setTimeout(function(){
-      if(screen.hidden||document.hidden||pose!=="normal")return;
-      const frame=maid.hidden?wink:maidWink;frame.classList.add('is-winking');
-      if(!paid)trial.classList.add('is-sparkling');
-      winkEnd=setTimeout(function(){frame.classList.remove('is-winking');scheduleWink();},650);
-    },7350);
+    if(screen.hidden||document.hidden||reducedMotion.matches)return;
+    // Gold glints between winks. Red wax glints with the wink.
+    let halfway=false;
+    winkTimer=setInterval(function(){
+      if(screen.hidden||document.hidden)return;
+      halfway=!halfway;
+      if(halfway){
+        if(paid)sparkleBadge();
+        return;
+      }
+      if(pose==='normal'){
+        const frame=maid.hidden?wink:maidWink;
+        frame.classList.add('is-winking');
+        winkEnd=setTimeout(()=>frame.classList.remove('is-winking'),650);
+      }
+      if(!paid)sparkleBadge();
+    },4000);
   }
+  reducedMotion.addEventListener('change',scheduleWink);
   function update(){
     const showMaid=maidSelected()&&pose==='normal';maid.hidden=!showMaid;maidWink.hidden=!showMaid;
     seated.hidden=!(paid&&pose==='seated');
@@ -143,7 +167,7 @@
   trial.addEventListener('click',function(){
     if(paid)return;
     pose=pose==='normal'?'peace':'normal';
-    update();playVoice();
+    update();sparkleBadge();playVoice();
   });
   badge.addEventListener('click',function(){
     if(!paid)return;
@@ -159,7 +183,7 @@
     }
     poseSeen=true;
     remember(poseKey,isSecret()?'normal':pose);
-    update();badge.classList.remove('is-sparkling');void badge.offsetWidth;badge.classList.add('is-sparkling');playVoice();
+    update();sparkleBadge();playVoice();
   });
   voice.addEventListener('click',function(){
     enabled=!enabled;remember(voiceKey,enabled?'on':'off');if(!enabled)stopVoice();update();if(enabled&&paid)playVoice();
