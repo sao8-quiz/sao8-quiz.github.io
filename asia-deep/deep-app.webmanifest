@@ -1,0 +1,25 @@
+{
+  "id": "/asia-deep/wink",
+  "name": "ディープちゃんと行く！アジア地図クイズ",
+  "short_name": "ディープちゃん",
+  "lang": "ja",
+  "start_url": "/asia-deep/?app=wink",
+  "scope": "/asia-deep/",
+  "display": "standalone",
+  "background_color": "#071445",
+  "theme_color": "#071445",
+  "icons": [
+    {
+      "src": "deep-wink-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "deep-wink-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
