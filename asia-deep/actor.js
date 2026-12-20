@@ -260,7 +260,7 @@
   }
   function journey(){
     if(!canTravel||reduced.matches||document.getElementById('worldSvg').classList.contains('zoomed')){
-      rest(true);return;
+      rest();return;
     }
     actor.classList.add('traveling');
     pose('walk',true);
@@ -294,7 +294,7 @@
         x=dx;y=dy;
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
-        if(!code){rest(true);return}
+        if(!code){rest();return}
         if(special){
           secrets.play(special,()=>leg(remaining-1));
           return;
@@ -483,40 +483,68 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  function rest(afterTrip=false){
+  let lastActivity=null;
+  function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
     if(look.key==='auto')pose(homePose);
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
-    if(afterTrip!==true&&canTravel&&!reduced.matches){
-      later(2000,journey);
+    later(2000,chooseActivity);
+  }
+
+  function chooseActivity(){
+    const fullMap=!reduced.matches&&!document.getElementById('worldSvg').classList.contains('zoomed');
+    // Keep the whale rare even when other activities are unavailable.
+    const canSwim=fullMap&&(canTravel||(reverseMap&&look.key==='auto'));
+    if(canSwim&&lastActivity!==whaleTrip&&Math.random()<.05){
+      lastActivity=whaleTrip;
+      whaleTrip();
       return;
     }
-    const dance=look.key==='sailor'&&!reduced.matches;
-    if(dance)later(3200,sailorDance);
-    const wait=dance?danceMs+800:0;
-    const aoDai=look.key==='auto';
-    const launch=!reduced.matches&&(canTravel||(reverseMap&&aoDai));
-    const curious=Math.random()<.5;
-    if(curious)later(wait+4200,()=>{
+
+    const options=[[nap,20],[gestureBreak,20]];
+    if(fullMap&&canTravel)options.unshift([journey,55]);
+    const pool=options.filter(([activity])=>activity!==lastActivity);
+    let roll=Math.random()*pool.reduce((sum,[,weight])=>sum+weight,0);
+    for(const [activity,weight] of pool){
+      roll-=weight;
+      if(roll<0){
+        lastActivity=activity;
+        activity();
+        return;
+      }
+    }
+  }
+
+  function whaleTrip(){
+    pose('sleep',false);
+    actor.dataset.idle='hug';
+    burst('♥',3);
+    later(2200,()=>swim(look.key==='auto'));
+    later(2200+swimDuration+1300,rest);
+  }
+
+  function gestureBreak(){
+    if(look.key==='sailor'&&!reduced.matches){
+      sailorDance();
+      later(danceMs+800,rest);
+    }else if(Math.random()<.5){
       pose('think',false);
       actor.dataset.idle='curious';
-    });
-    const hug=wait+(aoDai&&launch?(curious?5100:3300):(curious?6800:5000));
-    const kick=hug+(launch?swimDuration+3500:2600);
-    later(hug,()=>{
-      pose('sleep',false);
-      actor.dataset.idle='hug';
-      burst('♥',3);
-    });
-    if(launch)later(hug+2200,()=>swim(aoDai));
-    later(kick,()=>pose('kick',false));
-    later(kick+4800,()=>pose('yawn',false));
-    later(kick+6800,()=>{
+      later(2600,rest);
+    }else{
+      pose('kick',false);
+      later(4800,rest);
+    }
+  }
+
+  function nap(){
+    pose('yawn',false);
+    later(2000,()=>{
       pose('nap',false);
       const seconds=30+Math.floor(Math.random()*91);
-      later(seconds*1000,journey);
+      later(seconds*1000,chooseActivity);
     });
   }
   function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
