@@ -694,7 +694,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 @media(max-width:480px){.header{gap:3px}.sana-tools{gap:2px}#sanaSwitch{height:22px;font-size:9px;padding:0 4px}#sanaHanger{height:22px;width:22px}.header-controls{gap:3px}.header-controls .icon-btn{width:21px;height:21px;font-size:.66rem}.stats{gap:4px}.title-ver{white-space:normal}}
 @media(max-width:359px){.header{grid-template-columns:1fr auto auto auto;grid-template-areas:"main main main main" "sub stats sana ctrl"}.sana-tools{grid-area:sana}}
 </style>
-<link rel="stylesheet" href="title-ui.css?v=seal1">
+<link rel="stylesheet" href="title-ui.css?v=plaque2">
 <link rel="preload" as="image" href="title-normal.webp">
 
 <style id="official-links-css">
@@ -728,15 +728,16 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 #purchaseGuide[open] .purchase-guide-caret{transform:rotate(90deg)}
 #sanaTitle .purchase-guide-panel{position:absolute;z-index:10;left:51.3%;right:3.5%;top:46%;bottom:12%;box-sizing:border-box;padding:clamp(4px,1.2cqw,9px);border:1.5px solid #e1b568;border-radius:8px;background:linear-gradient(170deg,#4c1838,#2d1028);box-shadow:0 5px 18px #120c28aa;transform-origin:left 70%;animation:officialLinksPop .3s cubic-bezier(.22,1.35,.4,1) both;color:#fff1ce;text-align:left}
 #purchaseGuide:not([open]) .purchase-guide-panel{display:none!important}
-.purchase-guide-panel:before{content:"";position:absolute;left:0;top:70%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#4c1838;transform:translate(-58%,-50%) rotate(45deg)}
+.purchase-guide-panel:before{content:"";position:absolute;left:0;bottom:calc(29.5cqw - min(.9cqw,6px));width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#4c1838;transform:translate(-58%,-50%) rotate(45deg)}
 .purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(3px,1cqw,6px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,2.9cqw,15px)/1.32 system-ui,sans-serif}
 .purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
 .purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
 .purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:flex;flex-direction:column;gap:clamp(3px,.85cqw,5px);line-height:1.32;min-height:0;overflow:auto;overscroll-behavior:contain}
 .purchase-guide-steps li{padding-left:.12em}
+@container (min-width:590px){.purchase-guide-steps{gap:1.2cqw;line-height:1.45;font-size:clamp(15px,2.6cqw,17px)}}
 .purchase-guide-steps li strong{color:#ffe4a8;font-weight:900}
 .purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
-.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,46px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+.purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,54px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
 .purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
 .purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
@@ -766,8 +767,8 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
           <p class="purchase-guide-sub">買い切り・追加料金なし</p>
           <ol class="purchase-guide-steps">
             <li>BOOTHで購入。</li>
-            <li>購入後のPDFで6桁コードを確認。</li>
-            <li>下の「アンロック」でコードを入力。</li>
+            <li>PDFで6桁のコードを確認。</li>
+            <li id="sanaUnlockStep">「アンロック」で入力。</li>
             <li><strong>購入特典：</strong>全モード・限定ポーズ・全ボイス。47都道府県クリアで和風メイド服解放。</li>
           </ol>
           <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9412736" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
@@ -868,7 +869,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=seal1"></script>
+<script src="title-ui.js?v=plaque2"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261219-2"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
