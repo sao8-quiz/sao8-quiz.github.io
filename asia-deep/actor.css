@@ -6,7 +6,7 @@
 }
 #deepActor:active{cursor:grabbing}
 #deepActor span{display:block;position:absolute;inset:0;pointer-events:none}
-#deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830);animation:deepBreathe 3s ease-in-out infinite}
+#deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830)}
 #deepActor .sprite{background:url('./actor-poses.webp') no-repeat;background-size:400% 300%}
 #deepActor[data-pose=idle] .sprite{background:transparent url('./actor.webp') no-repeat center bottom/132% auto}
 #deepActor[data-pose=lotus] .sprite{background:transparent url('./actor-lotus.webp') no-repeat center bottom/contain}
@@ -17,13 +17,10 @@
 #deepActor.hat[data-pose=think] .sprite::after{transform:rotate(-15deg);left:-7%}
 #deepActor.hat[data-pose=walk] .sprite::after{left:4%;top:-9%}
 #deepActor[data-pose=held] .figure{transform-origin:50% 10%;animation:deepSwing .62s ease-in-out infinite alternate}
-#deepActor[data-pose=sleep] .figure{animation:deepNap 2.6s ease-in-out infinite}
 #deepActor[data-pose=walk] .figure{animation:deepStep .21s ease-in-out infinite}
 #deepActor i{position:absolute;left:40%;top:15%;pointer-events:none;font:700 clamp(15px,3vh,26px)/1 sans-serif;color:#ffbb10;text-shadow:0 1px 2px #8a4700,0 0 3px white}
-@keyframes deepBreathe{50%{transform:translateY(-2%) rotate(2deg)}}
 @keyframes deepStep{50%{transform:translateY(-5%)}}
 @keyframes deepSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes deepNap{50%{transform:rotate(-5deg) translateY(2%)}}
 @media(prefers-reduced-motion:reduce){#deepActor .figure,.deep-medal{animation:none!important}}
 #deepActor.traveling,#deepActor.leaving{pointer-events:none}
 #deepActor[data-pose=visit] .sprite{background-image:url('./actor-travel.webp');width:125%;left:-12.5%}
@@ -62,7 +59,6 @@
 #deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=nap]) .sprite{background-position-y:100%}
 #deepActor[data-pose=kick] .sprite{animation:deepFeet .86s steps(1) infinite}
 #deepActor[data-pose=nap] .sprite{background-position-x:100%}
-#deepActor[data-pose=nap] .figure{animation:deepDoze 3s ease-in-out infinite}
 #deepActor .zzz{display:none;pointer-events:none}
 #deepActor:is([data-pose=nap],[data-pose=sleep]) .zzz{display:flex;align-items:end;gap:2px;position:absolute;bottom:57%;left:24%;color:#244e98;text-shadow:0 0 3px white,0 0 3px white;font:bold clamp(12px,2vh,20px)/1 system-ui;transform:rotate(-18deg)}
 #deepActor[data-pose=sleep] .zzz{bottom:102%}
@@ -71,7 +67,6 @@
 .zzz b:nth-child(3){font-size:1.48em;animation-delay:.76s}
 @keyframes deepZ{0%,77%,100%{opacity:0;transform:translateY(0)}15%,55%{opacity:1}76%{transform:translateY(-45%)}}
 @keyframes deepFeet{50%{background-position-x:50%}}
-@keyframes deepDoze{50%{transform:scaleY(.965)}}
 @media(prefers-reduced-motion:reduce){#deepActor .sprite,.zzz b{animation:none!important}}
 
 /* Auto-tour presenter: both drawings share the same baseline. */
