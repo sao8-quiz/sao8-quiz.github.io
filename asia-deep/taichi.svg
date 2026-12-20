@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+ <defs>
+  <linearGradient id="red"><stop stop-color="#a90a16"/><stop offset=".5" stop-color="#f74227"/><stop offset="1" stop-color="#ce1125"/></linearGradient>
+  <g id="sleeve" stroke="#66182c" stroke-width="2">
+   <path fill="url(#red)" d="M-6 -8Q-16 7 3 13L48 15L48 -10Q14 -16 -6 -8"/>
+   <path fill="#ffd465" d="M40 -12L49 -11V15H39Z"/>
+   <path fill="#ffdec0" d="M48 -6L53 -11Q57 -15 56 -8L57 -19Q59 -25 62 -19L64 -13Q70 -4 63 4L57 9H48Z"/>
+  </g>
+ </defs>
+ <ellipse cx="100" cy="190" rx="62" ry="6" fill="#193563" opacity=".16"/>
+ <g stroke="#291828" stroke-width="3">
+  <path fill="#241d34" d="M47 190Q40 178 66 173H80V190ZM121 190V173H134Q160 177 153 190Z"/>
+  <path fill="url(#red)" d="M78 128L122 128L151 172L120 181L100 153L80 181L49 172Z">
+   <animate attributeName="d" dur="4.48s" values="M78 128L122 128L151 172L120 181L100 153L80 181L49 172Z;M61 137L105 137L151 172L120 181L82 157L80 181L49 172Z;M95 137L139 137L151 172L120 181L118 157L80 181L49 172Z;M78 128L122 128L151 172L120 181L100 153L80 181L49 172Z" repeatCount="indefinite"/>
+  </path>
+ </g>
+ <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-17 9;17 9;0 0" dur="4.48s" repeatCount="indefinite"/>
+  <path d="M78 86Q100 74 122 86L134 145Q100 155 66 145Z" fill="url(#red)" stroke="#711326" stroke-width="3"/>
+  <path d="M100 82V148M91 102H109M91 114H109M91 126H109M69 140Q100 148 131 140" stroke="#ffcf55" stroke-width="3" fill="none"/>
+  <g transform="translate(80 97) scale(-1 1)"><g>
+   <animateTransform attributeName="transform" type="rotate" values="72;12;-16;30;78;72" keyTimes="0;.18;.33;.5;.7;1" dur="4.48s" repeatCount="indefinite"/>
+   <use href="#sleeve"/>
+  </g></g>
+  <g transform="translate(120 97)"><g>
+   <animateTransform attributeName="transform" type="rotate" values="72;78;30;-16;12;72" keyTimes="0;.33;.5;.67;.82;1" dur="4.48s" repeatCount="indefinite"/>
+   <use href="#sleeve"/>
+  </g></g>
+ </g>
+</svg>

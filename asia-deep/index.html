@@ -183,7 +183,7 @@ h1,h2,h3{margin:0}
   opacity:0; transform:scale(0.8); transition:opacity .18s ease, transform .18s ease;
   pointer-events:none;
 }
-.flag-badge img{ display:block; width:67.1px; height:auto; border-radius:3px; }
+.flag-badge img{ display:block; width:80.52px; height:auto; border-radius:3px; }
 .flag-badge.show{ opacity:1; transform:scale(1); }
 .map-credit{
   position:absolute; left:4px; bottom:2px; max-width:66%;
@@ -430,8 +430,11 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .mode-btn[data-mode="silhouette"]{ flex:1.3; }
 .flag-question{ position:absolute; inset:0; z-index:2; display:none; align-items:center; justify-content:center; pointer-events:none;
   background:color-mix(in srgb, var(--surface) 80%, transparent); border-radius:10px; }
-.flag-question.show{ display:flex; }
-.flag-question img{ width:70.4%; max-width:330px; height:auto; border-radius:6px; border:1px solid var(--line); box-shadow:0 3px 14px rgba(0,0,0,.22); }
+.flag-question.show{ display:flex; container-type:size; z-index:4; }
+.flag-question img{ width:84.48%; max-width:396px; max-width:min(396px,calc((100cqh - 76px) * 4 / 3)); margin-top:68px; height:auto; border-radius:6px; border:1px solid var(--line); box-shadow:0 3px 14px rgba(0,0,0,.22); }
+@container (min-aspect-ratio: 2/1){
+  .flag-question img{margin:0 100px 0 0;max-width:min(396px,calc((100cqh - 10px) * 4 / 3))}
+}
 /* 国旗モード：正解した国の首都に国旗のピンを立てていく */
 .flag-pin{ pointer-events:none; }
 .flag-pin line{ stroke:#3b3229; stroke-width:1.6; vector-effect:non-scaling-stroke; }
@@ -528,7 +531,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepUnlockStatus{min-height:1.6em;color:#ffdd93;font-size:14px;margin-bottom:10px}
 #deepUnlockDialog button{width:46%;background:#153f75;border:1px solid #edc576;border-radius:6px;padding:10px;color:inherit;font:inherit;cursor:pointer}
 #deepPanel .deep-danger{background:#7e2935}.deep-link{display:block;padding:.6em 0;border-bottom:1px solid #55668c;text-decoration:none}
-.map-tools{position:absolute;top:4px;right:4px;z-index:4;display:grid;justify-items:end;gap:4px;pointer-events:none}
+.map-tools{position:absolute;top:4px;right:4px;z-index:5;display:grid;justify-items:end;gap:4px;pointer-events:none}
 .map-tools button{pointer-events:auto;touch-action:manipulation}
 .map-tools .zoom-toggle{position:static}
 .deep-gamebar{display:flex;gap:4px}
@@ -1683,7 +1686,7 @@ function addFlagPin(code, animate){
   if(!xy || !info || !info.flag) return;
   if(!flagPinLayer){ flagPinLayer = document.createElementNS(SVG_NS, "g"); flagPinLayer.setAttribute("class", "flag-pins"); }
   els.zoomLayer.appendChild(flagPinLayer); // 国の塗りより手前に
-  var PK = Math.max(VIEW_W / 1003, VIEW_H / 980); var FW = 28.6 * PK, FH = 18.7 * PK, POLE = 32 * PK;
+  var PK = Math.max(VIEW_W / 1003, VIEW_H / 980); var FW = 34.32 * PK, FH = 22.44 * PK, POLE = 32 * PK;
   var g = document.createElementNS(SVG_NS, "g");
   g.setAttribute("class", "flag-pin" + (animate ? " new" : ""));
   var pole = document.createElementNS(SVG_NS, "line");

@@ -119,12 +119,12 @@
 .deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.47s}
 .deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.64s}
 @keyframes deepWaterline{
-  0%,5%,97%,100%{clip-path:inset(0)}
-  9%,93%{clip-path:inset(0 0 33%)}
+  0%,7.6%,97%,100%{clip-path:inset(0)}
+  8.5%,93%{clip-path:inset(0 0 33%)}
 }
 @keyframes deepSurf{
-  0%,5%,97%,100%{opacity:0}
-  9%,93%{opacity:1}
+  0%,7.6%,97%,100%{opacity:0}
+  8.5%,93%{opacity:1}
 }
 @keyframes deepChop{from{transform:translate(-2%,6%) scaleX(.94)}to{transform:translate(2%,-8%) scaleX(1.04)}}
 @keyframes deepSpray{
@@ -214,3 +214,68 @@
   animation:teaSteam .8s 1.45s 2 both
 }
 @keyframes teaSteam{0%,100%{opacity:0}35%{opacity:1}100%{transform:translate(65%,-120%) rotate(20deg)}}
+
+/* The whale passes in front of her hands before the first splash. */
+.deepWhale{z-index:4}
+.deepWhale::after{
+  content:"";position:absolute;inset:0 -30% 35%;background:url('./surf.svg') center/100% 100% no-repeat;
+  transform-origin:center bottom;animation:releaseSplash .52s 1.39s both
+}
+@keyframes releaseSplash{
+  0%,100%{opacity:0;transform:scale(.6,.1)}
+  30%{opacity:1;transform:scale(1,1.2)}
+  65%{opacity:.8;transform:scale(1.16,.5)}
+}
+
+/* Country-specific activities are scoped to the stop, never to quiz answers. */
+#deepActor[data-scene=taichi] .figure::before,
+#deepActor[data-scene=yoga] .figure::before,
+#deepActor[data-scene=elephant]::before,
+#deepActor[data-scene=elephant]::after,
+#deepActor[data-scene=lotusBoat]::after,
+#deepActor[data-scene=reef]::after{
+  content:"";position:absolute;inset:0 -12.5%;background:center/contain no-repeat;pointer-events:none
+}
+#deepActor[data-scene=taichi] .figure::before{background-image:url('./taichi.svg')}
+#deepActor[data-scene=taichi] .sprite{
+  background:transparent url('./actor.webp') center top/102% auto no-repeat!important;
+  clip-path:polygon(35% 0,75% 0,85% 31%,72% 43%,58% 48%,43% 48%,32% 42%,26% 33%,25% 13%);
+  animation:cloudHands 4.48s linear both
+}
+@keyframes cloudHands{0%,100%{transform:none}33.33%{transform:translate(-8.5%,4.5%)}66.67%{transform:translate(8.5%,4.5%)}}
+#deepActor[data-scene=yoga] .figure::before{background-image:url('./yoga.svg')}
+#deepActor[data-scene=yoga] .sprite{clip-path:polygon(0 0,100% 0,100% 62%,72% 61%,65% 67%,40% 65%,34% 60%,0 60%)}
+#deepActor[data-scene=yoga] .figure{animation:treeBalance 4.1s ease-in-out both}
+@keyframes treeBalance{0%,25%,100%{transform:none}45%{transform:rotate(6deg)}55%{transform:rotate(-8deg)}65%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+#deepActor[data-scene=elephant]::before{
+  inset:auto auto 0 -44%;width:65%;aspect-ratio:1;background-image:url('./elephant.svg');animation:trunkUp 3.9s both
+}
+@keyframes trunkUp{0%,100%{transform:translateX(20%);opacity:0}20%,88%{opacity:1;transform:none}38%,50%{transform:rotate(-12deg)}}
+#deepActor[data-scene=elephant]::after{
+  inset:15% auto auto 9%;width:51%;height:58%;border-top:5px solid #45bdff;border-left:4px solid #6edaf8;
+  border-radius:55% 70% 0 0;filter:drop-shadow(0 2px white);animation:waterArc 1.15s 1s both
+}
+@keyframes waterArc{
+  0%{clip-path:inset(100% 90% 0 0)}35%{clip-path:inset(0 45% 0 0)}55%{clip-path:inset(0);opacity:1}
+  100%{clip-path:inset(0 0 0 80%);opacity:0;transform:translateY(20%)}
+}
+#deepActor[data-scene=lotusBoat]::after{
+  inset:52% auto auto 12%;width:40%;aspect-ratio:1.25;background-image:url('./lotus-float.svg');
+  animation:floatLotus 3.9s ease-in-out both
+}
+@keyframes floatLotus{
+  0%,12%{opacity:0;transform:scale(.5)}
+  35%{opacity:1;transform:translate(-59%,-25%) rotate(-12deg)}
+  55%{transform:translate(-105%,98%)}
+  85%{opacity:1;transform:translate(-147%,86%)}
+  100%{opacity:0;transform:translate(-155%,96%)}
+}
+#deepActor[data-scene=reef]::after{
+  inset:auto auto 3% -39%;width:65%;aspect-ratio:120/88;background-image:url('./plush.svg');
+  animation:reefFriend 3.9s ease-in-out both
+}
+@keyframes reefFriend{
+  0%,100%{opacity:0;transform:translate(85%,15%)}
+  23%,72%{opacity:1;transform:translate(0,-39%) rotate(-13deg)}
+  42%{transform:translate(35%,7%) rotate(10deg)}
+}

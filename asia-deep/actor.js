@@ -175,11 +175,12 @@
         [bag[i],bag[j]]=[bag[j],bag[i]];
       }
     }
-    // Mix four featured stops into the first trip, then shuffle normally.
-    const featured=firstTrip && [30,29,27,25].includes(bag.length);
+    // Show all new scenes over the first two trips, with other stops mixed in.
+    const featured=firstTrip && ![27,23,20].includes(bag.length);
     let i=bag.findIndex(c=>(!firstTrip || Boolean(scenes[c])===featured)&&outfits.get(c)!==outfits.get(previous));
+    if(i<0)i=bag.findIndex(c=>Boolean(scenes[c])===featured);
     if(i<0)i=bag.findIndex(c=>outfits.get(c)!==outfits.get(previous));
-    if(bag.length===25)firstTrip=false;
+    if(bag.length===19)firstTrip=false;
     previous=bag.splice(i<0?0:i,1)[0];
     return previous;
   }
@@ -194,6 +195,11 @@
     }));
   }
   const scenes={
+    '156':{name:'taichi',frames:[],duration:6100},
+    '356':{name:'yoga',frames:[],duration:4900},
+    '764':{name:'elephant',frames:['rest','action','action','smile','smile','action','rest']},
+    '704':{name:'lotusBoat',frames:['rest','action','action','rest','action','rest','action']},
+    '462':{name:'reef',frames:['action','rest','action','rest','action','rest','action']},
     '144':{name:'tea',frames:['action','rest','action','action','action','action','smile']},
     '496':{name:'steppe',frames:['action','rest','action','smile','rest','action','smile']},
     '410':{name:'fan',frames:['action','action','smile','action','action','rest','smile']},
@@ -202,7 +208,18 @@
   function playScene(scene){
     actor.dataset.scene=scene.name;
     scene.frames.forEach((key,i)=>later(400+i*450,()=>actor.dataset.travelFrame=key));
-    if(scene.name==='tea'){
+    if(scene.name==='taichi'){
+      later(4480,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='action';later(740,()=>actor.dataset.travelFrame='smile')});
+    }else if(scene.name==='yoga'){
+      later(4100,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='smile'});
+    }else if(scene.name==='elephant'){
+      later(1430,()=>animate(['none','rotate(13deg) translateX(8%)','rotate(-4deg)','none'],800));
+    }else if(scene.name==='lotusBoat'){
+      frame(11);
+      animate(['none','rotate(3deg)','rotate(-3deg)','none'],1900,2);
+    }else if(scene.name==='reef'){
+      animate(['none','translate(-10%,-13%) rotate(8deg)','translate(5%,2%)','none'],1800,2);
+    }else if(scene.name==='tea'){
       later(1900,()=>animate(['none','rotate(5deg)','rotate(5deg)','none'],1080));
     }else if(scene.name==='steppe'){
       animate(['translateX(26%)','translateX(-23%)','translateX(-23%)','translateX(26%)','none'],3700);
@@ -214,7 +231,7 @@
   }
   function visit(code){
     const index=outfits.get(code);
-    pose(index===12?'lotus':'visit',false);
+    pose('visit',false);
     if(index!==12)frame(index);
     label.textContent=COUNTRY_DATA[code].name;
     if(scenes[code]){playScene(scenes[code]);return}
@@ -241,7 +258,7 @@
         if(!matrix){rest();return}
         const point=new DOMPoint(...country.centroid).matrixTransform(matrix);
         dx=Math.max(bounds.left+9,Math.min(bounds.right-base.width-10,point.x-base.width/2))-base.left;
-        if(code==='398')dx=Math.max(dx,bounds.left+base.width*.48-base.left);
+        if(['398','764','462'].includes(code))dx=Math.max(dx,bounds.left+base.width*.48-base.left);
         const tools=stage.querySelector('.deep-gamebar').getBoundingClientRect();
         const top=base.right+dx+base.width*.35>tools.left?tools.bottom:bounds.top;
         dy=Math.min(bounds.bottom-26,Math.max(top+base.height*1.15,point.y))-base.bottom;
@@ -259,13 +276,14 @@
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
         if(!code){rest();return}
-        if(local&&code!=='704'){
+        if(local){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
           later(540,()=>actor.dataset.travelFrame='smile');
           later(1230,()=>actor.dataset.travelFrame='rest');
           later(1550,()=>visit(code));
         }else visit(code);
-        later(scenes[code]?3900:local&&code!=='704'?4300:2800,()=>leg(remaining-1));
+        const stay=scenes[code]?(scenes[code].duration||3900):2800;
+        later(stay+(local?1550:0),()=>leg(remaining-1));
       };
     }
     leg(6);
@@ -310,9 +328,18 @@
       return {transform:'translate('+tx+'px,'+ty+'px) scale('+scale+','+Math.abs(scale)+')',offset};
     };
     whale.style.setProperty('--swim',swimDuration+'ms');
+    // Raise the toy between her hands, then follow a parabolic path into the sea.
+    const release=[
+      {transform:home+' scale(.73)',offset:0},
+      {transform:'translate('+dx+'px,'+(dy+arms.height*.035)+'px) scale(.73)',offset:.014}
+    ];
+    for(let n=0;n<=20;n++){
+      const t=n/20,x=(dx+arms.width*.30)*(1-t);
+      const y=(dy-arms.height*.26)*(1-t)-4*t*(1-t)*arms.height*.42;
+      release.push({transform:'translate('+x+'px,'+y+'px) rotate('+(42*t-25)+'deg) scale('+(.76+.24*t)+')',offset:.032+t*.048});
+    }
     whale.animate([
-      {transform:home+' scale(.65)',offset:0},
-      {transform:arc+' rotate(-12deg)',offset:.045},
+      ...release,
       stop(590,976,.08,1),stop(625,992,.13,.9),
       stop(810,1100,.18,.57),stop(1110,1100,.23,.57),
       stop(1200,966,.27,.57),stop(1215,765,.31,.62),
@@ -326,7 +353,15 @@
       {transform:arc+' scaleX(-1)',offset:.965},
       {transform:home+' scale(-.65,.65)',offset:1}
     ],{duration:swimDuration,easing:'linear',fill:'both'});
-    pose('kick',false);
+    function sendOff(name){
+      pose(name,false);
+      actor.dataset.idle='release';
+    }
+    sendOff('shock');
+    animate(['none','scaleY(.93)','none'],480);
+    later(410,()=>{sendOff('jump');animate(['none','translateY(-8%) rotate(7deg)','none'],540)});
+    later(1010,()=>sendOff('point'));
+    later(2100,()=>pose('kick',false));
     later(swimDuration,()=>{
       whale.remove();
       pose('sleep',false);
