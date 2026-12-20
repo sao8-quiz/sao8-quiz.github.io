@@ -78,7 +78,8 @@
 @media(prefers-reduced-motion:reduce){#deepActor .sprite,.zzz b{animation:none!important}}
 
 /* Auto-tour presenter: both drawings share the same baseline. */
-#deepActor[data-pose=guide]{left:max(-2%,-12px);width:min(31%,204px);aspect-ratio:37/41;bottom:7%;pointer-events:none}
+#deepActor.presenting{left:max(-2%,-12px);width:min(31%,204px);aspect-ratio:37/41;bottom:7%;cursor:pointer;touch-action:manipulation}
+#deepActor.presenting:not([data-pose=guide]) .figure{inset:0 5.68%}
 #deepActor[data-pose=guide] .sprite{background:url('./actor-guide.webp') left bottom/200% 100% no-repeat;animation:guideTurn 14s step-end infinite}
 /* Use the same 720x410 coordinates and pose offset for both layers. */
 #deepActor[data-pose=guide] .sprite::before{

@@ -111,7 +111,8 @@
     sprite.style.backgroundPosition=atlasPosition(index);
   }
   function pose(name,hat=southeast,result=false){
-    actor.dataset.look=look.key;
+    actor.dataset.look=presenting?'auto':look.key;
+    if(presenting){hat=false;result=false}
     delete actor.dataset.scene;
     delete actor.dataset.idle;
     delete actor.dataset.outfit;
@@ -131,7 +132,7 @@
       }
       return;
     }
-    const personal=!actor.classList.contains('traveling')&&name!=='walk'&&name!=='visit'&&name!=='lotus';
+    const personal=!presenting&&!actor.classList.contains('traveling')&&name!=='walk'&&name!=='visit'&&name!=='lotus';
     if(personal&&look.key==='sailor'&&name in sailorFrames){
       actor.dataset.pose=name;
       actor.dataset.outfit='sailor';
@@ -565,7 +566,7 @@
       burst('!',2);
       return;
     }
-    if(look.key==='auto'&&!southeast){
+    if(presenting||(look.key==='auto'&&!southeast)){
       if(taps.length===1){
         cancel();pose('idle',false);actor.dataset.idle='bow';
         animate(['none','translateY(3%) rotate(5deg) scaleY(.94)','translateY(3%) rotate(5deg) scaleY(.94)','none'],650);
@@ -617,7 +618,7 @@
   }
   function lift(){gesture.held=true;taps=[];pose('held',gesture.local)}
   actor.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0||gesture||!active())return;
+    if(presenting||!e.isPrimary||e.button!==0||gesture||!active())return;
     e.preventDefault();
     const box=actor.getBoundingClientRect();
     cancel();
@@ -638,7 +639,7 @@
     later(g.local?1800:450,()=>walkHome(r.left-g.base.left,r.top-g.base.top));
   };
   actor.onpointercancel=actor.onlostpointercapture=()=>{if(gesture)rest()};
-  actor.onclick=e=>{if(e.detail===0&&active()&&!actor.classList.contains('leaving'))tap()};
+  actor.onclick=e=>{if((presenting||e.detail===0)&&active()&&!actor.classList.contains('leaving'))tap()};
   actor.oncontextmenu=e=>e.preventDefault();
   function sync(){
     toggle.setAttribute('aria-pressed',String(!actor.hidden));
@@ -658,16 +659,20 @@
   window.deepMotion={
     pauseTour(paused){actor.classList.toggle('paused',paused||reduced.matches)},
     round(region,reverse,tour=false,silhouette=false){
+      // Changing slides must not interrupt a tap sequence or the return animation.
+      if(tour&&presenting)return;
+      const wasPresenting=presenting;
       presenting=tour;
-      actor.disabled=tour;
-      actor.setAttribute('aria-label',tour?'指し棒で解説するディープちゃん':'ディープちゃんにタッチ');
+      actor.classList.toggle('presenting',tour);
+      actor.title=tour?'タップで反応':'タップで反応・長押しで移動';
+      actor.setAttribute('aria-label',tour?'解説中のディープちゃんにタッチ':'ディープちゃんにタッチ');
       document.getElementById('deepDress').hidden=tour;
       if(!tour)actor.classList.remove('paused');
       canTravel=!reverse&&!tour&&!silhouette;
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
       taps=[];
-      if(tour||!actor.classList.contains("leaving"))rest();
+      if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockSailor,
     clear(){canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
