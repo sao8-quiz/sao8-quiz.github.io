@@ -809,8 +809,8 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
           <p class="purchase-guide-sub">買い切り・追加料金なし</p>
           <ol class="purchase-guide-steps">
             <li>BOOTHで購入。</li>
-            <li>購入後のPDFで6桁コードを確認。</li>
-            <li>下の「アンロック」でコードを入力。</li>
+            <li>購入後の購入後のPDFで6桁のコードを確認。</li>
+            <li id="rockUnlockStep">「アンロック」で入力。</li>
             <li><strong>購入特典：</strong>全モード・限定ポーズ・全ボイス。49か国クリアで追加衣装開放。</li>
           </ol>
           <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9423179" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
@@ -1162,6 +1162,7 @@ function updateRockTitlePurchase(){
  rockMaidTitleArt.hidden=!showMaid;
  rockMaidWinkArt.hidden=!showMaid;
  if(purchased)trialPeace=false;
+ document.getElementById('rockUnlockStep').textContent=purchased?'この端末では解除済みです。':'「アンロック」で入力。';
  rockUnlockOpen.disabled=purchased;
  rockUnlockOpen.querySelector('span').textContent=purchased?'✓ 解除済み':'アンロック';
  rockTrialBadge.hidden=purchased;
