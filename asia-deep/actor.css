@@ -18,6 +18,7 @@
 #deepActor.hat[data-pose=walk] .sprite::after{left:4%;top:-9%}
 #deepActor[data-pose=held] .figure{transform-origin:50% 10%;animation:deepSwing .62s ease-in-out infinite alternate}
 #deepActor[data-pose=walk] .figure{animation:deepStep .21s ease-in-out infinite}
+#deepActor.traveling[data-pose=walk] .figure{animation-duration:calc(.21s / var(--trip-speed,1))}
 #deepActor i{position:absolute;left:40%;top:15%;pointer-events:none;font:700 clamp(15px,3vh,26px)/1 sans-serif;color:#ffbb10;text-shadow:0 1px 2px #8a4700,0 0 3px white}
 @keyframes deepStep{50%{transform:translateY(-5%)}}
 @keyframes deepSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
@@ -195,17 +196,17 @@
   filter:drop-shadow(0 1px 1px #18244a38)
 }
 #deepActor[data-scene=steppe]::before{left:66%;width:64%;top:40%}
-#deepActor[data-scene=steppe] .sprite{animation:steppeGallop .46s ease-in-out 8}
+#deepActor[data-scene=steppe] .sprite{animation:steppeGallop calc(.46s / var(--trip-speed,1)) ease-in-out 8}
 @keyframes steppeGallop{0%,100%{transform:none}40%{transform:translateY(-7%) rotate(-4deg)}80%{transform:rotate(3deg)}}
 #deepActor[data-scene=steppe] .figure::after{
   content:"";position:absolute;left:74%;top:91%;width:14%;height:7%;border-radius:50%;
   background:#e3ac64;box-shadow:7px -3px 0 #f4cca0,-5px 1px 0 #efbc7b;
-  animation:steppeDust .46s ease-out 8 both
+  animation:steppeDust calc(.46s / var(--trip-speed,1)) ease-out 8 both
 }
 @keyframes steppeDust{from{transform:scale(.3)}to{transform:translate(240%,-105%) scale(1.5);opacity:0}}
 #deepActor[data-scene=fan] .figure::after{
   background-position:50% 0;left:-8%;top:10%;width:50%;transform-origin:50% 90%;
-  animation:seoulFan 3.9s both
+  animation:seoulFan calc(3.9s / var(--trip-speed,1)) both
 }
 @keyframes seoulFan{
   0%,10%,35%,43%,66%,100%{opacity:0;transform:rotate(-60deg) scaleX(.06)}
@@ -214,7 +215,7 @@
 }
 #deepActor[data-scene=launch]::before{
   background-position:100% 0;left:-44%;width:48%;bottom:10%;
-  animation:steppeLaunch 3.5s both
+  animation:steppeLaunch calc(3.5s / var(--trip-speed,1)) both
 }
 @keyframes steppeLaunch{
   0%,20%{transform:none}
@@ -226,13 +227,13 @@
 #deepActor[data-scene=launch]::after{
   content:"";position:absolute;bottom:8%;left:-26%;background:white;border-radius:50%;
   width:14%;height:10%;box-shadow:7px 1px 0 #aec6df,-7px 1px 0 #cedae7,0 -5px 0 #edf6ff;
-  animation:launchCloud 1.6s 1s both
+  animation:launchCloud calc(1.6s / var(--trip-speed,1)) calc(1s / var(--trip-speed,1)) both
 }
 @keyframes launchCloud{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:0;transform:scale(2)}}
 #deepActor[data-scene=tea] .figure::after{
   content:"";position:absolute;left:27%;top:44%;width:35%;aspect-ratio:100/76;
   background:url('./ceylon.svg') center/contain no-repeat;transform-origin:20% 55%;
-  animation:ceylonSip 3.9s both
+  animation:ceylonSip calc(3.9s / var(--trip-speed,1)) both
 }
 @keyframes ceylonSip{
   0%,34%,79%,100%{transform:scale(.2);opacity:0}
@@ -242,7 +243,7 @@
 #deepActor[data-scene=tea] .figure::before{
   content:"";position:absolute;left:49%;top:32%;width:6%;height:10%;
   border-left:2px solid white;border-radius:50%;z-index:1;filter:drop-shadow(0 0 1px #876349);
-  animation:teaSteam .8s 1.45s 2 both
+  animation:teaSteam calc(.8s / var(--trip-speed,1)) calc(1.45s / var(--trip-speed,1)) 2 both
 }
 @keyframes teaSteam{0%,100%{opacity:0}35%{opacity:1}100%{transform:translate(65%,-120%) rotate(20deg)}}
 
@@ -269,15 +270,15 @@
 #deepActor[data-scene=taichi] .sprite{background-image:url('./actor-taichi.webp')}
 #deepActor[data-scene=yoga] .figure::before{background-image:url('./yoga.svg')}
 #deepActor[data-scene=yoga] .sprite{clip-path:polygon(0 0,100% 0,100% 62%,72% 61%,65% 67%,40% 65%,34% 60%,0 60%)}
-#deepActor[data-scene=yoga] .figure{animation:treeBalance 4.1s ease-in-out both}
+#deepActor[data-scene=yoga] .figure{animation:treeBalance calc(4.1s / var(--trip-speed,1)) ease-in-out both}
 @keyframes treeBalance{0%,25%,100%{transform:none}45%{transform:rotate(6deg)}55%{transform:rotate(-8deg)}65%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
 #deepActor[data-scene=elephant]::before{
-  inset:auto auto 0 -44%;width:65%;aspect-ratio:1;background-image:url('./elephant.svg');animation:trunkUp 3.9s both
+  inset:auto auto 0 -44%;width:65%;aspect-ratio:1;background-image:url('./elephant.svg');animation:trunkUp calc(3.9s / var(--trip-speed,1)) both
 }
 @keyframes trunkUp{0%,100%{transform:translateX(20%);opacity:0}20%,88%{opacity:1;transform:none}38%,50%{transform:rotate(-12deg)}}
 #deepActor[data-scene=elephant]::after{
   inset:15% auto auto 9%;width:51%;height:58%;border-top:5px solid #45bdff;border-left:4px solid #6edaf8;
-  border-radius:55% 70% 0 0;filter:drop-shadow(0 2px white);animation:waterArc 1.15s 1s both
+  border-radius:55% 70% 0 0;filter:drop-shadow(0 2px white);animation:waterArc calc(1.15s / var(--trip-speed,1)) calc(1s / var(--trip-speed,1)) both
 }
 @keyframes waterArc{
   0%{clip-path:inset(100% 90% 0 0)}35%{clip-path:inset(0 45% 0 0)}55%{clip-path:inset(0);opacity:1}
@@ -285,7 +286,7 @@
 }
 #deepActor[data-scene=lotusBoat]::after{
   inset:52% auto auto 12%;width:40%;aspect-ratio:1.25;background-image:url('./lotus-float.svg');
-  animation:floatLotus 3.9s ease-in-out both
+  animation:floatLotus calc(3.9s / var(--trip-speed,1)) ease-in-out both
 }
 @keyframes floatLotus{
   0%,12%{opacity:0;transform:scale(.5)}
@@ -296,7 +297,7 @@
 }
 #deepActor[data-scene=reef]::after{
   inset:auto auto 3% -39%;width:65%;aspect-ratio:120/88;background-image:url('./plush.svg');
-  animation:reefFriend 3.9s ease-in-out both
+  animation:reefFriend calc(3.9s / var(--trip-speed,1)) ease-in-out both
 }
 @keyframes reefFriend{
   0%,100%{opacity:0;transform:translate(85%,15%)}

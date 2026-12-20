@@ -64,7 +64,7 @@ window.createSecretTrips=function(stage,actor,closet,replay){
     cancelAnimationFrame(raf);canvas?.remove();canvas=null;
     actor.classList.remove('inSecret');
   }
-  function play(e,finish){
+  function play(e,finish,speed=1){
     stop();
     const rect=stage.getBoundingClientRect(),matrix=document.getElementById('mapZoomLayer').getScreenCTM();
     if(!matrix||!rect.width||!assets.every(img=>img.naturalWidth)){finish();return}
@@ -85,7 +85,7 @@ window.createSecretTrips=function(stage,actor,closet,replay){
     const x=Math.max(150,Math.min(730,(point.x-rect.left)*900/rect.width));
     const y=Math.max(205,Math.min(h-180,(point.y-rect.top)*900/rect.width-60));
     function tick(now){
-      const u=Math.min(1,Math.max(0,(now-start)/e.duration));
+      const u=Math.min(1,Math.max(0,(now-start)*speed/e.duration));
       draw(c,e.key,x,y,h,u,e.duration*u/1000,caption);
       if(u<1)raf=requestAnimationFrame(tick);
       else{stop();finish()}

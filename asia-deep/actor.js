@@ -196,13 +196,19 @@
     previous=bag.splice(i<0?0:i,1)[0];
     return previous;
   }
+  // Keep walking, pose changes and destination effects on one clock.
+  const tripSpeed=0.8;
+  actor.style.setProperty('--trip-speed',tripSpeed);
+  const tripLater=(ms,fn)=>later(ms/tripSpeed,fn);
+  const tripAnimate=(steps,ms,repeat)=>animate(steps,ms/tripSpeed,repeat);
+
   // The boat, diver and tea picker repeat a two-frame action.
   // Other stops include a third, smiling frame. Never use the quiz miss sheet.
   function travelFrames(index){
     const sequence=index===12?['smile','rest','smile','rest']:
       [7,8,11].includes(index)?['action','rest','action','rest']:
       ['action','smile','action','rest'];
-    sequence.forEach((key,i)=>later(490+i*550,()=>{
+    sequence.forEach((key,i)=>tripLater(490+i*550,()=>{
       if(actor.classList.contains('traveling'))actor.dataset.travelFrame=key;
     }));
   }
@@ -219,31 +225,31 @@
   };
   function playScene(scene){
     actor.dataset.scene=scene.name;
-    scene.frames.forEach((key,i)=>later(400+i*450,()=>actor.dataset.travelFrame=key));
+    scene.frames.forEach((key,i)=>tripLater(400+i*450,()=>actor.dataset.travelFrame=key));
     if(scene.name==='taichi'){
       // Full-body cloud hands. Pause on the extended palms, then settle.
       frame(0);
       const poses=[[400,1],[800,2],[1160,5],[1460,3],[1720,4],
         [2400,3],[2680,5],[3030,6],[3400,7],[3740,8],
         [4420,9],[4750,6],[5060,10],[5480,11]];
-      poses.forEach(([ms,index])=>later(ms,()=>frame(index)));
+      poses.forEach(([ms,index])=>tripLater(ms,()=>frame(index)));
     }else if(scene.name==='yoga'){
-      later(4100,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='smile'});
+      tripLater(4100,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='smile'});
     }else if(scene.name==='elephant'){
-      later(1430,()=>animate(['none','rotate(13deg) translateX(8%)','rotate(-4deg)','none'],800));
+      tripLater(1430,()=>tripAnimate(['none','rotate(13deg) translateX(8%)','rotate(-4deg)','none'],800));
     }else if(scene.name==='lotusBoat'){
       frame(11);
-      animate(['none','rotate(3deg)','rotate(-3deg)','none'],1900,2);
+      tripAnimate(['none','rotate(3deg)','rotate(-3deg)','none'],1900,2);
     }else if(scene.name==='reef'){
-      animate(['none','translate(-10%,-13%) rotate(8deg)','translate(5%,2%)','none'],1800,2);
+      tripAnimate(['none','translate(-10%,-13%) rotate(8deg)','translate(5%,2%)','none'],1800,2);
     }else if(scene.name==='tea'){
-      later(1900,()=>animate(['none','rotate(5deg)','rotate(5deg)','none'],1080));
+      tripLater(1900,()=>tripAnimate(['none','rotate(5deg)','rotate(5deg)','none'],1080));
     }else if(scene.name==='steppe'){
-      animate(['translateX(26%)','translateX(-23%)','translateX(-23%)','translateX(26%)','none'],3700);
+      tripAnimate(['translateX(26%)','translateX(-23%)','translateX(-23%)','translateX(26%)','none'],3700);
     }else if(scene.name==='fan'){
-      animate(['none','rotate(-10deg)','rotate(8deg)','rotate(-9deg)','none','scaleY(.88)','none'],3550);
+      tripAnimate(['none','rotate(-10deg)','rotate(8deg)','rotate(-9deg)','none','scaleY(.88)','none'],3550);
     }else{
-      later(1700,()=>animate(['none','rotate(-8deg)','none'],850,2));
+      tripLater(1700,()=>tripAnimate(['none','rotate(-8deg)','none'],850,2));
     }
   }
   function visit(code){
@@ -253,10 +259,10 @@
     label.textContent=COUNTRY_DATA[code].name;
     if(scenes[code]){playScene(scenes[code]);return}
     travelFrames(index);
-    if(index===3||index===4)animate(['none','translateY(-9%)','none'],540,4);
-    else if(index===2)animate(['none','rotate(7deg) translateY(5%)','none'],1300);
-    else if(index===7||index===11)animate(['none','translate(5%,-5%) rotate(6deg)','none'],1200,2);
-    else animate(['none','rotate(-6deg)','rotate(5deg)','none'],1200,2);
+    if(index===3||index===4)tripAnimate(['none','translateY(-9%)','none'],540,4);
+    else if(index===2)tripAnimate(['none','rotate(7deg) translateY(5%)','none'],1300);
+    else if(index===7||index===11)tripAnimate(['none','translate(5%,-5%) rotate(6deg)','none'],1200,2);
+    else tripAnimate(['none','rotate(-6deg)','rotate(5deg)','none'],1200,2);
   }
   function journey(){
     if(!canTravel||reduced.matches||document.getElementById('worldSvg').classList.contains('zoomed')){
@@ -287,8 +293,8 @@
       pose('walk',true);
       sprite.style.transform=dx<x?'scaleX(-1)':'';
       const duration=Math.min(2700,Math.max(850,Math.hypot(dx-x,dy-y)*10));
-      for(let t=210;t<duration;t+=210)later(t,()=>frame(9+Math.round(t/210)%2));
-      trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration,fill:'forwards'});
+      for(let t=210;t<duration;t+=210)tripLater(t,()=>frame(9+Math.round(t/210)%2));
+      trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration:duration/tripSpeed,fill:'forwards'});
       trip.onfinish=()=>{
         if(!active()||!actor.classList.contains('traveling'))return;
         x=dx;y=dy;
@@ -296,17 +302,17 @@
         sprite.style.transform='';
         if(!code){rest();return}
         if(special){
-          secrets.play(special,()=>leg(remaining-1));
+          secrets.play(special,()=>leg(remaining-1),tripSpeed);
           return;
         }
         if(local){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
-          later(540,()=>actor.dataset.travelFrame='smile');
-          later(1230,()=>actor.dataset.travelFrame='rest');
-          later(1550,()=>visit(code));
+          tripLater(540,()=>actor.dataset.travelFrame='smile');
+          tripLater(1230,()=>actor.dataset.travelFrame='rest');
+          tripLater(1550,()=>visit(code));
         }else visit(code);
         const stay=scenes[code]?(scenes[code].duration||3900):2800;
-        later(stay+(local?1550:0),()=>leg(remaining-1));
+        tripLater(stay+(local?1550:0),()=>leg(remaining-1));
       };
     }
     leg(6);
