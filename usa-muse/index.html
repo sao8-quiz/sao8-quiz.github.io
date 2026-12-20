@@ -1822,6 +1822,9 @@ svg.usmap.zoomed{ overflow:hidden; }
 <g id="museCheerMotion" pointer-events="none" aria-hidden="true">
  <defs><image id="museCheerAtlas" width="1536" height="1024" href="muse-cheer-actions.webp?v=1"/><image id="museCheerLeapAtlas" width="1536" height="1024" href="muse-cheer-leaps.webp?v=1"/></defs>
  <ellipse cx="865" cy="582" rx="46" ry="6.5" fill="#3a4b69" opacity=".13"/>
+ <svg id="museSway" x="748" y="363" width="230.4" height="230.4" viewBox="418 418 418 418" overflow="hidden">
+  <image width="1254" height="1254" href="muse-cheer-sway.webp"/>
+ </svg>
  <g class="cheer-actor">
   <svg class="cheer-frame cheer-a" x="748" y="363" width="230.4" height="230.4" viewBox="0 0 512 512" overflow="hidden"><use href="#museCheerAtlas"/></svg>
   <svg class="cheer-frame cheer-b" x="748" y="363" width="230.4" height="230.4" viewBox="512 0 512 512" overflow="hidden"><use href="#museCheerAtlas"/></svg>
@@ -1911,8 +1914,28 @@ svg.usmap.zoomed{ overflow:hidden; }
   <script src="muse-adventure.js?v=3"></script>
   <script>
 window.buddy=(()=>{
-const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',cheerSurprise:'チア・びっくり',cheerPout:'チア・しょんぼり',cheerCry:'チア・座り泣きと逃走',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
-const cheerMotionTimes={cheerIdle:4800,cheerJump:1100,cheerKick:1650,cheerDance:7200,cheerRun:8400,cheerSurprise:900,cheerPout:1450,cheerCry:14000};
+const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerSway:'チア・サイドダンス',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',cheerSurprise:'チア・びっくり',cheerPout:'チア・しょんぼり',cheerCry:'チア・座り泣きと逃走',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
+// Same 12-beat phrase and three repeats as Deep's sailor dance.
+const swayBeats=[0,-1,1,-1,-1,1,1,-1,1,-1,1,1,0],beatMs=414;
+const swayCycle=(swayBeats.length-1)*beatMs;
+let swayFrame=0;
+function sideDance(){
+ const sprite=document.getElementById('museSway'),start=performance.now();
+ let previous=-1;
+ function draw(now){
+  const beat=Math.max(0,now-start)%swayCycle/beatMs;
+  const i=Math.floor(beat),t=beat-i,a=swayBeats[i],b=swayBeats[i+1];
+  const lean=a===b?a*(1-.55*Math.sin(Math.PI*t)**2):a+(b-a)*(1-Math.cos(Math.PI*t))/2;
+  const cell=Math.round(4+4*lean);
+  if(previous!==cell){
+   sprite.setAttribute('viewBox',[(cell%3)*418,Math.floor(cell/3)*418,418,418].join(' '));
+   previous=cell;
+  }
+  swayFrame=requestAnimationFrame(draw);
+ }
+ draw(start);
+}
+const cheerMotionTimes={cheerIdle:4800,cheerSway:3*swayCycle,cheerJump:1100,cheerKick:1650,cheerDance:7200,cheerRun:8400,cheerSurprise:900,cheerPout:1450,cheerCry:14000};
 const adventures=window.museAdventures||null;
 if(adventures)Object.assign(book,adventures.labels);
 const bonus={pet:0,lift:1,land:3,worry:4,yawn:5,clap:6,medal:7,cake:8,hug:0,cheer:6,best:0};
@@ -2126,7 +2149,10 @@ function voyage(v){
  set('peek',{display:'inline',x:785,y:6+6*Math.sin((v-6.5)*Math.PI*2)})
  }
 }
-function show(c){if(adventures&&c!=='outing')adventures.clear();if(enabled){discover(c);if((c===''||c==='point')&&isCheerSelected())discover('cheerIdle')}if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');if(c==='cheerJump')el.setAttribute('data-cheer-leap',String(++cheerLeap%2));el.setAttribute('class',c);
+function show(c){
+ if(swayFrame){cancelAnimationFrame(swayFrame);swayFrame=0}
+ if(c==='cheerSway')sideDance();
+ if(adventures&&c!=='outing')adventures.clear();if(enabled){discover(c);if((c===''||c==='point')&&isCheerSelected())discover('cheerIdle')}if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');if(c==='cheerJump')el.setAttribute('data-cheer-leap',String(++cheerLeap%2));el.setAttribute('class',c);
  const touch=sea('pat'),area=c==='relax'?[815,483,142,98]:c==='cheerCry'?[834,408,122,169]:[834,361,122,216];
  ['x','y','width','height'].forEach((k,i)=>touch.setAttribute(k,area[i]));
 }
@@ -2410,12 +2436,25 @@ function idleAction(){
  if(relaxNext){relaxNext=false;relax()}
  else{relaxNext=true;start()}
 }
-function wake(){if(!enabled||tourPresenting)return;if(['special','relax','cheerRun'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
+function wake(){if(!enabled||tourPresenting)return;if(['special','relax','cheerRun','cheerSway'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
 clearTimeout(idle);if(frame){cancelAnimationFrame(frame);frame=0}
 if(['sleep','outing'].includes(el.getAttribute('class')))show('');
-idle=setTimeout(idleAction,15000)
+if(isCheerSelected()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ idle=setTimeout(()=>{
+  if(!enabled||tourPresenting)return;
+  if(!isCheerSelected()||el.getAttribute('class')||el.closest('[inert]')||!el.getClientRects().length){
+   idle=setTimeout(idleAction,11750);return
+  }
+  play('cheerSway',cheerMotionTimes.cheerSway);
+ },3250)
+}else idle=setTimeout(idleAction,15000)
 }
-function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);done=setTimeout(()=>show(''),t)}
+function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);
+ if(c==='cheerSway'){
+  clearTimeout(idle);
+  idle=setTimeout(idleAction,t+800);
+ }
+ done=setTimeout(()=>show(''),t)}
 function reset(){misses=0;clearTimeout(done);n=0;show('');wake()}
 for(const key of ['pointerdown','touchstart','keydown','wheel'])document.addEventListener(key,wake,{passive:true,capture:true});
 reset();
@@ -2451,10 +2490,12 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
 
 /* Paid cheer outfit's dedicated game sprites. Adventures continue to use the normal outfit. */
 #muse #museCheerMotion{display:none}
-#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance) #museCheerMotion{display:inline}
-#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance) #museHomeScale,
-#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance)>ellipse{display:none}
+#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance,.cheerSway) #museCheerMotion{display:inline}
+#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance,.cheerSway) #museHomeScale,
+#muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle,.cheerJump,.cheerKick,.cheerDance,.cheerSway)>ellipse{display:none}
 #museCheerMotion .cheer-frame{opacity:0}
+#museSway{display:none}
+#muse.cheerSway #museSway{display:inline}
 #muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle) .cheer-a{opacity:1;animation:mCheerIdleA 1.6s step-end infinite}
 #muse[data-cheer]:is([class=""],:not([class]),.point,.cheerIdle) .cheer-b{animation:mCheerIdleB 1.6s step-end infinite}
 @keyframes mCheerIdleA{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
