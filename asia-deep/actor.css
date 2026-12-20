@@ -105,20 +105,37 @@
 
 
 .deepWhale{position:absolute;pointer-events:none;z-index:2;width:min(14%,86px);aspect-ratio:120/88}
-.deepWhale::before,.deepWhale::after,.deepWhale i{content:"";position:absolute;inset:0}
-.deepWhale::before{inset:73% -10% 0;border:2px solid #69c6ed;border-radius:50%;background:#b6edff77;animation:deepRipples 1.4s ease-out infinite}
-.deepWhale::after{background:url('./plush.svg') center/contain no-repeat;animation:deepDive var(--swim) ease-in-out both}
-.deepWhale i{left:62%;top:72%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.2s 7.2s both}
+.deepWhale span,.deepWhale i,.deepWhale span::before,.deepWhale span::after{content:"";position:absolute;inset:0}
+/* The waterline stays level while the toy bobs and dives behind it. */
+.whaleSurface{animation:deepWaterline var(--swim) both}
+.whaleSurface::before{background:url('./plush.svg') center/contain no-repeat;animation:deepDive var(--swim) ease-in-out both,deepPaddle .78s ease-in-out infinite alternate}
+.deepWhale .whaleSurf{inset:53% -24% auto;aspect-ratio:180/44;background:url('./surf.svg') center/contain no-repeat;animation:deepSurf var(--swim) both,deepChop .39s ease-in-out alternate infinite}
+.deepWhale .whaleSurf::before,.deepWhale .whaleSurf::after{
+  inset:12% auto auto 12%;width:6%;aspect-ratio:1;border-radius:60% 45%;background:#42caff;
+  box-shadow:-.32em .15em 0 -.08em #19aee7;animation:deepSpray .65s linear infinite
+}
+.deepWhale .whaleSurf::after{left:84%;animation-delay:-.33s;scale:-1 1}
+.deepWhale i{left:62%;top:56%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.2s 7.2s both}
 .deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.45s}
 .deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.7s}
-@keyframes deepRipples{from{transform:scale(.5);opacity:1}to{transform:scale(1.1);opacity:0}}
-@keyframes deepBubble{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(90%,-540%)}}
+@keyframes deepWaterline{
+  0%,5%,97%,100%{clip-path:inset(0)}
+  9%,93%{clip-path:inset(0 0 33%)}
+}
+@keyframes deepSurf{
+  0%,5%,97%,100%{opacity:0}
+  9%,93%{opacity:1}
+}
+@keyframes deepChop{from{transform:translate(-2%,6%) scaleX(.94)}to{transform:translate(2%,-8%) scaleX(1.04)}}
+@keyframes deepSpray{
+  0%{transform:translate(0,0) scale(.4);opacity:0}
+  40%{transform:translate(-90%,-230%);opacity:1}
+  100%{transform:translate(-210%,40%) scale(.45);opacity:0}
+}
+@keyframes deepBubble{0%,100%{opacity:0}25%{opacity:1}100%{transform:translate(90%,-540%)}}
+@keyframes deepPaddle{from{translate:0 -5%;rotate:-4deg}to{translate:0 2%;rotate:3deg}}
 @keyframes deepDive{
-  0%,9%,16%,46%,53%,67%,72%,100%{transform:translateY(0);opacity:1;clip-path:inset(0)}
-  12%,49%,70%{transform:translateY(-16%) rotate(-8deg)}
-  21%,31%,81%,89%{opacity:0;transform:translateY(45%);clip-path:inset(0 0 95%)}
-  35%,78%,93%{opacity:1;transform:translateY(0);clip-path:inset(0)}
-  57%,60%{transform:translateY(72%) rotate(32deg);opacity:0;clip-path:inset(0 0 98%)}
-  61%{transform:translateY(70%) rotate(-30deg);opacity:0;clip-path:inset(0 0 98%)}
-  64%{transform:translateY(-26%) rotate(-15deg);opacity:1;clip-path:inset(0)}
+  0%,16%,35%,53%,67%,78%,93%,100%{transform:none}
+  21%,31%,57%,61%,81%,89%{transform:translateY(76%) rotate(24deg)}
+  64%{transform:translateY(-10%) rotate(-10deg)}
 }

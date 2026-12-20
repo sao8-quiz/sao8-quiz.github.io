@@ -261,6 +261,10 @@
     whale.className='deepWhale';
     whale.setAttribute('aria-hidden','true');
     for(let i=0;i<3;i++)whale.append(document.createElement('i'));
+    const surface=document.createElement('span'),surf=document.createElement('span');
+    surface.className='whaleSurface';
+    surf.className='whaleSurf';
+    whale.append(surface,surf);
     stage.append(whale);
     const w=whale.offsetWidth;
     whale.style.left=(sea.x-base.left-w/2)+'px';
@@ -269,22 +273,22 @@
     const home='translate('+dx+'px,'+dy+'px)';
     const arc='translate('+dx*.5+'px,'+(dy*.5-w*.68)+'px)';
     // Swim south of Indonesia, then up the Philippine Sea to Okinawa.
-    const stop=(x,y,offset,scale,angle=0)=>{
+    const stop=(x,y,offset,scale)=>{
       const pt=new DOMPoint(x,y).matrixTransform(matrix);
       const tx=pt.x-sea.x,ty=Math.min(pt.y,base.bottom-w*.32)-sea.y;
-      return {transform:'translate('+tx+'px,'+ty+'px) scale('+scale+','+Math.abs(scale)+') rotate('+angle+'deg)',offset};
+      return {transform:'translate('+tx+'px,'+ty+'px) scale('+scale+','+Math.abs(scale)+')',offset};
     };
     whale.style.setProperty('--swim',swimDuration+'ms');
     whale.animate([
       {transform:home+' scale(.65)',offset:0},
       {transform:arc+' rotate(-12deg)',offset:.045},
       stop(590,976,.09,1),stop(625,992,.16,.9),
-      stop(810,1100,.23,.57,8),stop(1110,1100,.30,.57),
-      stop(1200,966,.34,.57,-38),stop(1215,765,.39,.62,-48),
-      stop(1180,615,.44,-.78,22),stop(1140,563,.48,-.9),
-      stop(1130,565,.68,-.9),stop(1210,710,.72,-.62,-35),
-      stop(1200,960,.78,-.57,-40),stop(1110,1100,.82,-.57),
-      stop(790,1100,.88,-.57),stop(590,976,.93,-.85,14),
+      stop(810,1100,.23,.57),stop(1110,1100,.30,.57),
+      stop(1200,966,.34,.57),stop(1215,765,.39,.62),
+      stop(1180,615,.44,-.78),stop(1140,563,.48,-.9),
+      stop(1130,565,.68,-.9),stop(1210,710,.72,-.62),
+      stop(1200,960,.78,-.57),stop(1110,1100,.82,-.57),
+      stop(790,1100,.88,-.57),stop(590,976,.93,-.85),
       {transform:arc+' scaleX(-1)',offset:.965},
       {transform:home+' scale(-.65,.65)',offset:1}
     ],{duration:swimDuration,easing:'linear',fill:'both'});
