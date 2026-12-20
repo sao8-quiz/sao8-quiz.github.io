@@ -535,7 +535,13 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .rock-wink-art{
  position:absolute;z-index:1;left:65.68%;top:34.99%;width:14.88%;height:auto;
  opacity:0;pointer-events:none;
+ /* Feather only the eyelids. The larger frames include hair from the purple outfit. */
+ --eye-mask:radial-gradient(ellipse 49% 49% at center,#000 70%,transparent 100%);
+ -webkit-mask-image:var(--eye-mask);
+ mask-image:var(--eye-mask);
 }
+#rockWinkArt{--eye-mask:radial-gradient(ellipse 20% 22% at 50% 50%,#000 70%,transparent 100%)}
+#rockWinkArtOther{--eye-mask:radial-gradient(ellipse 22% 23% at 50% 50%,#000 72%,transparent 100%)}
 .rock-wink-art.is-winking{animation:rockTitleWink .72s linear both;
 }
 @keyframes rockTitleWink{
