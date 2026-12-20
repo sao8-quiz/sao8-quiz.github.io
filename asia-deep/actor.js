@@ -300,7 +300,11 @@
         x=dx;y=dy;
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
-        if(!code){rest();return}
+        if(!code){
+          nextJourneyAt=performance.now()+30000;
+          rest();
+          return;
+        }
         if(special){
           secrets.play(special,()=>leg(remaining-1),tripSpeed);
           return;
@@ -489,7 +493,7 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  let lastActivity=null, napAfter=Infinity;
+  let lastActivity=null, napAfter=Infinity, nextJourneyAt=0;
   function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
@@ -517,7 +521,7 @@
 
     const options=[[thinkBreak,10],[kickBreak,10]];
     if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20]);
-    if(fullMap&&canTravel)options.unshift([journey,55]);
+    if(fullMap&&canTravel&&performance.now()>=nextJourneyAt)options.unshift([journey,55]);
     const pool=options.filter(([activity])=>activity!==lastActivity);
     let roll=Math.random()*pool.reduce((sum,[,weight])=>sum+weight,0);
     for(const [activity,weight] of pool){
@@ -715,6 +719,7 @@
   new MutationObserver(()=>{
     if(title.hidden){
       napAfter=performance.now()+60000;
+      nextJourneyAt=0;
       lastActivity=null;
     }
     sync();
