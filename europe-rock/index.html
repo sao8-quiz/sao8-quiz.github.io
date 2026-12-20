@@ -1072,9 +1072,14 @@ function toggleRockTitleCostume(){
  if(!rockLookbackArt.hidden)setTimeout(()=>{if(!rockLookbackArt.hidden)playRandomRockWink();},1200);
 }
 rockSecretCostume.addEventListener('click',toggleRockTitleCostume);
-rockSecretRelock.addEventListener('click',()=>{
+const rockRelockClicks=[];
+rockSecretRelock.addEventListener('click',event=>{
  if(!hasRockPurchase()||entering)return;
- if(!window.confirm('このブラウザでロックちゃんを体験版に戻しますか？\n学習記録は残ります。購入版に戻すには解除コードが必要です。'))return;
+ const now=event.timeStamp;
+ while(rockRelockClicks.length && now-rockRelockClicks[0]>2000)rockRelockClicks.shift();
+ rockRelockClicks.push(now);
+ if(rockRelockClicks.length<4)return;
+ rockRelockClicks.length=0;
  try{
   sessionStorage.removeItem('sao8_rock_pending_code');
   localStorage.removeItem(ROCK_TITLE_UNLOCK_KEY);
