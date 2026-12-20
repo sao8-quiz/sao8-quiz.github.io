@@ -415,6 +415,9 @@
   const tops=[8,420,840];
   // Cache each cel once. Keep the face full width and taper below the chin.
   const danceCels=[];
+  // Left and right ankle centers at row 316 of each rendered cel.
+  const ankles=[[115,245],[118,243],[121,238],[125,233],[123,236],
+    [123,234],[123,233],[117,239],[117,244]];
   function danceCel(frame){
     const cel=document.createElement('canvas');
     cel.width=360;cel.height=354;
@@ -425,13 +428,28 @@
     const scale=354/height;
     // Counterbalance the shoulder lean, keeping the head and shoes anchored.
     const hipShift=18*(4-frame)/4;
-    for(let y=0;y<354;y++){
+    const rows=frame===4?354:316;
+    for(let y=0;y<rows;y++){
       const t=Math.max(0,Math.min(1,(y-144)/58));
       const widthScale=scale*(1-.14*t*t*(3-2*t));
       const weight=Math.max(0,1-Math.abs(y-232)/90);
       const offset=hipShift*weight*weight*(3-2*weight);
-      ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,
-        180+offset+(left-footCenters[frame])*widthScale,y,418*widthScale,1);
+      const x=180+offset+(left-footCenters[frame])*widthScale;
+      if(frame===4||y<275){
+        ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,x,y,418*widthScale,1);
+      }else{
+        // Ease each shin into the neutral stance at the ankle.
+        const u=(y-275)/41;
+        for(let side=0;side<2;side++){
+          const dx=ankles[4][side]-ankles[frame][side];
+          ctx.drawImage(danceArt,left+209*side,top+y/scale,209,1/scale,
+            x+209*side*widthScale+dx*u*u*(3-2*u),y,209*widthScale,1);
+        }
+      }
+    }
+    if(frame!==4){
+      if(!danceCels[4])danceCels[4]=danceCel(4);
+      ctx.drawImage(danceCels[4],0,316,360,38,0,316,360,38);
     }
     return cel;
   }
