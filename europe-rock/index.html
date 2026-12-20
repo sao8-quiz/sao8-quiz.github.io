@@ -1179,7 +1179,13 @@ function toggleRockTitleCostume(){
  if(!rockWinkFrames.some(frame=>frame.classList.contains('is-winking')))playRockBadgeSparkle();
  if(!rockLookbackArt.hidden)setTimeout(()=>{if(!rockLookbackArt.hidden)playRandomRockWink();},1200);
 }
-rockSecretCostume.addEventListener('click',toggleRockTitleCostume);
+rockSecretCostume.addEventListener('click',()=>{
+ if(!hasRockPurchase())return;
+ toggleRockTitleCostume();
+ // The hidden switch stays silent except for the rare 「バレちゃった？」 pose.
+ if(rockTitlePose==='secret')playRockBadgeRecording();
+ else stopRockVoice();
+});
 const rockRelockClicks=[];
 rockSecretRelock.addEventListener('click',event=>{
  if(!hasRockPurchase()||entering)return;
