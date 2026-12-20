@@ -524,6 +524,12 @@
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
     actor.dataset.breathing="";
+    if(look.key==="auto"&&homePose==="idle"&&!reduced.matches){
+      later(15000+Math.random()*1500,()=>{
+        actor.dataset.pose="lookback";
+        later(3200,()=>{actor.dataset.pose="idle"});
+      });
+    }
     const quietMs=20000+Math.random()*8000;
     const untilTrip=nextJourneyAt-performance.now();
     later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);

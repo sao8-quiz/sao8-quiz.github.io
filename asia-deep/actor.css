@@ -375,3 +375,17 @@
   0%,94%,100%{transform:skewX(0deg) scaleY(1)}
   41%{transform:skewX(-.24deg) scaleY(1.009)}
 }
+
+/* Both layers use the same framing so the wink stays aligned at any size. */
+#deepActor[data-pose=lookback] .sprite{
+  background:url('./actor-lookback.webp') center bottom/auto 100% no-repeat;
+  transform-origin:center bottom;
+  animation:deepLookback 3.2s ease-in-out both;
+}
+#deepActor[data-pose=lookback] .sprite::before{
+  content:"";position:absolute;inset:0;
+  background:url('./actor-lookback-wink.svg') center bottom/auto 100% no-repeat;
+  animation:deepLookbackWink 3.2s linear both;
+}
+@keyframes deepLookback{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(3deg)}}
+@keyframes deepLookbackWink{0%,39%,58%,100%{opacity:0}42%,55%{opacity:1}}
