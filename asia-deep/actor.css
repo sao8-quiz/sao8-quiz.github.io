@@ -107,18 +107,18 @@
 .deepWhale{position:absolute;pointer-events:none;z-index:2;width:min(14%,86px);aspect-ratio:120/88}
 .deepWhale::before,.deepWhale::after,.deepWhale i{content:"";position:absolute;inset:0}
 .deepWhale::before{inset:73% -10% 0;border:2px solid #69c6ed;border-radius:50%;background:#b6edff77;animation:deepRipples 1.4s ease-out infinite}
-.deepWhale::after{background:url('./plush.svg') center/contain no-repeat;animation:deepDive 7s ease-in-out both}
-.deepWhale i{left:62%;top:72%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.4s 2.8s both}
-.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:3.1s}
-.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:3.4s}
+.deepWhale::after{background:url('./plush.svg') center/contain no-repeat;animation:deepDive var(--swim) ease-in-out both}
+.deepWhale i{left:62%;top:72%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.2s 7.2s both}
+.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.45s}
+.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.7s}
 @keyframes deepRipples{from{transform:scale(.5);opacity:1}to{transform:scale(1.1);opacity:0}}
 @keyframes deepBubble{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(90%,-540%)}}
 @keyframes deepDive{
-  0%,16%,34%{transform:translateY(0) rotate(0);opacity:1;clip-path:inset(0)}
-  24%,39%{transform:translateY(-17%) rotate(-10deg)}
-  47%,57%{transform:translateY(72%) rotate(32deg);opacity:0;clip-path:inset(0 0 98%)}
-  58%{transform:translateY(70%) rotate(-30deg);opacity:0;clip-path:inset(0 0 98%)}
-  66%{transform:translateY(-26%) rotate(-15deg);opacity:1;clip-path:inset(0)}
-  74%,85%{transform:translateY(0);opacity:1}
-  80%{transform:translateY(-10%)}
+  0%,9%,16%,46%,53%,67%,72%,100%{transform:translateY(0);opacity:1;clip-path:inset(0)}
+  12%,49%,70%{transform:translateY(-16%) rotate(-8deg)}
+  21%,31%,81%,89%{opacity:0;transform:translateY(45%);clip-path:inset(0 0 95%)}
+  35%,78%,93%{opacity:1;transform:translateY(0);clip-path:inset(0)}
+  57%,60%{transform:translateY(72%) rotate(32deg);opacity:0;clip-path:inset(0 0 98%)}
+  61%{transform:translateY(70%) rotate(-30deg);opacity:0;clip-path:inset(0 0 98%)}
+  64%{transform:translateY(-26%) rotate(-15deg);opacity:1;clip-path:inset(0)}
 }

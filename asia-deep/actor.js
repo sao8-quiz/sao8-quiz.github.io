@@ -247,6 +247,7 @@
     if(actor.classList.contains('traveling')||actor.dataset.idle||['sleep','kick','nap','yawn'].includes(actor.dataset.pose))rest();
   }
   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
+  const swimDuration=13500;
   function swim(){
     const map=document.getElementById('worldSvg');
     if(!canTravel||reduced.matches)return;
@@ -267,17 +268,28 @@
     const dx=arms.left+arms.width*.45-sea.x,dy=arms.top+arms.height*.54-sea.y;
     const home='translate('+dx+'px,'+dy+'px)';
     const arc='translate('+dx*.5+'px,'+(dy*.5-w*.68)+'px)';
+    // Swim south of Indonesia, then up the Philippine Sea to Okinawa.
+    const stop=(x,y,offset,scale,angle=0)=>{
+      const pt=new DOMPoint(x,y).matrixTransform(matrix);
+      const tx=pt.x-sea.x,ty=Math.min(pt.y,base.bottom-w*.32)-sea.y;
+      return {transform:'translate('+tx+'px,'+ty+'px) scale('+scale+','+Math.abs(scale)+') rotate('+angle+'deg)',offset};
+    };
+    whale.style.setProperty('--swim',swimDuration+'ms');
     whale.animate([
       {transform:home+' scale(.65)',offset:0},
-      {transform:arc+' rotate(-12deg)',offset:.08},
-      {transform:'none',offset:.16},
-      {transform:'translateX(18%)',offset:.75},
-      {transform:'scaleX(-1)',offset:.84},
-      {transform:arc+' scaleX(-1)',offset:.92},
+      {transform:arc+' rotate(-12deg)',offset:.045},
+      stop(590,976,.09,1),stop(625,992,.16,.9),
+      stop(810,1100,.23,.57,8),stop(1110,1100,.30,.57),
+      stop(1200,966,.34,.57,-38),stop(1215,765,.39,.62,-48),
+      stop(1180,615,.44,-.78,22),stop(1140,563,.48,-.9),
+      stop(1130,565,.68,-.9),stop(1210,710,.72,-.62,-35),
+      stop(1200,960,.78,-.57,-40),stop(1110,1100,.82,-.57),
+      stop(790,1100,.88,-.57),stop(590,976,.93,-.85,14),
+      {transform:arc+' scaleX(-1)',offset:.965},
       {transform:home+' scale(-.65,.65)',offset:1}
-    ],{duration:7000,easing:'linear',fill:'both'});
+    ],{duration:swimDuration,easing:'linear',fill:'both'});
     pose('kick',false);
-    later(7000,()=>{
+    later(swimDuration,()=>{
       whale.remove();
       pose('sleep',false);
       actor.dataset.idle='hug';
@@ -297,7 +309,7 @@
       animate(['none','rotate(-8deg) scale(1.13)','rotate(-8deg) scale(1.13)','none'],2300);
     });
     const hug=curious?6800:5000;
-    const kick=hug+(canTravel&&!reduced.matches?10500:2600);
+    const kick=hug+(canTravel&&!reduced.matches?swimDuration+3500:2600);
     later(hug,()=>{
       pose('sleep',false);
       actor.dataset.idle='hug';
