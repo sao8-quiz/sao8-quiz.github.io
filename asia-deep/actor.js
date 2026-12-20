@@ -545,14 +545,18 @@
     function peek(){
       trip.cancel();
       pose('think',false);
-      if(reduced.matches){later(1000,rest);return}
-      const lean={translate:(edge-box.left-box.width*.61)+'px',rotate:'26deg',opacity:1};
+      if(presenting)frame(frames.indexOf("blush")); // The narrowed eyes align with the hands-on-cheeks pose.
+      const hold=presenting?4000:900;
+      if(reduced.matches){later(presenting?hold:1000,rest);return}
+      const enter=presenting?750:460, duration=enter+hold+(presenting?1050:640);
+      const lean={translate:(edge-box.left-box.width*(presenting ? .54 : .61))+'px',
+        rotate:presenting?'18deg':'26deg',opacity:1};
       trip=actor.animate([
-        {translate:outside,rotate:'0deg',opacity:0,offset:0},
-        {...lean,offset:.23},
-        {...lean,offset:.68},
+        {translate:outside,rotate:'0deg',opacity:0,offset:0,easing:presenting?'ease-out':'linear'},
+        {...lean,offset:enter/duration},
+        {...lean,offset:(enter+hold)/duration,easing:presenting?'ease-in-out':'linear'},
         {translate:'0px',rotate:'0deg',opacity:1,offset:1}
-      ],{duration:2000,easing:'ease-in-out',fill:'forwards'});
+      ],{duration,easing:presenting?'linear':'ease-in-out',fill:'forwards'});
       trip.onfinish=rest;
     }
   }
