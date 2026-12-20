@@ -509,6 +509,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepPanel[data-key="purchase"] .deep-close{position:absolute;right:1.3cqw;top:1.3cqw}
 #deepPanel[data-key="purchase"] h2{color:#ffde8c;margin:.12em 0;font-size:1.4em}
 #deepPanel[data-key="purchase"] p{margin:.3em 0}
+#deepPanel[data-key="purchase"] .deep-price-note{text-align:center;font-size:.86em;margin:0 0 .25em}
 #deepPanel .deep-actions{margin-top:auto;display:grid;gap:1cqw;padding-top:1cqw}
 #deepPanel .deep-actions>*{display:block;text-align:center;border:1px solid #edc576;border-radius:5px;padding:.55em .2em;margin:0;font-weight:800;text-decoration:none;color:#fff4d4}
 #deepPanel #deepShop,#deepUnlockDialog button[type=submit]{background:linear-gradient(#b78637,#644116)}
@@ -2427,7 +2428,8 @@ applyWardrobe();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 
 const content={
-purchase:`<h2>購入方法</h2>
+purchase:`<h2>購入版 300円</h2>
+<p class="deep-price-note">買い切り・追加料金なし</p>
 <p>${purchased?'この端末では購入版を解除済みです。':'現在、販売準備中です。コードをお持ちの方は「アンロック」から6桁の数字を入力してください。'}</p>
 <p>購入特典は全モードと限定衣装。金のバッジで衣装を切り替えられます。</p>
 <div class="deep-actions">
