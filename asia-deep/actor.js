@@ -275,12 +275,21 @@
     const base=actor.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
     let x=0,y=0;
     const surprise=secrets.pick();
-    const breakAt=2+Math.floor(Math.random()*3);
-    function leaveStop(remaining){
-      if(remaining!==breakAt){leg(remaining-1);return}
-      pose(Math.random()<.5?'seated':'breather',false);
-      label.textContent='ひと休み';
-      tripLater(4000,()=>leg(remaining-1));
+    // One break between two countries, never on the way home.
+    const breakAt=1+Math.floor(Math.random()*3);
+    function walk(dx,dy,duration,done){
+      label.textContent='';
+      pose('walk',true);
+      sprite.style.transform=dx<x?'scaleX(-1)':'';
+      for(let t=210;t<duration;t+=210)tripLater(t,()=>frame(9+Math.round(t/210)%2));
+      trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration:duration/tripSpeed,fill:'forwards'});
+      trip.onfinish=()=>{
+        if(!active()||!actor.classList.contains('traveling'))return;
+        x=dx;y=dy;
+        actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
+        sprite.style.transform='';
+        done();
+      };
     }
     function leg(remaining){
       const special=remaining===4&&surprise;
@@ -298,24 +307,24 @@
         dy=Math.min(bounds.bottom-26,Math.max(top+base.height*1.15,point.y))-base.bottom;
         local=country.region==='東南アジア';
       }
-      label.textContent='';
-      pose('walk',true);
-      sprite.style.transform=dx<x?'scaleX(-1)':'';
       const duration=Math.min(2700,Math.max(850,Math.hypot(dx-x,dy-y)*10));
-      for(let t=210;t<duration;t+=210)tripLater(t,()=>frame(9+Math.round(t/210)%2));
-      trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration:duration/tripSpeed,fill:'forwards'});
-      trip.onfinish=()=>{
-        if(!active()||!actor.classList.contains('traveling'))return;
-        x=dx;y=dy;
-        actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
-        sprite.style.transform='';
+      if(remaining===breakAt){
+        walk((x+dx)/2,(y+dy)/2,duration/2,()=>{
+          pose(Math.random()<.5?'seated':'breather',false);
+          label.textContent='ひと休み';
+          tripLater(4000,()=>walk(dx,dy,duration/2,arrive));
+        });
+      }else{
+        walk(dx,dy,duration,arrive);
+      }
+      function arrive(){
         if(!code){
           delayJourney();
           rest();
           return;
         }
         if(special){
-          secrets.play(special,()=>leaveStop(remaining),tripSpeed);
+          secrets.play(special,()=>leg(remaining-1),tripSpeed);
           return;
         }
         if(local){
@@ -325,8 +334,8 @@
           tripLater(1550,()=>visit(code));
         }else visit(code);
         const stay=scenes[code]?(scenes[code].duration||3900):2800;
-        tripLater(stay+(local?1550:0),()=>leaveStop(remaining));
-      };
+        tripLater(stay+(local?1550:0),()=>leg(remaining-1));
+      }
     }
     leg(6);
   }
