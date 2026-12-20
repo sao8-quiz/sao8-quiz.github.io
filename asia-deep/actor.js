@@ -260,7 +260,7 @@
   }
   function journey(){
     if(!canTravel||reduced.matches||document.getElementById('worldSvg').classList.contains('zoomed')){
-      pose('sleep');return;
+      rest(true);return;
     }
     actor.classList.add('traveling');
     pose('walk',true);
@@ -294,7 +294,7 @@
         x=dx;y=dy;
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
-        if(!code){rest();return}
+        if(!code){rest(true);return}
         if(special){
           secrets.play(special,()=>leg(remaining-1));
           return;
@@ -483,12 +483,16 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  function rest(){
+  function rest(afterTrip=false){
     cancel();
     if(presenting){pose('guide',false);return}
     if(look.key==='auto')pose(homePose);
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
+    if(afterTrip!==true&&canTravel&&!reduced.matches){
+      later(2000,journey);
+      return;
+    }
     const dance=look.key==='sailor'&&!reduced.matches;
     if(dance)later(3200,sailorDance);
     const wait=dance?danceMs+800:0;
@@ -509,8 +513,11 @@
     if(launch)later(hug+2200,()=>swim(aoDai));
     later(kick,()=>pose('kick',false));
     later(kick+4800,()=>pose('yawn',false));
-    later(kick+6800,()=>pose('nap',false));
-    if(canTravel&&!reduced.matches)later(kick+18800,journey);
+    later(kick+6800,()=>{
+      pose('nap',false);
+      const seconds=30+Math.floor(Math.random()*91);
+      later(seconds*1000,journey);
+    });
   }
   function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
     cancel();pose(name,southeast,result);
