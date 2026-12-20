@@ -510,6 +510,8 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepPanel[data-key="purchase"] h2{color:#ffde8c;margin:.12em 0;font-size:1.4em}
 #deepPanel[data-key="purchase"] p{margin:.3em 0}
 #deepPanel[data-key="purchase"] .deep-price-note{text-align:center;font-size:.86em;margin:0 0 .25em}
+#deepPanel .deep-steps{padding-left:1.45em;margin:.25em 0;display:grid;gap:.35em}
+#deepPanel .deep-steps li::marker,#deepPanel .deep-steps strong{color:#ffde8c}
 #deepPanel .deep-actions{margin-top:auto;display:grid;gap:1cqw;padding-top:1cqw}
 #deepPanel .deep-actions>*{display:block;text-align:center;border:1px solid #edc576;border-radius:5px;padding:.55em .2em;margin:0;font-weight:800;text-decoration:none;color:#fff4d4}
 #deepPanel #deepShop,#deepUnlockDialog button[type=submit]{background:linear-gradient(#b78637,#644116)}
@@ -795,7 +797,6 @@ document.addEventListener('click', event => {
   try { localStorage.removeItem(UNLOCK_KEY); } catch(e) {}
   try { sessionStorage.removeItem('sao8_deep_pending_code'); } catch(e) {}
   const url = new URL(location.href);
-  url.searchParams.delete('previewPaid');
   if (url.hash.includes('code=')) url.hash = '';
   if (url.href !== location.href) history.replaceState(history.state, '', url);
   location.reload();
@@ -2399,7 +2400,6 @@ voiceButton.onclick=()=>{
 };
 $('deepActorToggle').onclick=()=>{visible=!visible;actor.hidden=!visible;$('deepActorToggle').textContent=visible?'🌸 ディープ ON':'🌸 ディープ OFF';$('deepActorToggle').setAttribute('aria-pressed',visible);};
 const trialBadge=$('deepTrialBadge');
-function samplePaid(){trialBadge.hidden=true;badge.hidden=false;panel.hidden=true;wink.getAnimations().forEach(a=>a.currentTime=0)}
 const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookback);
@@ -2430,11 +2430,14 @@ const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopen
 const content={
 purchase:`<h2>購入版 300円</h2>
 <p class="deep-price-note">買い切り・追加料金なし</p>
-<p>${purchased?'この端末では購入版を解除済みです。':'現在、販売準備中です。コードをお持ちの方は「アンロック」から6桁の数字を入力してください。'}</p>
-<p>購入特典は全モードと限定衣装。金のバッジで衣装を切り替えられます。</p>
+<ol class="deep-steps">
+  <li>BOOTHで購入。</li>
+  <li>PDFで6桁のコードを確認。</li>
+  <li>${purchased?'この端末では解除済みです。':'「アンロック」で入力。'}</li>
+  <li><strong>購入特典</strong>は全モード・全ボイス・限定衣装・限定ポーズ。</li>
+</ol>
 <div class="deep-actions">
-  <button id="deepPaidSample" ${purchased?'hidden':''}>購入版の衣装を試す</button>
-  <a id="deepShop" href="${panel.dataset.shop}" target="_blank" rel="noopener noreferrer">BOOTHのショップへ ›</a>
+  <a id="deepShop" href="${panel.dataset.shop}" target="_blank" rel="noopener noreferrer">BOOTHで購入する ›</a>
   <button id="deepUnlock" aria-haspopup="dialog" ${purchased?'disabled':''}>${purchased?'✓ 解除済み':'🔒 アンロック'}</button>
 </div>`,
 help:window.deepGuideHelp,
@@ -2447,10 +2450,9 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="閉じる">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if($('deepPaidSample'))$('deepPaidSample').onclick=samplePaid;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('ディープちゃん版の全記録・設定を消去しますか？')){try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='sao8_asia_deep_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="閉じる">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('ディープちゃん版の全記録・設定を消去しますか？')){try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='sao8_asia_deep_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
 const guideButtons=Array.from(document.querySelectorAll('[data-guide=help],[data-guide=install],[data-guide=purchase]'));new MutationObserver(()=>{for(const b of guideButtons)b.setAttribute('aria-expanded',String(!panel.hidden&&b.dataset.guide===panel.dataset.key));}).observe(panel,{attributes:true,attributeFilter:['hidden','data-key']});document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('[data-guide],#deepUnlockDialog'))panel.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialog').open){if(currentPop){const b=pops[currentPop].button;closePop();b.focus()}else panel.hidden=true}});
-if(new URLSearchParams(location.search).get('previewPaid')==='1')samplePaid();
 const feedback=$('feedback');let last='';
 new MutationObserver(()=>{const now=feedback.className;if(now===last)return;last=now;actor.classList.remove('deep-happy','deep-sad');if(feedback.classList.contains('show')){void actor.offsetWidth;if(feedback.classList.contains('is-correct'))actor.classList.add('deep-happy');else if(feedback.classList.contains('is-wrong'))actor.classList.add('deep-sad')}}).observe(feedback,{attributes:true,attributeFilter:['class']});
 actor.addEventListener('animationend',()=>actor.classList.remove('deep-happy','deep-sad'));
