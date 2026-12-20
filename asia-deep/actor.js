@@ -425,7 +425,7 @@
     const scale=354/height;
     for(let y=0;y<354;y++){
       const t=Math.max(0,Math.min(1,(y-144)/58));
-      const widthScale=scale*(1-.09*t*t*(3-2*t));
+      const widthScale=scale*(1-.14*t*t*(3-2*t));
       ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,
         180+(left-footCenters[frame])*widthScale,y,418*widthScale,1);
     }
