@@ -448,7 +448,8 @@
   actor.oncontextmenu=e=>e.preventDefault();
   function sync(){
     toggle.setAttribute('aria-pressed',String(!actor.hidden));
-    toggle.textContent='🌸 ディープ '+(actor.hidden?'OFF':'ON');
+    toggle.querySelector('span').textContent=actor.hidden?'OFF':'ON';
+    toggle.title=actor.hidden?'ディープちゃんを表示':'ディープちゃんを隠す';
     taps=[];rest();
   }
   try{actor.hidden=localStorage.getItem('deep_actor_visible')==='false'}catch{}
