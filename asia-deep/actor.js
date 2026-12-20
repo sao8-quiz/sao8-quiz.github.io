@@ -211,7 +211,12 @@
     actor.dataset.scene=scene.name;
     scene.frames.forEach((key,i)=>later(400+i*450,()=>actor.dataset.travelFrame=key));
     if(scene.name==='taichi'){
-      later(4480,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='action';later(740,()=>actor.dataset.travelFrame='smile')});
+      // Full-body cloud hands. Pause on the extended palms, then settle.
+      frame(0);
+      const poses=[[400,1],[800,2],[1160,5],[1460,3],[1720,4],
+        [2400,3],[2680,5],[3030,6],[3400,7],[3740,8],
+        [4420,9],[4750,6],[5060,10],[5480,11]];
+      poses.forEach(([ms,index])=>later(ms,()=>frame(index)));
     }else if(scene.name==='yoga'){
       later(4100,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='smile'});
     }else if(scene.name==='elephant'){
