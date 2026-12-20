@@ -151,7 +151,7 @@
       const roll=poseSeen?Math.random():1;
       pose='lookback';
       if(roll<rareChance){
-        if(roll<rareChance/2&&app.canWearMaid()&&seated.naturalWidth)pose='seated';
+        if(roll<rareChance/2&&seated.naturalWidth)pose='seated';
         else if(sparkler.naturalWidth)pose='sparkler';
       }
     }else{
