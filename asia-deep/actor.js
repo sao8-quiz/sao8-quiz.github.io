@@ -413,6 +413,24 @@
   const footCenters=[233,631,1048,230,634,1044,219,619,1035];
   const baselines=[409,827,1246];
   const tops=[8,420,840];
+  // Cache each cel once. Keep the face full width and taper below the chin.
+  const danceCels=[];
+  function danceCel(frame){
+    const cel=document.createElement('canvas');
+    cel.width=360;cel.height=354;
+    const ctx=cel.getContext('2d');
+    const row=Math.floor(frame/3);
+    const left=frame%3*418,top=tops[row]-2;
+    const height=baselines[row]-top+2;
+    const scale=354/height;
+    for(let y=0;y<354;y++){
+      const t=Math.max(0,Math.min(1,(y-144)/58));
+      const widthScale=scale*(1-.09*t*t*(3-2*t));
+      ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,
+        180+(left-footCenters[frame])*widthScale,y,418*widthScale,1);
+    }
+    return cel;
+  }
   function drawStep(c,beat){
     const i=Math.floor(beat),t=beat-i;
     const ease=(1-Math.cos(Math.PI*t))/2;
@@ -420,12 +438,8 @@
       ?swings[i]*(1-.55*Math.sin(Math.PI*t)**2)
       :swings[i]*(1-ease)+swings[i+1]*ease;
     const frame=Math.round(4+4*sway);
-    const row=Math.floor(frame/3);
-    const left=frame%3*418,top=tops[row]-2;
-    const height=baselines[row]-top+2;
-    const scale=354/height;
-    c.drawImage(danceArt,left,top,418,height,
-      144+(left-footCenters[frame])*scale,5,418*scale,354);
+    if(!danceCels[frame])danceCels[frame]=danceCel(frame);
+    c.drawImage(danceCels[frame],-36,5);
   }
   function rest(){
     cancel();
