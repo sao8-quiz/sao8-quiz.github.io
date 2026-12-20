@@ -276,7 +276,7 @@
     const breakAt=2+Math.floor(Math.random()*3);
     function leaveStop(remaining){
       if(remaining!==breakAt){leg(remaining-1);return}
-      pose('breather',false);
+      pose(Math.random()<.5?'seated':'breather',false);
       label.textContent='ひと休み';
       tripLater(4000,()=>leg(remaining-1));
     }

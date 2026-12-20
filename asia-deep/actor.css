@@ -9,6 +9,7 @@
 #deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830)}
 #deepActor .sprite{background:url('./actor-poses.webp') no-repeat;background-size:400% 300%}
 #deepActor[data-pose=idle] .sprite{background:transparent url('./actor.webp') no-repeat center bottom/132% auto}
+#deepActor[data-pose=seated] .sprite{background:url("./actor-seated.webp") center bottom/contain no-repeat}
 #deepActor[data-pose=breather] .sprite{background:url("./actor-breather.webp") center bottom/contain no-repeat}
 #deepActor[data-pose=lotus] .sprite{background:transparent url('./actor-lotus.webp') no-repeat center bottom/contain}
 #deepActor.hat:not([data-pose=lotus]) .sprite::after{
