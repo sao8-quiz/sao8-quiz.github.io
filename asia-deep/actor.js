@@ -423,11 +423,15 @@
     const left=frame%3*418,top=tops[row]-2;
     const height=baselines[row]-top+2;
     const scale=354/height;
+    // Counterbalance the shoulder lean, keeping the head and shoes anchored.
+    const hipShift=18*(4-frame)/4;
     for(let y=0;y<354;y++){
       const t=Math.max(0,Math.min(1,(y-144)/58));
       const widthScale=scale*(1-.14*t*t*(3-2*t));
+      const weight=Math.max(0,1-Math.abs(y-232)/90);
+      const offset=hipShift*weight*weight*(3-2*weight);
       ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,
-        180+(left-footCenters[frame])*widthScale,y,418*widthScale,1);
+        180+offset+(left-footCenters[frame])*widthScale,y,418*widthScale,1);
     }
     return cel;
   }
