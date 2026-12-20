@@ -308,7 +308,7 @@
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
         if(!code){
-          nextJourneyAt=performance.now()+30000;
+          delayJourney();
           rest();
           return;
         }
@@ -329,6 +329,7 @@
     leg(6);
   }
   function wake(e){
+    if(active()&&canTravel)delayJourney();
     if(actor.classList.contains('inSecret')){rest();return}
     if(!active()||gesture||actor.contains(e.target))return;
     if(actor.classList.contains('leaving'))return;
@@ -500,7 +501,12 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  let lastActivity=null, napAfter=Infinity, nextJourneyAt=0;
+  let lastActivity=null, napAfter=Infinity, nextJourneyAt=Infinity;
+  // Only real input, a new round, resuming play or returning home resets the wait.
+  function delayJourney(){
+    const seconds=30+Math.floor(Math.random()*31);
+    nextJourneyAt=performance.now()+seconds*1000;
+  }
   function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
@@ -712,6 +718,7 @@
   actor.onclick=e=>{if((presenting||e.detail===0)&&active()&&!actor.classList.contains('leaving'))tap()};
   actor.oncontextmenu=e=>e.preventDefault();
   function sync(){
+    if(active())delayJourney();
     toggle.setAttribute('aria-pressed',String(!actor.hidden));
     toggle.querySelector('span').textContent=actor.hidden?'OFF':'ON';
     toggle.title=actor.hidden?'ディープちゃんを表示':'ディープちゃんを隠す';
@@ -726,7 +733,6 @@
   new MutationObserver(()=>{
     if(title.hidden){
       napAfter=performance.now()+60000;
-      nextJourneyAt=0;
       lastActivity=null;
     }
     sync();
@@ -747,6 +753,7 @@
       if(!tour)actor.classList.remove('paused');
       reverseMap=reverse&&!tour&&!silhouette;
       canTravel=!tour&&!silhouette;
+      if(canTravel)delayJourney();
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
       taps=[];
