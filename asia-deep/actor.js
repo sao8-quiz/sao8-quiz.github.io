@@ -6,7 +6,78 @@
   const frames=['jump','cry','wink','think','blush','shock','sleep','point','kiss','walk','stride','held'];
   const timers=new Set();
   let gesture, trip, motion, taps=[], lastTap='', southeast=false, homePose='idle';
-  const active=()=>title.hidden&&!actor.hidden&&!document.hidden;
+  const active=()=>!closet.open&&title.hidden&&!actor.hidden&&!document.hidden;
+  const closet=document.getElementById('deepCloset'), list=document.getElementById('deepLooks');
+  const notice=document.getElementById('deepGift');
+  // Stable keys keep saved choices valid when the list is reordered.
+  const looks=[
+    ['auto','アオザイ',0],['lotus','蓮とノンラー',0],
+    ['yukata','花の浴衣',3,0],['panda','パンダと一緒',5,1],
+    ['tea','お茶摘み',8,8],['hanbok','チマチョゴリ',10,2],
+    ['explore','探検服',12,10],['climb','登山服',15,4],
+    ['sari','サリー',18,5],['ride','乗馬服',20,3],
+    ['dive','ダイバー',23,7],['boat','舟の旅',25,11],
+    ['grape','ぶどうの収穫',28,6],['dance','タイの舞衣装',30,9],
+    ['sailor','セーラー服',0]
+  ].map(([key,name,min,cell])=>({key,name,min,cell}));
+  const sailorFrames={idle:0,jump:1,cry:2,wink:3,think:4,shock:5,sleep:6,point:7,blush:8,kiss:8,held:5};
+  let wins=0,paid=false,cleared=false,look=looks[0],giftTimer;
+  function read(k){try{return localStorage.getItem('deep_'+k)}catch{return null}}
+  function saveLook(k,v){try{localStorage.setItem('deep_'+k,String(v))}catch{}}
+  function available(item){return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function setupCloset(isPaid,prior){
+    paid=isPaid;
+    const stored=read('wins');
+    wins=stored===null?prior:Number(stored)||0;
+    if(stored===null)saveLook('wins',wins);
+    cleared=read('sailor_clear')==='1';
+    const saved=read('look');
+    look=looks.find(item=>item.key===saved&&available(item))||looks[0];
+  }
+  function gift(item){
+    if(!item)return;
+    clearTimeout(giftTimer);
+    notice.textContent='🎁 '+item.name+' を獲得！';
+    giftTimer=setTimeout(()=>notice.textContent='',3200);
+  }
+  function earn(){
+    wins++;saveLook('wins',wins);
+    gift(looks.find(item=>item.min===wins));
+  }
+  function unlockSailor(){
+    if(!paid||cleared)return;
+    cleared=true;saveLook('sailor_clear',1);
+    gift(looks.find(item=>item.key==='sailor'));
+  }
+  function atlasPosition(i,columns=4){
+    return (i%columns)*100/(columns-1)+'% '+Math.floor(i/columns)*50+'%';
+  }
+  document.getElementById('deepDress').onclick=()=>{
+    cancel();
+    document.getElementById('deepWinCount').textContent='累計 '+wins+' 問正解';
+    list.replaceChildren();
+    for(const item of looks){
+      const btn=document.createElement('button'),pic=document.createElement('span');
+      const name=document.createElement('strong'),hint=document.createElement('small');
+      const special=item.key==='sailor',selected=look===item;
+      btn.type='button';btn.disabled=!available(item);btn.dataset.look=item.key;
+      btn.setAttribute('aria-pressed',String(selected));
+      pic.setAttribute('aria-hidden','true');
+      if(item.cell!=null)pic.style.backgroundPosition=atlasPosition(item.cell);
+      name.textContent=special&&btn.disabled?'ひみつの衣装':item.name;
+      hint.textContent=selected?'✓ 着用中':!btn.disabled?'着る':special?'購入版で全30問クリア':'あと'+(item.min-wins)+'問';
+      btn.append(pic,name,hint);
+      btn.onclick=()=>{
+        if(!available(item))return;
+        look=item;saveLook('look',look.key);
+        if(actor.hidden){actor.hidden=false;saveLook('actor_visible',true)}
+        closet.close();
+      };
+      list.append(btn);
+    }
+    closet.showModal();list.scrollTop=0;
+  };
+  closet.onclose=sync;
   function later(ms,fn){
     const id=setTimeout(()=>{timers.delete(id);if(active())fn()},ms);
     timers.add(id);
@@ -25,9 +96,25 @@
     }
   }
   function frame(index){
-    sprite.style.backgroundPosition=(index%4)*100/3+'% '+Math.floor(index/4)*50+'%';
+    sprite.style.backgroundPosition=atlasPosition(index);
   }
   function pose(name,hat=southeast){
+    actor.dataset.look=look.key;
+    delete actor.dataset.outfit;
+    const personal=!actor.classList.contains('traveling')&&name!=='walk'&&name!=='visit'&&name!=='lotus';
+    if(personal&&look.key==='sailor'&&name in sailorFrames){
+      actor.dataset.pose=name;
+      actor.dataset.outfit='sailor';
+      actor.classList.remove('hat');
+      sprite.style.backgroundPosition=atlasPosition(sailorFrames[name],3);
+      return;
+    }
+    if(personal&&name==='idle'&&look.cell!=null){
+      actor.dataset.pose='visit';
+      actor.classList.remove('hat');
+      frame(look.cell);
+      return;
+    }
     actor.classList.toggle('hat',hat);
     actor.dataset.pose=name;
     const i=frames.indexOf(name);
@@ -59,7 +146,7 @@
   const outfits=new Map(stops.flatMap((codes,index)=>codes.map(code=>[code,index])));
   const label=document.createElement('b');
   label.className='destination';actor.append(label);
-  let canTravel=false,bag=[],previous='';
+  let presenting=false,canTravel=false,bag=[],previous='';
   function nextStop(){
     if(!bag.length){
       bag=Array.from(outfits.keys());
@@ -112,7 +199,7 @@
         x=dx;y=dy;
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
-        if(!code){cancel();pose('sleep');later(11000,rest);return}
+        if(!code){cancel();pose('nap',false);later(11000,rest);return}
         if(local&&code!=='704'){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
           later(1550,()=>visit(code));
@@ -124,14 +211,19 @@
   }
   function wake(e){
     if(!active()||gesture||actor.contains(e.target))return;
-    if(actor.classList.contains('traveling')||['think','sleep'].includes(actor.dataset.pose))rest();
+    if(actor.classList.contains('traveling')||['think','sleep','kick','nap'].includes(actor.dataset.pose))rest();
   }
   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
   function rest(){
-    cancel();pose(homePose);
+    cancel();
+    if(presenting){pose('guide',false);return}
+    if(look.key==='auto')pose(homePose);
+    else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
-    later(9000,()=>pose('think'));
-    later(canTravel?15000:22000,journey);
+    later(5500,()=>pose('think'));
+    later(7500,()=>pose('kick',false));
+    later(11100,()=>pose('nap',false));
+    if(canTravel&&!reduced.matches)later(15000,journey);
   }
   function react(name,hold=1500,big=false){
     cancel();pose(name);
@@ -146,6 +238,7 @@
     later(hold,rest);
   }
   function answer(correct,streak){
+    if(correct)earn();
     taps=[];
     if(!active())return;
     if(!correct){react('cry',2100);return}
@@ -239,14 +332,20 @@
   document.addEventListener('visibilitychange',sync);
   new ResizeObserver(()=>{if(gesture||trip||actor.classList.contains('traveling'))rest()}).observe(stage);
   window.deepMotion={
+    pauseTour(paused){actor.classList.toggle('paused',paused||reduced.matches)},
     round(region,reverse,tour=false,silhouette=false){
+      presenting=tour;
+      actor.disabled=tour;
+      actor.setAttribute('aria-label',tour?'指し棒で解説するディープちゃん':'ディープちゃんにタッチ');
+      document.getElementById('deepDress').hidden=tour;
+      if(!tour)actor.classList.remove('paused');
       canTravel=!reverse&&!tour&&!silhouette;
       southeast=region==='東南アジア';
-      homePose=southeast?'lotus':tour?'point':'idle';
+      homePose=southeast?'lotus':'idle';
       actor.classList.toggle('compact',reverse);
       taps=[];rest();
     },
-    answer,
+    answer,setupCloset,unlockSailor,
     clear(){canTravel=false;if(active())react('jump',2600,true)}
   };
   sync();

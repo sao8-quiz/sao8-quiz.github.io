@@ -30,3 +30,63 @@
 #deepActor[data-pose=visit] .sprite{background-image:url('./actor-travel.webp');width:125%;left:-12.5%}
 #deepActor .destination{position:absolute;top:103%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 6px;background:#102859ec;border:1px solid #ffda85;color:white;font:700 clamp(10px,1.5vh,14px)/1.3 system-ui;border-radius:10px}
 #deepActor .destination:empty{display:none}
+
+/* In-game wardrobe */
+#deepGift:empty{display:none}
+#deepGift:not(:empty){position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;background:#122f62;color:#ffedb6;border:1px solid #efbb52;border-radius:20px;padding:7px 15px;font-size:.87rem;white-space:nowrap}
+#deepCloset{width:min(94vw,470px);max-height:90vh;max-height:90dvh;box-sizing:border-box;padding:0;border:1px solid #bb8a42;border-radius:18px;color:#102953;background:#f2f6fc;box-shadow:0 16px 60px #00153655}
+#deepCloset[open]{display:flex;flex-direction:column}
+#deepCloset::backdrop{background:#071a3da6}
+#deepCloset header{background:linear-gradient(120deg,#103e76,#101e47);color:white;display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:2px solid #ebc46c;text-align:left}
+#deepCloset h2{font-size:clamp(14px,4.4vw,19px);margin:0 0 3px;color:white}
+#deepWinCount{color:#ffe09b;font-size:13px}
+#deepCloset form button{background:#ffffff16;border:1px solid #ffffff70;color:white;border-radius:50%;height:34px;width:34px;font:24px/1 system-ui;padding:0;cursor:pointer}
+#deepCloset p{margin:0;padding:8px 12px 11px;font-size:12px;text-align:center}
+#deepLooks{overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:7px}
+#deepLooks button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;border-radius:12px;color:#16315d;border:1px solid #c9d8e9;background:white;padding:6px 1px;gap:3px;cursor:pointer;white-space:normal;opacity:1}
+#deepLooks button[aria-pressed=true]{border-color:#2063bb;background:#dfedff;box-shadow:inset 0 0 0 1px #2063bb}
+#deepLooks strong{font-size:clamp(11px,3.3vw,14px);line-height:1.25}
+#deepLooks small{font-size:clamp(9px,2.8vw,12px);color:#115aa9;font-weight:700}
+#deepLooks button:disabled{background:#f8fafc;cursor:default;color:#445978}
+#deepLooks button:disabled small{color:#77532e}
+#deepLooks button:disabled span{filter:saturate(.58)}
+#deepLooks span{display:block;width:min(100%,95px,11vh);aspect-ratio:1;background:url('./actor-travel.webp') no-repeat 0 0/400% 300%}
+#deepLooks [data-look=auto] span{background:url('./actor.webp') center bottom/contain no-repeat}
+#deepLooks [data-look=lotus] span{background:url('./actor-lotus.webp') center bottom/contain no-repeat}
+#deepLooks [data-look=sailor] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-sailor.webp') 0 0/300% 300% no-repeat}
+#deepLooks [data-look=sailor]:disabled span{filter:brightness(0) opacity(.35)}
+#deepActor[data-outfit=sailor] .sprite{background:url('./actor-sailor.webp') no-repeat 0 0/300% 300%}
+
+/* The two rows contain the ao dai and sailor poses. */
+#deepActor:is([data-pose=kick],[data-pose=nap]){aspect-ratio:384/300;width:min(28%,175px)}
+#deepActor.compact:is([data-pose=kick],[data-pose=nap]){width:min(18%,110px)}
+#deepActor:is([data-pose=kick],[data-pose=nap]) .sprite{background:url('./actor-rest.webp') 0 0/300% 200% no-repeat}
+#deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=nap]) .sprite{background-position-y:100%}
+#deepActor[data-pose=kick] .sprite{animation:deepFeet .86s steps(1) infinite}
+#deepActor[data-pose=nap] .sprite{background-position-x:100%}
+#deepActor[data-pose=nap] .figure{animation:deepDoze 3s ease-in-out infinite}
+#deepActor .zzz{display:none;pointer-events:none}
+#deepActor:is([data-pose=nap],[data-pose=sleep]) .zzz{display:flex;align-items:end;gap:2px;position:absolute;bottom:57%;left:24%;color:#244e98;text-shadow:0 0 3px white,0 0 3px white;font:bold clamp(12px,2vh,20px)/1 system-ui;transform:rotate(-18deg)}
+#deepActor[data-pose=sleep] .zzz{bottom:102%}
+.zzz b{animation:deepZ 3s both infinite}
+.zzz b:nth-child(2){font-size:1.22em;animation-delay:.38s}
+.zzz b:nth-child(3){font-size:1.48em;animation-delay:.76s}
+@keyframes deepZ{0%,77%,100%{opacity:0;transform:translateY(0)}15%,55%{opacity:1}76%{transform:translateY(-45%)}}
+@keyframes deepFeet{50%{background-position-x:50%}}
+@keyframes deepDoze{50%{transform:scaleY(.965)}}
+@media(prefers-reduced-motion:reduce){#deepActor .sprite,.zzz b{animation:none!important}}
+
+/* Auto-tour presenter: both drawings share the same baseline. */
+#deepActor[data-pose=guide]{width:min(31%,204px);aspect-ratio:37/41;bottom:7%;pointer-events:none}
+#deepActor[data-pose=guide] .sprite{background:url('./actor-guide.webp') left bottom/200% 100% no-repeat;animation:guideTurn 14s step-end infinite}
+#deepActor[data-pose=guide] .sprite::before{
+  content:'';position:absolute;width:7%;height:5%;background:#ffe3cc;
+  border-radius:50%;box-shadow:inset 0 -1px #be7462;
+  animation:guideFace 14s step-end infinite,guideTalk 1.8s step-end infinite
+}
+@keyframes guideTurn{50%{background-position-x:100%}}
+@keyframes guideFace{0%{left:45%;top:32%;transform:rotate(-18deg)}50%{left:38.7%;top:34.5%;transform:none}}
+@keyframes guideTalk{0%,24%,48%,72%{opacity:0}14%,37%,62%,92%{opacity:1}}
+#deepActor.paused[data-pose=guide] .sprite{animation:none;background-position-x:100%}
+#deepActor.paused[data-pose=guide] .sprite::before{animation:none;left:38.7%;top:34.5%}
+#deepActor.paused[data-pose=guide] .figure{animation:none}
