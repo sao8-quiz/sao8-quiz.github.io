@@ -376,7 +376,8 @@
   danceArt.src='./actor-dance.webp';
   // Single swings alternate with a second pulse on the same side.
   const swings=[0,-1,1,-1,-1,1,1,-1,1,-1,1,1,0];
-  const beatMs=345, danceMs=(swings.length-1)*beatMs;
+  const beatMs=414, cycleMs=(swings.length-1)*beatMs;
+  const danceMs=3*cycleMs;
   let danceFrame=0;
   function stopDance(){
     cancelAnimationFrame(danceFrame);
@@ -394,11 +395,11 @@
     figure.append(canvas);
     const start=performance.now();
     function draw(now){
-      const beat=(now-start)/beatMs;
-      if(beat>=swings.length-1){stopDance();pose('idle',false);return}
+      const elapsed=Math.max(0,now-start);
+      if(elapsed>=danceMs){stopDance();pose('idle',false);return}
       ctx.setTransform(1,0,0,1,36,20);
       ctx.clearRect(-36,-20,360,380);
-      drawStep(ctx,beat);
+      drawStep(ctx,(elapsed%cycleMs)/beatMs);
       danceFrame=requestAnimationFrame(draw);
     }
     draw(start);
