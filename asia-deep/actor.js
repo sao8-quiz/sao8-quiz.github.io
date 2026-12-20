@@ -513,7 +513,10 @@
     if(look.key==='auto')pose(homePose);
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
-    later(2000,chooseActivity);
+    // Keep the map still while the player is reading the question.
+    const quietMs=20000+Math.random()*8000;
+    const untilTrip=nextJourneyAt-performance.now();
+    later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);
   }
 
   function chooseActivity(){
