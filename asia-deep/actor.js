@@ -483,7 +483,7 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  let lastActivity=null;
+  let lastActivity=null, napAfter=Infinity;
   function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
@@ -495,15 +495,22 @@
 
   function chooseActivity(){
     const fullMap=!reduced.matches&&!document.getElementById('worldSvg').classList.contains('zoomed');
-    // Keep the whale rare even when other activities are unavailable.
+    // Separate 5% ranges keep rare actions rare even after a trip.
+    const chance=Math.random();
     const canSwim=fullMap&&(canTravel||(reverseMap&&look.key==='auto'));
-    if(canSwim&&lastActivity!==whaleTrip&&Math.random()<.05){
+    if(chance<.05&&canSwim&&lastActivity!==whaleTrip){
       lastActivity=whaleTrip;
       whaleTrip();
       return;
     }
+    if(chance>=.05&&chance<.10&&performance.now()>=napAfter&&lastActivity!==nap){
+      lastActivity=nap;
+      nap();
+      return;
+    }
 
-    const options=[[nap,20],[gestureBreak,20]];
+    const options=[[thinkBreak,10],[kickBreak,10]];
+    if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20]);
     if(fullMap&&canTravel)options.unshift([journey,55]);
     const pool=options.filter(([activity])=>activity!==lastActivity);
     let roll=Math.random()*pool.reduce((sum,[,weight])=>sum+weight,0);
@@ -525,18 +532,20 @@
     later(2200+swimDuration+1300,rest);
   }
 
-  function gestureBreak(){
-    if(look.key==='sailor'&&!reduced.matches){
-      sailorDance();
-      later(danceMs+800,rest);
-    }else if(Math.random()<.5){
-      pose('think',false);
-      actor.dataset.idle='curious';
-      later(2600,rest);
-    }else{
-      pose('kick',false);
-      later(4800,rest);
-    }
+  function danceBreak(){
+    sailorDance();
+    later(danceMs+800,rest);
+  }
+
+  function thinkBreak(){
+    pose('think',false);
+    actor.dataset.idle='curious';
+    later(2600,rest);
+  }
+
+  function kickBreak(){
+    pose('kick',false);
+    later(4800,rest);
   }
 
   function nap(){
@@ -697,7 +706,13 @@
     try{localStorage.setItem('deep_actor_visible',String(!actor.hidden))}catch{}
     sync();
   };
-  new MutationObserver(sync).observe(title,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{
+    if(title.hidden){
+      napAfter=performance.now()+60000;
+      lastActivity=null;
+    }
+    sync();
+  }).observe(title,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',sync);
   new ResizeObserver(()=>{if(gesture||trip||actor.classList.contains('traveling'))rest()}).observe(stage);
   window.deepMotion={
