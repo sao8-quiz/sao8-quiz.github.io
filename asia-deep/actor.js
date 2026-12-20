@@ -125,6 +125,7 @@
     if(personal&&look.key==='sailor'&&name in sailorFrames){
       actor.dataset.pose=name;
       actor.dataset.outfit='sailor';
+      if(result && name!=='cry')actor.dataset.result='win';
       actor.classList.remove('hat');
       sprite.style.backgroundPosition=atlasPosition(sailorFrames[name],3);
       return;

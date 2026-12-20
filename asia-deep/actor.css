@@ -58,8 +58,8 @@
 #deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]){aspect-ratio:384/300;width:min(28%,175px)}
 #deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background:url('./actor-rest.webp') 0 0/300% 200% no-repeat}
 #deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background-position-y:100%}
-/* Scale the sailor's idle poses and tap area together, anchored at the feet. */
-#deepActor[data-outfit=sailor]:is([data-pose=idle],[data-pose=sleep],[data-pose=think]:not(.leaving),[data-idle]){
+/* Scale the sailor's idle and correct-answer poses and tap area together, anchored at the feet. */
+#deepActor[data-outfit=sailor]:is([data-result=win],[data-pose=idle],[data-pose=sleep],[data-pose=think]:not(.leaving),[data-idle]){
   width:min(27.6%,170.4px);left:calc(1% - min(2.3%,14.2px))
 }
 #deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]){
