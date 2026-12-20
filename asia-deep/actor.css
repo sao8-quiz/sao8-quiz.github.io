@@ -94,8 +94,8 @@
 #deepActor.paused[data-pose=guide] .sprite::before{animation:none;opacity:1}
 #deepActor[data-pose=guide] .figure{animation:none}
 
-/* The flower poses have different transparent margins. Match the visible
-   height to the standing ao dai and keep the feet on the same baseline. */
+/* Scale all bouquet frames together while preserving their foot alignment. */
+#deepActor:is([data-pose=lotus],[data-outfit=lotus]) .figure{transform-origin:center bottom;scale:1.1}
 #deepActor[data-pose=lotus] .sprite{background-size:100% auto}
 #deepActor[data-outfit=lotus][data-result=win] .sprite,
 #deepActor.traveling[data-pose=lotus][data-travel-frame=smile] .sprite{
