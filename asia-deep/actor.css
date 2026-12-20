@@ -77,16 +77,17 @@
 /* Auto-tour presenter: both drawings share the same baseline. */
 #deepActor[data-pose=guide]{width:min(31%,204px);aspect-ratio:37/41;bottom:7%;pointer-events:none}
 #deepActor[data-pose=guide] .sprite{background:url('./actor-guide.webp') left bottom/200% 100% no-repeat;animation:guideTurn 14s step-end infinite}
+/* Use the same 720x410 coordinates and pose offset for both layers. */
 #deepActor[data-pose=guide] .sprite::before{
-  content:'';position:absolute;width:7%;height:5%;background:#ffe3cc;
-  border-radius:50%;box-shadow:inset 0 -1px #be7462;
-  animation:guideFace 14s step-end infinite,guideTalk 1.8s step-end infinite
+  content:'';position:absolute;inset:0;
+  background-image:url('./guide-smile.svg');background-repeat:no-repeat;
+  background-size:inherit;background-position:inherit;
+  animation:guideTalk 1.8s step-end infinite
 }
 @keyframes guideTurn{50%{background-position-x:100%}}
-@keyframes guideFace{0%{left:45%;top:32%;transform:rotate(-18deg)}50%{left:38.7%;top:34.5%;transform:none}}
 @keyframes guideTalk{0%,24%,48%,72%{opacity:0}14%,37%,62%,92%{opacity:1}}
 #deepActor.paused[data-pose=guide] .sprite{animation:none;background-position-x:100%}
-#deepActor.paused[data-pose=guide] .sprite::before{animation:none;left:38.7%;top:34.5%}
+#deepActor.paused[data-pose=guide] .sprite::before{animation:none;opacity:1}
 #deepActor[data-pose=guide] .figure{animation:none}
 
 /* The two result sheets follow the same cell order as actor-travel. */
