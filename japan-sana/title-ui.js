@@ -11,8 +11,8 @@
   const screen=$('sanaTitle'), start=$('sanaStart'), badge=$('sanaPaidBadge'), voice=$('sanaTitleVoice'), look=$('sanaTitleLookback'), crouch=$('sanaTitleCrouch'), peace=$('sanaTitlePeace'), wink=$('sanaTitleWink'), maid=$('sanaTitleMaid'), maidWink=$('sanaTitleMaidWink'), status=$('sanaTitleStatus'), series=$('sanaSeries');
   const kyushu=$('sanaKyushu');
   const kyushuTaps=[];
-  document.addEventListener('click',event=>{
-    if(!paid||screen.hidden||event.target!==kyushu){
+  function countKyushuTap(event){
+    if(!paid||screen.hidden||event.target!==kyushu||event.button!==0){
       kyushuTaps.length=0;
       return;
     }
@@ -23,6 +23,16 @@
       kyushuTaps.length=0;
       app.relock();
     }
+  }
+  // Count a physical tap once, even if a browser suppresses the follow-up click.
+  if(window.PointerEvent){
+    window.addEventListener('pointerup',event=>{
+      if(event.isPrimary)countKyushuTap(event);
+    },true);
+    window.addEventListener('pointercancel',()=>{kyushuTaps.length=0;},true);
+  }
+  window.addEventListener('click',event=>{
+    if(!window.PointerEvent||event.detail===0)countKyushuTap(event);
   },true);
   const seated=$('sanaTitleSeated');
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');

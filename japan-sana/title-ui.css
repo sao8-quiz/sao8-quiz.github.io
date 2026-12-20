@@ -76,7 +76,7 @@
 #sanaUnlockMsg{color:#ffc4cf;margin:6px 0 0;font-size:14px}
 #sanaUnlockDialog button[type=submit]{background:linear-gradient(#b58437,#62451c);border-color:#ffe39a}
 
-#sanaKyushu{position:absolute;z-index:4;left:41.1%;top:7.1%;width:6.2%;height:2.85%;border:0;padding:0;background:transparent;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#sanaKyushu{position:absolute;z-index:4;left:44.2%;top:8.5%;transform:translate(-50%,-50%);width:max(44px,9%);height:max(44px,4.5%);border:0;padding:0;background:transparent;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #sanaKyushu:focus-visible{outline:2px dashed #ffeca4;border-radius:50%}
 /* 火種は原画 941×1672 の (341,1420) */
 #sanaFire{position:absolute;z-index:2;pointer-events:none;left:36.24%;top:84.93%;width:25.5%;height:auto;transform:translate(-50%,-50%);mix-blend-mode:screen}
