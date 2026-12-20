@@ -34,6 +34,7 @@
   window.addEventListener('click',event=>{
     if(!window.PointerEvent||event.detail===0)countKyushuTap(event);
   },true);
+  const normal=$('sanaTitleNormal');
   const seated=$('sanaTitleSeated');
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -138,11 +139,28 @@
     },4000);
   }
   reducedMotion.addEventListener('change',scheduleWink);
+  let currentArt=null;
+  function showArt(next){
+    if(currentArt===next){syncFire();return;}
+    currentArt=next;
+    next.fetchPriority='high';
+    function reveal(){
+      if(currentArt!==next)return;
+      const selected=next.naturalWidth?next:normal;
+      for(const art of [normal,maid,look,crouch,peace,seated,sparkler]){
+        art.hidden=art!==selected;
+      }
+      screen.removeAttribute('data-loading');
+      syncFire();
+    }
+    if(next.complete)reveal();
+    else next.decode().then(reveal,reveal);
+  }
   function update(){
-    const showMaid=maidSelected()&&pose==='normal';maid.hidden=!showMaid;maidWink.hidden=!showMaid;
-    seated.hidden=!(paid&&pose==='seated');
-    sparkler.hidden=!(paid&&pose==='sparkler');
-    syncFire();
+    const showMaid=maidSelected()&&pose==='normal';
+    maidWink.hidden=!showMaid;
+    const art={normal:showMaid?maid:normal,lookback:look,crouch,peace,seated,sparkler};
+    showArt(art[pose]||normal);
     kyushu.hidden=!paid;
     trial.hidden=paid;
     trial.setAttribute('aria-pressed',String(!paid&&pose==='peace'));
@@ -152,7 +170,7 @@
       $('sanaUnlockStep').textContent='この端末では解除済みです。';
     }
     unlock.querySelector('span').textContent=paid?'✓ 解除済み':'アンロック';
-    badge.hidden=!paid;voice.hidden=false;look.hidden=!(paid&&pose==="lookback");crouch.hidden=!(paid&&pose==="crouch");peace.hidden=pose!=="peace";
+    badge.hidden=!paid;voice.hidden=false;
     badge.setAttribute('aria-pressed',String(paid&&pose!=="normal"));
     voice.setAttribute('aria-pressed',String(enabled));
     voice.textContent=enabled?'🔊 ボイスON':'🔇 ボイスOFF';

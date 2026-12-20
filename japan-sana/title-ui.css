@@ -3,6 +3,13 @@
 #sanaTitle{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;height:100dvh;background:radial-gradient(ellipse at 55% 40%,#8e285c,#42102d 66%,#20091c);font-family:system-ui,sans-serif;color:#fff}
 .sana-splash{position:relative;isolation:isolate;width:min(100vw,56.28dvh);aspect-ratio:941/1672;max-height:100dvh;overflow:hidden;container-type:inline-size;box-shadow:0 0 32px #210819}
 .sana-splash-art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+/* Keep the logo and menu visible while restoring the saved outfit. */
+#sanaTitle[data-loading] #sanaTitleNormal{
+  clip-path:inset(0 0 70% 0);
+  -webkit-mask-image:linear-gradient(#000 27%,transparent 30%);
+  mask-image:linear-gradient(#000 27%,transparent 30%);
+}
+#sanaTitle[data-loading] .sana-splash-art:not(#sanaTitleNormal){visibility:hidden}
 #sanaTitleLookback,#sanaTitleCrouch,#sanaTitlePeace{z-index:1}
 #sanaTitleWink{position:absolute;pointer-events:none;left:77.895856%;top:36.004785%;width:7.120085%;height:4.066986%;z-index:2;opacity:0;mask-image:radial-gradient(ellipse at center,#000 45%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 78%)}
 #sanaTitleWink.is-winking{opacity:1}
