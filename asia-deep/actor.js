@@ -311,8 +311,7 @@
       if(remaining===breakAt){
         walk((x+dx)/2,(y+dy)/2,duration/2,()=>{
           pose(Math.random()<.5?'seated':'breather',false);
-          label.textContent='ひと休み';
-          tripLater(4000,()=>walk(dx,dy,duration/2,arrive));
+          tripLater(6400,()=>walk(dx,dy,duration/2,arrive));
         });
       }else{
         walk(dx,dy,duration,arrive);
