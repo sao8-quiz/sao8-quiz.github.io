@@ -84,6 +84,7 @@
   }
   function cancel(){
     stage.querySelector(".deepWhale")?.remove();
+    delete actor.dataset.scene;
     label.textContent="";actor.classList.remove("traveling","leaving");
     timers.forEach(clearTimeout); timers.clear();
     motion?.cancel(); trip?.cancel(); trip=null;
@@ -101,6 +102,7 @@
   }
   function pose(name,hat=southeast,result=false){
     actor.dataset.look=look.key;
+    delete actor.dataset.scene;
     delete actor.dataset.idle;
     delete actor.dataset.outfit;
     delete actor.dataset.travelFrame;
@@ -164,7 +166,7 @@
   const outfits=new Map(stops.flatMap((codes,index)=>codes.map(code=>[code,index])));
   const label=document.createElement('b');
   label.className='destination';actor.append(label);
-  let presenting=false,canTravel=false,bag=[],previous='';
+  let presenting=false,canTravel=false,bag=[],previous='',firstTrip=true;
   function nextStop(){
     if(!bag.length){
       bag=Array.from(outfits.keys());
@@ -173,7 +175,11 @@
         [bag[i],bag[j]]=[bag[j],bag[i]];
       }
     }
-    const i=bag.findIndex(c=>outfits.get(c)!==outfits.get(previous));
+    // Mix four featured stops into the first trip, then shuffle normally.
+    const featured=firstTrip && [30,29,27,25].includes(bag.length);
+    let i=bag.findIndex(c=>(!firstTrip || Boolean(scenes[c])===featured)&&outfits.get(c)!==outfits.get(previous));
+    if(i<0)i=bag.findIndex(c=>outfits.get(c)!==outfits.get(previous));
+    if(bag.length===25)firstTrip=false;
     previous=bag.splice(i<0?0:i,1)[0];
     return previous;
   }
@@ -187,12 +193,32 @@
       if(actor.classList.contains('traveling'))actor.dataset.travelFrame=key;
     }));
   }
+  const scenes={
+    '144':{name:'tea',frames:['action','rest','action','action','action','action','smile']},
+    '496':{name:'steppe',frames:['action','rest','action','smile','rest','action','smile']},
+    '410':{name:'fan',frames:['action','action','smile','action','action','rest','smile']},
+    '398':{name:'launch',frames:['rest','action','rest','smile','smile','action','smile']}
+  };
+  function playScene(scene){
+    actor.dataset.scene=scene.name;
+    scene.frames.forEach((key,i)=>later(400+i*450,()=>actor.dataset.travelFrame=key));
+    if(scene.name==='tea'){
+      later(1900,()=>animate(['none','rotate(5deg)','rotate(5deg)','none'],1080));
+    }else if(scene.name==='steppe'){
+      animate(['translateX(26%)','translateX(-23%)','translateX(-23%)','translateX(26%)','none'],3700);
+    }else if(scene.name==='fan'){
+      animate(['none','rotate(-10deg)','rotate(8deg)','rotate(-9deg)','none','scaleY(.88)','none'],3550);
+    }else{
+      later(1700,()=>animate(['none','rotate(-8deg)','none'],850,2));
+    }
+  }
   function visit(code){
     const index=outfits.get(code);
     pose(index===12?'lotus':'visit',false);
     if(index!==12)frame(index);
-    travelFrames(index);
     label.textContent=COUNTRY_DATA[code].name;
+    if(scenes[code]){playScene(scenes[code]);return}
+    travelFrames(index);
     if(index===3||index===4)animate(['none','translateY(-9%)','none'],540,4);
     else if(index===2)animate(['none','rotate(7deg) translateY(5%)','none'],1300);
     else if(index===7||index===11)animate(['none','translate(5%,-5%) rotate(6deg)','none'],1200,2);
@@ -215,7 +241,10 @@
         if(!matrix){rest();return}
         const point=new DOMPoint(...country.centroid).matrixTransform(matrix);
         dx=Math.max(bounds.left+9,Math.min(bounds.right-base.width-10,point.x-base.width/2))-base.left;
-        dy=Math.max(bounds.top+base.height*1.15,Math.min(bounds.bottom-26,point.y))-base.bottom;
+        if(code==='398')dx=Math.max(dx,bounds.left+base.width*.48-base.left);
+        const tools=stage.querySelector('.deep-gamebar').getBoundingClientRect();
+        const top=base.right+dx+base.width*.35>tools.left?tools.bottom:bounds.top;
+        dy=Math.min(bounds.bottom-26,Math.max(top+base.height*1.15,point.y))-base.bottom;
         local=country.region==='東南アジア';
       }
       label.textContent='';
@@ -236,7 +265,7 @@
           later(1230,()=>actor.dataset.travelFrame='rest');
           later(1550,()=>visit(code));
         }else visit(code);
-        later(local&&code!=='704'?4300:2800,()=>leg(remaining-1));
+        later(scenes[code]?3900:local&&code!=='704'?4300:2800,()=>leg(remaining-1));
       };
     }
     leg(6);
@@ -247,7 +276,7 @@
     if(actor.classList.contains('traveling')||actor.dataset.idle||['sleep','kick','nap','yawn'].includes(actor.dataset.pose))rest();
   }
   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
-  const swimDuration=13500;
+  const swimDuration=18000;
   function swim(){
     const map=document.getElementById('worldSvg');
     if(!canTravel||reduced.matches)return;
@@ -264,7 +293,9 @@
     const surface=document.createElement('span'),surf=document.createElement('span');
     surface.className='whaleSurface';
     surf.className='whaleSurf';
-    whale.append(surface,surf);
+    const spray=document.createElement('span');
+    spray.className='whaleSpout';
+    whale.append(surface,surf,spray);
     stage.append(whale);
     const w=whale.offsetWidth;
     whale.style.left=(sea.x-base.left-w/2)+'px';
@@ -282,13 +313,16 @@
     whale.animate([
       {transform:home+' scale(.65)',offset:0},
       {transform:arc+' rotate(-12deg)',offset:.045},
-      stop(590,976,.09,1),stop(625,992,.16,.9),
-      stop(810,1100,.23,.57),stop(1110,1100,.30,.57),
-      stop(1200,966,.34,.57),stop(1215,765,.39,.62),
-      stop(1180,615,.44,-.78),stop(1140,563,.48,-.9),
-      stop(1130,565,.68,-.9),stop(1210,710,.72,-.62),
-      stop(1200,960,.78,-.57),stop(1110,1100,.82,-.57),
-      stop(790,1100,.88,-.57),stop(590,976,.93,-.85),
+      stop(590,976,.08,1),stop(625,992,.13,.9),
+      stop(810,1100,.18,.57),stop(1110,1100,.23,.57),
+      stop(1200,966,.27,.57),stop(1215,765,.31,.62),
+      stop(1180,615,.35,-.78),stop(1140,563,.39,-.9),
+      // Dive near Okinawa, surface in the Sea of Japan, then retrace the route.
+      stop(1130,565,.46,-.9),stop(1135,436,.485,-.65),
+      stop(1225,326,.51,-.63),stop(1225,326,.68,-.63),
+      stop(1135,436,.71,-.65),stop(1140,563,.74,-.8),
+      stop(1210,710,.78,-.62),stop(1200,960,.82,-.57),
+      stop(1110,1100,.85,-.57),stop(790,1100,.90,-.57),stop(590,976,.94,-.85),
       {transform:arc+' scaleX(-1)',offset:.965},
       {transform:home+' scale(-.65,.65)',offset:1}
     ],{duration:swimDuration,easing:'linear',fill:'both'});

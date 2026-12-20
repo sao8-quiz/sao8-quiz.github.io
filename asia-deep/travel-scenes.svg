@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100">
+ <defs>
+  <linearGradient id="felt"><stop stop-color="#ffedc0"/><stop offset=".52" stop-color="#fffdf3"/><stop offset="1" stop-color="#cab49d"/></linearGradient>
+  <linearGradient id="metal"><stop stop-color="#96b6cb"/><stop offset=".54" stop-color="#fff"/><stop offset="1" stop-color="#c4d9eb"/></linearGradient>
+  <radialGradient id="silk" cy="100%" r="102%"><stop stop-color="#fff8bf"/><stop offset=".65" stop-color="#ffa4cd"/><stop offset="1" stop-color="#ed3379"/></radialGradient>
+ </defs>
+ <!-- Mongolian ger -->
+ <g stroke-linejoin="round">
+  <path fill="#7abb55" d="M2 81Q50 65 98 81Q51 95 2 81"/>
+  <path fill="url(#felt)" stroke="#634632" stroke-width="3" d="M9 44L40 25H60L91 44V78Q50 85 9 78Z"/>
+  <path fill="#ff9140" stroke="#8d4218" stroke-width="3" d="M39 26V20H61V26ZM37 81V52H63V81Z"/>
+  <path d="M10 45H90M10 73H36M64 73H90M50 53V80" stroke="#a03523" stroke-width="3"/>
+  <path d="M38 27L25 44M62 27L75 44M8 40H92" stroke="#2663a1" stroke-width="3"/>
+  <path fill="#ffda68" d="M44 58L48 66L44 74L40 66ZM56 58L60 66L56 74L52 66Z"/>
+ </g>
+ <!-- Folding fan -->
+ <g transform="translate(100)">
+  <path d="M50 91L2 35Q3 24 14 24Q18 13 29 15Q37 5 49 10Q61 4 71 14Q84 12 86 23Q97 23 98 35Z" fill="url(#silk)" stroke="#ae1557" stroke-width="3"/>
+  <path d="M7 34Q50 -5 93 34" fill="none" stroke="#fff8ca" stroke-width="5"/>
+  <path d="M6 39L50 90L94 39M21 29L50 90L79 29M37 22L50 90L63 22M50 20V98" stroke="#b55326" stroke-width="2" fill="none"/>
+  <path d="M50 54Q17 38 40 36Q48 14 53 34Q81 33 50 54" fill="#fff" stroke="#dd2477" stroke-width="2"/>
+  <circle cx="50" cy="42" r="5" fill="#f7b320"/>
+  <circle cx="50" cy="89" r="5" fill="#ffdb71" stroke="#993146" stroke-width="2"/>
+ </g>
+ <!-- Baikonur launch -->
+ <g transform="translate(200)" stroke="#143664" stroke-width="3" stroke-linejoin="round">
+  <path d="M38 72L50 99L62 72" fill="#ffad21" stroke="#fa621c"/>
+  <path d="M45 74L50 90L55 74" fill="#fff7a6" stroke="none"/>
+  <path d="M31 76L19 81L23 55L37 42H63L77 55L81 81L69 76" fill="#ef463f"/>
+  <path d="M36 75Q21 24 50 3Q79 24 64 75Z" fill="url(#metal)"/>
+  <path d="M34 24Q39 10 50 3Q61 10 66 24Z" fill="#fa5145"/>
+  <circle cx="50" cy="41" r="10" fill="#47cfff"/>
+  <path d="M45 40L49 36" stroke="#fff" stroke-linecap="round"/>
+  <path d="M35 64H65" stroke="#f04932" stroke-width="6"/>
+ </g>
+</svg>

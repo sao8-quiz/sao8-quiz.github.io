@@ -115,9 +115,9 @@
   box-shadow:-.32em .15em 0 -.08em #19aee7;animation:deepSpray .65s linear infinite
 }
 .deepWhale .whaleSurf::after{left:84%;animation-delay:-.33s;scale:-1 1}
-.deepWhale i{left:62%;top:56%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.2s 7.2s both}
-.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.45s}
-.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.7s}
+.deepWhale i{left:62%;top:56%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1s 7.25s both}
+.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.47s}
+.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.64s}
 @keyframes deepWaterline{
   0%,5%,97%,100%{clip-path:inset(0)}
   9%,93%{clip-path:inset(0 0 33%)}
@@ -135,7 +135,82 @@
 @keyframes deepBubble{0%,100%{opacity:0}25%{opacity:1}100%{transform:translate(90%,-540%)}}
 @keyframes deepPaddle{from{translate:0 -5%;rotate:-4deg}to{translate:0 2%;rotate:3deg}}
 @keyframes deepDive{
-  0%,16%,35%,53%,67%,78%,93%,100%{transform:none}
-  21%,31%,57%,61%,81%,89%{transform:translateY(76%) rotate(24deg)}
-  64%{transform:translateY(-10%) rotate(-10deg)}
+  0%,13%,27%,40%,54%,63%,76%,82%,94%,100%{transform:none}
+  17%,24%,44%,51%,67%,73%,85%,90%{transform:translateY(76%) rotate(24deg)}
+  53%,75%{transform:translateY(-9%) rotate(-10deg)}
 }
+.deepWhale{animation:submerge var(--swim) both}
+@keyframes submerge{
+  0%,44%,51%,67%,73%,100%{opacity:1}
+  46%,50%,68%,72%{opacity:0}
+}
+.deepWhale .whaleSpout{
+  inset:auto auto 82% 22%;width:72%;aspect-ratio:1;background:url('./spout.svg') center/contain no-repeat;
+  transform-origin:50% 100%;animation:deepSpout var(--swim) both
+}
+@keyframes deepSpout{
+  0%,54%,63%,100%{transform:scale(.1,0);opacity:0}
+  56%{transform:scale(.7,1.08);opacity:1}
+  58%{transform:scale(1,.92);opacity:1}
+  60%{transform:scale(1.14,.83);opacity:1}
+}
+
+/* Props are visible only during a country stop. */
+#deepActor[data-scene=steppe]::before,
+#deepActor[data-scene=fan] .figure::after,
+#deepActor[data-scene=launch]::before{
+  content:"";position:absolute;aspect-ratio:1;pointer-events:none;
+  background:url('./travel-scenes.svg') no-repeat 0 0/300% 100%;
+  filter:drop-shadow(0 1px 1px #18244a38)
+}
+#deepActor[data-scene=steppe]::before{left:66%;width:64%;top:40%}
+#deepActor[data-scene=steppe] .sprite{animation:steppeGallop .46s ease-in-out 8}
+@keyframes steppeGallop{0%,100%{transform:none}40%{transform:translateY(-7%) rotate(-4deg)}80%{transform:rotate(3deg)}}
+#deepActor[data-scene=steppe] .figure::after{
+  content:"";position:absolute;left:74%;top:91%;width:14%;height:7%;border-radius:50%;
+  background:#e3ac64;box-shadow:7px -3px 0 #f4cca0,-5px 1px 0 #efbc7b;
+  animation:steppeDust .46s ease-out 8 both
+}
+@keyframes steppeDust{from{transform:scale(.3)}to{transform:translate(240%,-105%) scale(1.5);opacity:0}}
+#deepActor[data-scene=fan] .figure::after{
+  background-position:50% 0;left:-8%;top:10%;width:50%;transform-origin:50% 90%;
+  animation:seoulFan 3.9s both
+}
+@keyframes seoulFan{
+  0%,10%,35%,43%,66%,100%{opacity:0;transform:rotate(-60deg) scaleX(.06)}
+  16%,49%{opacity:1;transform:rotate(-65deg)}
+  30%,60%{opacity:1;transform:rotate(-32deg)}
+}
+#deepActor[data-scene=launch]::before{
+  background-position:100% 0;left:-44%;width:48%;bottom:10%;
+  animation:steppeLaunch 3.5s both
+}
+@keyframes steppeLaunch{
+  0%,20%{transform:none}
+  24%,29%{transform:translateX(-3%)}
+  26%,31%{transform:translateX(3%)}
+  64%{transform:translateY(-146%);opacity:1}
+  90%,100%{transform:translate(30%,-211%) scale(.32) rotate(16deg);opacity:0}
+}
+#deepActor[data-scene=launch]::after{
+  content:"";position:absolute;bottom:8%;left:-26%;background:white;border-radius:50%;
+  width:14%;height:10%;box-shadow:7px 1px 0 #aec6df,-7px 1px 0 #cedae7,0 -5px 0 #edf6ff;
+  animation:launchCloud 1.6s 1s both
+}
+@keyframes launchCloud{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:0;transform:scale(2)}}
+#deepActor[data-scene=tea] .figure::after{
+  content:"";position:absolute;left:27%;top:44%;width:35%;aspect-ratio:100/76;
+  background:url('./ceylon.svg') center/contain no-repeat;transform-origin:20% 55%;
+  animation:ceylonSip 3.9s both
+}
+@keyframes ceylonSip{
+  0%,34%,79%,100%{transform:scale(.2);opacity:0}
+  40%,75%{transform:none;opacity:1}
+  52%,65%{transform:translate(4%,-26%) rotate(-13deg);opacity:1}
+}
+#deepActor[data-scene=tea] .figure::before{
+  content:"";position:absolute;left:49%;top:32%;width:6%;height:10%;
+  border-left:2px solid white;border-radius:50%;z-index:1;filter:drop-shadow(0 0 1px #876349);
+  animation:teaSteam .8s 1.45s 2 both
+}
+@keyframes teaSteam{0%,100%{opacity:0}35%{opacity:1}100%{transform:translate(65%,-120%) rotate(20deg)}}
