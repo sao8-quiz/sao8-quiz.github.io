@@ -8,6 +8,20 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const screen=$('museTitle'),art=$('museTitleArt'),badge=$('musePaidBadge'),series=$('museSeries'),status=$('museTitleStatus'),confirmBox=$('museTitleConfirm'),voice=$('museTitleVoice');
+  const liberty=$('museLiberty');
+  const libertyTaps=[];
+  function resetTaps(){libertyTaps.length=0;}
+  document.addEventListener('click',event=>{
+    if(!paid||screen.hidden||event.target!==liberty){resetTaps();return;}
+    const now=event.timeStamp;
+    while(libertyTaps.length&&now-libertyTaps[0]>2000)libertyTaps.shift();
+    libertyTaps.push(now);
+    if(libertyTaps.length===4){
+      resetTaps();
+      app.relock();
+    }
+  },true);
+  document.addEventListener('visibilitychange',resetTaps);
   const trial=$('museTrialBadge'), unlock=$('museUnlockOpen'), dialog=$('museUnlockDialog');
   const code=$('museUnlockCode'), msg=$('museUnlockMsg');
   unlock.addEventListener('click',()=>{
@@ -78,7 +92,7 @@
     const wrap=mainWrap();if(wrap){wrap.setAttribute('data-muse-title-hidden','');wrap.setAttribute('inert','');}
     document.documentElement.classList.add('muse-title-open');
     screen.hidden=false;series.open=false;confirmBox.hidden=true;badge.hidden=!paid;syncVoice();showStatus('');
-    trial.hidden=paid;unlock.disabled=paid;
+    liberty.hidden=!paid;trial.hidden=paid;unlock.disabled=paid;
     if(paid){
       $('museUnlockStep').textContent='この端末では解除済みです。';
       unlock.querySelector('span').textContent='✓ 解除済み';
@@ -86,6 +100,7 @@
     setPose(cheerfulDefault()?'cheer':'lookback');finishBoot();syncGlints();
   }
   function hide(){
+    resetTaps();
     stopVoice();
     const wrap=mainWrap();if(wrap){wrap.removeAttribute('data-muse-title-hidden');wrap.removeAttribute('inert');}
     document.documentElement.classList.remove('muse-title-open');

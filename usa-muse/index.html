@@ -100,7 +100,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museum .stamped{background:#08796c;border:2px double white;transform:rotate(-4deg)}
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
-</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=seal1">
+</style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=liberty1">
 <style id="official-links-css">
 /* A second title disclosure, using the existing menu colors and bounds. */
 #museTitle .official-link-menu{position:static}
@@ -1432,6 +1432,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 <section id="museTitle" data-loading aria-label="ミューちゃんと行く！全米50州地図クイズ" hidden>
   <div class="muse-splash">
     <img id="museTitleArt" class="muse-splash-art" src="title-lookback.webp?v=20261219-2" alt="ミューちゃんと行く！全米50州地図クイズ 通常衣装・見返り" width="941" height="1670">
+    <button id="museLiberty" type="button" aria-label="自由の女神" hidden></button>
     <button id="musePoseTap" class="muse-pose-tap" type="button" aria-label="タイトルポーズを切り替える"></button>
     <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
@@ -1551,7 +1552,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=seal1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
+<script src="title-ui.js?v=liberty1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
 
 <div class="wrap">
   <div class="header">
@@ -2659,6 +2660,16 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   var UNLOCK_KEY = "sao8_usamuse_unlock", UNLOCK_HASH = "073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2";
   try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
   window.buddy.setCheerPaid(!TRIAL_BUILD);
+  function relockMuse(){
+    if(TRIAL_BUILD)return;
+    try{localStorage.removeItem(UNLOCK_KEY);}
+    catch(e){alert('購入状態を変更できませんでした。ブラウザの設定を確認してください。');return;}
+    const url=new URL(location.href);
+    url.searchParams.delete('mode');
+    url.searchParams.delete('region');
+    if(url.href!==location.href)location.replace(url.href);
+    else location.reload();
+  }
   function tryUnlock(code, msgEl){
     code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
     if(code.length!==6){if(msgEl)msgEl.textContent="6桁の数字を入力してください。";return;}
@@ -5279,7 +5290,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       if(autoTourActive){stopAutoTour();setModeButtons(game.mode);paintAnsweredStates();renderRound();showGeoLabels();}
       window.museTitleController.show();
     });
-    window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
+    window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockMuse,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
