@@ -95,3 +95,5 @@ html.muse-title-open{overflow:hidden}
 
 #museLiberty{position:absolute;z-index:3;left:4%;top:3%;width:15%;height:16%;min-width:44px;min-height:44px;border:0;padding:0;background:transparent;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #museLiberty:focus-visible{outline:2px dashed #ffe49b;border-radius:8px}
+/* Align the gold frame with the title bounds, excluding the extra right margin. */
+#museTitleArt[data-pose="pompoms"]{width:103%;right:auto}
