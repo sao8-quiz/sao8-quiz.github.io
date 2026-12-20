@@ -694,7 +694,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 @media(max-width:480px){.header{gap:3px}.sana-tools{gap:2px}#sanaSwitch{height:22px;font-size:9px;padding:0 4px}#sanaHanger{height:22px;width:22px}.header-controls{gap:3px}.header-controls .icon-btn{width:21px;height:21px;font-size:.66rem}.stats{gap:4px}.title-ver{white-space:normal}}
 @media(max-width:359px){.header{grid-template-columns:1fr auto auto auto;grid-template-areas:"main main main main" "sub stats sana ctrl"}.sana-tools{grid-area:sana}}
 </style>
-<link rel="stylesheet" href="title-ui.css?v=plaque2">
+<link rel="stylesheet" href="title-ui.css?v=kyushu1">
 <link rel="preload" as="image" href="title-normal.webp">
 
 <style id="official-links-css">
@@ -751,7 +751,8 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     <img class="sana-splash-art" id="sanaTitleLookback" src="title-lookback.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img class="sana-splash-art" id="sanaTitleCrouch" src="title-crouch.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
     <img class="sana-splash-art" id="sanaTitlePeace" src="title-peace.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
-    <img class="sana-splash-art" id="sanaTitleSeated" src="title-maid-seated.webp" alt="" aria-hidden="true" width="941" height="1672" hidden>
+    <img class="sana-splash-art" id="sanaTitleSeated" src="title-maid-seated.webp?v=2" alt="" aria-hidden="true" width="941" height="1672" hidden>
+    <button type="button" id="sanaKyushu" aria-label="九州" hidden></button>
     <img id="sanaTitleWink" src="title-wink.webp" alt="" aria-hidden="true">
     <img id="sanaTitleMaidWink" src="title-maid-wink.webp?v=1" alt="" aria-hidden="true" hidden>
     <div class="sana-splash-menu" aria-label="ゲーム開始の選択肢">
@@ -870,7 +871,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=seated1"></script>
+<script src="title-ui.js?v=kyushu1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261219-2"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -3894,6 +3895,16 @@ var TRIVIA_DATA = {
 var UNLOCK_KEY = "sao8_japansana_unlock", UNLOCK_HASH = "e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
   if(savedLook==='maid'&&canWearSanaMaid())sanaLook='maid';
+function relockSana(){
+  if(TRIAL_BUILD)return;
+  try{
+    localStorage.removeItem(UNLOCK_KEY);
+  }catch(e){
+    alert('保存情報を変更できませんでした。ブラウザの設定を確認してください。');
+    return;
+  }
+  location.reload();
+}
 function tryUnlock(code, msgEl){
   code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
   if (!code) {if(msgEl)msgEl.textContent="6桁の数字を入力してください。";return;}
@@ -5908,7 +5919,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
   function sanaConnectTitle(){
     document.getElementById("sanaTitleBack").addEventListener("click",sanaReturnTitle);
-    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,canWearMaid:canWearSanaMaid,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
+    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockSana,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,canWearMaid:canWearSanaMaid,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
   }
   document.addEventListener("DOMContentLoaded",sanaConnectTitle);
 })();

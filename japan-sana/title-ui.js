@@ -9,6 +9,21 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const screen=$('sanaTitle'), start=$('sanaStart'), badge=$('sanaPaidBadge'), voice=$('sanaTitleVoice'), look=$('sanaTitleLookback'), crouch=$('sanaTitleCrouch'), peace=$('sanaTitlePeace'), wink=$('sanaTitleWink'), maid=$('sanaTitleMaid'), maidWink=$('sanaTitleMaidWink'), status=$('sanaTitleStatus'), series=$('sanaSeries');
+  const kyushu=$('sanaKyushu');
+  const kyushuTaps=[];
+  document.addEventListener('click',event=>{
+    if(!paid||screen.hidden||event.target!==kyushu){
+      kyushuTaps.length=0;
+      return;
+    }
+    const now=event.timeStamp;
+    while(kyushuTaps.length&&now-kyushuTaps[0]>2000)kyushuTaps.shift();
+    kyushuTaps.push(now);
+    if(kyushuTaps.length===4){
+      kyushuTaps.length=0;
+      app.relock();
+    }
+  },true);
   const seated=$('sanaTitleSeated');
   const seatedChance=0.04; // Rock's 8% rare draw, split between two poses.
   let poseSeen=false;
@@ -44,6 +59,7 @@
   function update(){
     const showMaid=maidSelected()&&pose==='normal';maid.hidden=!showMaid;maidWink.hidden=!showMaid;
     seated.hidden=!(paid&&pose==='seated');
+    kyushu.hidden=!paid;
     trial.hidden=paid;
     trial.setAttribute('aria-pressed',String(!paid&&pose==='peace'));
     unlock.disabled=paid;
