@@ -773,7 +773,7 @@ var JAPAN_OVERLAY_DATA = null;</script>
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
 var TRIAL_BUILD = true;
-var UNLOCK_KEY = "sao8_asia_deep_unlock", UNLOCK_HASH = "0000000000000000000000000000000000000000000000000000000000000000";
+var UNLOCK_KEY = "sao8_asia_deep_unlock", UNLOCK_HASH = "1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
 document.getElementById('deepTrialBadge').hidden = !TRIAL_BUILD;
 document.getElementById('deepBadge').hidden = TRIAL_BUILD;
@@ -2428,7 +2428,7 @@ const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopen
 
 const content={
 purchase:`<h2>購入方法</h2>
-<p>${purchased?'この端末では購入版を解除済みです。':'現在、販売準備中です。発売後は「アンロック」から6桁のコードを入力してください。'}</p>
+<p>${purchased?'この端末では購入版を解除済みです。':'現在、販売準備中です。コードをお持ちの方は「アンロック」から6桁の数字を入力してください。'}</p>
 <p>購入特典は全モードと限定衣装。金のバッジで衣装を切り替えられます。</p>
 <div class="deep-actions">
   <button id="deepPaidSample" ${purchased?'hidden':''}>購入版の衣装を試す</button>
