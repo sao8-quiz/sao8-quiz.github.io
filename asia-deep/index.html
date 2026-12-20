@@ -468,6 +468,28 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   .deep-menu .major small{font-size:3.2cqw;margin-top:1cqw}
 }
 .deep-menu button:focus-visible,.deep-medal:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.deep-trial-badge{position:absolute;z-index:3;right:0;top:72.5%;width:24%;aspect-ratio:1;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
+.deep-trial-badge:focus-visible{outline:2px solid #ffeca4;outline-offset:2px;border-radius:50%}
+.deep-trial-badge::before,.deep-trial-badge::after{
+ content:"";position:absolute;top:55%;width:27%;height:43%;left:21%;
+ background:linear-gradient(90deg,#ad5b13,#ffe991 6%,#b76216 8%,#ffca52 47%,#d57b19 90%,#fff1a3 93%,#9c520b);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:rotate(29deg);
+}
+.deep-trial-badge::after{left:52%;transform:rotate(-29deg)}
+.deep-trial-seal{position:absolute;top:0;left:6%;width:88%;z-index:1;filter:drop-shadow(0 1px 1px #56000aca)}
+
+.deep-badge-label{position:absolute;z-index:2;top:44%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font:900 3.85cqw/1.15 system-ui,sans-serif;letter-spacing:.015em;color:#ed4248;text-shadow:-.035em -.06em .025em #ff9480,.035em .075em .04em #75000b,.05em .115em .105em #590010}
+.deep-trial-glint{position:absolute;z-index:3;left:25%;top:16%;width:42%;aspect-ratio:1;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,#fff 0%,#fff9db 33%,#ffd26b 78%);
+ clip-path:polygon(50% 0%,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0% 50%,42% 38%)}
+@media(prefers-reduced-motion:no-preference){
+ .deep-trial-glint{animation:deepGlint 4s 1.2s ease-in-out infinite}
+}
+@keyframes deepGlint{
+ 0%,25%,100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-15deg)}
+ 6%,11%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}
+ 16%{opacity:.8;transform:translate(-50%,-50%) scale(.66) rotate(22deg)}
+}
 .deep-medal{position:absolute;top:67%;right:2%;width:15%;aspect-ratio:1;z-index:3;border:3px ridge #e9b93a;border-radius:50%;background:radial-gradient(ellipse at 34% 25%,#fff4ab 0%,#f8c447 32%,#aa6110 80%,#f9d46e 98%);box-shadow:0 0 0 3px #ae7a1f,0 0 0 5px #f0c858,0 4px 8px #0008;color:#714013;text-shadow:0 1px #ffe99c;font:900 clamp(9px,3cqw,18px) system-ui;cursor:pointer}
 .deep-medal:after,.deep-medal:before{content:"";position:absolute;z-index:-1;top:84%;width:34%;height:45%;background:#142f7b;border:2px solid #e3b84d;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
 .deep-medal:before{left:12%;transform:rotate(18deg)}.deep-medal:after{right:12%;transform:rotate(-18deg)}
@@ -510,7 +532,44 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 </style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=2"></script></head>
 <body class="deep-title-open"><div id="deepTitle"><div class="deep-art"><img id="deepTitleArt" alt="ディープちゃんと行く！アジア地図クイズ" src="./title.webp"><div class="deep-menu">
 <button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">最初から<small>記録を残してやり直す</small></button>
-<button data-guide="purchase">購入方法 ▶</button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button><button id="deepBadge" class="deep-medal" hidden aria-label="限定衣装切り替え">購入版</button><section id="deepPanel" hidden aria-label="案内"></section><nav id="deepSeriesPanel" class="deep-pop deep-pop-series" aria-label="他シリーズ" hidden><a class="deep-pop-card" data-game="muse" href="https://sao8-quiz.github.io/usa-muse/" target="_blank" rel="noopener noreferrer" aria-label="ミューちゃんと行く！全米50州地図クイズ"><span class="deep-pop-flag" aria-hidden="true">🇺🇸</span><span class="deep-pop-name"><strong>ミューちゃん</strong><small>全米50州地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-muse.webp"></a><a class="deep-pop-card" data-game="sana" href="https://sao8-quiz.github.io/japan-sana/" target="_blank" rel="noopener noreferrer" aria-label="サナちゃんと行く！47都道府県地図クイズ"><span class="deep-pop-flag" aria-hidden="true">🇯🇵</span><span class="deep-pop-name"><strong>サナちゃん</strong><small>47都道府県地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-sana.webp"></a><a class="deep-pop-card" data-game="rock" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer" aria-label="ロックちゃんと行く！ヨーロッパ地図クイズ"><span class="deep-pop-flag" aria-hidden="true">EU</span><span class="deep-pop-name"><strong>ロックちゃん</strong><small>ヨーロッパ地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-rock.webp"></a></nav><nav id="deepOfficialPanel" class="deep-pop deep-pop-official" aria-label="公式リンク" hidden><a class="deep-pop-card" href="https://www.pixiv.net/users/130608902" target="_blank" rel="noopener noreferrer">pixiv<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://sao8.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://x.com/sao830ih" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer">note<span aria-hidden="true">›</span></a></nav></div></div>
+<button data-guide="purchase">購入方法 ▶</button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button>
+    <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="体験版：正面と見返りを切り替える" aria-pressed="false" hidden>
+      <svg class="deep-trial-seal" aria-hidden="true" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="waxBody">
+            <stop offset=".66" stop-color="#760015"/>
+            <stop offset=".76" stop-color="#950012"/>
+            <stop offset=".89" stop-color="#e51023"/>
+            <stop offset="1" stop-color="#99000e"/>
+          </radialGradient>
+          <linearGradient id="waxRim" x2=".35" y2="1">
+            <stop stop-color="#78000b"/><stop offset=".12" stop-color="#ff6451"/>
+            <stop offset=".43" stop-color="#ac001b"/><stop offset=".84" stop-color="#76000d"/>
+            <stop offset="1" stop-color="#ff6653"/>
+          </linearGradient>
+          <radialGradient id="waxFace" cx=".48" cy=".58" r=".6">
+            <stop stop-color="#d50529"/><stop offset=".74" stop-color="#c2001e"/>
+            <stop offset=".92" stop-color="#94000d"/><stop offset="1" stop-color="#5d0009"/>
+          </radialGradient>
+          <filter id="waxGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.1"/>
+          </filter>
+          <path id="waxShine" d="M8 37 Q10 20 26 14 Q13 22 8 37 M56 7 Q71 3 84 21 Q70 8 56 7 M12 67 Q14 80 27 85 Q10 83 12 67 M82 79 Q92 71 92 61 Q94 76 82 79 M54 92 Q62 92 72 87 Q65 95 54 92"/>
+        </defs>
+        <path fill="url(#waxBody)" stroke="#780019" stroke-width="1.2" d="M5 51 C-2 32 10 11 26 8 C38 6 42 9 55 4 C73 -2 90 14 94 29 C99 43 92 47 96 60 C101 78 91 81 80 85 C71 89 72 100 57 97 C44 94 46 90 30 92 C14 95 5 84 7 70 Q9 62 5 51Z"/>
+        <circle cx="50" cy="50" r="36" fill="url(#waxFace)" stroke="url(#waxRim)" stroke-width="4"/>
+        <circle cx="50" cy="50" r="33.8" fill="none" stroke="#ff9376" stroke-width="1.2"/>
+        <g fill="#ffb092" filter="url(#waxGlow)" stroke="#ff8466" stroke-width="2"><use href="#waxShine"/></g>
+        <use href="#waxShine" fill="#fff1d6"/>
+        <path fill="none" stroke="#ffd5ab" stroke-linecap="round" stroke-width="1.6" d="M20 34 Q25 23 38 18 M79 67 Q75 75 64 81"/>
+        <g fill="#e8353b" style="filter:drop-shadow(-.4px -.55px .25px #ff7966) drop-shadow(.55px .9px .5px #74000d)">
+          <path d="M41 25 L46 29 50 23 54 29 59 25 57 33 43 33Z M43 34H57V35.5H43Z"/>
+          <path d="M50 65L51.5 69 56 69 52.5 72 54 76 50 73.5 46 76 47.5 72 44 69 48.5 69Z"/>
+        </g>
+      </svg>
+      <span class="deep-trial-glint" aria-hidden="true"></span>
+      <span class="deep-badge-label">体験版</span></button>
+    <button id="deepBadge" class="deep-medal" hidden aria-label="限定衣装切り替え">購入版</button><section id="deepPanel" hidden aria-label="案内"></section><nav id="deepSeriesPanel" class="deep-pop deep-pop-series" aria-label="他シリーズ" hidden><a class="deep-pop-card" data-game="muse" href="https://sao8-quiz.github.io/usa-muse/" target="_blank" rel="noopener noreferrer" aria-label="ミューちゃんと行く！全米50州地図クイズ"><span class="deep-pop-flag" aria-hidden="true">🇺🇸</span><span class="deep-pop-name"><strong>ミューちゃん</strong><small>全米50州地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-muse.webp"></a><a class="deep-pop-card" data-game="sana" href="https://sao8-quiz.github.io/japan-sana/" target="_blank" rel="noopener noreferrer" aria-label="サナちゃんと行く！47都道府県地図クイズ"><span class="deep-pop-flag" aria-hidden="true">🇯🇵</span><span class="deep-pop-name"><strong>サナちゃん</strong><small>47都道府県地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-sana.webp"></a><a class="deep-pop-card" data-game="rock" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer" aria-label="ロックちゃんと行く！ヨーロッパ地図クイズ"><span class="deep-pop-flag" aria-hidden="true">EU</span><span class="deep-pop-name"><strong>ロックちゃん</strong><small>ヨーロッパ地図クイズ</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="./series-rock.webp"></a></nav><nav id="deepOfficialPanel" class="deep-pop deep-pop-official" aria-label="公式リンク" hidden><a class="deep-pop-card" href="https://www.pixiv.net/users/130608902" target="_blank" rel="noopener noreferrer">pixiv<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://sao8.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://x.com/sao830ih" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer">note<span aria-hidden="true">›</span></a></nav></div></div>
 <div class="wrap" id="wrap">
   <div class="header">
     <div class="title">
@@ -663,6 +722,8 @@ var JAPAN_OVERLAY_DATA = null;</script>
 var TRIAL_BUILD = true;
 var UNLOCK_KEY = "sao8_asia_deep_unlock", UNLOCK_HASH = "0000000000000000000000000000000000000000000000000000000000000000";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+document.getElementById('deepTrialBadge').hidden = !TRIAL_BUILD;
+document.getElementById('deepBadge').hidden = TRIAL_BUILD;
 function tryUnlock(code, msgEl){
   code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
   if (!code) return;
@@ -2219,11 +2280,12 @@ function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.bo
 $('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>{if(confirm('記録を残してランダムクイズを最初から始めますか？'))start(true)};$('deepBack').onclick=showTitle;
 $('deepVoice').onclick=()=>{voice=!voice;$('deepVoice').setAttribute('aria-pressed',voice);$('deepVoice').textContent=voice?'🔊 ボイスON':'🔇 ボイスOFF';if(voice)speak('こんにちは、ディープです。')};
 $('deepActorToggle').onclick=()=>{visible=!visible;actor.hidden=!visible;$('deepActorToggle').textContent=visible?'🌸 ディープ ON':'🌸 ディープ OFF';$('deepActorToggle').setAttribute('aria-pressed',visible);};
-function samplePaid(){badge.hidden=false;panel.hidden=true}
+const trialBadge=$('deepTrialBadge');
+function samplePaid(){trialBadge.hidden=true;badge.hidden=false;panel.hidden=true}
 const poseTap=$('deepPoseTap');
-function applyWardrobe(){art.src=wardrobeIndex===0&&lookback?lookbackArt:wardrobes[wardrobeIndex];badge.setAttribute('aria-label','衣装切り替え：現在 '+wardrobeNames[wardrobeIndex]);poseTap.hidden=wardrobeIndex!==0;poseTap.setAttribute('aria-pressed',String(wardrobeIndex===0&&lookback));}
+function applyWardrobe(){art.src=wardrobeIndex===0&&lookback?lookbackArt:wardrobes[wardrobeIndex];badge.setAttribute('aria-label','衣装切り替え：現在 '+wardrobeNames[wardrobeIndex]);poseTap.hidden=wardrobeIndex!==0;poseTap.setAttribute('aria-pressed',String(wardrobeIndex===0&&lookback));trialBadge.setAttribute('aria-pressed',String(lookback));}
 badge.onclick=()=>{wardrobeIndex=(wardrobeIndex+1)%wardrobes.length;lookback=false;applyWardrobe();speak(wardrobeNames[wardrobeIndex]+'です。')};
-poseTap.onclick=()=>{if(wardrobeIndex!==0)return;lookback=!lookback;applyWardrobe();};
+trialBadge.onclick=poseTap.onclick=()=>{if(wardrobeIndex!==0)return;lookback=!lookback;applyWardrobe();};
 applyWardrobe();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 const content={
