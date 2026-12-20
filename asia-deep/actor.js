@@ -270,7 +270,7 @@
   function answer(correct,streak){
     if(correct)earn();
     taps=[];
-    if(!active())return;
+    if(!active()||actor.classList.contains('leaving'))return;
     if(!correct){react('cry',2100,{result:true});return}
     if(streak%10===0){react('jump',2300,{big:true,result:true});return}
     if(streak%5===0){
@@ -281,17 +281,28 @@
     react(['jump','wink','point','jump'][(streak%5)-1],1550,{result:true});
   }
   function cryAndLeave(){
-    function returnHome(){
-      rest();
-      trip=actor.animate([{translate:outside,opacity:0},{translate:'0px',opacity:1}],
-        {duration:600,easing:'ease-out'});
-      trip.onfinish=()=>{trip=null};
-    }
-    react('cry',2600,{result:true,finish:returnHome});
+    const delay=950, fade=850, wait=5000+Math.random()*5000;
+    react('cry',delay+fade+wait,{result:true,finish:peek});
     actor.classList.add('leaving');
-    const outside=reduced.matches?'0px':-(actor.getBoundingClientRect().right+actor.offsetWidth*.25)+'px';
+    const edge=actor.closest('.wrap').getBoundingClientRect().left;
+    const box=actor.getBoundingClientRect();
+    const outside=reduced.matches?'0px':(edge-box.right-box.width*.25)+'px';
     trip=actor.animate([{translate:'0px',opacity:1},{translate:outside,opacity:0}],
-      {delay:950,duration:850,easing:'ease-in',fill:'forwards'});
+      {delay,duration:fade,easing:'ease-in',fill:'forwards'});
+
+    function peek(){
+      trip.cancel();
+      pose('think',false);
+      if(reduced.matches){later(1000,rest);return}
+      const lean={translate:(edge-box.left-box.width*.61)+'px',rotate:'26deg',opacity:1};
+      trip=actor.animate([
+        {translate:outside,rotate:'0deg',opacity:0,offset:0},
+        {...lean,offset:.23},
+        {...lean,offset:.68},
+        {translate:'0px',rotate:'0deg',opacity:1,offset:1}
+      ],{duration:2000,easing:'ease-in-out',fill:'forwards'});
+      trip.onfinish=rest;
+    }
   }
   function tap(){
     const now=performance.now();
@@ -385,7 +396,8 @@
       canTravel=!reverse&&!tour&&!silhouette;
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
-      taps=[];rest();
+      taps=[];
+      if(tour||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockSailor,
     clear(){canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
