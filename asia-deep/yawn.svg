@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 375">
+  <defs><g id="eyes">
+    <ellipse rx="12" ry="10" fill="#ffe0c3"/>
+    <path d="M-10 -2 Q0 7 10 -2" stroke="#321e34" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <g id="mouth">
+    <ellipse rx="8" ry="10" fill="#b34f50" stroke="#9c4944"/>
+    <ellipse cy="4" rx="5.5" ry="4" fill="#ff9990"/>
+  </g>
+  </defs><use href="#eyes" x="59" y="94"/><use href="#eyes" x="98" y="89"/>
+  <use href="#mouth" x="81" y="107"/>
+  <use href="#eyes" x="59" y="291"/><use href="#eyes" x="97" y="287"/>
+  <use href="#mouth" x="80" y="306"/>
+</svg>

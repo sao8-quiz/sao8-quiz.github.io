@@ -83,6 +83,7 @@
     timers.add(id);
   }
   function cancel(){
+    stage.querySelector(".deepWhale")?.remove();
     label.textContent="";actor.classList.remove("traveling","leaving");
     timers.forEach(clearTimeout); timers.clear();
     motion?.cancel(); trip?.cancel(); trip=null;
@@ -100,6 +101,7 @@
   }
   function pose(name,hat=southeast,result=false){
     actor.dataset.look=look.key;
+    delete actor.dataset.idle;
     delete actor.dataset.outfit;
     delete actor.dataset.travelFrame;
     delete actor.dataset.result;
@@ -227,7 +229,7 @@
         x=dx;y=dy;
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
-        if(!code){cancel();pose('nap',false);later(11000,rest);return}
+        if(!code){rest();return}
         if(local&&code!=='704'){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
           later(540,()=>actor.dataset.travelFrame='smile');
@@ -241,19 +243,71 @@
   }
   function wake(e){
     if(!active()||gesture||actor.contains(e.target))return;
-    if(actor.classList.contains('traveling')||['think','sleep','kick','nap'].includes(actor.dataset.pose))rest();
+    if(actor.classList.contains('leaving'))return;
+    if(actor.classList.contains('traveling')||actor.dataset.idle||['sleep','kick','nap','yawn'].includes(actor.dataset.pose))rest();
   }
   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
+  function swim(){
+    const map=document.getElementById('worldSvg');
+    if(!canTravel||reduced.matches)return;
+    if(map.classList.contains("zoomed")){pose("kick",false);return}
+    const matrix=map.getScreenCTM();
+    if(!matrix)return;
+    // Indian Ocean, between the Maldives and Sumatra.
+    const sea=new DOMPoint(590,976).matrixTransform(matrix);
+    const base=stage.getBoundingClientRect(), arms=actor.getBoundingClientRect();
+    const whale=document.createElement('div');
+    whale.className='deepWhale';
+    whale.setAttribute('aria-hidden','true');
+    for(let i=0;i<3;i++)whale.append(document.createElement('i'));
+    stage.append(whale);
+    const w=whale.offsetWidth;
+    whale.style.left=(sea.x-base.left-w/2)+'px';
+    whale.style.top=(sea.y-base.top-whale.offsetHeight/2)+'px';
+    const dx=arms.left+arms.width*.45-sea.x,dy=arms.top+arms.height*.54-sea.y;
+    const home='translate('+dx+'px,'+dy+'px)';
+    const arc='translate('+dx*.5+'px,'+(dy*.5-w*.68)+'px)';
+    whale.animate([
+      {transform:home+' scale(.65)',offset:0},
+      {transform:arc+' rotate(-12deg)',offset:.08},
+      {transform:'none',offset:.16},
+      {transform:'translateX(18%)',offset:.75},
+      {transform:'scaleX(-1)',offset:.84},
+      {transform:arc+' scaleX(-1)',offset:.92},
+      {transform:home+' scale(-.65,.65)',offset:1}
+    ],{duration:7000,easing:'linear',fill:'both'});
+    pose('kick',false);
+    later(7000,()=>{
+      whale.remove();
+      pose('sleep',false);
+      actor.dataset.idle='hug';
+      burst('♥',2);
+    });
+  }
   function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
     if(look.key==='auto')pose(homePose);
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
-    later(5500,()=>pose('think'));
-    later(7500,()=>pose('kick',false));
-    later(11100,()=>pose('nap',false));
-    if(canTravel&&!reduced.matches)later(15000,journey);
+    const curious=Math.random()<.5;
+    if(curious)later(4200,()=>{
+      pose('think',false);
+      actor.dataset.idle='curious';
+      animate(['none','rotate(-8deg) scale(1.13)','rotate(-8deg) scale(1.13)','none'],2300);
+    });
+    const hug=curious?6800:5000;
+    const kick=hug+(canTravel&&!reduced.matches?10500:2600);
+    later(hug,()=>{
+      pose('sleep',false);
+      actor.dataset.idle='hug';
+      burst('♥',3);
+    });
+    later(hug+2200,swim);
+    later(kick,()=>pose('kick',false));
+    later(kick+4800,()=>pose('yawn',false));
+    later(kick+6800,()=>pose('nap',false));
+    if(canTravel&&!reduced.matches)later(kick+18800,journey);
   }
   function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
     cancel();pose(name,southeast,result);
@@ -308,6 +362,11 @@
     const now=performance.now();
     taps=taps.filter(t=>now-t<=2000);taps.push(now);
     if(taps.length===4){taps=[];cryAndLeave();return}
+    if(['nap','yawn','sleep'].includes(actor.dataset.pose)&&!actor.dataset.idle){
+      react('shock',1400);
+      burst('!',2);
+      return;
+    }
     const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
     lastTap=pool[Math.floor(Math.random()*pool.length)];
     react(lastTap);

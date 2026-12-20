@@ -55,9 +55,9 @@
 #deepActor[data-outfit=sailor] .sprite{background:url('./actor-sailor.webp') no-repeat 0 0/300% 300%}
 
 /* The two rows contain the ao dai and sailor poses. */
-#deepActor:is([data-pose=kick],[data-pose=nap]){aspect-ratio:384/300;width:min(28%,175px)}
-#deepActor:is([data-pose=kick],[data-pose=nap]) .sprite{background:url('./actor-rest.webp') 0 0/300% 200% no-repeat}
-#deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=nap]) .sprite{background-position-y:100%}
+#deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]){aspect-ratio:384/300;width:min(28%,175px)}
+#deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background:url('./actor-rest.webp') 0 0/300% 200% no-repeat}
+#deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background-position-y:100%}
 #deepActor[data-pose=kick] .sprite{animation:deepFeet .86s steps(1) infinite}
 #deepActor[data-pose=nap] .sprite{background-position-x:100%}
 #deepActor .zzz{display:none;pointer-events:none}
@@ -71,7 +71,7 @@
 @media(prefers-reduced-motion:reduce){#deepActor .sprite,.zzz b{animation:none!important}}
 
 /* Auto-tour presenter: both drawings share the same baseline. */
-#deepActor[data-pose=guide]{width:min(31%,204px);aspect-ratio:37/41;bottom:7%;pointer-events:none}
+#deepActor[data-pose=guide]{left:max(-2%,-12px);width:min(31%,204px);aspect-ratio:37/41;bottom:7%;pointer-events:none}
 #deepActor[data-pose=guide] .sprite{background:url('./actor-guide.webp') left bottom/200% 100% no-repeat;animation:guideTurn 14s step-end infinite}
 /* Use the same 720x410 coordinates and pose offset for both layers. */
 #deepActor[data-pose=guide] .sprite::before{
@@ -94,3 +94,31 @@
 #deepActor.traveling[data-pose=visit][data-travel-frame=action] .sprite{background-image:url('./actor-action.webp')}
 #deepActor.traveling[data-pose=visit][data-travel-frame=smile] .sprite{background-image:url('./actor-win.webp')}
 #deepActor.traveling[data-pose=lotus][data-travel-frame=smile] .sprite{background:url('./actor-lotus-results.webp') no-repeat left bottom/200% 100%}
+
+/* Keep the whale cuddle distinct from sleeping. */
+#deepActor[data-idle=hug] .zzz{display:none}
+#deepActor[data-pose=yawn] .sprite::before{
+  content:'';position:absolute;inset:0;
+  background:url('./yawn.svg') left top/100% 200% no-repeat;
+}
+#deepActor[data-look=sailor][data-pose=yawn] .sprite::before{background-position-y:100%}
+
+
+.deepWhale{position:absolute;pointer-events:none;z-index:2;width:min(14%,86px);aspect-ratio:120/88}
+.deepWhale::before,.deepWhale::after,.deepWhale i{content:"";position:absolute;inset:0}
+.deepWhale::before{inset:73% -10% 0;border:2px solid #69c6ed;border-radius:50%;background:#b6edff77;animation:deepRipples 1.4s ease-out infinite}
+.deepWhale::after{background:url('./plush.svg') center/contain no-repeat;animation:deepDive 7s ease-in-out both}
+.deepWhale i{left:62%;top:72%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1.4s 2.8s both}
+.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:3.1s}
+.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:3.4s}
+@keyframes deepRipples{from{transform:scale(.5);opacity:1}to{transform:scale(1.1);opacity:0}}
+@keyframes deepBubble{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(90%,-540%)}}
+@keyframes deepDive{
+  0%,16%,34%{transform:translateY(0) rotate(0);opacity:1;clip-path:inset(0)}
+  24%,39%{transform:translateY(-17%) rotate(-10deg)}
+  47%,57%{transform:translateY(72%) rotate(32deg);opacity:0;clip-path:inset(0 0 98%)}
+  58%{transform:translateY(70%) rotate(-30deg);opacity:0;clip-path:inset(0 0 98%)}
+  66%{transform:translateY(-26%) rotate(-15deg);opacity:1;clip-path:inset(0)}
+  74%,85%{transform:translateY(0);opacity:1}
+  80%{transform:translateY(-10%)}
+}
