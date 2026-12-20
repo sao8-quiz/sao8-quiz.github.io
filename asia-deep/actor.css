@@ -328,7 +328,7 @@
   background:url('./actor-blink.svg') no-repeat center bottom/132% auto;
 }
 @media(prefers-reduced-motion:no-preference){
-  #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .sprite::before{
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle=bow]) .sprite::before{
     animation:deepBlink 3.7s infinite linear;
   }
 }

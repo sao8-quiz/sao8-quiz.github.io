@@ -178,7 +178,7 @@
   const outfits=new Map(stops.flatMap((codes,index)=>codes.map(code=>[code,index])));
   const label=document.createElement('b');
   label.className='destination';actor.append(label);
-  let presenting=false,canTravel=false,bag=[],previous='',firstTrip=true;
+  let presenting=false,canTravel=false,reverseMap=false,bag=[],previous='',firstTrip=true;
   function nextStop(){
     if(!bag.length){
       bag=Array.from(outfits.keys());
@@ -319,9 +319,9 @@
   }
   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
   const swimDuration=18000;
-  function swim(){
+  function swim(aoDai){
     const map=document.getElementById('worldSvg');
-    if(!canTravel||reduced.matches)return;
+    if(reduced.matches)return;
     if(map.classList.contains("zoomed")){pose("kick",false);return}
     const matrix=map.getScreenCTM();
     if(!matrix)return;
@@ -385,7 +385,10 @@
     animate(['none','scaleY(.93)','none'],480);
     later(410,()=>{sendOff('jump');animate(['none','translateY(-8%) rotate(7deg)','none'],540)});
     later(1010,()=>sendOff('point'));
-    later(2100,()=>pose('kick',false));
+    later(2100,()=>{
+      if(aoDai)sendOff('idle');
+      else pose('kick',false);
+    });
     later(swimDuration,()=>{
       whale.remove();
       pose('sleep',false);
@@ -489,19 +492,21 @@
     const dance=look.key==='sailor'&&!reduced.matches;
     if(dance)later(3200,sailorDance);
     const wait=dance?danceMs+800:0;
+    const aoDai=look.key==='auto';
+    const launch=!reduced.matches&&(canTravel||(reverseMap&&aoDai));
     const curious=Math.random()<.5;
     if(curious)later(wait+4200,()=>{
       pose('think',false);
       actor.dataset.idle='curious';
     });
-    const hug=wait+(curious?6800:5000);
-    const kick=hug+(canTravel&&!reduced.matches?swimDuration+3500:2600);
+    const hug=wait+(aoDai&&launch?(curious?5100:3300):(curious?6800:5000));
+    const kick=hug+(launch?swimDuration+3500:2600);
     later(hug,()=>{
       pose('sleep',false);
       actor.dataset.idle='hug';
       burst('♥',3);
     });
-    later(hug+2200,swim);
+    if(launch)later(hug+2200,()=>swim(aoDai));
     later(kick,()=>pose('kick',false));
     later(kick+4800,()=>pose('yawn',false));
     later(kick+6800,()=>pose('nap',false));
@@ -672,6 +677,7 @@
       actor.setAttribute('aria-label',tour?'解説中のディープちゃんにタッチ':'ディープちゃんにタッチ');
       document.getElementById('deepDress').hidden=tour;
       if(!tour)actor.classList.remove('paused');
+      reverseMap=reverse&&!tour&&!silhouette;
       canTravel=!reverse&&!tour&&!silhouette;
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
@@ -679,7 +685,7 @@
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockSailor,
-    clear(){canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
+    clear(){reverseMap=false;canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
   };
   sync();
 })();
