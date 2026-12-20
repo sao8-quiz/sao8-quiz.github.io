@@ -102,15 +102,22 @@
   try{const saved=localStorage.getItem(poseKey);poseSeen=saved!==null;pose=['lookback','crouch','peace'].includes(saved)?saved:'normal';enabled=localStorage.getItem(voiceKey)==='on';}catch(e){}
   function remember(key,value){try{localStorage.setItem(key,value);}catch(e){}}
   function stopVoice(){if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}audio=null;}}
-  let glintEnd=0;
+  let glintEnd=0,firstGlint=0;
   function sparkleBadge(){
     if(screen.hidden||document.hidden||reducedMotion.matches)return;
     const target=paid?badge:trial;
+    clearTimeout(firstGlint);
+    if(target.classList.contains('is-sparkling')){
+      target.classList.remove('is-sparkling');
+      void target.offsetWidth;
+    }
+    clearTimeout(glintEnd);
     target.classList.add('is-sparkling');
-    glintEnd=setTimeout(()=>target.classList.remove('is-sparkling'),800);
+    glintEnd=setTimeout(()=>target.classList.remove('is-sparkling'),1200);
   }
   function stopWink(){
     clearInterval(winkTimer);
+    clearTimeout(firstGlint);
     clearTimeout(winkEnd);
     clearTimeout(glintEnd);
     for(const el of [trial,badge])el.classList.remove('is-sparkling');
@@ -121,21 +128,17 @@
   function scheduleWink(){
     stopWink();
     if(screen.hidden||document.hidden||reducedMotion.matches)return;
-    // Gold glints between winks. Red wax glints with the wink.
-    let halfway=false;
+    firstGlint=setTimeout(sparkleBadge,1200);
+    let winkNext=false;
     winkTimer=setInterval(function(){
       if(screen.hidden||document.hidden)return;
-      halfway=!halfway;
-      if(halfway){
-        if(paid)sparkleBadge();
-        return;
-      }
-      if(pose==='normal'){
+      sparkleBadge();
+      if(winkNext&&pose==='normal'&&!screen.hasAttribute('data-loading')){
         const frame=maid.hidden?wink:maidWink;
         frame.classList.add('is-winking');
         winkEnd=setTimeout(()=>frame.classList.remove('is-winking'),650);
       }
-      if(!paid)sparkleBadge();
+      winkNext=!winkNext;
     },4000);
   }
   reducedMotion.addEventListener('change',scheduleWink);
@@ -143,6 +146,8 @@
   function showArt(next){
     if(currentArt===next){syncFire();return;}
     currentArt=next;
+    clearTimeout(winkEnd);
+    for(const el of [wink,maidWink])el.classList.remove('is-winking');
     next.fetchPriority='high';
     function reveal(){
       if(currentArt!==next)return;
@@ -174,7 +179,6 @@
     badge.setAttribute('aria-pressed',String(paid&&pose!=="normal"));
     voice.setAttribute('aria-pressed',String(enabled));
     voice.textContent=enabled?'🔊 ボイスON':'🔇 ボイスOFF';
-    scheduleWink();
   }
   // Voice: 効果音ラボ (https://soundeffect-lab.info/sound/voice/line-girl1.html), 音枝優日.
   // Same recorded interaction voice family already used by Rock; never played in the quiz.
@@ -217,15 +221,16 @@
   $('sanaFresh').addEventListener('click',()=>request('fresh'));
   $('sanaFull').addEventListener('click',()=>request('full'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice();stopWink();}else scheduleWink();});
+  window.addEventListener('pageshow',event=>{if(event.persisted)scheduleWink();});
   window.addEventListener('pagehide',()=>{stopVoice();stopWink();});
   window.sanaTitleController={
     ready:function(config){
-      app=config;paid=!!config.paid;if(!paid)pose='normal';resetToMaidDefault();update();
+      app=config;paid=!!config.paid;if(!paid)pose='normal';resetToMaidDefault();update();scheduleWink();
       if(pending){const m=pending;pending=null;status.hidden=true;start.removeAttribute('aria-busy');stopWink();stopVoice();series.open=false;app.launch(m);}
       else if(config.launchOnce){stopWink();stopVoice();app.launch('resume');}
     },
     hide:function(){screen.hidden=true;syncFire();series.open=false;stopWink();stopVoice();},
-    show:function(){screen.hidden=false;series.open=false;resetToMaidDefault();update();},
+    show:function(){screen.hidden=false;series.open=false;resetToMaidDefault();update();scheduleWink();},
     resetSettings:function(){poseSeen=false;enabled=false;pose='normal';stopVoice();remember(voiceKey,'off');remember(poseKey,'normal');}
   };
 })();

@@ -42,7 +42,7 @@
 .sana-paid-badge{position:absolute;z-index:3;right:-.8%;top:72.5%;width:22.5%;aspect-ratio:1;display:block;box-sizing:border-box;border:0;padding:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent url('title-badge.webp') center/contain no-repeat}
 .sana-paid-badge span{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91;font:900 clamp(8px,3.35cqw,22px)/1.15 system-ui,sans-serif}
 .sana-paid-badge.is-sparkling{animation:sanaBadgeShine .55s ease-out}
-@keyframes sanaBadgeShine{50%{filter:brightness(1.45) drop-shadow(0 0 9px #ffe8a2)}}
+@keyframes sanaBadgeShine{50%{filter:brightness(1.08) drop-shadow(0 0 6px #ffe8a2)}}
 .sana-title-voice{position:absolute;z-index:7;left:15%;width:28%;top:79%;height:4.6%;min-height:24px;border:1px solid #e0ba75;border-radius:6px;background:linear-gradient(#813a60,#44182f);color:#fff1ce;font:800 clamp(8px,3.05cqw,16px)/1.2 system-ui;padding:1px 2px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .sana-title-voice[aria-pressed=true]{background:linear-gradient(#a56e2b,#6e2650);border-color:#fff1bc}
 #sanaTitleStatus{position:absolute;z-index:10;left:3.5%;right:45%;bottom:10%;padding:5px;text-align:center;border:1px solid #e0ba75;border-radius:6px;background:#381128ec;font-size:clamp(9px,3cqw,15px);margin:0}
@@ -64,15 +64,15 @@
 .sana-trial-seal{position:absolute;top:0;left:6%;width:88%;z-index:1;filter:drop-shadow(0 1px 1px #56000aca)}
 .sana-trial-badge:focus-visible,.sana-paid-badge:focus-visible{outline:2px solid #ffeca4;outline-offset:2px;border-radius:50%}
 .sana-paid-badge::before,.sana-paid-badge::after,.sana-trial-glint{content:"";position:absolute;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#fff9db 33%,#ffd26b 78%);clip-path:polygon(50% 0%,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0% 50%,42% 38%);transform:translate(-50%,-50%) scale(.15) rotate(0deg);filter:drop-shadow(0 0 4px #fff1a2);}
-.sana-paid-badge::before{left:28%;top:21%;width:29%;aspect-ratio:1}
-.sana-paid-badge::after{left:76%;top:46%;width:18%;aspect-ratio:1}
-.sana-trial-glint{z-index:3;left:27%;top:16%;width:32%;aspect-ratio:1}
+.sana-paid-badge::before{left:25%;top:18%;width:44%;aspect-ratio:1}
+.sana-paid-badge::after{left:79%;top:48%;width:27%;aspect-ratio:1}
+.sana-trial-glint{z-index:3;left:25%;top:16%;width:42%;aspect-ratio:1}
 @media(prefers-reduced-motion:no-preference){
- .sana-paid-badge.is-sparkling::before{animation:sanaMedalGlint .74s ease-in-out both}
- .sana-paid-badge.is-sparkling::after{animation:sanaMedalGlint .57s .12s ease-in-out both}
- .sana-trial-badge.is-sparkling .sana-trial-glint{animation:sanaMedalGlint .72s ease-in-out both}
+ .sana-paid-badge.is-sparkling::before{animation:sanaMedalGlint 1s ease-in-out both}
+ .sana-paid-badge.is-sparkling::after{animation:sanaMedalGlint .82s .28s ease-in-out both}
+ .sana-trial-badge.is-sparkling .sana-trial-glint{animation:sanaMedalGlint 1s ease-in-out both}
 }
-@keyframes sanaMedalGlint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-15deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}65%{opacity:.8;transform:translate(-50%,-50%) scale(.66) rotate(22deg)}}
+@keyframes sanaMedalGlint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-15deg)}23%,45%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}65%{opacity:.8;transform:translate(-50%,-50%) scale(.66) rotate(22deg)}}
 .sana-trial-badge .sana-badge-label{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91,0 -1px 0 #8b4d12;font:900 clamp(9px,3.525cqw,22.5px)/1.15 system-ui,sans-serif;letter-spacing:.015em;}
 .sana-trial-badge .sana-badge-label{z-index:2;top:44%;left:50%;font-size:clamp(9px,3.85cqw,23px);color:#ed4248;text-shadow:-.035em -.06em .025em #ff9480,.035em .075em .04em #75000b,.05em .115em .105em #590010}
 .sana-dialog-actions{display:grid;gap:9px;margin-top:20px;}
