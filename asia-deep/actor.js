@@ -558,6 +558,7 @@
   function tap(){
     const now=performance.now();
     taps=taps.filter(t=>now-t<=2000);taps.push(now);
+    window.deepPlayAvatarTapSound?.(taps.length);
     if(taps.length===4){taps=[];cryAndLeave();return}
     if(['nap','yawn','sleep'].includes(actor.dataset.pose)&&!actor.dataset.idle){
       react('shock',1400);
