@@ -83,7 +83,7 @@
     timers.add(id);
   }
   function cancel(){
-    label.textContent="";actor.classList.remove("traveling");
+    label.textContent="";actor.classList.remove("traveling","leaving");
     timers.forEach(clearTimeout); timers.clear();
     motion?.cancel(); trip?.cancel(); trip=null;
     actor.querySelectorAll('i').forEach(el=>el.remove());
@@ -255,7 +255,7 @@
     later(11100,()=>pose('nap',false));
     if(canTravel&&!reduced.matches)later(15000,journey);
   }
-  function react(name,hold=1500,{big=false,result=false}={}){
+  function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
     cancel();pose(name,southeast,result);
     if(name==='cry')animate(['none','translateX(-4%) rotate(-4deg)','translateX(4%) rotate(4deg)','none'],350,4);
     else if(name==='jump'||name==='shock'){
@@ -265,7 +265,7 @@
       animate(['none','rotate(-9deg)','rotate(5deg)','none'],760);
       if(name==='kiss'||name==='blush')burst('♥',3);
     }
-    later(hold,rest);
+    later(hold,finish);
   }
   function answer(correct,streak){
     if(correct)earn();
@@ -280,10 +280,23 @@
     }
     react(['jump','wink','point','jump'][(streak%5)-1],1550,{result:true});
   }
+  function cryAndLeave(){
+    function returnHome(){
+      rest();
+      trip=actor.animate([{translate:outside,opacity:0},{translate:'0px',opacity:1}],
+        {duration:600,easing:'ease-out'});
+      trip.onfinish=()=>{trip=null};
+    }
+    react('cry',2600,{result:true,finish:returnHome});
+    actor.classList.add('leaving');
+    const outside=reduced.matches?'0px':-(actor.getBoundingClientRect().right+actor.offsetWidth*.25)+'px';
+    trip=actor.animate([{translate:'0px',opacity:1},{translate:outside,opacity:0}],
+      {delay:950,duration:850,easing:'ease-in',fill:'forwards'});
+  }
   function tap(){
     const now=performance.now();
     taps=taps.filter(t=>now-t<=2000);taps.push(now);
-    if(taps.length===4){taps=[];react('cry',2400);return}
+    if(taps.length===4){taps=[];cryAndLeave();return}
     const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
     lastTap=pool[Math.floor(Math.random()*pool.length)];
     react(lastTap);
@@ -345,7 +358,7 @@
     later(g.local?1800:450,()=>walkHome(r.left-g.base.left,r.top-g.base.top));
   };
   actor.onpointercancel=actor.onlostpointercapture=()=>{if(gesture)rest()};
-  actor.onclick=e=>{if(e.detail===0&&active())tap()};
+  actor.onclick=e=>{if(e.detail===0&&active()&&!actor.classList.contains('leaving'))tap()};
   actor.oncontextmenu=e=>e.preventDefault();
   function sync(){
     toggle.setAttribute('aria-pressed',String(!actor.hidden));
@@ -372,7 +385,6 @@
       canTravel=!reverse&&!tour&&!silhouette;
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
-      actor.classList.toggle('compact',reverse);
       taps=[];rest();
     },
     answer,setupCloset,unlockSailor,
