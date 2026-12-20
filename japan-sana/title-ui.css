@@ -8,7 +8,7 @@
 #sanaTitleWink.is-winking{opacity:1}
 #sanaTitleMaidWink{position:absolute;pointer-events:none;left:78.002125%;top:36.004785%;width:6.163656%;height:3.528708%;z-index:2;opacity:0}
 #sanaTitleMaidWink.is-winking{opacity:1}
-.sana-splash-menu{position:absolute;z-index:5;top:32.5%;bottom:28.2%;left:3.5%;right:45%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,.8dvh,8px)}
+.sana-splash-menu{position:absolute;z-index:5;top:32.5%;bottom:28.2%;left:3.5%;right:50%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,.8dvh,8px)}
 .sana-plaque{position:relative;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;border:2px solid #e3b962;border-radius:9px 4px 9px 4px;background:linear-gradient(180deg,#762d52,#3c102d 55%,#571a3b);box-shadow:inset 0 0 0 2px #49132f,inset 0 0 13px #bf8a4f38,0 3px 8px #10021ac0;color:#fff0cd;text-shadow:0 2px 2px #321024;padding:5px 7px;text-align:center;font-family:inherit;line-height:1.12;-webkit-tap-highlight-color:transparent}
 .sana-plaque:before,.sana-plaque:after{content:"◆";position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(6px,1.9cqw,10px);color:#e9bd68;pointer-events:none}
 .sana-plaque:before{left:4px}.sana-plaque:after{right:4px}
@@ -22,7 +22,7 @@
 .sana-series-trigger{position:absolute;z-index:7;top:72.5%;height:6%;left:3.5%;right:45%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.35em;border:1.5px solid #d8b66e;border-radius:8px 4px 8px 4px;background:linear-gradient(180deg,#7b3756,#42152e 70%,#5f2241);color:#ffeab7;text-shadow:0 2px 2px #321024;box-shadow:inset 0 0 0 2px #4a1d36,0 3px 8px #10021aaa;font-family:inherit;font-size:clamp(10px,4.25cqw,25px);font-weight:800;cursor:pointer;touch-action:manipulation;list-style:none;user-select:none}
 .sana-series-trigger::-webkit-details-marker{display:none}.sana-series-caret{font-size:.8em;transition:transform .18s}
 #sanaSeries[open] .sana-series-caret{transform:rotate(90deg)}
-.sana-series-panel{position:absolute;z-index:9;left:56.3%;right:3.5%;top:71.4%;bottom:13.3%;box-sizing:border-box;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);background:linear-gradient(170deg,#4c1838,#2d1028);border:1.5px solid #e1b568;border-radius:9px;box-shadow:0 5px 18px #18071faa;transform-origin:left 35%;animation:sanaSeriesPop .3s cubic-bezier(.22,1.35,.4,1) both}
+.sana-series-panel{position:absolute;z-index:9;left:51.3%;right:3.5%;top:71.4%;bottom:13.3%;box-sizing:border-box;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(3px,1.1cqw,8px);padding:clamp(4px,1.2cqw,10px);background:linear-gradient(170deg,#4c1838,#2d1028);border:1.5px solid #e1b568;border-radius:9px;box-shadow:0 5px 18px #18071faa;transform-origin:left 35%;animation:sanaSeriesPop .3s cubic-bezier(.22,1.35,.4,1) both}
 .sana-series-panel::before{content:"";position:absolute;left:0;top:27%;width:clamp(6px,1.8cqw,12px);height:clamp(6px,1.8cqw,12px);border-left:1.5px solid #e1b568;border-bottom:1.5px solid #e1b568;background:#4c1838;transform:translate(-58%,-50%) rotate(45deg)}
 @keyframes sanaSeriesPop{from{opacity:0;transform:translateX(-4px) scale(.97)}to{opacity:1;transform:none}}
 .sana-series-avatar{display:block;flex:none;width:clamp(17px,7.4cqw,39px);height:clamp(17px,7.4cqw,39px);border:1px solid #e8c98a;border-radius:50%;box-sizing:border-box;object-fit:cover;pointer-events:none}
@@ -44,3 +44,34 @@
 @media(prefers-reduced-motion:reduce){.sana-start,.sana-paid-badge.is-sparkling{animation:none}}
 #sanaTitleBack{flex:1;min-width:0;border-radius:999px;cursor:pointer;touch-action:manipulation;font-family:inherit;font-size:.74rem;line-height:1.2}
 @media(max-width:400px){#sanaTitleBack{font-size:.65rem}}
+
+/* Trial wax seal and purchase dialog */
+.sana-trial-badge{position:absolute;z-index:3;right:0%;top:72.5%;width:24%;aspect-ratio:1;display:block;box-sizing:border-box;}
+.sana-trial-badge{pointer-events:auto;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
+.sana-trial-badge::before,.sana-trial-badge::after{
+ content:"";position:absolute;top:55%;width:27%;height:43%;left:21%;
+ background:linear-gradient(90deg,#ad5b13,#ffe991 6%,#b76216 8%,#ffca52 47%,#d57b19 90%,#fff1a3 93%,#9c520b);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:rotate(29deg);
+}
+.sana-trial-badge::after{left:52%;transform:rotate(-29deg)}
+.sana-trial-seal{position:absolute;top:0;left:6%;width:88%;z-index:1;filter:drop-shadow(0 1px 1px #56000aca)}
+.sana-trial-badge:focus-visible,.sana-paid-badge:focus-visible{outline:2px solid #ffeca4;outline-offset:2px;border-radius:50%}
+.sana-trial-glint{content:"";position:absolute;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#fff9db 33%,#ffd26b 78%);clip-path:polygon(50% 0%,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0% 50%,42% 38%);transform:translate(-50%,-50%) scale(.15) rotate(0deg);filter:drop-shadow(0 0 4px #fff1a2);}
+.sana-trial-glint{z-index:3;left:27%;top:16%;width:32%;aspect-ratio:1}
+@media(prefers-reduced-motion:no-preference){
+ .sana-trial-badge.is-sparkling .sana-trial-glint{animation:sanaMedalGlint .72s ease-in-out both}
+}
+@keyframes sanaMedalGlint{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-15deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}65%{opacity:.8;transform:translate(-50%,-50%) scale(.66) rotate(22deg)}}
+.sana-trial-badge .sana-badge-label{position:absolute;left:49.5%;top:37%;transform:translate(-50%,-50%);white-space:nowrap;color:#4b260b;text-shadow:0 1px 0 #ffdd91,0 -1px 0 #8b4d12;font:900 clamp(9px,3.525cqw,22.5px)/1.15 system-ui,sans-serif;letter-spacing:.015em;}
+.sana-trial-badge .sana-badge-label{z-index:2;top:44%;left:50%;font-size:clamp(9px,3.85cqw,23px);color:#ed4248;text-shadow:-.035em -.06em .025em #ff9480,.035em .075em .04em #75000b,.05em .115em .105em #590010}
+.sana-dialog-actions{display:grid;gap:9px;margin-top:20px;}
+.sana-dialog-actions button{font:700 15px system-ui;min-height:48px;border-radius:11px;border:1px solid #bf95cb;background:#4b3457;color:white;cursor:pointer;}
+#sanaUnlockOpen{margin-top:0;background:linear-gradient(#963e60,#48122f);cursor:pointer;gap:.4em}
+#sanaUnlockOpen:disabled{cursor:default;filter:none}
+#sanaUnlockOpen:disabled svg{display:none}
+#sanaUnlockDialog{background:linear-gradient(#561a36,#2b1022);color:#fff2d4;border:1px solid #e1b568;border-radius:16px;padding:22px;width:min(88vw,350px);box-sizing:border-box;font:15px/1.55 system-ui;text-align:center}
+#sanaUnlockDialog::backdrop{background:#10051ec9}
+#sanaUnlockDialog h2{font-size:21px;color:#ffdc8d;margin:0 0 12px}
+#sanaUnlockCode{display:block;box-sizing:border-box;width:100%;margin:12px auto 0;border:1px solid #ffdc8d;border-radius:8px;text-align:center;font:700 24px/2 system-ui;letter-spacing:.2em;background:#fff9ee;color:#271031}
+#sanaUnlockMsg{color:#ffc4cf;margin:6px 0 0;font-size:14px}
+#sanaUnlockDialog button[type=submit]{background:linear-gradient(#b58437,#62451c);border-color:#ffe39a}
