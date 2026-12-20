@@ -305,3 +305,18 @@
 
 #deepActor[data-idle=dance] .figure:has(canvas) .sprite{visibility:hidden}
 #deepActor .figure canvas{position:absolute;left:-12.5%;bottom:0;width:125%;height:auto;pointer-events:none}
+
+.deepSecret{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:14px}
+#deepActor.inSecret{visibility:hidden}
+#deepCloset nav{display:flex;gap:5px;padding:9px 10px 0}
+#deepCloset nav button{flex:1 0 auto;background:white;color:#144880;border:1px solid #b0cce4;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer}
+#deepCloset nav button[aria-pressed=true]{background:#174b87;color:white}
+#deepCloset [hidden]{display:none}
+#deepBook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;overflow:auto;overscroll-behavior:contain}
+#deepBook h3{grid-column:1/-1;font-size:15px;margin:4px 0;text-align:left;color:#164279}
+#deepBook h3:nth-of-type(2){color:#88521a}
+#deepBook button{padding:6px 2px;border-radius:10px;border:1px solid #b7cfe2;background:white;color:#174578;cursor:pointer;white-space:normal;font-weight:bold;line-height:1.25}
+#deepBook button:disabled{background:#e7eef7;color:#566e8d;opacity:1;cursor:default}
+#deepBook button:nth-last-child(-n+3){border-color:#d8aa56;background:#fff6e2;color:#815222}
+#deepBook span{display:grid;place-items:center;margin:auto;width:min(100%,86px,10vh);aspect-ratio:1;background-size:400% 300%;font-size:29px}
+#deepBook small{font-size:12px}

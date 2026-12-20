@@ -52,6 +52,8 @@
   function atlasPosition(i,columns=4){
     return (i%columns)*100/(columns-1)+'% '+Math.floor(i/columns)*50+'%';
   }
+  let replay=null;
+  const secrets=window.createSecretTrips(stage,actor,closet,e=>{replay=e;closet.close()});
   document.getElementById('deepDress').onclick=()=>{
     cancel();
     document.getElementById('deepWinCount').textContent='累計 '+wins+' 問正解';
@@ -75,14 +77,21 @@
       };
       list.append(btn);
     }
-    closet.showModal();list.scrollTop=0;
+    secrets.tab(false);closet.showModal();list.scrollTop=0;
   };
-  closet.onclose=sync;
+  closet.onclose=()=>{
+    const e=replay;replay=null;
+    if(!e||presenting||!title.hidden){sync();return}
+    cancel();
+    actor.classList.add('traveling');
+    secrets.play(e,sync);
+  };
   function later(ms,fn){
     const id=setTimeout(()=>{timers.delete(id);if(active())fn()},ms);
     timers.add(id);
   }
   function cancel(){
+    secrets.stop();
     stopDance();
     stage.querySelector(".deepWhale")?.remove();
     delete actor.dataset.scene;
@@ -256,8 +265,10 @@
     pose('walk',true);
     const base=actor.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
     let x=0,y=0;
+    const surprise=secrets.pick();
     function leg(remaining){
-      const code=remaining?nextStop():null;
+      const special=remaining===4&&surprise;
+      const code=special?special.code:remaining?nextStop():null;
       let dx=0,dy=0,local=false;
       if(code){
         const country=COUNTRY_DATA[code];
@@ -283,6 +294,10 @@
         actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
         sprite.style.transform='';
         if(!code){rest();return}
+        if(special){
+          secrets.play(special,()=>leg(remaining-1));
+          return;
+        }
         if(local){
           pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
           later(540,()=>actor.dataset.travelFrame='smile');
@@ -296,6 +311,7 @@
     leg(6);
   }
   function wake(e){
+    if(actor.classList.contains('inSecret')){rest();return}
     if(!active()||gesture||actor.contains(e.target))return;
     if(actor.classList.contains('leaving'))return;
     if(actor.classList.contains('traveling')||actor.dataset.idle||['sleep','kick','nap','yawn'].includes(actor.dataset.pose))rest();
