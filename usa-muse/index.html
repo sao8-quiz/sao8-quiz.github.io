@@ -1914,7 +1914,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   </div>
 
   <script src="muse-professor.js?v=3"></script>
-  <script src="muse-adventure.js?v=4"></script>
+  <script src="muse-adventure.js?v=5"></script>
   <script>
 window.buddy=(()=>{
 const book={pet:'なでなで',lift:'足をぷらぷら',land:'着地',worry:'困り顔',yawn:'あくび',clap:'拍手',medal:'金メダル',cake:'誕生日',hug:'ハートのお礼',cheer:'応援の星',best:'虹のお祝い',alaska:'雪のアラスカ',texas:'テキサス',surf:'波乗り',chase:'ワニと追いかけっこ',vegas:'ラスベガス',peak:'ロッキー登頂',lake:'五大湖',swim:'浮き輪',hula:'フラダンス',dive:'ハワイからNY',liberty:'自由の女神',walk:'お散歩',sleep:'お昼寝',relax:'頬杖・足ぱたぱた',cheerIdle:'チア・ポンポン応援',cheerSway:'チア・サイドダンス',cheerJump:'チア・ジャンプ',cheerKick:'チア・キック',cheerDance:'チア・フィナーレ',cheerRun:'チア・ポンポン小走り',cheerSurprise:'チア・びっくり',cheerPout:'チア・しょんぼり',cheerCry:'チア・座り泣きと逃走',point:'指さし',jump:'ジャンプ','jump big':'連続ジャンプ','reward thumb':'グー','reward fist':'ガッツポーズ','reward wink':'ウインク',spin:'一回転',sulk:'プンプンとチラ見','reaction wave':'手を振る','reaction blush':'照れ笑い','reaction moon':'三日月',miss:'惜しい！'};
@@ -2054,7 +2054,7 @@ function museum(){
 
 let tapsAt=[],sulkFrame=0;const el=document.getElementById('muse'),trip=document.getElementById('outing'),pose=document.getElementById('pose'),ripple=document.getElementById('ripple');
 let idle,done,n=0,frame=0,relaxNext=true,cheerLeap=0,cheerRunNext=true;
-let lastStop='',oldStopBag=[],newStopBag=[];
+let lastStop='',oldStopBag=[],newStopBag=[],eventBag=[];
 function pickAdventureStops(pool,count,bag){
  const picked=[],indexes=[];
  while(picked.length<count&&picked.length<pool.length){
@@ -2075,11 +2075,19 @@ function itinerary(){
  [[633,177,'lake',3]],[[589,559,'swim',3,682,574],[682,574,'swim',3,555,574],[555,574,'swim',1,493,556]],
  [[295,560,'hula',12],[295,560,'dive',7,855,215],[855,215,'liberty',4]]
  ];
- // Nine stops per journey as before: six familiar adventures plus three new ones.
- // Rotation bags avoid repeats across trips until the set is exhausted.
+ // Keep nine stops per journey, including three of the new activities.
  if(adventures){
-  const old=pickAdventureStops(stops,6,oldStopBag),fresh=pickAdventureStops(adventures.keys.map(k=>adventures.group(k)),3,newStopBag);
-  oldStopBag=old.bag;newStopBag=fresh.bag;stops=old.picked.concat(fresh.picked);
+  const rare=Math.random()<.15;
+  const old=pickAdventureStops(stops,rare?3:4,oldStopBag);
+  const fresh=pickAdventureStops(adventures.keys.map(adventures.group),2,newStopBag);
+  const visits=pickAdventureStops(adventures.events.map(adventures.group),3,eventBag);
+  oldStopBag=old.bag;newStopBag=fresh.bag;eventBag=visits.bag;
+  if(rare){
+   const unseen=adventures.secrets.filter(k=>!journal.found[k]);
+   const pool=unseen.length?unseen:adventures.secrets;
+   old.picked.push(adventures.group(pool[Math.floor(Math.random()*pool.length)]));
+  }
+  stops=old.picked.concat(fresh.picked,visits.picked);
  }
  for(let i=stops.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[stops[i],stops[j]]=[stops[j],stops[i]]}
  if(stops[0][0][2]===lastStop)stops.push(stops.shift());
