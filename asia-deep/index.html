@@ -2342,8 +2342,9 @@ b.addEventListener('click',function(){
 <script>(function(){
 const $=id=>document.getElementById(id),title=$('deepTitle'),panel=$('deepPanel'),actor=$('deepActor'),art=$('deepTitleArt'),badge=$('deepBadge');
 const original=art.src,sailor="./sailor.webp";const qipao="./qipao.webp",lookbackArt="./lookback.webp";
-const wardrobes=[original,qipao,sailor],wardrobeNames=["アオザイ","チャイナドレス","セーラー服"];let wardrobeIndex=0,lookback=false,voice=false,visible=true;
-for(const src of [qipao,sailor,lookbackArt]){const pre=new Image();pre.src=src;}
+const wardrobes=[original,qipao,sailor],wardrobeNames=["アオザイ","チャイナドレス","セーラー服"];const purchased=panel.dataset.paid==='true';
+let secret=false,wardrobeIndex=0,lookback=false,voice=false,visible=true;
+for(const src of [qipao,sailor,lookbackArt,...(purchased?['./whale.webp']:[])]){const pre=new Image();pre.src=src;}
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const voiceButton=$('deepVoice'), clip=new Audio(), wink=$('deepWink');
 voice=get('deep_title_voice')==='on';
@@ -2356,7 +2357,7 @@ function playVoice(){
   stopVoice();
   if(!voice||title.hidden||document.hidden)return;
   const laugh=trialBadge.hidden&&(lookback||wardrobeIndex===1);
-  clip.src=laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
+  clip.src=secret?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
   clip.play().catch(()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
@@ -2377,19 +2378,30 @@ function samplePaid(){trialBadge.hidden=true;badge.hidden=false;panel.hidden=tru
 const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookback);
-  wink.style.visibility='visible';
+  wink.style.visibility=secret?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
+art.addEventListener('error',()=>{if(secret){secret=false;stopVoice();applyWardrobe()}});
 function applyWardrobe(){
   wink.style.visibility='hidden';
-  art.src=wardrobeIndex===0&&lookback?lookbackArt:wardrobes[wardrobeIndex];
+  art.src=secret?'./whale.webp':lookback?lookbackArt:wardrobes[wardrobeIndex];
   if(art.complete&&art.naturalWidth)alignWink();
-  badge.setAttribute('aria-label','衣装切り替え：現在 '+wardrobeNames[wardrobeIndex]);poseTap.hidden=wardrobeIndex!==0;poseTap.setAttribute('aria-pressed',String(wardrobeIndex===0&&lookback));trialBadge.setAttribute('aria-pressed',String(lookback));}
-badge.onclick=()=>{wardrobeIndex=(wardrobeIndex+1)%wardrobes.length;lookback=false;applyWardrobe();playVoice()};
+  badge.setAttribute('aria-label','衣装切り替え：現在 '+(secret?'クジラとぺたん座り':wardrobeNames[wardrobeIndex]));
+  poseTap.hidden=secret||wardrobeIndex!==0;
+  poseTap.setAttribute('aria-pressed',String(lookback));
+  trialBadge.setAttribute('aria-pressed',String(lookback));
+}
+badge.onclick=()=>{
+  secret=purchased&&!secret&&Math.random()<.04;
+  if(!secret)wardrobeIndex=(wardrobeIndex+1)%wardrobes.length;
+  lookback=false;
+  applyWardrobe();
+  playVoice();
+};
 trialBadge.onclick=poseTap.onclick=()=>{if(wardrobeIndex!==0)return;lookback=!lookback;applyWardrobe();playVoice();};
 applyWardrobe();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
-const purchased=panel.dataset.paid==='true';
+
 const content={
 purchase:`<h2>購入方法</h2>
 <p>${purchased?'この端末では購入版を解除済みです。':'現在、販売準備中です。発売後は「アンロック」から6桁のコードを入力してください。'}</p>
