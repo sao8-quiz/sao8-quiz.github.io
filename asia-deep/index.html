@@ -468,7 +468,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   .deep-menu .major small{font-size:3.2cqw;margin-top:1cqw}
 }
 .deep-menu button:focus-visible,.deep-medal:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.deep-trial-badge{position:absolute;z-index:3;right:0;top:72.5%;width:24%;aspect-ratio:1;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
+.deep-trial-badge{position:absolute;z-index:3;left:3.5%;top:77%;width:24%;aspect-ratio:1;cursor:pointer;touch-action:manipulation;appearance:none;padding:0;border:0;background:transparent;filter:drop-shadow(0 2px 3px #190626b0)}
 .deep-trial-badge:focus-visible{outline:2px solid #ffeca4;outline-offset:2px;border-radius:50%}
 .deep-trial-badge::before,.deep-trial-badge::after{
  content:"";position:absolute;top:55%;width:27%;height:43%;left:21%;
@@ -485,6 +485,13 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  .deep-trial-glint{animation:deepGlint 4s 1.2s ease-in-out infinite}
 }
+#deepWink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#deepWink .back-eye,#deepWink.lookback .front-eye{display:none}
+#deepWink.lookback .back-eye{display:inline}
+@media(prefers-reduced-motion:no-preference){
+ #deepWink{animation:deepWink 4s 1.2s infinite}
+}
+@keyframes deepWink{0%,3%,14%,100%{opacity:0}4%,13%{opacity:1}}
 @keyframes deepGlint{
  0%,25%,100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(-15deg)}
  6%,11%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(10deg)}
@@ -493,8 +500,8 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-medal{position:absolute;top:67%;right:2%;width:15%;aspect-ratio:1;z-index:3;border:3px ridge #e9b93a;border-radius:50%;background:radial-gradient(ellipse at 34% 25%,#fff4ab 0%,#f8c447 32%,#aa6110 80%,#f9d46e 98%);box-shadow:0 0 0 3px #ae7a1f,0 0 0 5px #f0c858,0 4px 8px #0008;color:#714013;text-shadow:0 1px #ffe99c;font:900 clamp(9px,3cqw,18px) system-ui;cursor:pointer}
 .deep-medal:after,.deep-medal:before{content:"";position:absolute;z-index:-1;top:84%;width:34%;height:45%;background:#142f7b;border:2px solid #e3b84d;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
 .deep-medal:before{left:12%;transform:rotate(18deg)}.deep-medal:after{right:12%;transform:rotate(-18deg)}
-.deep-medal{animation:deepShine 6s ease-in-out infinite}
-@keyframes deepShine{0%,76%,100%{filter:none}82%{filter:brightness(1.45)}}
+.deep-medal{animation:deepShine 4s 1.2s ease-in-out infinite}
+@keyframes deepShine{0%,20%,100%{filter:none}9%{filter:brightness(1.45)}}
 #deepPanel{position:absolute;z-index:6;top:7%;left:4%;right:4%;max-height:61%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1.5px solid #dfb970;border-radius:8px;padding:3.2cqw;background:linear-gradient(150deg,#123864,#06163c);color:#fff0cd;box-shadow:0 5px 16px #000a;font:550 clamp(12px,3.4cqw,19px)/1.55 system-ui}
 #deepPanel h2{font-size:1.25em;text-align:center;margin:0 0 .7em}#deepPanel h3{font-size:1.05em;color:#ffda8c;margin:.8em 0 .25em}#deepPanel p{margin:.55em 0}#deepPanel a{color:#ffe3a0}#deepPanel button{font:700 1em system-ui;background:#153f75;color:#fff5db;border:1px solid #e7bd65;border-radius:6px;padding:.55em;margin:.25em 0;cursor:pointer}#deepPanel .deep-close{float:right;padding:.15em .5em;margin:0 0 .4em .4em}
 #deepPanel[data-key="purchase"]{left:51.5%;right:3.5%;top:35.1%;height:39.6%;box-sizing:border-box;padding:2cqw;display:flex;flex-direction:column;font:650 2.65cqw/1.45 system-ui}
@@ -545,7 +552,26 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 @keyframes deepLinkPop{from{opacity:0;transform:scale(.82) translateX(-5px)}to{opacity:1;transform:scale(1) translateX(0)}}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
 </style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=2"></script></head>
-<body class="deep-title-open"><div id="deepTitle"><div class="deep-art"><img id="deepTitleArt" alt="ディープちゃんと行く！アジア地図クイズ" src="./title.webp"><div class="deep-menu">
+<body class="deep-title-open"><div id="deepTitle"><div class="deep-art"><img id="deepTitleArt" alt="ディープちゃんと行く！アジア地図クイズ" src="./title.webp">
+<svg id="deepWink" viewBox="0 0 941 1671" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="lidTone" x2="0" y2="1">
+      <stop stop-color="#ffd7bc"/><stop offset=".44" stop-color="#ffead7"/><stop offset="1" stop-color="#ffd6bf"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(600 620)">
+    <g class="front-eye">
+      <path fill="url(#lidTone)" d="M125 79 Q143 51 169 66 L184 75 Q179 93 166 105 Q144 113 132 103Z"/>
+      <path fill="#32182a" d="M130 93 Q146 72 166 82 Q171 84 178 79 L173 86 L179 85 Q173 93 165 89 Q148 81 130 93"/>
+      <path fill="none" stroke="#ea987f" stroke-width="1.5" d="M139 80 Q150 73 162 77"/>
+    </g>
+    <g class="back-eye">
+      <path fill="url(#lidTone)" d="M91 54 Q105 36 129 52 L142 66 Q135 82 119 87 L98 84Z"/>
+      <path fill="#32182a" d="M95 68 Q108 53 126 65 Q130 68 137 65 L132 70 L136 70 Q130 76 123 71 Q110 60 95 68"/>
+    </g>
+  </g>
+</svg>
+<div class="deep-menu">
 <button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">最初から<small>記録を残してやり直す</small></button>
 <button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false">購入方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button>
     <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="体験版：正面と見返りを切り替える" aria-pressed="false" hidden>
@@ -2319,18 +2345,48 @@ const original=art.src,sailor="./sailor.webp";const qipao="./qipao.webp",lookbac
 const wardrobes=[original,qipao,sailor],wardrobeNames=["アオザイ","チャイナドレス","セーラー服"];let wardrobeIndex=0,lookback=false,voice=false,visible=true;
 for(const src of [qipao,sailor,lookbackArt]){const pre=new Image();pre.src=src;}
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-function speak(t){if(voice&&window.speechSynthesis){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}}}
+const voiceButton=$('deepVoice'), clip=new Audio(), wink=$('deepWink');
+voice=get('deep_title_voice')==='on';
+function syncVoice(){
+  voiceButton.setAttribute('aria-pressed',String(voice));
+  voiceButton.textContent=voice?'🔊 ボイスON':'🔇 ボイスOFF';
+}
+function stopVoice(){clip.pause();}
+function playVoice(){
+  stopVoice();
+  if(!voice||title.hidden||document.hidden)return;
+  const laugh=trialBadge.hidden&&(lookback||wardrobeIndex===1);
+  clip.src=laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
+  clip.play().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+window.addEventListener('pagehide',stopVoice);
+syncVoice();
 function showTitle(){closePop();window.deepPause?.();title.hidden=false;document.body.classList.add('deep-title-open');panel.hidden=true;}
-function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh);speak('アジアの地図を一緒に覚えましょう。')}
+function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh);stopVoice()}
 $('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>{if(confirm('記録を残してランダムクイズを最初から始めますか？'))start(true)};$('deepBack').onclick=showTitle;
-$('deepVoice').onclick=()=>{voice=!voice;$('deepVoice').setAttribute('aria-pressed',voice);$('deepVoice').textContent=voice?'🔊 ボイスON':'🔇 ボイスOFF';if(voice)speak('こんにちは、ディープです。')};
+voiceButton.onclick=()=>{
+  voice=!voice;
+  set('deep_title_voice',voice?'on':'off');
+  syncVoice();
+  if(voice)playVoice();else stopVoice();
+};
 $('deepActorToggle').onclick=()=>{visible=!visible;actor.hidden=!visible;$('deepActorToggle').textContent=visible?'🌸 ディープ ON':'🌸 ディープ OFF';$('deepActorToggle').setAttribute('aria-pressed',visible);};
 const trialBadge=$('deepTrialBadge');
-function samplePaid(){trialBadge.hidden=true;badge.hidden=false;panel.hidden=true}
+function samplePaid(){trialBadge.hidden=true;badge.hidden=false;panel.hidden=true;wink.getAnimations().forEach(a=>a.currentTime=0)}
 const poseTap=$('deepPoseTap');
-function applyWardrobe(){art.src=wardrobeIndex===0&&lookback?lookbackArt:wardrobes[wardrobeIndex];badge.setAttribute('aria-label','衣装切り替え：現在 '+wardrobeNames[wardrobeIndex]);poseTap.hidden=wardrobeIndex!==0;poseTap.setAttribute('aria-pressed',String(wardrobeIndex===0&&lookback));trialBadge.setAttribute('aria-pressed',String(lookback));}
-badge.onclick=()=>{wardrobeIndex=(wardrobeIndex+1)%wardrobes.length;lookback=false;applyWardrobe();speak(wardrobeNames[wardrobeIndex]+'です。')};
-trialBadge.onclick=poseTap.onclick=()=>{if(wardrobeIndex!==0)return;lookback=!lookback;applyWardrobe();};
+function alignWink(){
+  wink.classList.toggle('lookback',lookback);
+  wink.style.visibility='visible';
+}
+art.addEventListener('load',alignWink);
+function applyWardrobe(){
+  wink.style.visibility='hidden';
+  art.src=wardrobeIndex===0&&lookback?lookbackArt:wardrobes[wardrobeIndex];
+  if(art.complete&&art.naturalWidth)alignWink();
+  badge.setAttribute('aria-label','衣装切り替え：現在 '+wardrobeNames[wardrobeIndex]);poseTap.hidden=wardrobeIndex!==0;poseTap.setAttribute('aria-pressed',String(wardrobeIndex===0&&lookback));trialBadge.setAttribute('aria-pressed',String(lookback));}
+badge.onclick=()=>{wardrobeIndex=(wardrobeIndex+1)%wardrobes.length;lookback=false;applyWardrobe();playVoice()};
+trialBadge.onclick=poseTap.onclick=()=>{if(wardrobeIndex!==0)return;lookback=!lookback;applyWardrobe();playVoice();};
 applyWardrobe();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 const purchased=panel.dataset.paid==='true';
