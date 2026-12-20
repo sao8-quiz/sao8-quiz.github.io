@@ -564,6 +564,18 @@
       burst('!',2);
       return;
     }
+    if(look.key==='auto'&&!southeast){
+      if(taps.length===1){
+        cancel();pose('idle',false);actor.dataset.idle='bow';
+        animate(['none','translateY(3%) rotate(5deg) scaleY(.94)','translateY(3%) rotate(5deg) scaleY(.94)','none'],650);
+        burst('♥',3);later(730,rest);
+      }else if(taps.length===2){
+        react('wink',1150);burst('★',3);
+      }else{
+        react('shock',1200);burst('!',2);
+      }
+      return;
+    }
     const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
     lastTap=pool[Math.floor(Math.random()*pool.length)];
     react(lastTap);

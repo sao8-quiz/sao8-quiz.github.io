@@ -320,3 +320,16 @@
 #deepBook button:nth-last-child(-n+3){border-color:#d8aa56;background:#fff6e2;color:#815222}
 #deepBook span{display:grid;place-items:center;margin:auto;width:min(100%,86px,10vh);aspect-ratio:1;background-size:400% 300%;font-size:29px}
 #deepBook small{font-size:12px}
+
+/* Match the 680 × 640 ao dai sprite exactly, including its horizontal crop. */
+#deepActor[data-look=auto][data-pose=idle] .sprite::before{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:url('./actor-blink.svg') no-repeat center bottom/132% auto;
+}
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .sprite::before{
+    animation:deepBlink 3.7s infinite linear;
+  }
+}
+@keyframes deepBlink{0%,48%,54%,100%{opacity:0}49%,52.5%{opacity:1}}
+#deepActor[data-look=auto][data-idle=bow] .sprite::before{opacity:1}
