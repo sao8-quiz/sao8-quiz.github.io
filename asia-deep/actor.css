@@ -364,3 +364,14 @@
   61%,67%{transform:rotate(13deg)}
   64%{transform:rotate(-6deg)}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-breathing] .figure{
+    transform-origin:center bottom;
+    animation:deepBreathe 5.2s ease-in-out infinite;
+  }
+}
+@keyframes deepBreathe{
+  0%,94%,100%{transform:skewX(0deg) scaleY(1)}
+  41%{transform:skewX(-.24deg) scaleY(1.009)}
+}

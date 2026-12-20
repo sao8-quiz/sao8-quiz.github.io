@@ -91,6 +91,7 @@
     timers.add(id);
   }
   function cancel(){
+    delete actor.dataset.breathing;
     secrets.stop();
     stopDance();
     stage.querySelector(".deepWhale")?.remove();
@@ -111,6 +112,7 @@
     sprite.style.backgroundPosition=atlasPosition(index);
   }
   function pose(name,hat=southeast,result=false){
+    delete actor.dataset.breathing;
     actor.dataset.look=presenting?'auto':look.key;
     if(presenting){hat=false;result=false}
     delete actor.dataset.scene;
@@ -513,7 +515,7 @@
     if(look.key==='auto')pose(homePose);
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
-    // Keep the map still while the player is reading the question.
+    actor.dataset.breathing="";
     const quietMs=20000+Math.random()*8000;
     const untilTrip=nextJourneyAt-performance.now();
     later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);
