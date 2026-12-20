@@ -497,7 +497,7 @@
     const fullMap=!reduced.matches&&!document.getElementById('worldSvg').classList.contains('zoomed');
     // Separate 5% ranges keep rare actions rare even after a trip.
     const chance=Math.random();
-    const canSwim=fullMap&&(canTravel||(reverseMap&&look.key==='auto'));
+    const canSwim=fullMap&&canTravel&&(!reverseMap||look.key==='auto');
     if(chance<.05&&canSwim&&lastActivity!==whaleTrip){
       lastActivity=whaleTrip;
       whaleTrip();
@@ -728,7 +728,7 @@
       document.getElementById('deepDress').hidden=tour;
       if(!tour)actor.classList.remove('paused');
       reverseMap=reverse&&!tour&&!silhouette;
-      canTravel=!reverse&&!tour&&!silhouette;
+      canTravel=!tour&&!silhouette;
       southeast=region==='東南アジア';
       homePose=southeast?'lotus':'idle';
       taps=[];
