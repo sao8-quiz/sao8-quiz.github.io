@@ -1,7 +1,7 @@
 // Use each title's existing entitlement check and unlock dialog.
 function showProfileStory(panel, paid, dialog) {
   const template = document.getElementById('profileStoryText');
-  const {more = '続きを読む ▽', less = '折りたたむ △', locked = '続きを読む（購入版限定）'} = template.dataset;
+  const {more = (window.SAO8_LANG==='en'?'Read more ▽':'続きを読む ▽'), less = (window.SAO8_LANG==='en'?'Show less △':'折りたたむ △'), locked = (window.SAO8_LANG==='en'?'Read more (full version only)':'続きを読む（購入版限定）')} = template.dataset;
   const old = panel.querySelector('.profile-story');
   if (old) old.remove();
   const story = document.createElement(paid ? 'details' : 'button');

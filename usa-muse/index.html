@@ -27,6 +27,8 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 <meta name="apple-mobile-web-app-title" content="全米地図クイズ">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ミューちゃんと行く！全米50州地図クイズ</title>
+<link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/usa-muse/">
+<link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/usa-muse/en.html">
 <meta name="description" content="アメリカ合衆国の50州の位置を地図で当てるクイズ。州旗当てモードつき。登録不要、スマホ対応。">
 
 <meta property="og:type" content="website">
@@ -101,6 +103,12 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museum select{font-size:16px;padding:4px}
 #closet .dismissMuse{position:sticky;bottom:0}
 </style><style id="complete-map-fix">.wrap:has(.complete-card.show) .map-card{flex-shrink:0}</style><link rel="stylesheet" href="title-ui.css?v=secrets1">
+<style id="lang-switch-css">
+#museTitle .lang-switch{position:absolute;z-index:8;top:1.4%;right:12%;display:flex;align-items:center;gap:.25em;padding:.28em .7em;border:1px solid #e9c46a;border-radius:999px;background:linear-gradient(#24408f,#0d1f55);color:#fff4d0;font:800 clamp(10px,3cqw,16px)/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #020b2e88;touch-action:manipulation}
+#museTitle .lang-switch:hover,#museTitle .lang-switch:active{filter:brightness(1.2)}
+#mapLangSwitch{position:absolute;top:-10px;left:4px;z-index:5;width:auto;min-width:32px;height:32px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#164576);background:var(--surface);box-sizing:border-box}
+</style>
+
 <style id="official-links-css">
 /* A second title disclosure, using the existing menu colors and bounds. */
 #museTitle .official-link-menu{position:static}
@@ -156,7 +164,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .muse-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "usa-muse", "hostName": "ミューちゃん", "unlockKey": "sao8_usamuse_unlock", "booth": "https://sao8.booth.pm/items/9401255", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_usa-muse_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。州名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"alpha": ["ABC順の学習", "50州をABC順に1つずつ学べます。となりの州もいっしょに覚えられます。"], "kana": ["50音順の学習", "50州を50音順に1つずつ学べます。"], "weak": ["苦手州の復習", "まちがえた州だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "capital": ["州都クイズ", "州都の名前を見て、どの州かを当てます。アメリカのニュースや旅行で役立ちます。"], "reverseBlock": ["逆引き Lv.2", "州名を見て、同じ地域の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、アメリカ地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、50州はもう完璧です。"], "mastery": ["習得マップ", "州ごとの得意・苦手が、地図の色でひと目でわかります。"], "ency": ["豆知識図鑑", "正解した州の豆知識が図鑑にたまっていきます。"], "flag": ["州旗", "購入版なら、50州すべての州旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 州旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、50州すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#museTitle", "artSel": "#museTitle .muse-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [15, 25, 35], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=6"></script>
+<script src="../common/trial-boost.js?v=7"></script>
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <script>
 if ('serviceWorker' in navigator) {
@@ -164,7 +172,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <link rel="stylesheet" href="../common/profile-story.css?v=1">
-<script src="../common/profile-story.js?v=1"></script>
+<script src="../common/profile-story.js?v=2"></script>
 </head>
 <body>
 <template id="profileStoryText">
@@ -1466,7 +1474,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     <img id="museTitleArt" class="muse-splash-art" src="title-lookback.webp?v=20261219-2" alt="ミューちゃんと行く！全米50州地図クイズ 通常衣装・見返り" width="941" height="1670">
     <button id="museLiberty" type="button" aria-label="自由の女神" hidden></button>
     <button id="musePoseTap" class="muse-pose-tap" type="button" aria-label="タイトルポーズを切り替える"></button>
-    <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
+    <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
+<nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
       <button type="button" id="museFresh" class="muse-plaque"><span>最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
@@ -1937,7 +1946,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <text id="giftNote" x="947" y="307" text-anchor="end" font-size="24" font-weight="bold" fill="#164576" stroke="white" paint-order="stroke" stroke-width="5"></text></svg><div class="map-flash" id="mapFlash"></div>
       <div class="flag-question" id="flagQuestion"></div>
-      <button class="sound-toggle zoom-toggle" id="zoomToggle" type="button" aria-label="北東部の州を拡大表示">🔍</button>
+      <a class="sound-toggle map-lang" id="mapLangSwitch" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a> <button class="sound-toggle zoom-toggle" id="zoomToggle" type="button" aria-label="北東部の州を拡大表示">🔍</button>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>対象</span><span><i class="lg-n"></i>隣の州</span></div>
     </div>
     <div class="map-verdict" id="mapVerdict" hidden></div>
@@ -5546,5 +5555,6 @@ b.addEventListener('click',function(){
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 <script id="site-next-js">(function(){var n=document.getElementById("siteNext");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;try{gtag("event","next_quiz",{from:"usa",to:a.getAttribute("href")});}catch(e){}});})();</script>
 <script>if(!window.museTitleController){document.documentElement.classList.remove('muse-title-boot','muse-title-direct');}</script>
+<script id="lang-skip-js">(function(){var a=document.getElementById("mapLangSwitch");if(a)a.addEventListener("click",function(){try{sessionStorage.setItem("museTitleSkipOnce","1");}catch(e){}});})();</script>
 </body>
 </html>

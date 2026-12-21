@@ -80,7 +80,9 @@
     deep: {name:"Deep",area:"Asia, 30 countries",
       gifts:[["Ceylon tea☕","Tea from Sri Lanka","☕","Sri Lankan Ceylon tea"],["Soup dumplings🥟","A Taiwan favorite!","🥟","Taiwanese xiaolongbao"],["Have a mango🥭","Ripe from Thailand!","🥭","a Thai mango"],["Panda plushie🐼","A gift from China!","🐼","a Chinese panda plushie"],["Have some pho🍜","Noodles from Vietnam!","🍜","Vietnamese pho"],["A lotus flower🪷","It bloomed in Vietnam!","🪷","a Vietnamese lotus"]],
       lines:[["It's Deep🐳","Let's travel Asia!"],["Ceylon tea?☕","It's from Sri Lanka"],["Thai street food🍢","Let's go together!"],["Walk the Great Wall!","It's sooo long!"],["Angkor Wat🛕","Let's see the sunrise!"],["Singapore at night✨","The Merlion's there too"],["Can you name all 30?","Race you!"],["Curry in India🍛","The real taste!"],["Vietnamese ao dai👗","Let's match!"],["Let's meet whales🐳","Sea trips are fun!"],["{host}!🐳","Let's go to Asia!"],["{host}, let's snack","at the food stalls"],["Look, {host}!","A whale plushie🐳"]]},
-    sana: {name:"Sana",area:"Japan, 47 prefectures"}
+    sana: {name:"Sana",area:"Japan, 47 prefectures",
+      gifts:[["I made rice balls🍙","Have one!","🍙","Sana's homemade rice ball"],["Kyoto dango🍡","A little souvenir!","🍡","Kyoto dango"],["A carp streamer🎏","Let it swim in the sky!","🎏","a carp streamer"],["Ehime mandarins🍊","So sweet and juicy!","🍊","Ehime mandarins"],["Shizuoka green tea🍵","Let's take a break!","🍵","Shizuoka green tea"]],
+      lines:[["Sana's here🌸","Let's tour Japan next!"],["Dango in Kyoto🍡","Wanna share some?"],["Hokkaido snow festival⛄","Let's go see it!"],["Okinawa's blue sea🐠","Let's swim together!"],["Let's climb Mt. Fuji🗻","Sunrise at the top!"],["Can you name all 47?","Race you!"],["Takoyaki in Osaka🐙","Let's taste-test!"],["Hot spring trip?♨️","Kusatsu, Beppu..."],["From Tokyo Tower🗼","Let's look down on Japan"],["Goldfish scooping🎏","Let's go to a festival!"],["{host}!🌸","Come play in Japan!"],["Hey, {host}","Let's see the cherry blossoms🌸"],["{host}, let's soak","in a hot spring together♨️"]]}
   };
   /* ---------- lock screen ---------- */
   TB.lock = function(key){
