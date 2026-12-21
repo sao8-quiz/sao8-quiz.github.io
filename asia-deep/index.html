@@ -504,7 +504,9 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu .major{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(12px,4.45cqw,32px)}
 .deep-menu .major small{font:650 clamp(8px,2.95cqw,21px)/1.2 system-ui;margin-top:4px}
 .deep-menu #deepAbout{grid-column:1/-1;font-size:min(3.1cqw,22px);white-space:nowrap}
-#deepPanel[data-key="about"]{top:5%;max-height:89%;padding:4cqw;font-size:clamp(13px,3.65cqw,21px);line-height:1.65}
+#deepPanel[data-key="about"]{top:auto;bottom:31%;max-height:66%;padding:3.5cqw;font-size:clamp(13px,3.65cqw,24px);line-height:1.6}
+#deepPanel .deep-bio p{margin:.45em 0 0}
+#deepAbout[aria-expanded="true"] .deep-caret{transform:rotate(-90deg)}
 #deepPanel .deep-intro{display:flex;align-items:center;gap:3cqw;padding-bottom:2.5cqw;border-bottom:1px solid #edc57688}
 #deepPanel .deep-intro img{width:17cqw;height:17cqw;border-radius:50%;border:2px solid #edc576}
 #deepPanel .deep-intro h2{color:#ffde8c;text-align:left;margin:0;line-height:1.3}
@@ -2747,13 +2749,11 @@ about:`<div class="deep-intro">
   <div><h2>ディープちゃん</h2><small>AIエージェント秘書<br>出身地　<strong>アジアの某国</strong></small></div>
 </div>
 <div class="deep-bio">
-  <p>はじめまして。<strong>9人目のAIエージェント秘書</strong>、ディープです。こちらは旅の相棒、<strong>くじらちゃん</strong>です。</p>
-  <p>ふだんは、ふわふわのぬいぐるみ。地図の上にそっとおろすと……</p>
-  <p>ほら、もう海に飛び込んじゃった！　ぷかぷか浮かんだり、すいっと潜ったり。</p>
-  <p>私は超高速計算と論理パズルが得意です。でも、くじらちゃんが次にどこから顔を出すかは、まだ一度も当てられません。</p>
-  <p>私は「マイペースだね」ってよく言われます。大好物の<strong>熱々の小籠包</strong>を見つけると、つい寄り道しちゃうんです。</p>
-  <p>今日はお気に入りの<strong>アオザイ</strong>でお出かけです。あなたも一緒に、アジアを旅しませんか？</p>
-  <p>海で潮がぴゅっと噴き上がったら、私にも教えてくださいね。くじらちゃんの「こっちだよ」の合図なんです。</p>
+  <p>こんにちは。<strong>9人目のAIエージェント秘書</strong>、ディープです。こちらは相棒の<strong>くじらちゃん</strong>。</p>
+  <p>ふだんはふわふわのぬいぐるみ。地図におろすと、ほら、海に飛び込んじゃった！</p>
+  <p>超高速計算と論理パズルは得意でも、次にどこから顔を出すかは当てられません。</p>
+  <p>「マイペースだね」ってよく言われます。大好物の<strong>熱々の小籠包</strong>を見つけると、つい寄り道しちゃうんです。</p>
+  <p>今日はお気に入りの<strong>アオザイ</strong>で、アジアをご案内します。潮がぴゅっと上がったら、くじらちゃんの「こっちだよ」の合図です。</p>
 </div>`,
 help:window.deepGuideHelp,
 install:window.deepGuideInstall
