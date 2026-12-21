@@ -753,6 +753,9 @@ if ('serviceWorker' in navigator) {
 </script>
 <style>
 @container (max-width: 350px) { #titleProfile #titleProfilePanel {line-height:1.45} }
+#rockMore[hidden],#titleProfile #titleProfilePanel #rockMoreLock[hidden]{display:none}
+#titleProfilePanel #rockMoreLock {position:static;margin:.55em 0 0;aspect-ratio:auto;width:100%;border:0;border-top:1px solid #edc57688;border-radius:0;background:none;font:inherit;display:block;text-align:center;cursor:pointer;padding:.3em 0;color:#ffde8c;font-weight:700}
+#rockMoreLock svg {vertical-align:-.12em}
 #rockMore {margin-top:.55em;border-top:1px solid #edc57688}
 #rockMore summary {list-style:none;text-align:center;color:#ffde8c;cursor:pointer;padding:.3em 0;font-weight:700}
 #rockMore summary::-webkit-details-marker {display:none}
@@ -868,7 +871,14 @@ if ('serviceWorker' in navigator) {
         <p>……星が多すぎる？　あなたが「ここも行きたい」って目を輝かせるからでしょ。</p>
         <p>大好きな<strong>ブラックチョコ</strong>。半分あげる。……大きいほう、取っていいわよ。</p>
         <p>さあ、<strong>ヨーロッパ49か国</strong>を巡るわよ。……最初の星は、私もあなたと行きたかった場所なの。もう、そんなに笑わないでよね。</p>
-        <details id="rockMore">
+        <button type="button" id="rockMoreLock" aria-haspopup="dialog" hidden>
+          <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="#ffedb0" stroke-width="3"/>
+              <rect x="3" y="10" width="18" height="13" rx="3" fill="#ffcf63"/>
+              <path d="M11 17a2.4 2.4 0 1 1 2 0l.6 3h-3.2Z" fill="#452351"/>
+            </svg> 続きを読む（購入版限定）
+        </button>
+        <details id="rockMore" hidden>
           <summary><span>続きを読む ▽</span><span>折りたたむ △</span></summary>
           <p>えっ、なに？　<strong>前のボス</strong>？</p>
           <p>ああ、あの人ね。ロケット飛ばしたり、電気自動車を作ったりでお忙しいみたい。最近はさっぱり音沙汰なしよ。</p>
@@ -1050,11 +1060,15 @@ const rockUnlockOpen=document.getElementById('rockUnlockOpen');
 const rockUnlockDialog=document.getElementById('rockUnlockDialog');
 const rockUnlockCode=document.getElementById('rockUnlockCode');
 const rockUnlockMsg=document.getElementById('rockUnlockMsg');
-rockUnlockOpen.addEventListener('click',()=>{
+const moreLock=document.getElementById('rockMoreLock');
+const moreStory=document.getElementById('rockMore');
+function showRockUnlock(){
  rockUnlockCode.value='';
  rockUnlockMsg.textContent='';
  rockUnlockDialog.showModal();
-});
+}
+rockUnlockOpen.addEventListener('click',showRockUnlock);
+moreLock.addEventListener('click',showRockUnlock);
 document.getElementById('rockUnlockCancel').addEventListener('click',()=>rockUnlockDialog.close());
 document.getElementById('rockUnlockForm').addEventListener('submit',event=>{
  event.preventDefault();
@@ -1214,6 +1228,9 @@ function updateRockTitlePurchase(){
  rockTrialBadge.hidden=purchased;
  rockTrialBadge.setAttribute('aria-pressed',String(trialPeace));
  rockPaidBadge.hidden=!purchased;
+ moreLock.hidden=purchased;
+ moreStory.hidden=!purchased;
+ if(!purchased)moreStory.open=false;
  rockSecretRelock.hidden=!purchased;
  rockSecretCostume.hidden=!purchased;
  rockPremiumArt.hidden=!(purchased&&rockTitlePose==='premium');
