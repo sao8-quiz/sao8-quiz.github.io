@@ -3345,11 +3345,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
 
   var BOOTH_URL = "https://sao8.booth.pm/items/9412736";
-  var LOCKED_MODES = [
-    "capitalRandom", "capitalKana", "capitalWeak", "capitalReverse",
-    "kana", "weak", "autoTour",
-    "reverseBlock", "reverseMid", "reverse"
-  ];
+  var LOCKED_MODES = [ "capitalWeak", "capitalReverse", "kana", "weak", "reverseBlock", "reverseMid", "reverse" ];
   function isLockedMode(mode) {
     return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1;
   }
