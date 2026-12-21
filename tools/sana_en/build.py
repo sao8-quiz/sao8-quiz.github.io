@@ -192,7 +192,7 @@ src = must_replace(src, '<meta charset="utf-8">', '<meta charset="utf-8">\n<scri
 
 # 英語は単語が長いので、上部のボタンと見出しだけ少し詰める
 EN_CSS = 'html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important} html[lang="en"] .mode-btn[data-mode^="reverse"]{font-size:.56rem!important;letter-spacing:-.06em!important} html[lang="en"] .header .title{flex:none!important;min-width:max-content} html[lang="en"] .header .title-main{font-size:10px!important;letter-spacing:-.02em} html[lang="en"] .header .stat .lbl{letter-spacing:-.04em}'
-src = must_replace(src, "</head>", "<style id=\"en-fit-css\">" + EN_CSS + EN_CSS_TITLE + "</style>\n</head>")
+src = must_replace(src, "</head>", "<style id=\"en-fit-css\">@media (max-width:520px){" + EN_CSS + "}" + EN_CSS_TITLE + "</style>\n</head>")
 
 # 名物シーンの名前（sana-local-items.js が英語名を使う）
 src = must_replace(src, '<script>window.SAO8_LANG="en";</script>',
