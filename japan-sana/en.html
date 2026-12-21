@@ -669,7 +669,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 
 /* 自動お散歩：地図の下辺だけ、出題の地図レイヤーより前面に表示 */
 #sanaMap.sana-stroll,#sanaMap.sana-wave{pointer-events:none;animation:none;}
-#mapLangSwitch{position:absolute;right:82px;top:4px;z-index:5;display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;box-sizing:border-box;padding:0 7px;font-size:.66rem;font-weight:800;white-space:nowrap;text-decoration:none;color:var(--accent);background:var(--surface)}
+#mapLangSwitch{position:absolute;left:4px;top:30px;z-index:5;display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;box-sizing:border-box;padding:0 6px;font-size:.66rem;font-weight:800;white-space:nowrap;text-decoration:none;color:var(--accent);background:var(--surface)}
 #sanaStrollToggle{position:absolute;right:40px;top:4px;z-index:5;width:auto;min-width:30px;height:30px;padding:0 7px;font-size:.66rem;white-space:nowrap;}
 #sanaStrollToggle[hidden]{display:none;}
 #sanaStrollToggle[aria-pressed="true"]{background:var(--surface-2);color:var(--accent);border-color:var(--accent);}
@@ -988,7 +988,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
       </svg>
       <button class="icon-btn zoom-toggle" id="zoomToggle" type="button" aria-label="Zoom in/out">🔍</button>
       <button class="icon-btn" id="sanaStrollToggle" type="button" aria-pressed="true" aria-label="Turn Sana's walks on/off" title="Auto walk ON/OFF">🚶</button>
-       <a class="icon-btn map-lang" id="mapLangSwitch" href="./?play=1" hreflang="ja" lang="ja" aria-label="日本語版">🌐 JP</a>
+       <a class="icon-btn map-lang" id="mapLangSwitch" href="./?play=1" hreflang="ja" lang="ja" aria-label="日本語版">JP</a>
 <div class="tour-count" id="tourCount" hidden></div>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>Featured</span><span><i class="lg-n"></i>Neighbors</span></div>
       <div class="flag-badge" id="flagBadge"></div>
