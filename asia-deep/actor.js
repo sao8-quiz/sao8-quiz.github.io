@@ -98,7 +98,73 @@
     const id=setTimeout(()=>{timers.delete(id);if(active())fn()},ms);
     timers.add(id);
   }
+  // Hair tips trail the roots. Each band leaves the face, hand and dress fixed.
+  // Source, width relative to the actor, [side, inner edge, top, bottom].
+  const hairArt={
+    idle:['actor.webp',1.32,[-1,.36,.47,.73],[1,.64,.34,.73]],
+    lookback:['actor-lookback.webp',600/656*1.25,[-1,.40,.30,.76]],
+    sailor:['actor-sailor.webp',1,[-1,.34,.44,.61],[1,.67,.31,.61]],
+    lotus:['actor-lotus.webp',1,[1,.60,.35,.72]]
+  };
+  const hairCanvas=document.createElement('canvas');
+  hairCanvas.className='idle-hair';
+  hairCanvas.setAttribute('aria-hidden','true');
+  const hairCtx=hairCanvas.getContext('2d');
+  const hairImages=new Map();
+  let hairTimer;
+  function stopHair(){
+    clearTimeout(hairTimer);
+    hairCanvas.remove();
+    sprite.classList.remove('hair-ready');
+  }
+  function startHair(){
+    stopHair();
+    const key=actor.dataset.outfit==='sailor'?'sailor':actor.dataset.pose;
+    if(!hairCtx||!hairArt[key]||reduced.matches)return;
+    const [file,ratio,...bands]=hairArt[key];
+    let img=hairImages.get(file);
+    if(!img){
+      img=new Image();
+      img.src='./'+file;
+      hairImages.set(file,img);
+    }
+    const w=320,h=400;
+    const base=document.createElement('canvas');
+    base.width=hairCanvas.width=w;
+    base.height=hairCanvas.height=h;
+    const ctx=base.getContext('2d');
+    if(!ctx)return;
+    function draw(){
+      if(!active()||!actor.hasAttribute('data-breathing')||reduced.matches){stopHair();return}
+      if(!img.complete){hairTimer=setTimeout(draw,80);return}
+      if(!img.naturalWidth)return;
+      if(!hairCanvas.parentNode){
+        const cols=key==='sailor'?3:1;
+        const height=w*ratio*img.naturalHeight/img.naturalWidth;
+        ctx.drawImage(img,0,0,img.naturalWidth/cols,img.naturalHeight/cols,(1-ratio)*w/2,h-height,w*ratio,height);
+        sprite.append(hairCanvas);
+        sprite.classList.add('hair-ready');
+      }
+      hairCtx.clearRect(0,0,w,h);
+      hairCtx.drawImage(base,0,0);
+      const t=performance.now()/1000;
+      for(const [side,edge,top,bottom] of bands){
+        const x=Math.round(edge*w),left=side<0?0:x,width=side<0?x:w-x;
+        const first=Math.round(top*h),last=Math.round(bottom*h);
+        hairCtx.clearRect(left,first,width,last-first);
+        for(let y=first;y<last;y++){
+          const u=(y-first)/(last-first);
+          const wind=Math.sin(t*2.3-u*2+side*.35)+.35*Math.sin(t*4.4-u*3);
+          const d=side*wind*Math.sin(Math.PI*u)*u*19;
+          hairCtx.drawImage(base,left,y,width,1,side<0?-d:left,y,width+d,1);
+        }
+      }
+      hairTimer=setTimeout(draw,65);
+    }
+    draw();
+  }
   function cancel(){
+    stopHair();
     delete actor.dataset.breathing;
     secrets.stop();
     stopDance();
@@ -120,6 +186,7 @@
     sprite.style.backgroundPosition=atlasPosition(index);
   }
   function pose(name,hat=southeast,result=false){
+    stopHair();
     delete actor.dataset.breathing;
     actor.dataset.look=presenting?'auto':look.key;
     if(presenting){hat=false;result=false}
@@ -532,12 +599,13 @@
     else pose(look.key==='lotus'?'lotus':'idle',false);
     if(!active())return;
     actor.dataset.breathing="";
+    startHair();
     if(look.key==="auto"&&homePose==="idle"&&!reduced.matches){
       // Queue the next idle action only after the full look-back pose.
       later(15000+Math.random()*1500,()=>{
-        actor.dataset.pose="lookback";
+        actor.dataset.pose="lookback";startHair();
         later(30000,()=>{
-          actor.dataset.pose="idle";
+          actor.dataset.pose="idle";startHair();
           later(Math.max(2000,nextJourneyAt-performance.now()),chooseActivity);
         });
       });
