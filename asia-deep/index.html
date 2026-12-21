@@ -2746,30 +2746,60 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
 })();
 </script>
 <script>
-/* 他シリーズの友達がタイトル画面にときどき遊びに来る（3回に1回くらい・初回は出さない） */
+/* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
   var FRIENDS=[
-    {k:"sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",t:"サナが来たよ🌸",s:"次は日本一周しよ！"},
-    {k:"muse",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",t:"Hi！ミューだよ🇺🇸",s:"アメリカ50州もどう？"},
-    {k:"rock",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",t:"やっほー！ロックだよ",s:"ヨーロッパも行こう！"}
+    {k:"sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",lines:[
+      ["サナが来たよ🌸","次は日本一周しよ！"],["京都でおだんご🍡","いっしょに食べない？"],["北海道は雪まつり⛄","見に行こうよ！"],
+      ["沖縄の青い海🐠","いっしょに泳ご！"],["富士山のぼろう🗻","てっぺんで初日の出！"],["47都道府県、言える？","サナと勝負しよ！"],
+      ["大阪でたこ焼き🐙","食べくらべしよ！"],["温泉めぐりしない？♨️","草津に別府に…"],["東京タワーから🗼","日本地図を見下ろそう"],
+      ["金魚すくい得意だよ🎏","お祭りに行こう！"]]},
+    {k:"muse",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",lines:[
+      ["Hi！ミューだよ🇺🇸","アメリカ50州もどう？"],["カリフォルニアで🏄","サーフィンしない？"],["ニューヨークの夜景🗽","いっしょに見よう！"],
+      ["グランドキャニオン🏜","でっかいよ〜！"],["ハワイでフラダンス🌺","教えてあげる！"],["50州、全部言える？","ミューと勝負しよ！"],
+      ["テキサスでBBQ🤠","お肉焼けてるよ！"],["アラスカでオーロラ✨","見に行かない？"],["フロリダでロケット🚀","打ち上げ見よう！"],
+      ["シカゴのピザ🍕","分厚くておいしいよ"]]},
+    {k:"rock",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",lines:[
+      ["やっほー！ロックだよ","ヨーロッパも行こう！"],["パリでクロワッサン🥐","朝ごはんしよ！"],["スイスのアルプス🏔","ハイキングしない？"],
+      ["ジェラート食べよ🍨","イタリアの本場だよ！"],["ロンドンの時計台🕰","ビッグベン見に行こ！"],["何か国、言える？","ロックと勝負しよ！"],
+      ["ドイツのお城🏰","おとぎ話みたいだよ"],["フラメンコ踊ろう💃","スペインの情熱だよ！"],["オランダの風車🌷","チューリップ畑へ！"],
+      ["ギリシャの青い海🌊","白い街を歩こう！"]]}
   ];
+  var FIRST_DELAY=6000, SHOW_MS=9000, GAP_MS=11000;
   function ga(n,f){ try{ gtag('event',n,{feature:f}); }catch(e){} }
-  var n=0; try{ n=(parseInt(localStorage.getItem("deep_title_visits")||"0",10)||0)+1; localStorage.setItem("deep_title_visits",String(n)); }catch(e){}
+  var art=document.querySelector("#deepTitle .deep-art"), title=document.getElementById("deepTitle"); if(!art||!title) return;
   var force=(location.search.match(/[?&]friend=(\w+)/)||[])[1];
-  if(!force && (n<2 || Math.random()>0.34)) return;
-  var art=document.querySelector("#deepTitle .deep-art"); if(!art) return;
-  var f=FRIENDS.filter(function(x){return x.k===force;})[0] || FRIENDS[Math.floor(Math.random()*FRIENDS.length)];
+  var order=FRIENDS.slice(); var start=Math.floor(Math.random()*order.length);
+  order=order.slice(start).concat(order.slice(0,start));
+  if(force){ var fi=order.map(function(x){return x.k;}).indexOf(force); if(fi>0) order=order.slice(fi).concat(order.slice(0,fi)); }
+  var turn=0, lastLine={}, timer=null, hideTimer=null;
   var box=document.createElement("div"); box.id="deepFriend"; box.setAttribute("role","complementary"); box.setAttribute("aria-label","他シリーズの友達");
-  var a=document.createElement("a"); a.className="fr-bubble"; a.href=f.url+"?utm_source=asia-deep&utm_medium=title_friend"; a.target="_blank"; a.rel="noopener";
-  a.textContent=f.t; var sm=document.createElement("small"); sm.textContent=f.s; a.appendChild(sm);
-  var img=document.createElement("img"); img.src=f.img; img.alt=""; img.width=112; img.height=112;
+  var a=document.createElement("a"); a.className="fr-bubble"; a.target="_blank"; a.rel="noopener";
+  var t1=document.createTextNode(""); var sm=document.createElement("small"); a.appendChild(t1); a.appendChild(sm);
+  var img=document.createElement("img"); img.alt=""; img.width=112; img.height=112;
   var x=document.createElement("button"); x.type="button"; x.className="fr-close"; x.setAttribute("aria-label","閉じる"); x.textContent="×";
   box.appendChild(x); box.appendChild(a); box.appendChild(img); art.appendChild(box);
-  function hide(){ if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
-  a.addEventListener("click",function(){ ga("friend_visit_click",f.k); });
-  img.addEventListener("click",function(){ ga("friend_visit_click",f.k); window.open(a.href,"_blank","noopener"); });
-  x.addEventListener("click",function(e){ e.stopPropagation(); hide(); });
-  setTimeout(function(){ var t=document.getElementById("deepTitle"); if(t && !t.hidden){ box.classList.add("in"); ga("friend_visit_show",f.k); setTimeout(hide,9000); } },2500);
+  var cur=null;
+  function hide(){ clearTimeout(hideTimer); if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
+  function schedule(ms){ clearTimeout(timer); timer=setTimeout(visit, ms); }
+  function visit(){
+    if(title.hidden || document.hidden){ schedule(GAP_MS); return; }
+    var f=order[turn%order.length]; turn++; cur=f;
+    var i; do { i=Math.floor(Math.random()*f.lines.length); } while(f.lines.length>1 && i===lastLine[f.k]);
+    if(turn===1 && !force) i=0;
+    lastLine[f.k]=i;
+    t1.nodeValue=f.lines[i][0]; sm.textContent=f.lines[i][1];
+    img.src=f.img; a.href=f.url+"?utm_source=asia-deep&utm_medium=title_friend";
+    box.classList.remove("out"); void box.offsetWidth; box.classList.add("in");
+    ga("friend_visit_show",f.k);
+    hideTimer=setTimeout(hide, SHOW_MS);
+    schedule(SHOW_MS+GAP_MS);
+  }
+  a.addEventListener("click",function(){ if(cur) ga("friend_visit_click",cur.k); });
+  img.addEventListener("click",function(){ if(cur){ ga("friend_visit_click",cur.k); window.open(a.href,"_blank","noopener"); } });
+  x.addEventListener("click",function(e){ e.stopPropagation(); hide(); schedule(GAP_MS); });
+  new MutationObserver(function(){ if(title.hidden){ hide(); clearTimeout(timer); } else schedule(FIRST_DELAY); }).observe(title,{attributes:true,attributeFilter:["hidden"]});
+  schedule(force?2500:FIRST_DELAY);
 })();
 </script>
 </body></html>
