@@ -61,6 +61,7 @@
   ].join('\n');
   var st = document.createElement('style'); st.id = 'trial-boost-css'; st.textContent = css; document.head.appendChild(st);
 
+  var EN = window.SAO8_LANG === "en";
   /* ---------- lock screen ---------- */
   TB.lock = function(key){
     lastKey = key || "";
@@ -71,10 +72,10 @@
     if (!box.dataset.tbOrig) box.dataset.tbOrig = box.innerHTML;
     var info = (C.lockInfo || {})[key];
     if (!info) { box.innerHTML = box.dataset.tbOrig; return; }
-    var title = info[2] || ("🔒「" + info[0] + "」は購入版の機能です");
+    var title = info[2] || (EN ? "🔒 “" + info[0] + "” is a full-version feature" : "🔒「" + info[0] + "」は購入版の機能です");
     box.innerHTML = '<span class="tb-lock-title"></span><span class="tb-lock-desc"></span>' +
-      '<span class="tb-lock-merit">購入版（300円・買い切り）なら、この機能を含めて全部遊べます。</span>' +
-      '<span class="tb-lock-note">体験版で遊んだ記録は、そのまま引き継がれます。<br>（購入後に届くコードを入れると、このページのまま使えます）</span>';
+      '<span class="tb-lock-merit">' + (EN ? "The full version (¥300, one-time purchase) unlocks this and everything else." : "購入版（300円・買い切り）なら、この機能を含めて全部遊べます。") + '</span>' +
+      '<span class="tb-lock-note">' + (EN ? "Your free-trial progress carries over.<br>(Enter the code you get after purchase right on this page.)" : "体験版で遊んだ記録は、そのまま引き継がれます。<br>（購入後に届くコードを入れると、このページのまま使えます）") + '</span>';
     box.querySelector(".tb-lock-title").textContent = title;
     box.querySelector(".tb-lock-desc").textContent = info[1];
   };
@@ -95,7 +96,7 @@
     document.querySelectorAll(".mode-btn[data-mode]").forEach(function(b){
       var m = b.getAttribute("data-mode"); if (!TB.isSemi(m)) return;
       if (!b.querySelector(".tb-semi-lock")) {
-        var gl = document.createElement("span"); gl.className = "tb-semi-lock"; gl.setAttribute("aria-label", "体験版は1日" + SEMI_LIMIT + "問まで");
+        var gl = document.createElement("span"); gl.className = "tb-semi-lock"; gl.setAttribute("aria-label", (EN ? "Free trial: " + SEMI_LIMIT + " questions a day" : "体験版は1日" + SEMI_LIMIT + "問まで"));
         gl.innerHTML = '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#2e9e5b" stroke-width="2"/><rect x="2" y="7.5" width="12" height="9.5" rx="2" fill="#34b36a"/><circle cx="8" cy="12" r="1.5" fill="#fff"/></svg>';
         b.classList.add("tb-semi-host"); b.appendChild(gl);
       }
@@ -112,12 +113,13 @@
     if (trial() && C.nextKey && (C.semiModes||[]).indexOf(mode) === -1 && mode !== C.nextKey) {
       var n = document.createElement("div"); n.className = "tb-next";
       var p = document.createElement("p");
-      p.textContent = (perfect ? "🎉 全問正解おめでとう！" : "🎉 おつかれさま！") + (C.nextText || "");
-      var b = document.createElement("button"); b.type = "button"; b.className = "tb-btn"; b.textContent = "購入版でできること";
+      p.textContent = (EN ? (perfect ? "🎉 Perfect score! " : "🎉 Nice work! ") : (perfect ? "🎉 全問正解おめでとう！" : "🎉 おつかれさま！")) + (C.nextText || "");
+      var b = document.createElement("button"); b.type = "button"; b.className = "tb-btn"; b.textContent = EN ? "What the full version adds" : "購入版でできること";
       b.addEventListener("click", function(){ if (C.openLock) C.openLock(C.nextKey); lastKey = "complete_" + mode; });
       n.appendChild(p); n.appendChild(b);
       card.insertBefore(n, row);
     }
+    if (!FR().length) return;
     var sr = document.createElement("div"); sr.className = "tb-series";
     sr.innerHTML = '<p></p><div class="tb-series-row"></div>';
     sr.querySelector("p").textContent = C.hostName + "の仲間とも、旅に出てみませんか？";
@@ -138,12 +140,12 @@
     TB.track("trial_ency_preview", "ency");
     var shown = 0;
     list.querySelectorAll("li").forEach(function(li){
-      if (/^(首都|州都|県庁所在地)は/.test(li.textContent)) return;
+      if (/^(首都|州都|県庁所在地)は|^The capital is/.test(li.textContent)) return;
       if (shown < 3) { shown++; return; }
       li.classList.add("tb-blur");
     });
     var banner = document.createElement("div"); banner.className = "tb-ency-banner";
-    banner.innerHTML = '<p>🔒 体験版で読めるのは、見つけた豆知識のうち3件までです。<br>購入版（300円・買い切り）なら、見つけた豆知識をすべて読めます。</p><a class="tb-btn" target="_blank" rel="noopener">購入版を見る</a>';
+    banner.innerHTML = EN ? '<p>🔒 The free trial shows only 3 of the facts you have found.<br>The full version (¥300, one-time purchase) lets you read them all.</p><a class="tb-btn" target="_blank" rel="noopener">Get the full version</a>' : '<p>🔒 体験版で読めるのは、見つけた豆知識のうち3件までです。<br>購入版（300円・買い切り）なら、見つけた豆知識をすべて読めます。</p><a class="tb-btn" target="_blank" rel="noopener">購入版を見る</a>';
     var a = banner.querySelector("a"); a.href = C.booth;
     a.addEventListener("click", function(){ TB.track("trial_buy_click", "ency_preview"); });
     list.insertBefore(banner, list.firstChild);
@@ -159,7 +161,7 @@
     var buy = document.getElementById("purchaseGuideToggle");
     if (buy && trial()) {
       buy.classList.add("tb-buy-gold");
-      buy.innerHTML = '<span>購入版 <span class="purchase-guide-caret" aria-hidden="true">▶</span></span><small>300円</small>';
+      buy.innerHTML = EN ? '<span>Buy now <span class="purchase-guide-caret" aria-hidden="true">▶</span></span><small>¥300</small>' : '<span>購入版 <span class="purchase-guide-caret" aria-hidden="true">▶</span></span><small>300円</small>';
       buy.addEventListener("click", function(){ TB.track("trial_title_buy", "title"); });
     }
     if (!FR().length) return;

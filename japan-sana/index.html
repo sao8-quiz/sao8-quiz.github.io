@@ -9,6 +9,8 @@
 <title>サナちゃんと行く！日本全国47都道府県地図クイズ｜無料体験版</title>
 <meta name="description" content="サナちゃんと一緒に、日本地図で47都道府県を覚えるクイズ。都道府県・県庁所在地・シルエット・県旗・逆引き。スマホ・PCのブラウザですぐ遊べます。">
 <link rel="canonical" href="https://sao8-quiz.github.io/japan-sana/">
+<link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/japan-sana/">
+<link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/japan-sana/en.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 地図クイズ">
 <meta property="og:title" content="サナちゃんと行く！日本全国47都道府県地図クイズ｜無料体験版">
@@ -698,6 +700,11 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <link rel="stylesheet" href="title-ui.css?v=shine2">
 <link rel="preload" as="image" href="title-normal.webp">
 
+<style id="lang-switch-css">
+#sanaTitle .lang-switch{position:absolute;z-index:8;top:1.4%;right:3%;display:flex;align-items:center;gap:.25em;padding:.28em .7em;border:1px solid #e0ba75;border-radius:999px;background:linear-gradient(#813a60,#44182f);color:#fff1ce;font:800 clamp(10px,3cqw,16px)/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #120c2866;touch-action:manipulation}
+#sanaTitle .lang-switch:hover,#sanaTitle .lang-switch:active{filter:brightness(1.22)}
+#sanaTitle .lang-switch:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
+</style>
 <style id="official-links-css">
 /* A second title disclosure, using the existing menu colors and bounds. */
 #sanaTitle .official-link-menu{position:static}
@@ -753,7 +760,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .sana-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "japan-sana", "hostName": "サナちゃん", "unlockKey": "sao8_japansana_unlock", "booth": "https://sao8.booth.pm/items/9412736", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_japan-sana_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。県名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"capitalRandom": ["県庁所在地クイズ", "県庁所在地の名前から、どの都道府県かを当てます。地名と場所がいっしょに覚えられます。"], "capitalKana": ["県庁所在地（50音別）", "県庁所在地を50音のグループごとに出題します。少しずつ確実に覚えられます。"], "capitalWeak": ["苦手な県庁所在地", "まちがえた県庁所在地だけを集めて、くり返し練習できます。"], "capitalReverse": ["県庁所在地の逆引き", "県庁所在地の名前を見て、地図から場所を探します。"], "kana": ["50音順の学習", "47都道府県を50音順に1つずつ学べます。"], "weak": ["苦手県の復習", "まちがえた都道府県だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "autoTour": ["自動解説", "地図をながめているだけで、地方ごとの名所や特徴を順番に解説します。"], "reverseBlock": ["逆引き Lv.2", "県名を見て、同じ地方の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、日本地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、日本地図はもう完璧です。"], "mastery": ["習得マップ", "都道府県ごとの得意・苦手が、地図の色でひと目でわかります。"], "ency": ["豆知識図鑑", "正解した都道府県の豆知識が図鑑にたまっていきます。"], "flag": ["県旗", "購入版なら、47都道府県すべての県旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 県旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、47都道府県すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#sanaTitle", "artSel": "#sanaTitle .sana-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["muse", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [17, 27, 37], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=2"></script>
+<script src="../common/trial-boost.js?v=3"></script>
 </head>
 <body>
 <main id="sanaTitle" data-loading aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ">
@@ -769,7 +776,8 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     <button type="button" id="sanaKyushu" aria-label="九州" hidden></button>
     <img id="sanaTitleWink" src="title-wink.webp" alt="" aria-hidden="true">
     <img id="sanaTitleMaidWink" src="title-maid-wink.webp?v=1" alt="" aria-hidden="true" hidden>
-    <div class="sana-splash-menu" aria-label="ゲーム開始の選択肢">
+    <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
+<div class="sana-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" class="sana-plaque sana-start" id="sanaStart"><span>ゲームスタート</span><small>初回・続きから</small></button>
       <button type="button" class="sana-plaque" id="sanaFresh"><span>最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" class="sana-plaque sana-reset" id="sanaFull"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
