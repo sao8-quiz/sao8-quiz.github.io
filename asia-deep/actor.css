@@ -54,7 +54,7 @@
 #deepLooks [data-look=auto] span{background:url('./actor.webp') center bottom/contain no-repeat}
 #deepLooks [data-look=lotus] span{background:url('./actor-lotus.webp') center bottom/contain no-repeat}
 #deepLooks [data-look=sailor] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-sailor.webp') 0 0/300% 300% no-repeat}
-#deepLooks [data-look=sailor]:disabled span{filter:brightness(0) opacity(.35)}
+#deepLooks [data-look=sailor]:is(:disabled,[data-locked]) span{filter:brightness(0) opacity(.35)}
 #deepActor[data-outfit=sailor] .sprite{background:url('./actor-sailor.webp') no-repeat 0 0/300% 300%}
 
 /* The two rows contain the ao dai and sailor poses. */
@@ -391,4 +391,12 @@
 @keyframes deepLookbackBreath{45%{transform:scaleY(1.003)}}
 @keyframes deepLookbackWink{0%,39%,58%,100%{opacity:0}42%,55%{opacity:1}}
 /* Lock mark on the secret costume while it is still locked. */
-#deepLooks [data-look=sailor]:disabled::after{content:"\1F512";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,32px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
+#deepLooks [data-look=sailor]:is(:disabled,[data-locked])::after{content:"\1F512";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,32px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
+
+/* Tapping the locked secret costume gives a short, blurred peek at it. */
+#deepLooks button[data-locked]{background:#f8fafc;color:#445978;cursor:pointer}
+#deepLooks button[data-locked] small{color:#77532e}
+#deepLooks [data-look=sailor].peek[data-locked] span{animation:deepPeek 1.6s ease-in-out}
+#deepLooks [data-look=sailor].peek[data-locked]::after{animation:deepPeekLock 1.6s ease-in-out}
+@keyframes deepPeek{0%,100%{filter:brightness(0) opacity(.35)}30%,70%{filter:blur(2.5px) brightness(1) opacity(.95)}}
+@keyframes deepPeekLock{0%,100%{opacity:1}30%,70%{opacity:.25}}

@@ -330,6 +330,12 @@ svg.worldmap.zoomed{ overflow:hidden; }
 .overlay-btn.danger{ background:var(--map-wrong); border-color:var(--map-wrong); color:#fff8f1; }
 .mode-btn.trial-locked{ opacity:0.62; }
 .semi-lock{ display:inline-block; margin-right:3px; vertical-align:-0.1em; }
+.trial-next{ margin:8px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(52,179,106,0.10); border:1px solid rgba(52,179,106,0.45); font-size:0.85rem; line-height:1.55; }
+.trial-next p{ margin:0 0 8px; }
+.trial-next-btn{ display:inline-block; padding:7px 16px; border-radius:999px; border:0; background:#c0462f; color:#fff !important; font-weight:700; font-size:0.85rem; text-decoration:none; cursor:pointer; }
+.ency-blur{ filter:blur(4px); user-select:none; pointer-events:none; }
+.ency-trial-banner{ margin:0 0 10px; padding:10px 12px; border-radius:12px; background:rgba(192,70,47,0.08); border:1px solid rgba(192,70,47,0.35); font-size:0.84rem; line-height:1.55; text-align:center; }
+.ency-trial-banner p{ margin:0 0 8px; }
 .mode-btn.trial-locked .semi-lock rect{ fill:#e8b730; }
 .mode-btn.trial-locked .semi-lock path{ stroke:#c4931a; }
 .icon-btn.trial-locked{ opacity:0.55; }
@@ -771,6 +777,10 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
     <div class="title2" id="completeTitle">終了！</div>
     <div class="score-big" id="completeScore">0/0</div>
     <div class="complete-detail" id="completeDetail"></div>
+    <div class="trial-next" id="trialNext" hidden>
+      <p id="trialNextText"></p>
+      <button type="button" class="trial-next-btn" id="trialNextBtn">購入版でできること</button>
+    </div>
     <div class="restart-row">
       <button class="region-nav-btn" id="prevRegionBtn" hidden>← 前の地域</button>
       <button class="restart-btn" id="restartBtn">もう一度</button>
@@ -986,7 +996,11 @@ function semiCount(mode){ try { var v = JSON.parse(localStorage.getItem("deep_se
 function semiBump(mode){ try { localStorage.setItem("deep_semi_"+mode, JSON.stringify({ d: semiToday(), n: semiCount(mode)+1 })); } catch(e){} }
 function isSemiBlocked(mode){ return isSemiMode(mode) && semiCount(mode) >= SEMI_LOCK_LIMIT; }
 function syncSemiButtons(){ if (!els || !els.modeBtns) return; els.modeBtns.forEach(function(b){ var m = b.getAttribute("data-mode"); if (isSemiMode(m)) b.classList.toggle("trial-locked", isSemiBlocked(m)); }); }
+function trackTrial(name, feature){ try{ gtag('event', name, { feature: feature || "unknown" }); }catch(e){} }
+var trialLockKey = "";
 function openTrialLock(key){
+  trialLockKey = key || "";
+  trackTrial("trial_lock_open", trialLockKey);
   var info = TRIAL_LOCK_INFO[key];
   var t = document.getElementById("trialLockTitle"), d = document.getElementById("trialLockDesc");
   if (t) t.textContent = info ? (info[2] || "🔒「" + info[0] + "」は購入版の機能です") : "🔒 この機能は購入版でお楽しみいただけます";
@@ -1187,10 +1201,28 @@ function renderEncyclopedia(){
   });
   els.encySummary.textContent = found + " / " + ALL_CODES.length + "ヶ国・" + totalItems + " / 600件の豆知識を発見";
 }
+var ENCY_PREVIEW_LIMIT = 3;
+function applyEncyPreview(){
+  trackTrial("trial_ency_preview", "ency");
+  var shown = 0;
+  els.encyList.querySelectorAll(".ency-row-body li").forEach(function(li){
+    if (/^首都は「/.test(li.textContent)) return;
+    if (shown < ENCY_PREVIEW_LIMIT) { shown++; return; }
+    li.classList.add("ency-blur");
+  });
+  var first = els.encyList.querySelector(".ency-row.has-content");
+  if (first) first.classList.add("expanded");
+  var banner = document.createElement("div");
+  banner.className = "ency-trial-banner";
+  banner.innerHTML = '<p>🔒 体験版で読めるのは、見つけた豆知識のうち3件までです。<br>購入版（300円・買い切り）なら、見つけた豆知識をすべて読めて、全600件のコンプリートを目指せます。</p><a class="trial-next-btn" target="_blank" rel="noopener">購入版を見る</a>';
+  var a = banner.querySelector("a"); a.href = BOOTH_URL;
+  a.addEventListener("click", function(){ trackTrial("trial_buy_click", "ency_preview"); });
+  els.encyList.insertBefore(banner, els.encyList.firstChild);
+}
 if(els.encyBtn && els.encyOverlay){
   els.encyBtn.addEventListener("click", function(){
-    if (TRIAL_BUILD) { openTrialLock("ency"); return; }
     renderEncyclopedia();
+    if (TRIAL_BUILD) applyEncyPreview();
     els.encyOverlay.classList.add("show");
   });
 }
@@ -2024,6 +2056,16 @@ function showComplete(){
   var showRegionNav = game.mode === "reverse" && reverseRegion !== "all";
   els.prevRegionBtn.hidden = !showRegionNav;
   els.nextRegionBtn.hidden = !showRegionNav;
+  var tn = document.getElementById("trialNext");
+  if (tn) {
+    var nextKey = game.mode === "silhouette" || game.mode === "flag" ? null : "reverseBlock";
+    if (TRIAL_BUILD && nextKey && game.total > 0) {
+      document.getElementById("trialNextText").textContent = game.mode === "reverseEasy"
+        ? "🎉 Lv.1クリア！次は「逆引き Lv.2〜4」へ。ヒントが減っていく上級編は購入版で遊べます。"
+        : ((game.miss||0) === 0 ? "🎉 全問正解おめでとう！" : "🎉 おつかれさま！") + "次のステップは「逆引き Lv.2〜4」。国名を見て地図から探す上級編は購入版で遊べます。";
+      tn.hidden = false;
+    } else tn.hidden = true;
+  }
   els.completeCard.classList.add("show");
   window.deepMotion?.clear();
 }
@@ -2497,8 +2539,9 @@ els.modeBtns.forEach(function(btn){
     startMode(mode, false);
   });
 });
-if (TRIAL_BUILD && els.encyBtn) els.encyBtn.classList.add("trial-locked");
-if (els.trialLockBuy) els.trialLockBuy.href = BOOTH_URL;
+
+(function(){ var b = document.getElementById("trialNextBtn"); if (b) b.addEventListener("click", function(){ openTrialLock(game.mode === "reverseEasy" ? "reverseBlock" : "reverseBlock"); trialLockKey = "complete_" + game.mode; }); })();
+if (els.trialLockBuy) { els.trialLockBuy.href = BOOTH_URL; els.trialLockBuy.addEventListener("click", function(){ trackTrial("trial_buy_click", trialLockKey); }); }
 if (els.trialLockClose) els.trialLockClose.addEventListener("click", function(){ els.trialLockOverlay.classList.remove("show"); });
 if (els.trialLockOverlay) els.trialLockOverlay.addEventListener("click", function(e){ if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show"); });
 

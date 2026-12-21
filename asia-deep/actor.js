@@ -69,8 +69,16 @@
       name.textContent=special&&btn.disabled?'ひみつの衣装':item.name;
       hint.textContent=selected?'✓ 着用中':!btn.disabled?'着る':special?'購入版で全30問クリア':'あと'+(item.min-wins)+'問';
       btn.append(pic,name,hint);
+      if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
       btn.onclick=()=>{
-        if(!available(item))return;
+        if(!available(item)){
+          if(special){
+            btn.classList.remove('peek');void btn.offsetWidth;btn.classList.add('peek');
+            hint.textContent='購入版で全30問クリアすると…';
+            try{gtag('event','trial_secret_peek',{feature:'sailor'})}catch(e){}
+          }
+          return;
+        }
         look=item;saveLook('look',look.key);
         if(actor.hidden){actor.hidden=false;saveLook('actor_visible',true)}
         closet.close();
