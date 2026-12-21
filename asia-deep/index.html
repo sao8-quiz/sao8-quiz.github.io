@@ -2755,9 +2755,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   ];
   function ga(n,f){ try{ gtag('event',n,{feature:f}); }catch(e){} }
   var n=0; try{ n=(parseInt(localStorage.getItem("deep_title_visits")||"0",10)||0)+1; localStorage.setItem("deep_title_visits",String(n)); }catch(e){}
-  if(n<2 || Math.random()>0.34) return;
+  var force=(location.search.match(/[?&]friend=(\w+)/)||[])[1];
+  if(!force && (n<2 || Math.random()>0.34)) return;
   var art=document.querySelector("#deepTitle .deep-art"); if(!art) return;
-  var f=FRIENDS[Math.floor(Math.random()*FRIENDS.length)];
+  var f=FRIENDS.filter(function(x){return x.k===force;})[0] || FRIENDS[Math.floor(Math.random()*FRIENDS.length)];
   var box=document.createElement("div"); box.id="deepFriend"; box.setAttribute("role","complementary"); box.setAttribute("aria-label","他シリーズの友達");
   var a=document.createElement("a"); a.className="fr-bubble"; a.href=f.url+"?utm_source=asia-deep&utm_medium=title_friend"; a.target="_blank"; a.rel="noopener";
   a.textContent=f.t; var sm=document.createElement("small"); sm.textContent=f.s; a.appendChild(sm);
