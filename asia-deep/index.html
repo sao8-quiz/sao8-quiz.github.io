@@ -516,6 +516,9 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepFriend .fr-bubble small{display:block;font-weight:700;font-size:.86em;color:#ffd98a}
 #deepFriend img{flex:none;width:11cqw;height:11cqw;border-radius:50%;border:1.5px solid #edc576;box-shadow:0 1px 4px #0009;cursor:pointer;order:-1;animation:deepFriendBob 1.6s ease-in-out infinite}
 #deepFriend .fr-close{position:absolute;top:-2.4cqw;right:-2.2cqw;width:5.2cqw;height:5.2cqw;min-width:20px;min-height:20px;border-radius:50%;border:1px solid #edc576;background:#0b1d4a;color:#fff;font:700 clamp(10px,3cqw,18px)/1 system-ui;padding:0;cursor:pointer;z-index:1}
+.deep-gift{position:absolute;z-index:4;width:8cqw;height:8cqw;margin:0;padding:0;border:0;background:none;font-size:6.2cqw;line-height:8cqw;text-align:center;cursor:pointer;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.55));transform:rotate(0deg)}
+.deep-gift-tip{position:absolute;z-index:6;left:22%;right:40%;top:94.5%;padding:1cqw 1.6cqw;border:1px solid #edc576;border-radius:6px;background:#0b1d4af2;color:#fff2d2;font:700 clamp(8px,2.4cqw,16px)/1.4 system-ui,sans-serif;text-align:center;animation:deepTipIn .25s ease-out}
+@keyframes deepTipIn{from{opacity:0;transform:translateY(1cqw)}to{opacity:1;transform:none}}
 @keyframes deepFriendZoom{0%{opacity:0;transform:scale(.08)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 @keyframes deepFriendShrink{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.08)}}
 @keyframes deepFriendBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-1.2cqw) rotate(3deg)}}
@@ -2749,19 +2752,19 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
 /* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
   var FRIENDS=[
-    {k:"sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",lines:[
+    {k:"sana",name:"サナちゃん",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",items:[["🍡","京都のおだんご"],["🍙","おにぎり"],["🎏","こいのぼり"],["🍊","愛媛のみかん"],["🍵","静岡のお茶"]],lines:[
       ["サナが来たよ🌸","次は日本一周しよ！"],["京都でおだんご🍡","いっしょに食べない？"],["北海道は雪まつり⛄","見に行こうよ！"],
       ["沖縄の青い海🐠","いっしょに泳ご！"],["富士山のぼろう🗻","てっぺんで初日の出！"],["47都道府県、言える？","サナと勝負しよ！"],
       ["大阪でたこ焼き🐙","食べくらべしよ！"],["温泉めぐりしない？♨️","草津に別府に…"],["東京タワーから🗼","日本地図を見下ろそう"],
       ["金魚すくい得意だよ🎏","お祭りに行こう！"],
       ["ディープちゃーん！🌸","日本に遊びに行こ！"],["ディープちゃん、ねえ","お花見しようよ🌸"],["ディープちゃんも","いっしょに温泉♨️"]]},
-    {k:"muse",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",lines:[
+    {k:"muse",name:"ミューちゃん",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",items:[["🍔","アメリカのハンバーガー"],["🌭","ニューヨークのホットドッグ"],["🍩","ドーナツ"],["🏈","アメフトのボール"],["🌵","アリゾナのサボテン"]],lines:[
       ["Hi！ミューだよ🇺🇸","アメリカ50州もどう？"],["カリフォルニアで🏄","サーフィンしない？"],["ニューヨークの夜景🗽","いっしょに見よう！"],
       ["グランドキャニオン🏜","でっかいよ〜！"],["ハワイでフラダンス🌺","教えてあげる！"],["50州、全部言える？","ミューと勝負しよ！"],
       ["テキサスでBBQ🤠","お肉焼けてるよ！"],["アラスカでオーロラ✨","見に行かない？"],["フロリダでロケット🚀","打ち上げ見よう！"],
       ["シカゴのピザ🍕","分厚くておいしいよ"],
       ["ディープちゃん、Hi！","アメリカ行こうよ🇺🇸"],["ディープちゃんと","ハワイでくじら見たい🐳"],["ディープちゃん、ほら","自由の女神だよ🗽"]]},
-    {k:"rock",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",lines:[
+    {k:"rock",name:"ロックちゃん",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",items:[["🥨","ドイツのプレッツェル"],["🥐","フランスのクロワッサン"],["🧀","スイスのチーズ"],["🌷","オランダのチューリップ"],["⚽","サッカーボール"]],lines:[
       ["やっほー！ロックだよ","ヨーロッパも行こう！"],["パリでクロワッサン🥐","朝ごはんしよ！"],["スイスのアルプス🏔","ハイキングしない？"],
       ["ジェラート食べよ🍨","イタリアの本場だよ！"],["ロンドンの時計台🕰","ビッグベン見に行こ！"],["何か国、言える？","ロックと勝負しよ！"],
       ["ドイツのお城🏰","おとぎ話みたいだよ"],["フラメンコ踊ろう💃","スペインの情熱だよ！"],["オランダの風車🌷","チューリップ畑へ！"],
@@ -2797,6 +2800,35 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     ga("friend_visit_show",f.k);
     hideTimer=setTimeout(hide, SHOW_MS);
     schedule(SHOW_MS+GAP_MS);
+    setTimeout(function(){ toss(f); }, 1600);
+  }
+  var gifts=[], SLOTS=[31,41,51];
+  function toss(f){
+    if(gifts.length>=3 || title.hidden || !box.classList.contains("in")) return;
+    var have=gifts.map(function(g){return g.e;});
+    var pool=f.items.filter(function(it){ return have.indexOf(it[0])===-1; }); if(!pool.length) return;
+    var it=pool[Math.floor(Math.random()*pool.length)];
+    var used=gifts.map(function(g){return g.slot;}); var slot=SLOTS.filter(function(x){return used.indexOf(x)===-1;})[0];
+    var el=document.createElement("button"); el.type="button"; el.className="deep-gift"; el.textContent=it[0];
+    el.setAttribute("aria-label", f.name+"のおみやげ："+it[1]);
+    art.appendChild(el);
+    var dir=Math.random()<0.5?-1:1, roll=dir*(3+Math.random()*3);
+    var frames=[
+      {left:"30%",top:"79%",transform:"scale(.4) rotate(0deg)",opacity:0},
+      {left:(slot-4)+"%",top:"70%",transform:"scale(1.1) rotate("+(dir*120)+"deg)",opacity:1,offset:.35},
+      {left:(slot-roll/2)+"%",top:"88.5%",transform:"scale(1) rotate("+(dir*260)+"deg)",opacity:1,offset:.7},
+      {left:(slot-roll/2+dir*1)+"%",top:"86.8%",transform:"scale(1) rotate("+(dir*300)+"deg)",offset:.8},
+      {left:slot+"%",top:"88.5%",transform:"scale(1) rotate("+(dir*360)+"deg)",opacity:1}
+    ];
+    el.style.left=slot+"%"; el.style.top="88.5%";
+    try{ el.animate(frames,{duration:1500,easing:"ease-out"}); }catch(e){}
+    var g={e:it[0],slot:slot,el:el}; gifts.push(g);
+    ga("friend_gift",f.k);
+    el.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      var tip=document.createElement("div"); tip.className="deep-gift-tip"; tip.textContent=it[0]+" "+f.name+"のおみやげ："+it[1];
+      art.appendChild(tip); setTimeout(function(){ tip.remove(); },2400);
+    });
   }
   a.addEventListener("click",function(){ if(cur) ga("friend_visit_click",cur.k); });
   img.addEventListener("click",function(){ if(cur){ ga("friend_visit_click",cur.k); window.open(a.href,"_blank","noopener"); } });
