@@ -171,7 +171,9 @@ src = must_replace(src, 'aria-pressed="false" hidden><span>Full version</span></
 TITLE = "Japan Map Quiz with Sana — 47 Prefectures | Free trial"
 DESC = "Learn all 47 prefectures of Japan on the map with Sana. Name the prefecture, find it on the map, guess from its shape or flag, and learn the capitals. Plays right in your phone or PC browser."
 URL = "https://sao8-quiz.github.io/japan-sana/en.html"
-src = must_replace(src, '<html lang="ja">', '<html lang="en">')
+src = must_replace(src, '<html lang="ja">', '<html lang="en" translate="no">')
+# Chromeの自動翻訳で英語ページが日本語に訳されてしまうのを防ぐ
+src = must_replace(src, '<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="google" content="notranslate">')
 src = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % TITLE, src, count=1)
 src = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % DESC, src, count=1)
 src = must_replace(src, '<link rel="canonical" href="https://sao8-quiz.github.io/japan-sana/">',
