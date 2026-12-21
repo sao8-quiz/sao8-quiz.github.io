@@ -2262,7 +2262,23 @@ outfit=canWearSuit(savedOutfit)?savedOutfit:0;
 const CHEER_BONUS_MS=60000, CHEER_COOLDOWN_MS=300000;
 let cheerBonusTimer=null,nextCheerBonus=0;
 function isCheerSelected(){return cheerBonusTimer!==null||(outfit===CHEER_INDEX&&canWearCheer())}
+// Keep the entrance and exit independent of the 60 seconds of play.
+let passageTimer=null;
+function clearPassage(){
+ clearTimeout(passageTimer);
+ passageTimer=null;
+ delete el.dataset.passage;
+}
+function passage(stage,ms,next){
+ clearTimeout(idle);
+ clearTimeout(done);
+ show('');
+ el.dataset.passage=stage;
+ el.style.setProperty('--passage-time',ms+'ms');
+ passageTimer=setTimeout(()=>{clearPassage();next()},ms);
+}
 function stopCheerBonus(){
+ clearPassage();
  if(cheerBonusTimer===null)return;
  clearTimeout(cheerBonusTimer);
  cheerBonusTimer=null;
@@ -2270,11 +2286,21 @@ function stopCheerBonus(){
  dress();
 }
 function startCheerBonus(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return cheerOn();
+ passage('leave',550,()=>passage('enter',2200,cheerOn));
+}
+function finishCheerBonus(){
+ stopCheerBonus();
+ clearTimeout(done);
+ show('');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)wake();
+ else passage('return',500,wake);
+}
+function cheerOn(){
+ clearTimeout(done);
  cheerBonusTimer=setTimeout(()=>{
-  stopCheerBonus();
-  clearTimeout(done);
-  show('');
-  wake();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finishCheerBonus();
+  else passage('exit',2100,finishCheerBonus);
  },CHEER_BONUS_MS);
  dress();
  const note=$m('giftNote');
@@ -2515,7 +2541,7 @@ function idleAction(){
  if(relaxNext){relaxNext=false;relax()}
  else{relaxNext=true;start()}
 }
-function wake(){if(!enabled||tourPresenting)return;if(['special','relax','cheerRun','cheerSway'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
+function wake(){if(!enabled||tourPresenting||passageTimer!==null)return;if(['special','relax','cheerRun','cheerSway'].includes(el.getAttribute('class'))){clearTimeout(done);show('')}
 clearTimeout(idle);if(frame){cancelAnimationFrame(frame);frame=0}
 if(['sleep','outing'].includes(el.getAttribute('class')))show('');
 if(isCheerSelected()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -2528,7 +2554,7 @@ if(isCheerSelected()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  },3250)
 }else idle=setTimeout(idleAction,15000)
 }
-function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);
+function play(c,t){if(!enabled||tourPresenting||passageTimer!==null)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);
  if(c==='cheerSway'){
   clearTimeout(idle);
   idle=setTimeout(idleAction,t+800);
@@ -2612,9 +2638,23 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
 #muse.cheerRun #cheerRunTrack{animation:mCheerRunTrack 8.4s linear both}
 #muse.cheerRun .cheer-run-right{animation:mCheerRunRight 8.4s step-end both}
 #muse.cheerRun .cheer-run-left{animation:mCheerRunLeft 8.4s step-end both}
-#muse.cheerRun .cheer-run-a{animation:mCheerRunStepA .36s step-end infinite}
-#muse.cheerRun .cheer-run-b{animation:mCheerRunStepB .36s step-end infinite}
-#muse.cheerRun .cheer-run-bob{animation:mCheerRunBob .36s ease-in-out infinite}
+#muse:is(.cheerRun,[data-passage]) .cheer-run-a{animation:mCheerRunStepA .36s step-end infinite}
+#muse:is(.cheerRun,[data-passage]) .cheer-run-b{animation:mCheerRunStepB .36s step-end infinite}
+#muse:is(.cheerRun,[data-passage]) .cheer-run-bob{animation:mCheerRunBob .36s ease-in-out infinite}
+/* The running sprites face into the map on entry and out to the left on exit. */
+#muse[data-passage] #pat{display:none}
+#muse:is([data-passage="leave"],[data-passage="return"])>:is(#museHomeScale,ellipse){
+ animation:museRightEdge var(--passage-time) ease-in both
+}
+#muse[data-passage="return"]>:is(#museHomeScale,ellipse){animation-direction:reverse}
+@keyframes museRightEdge{from{translate:0 0}to{translate:190px 0;opacity:0}}
+#muse:is([data-passage="enter"],[data-passage="exit"])> :not(#museCheerRun,defs){visibility:hidden}
+#muse:is([data-passage="enter"],[data-passage="exit"]) #museCheerRun{display:inline}
+#muse[data-passage] #cheerRunTrack{animation:museLeftEdge var(--passage-time) linear both}
+#muse[data-passage="exit"] #cheerRunTrack{animation-direction:reverse}
+#muse[data-passage="exit"] .cheer-run-right{opacity:0}
+#muse[data-passage="exit"] .cheer-run-left{opacity:1}
+@keyframes museLeftEdge{0%{transform:translateX(-985px)}85%{transform:translateX(-82px)}100%{transform:translateX(15px)}}
 @keyframes mCheerRunTrack{0%{transform:translateX(0)}22%,76%{transform:translateX(210px)}100%{transform:translateX(0)}}
 @keyframes mCheerRunRight{0%{opacity:1}50%,100%{opacity:0}}
 @keyframes mCheerRunLeft{0%{opacity:0}50%,100%{opacity:1}}
