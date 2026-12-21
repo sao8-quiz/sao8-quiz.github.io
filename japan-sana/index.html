@@ -733,12 +733,17 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .purchase-guide-content{height:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(3px,1cqw,6px);padding:clamp(3px,1.2cqw,8px);font:650 clamp(10px,2.9cqw,15px)/1.32 system-ui,sans-serif}
 .purchase-guide-price{margin:0;text-align:center;font:900 clamp(12px,4.4cqw,24px)/1.2 system-ui,sans-serif;color:#ffe4a8}
 .purchase-guide-sub{margin:0;text-align:center;font-size:.82em;color:#fff1ce}
-.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:flex;flex-direction:column;gap:clamp(3px,.85cqw,5px);line-height:1.32;min-height:0;overflow:auto;overscroll-behavior:contain}
+.purchase-guide-steps{margin:0;padding:0 0 0 1.45em;display:flex;flex-direction:column;gap:.55cqw;font-size:min(2.65cqw,19px);line-height:1.32;min-height:0;flex:1 1 auto;justify-content:space-evenly;overflow:auto;overscroll-behavior:contain}
 .purchase-guide-steps li{padding-left:.12em}
-@container (min-width:590px){.purchase-guide-steps{gap:1.2cqw;line-height:1.45;font-size:clamp(15px,2.6cqw,17px)}}
+.purchase-secret{margin:.6cqw 0;flex:none;text-align:center;color:#ffde8c;font:750 min(2.55cqw,18px)/1.35 system-ui,sans-serif}
 .purchase-guide-steps li strong{color:#ffe4a8;font-weight:900}
 .purchase-guide-steps li::marker{font-weight:900;color:#ffd87b}
 .purchase-guide-buy{margin-top:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;min-height:clamp(30px,9cqw,54px);flex-shrink:0;padding:4px 3px;border:1px solid #ffe39a;border-radius:6px;background:linear-gradient(#b58437,#62451c);color:#fff9dd;text-decoration:none;text-align:center;font:900 clamp(10px,3.4cqw,18px)/1.2 system-ui,sans-serif;touch-action:manipulation}
+@container (max-width:300px){
+  .purchase-guide-content{gap:.6cqw;padding:1cqw;font-size:2.9cqw}
+  .purchase-guide-price{font-size:4.4cqw}
+  .purchase-guide-buy{min-height:9cqw;padding:.6cqw;font-size:3.4cqw}
+}
 .purchase-guide-buy:hover,.purchase-guide-buy:active{filter:brightness(1.22)}
 .purchase-guide-trigger:focus-visible,.purchase-guide-buy:focus-visible{outline:2px solid #fff4b9;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.purchase-guide-panel{animation:none!important}.purchase-guide-caret{transition:none}}
@@ -778,10 +783,11 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
           <p class="purchase-guide-sub">買い切り・追加料金なし</p>
           <ol class="purchase-guide-steps">
             <li>BOOTHで購入。</li>
-            <li>購入後のPDFで6桁のコードを確認。</li>
+            <li>PDFで6桁のコードを確認。</li>
             <li id="sanaUnlockStep">「アンロック」で入力。</li>
-            <li><strong>購入特典：</strong>全モード・限定ポーズ・全ボイス。47都道府県クリアで追加衣装開放。</li>
+            <li><strong>購入特典</strong><br>全モード・全ボイス<br>47都道府県クリアで<br>シークレット衣装を解放！</li>
           </ol>
+          <p class="purchase-secret">購入版バッジを押すと、まれに<br><strong>シークレットポーズが登場！</strong></p>
           <a class="purchase-guide-buy" href="https://sao8.booth.pm/items/9412736" target="_blank" rel="noopener noreferrer" aria-label="BOOTHで購入版を見る（新しいタブで開く）">BOOTHで購入する <span aria-hidden="true">›</span></a>
           <button type="button" class="purchase-guide-buy" id="sanaUnlockOpen" aria-haspopup="dialog">
             <svg width="1.25em" height="1.25em" viewBox="0 0 24 24" aria-hidden="true">
