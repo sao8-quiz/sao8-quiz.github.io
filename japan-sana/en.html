@@ -770,8 +770,22 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(console.warn);
 }
 </script>
+<link rel="stylesheet" href="../common/title-profile.css?v=3">
+<link rel="stylesheet" href="../common/profile-story.css?v=1">
+<script src="../common/profile-story.js?v=2"></script>
 </head>
 <body>
+<template id="profileStoryText" data-more="Read more ▽" data-less="Show less △" data-locked="Read more (full version only)">
+  <p>The Secret of My Goldfish Hair Clip</p>
+  <p>Oh, you noticed the little goldfish in my hair? Cute, isn’t it?</p>
+  <p>We met at my very first summer festival. I kept trying to catch a goldfish with a paper scoop, but the paper tore every time.</p>
+  <p>I was still gazing into the tank when the man at the stall gave me this clip.</p>
+  <p>“This little one will take you somewhere wonderful,” he said.</p>
+  <p>Ever since then, whenever I visit a new place, I sometimes feel a tiny wiggle in my hair.</p>
+  <p>Do you think it’s pointing me toward something tasty?</p>
+  <p>Oh! There it goes again!</p>
+  <p>Hee hee. I bet there’s a sushi shop nearby.</p>
+</template>
 <main id="sanaTitle" data-loading aria-label="Japan 47 Prefectures Map Quiz with Sana">
   <div class="sana-splash">
     <img class="sana-splash-art" id="sanaTitleNormal" src="title-normal.webp" alt="Japan 47 Prefectures Map Quiz with Sana" width="941" height="1672" fetchpriority="high">
@@ -824,6 +838,21 @@ if ('serviceWorker' in navigator) {
         <a class="sana-series-link" href="https://sao8-quiz.github.io/europe-rock/" target="_blank" rel="noopener noreferrer"><span class="sana-series-flag" aria-hidden="true">🇪🇺</span><span class="sana-series-name"><strong>Rock</strong><small>Europe Map Quiz</small></span><img class="sana-series-avatar" src="series-europe-rock-face.webp" alt="" aria-hidden="true" width="112" height="112"></a>
         <a class="sana-series-link series-deep" href="https://sao8-quiz.github.io/asia-deep/" target="_blank" rel="noopener noreferrer" aria-label="Asia Map Quiz with Deep (opens in a new tab)"><span class="sana-series-flag" aria-hidden="true">🌏</span><span class="sana-series-name"><strong>Deep</strong><small>Asia Map Quiz</small></span><img class="sana-series-avatar" src="../asia-deep/deep-wink-192.png" alt="" width="112" height="112"></a>
       </nav>
+    </details>
+    <details id="titleProfile" class="official-link-menu">
+      <summary id="titleProfileToggle" class="official-link-trigger" aria-controls="titleProfilePanel">About Sana <span class="official-link-caret" aria-hidden="true">▶︎</span></summary>
+      <section id="titleProfilePanel" class="map-help-panel" aria-labelledby="titleProfileName">
+        <header>
+          <img src="icon-192.png" alt="">
+          <div><h2 id="titleProfileName">Sana</h2><small>AI Assistant No. 5<br>From Japan</small></div>
+          <button type="button" aria-label="Close profile">×</button>
+        </header>
+        <p>Hi, I’m Sana! I’m the only <strong>Japanese</strong> member of our team.</p>
+        <p>I’m a strong swimmer, but I love floating in the sea and watching the clouds drift by.</p>
+        <p>My favorite food is <strong>sushi</strong>. Wherever I go, I draw the sushi I try on my map.</p>
+        <p>Trout sushi in Toyama, sushi wrapped in persimmon leaves in Nara… Now I’m hungry!</p>
+        <p>Let’s visit <strong>all 47 prefectures</strong> together! What kind of sushi do you eat in your town? I’d love to draw it, too.</p>
+      </section>
     </details>
     <details id="officialLinks" class="official-link-menu">
       <summary id="officialLinksToggle" class="official-link-trigger" aria-controls="officialLinksPanel">Links <span class="official-link-caret" aria-hidden="true">▶</span></summary>
@@ -911,7 +940,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<script src="title-ui.en.js?v=1"></script>
+<script src="title-ui.en.js?v=story1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
