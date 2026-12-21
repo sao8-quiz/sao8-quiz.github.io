@@ -84,7 +84,7 @@ window.SANA_LOCAL_ITEMS={"crab":"data:image/webp;base64,UklGRm6PAABXRUJQVlA4WAoA
     if(!src)return false;
     stop(svg);
     var stage=make('g',{id:'sanaLocalStage','class':'sana-local-stage'+(reduced?' sana-local-reduced':''),'aria-hidden':'true','pointer-events':'none',transform:compact?'translate(757 710) scale(.74)':'translate(680 620)'});
-    var title=make('title');title.textContent=scene.name;stage.appendChild(title);
+    var title=make('title');title.textContent=(window.SANA_LOCAL_NAMES_EN&&window.SANA_LOCAL_NAMES_EN[String(code)])||scene.name;stage.appendChild(title);
     var actor=group('sana-local-actor sana-local-'+scene.motion);
     var box=(scene.box||[76,50,235,310]).slice();
     // The original yukata seated drawing is aligned left inside its 350×300 sprite.

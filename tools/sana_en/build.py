@@ -194,6 +194,10 @@ src = must_replace(src, '<meta charset="utf-8">', '<meta charset="utf-8">\n<scri
 EN_CSS = 'html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important} html[lang="en"] .mode-btn[data-mode^="reverse"]{font-size:.56rem!important;letter-spacing:-.06em!important} html[lang="en"] .header .title{flex:none!important;min-width:max-content} html[lang="en"] .header .title-main{font-size:10px!important;letter-spacing:-.02em} html[lang="en"] .header .stat .lbl{letter-spacing:-.04em}'
 src = must_replace(src, "</head>", "<style id=\"en-fit-css\">" + EN_CSS + EN_CSS_TITLE + "</style>\n</head>")
 
+# 名物シーンの名前（sana-local-items.js が英語名を使う）
+src = must_replace(src, '<script>window.SAO8_LANG="en";</script>',
+                   '<script>window.SAO8_LANG="en";window.SANA_LOCAL_NAMES_EN=' + json.dumps(J("local_names.json"), ensure_ascii=False) + ';</script>')
+
 # ---------- 5. 体験版の設定（ロック画面の説明など） ----------
 LOCK_EN = {
  "capitalRandom": ["Capitals quiz", "Guess the prefecture from its capital city. You learn the name and the place together."],
@@ -232,7 +236,7 @@ while True:
 h = json.loads('"' + t[hs:he] + '"')
 h = re.sub(r">([^<>]*)<", lambda mm: ">" + (TT[mm.group(1).strip()].join(mm.group(1).split(mm.group(1).strip(), 1)) if mm.group(1).strip() in TT else mm.group(1)) + "<", h)
 h = re.sub(r'((?:aria-label|title|alt|placeholder)=")([^"]*)(")', lambda mm: mm.group(1) + TT.get(mm.group(2), mm.group(2)) + mm.group(3), h)
-h = h.replace("https://sao8-quiz.github.io/japan-sana/", URL)
+h = h.replace("https://sao8-quiz.github.io/japan-sana/", URL).replace('href="./install.html"', 'href="./install.en.html"')
 t = t[:hs] + json.dumps(h, ensure_ascii=False)[1:-1] + t[he:]
 for k in sorted(TT, key=len, reverse=True):
     if k.startswith("<"):
@@ -243,9 +247,6 @@ t = t.replace(">インストール方法 <", ">Install <").replace('aria-label="
 open(os.path.join(ROOT, "japan-sana/title-ui.en.js"), "w", encoding="utf-8").write(t)
 src = must_replace(src, 'src="title-ui.js?v=copy1"', 'src="title-ui.en.js?v=1"')
 
-# ---------- 7. 書き出しと残りの日本語の確認 ----------
-open(os.path.join(ROOT, "japan-sana/en.html"), "w", encoding="utf-8").write(src)
-
 def leftovers(s, name):
     s = re.sub(r"data:[^\"')]+", "", s)
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
@@ -253,6 +254,52 @@ def leftovers(s, name):
     found = sorted(set(re.findall(r"[^\n\"'<>]{0,30}[ぁ-んァ-ン一-龥][^\n\"'<>]{0,30}", s)))
     print("%s: 日本語が残っている箇所 %d" % (name, len(found)))
     return found
+
+# ---------- 6b. インストール専用ページ（英語版）と英語版用の manifest ----------
+INST = {
+ "サナちゃんと行く！日本全国47都道府県地図クイズ - インストール": "Japan Map Quiz with Sana - Install",
+ "サナちゃんと行く！日本全国47都道府県地図クイズ": "Japan Map Quiz with Sana",
+ "サナちゃんと行く！日本全国47都道府県地図クイズのアプリアイコン": "App icon for Japan Map Quiz with Sana",
+ "PCにインストール": "Install on PC",
+ "確認画面が表示されるまで少しお待ちください。": "Please wait a moment for the install prompt to appear.",
+ "インストール確認が開かない場合": "If the install prompt doesn't open",
+ "ChromeまたはEdgeでこのページを開きます。": "Open this page in Chrome or Edge.",
+ "アドレス欄のインストールアイコン、または右上のメニューから「アプリをインストール」を選びます。": "Click the install icon in the address bar, or choose “Install app” from the menu at the top right.",
+ "確認画面でインストールを選択します。": "Choose Install in the prompt.",
+ "アンインストール方法": "How to uninstall",
+ "ゲームを開く": "Open the game",
+ "ブラウザのインストールメニューをご利用ください。": "Please use your browser's install menu.",
+ "インストールを中止しました。": "Install canceled.",
+ "確認画面を開けない場合は、Chrome・Edgeのアドレス欄のインストールアイコン、またはブラウザメニューをご利用ください。": "If the prompt won't open, use the install icon in the Chrome or Edge address bar, or the browser menu.",
+ "ボタンを押して、ブラウザの確認画面でインストールしてください。": "Press the button, then confirm the install in your browser.",
+ "インストール済みです。": "Already installed.",
+ "インストールをリクエストしました。": "Install requested.",
+}
+for k, v in TT.items():
+    INST.setdefault(k, v.strip())
+ins = open(os.path.join(ROOT, "japan-sana/install.html"), encoding="utf-8").read()
+ins = ins.replace('<html lang="ja"', '<html lang="en" translate="no"', 1)
+parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", ins, flags=re.S)
+for k in range(len(parts)):
+    p = parts[k]
+    if k % 2 == 0:
+        p = re.sub(r">([^<>]*)<", lambda m: ">" + (INST[m.group(1).strip()].join(m.group(1).split(m.group(1).strip(), 1)) if m.group(1).strip() in INST else m.group(1)) + "<", p)
+        p = re.sub(r'((?:aria-label|title|alt|content)=")([^"]*)(")', lambda m: m.group(1) + INST.get(m.group(2), m.group(2)) + m.group(3), p)
+    else:
+        for a_, b_ in INST.items():
+            p = p.replace("'" + a_ + "'", "'" + b_.replace("'", "\\'") + "'").replace('"' + a_ + '"', '"' + b_.replace('"', '\\"') + '"')
+    parts[k] = p
+ins = "".join(parts)
+ins = ins.replace('href="./manifest.webmanifest?v=2"', 'href="./manifest.en.webmanifest?v=1"').replace('href="./"', 'href="./en.html"')
+open(os.path.join(ROOT, "japan-sana/install.en.html"), "w", encoding="utf-8").write(ins)
+man = json.load(open(os.path.join(ROOT, "japan-sana/manifest.webmanifest"), encoding="utf-8"))
+man.update({"id": "/japan-sana/en.html", "name": "Japan Map Quiz with Sana", "short_name": "Japan Map Quiz", "start_url": "./en.html", "lang": "en"})
+json.dump(man, open(os.path.join(ROOT, "japan-sana/manifest.en.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+leftovers(ins, "install.en.html")
+
+# ---------- 7. 書き出しと残りの日本語の確認 ----------
+open(os.path.join(ROOT, "japan-sana/en.html"), "w", encoding="utf-8").write(src)
+
 lf = leftovers(src, "en.html")
 open("/tmp/sana_en_left.txt", "w").write("\n".join(lf))
 lt = leftovers(t, "title-ui.en.js")
