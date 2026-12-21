@@ -15,7 +15,7 @@
 
   /* ---------- styles ---------- */
   var css = [
-    '.tb-semi-host{position:relative}',
+    '.tb-semi-host{position:relative;overflow:visible!important}',
     '.tb-semi-lock{position:absolute;top:-5px;left:-3px;line-height:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));pointer-events:none}',
     '.tb-semi-lock svg{width:13px;height:14px}',
     '.mode-btn.tb-semi-used .tb-semi-lock rect{fill:#e8b730}.mode-btn.tb-semi-used .tb-semi-lock path{stroke:#c4931a}',
