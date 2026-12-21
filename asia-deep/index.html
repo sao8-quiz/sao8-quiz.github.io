@@ -974,13 +974,12 @@ var TRIAL_LOCK_INFO = {
   reverseMid: ["逆引き Lv.3", "ヒントなしで、地図全体から国を探します。まちがえても何度でもやり直せます。"],
   reverse: ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、アジアの地図はもう完璧です。"],
   ency: ["豆知識図鑑", "正解した国の豆知識が図鑑にたまっていきます。全600件、ディープちゃんと一緒にコンプリートを目指せます。"],
-  flag: ["国旗", "購入版なら、30の国・地域すべての国旗に挑戦できます。似ている国旗の見分け方も、くり返すうちに自然と身につきます。", "🔒 国旗クイズの続きは購入版で（体験版は5問まで）"],
-  silhouette: ["シルエット", "購入版なら、30の国・地域すべての形に挑戦できます。形で国がわかるようになると、地図がぐっと読みやすくなります。", "🔒 シルエットクイズの続きは購入版で（体験版は5問まで）"]
+  flag: ["国旗", "購入版なら、30の国・地域すべての国旗に挑戦できます。似ている国旗の見分け方も、くり返すうちに自然と身につきます。とじると、また新しい5問から遊べます。", "🔒 国旗クイズの続きは購入版で（体験版は5問ずつ）"],
+  silhouette: ["シルエット", "購入版なら、30の国・地域すべての形に挑戦できます。形で国がわかるようになると、地図がぐっと読みやすくなります。とじると、また新しい5問から遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は5問ずつ）"]
 };
 var SEMI_LOCK_MODES = ["flag","silhouette"], SEMI_LOCK_LIMIT = 5;
-function semiLockCount(mode){ try { return parseInt(localStorage.getItem("deep_semi_"+mode)||"0",10)||0; } catch(e){ return 0; } }
-function semiLockBump(mode){ try { localStorage.setItem("deep_semi_"+mode, String(semiLockCount(mode)+1)); } catch(e){} }
-function isSemiLocked(mode){ return TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(mode) !== -1 && semiLockCount(mode) >= SEMI_LOCK_LIMIT; }
+function isSemiMode(mode){ return TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(mode) !== -1; }
+function semiAnswered(g){ return g && g.answered ? Object.keys(g.answered).length : 0; }
 function openTrialLock(key){
   var info = TRIAL_LOCK_INFO[key];
   var t = document.getElementById("trialLockTitle"), d = document.getElementById("trialLockDesc");
@@ -1792,12 +1791,6 @@ function renderRound(){
     showComplete();
     return;
   }
-  if(isSemiLocked(game.mode)){
-    els.choices.innerHTML = "";
-    els.mapInstruction.innerHTML = '<span>🔒 体験版で遊べるのは5問までです</span><span class="reading">続きは購入版で</span>';
-    openTrialLock(game.mode);
-    return;
-  }
   var code = game.queue[game.idx];
   game.current = code;
   window.deepMotion?.round(DATA[code].region,isReverseMode(game.mode),false,game.mode==="silhouette");
@@ -1972,7 +1965,12 @@ function updateStatsUI(){
 }
 
 els.nextBtn.addEventListener("click", function(){
-  if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(game.mode) !== -1) { semiLockBump(game.mode); if (isSemiLocked(game.mode)) els.modeBtns.forEach(function(b){ if (b.getAttribute("data-mode") === game.mode) b.classList.add("trial-locked"); }); }
+  if (isSemiMode(game.mode) && semiAnswered(game) >= SEMI_LOCK_LIMIT) {
+    var semiMode = game.mode;
+    startMode(semiMode, true);
+    openTrialLock(semiMode);
+    return;
+  }
   game.idx++;
   if(!TRIAL_BUILD && game.idx===TOTAL && game.total===TOTAL && game.mode!=="weak" && game.mode!=="alpha" &&
      ALL_CODES.every(code=>game.answered[code] && game.queue.includes(code))){
@@ -2093,6 +2091,7 @@ function startMode(mode, forceFresh){
   } else {
     game = freshGameForMode(mode);
   }
+  if (isSemiMode(mode) && semiAnswered(game) >= SEMI_LOCK_LIMIT) game = freshGameForMode(mode);
   // 回答した直後（「つぎへ」を押す前）にモードを切り替えて戻ると、回答済みの問題が再出題されて
   // 押せなくなるため、回答済みの問題は飛ばす（愛知県版で見つかった不具合の対策）
   while(game.idx < game.queue.length && game.answered[game.queue[game.idx]]) game.idx++;
@@ -2470,10 +2469,9 @@ els.modeBtns.forEach(function(btn){
   if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(btn.getAttribute("data-mode")) !== -1) {
     var gl = document.createElement("span");
     gl.className = "semi-lock";
-    gl.setAttribute("aria-label", "体験版は5問まで");
+    gl.setAttribute("aria-label", "体験版は5問ずつ");
     gl.innerHTML = '<svg viewBox="0 0 16 18" width="0.85em" height="0.95em" aria-hidden="true"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#2e9e5b" stroke-width="2"/><rect x="2" y="7.5" width="12" height="9.5" rx="2" fill="#34b36a"/><circle cx="8" cy="12" r="1.5" fill="#fff"/></svg>';
     btn.insertBefore(gl, btn.firstChild);
-    if (isSemiLocked(btn.getAttribute("data-mode"))) btn.classList.add("trial-locked");
   }
   btn.addEventListener("click", function(){
     var mode = btn.getAttribute("data-mode");
