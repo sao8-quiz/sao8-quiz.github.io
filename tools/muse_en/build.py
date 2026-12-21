@@ -142,6 +142,10 @@ src = src[:body_at] + html_text_replace(src[body_at:])
 # 自己紹介の物語（<template> の中）
 src = html_text_replace(src)
 
+# 他のキャラ版へのリンクは英語版へ
+for _k in ["japan-sana","usa-muse","europe-rock","asia-deep"]:
+    if _k != "usa-muse": src = re.sub(r"https://sao8-quiz\.github\.io/%s/(?=[\"'?])" % _k, "https://sao8-quiz.github.io/%s/en.html" % _k, src)  # OTHER_EN
+
 # ---------- 4. head ----------
 TITLE = "USA 50 States Map Quiz with Mu | Free trial"
 DESC = "Learn all 50 US states on the map with Mu. Name the highlighted state, find it on the map, guess from its shape or flag, and learn the capitals. Plays right in your phone or PC browser."

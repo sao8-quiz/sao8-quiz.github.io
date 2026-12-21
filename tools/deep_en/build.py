@@ -142,6 +142,10 @@ for x, y in [("'<span>'+DATA[code].name+'</span><span class=\"kana\">'+DATA[code
 src = re.sub(r"Official(<wbr>|<br>)links", r"Official \1links", src)
 src = re.sub(r"How to(<wbr>|<br>)install", r"How to \1install", src)
 
+# 他のキャラ版へのリンクは英語版へ
+for _k in ["japan-sana","usa-muse","europe-rock","asia-deep"]:
+    if _k != "asia-deep": src = re.sub(r"https://sao8-quiz\.github\.io/%s/(?=[\"'?])" % _k, "https://sao8-quiz.github.io/%s/en.html" % _k, src)  # OTHER_EN
+
 # ---------- 4. head ----------
 TITLE = "Asia Map Quiz with Deep | Free trial"
 DESC = "Learn 30 countries and areas of East, Southeast, South and Central Asia on the map with Deep. Name the highlighted country, find it on the map, guess from its shape or flag. Plays in your phone or PC browser."

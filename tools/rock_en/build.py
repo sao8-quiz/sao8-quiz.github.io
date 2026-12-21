@@ -119,6 +119,10 @@ src = "".join(parts)
 for jp_, en_ in [("地域順", "Regions")]:
     pass
 
+# 他のキャラ版へのリンクは英語版へ
+for _k in ["japan-sana","usa-muse","europe-rock","asia-deep"]:
+    if _k != "europe-rock": src = re.sub(r"https://sao8-quiz\.github\.io/%s/(?=[\"'?])" % _k, "https://sao8-quiz.github.io/%s/en.html" % _k, src)  # OTHER_EN
+
 # ---------- 5. head ----------
 TITLE = "Europe Map Quiz with Rock | Free trial"
 DESC = "Learn the countries of Europe on the map with Rock. Name the highlighted country, find it on the map, guess from its shape or flag. Plays right in your phone or PC browser."

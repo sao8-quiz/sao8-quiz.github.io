@@ -10,7 +10,7 @@
   function FR(){ return (C.friendKeys||[]).map(function(k){
     var f = TB.FRIENDS[k]; var e = window.SAO8_LANG === "en" && TB.FRIENDS_EN && TB.FRIENDS_EN[k];
     if (!f || !e) return f;
-    var o = {}; for (var a in f) o[a] = f[a]; for (var b in e) o[b] = e[b]; return o;
+    var o = {}; for (var a in f) o[a] = f[a]; for (var b in e) o[b] = e[b]; if (/\/$/.test(o.url)) o.url += "en.html"; return o;
   }).filter(Boolean); }
 
   function trial(){ try { return !localStorage.getItem(C.unlockKey); } catch(e){ return true; } }
@@ -69,7 +69,7 @@
 
   var EN = window.SAO8_LANG === "en";
 
-  /* 英語版（window.SAO8_LANG="en"）で使う、友達の名前・セリフ・おみやげ。飛び先は日本語版のまま。 */
+  /* 英語版（window.SAO8_LANG="en"）で使う、友達の名前・セリフ・おみやげ。飛び先も英語版（en.html）。 */
   TB.FRIENDS_EN = {
     muse: {name:"Mu",area:"US 50 States",
       gifts:[["Have a burger🍔","A taste of America!","🍔","an American burger"],["NY hot dog🌭","A street-food classic!","🌭","a New York hot dog"],["Donut for you🍩","Snack time!","🍩","an American donut"],["Catch! Go long🏈","It's a football!","🏈","an American football"],["Arizona cactus🌵","A little souvenir!","🌵","an Arizona cactus"]],
