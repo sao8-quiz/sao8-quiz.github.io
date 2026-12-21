@@ -65,6 +65,15 @@ function setup(){
  const helpPanel=help.querySelector('.map-help-panel'),installPanel=installGuide.querySelector('.map-help-panel'),installSection=help.querySelector('#mapHelpInstallSection');
  function moveInstall(to){if(installSection&&installSection.parentElement!==to)to.appendChild(installSection);}
  const profile=document.getElementById('titleProfile');
+ const more=document.getElementById('rockMore');
+ if(more){
+  const panel=more.parentElement;
+  more.addEventListener('toggle',()=>{
+   if(!profile.open)return;
+   panel.scrollTop=more.open ? more.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop : 0;
+  });
+  profile.addEventListener('toggle',()=>{if(!profile.open)more.open=false;});
+ }
  profile.querySelector('button').addEventListener('click',()=>{
   profile.open=false;
   profile.querySelector('summary').focus();
