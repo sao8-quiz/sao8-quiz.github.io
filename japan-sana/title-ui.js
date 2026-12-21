@@ -226,6 +226,7 @@
   window.sanaTitleController={
     ready:function(config){
       app=config;paid=!!config.paid;if(!paid)pose='normal';resetToMaidDefault();update();scheduleWink();
+      window.showProfileStory?.($('titleProfilePanel'),paid,dialog);
       if(pending){const m=pending;pending=null;status.hidden=true;start.removeAttribute('aria-busy');stopWink();stopVoice();series.open=false;app.launch(m);}
       else if(config.launchOnce){stopWink();stopVoice();app.launch('resume');}
     },

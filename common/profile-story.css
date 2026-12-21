@@ -1,0 +1,14 @@
+#titleProfilePanel .profile-story, #deepPanel .profile-story {
+  display:block;position:static;margin:.55em 0 0;width:100%;aspect-ratio:auto;
+  background:none;border:0;border-radius:0;border-top:1px solid #edc57688;
+  padding:0;font:inherit;
+}
+#titleProfilePanel button.profile-story, #deepPanel button.profile-story, .profile-story summary {
+  list-style:none;text-align:center;color:#ffde8c;font-weight:700;cursor:pointer;padding:.3em 0;
+}
+.profile-story svg {vertical-align:-.12em}
+.profile-story summary::-webkit-details-marker {display:none}
+.profile-story p:first-of-type {color:#ffde8c;text-align:center;font-weight:bold}
+@container (max-width:350px) {
+  #titleProfile #titleProfilePanel, #deepPanel[data-key="about"] .deep-bio {line-height:1.44}
+}

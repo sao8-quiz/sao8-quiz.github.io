@@ -643,8 +643,23 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu button[aria-expanded="true"] .deep-caret{transform:rotate(90deg)}
 @keyframes deepLinkPop{from{opacity:0;transform:scale(.82) translateX(-5px)}to{opacity:1;transform:scale(1) translateX(0)}}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
-</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./deep-app.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=11"></script></head>
-<body class="deep-title-open"><div id="deepTitle"><div class="deep-art"><img id="deepTitleArt" alt="ディープちゃんと行く！アジア地図クイズ" src="./title.webp">
+</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./deep-app.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=11"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
+<script src="../common/profile-story.js?v=1"></script>
+</head>
+<body class="deep-title-open">
+<template id="profileStoryText">
+  <p>くじらちゃんの秘密</p>
+  <p>えっ、くじらちゃんがどうして動くのか、ですか？</p>
+  <p>……やっぱり、気になりますよね。</p>
+  <p>実はこの子、私がまだひとりで勉強していた頃から、ずっとそばにいてくれたんです。</p>
+  <p>難しい計算が解けた日も、何度やっても失敗した日も。</p>
+  <p>ある日、世界地図を広げて「いつか一緒に旅をしたいね」って話しかけたら……。</p>
+  <p>ぽちゃん。</p>
+  <p>地図の海に飛び込んじゃったんです。</p>
+  <p>どんなに計算しても、あの日の出来事だけは説明できません。</p>
+  <p>……でも、解けない謎がひとつくらいあっても、素敵ですよね。</p>
+</template>
+<div id="deepTitle"><div class="deep-art"><img id="deepTitleArt" alt="ディープちゃんと行く！アジア地図クイズ" src="./title.webp">
 <svg id="deepWink" viewBox="0 0 941 1671" preserveAspectRatio="none" aria-hidden="true">
   <defs>
     <linearGradient id="lidTone" x2="0" y2="1">
@@ -2765,7 +2780,7 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="閉じる">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('ディープちゃん版の全記録・設定を消去しますか？')){try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='sao8_asia_deep_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="閉じる">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('ディープちゃん版の全記録・設定を消去しますか？')){try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='sao8_asia_deep_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
 const guideButtons=Array.from(document.querySelectorAll('[data-guide=help],[data-guide=install],[data-guide=about],[data-guide=purchase]'));new MutationObserver(()=>{for(const b of guideButtons)b.setAttribute('aria-expanded',String(!panel.hidden&&b.dataset.guide===panel.dataset.key));}).observe(panel,{attributes:true,attributeFilter:['hidden','data-key']});document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('[data-guide],#deepUnlockDialog'))panel.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialog').open){if(currentPop){const b=pops[currentPop].button;closePop();b.focus()}else panel.hidden=true}});
 })();

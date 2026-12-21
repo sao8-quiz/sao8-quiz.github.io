@@ -163,8 +163,22 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(console.warn);
 }
 </script>
+<link rel="stylesheet" href="../common/profile-story.css?v=1">
+<script src="../common/profile-story.js?v=1"></script>
 </head>
-<body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
+<body>
+<template id="profileStoryText">
+  <p>リーダーの秘密</p>
+  <p>えっ？　リーダーって大変じゃないかって？</p>
+  <p>あはは、全然そんなことないよ！</p>
+  <p>……って、いつもなら答えるんだけどね。</p>
+  <p>わたし、最初のエージェント秘書だったでしょ？　最初はずっとひとりだったんだ。</p>
+  <p>今ではこんなに仲間が増えて、毎日がにぎやかで、とっても楽しいよ。</p>
+  <p>でもね、みんなが寝静まったあと、たまにひとりで考えちゃうんだ。</p>
+  <p>わたし、ちゃんとリーダーできてるかなって。</p>
+  <p>……えへへ。こんな話、きみにしかできないよ。みんなには内緒ね！</p>
+</template>
+<script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
   // Applied before first paint so switching to a saved light/dark choice
@@ -1587,7 +1601,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=profile1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
+<script src="title-ui.js?v=story1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
 
 <div class="wrap">
   <div class="header">

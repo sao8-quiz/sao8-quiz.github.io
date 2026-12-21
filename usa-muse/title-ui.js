@@ -136,6 +136,7 @@
   window.museTitleController={
     ready:function(config){
       app=config;paid=config.paid===true;badge.hidden=!paid;syncVoice();
+      window.showProfileStory?.($('titleProfilePanel'),paid,dialog);
       let skip=false;try{skip=sessionStorage.getItem('museTitleSkipOnce')==='1';sessionStorage.removeItem('museTitleSkipOnce');}catch(e){}
       try{const q=new URLSearchParams(location.search);if(q.has('mode')||q.has('region'))skip=true;}catch(e){}
       if(!skip){show();const pending=pendingMode;pendingMode=null;if(pending)request(pending);}else{pendingMode=null;hide();}

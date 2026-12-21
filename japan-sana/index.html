@@ -768,8 +768,22 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(console.warn);
 }
 </script>
+<link rel="stylesheet" href="../common/profile-story.css?v=1">
+<script src="../common/profile-story.js?v=1"></script>
 </head>
 <body>
+<template id="profileStoryText">
+  <p>金魚の髪飾りの秘密</p>
+  <p>えっ？　この金魚の髪飾りですか？　ふふっ、かわいいでしょう？</p>
+  <p>実はね、私が生まれて初めて行った夏祭りで出会った子なんです。</p>
+  <p>金魚すくいがどうしても上手にできなくて、ずっと眺めていたら、屋台のおじさんがくれたんですよ。</p>
+  <p>「この子はきっと、君を素敵な場所へ連れていってくれるよ」って。</p>
+  <p>……それからなんです。知らない土地に行くと、この子が時々、ぴくっ♪って動くようになったのは。</p>
+  <p>おいしいものがある方向を教えてくれているのかな？</p>
+  <p>……あっ、また動きました！</p>
+  <p>近くにお寿司屋さんがあるみたいです。ふふっ。</p>
+</template>
+
 <main id="sanaTitle" data-loading aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ">
   <div class="sana-splash">
     <img class="sana-splash-art" id="sanaTitleNormal" src="title-normal.webp" alt="サナちゃんと行く！日本全国47都道府県地図クイズ" width="941" height="1672" fetchpriority="high">
@@ -923,7 +937,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=profile1"></script>
+<script src="title-ui.js?v=story1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
