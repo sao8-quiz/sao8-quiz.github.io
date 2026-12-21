@@ -967,8 +967,8 @@ document.getElementById('deepPanel').dataset.shop = BOOTH_URL;
 var LOCKED_MODES = ["alpha","weak","reverseBlock","reverseMid","reverse"];
 function isLockedMode(mode){ return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1; }
 var TRIAL_LOCK_INFO = {
-  alpha: ["学習「ABC順」", "30の国・地域をABC順に1つずつ学べます。となりの国もうすく色がつくので、位置関係ごと覚えられます。"],
-  weak: ["学習「苦手国」", "まちがえた国だけを集めて、くり返し練習できます。苦手な国が少しずつ減っていくのが目に見えます。"],
+  alpha: ["ABC順の学習", "30の国・地域をABC順に1つずつ学べます。となりの国もうすく色がつくので、位置関係ごと覚えられます。"],
+  weak: ["苦手国の復習", "まちがえた国だけを集めて、くり返し練習できます。苦手な国が少しずつ減っていくのが目に見えます。"],
   reverseBlock: ["逆引き Lv.2", "国名を見て、同じ地域の数か国の中から場所を探します。Lv.1の次のステップです。"],
   reverseMid: ["逆引き Lv.3", "ヒントなしで、地図全体から国を探します。まちがえても何度でもやり直せます。"],
   reverse: ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、アジアの地図はもう完璧です。"],
@@ -2058,7 +2058,7 @@ els.clearAllOkBtn.addEventListener("click", function(){
 // ---------- weak mode availability ----------
 function syncWeakModeButton(){
   var hasWeak = Object.keys(weakness).some(function(c){ return weakness[c] > 0; });
-  els.weakModeBtn.disabled = !hasWeak;
+  els.weakModeBtn.disabled = TRIAL_BUILD ? false : !hasWeak;
 }
 
 // ---------- mode switching ----------
