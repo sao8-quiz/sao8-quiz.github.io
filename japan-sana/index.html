@@ -3510,7 +3510,7 @@ var TRIVIA_DATA = {
     return true;
   }
   var sanaLook='pink', sanaEnabled=true;
-  try{var savedLook=localStorage.getItem('japan47_sana_look');if(savedLook==='blue'||savedLook==='violet')sanaLook=savedLook;sanaEnabled=localStorage.getItem('japan47_sana_visible')!=='false';}catch(e){}
+  try{var savedLook=localStorage.getItem('japan47_sana_look');if(savedLook==='blue'||savedLook==='violet')sanaLook=savedLook;sanaEnabled=true;/* 開くたびにサナちゃんは表示（OFFはその回だけ） */}catch(e){}
   function sanaImage(p,still){if(p==='lookback')return SANA_LOOKBACK[sanaLook]||SANA_LOOKBACK.violet;var set=SANA_LOOKS[sanaLook];if(p==='sleep'&&!still&&!sanaReduced.matches)return SANA_NOD[sanaLook];if(p==='idle'&&!still&&!sanaReduced.matches)return set?set.idleMotion:SANA_IDLE_MOTION;return set?set[p]:SANA_ASSETS[p];}
   // 無操作から眠くなるまでと、お散歩中の昼寝時間は各30秒〜1分。
   function sanaSleepDelay(){return 30000+Math.floor(Math.random()*30001);}
