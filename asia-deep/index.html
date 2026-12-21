@@ -500,6 +500,10 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu .start{background:linear-gradient(#aa7938,#273653 34%,#071a47)}
 .deep-menu [data-guide="purchase"],.deep-menu #deepSeriesToggle{font-size:clamp(9px,3.2cqw,23px)}
 .deep-menu #deepInstall{font-size:clamp(7px,2.35cqw,17px)}
+.deep-menu [data-guide="purchase"]{font-size:clamp(8px,2.85cqw,21px)!important;letter-spacing:-.02em;background:linear-gradient(#f6d27a,#c8922e 55%,#8f5f14);color:#2a1500;text-shadow:0 1px 0 #ffe9b0;border-color:#fff0c2;box-shadow:inset 0 0 0 1px #a8761f,0 0 7px #ffd47a99,0 2px 4px #0009;position:relative;overflow:hidden}
+.deep-menu [data-guide="purchase"]::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8 50%,transparent);animation:deepBuyShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes deepBuyShine{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.deep-menu [data-guide="purchase"]::after{animation:none}}
 @container (max-width: 310px){
   .deep-menu button:not(.major){white-space:normal;word-break:keep-all;text-wrap:balance;padding:0}
   .deep-menu .major{font-size:4.5cqw}
@@ -627,7 +631,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 <span id="deepMerlion" aria-hidden="true"></span>
 <div class="deep-menu">
 <button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">最初から<small>記録を残してやり直す</small></button>
-<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false">購入方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button>
+<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">購入版 300円</span> <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button>
     <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="体験版：正面と見返りを切り替える" aria-pressed="false" hidden>
       <svg class="deep-trial-seal" aria-hidden="true" viewBox="0 0 100 100">
         <defs>
@@ -2541,6 +2545,7 @@ els.modeBtns.forEach(function(btn){
 });
 
 (function(){ var b = document.getElementById("trialNextBtn"); if (b) b.addEventListener("click", function(){ openTrialLock(game.mode === "reverseEasy" ? "reverseBlock" : "reverseBlock"); trialLockKey = "complete_" + game.mode; }); })();
+(function(){ if (!TRIAL_BUILD) { var l = document.querySelector(".deep-buy-label"); if (l) l.textContent = "購入方法"; } var pb = document.querySelector('.deep-menu [data-guide="purchase"]'); if (pb) pb.addEventListener("click", function(){ trackTrial("trial_title_buy", "title"); }); })();
 if (els.trialLockBuy) { els.trialLockBuy.href = BOOTH_URL; els.trialLockBuy.addEventListener("click", function(){ trackTrial("trial_buy_click", trialLockKey); }); }
 if (els.trialLockClose) els.trialLockClose.addEventListener("click", function(){ els.trialLockOverlay.classList.remove("show"); });
 if (els.trialLockOverlay) els.trialLockOverlay.addEventListener("click", function(e){ if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show"); });
