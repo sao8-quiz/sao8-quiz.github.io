@@ -974,12 +974,16 @@ var TRIAL_LOCK_INFO = {
   reverseMid: ["逆引き Lv.3", "ヒントなしで、地図全体から国を探します。まちがえても何度でもやり直せます。"],
   reverse: ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、アジアの地図はもう完璧です。"],
   ency: ["豆知識図鑑", "正解した国の豆知識が図鑑にたまっていきます。全600件、ディープちゃんと一緒にコンプリートを目指せます。"],
-  flag: ["国旗", "購入版なら、30の国・地域すべての国旗に挑戦できます。似ている国旗の見分け方も、くり返すうちに自然と身につきます。とじると、また新しい5問から遊べます。", "🔒 国旗クイズの続きは購入版で（体験版は5問ずつ）"],
-  silhouette: ["シルエット", "購入版なら、30の国・地域すべての形に挑戦できます。形で国がわかるようになると、地図がぐっと読みやすくなります。とじると、また新しい5問から遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は5問ずつ）"]
+  flag: ["国旗", "購入版なら、30の国・地域すべての国旗に挑戦できます。似ている国旗の見分け方も、くり返すうちに自然と身につきます。体験版は、また明日5問遊べます。", "🔒 国旗クイズの続きは購入版で（体験版は1日5問まで）"],
+  silhouette: ["シルエット", "購入版なら、30の国・地域すべての形に挑戦できます。形で国がわかるようになると、地図がぐっと読みやすくなります。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]
 };
 var SEMI_LOCK_MODES = ["flag","silhouette"], SEMI_LOCK_LIMIT = 5;
 function isSemiMode(mode){ return TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(mode) !== -1; }
-function semiAnswered(g){ return g && g.answered ? Object.keys(g.answered).length : 0; }
+function semiToday(){ var d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function semiCount(mode){ try { var v = JSON.parse(localStorage.getItem("deep_semi_"+mode)||"null"); return (v && v.d === semiToday()) ? (v.n||0) : 0; } catch(e){ return 0; } }
+function semiBump(mode){ try { localStorage.setItem("deep_semi_"+mode, JSON.stringify({ d: semiToday(), n: semiCount(mode)+1 })); } catch(e){} }
+function isSemiBlocked(mode){ return isSemiMode(mode) && semiCount(mode) >= SEMI_LOCK_LIMIT; }
+function syncSemiButtons(){ if (!els || !els.modeBtns) return; els.modeBtns.forEach(function(b){ var m = b.getAttribute("data-mode"); if (isSemiMode(m)) b.classList.toggle("trial-locked", isSemiBlocked(m)); }); }
 function openTrialLock(key){
   var info = TRIAL_LOCK_INFO[key];
   var t = document.getElementById("trialLockTitle"), d = document.getElementById("trialLockDesc");
@@ -1791,6 +1795,12 @@ function renderRound(){
     showComplete();
     return;
   }
+  if(isSemiBlocked(game.mode)){
+    els.choices.innerHTML = "";
+    els.mapInstruction.innerHTML = '<span>🔒 今日の5問は終わりました</span><span class="reading">また明日遊べます（続きは購入版で）</span>';
+    openTrialLock(game.mode);
+    return;
+  }
   var code = game.queue[game.idx];
   game.current = code;
   window.deepMotion?.round(DATA[code].region,isReverseMode(game.mode),false,game.mode==="silhouette");
@@ -1965,12 +1975,7 @@ function updateStatsUI(){
 }
 
 els.nextBtn.addEventListener("click", function(){
-  if (isSemiMode(game.mode) && semiAnswered(game) >= SEMI_LOCK_LIMIT) {
-    var semiMode = game.mode;
-    startMode(semiMode, true);
-    openTrialLock(semiMode);
-    return;
-  }
+  if (isSemiMode(game.mode)) { semiBump(game.mode); syncSemiButtons(); }
   game.idx++;
   if(!TRIAL_BUILD && game.idx===TOTAL && game.total===TOTAL && game.mode!=="weak" && game.mode!=="alpha" &&
      ALL_CODES.every(code=>game.answered[code] && game.queue.includes(code))){
@@ -2091,7 +2096,7 @@ function startMode(mode, forceFresh){
   } else {
     game = freshGameForMode(mode);
   }
-  if (isSemiMode(mode) && semiAnswered(game) >= SEMI_LOCK_LIMIT) game = freshGameForMode(mode);
+
   // 回答した直後（「つぎへ」を押す前）にモードを切り替えて戻ると、回答済みの問題が再出題されて
   // 押せなくなるため、回答済みの問題は飛ばす（愛知県版で見つかった不具合の対策）
   while(game.idx < game.queue.length && game.answered[game.queue[game.idx]]) game.idx++;
@@ -2469,7 +2474,7 @@ els.modeBtns.forEach(function(btn){
   if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(btn.getAttribute("data-mode")) !== -1) {
     var gl = document.createElement("span");
     gl.className = "semi-lock";
-    gl.setAttribute("aria-label", "体験版は5問ずつ");
+    gl.setAttribute("aria-label", "体験版は1日5問まで");
     gl.innerHTML = '<svg viewBox="0 0 16 18" width="0.85em" height="0.95em" aria-hidden="true"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#2e9e5b" stroke-width="2"/><rect x="2" y="7.5" width="12" height="9.5" rx="2" fill="#34b36a"/><circle cx="8" cy="12" r="1.5" fill="#fff"/></svg>';
     btn.insertBefore(gl, btn.firstChild);
   }
@@ -2496,6 +2501,7 @@ if (els.trialLockClose) els.trialLockClose.addEventListener("click", function(){
 if (els.trialLockOverlay) els.trialLockOverlay.addEventListener("click", function(e){ if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show"); });
 
 // ---------- init ----------
+syncSemiButtons();
 syncWeakModeButton();
 updatePlayStreak();
 var initialMode=load("deep_last_mode","random");
