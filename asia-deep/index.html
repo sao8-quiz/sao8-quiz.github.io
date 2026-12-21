@@ -506,11 +506,11 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu .start{background:linear-gradient(#aa7938,#273653 34%,#071a47)}
 .deep-menu [data-guide="purchase"],.deep-menu #deepSeriesToggle{font-size:clamp(9px,3.2cqw,23px)}
 .deep-menu #deepInstall{font-size:clamp(7px,2.35cqw,17px)}
-.deep-menu [data-guide="purchase"]{font-size:clamp(9px,3.2cqw,23px)!important;line-height:1.05;padding-top:.85em;background:linear-gradient(#f6d27a,#c8922e 55%,#8f5f14);color:#2a1500;text-shadow:0 1px 0 #ffe9b0;border-color:#fff0c2;box-shadow:inset 0 0 0 1px #a8761f,0 0 7px #ffd47a99,0 2px 4px #0009;position:relative;overflow:hidden}
-.deep-menu [data-guide="purchase"]::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8 50%,transparent);animation:deepBuyShine 3.2s ease-in-out infinite;pointer-events:none}
+.deep-menu [data-guide="purchase"].deep-buy-trial{font-size:clamp(9px,3.2cqw,23px)!important;line-height:1.05;padding-top:.85em;background:linear-gradient(#f6d27a,#c8922e 55%,#8f5f14);color:#2a1500;text-shadow:0 1px 0 #ffe9b0;border-color:#fff0c2;box-shadow:inset 0 0 0 1px #a8761f,0 0 7px #ffd47a99,0 2px 4px #0009;position:relative;overflow:hidden}
+.deep-menu [data-guide="purchase"].deep-buy-trial::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8 50%,transparent);animation:deepBuyShine 3.2s ease-in-out infinite;pointer-events:none}
 .deep-buy-price{display:block;font:800 clamp(7px,2.5cqw,18px)/1.1 system-ui,sans-serif;margin-top:1px}
 @keyframes deepBuyShine{0%,60%{left:-60%}100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.deep-menu [data-guide="purchase"]::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.deep-menu [data-guide="purchase"].deep-buy-trial::after{animation:none}}
 @container (max-width: 310px){
   .deep-menu button:not(.major){white-space:normal;word-break:keep-all;text-wrap:balance;padding:0}
   .deep-menu .major{font-size:4.5cqw}
@@ -2561,7 +2561,7 @@ els.modeBtns.forEach(function(btn){
 
 document.querySelectorAll("#seriesNext a").forEach(function(a){ a.addEventListener("click", function(){ trackTrial("series_click", a.getAttribute("data-game")); }); });
 (function(){ var b = document.getElementById("trialNextBtn"); if (b) b.addEventListener("click", function(){ openTrialLock(game.mode === "reverseEasy" ? "reverseBlock" : "reverseBlock"); trialLockKey = "complete_" + game.mode; }); })();
-(function(){ if (!TRIAL_BUILD) { var l = document.querySelector(".deep-buy-label"); if (l) l.textContent = "購入方法"; } var pb = document.querySelector('.deep-menu [data-guide="purchase"]'); if (pb) pb.addEventListener("click", function(){ trackTrial("trial_title_buy", "title"); }); })();
+(function(){ var pb = document.querySelector('.deep-menu [data-guide="purchase"]'); if (pb) { if (TRIAL_BUILD) pb.classList.add("deep-buy-trial"); else pb.innerHTML = '購入方法 <span class="deep-caret" aria-hidden="true">▶</span>'; } if (pb) pb.addEventListener("click", function(){ trackTrial("trial_title_buy", "title"); }); })();
 if (els.trialLockBuy) { els.trialLockBuy.href = BOOTH_URL; els.trialLockBuy.addEventListener("click", function(){ trackTrial("trial_buy_click", trialLockKey); }); }
 if (els.trialLockClose) els.trialLockClose.addEventListener("click", function(){ els.trialLockOverlay.classList.remove("show"); });
 if (els.trialLockOverlay) els.trialLockOverlay.addEventListener("click", function(e){ if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show"); });
