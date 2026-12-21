@@ -333,6 +333,12 @@ svg.worldmap.zoomed{ overflow:hidden; }
 .trial-next{ margin:8px 0 4px; padding:10px 12px; border-radius:12px; background:rgba(52,179,106,0.10); border:1px solid rgba(52,179,106,0.45); font-size:0.85rem; line-height:1.55; }
 .trial-next p{ margin:0 0 8px; }
 .trial-next-btn{ display:inline-block; padding:7px 16px; border-radius:999px; border:0; background:#c0462f; color:#fff !important; font-weight:700; font-size:0.85rem; text-decoration:none; cursor:pointer; }
+.series-next{ margin:8px 0 4px; font-size:0.82rem; }
+.series-next p{ margin:0 0 6px; font-weight:700; }
+.series-next-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.series-next-row a{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px; border-radius:10px; border:1px solid rgba(120,120,160,0.35); text-decoration:none; color:inherit; font-weight:700; font-size:0.78rem; line-height:1.2; text-align:center; }
+.series-next-row img{ width:44px; height:44px; border-radius:50%; }
+.series-next-row small{ display:block; font-weight:500; font-size:0.68rem; opacity:0.8; }
 .ency-blur{ filter:blur(4px); user-select:none; pointer-events:none; }
 .ency-trial-banner{ margin:0 0 10px; padding:10px 12px; border-radius:12px; background:rgba(192,70,47,0.08); border:1px solid rgba(192,70,47,0.35); font-size:0.84rem; line-height:1.55; text-align:center; }
 .ency-trial-banner p{ margin:0 0 8px; }
@@ -785,6 +791,14 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
     <div class="trial-next" id="trialNext" hidden>
       <p id="trialNextText"></p>
       <button type="button" class="trial-next-btn" id="trialNextBtn">購入版でできること</button>
+    </div>
+    <div class="series-next" id="seriesNext">
+      <p>ディープちゃんの仲間とも、旅に出てみませんか？</p>
+      <div class="series-next-row">
+        <a href="https://sao8-quiz.github.io/japan-sana/?utm_source=asia-deep&amp;utm_medium=complete" target="_blank" rel="noopener" data-game="sana"><img src="./series-sana.webp" alt="" width="56" height="56"><span>サナちゃん<small>日本47都道府県</small></span></a>
+        <a href="https://sao8-quiz.github.io/usa-muse/?utm_source=asia-deep&amp;utm_medium=complete" target="_blank" rel="noopener" data-game="muse"><img src="./series-muse.webp" alt="" width="56" height="56"><span>ミューちゃん<small>全米50州</small></span></a>
+        <a href="https://sao8-quiz.github.io/europe-rock/?utm_source=asia-deep&amp;utm_medium=complete" target="_blank" rel="noopener" data-game="rock"><img src="./series-rock.webp" alt="" width="56" height="56"><span>ロックちゃん<small>ヨーロッパ</small></span></a>
+      </div>
     </div>
     <div class="restart-row">
       <button class="region-nav-btn" id="prevRegionBtn" hidden>← 前の地域</button>
@@ -2545,6 +2559,7 @@ els.modeBtns.forEach(function(btn){
   });
 });
 
+document.querySelectorAll("#seriesNext a").forEach(function(a){ a.addEventListener("click", function(){ trackTrial("series_click", a.getAttribute("data-game")); }); });
 (function(){ var b = document.getElementById("trialNextBtn"); if (b) b.addEventListener("click", function(){ openTrialLock(game.mode === "reverseEasy" ? "reverseBlock" : "reverseBlock"); trialLockKey = "complete_" + game.mode; }); })();
 (function(){ if (!TRIAL_BUILD) { var l = document.querySelector(".deep-buy-label"); if (l) l.textContent = "購入方法"; } var pb = document.querySelector('.deep-menu [data-guide="purchase"]'); if (pb) pb.addEventListener("click", function(){ trackTrial("trial_title_buy", "title"); }); })();
 if (els.trialLockBuy) { els.trialLockBuy.href = BOOTH_URL; els.trialLockBuy.addEventListener("click", function(){ trackTrial("trial_buy_click", trialLockKey); }); }
