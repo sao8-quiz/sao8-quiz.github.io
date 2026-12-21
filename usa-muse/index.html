@@ -2182,10 +2182,6 @@ function voyage(v){
  }
 }
 function show(c){
- // A surprise dance borrows the cheer sprites without changing the selected outfit.
- if(c==='cheerSway'||el.classList.contains('cheerSway')){
-  el.toggleAttribute('data-cheer',isCheerSelected()||(c==='cheerSway'&&canWearCheer()));
- }
  if(swayFrame){cancelAnimationFrame(swayFrame);swayFrame=0}
  if(c==='cheerSway')sideDance();
  if(adventures&&c!=='outing')adventures.clear();if(enabled){discover(c);if((c===''||c==='point')&&isCheerSelected())discover('cheerIdle')}if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');if(c==='cheerJump')el.setAttribute('data-cheer-leap',String(++cheerLeap%2));el.setAttribute('class',c);
@@ -2262,7 +2258,32 @@ function canWearSuit(i){return !!suits[i]&&(i===CHEER_INDEX?canWearCheer():total
 // Cheer is a session-only choice. Older saves may still have it selected.
 if(savedOutfit===CHEER_INDEX)savedOutfit=0;
 outfit=canWearSuit(savedOutfit)?savedOutfit:0;
-function isCheerSelected(){return outfit===CHEER_INDEX&&canWearCheer()}
+// A temporary appearance never grants or saves the paid costume.
+const CHEER_BONUS_MS=60000, CHEER_COOLDOWN_MS=300000;
+let cheerBonusTimer=null,nextCheerBonus=0;
+function isCheerSelected(){return cheerBonusTimer!==null||(outfit===CHEER_INDEX&&canWearCheer())}
+function stopCheerBonus(){
+ if(cheerBonusTimer===null)return;
+ clearTimeout(cheerBonusTimer);
+ cheerBonusTimer=null;
+ nextCheerBonus=Date.now()+CHEER_COOLDOWN_MS;
+ dress();
+}
+function startCheerBonus(){
+ cheerBonusTimer=setTimeout(()=>{
+  stopCheerBonus();
+  clearTimeout(done);
+  show('');
+  wake();
+ },CHEER_BONUS_MS);
+ dress();
+ const note=$m('giftNote');
+ note.textContent='チアタイム！ 60秒間応援するよ';
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>note.textContent='',3000);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){show('');wake()}
+ else play('cheerSway',cheerMotionTimes.cheerSway);
+}
 function dress(){
  const i=suits[outfit][2],cheer=isCheerSelected();
  el.toggleAttribute('data-costume',i>=0&&!cheer);
@@ -2298,7 +2319,7 @@ function openCloset(){museum();clearTimeout(idle);
  const b=document.createElement('button');b.type='button';b.disabled=!canWearSuit(i);
  b.textContent=(i===outfit?'✓ ':'')+name+(b.disabled?(i===CHEER_INDEX?'　🔒 購入版で全50州クリア':'　あと'+(min-totalWins)+'問'):'');
  b.setAttribute('aria-pressed',String(i===outfit));
- b.onclick=()=>{if(!canWearSuit(i))return;outfit=i;if(i!==CHEER_INDEX){savedOutfit=i;try{localStorage.setItem('museLook',i)}catch{}}dress();$m('closet').close();reset()};
+ b.onclick=()=>{if(!canWearSuit(i))return;stopCheerBonus();outfit=i;if(i!==CHEER_INDEX){savedOutfit=i;try{localStorage.setItem('museLook',i)}catch{}}dress();$m('closet').close();reset()};
  list.appendChild(b)
  });
  $m('closet').showModal()
@@ -2461,11 +2482,12 @@ function syncMuse(){if(gesture){clearTimeout(gesture.timer);gesture=null}tapsAt=
 }
 button.addEventListener('click',()=>{
  enabled=!enabled;
+ if(!enabled)stopCheerBonus();
  try{localStorage.setItem(pref,enabled?'on':'off')}catch{}
  syncMuse()
 });
 syncMuse();
-function setTourMode(on){tourPresenting=!!on;clearTimeout(idle);clearTimeout(done);if(frame){cancelAnimationFrame(frame);frame=0}if(gesture){clearTimeout(gesture.timer);gesture=null}show('');if(!tourPresenting)wake()}
+function setTourMode(on){if(on)stopCheerBonus();tourPresenting=!!on;clearTimeout(idle);clearTimeout(done);if(frame){cancelAnimationFrame(frame);frame=0}if(gesture){clearTimeout(gesture.timer);gesture=null}show('');if(!tourPresenting)wake()}
 function relax(){
  if(!enabled||tourPresenting)return;
  wake();clearTimeout(idle);clearTimeout(done);
@@ -2475,14 +2497,19 @@ function relax(){
 const RARE_CHEER_CHANCE=.10;
 function idleAction(){
  if(!enabled||tourPresenting)return;
+ if(cheerBonusTimer!==null){
+  wake();
+  return;
+ }
  if(isCheerSelected()){
   if(cheerRunNext&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cheerRunNext=false;play('cheerRun',cheerMotionTimes.cheerRun)}
   else{cheerRunNext=true;start()}
   return;
  }
- if(canWearCheer()&&!el.getAttribute('class')&&!el.closest('[inert]')&&el.getClientRects().length
-    &&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.random()<RARE_CHEER_CHANCE){
-  play('cheerSway',cheerMotionTimes.cheerSway);
+ if(Date.now()>=nextCheerBonus&&!document.hidden&&!document.querySelector('dialog[open]')
+    &&!el.getAttribute('class')&&!el.closest('[inert]')&&el.getClientRects().length
+    &&Math.random()<RARE_CHEER_CHANCE){
+  startCheerBonus();
   return;
  }
  if(relaxNext){relaxNext=false;relax()}
@@ -2504,13 +2531,13 @@ if(isCheerSelected()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);
  if(c==='cheerSway'){
   clearTimeout(idle);
-  idle=setTimeout(idleAction,t+(isCheerSelected()?800:15000));
+  idle=setTimeout(idleAction,t+800);
  }
  done=setTimeout(()=>show(''),t)}
 function reset(){misses=0;clearTimeout(done);n=0;show('');wake()}
 for(const key of ['pointerdown','touchstart','keydown','wheel'])document.addEventListener(key,wake,{passive:true,capture:true});
 reset();
-return {reset,setTourMode,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2)special('worry');else play('miss',800);return}
+return {reset,setTourMode,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2&&cheerBonusTimer===null)special('worry');else play('miss',800);return}
 if(isCheerSelected()){const key=graded&&count%3===0?'cheerKick':'cheerJump';play(key,cheerMotionTimes[key]);return}
 if(graded&&weak){special('clap',1250,884,578,()=>{if(count%5===0)spinAgain();else play('jump',780)});return}
 if(mode==='alpha'||mode==='kana'){play('jump',780);return}if(count%5===3){play('jump',750);clearTimeout(done);done=setTimeout(()=>play('reward fist',1150),750);return}if(count%5===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
