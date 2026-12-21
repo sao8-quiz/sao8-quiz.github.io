@@ -167,6 +167,10 @@ src = must_replace(src, '<a class="lang-switch" id="langSwitch" href="en.html" h
                    '<a class="lang-switch" id="langSwitch" href="./" hreflang="ja" lang="ja">🌐 日本語</a>')
 src = must_replace(src, '<link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/japan-sana/">\n<link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/japan-sana/en.html">\n', '')
 src = must_replace(src, 'aria-pressed="false" hidden><span>Full version</span></button>', 'aria-pressed="false" hidden><span>Full</span></button>')
+# タイトル画面の題字を英語に（日本語の題字の上に英語の題字プレートを重ねる。作り方は make_title.py）
+src = must_replace(src, '<div class="sana-splash-menu"',
+                   '<img class="sana-en-title" src="title-en.webp?v=1" alt="" aria-hidden="true" width="715" height="320">\n<div class="sana-splash-menu"')
+EN_CSS_TITLE = "#sanaTitle .sana-en-title{position:absolute;left:12.221%;top:9.569%;width:75.983%;height:auto;z-index:2;pointer-events:none}"
 # ---------- 4. head（言語・題名・説明・正規URL） ----------
 TITLE = "Japan Map Quiz with Sana — 47 Prefectures | Free trial"
 DESC = "Learn all 47 prefectures of Japan on the map with Sana. Name the prefecture, find it on the map, guess from its shape or flag, and learn the capitals. Plays right in your phone or PC browser."
@@ -188,7 +192,7 @@ src = must_replace(src, '<meta charset="utf-8">', '<meta charset="utf-8">\n<scri
 
 # 英語は単語が長いので、上部のボタンと見出しだけ少し詰める
 EN_CSS = 'html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important} html[lang="en"] .mode-btn[data-mode^="reverse"]{font-size:.56rem!important;letter-spacing:-.06em!important} html[lang="en"] .header .title{flex:none!important;min-width:max-content} html[lang="en"] .header .title-main{font-size:10px!important;letter-spacing:-.02em} html[lang="en"] .header .stat .lbl{letter-spacing:-.04em}'
-src = must_replace(src, "</head>", "<style id=\"en-fit-css\">" + EN_CSS + "</style>\n</head>")
+src = must_replace(src, "</head>", "<style id=\"en-fit-css\">" + EN_CSS + EN_CSS_TITLE + "</style>\n</head>")
 
 # ---------- 5. 体験版の設定（ロック画面の説明など） ----------
 LOCK_EN = {
