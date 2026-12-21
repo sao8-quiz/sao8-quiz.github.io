@@ -329,6 +329,7 @@ svg.worldmap.zoomed{ overflow:hidden; }
 .overlay-btn{ flex:1; padding:9px 0; border-radius:20px; font-weight:700; font-size:0.85rem; cursor:pointer; border:1px solid var(--choice-border); background:var(--choice-bg); color:var(--ink); }
 .overlay-btn.danger{ background:var(--map-wrong); border-color:var(--map-wrong); color:#fff8f1; }
 .mode-btn.trial-locked{ opacity:0.62; }
+.semi-lock{ display:inline-block; margin-right:3px; vertical-align:-0.1em; }
 .icon-btn.trial-locked{ opacity:0.55; }
 
 @media (min-width:481px){
@@ -1971,7 +1972,7 @@ function updateStatsUI(){
 }
 
 els.nextBtn.addEventListener("click", function(){
-  if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(game.mode) !== -1) semiLockBump(game.mode);
+  if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(game.mode) !== -1) { semiLockBump(game.mode); if (isSemiLocked(game.mode)) els.modeBtns.forEach(function(b){ if (b.getAttribute("data-mode") === game.mode) b.classList.add("trial-locked"); }); }
   game.idx++;
   if(!TRIAL_BUILD && game.idx===TOTAL && game.total===TOTAL && game.mode!=="weak" && game.mode!=="alpha" &&
      ALL_CODES.every(code=>game.answered[code] && game.queue.includes(code))){
@@ -2465,6 +2466,14 @@ els.modeBtns.forEach(function(btn){
   if (isLockedMode(btn.getAttribute("data-mode"))) {
     btn.classList.add("trial-locked");
     btn.insertAdjacentText("afterbegin", "\ud83d\udd12 ");
+  }
+  if (TRIAL_BUILD && SEMI_LOCK_MODES.indexOf(btn.getAttribute("data-mode")) !== -1) {
+    var gl = document.createElement("span");
+    gl.className = "semi-lock";
+    gl.setAttribute("aria-label", "体験版は5問まで");
+    gl.innerHTML = '<svg viewBox="0 0 16 18" width="0.85em" height="0.95em" aria-hidden="true"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#2e9e5b" stroke-width="2"/><rect x="2" y="7.5" width="12" height="9.5" rx="2" fill="#34b36a"/><circle cx="8" cy="12" r="1.5" fill="#fff"/></svg>';
+    btn.insertBefore(gl, btn.firstChild);
+    if (isSemiLocked(btn.getAttribute("data-mode"))) btn.classList.add("trial-locked");
   }
   btn.addEventListener("click", function(){
     var mode = btn.getAttribute("data-mode");
