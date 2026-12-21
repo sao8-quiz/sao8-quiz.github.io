@@ -1,0 +1,866 @@
+(()=>{
+  const actor=document.getElementById('deepActor'), stage=actor.parentElement;
+  const figure=actor.querySelector('.figure'), sprite=actor.querySelector('.sprite');
+  const title=document.getElementById('deepTitle'), toggle=document.getElementById('deepActorToggle');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const frames=['jump','cry','wink','think','blush','shock','sleep','point','kiss','walk','stride','held'];
+  const timers=new Set();
+  let gesture, trip, motion, taps=[], lastTap='', southeast=false, homePose='idle';
+  const active=()=>!closet.open&&title.hidden&&!actor.hidden&&!document.hidden;
+  const closet=document.getElementById('deepCloset'), list=document.getElementById('deepLooks');
+  const notice=document.getElementById('deepGift');
+  // Stable keys keep saved choices valid when the list is reordered.
+  const looks=[
+    ['auto','Ao dai',0],['lotus','Lotus & non la',0],
+    ['yukata','Floral yukata',3,0],['panda','With a panda',5,1],
+    ['tea','Tea picking',8,8],['hanbok','Hanbok',10,2],
+    ['explore','Explorer outfit',12,10],['climb','Mountain gear',15,4],
+    ['sari','Sari',18,5],['ride','Riding outfit',20,3],
+    ['dive','Diver',23,7],['boat','Boat trip',25,11],
+    ['grape','Grape harvest',28,6],['dance','Thai dance costume',30,9],
+    ['sailor','Sailor uniform',0]
+  ].map(([key,name,min,cell])=>({key,name,min,cell}));
+  const sailorFrames={idle:0,jump:1,cry:2,wink:3,think:4,shock:5,sleep:6,point:7,blush:8,kiss:8,held:5};
+  let wins=0,paid=false,cleared=false,look=looks[0],giftTimer;
+  function read(k){try{return localStorage.getItem('deep_'+k)}catch{return null}}
+  function saveLook(k,v){try{localStorage.setItem('deep_'+k,String(v))}catch{}}
+  function available(item){return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function setupCloset(isPaid,prior){
+    paid=isPaid;
+    const stored=read('wins');
+    wins=stored===null?prior:Number(stored)||0;
+    if(stored===null)saveLook('wins',wins);
+    cleared=read('sailor_clear')==='1';
+    const saved=read('look');
+    look=looks.find(item=>item.key===saved&&available(item))||looks[0];
+  }
+  function gift(item){
+    if(!item)return;
+    clearTimeout(giftTimer);
+    notice.textContent='🎁 '+item.name+' earned!';
+    giftTimer=setTimeout(()=>notice.textContent='',3200);
+  }
+  function earn(){
+    wins++;saveLook('wins',wins);
+    gift(looks.find(item=>item.min===wins));
+  }
+  function unlockSailor(){
+    if(!paid||cleared)return;
+    cleared=true;saveLook('sailor_clear',1);
+    gift(looks.find(item=>item.key==='sailor'));
+  }
+  function atlasPosition(i,columns=4){
+    return (i%columns)*100/(columns-1)+'% '+Math.floor(i/columns)*50+'%';
+  }
+  let replay=null;
+  const secrets=window.createSecretTrips(stage,actor,closet,e=>{replay=e;closet.close()});
+  document.getElementById('deepDress').onclick=()=>{
+    cancel();
+    document.getElementById('deepWinCount').textContent='Total '+wins+' correct';
+    list.replaceChildren();
+    for(const item of looks){
+      const btn=document.createElement('button'),pic=document.createElement('span');
+      const name=document.createElement('strong'),hint=document.createElement('small');
+      const special=item.key==='sailor',selected=look===item;
+      btn.type='button';btn.disabled=!available(item);btn.dataset.look=item.key;
+      btn.setAttribute('aria-pressed',String(selected));
+      pic.setAttribute('aria-hidden','true');
+      if(item.cell!=null)pic.style.backgroundPosition=atlasPosition(item.cell);
+      name.textContent=special&&btn.disabled?'Secret outfit':item.name;
+      hint.textContent=selected?'✓ Wearing':!btn.disabled?'Wear':special?'Clear all 30 in the full version':(item.min-wins)+' more to go';
+      btn.append(pic,name,hint);
+      if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
+      btn.onclick=()=>{
+        if(!available(item)){
+          if(special){
+            btn.classList.remove('peek');void btn.offsetWidth;btn.classList.add('peek');
+            hint.textContent='Clear all 30 in the full version and…';
+            try{gtag('event','trial_secret_peek',{feature:'sailor'})}catch(e){}
+          }
+          return;
+        }
+        look=item;saveLook('look',look.key);
+        if(actor.hidden){actor.hidden=false;saveLook('actor_visible',true)}
+        closet.close();
+      };
+      list.append(btn);
+    }
+    secrets.tab(false);closet.showModal();list.scrollTop=0;
+  };
+  closet.onclose=()=>{
+    const e=replay;replay=null;
+    if(!e||presenting||!title.hidden){sync();return}
+    cancel();
+    actor.classList.add('traveling');
+    secrets.play(e,sync);
+  };
+  function later(ms,fn){
+    const id=setTimeout(()=>{timers.delete(id);if(active())fn()},ms);
+    timers.add(id);
+  }
+  // Hair tips trail the roots. Each band leaves the face, hand and dress fixed.
+  // Source, width relative to the actor, [side, inner edge, top, bottom].
+  const hairArt={
+    idle:['actor.webp',1.32,[-1,.36,.47,.73],[1,.64,.34,.73]],
+    lookback:['actor-lookback.webp',600/656*1.25,[-1,.40,.30,.76]],
+    sailor:['actor-sailor.webp',1,[-1,.34,.44,.61],[1,.67,.31,.61]],
+    lotus:['actor-lotus.webp',1,[1,.60,.35,.72]]
+  };
+  const hairCanvas=document.createElement('canvas');
+  hairCanvas.className='idle-hair';
+  hairCanvas.setAttribute('aria-hidden','true');
+  const hairCtx=hairCanvas.getContext('2d');
+  const hairImages=new Map();
+  let hairTimer;
+  function stopHair(){
+    clearTimeout(hairTimer);
+    hairCanvas.remove();
+    sprite.classList.remove('hair-ready');
+  }
+  function startHair(){
+    stopHair();
+    const key=actor.dataset.outfit==='sailor'?'sailor':actor.dataset.pose;
+    if(!hairCtx||!hairArt[key]||reduced.matches)return;
+    const [file,ratio,...bands]=hairArt[key];
+    let img=hairImages.get(file);
+    if(!img){
+      img=new Image();
+      img.src='./'+file;
+      hairImages.set(file,img);
+    }
+    const w=320,h=400;
+    const base=document.createElement('canvas');
+    base.width=hairCanvas.width=w;
+    base.height=hairCanvas.height=h;
+    const ctx=base.getContext('2d');
+    if(!ctx)return;
+    function draw(){
+      if(!active()||!actor.hasAttribute('data-breathing')||reduced.matches){stopHair();return}
+      if(!img.complete){hairTimer=setTimeout(draw,80);return}
+      if(!img.naturalWidth)return;
+      if(!hairCanvas.parentNode){
+        const cols=key==='sailor'?3:1;
+        const height=w*ratio*img.naturalHeight/img.naturalWidth;
+        ctx.drawImage(img,0,0,img.naturalWidth/cols,img.naturalHeight/cols,(1-ratio)*w/2,h-height,w*ratio,height);
+        sprite.append(hairCanvas);
+        sprite.classList.add('hair-ready');
+      }
+      hairCtx.clearRect(0,0,w,h);
+      hairCtx.drawImage(base,0,0);
+      const t=performance.now()/1000;
+      for(const [side,edge,top,bottom] of bands){
+        const x=Math.round(edge*w),left=side<0?0:x,width=side<0?x:w-x;
+        const first=Math.round(top*h),last=Math.round(bottom*h);
+        hairCtx.clearRect(left,first,width,last-first);
+        for(let y=first;y<last;y++){
+          const u=(y-first)/(last-first);
+          const wind=Math.sin(t*2.3-u*2+side*.35)+.35*Math.sin(t*4.4-u*3);
+          const d=side*wind*Math.sin(Math.PI*u)*u*19;
+          hairCtx.drawImage(base,left,y,width,1,side<0?-d:left,y,width+d,1);
+        }
+      }
+      hairTimer=setTimeout(draw,65);
+    }
+    draw();
+  }
+  function cancel(){
+    stopHair();
+    delete actor.dataset.breathing;
+    secrets.stop();
+    stopDance();
+    stage.querySelector(".deepWhale")?.remove();
+    delete actor.dataset.scene;
+    label.textContent="";actor.classList.remove("traveling","leaving");
+    timers.forEach(clearTimeout); timers.clear();
+    motion?.cancel(); trip?.cancel(); trip=null;
+    actor.querySelectorAll('i').forEach(el=>el.remove());
+    sprite.style.transform='';
+    actor.style.translate='';
+    if(gesture){
+      clearTimeout(gesture.timer);
+      if(actor.hasPointerCapture(gesture.id))actor.releasePointerCapture(gesture.id);
+      gesture=null;
+    }
+  }
+  function frame(index){
+    sprite.style.backgroundPosition=atlasPosition(index);
+  }
+  function pose(name,hat=southeast,result=false){
+    stopHair();
+    delete actor.dataset.breathing;
+    actor.dataset.look=presenting?'auto':look.key;
+    if(presenting){hat=false;result=false}
+    delete actor.dataset.scene;
+    delete actor.dataset.idle;
+    delete actor.dataset.outfit;
+    delete actor.dataset.travelFrame;
+    delete actor.dataset.result;
+    // Answer art is separate from the idle trip, even for the same costume.
+    if(result && (look.cell!=null || look.key==='lotus' || (look.key==='auto' && southeast))){
+      actor.classList.remove('hat');
+      actor.dataset.pose=name;
+      actor.dataset.result=name==='cry'?'miss':'win';
+      if(look.cell!=null){
+        actor.dataset.outfit='travel';
+        frame(look.cell);
+      }else{
+        actor.dataset.outfit='lotus';
+        sprite.style.backgroundPosition=name==='cry'?'100% 0':'0 0';
+      }
+      return;
+    }
+    const personal=!presenting&&!actor.classList.contains('traveling')&&name!=='walk'&&name!=='visit'&&name!=='lotus';
+    if(personal&&look.key==='sailor'&&name in sailorFrames){
+      actor.dataset.pose=name;
+      actor.dataset.outfit='sailor';
+      if(result && name!=='cry')actor.dataset.result='win';
+      actor.classList.remove('hat');
+      sprite.style.backgroundPosition=atlasPosition(sailorFrames[name],3);
+      return;
+    }
+    if(personal&&name==='idle'&&look.cell!=null){
+      actor.dataset.pose='visit';
+      actor.classList.remove('hat');
+      frame(look.cell);
+      return;
+    }
+    actor.classList.toggle('hat',hat);
+    actor.dataset.pose=name;
+    const i=frames.indexOf(name);
+    if(i<0)sprite.style.backgroundPosition='';
+    else frame(i);
+  }
+  function animate(steps,ms,repeat=1){
+    if(reduced.matches)return;
+    motion=figure.animate(steps.map(transform=>({transform})),{duration:ms,iterations:repeat,easing:'ease-in-out'});
+  }
+  function burst(symbol,count){
+    if(reduced.matches)return;
+    for(let i=0;i<count;i++){
+      const el=document.createElement('i');
+      el.textContent=symbol;
+      if(symbol==='♥')el.style.color='#ff5190';
+      actor.append(el);
+      const dx=(i%2?1:-1)*actor.offsetWidth*(.32+.16*i/count);
+      const a=el.animate([{opacity:0,transform:'translateX('+dx+'px)'},{opacity:1,offset:.25},{opacity:0,transform:'translate('+dx+'px,-45px)'}],{duration:900,delay:i*75});
+      a.onfinish=()=>el.remove();
+    }
+  }
+  // Costumes in actor-travel.webp, grouped by destination. Vietnam uses the lotus artwork.
+  const stops=[
+    ['392'],['156'],['410','408'],['496','398'],['524','064','417','762','586'],
+    ['356'],['860','795','004'],['462','608','626'],['144','158','104'],
+    ['764'],['458','702','096','116'],['050','360','418'],['704']
+  ];
+  const outfits=new Map(stops.flatMap((codes,index)=>codes.map(code=>[code,index])));
+  const label=document.createElement('b');
+  label.className='destination';actor.append(label);
+  let presenting=false,canTravel=false,reverseMap=false,bag=[],previous='',firstTrip=true;
+  function nextStop(){
+    if(!bag.length){
+      bag=Array.from(outfits.keys());
+      for(let i=bag.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [bag[i],bag[j]]=[bag[j],bag[i]];
+      }
+    }
+    // Show all new scenes over the first two trips, with other stops mixed in.
+    const featured=firstTrip && ![27,23,20].includes(bag.length);
+    let i=bag.findIndex(c=>(!firstTrip || Boolean(scenes[c])===featured)&&outfits.get(c)!==outfits.get(previous));
+    if(i<0)i=bag.findIndex(c=>Boolean(scenes[c])===featured);
+    if(i<0)i=bag.findIndex(c=>outfits.get(c)!==outfits.get(previous));
+    if(bag.length===19)firstTrip=false;
+    previous=bag.splice(i<0?0:i,1)[0];
+    return previous;
+  }
+  // Keep walking, pose changes and destination effects on one clock.
+  const tripSpeed=0.8;
+  actor.style.setProperty('--trip-speed',tripSpeed);
+  const tripLater=(ms,fn)=>later(ms/tripSpeed,fn);
+  const tripAnimate=(steps,ms,repeat)=>animate(steps,ms/tripSpeed,repeat);
+
+  // The boat, diver and tea picker repeat a two-frame action.
+  // Other stops include a third, smiling frame. Never use the quiz miss sheet.
+  function travelFrames(index){
+    const sequence=index===12?['smile','rest','smile','rest']:
+      [7,8,11].includes(index)?['action','rest','action','rest']:
+      ['action','smile','action','rest'];
+    sequence.forEach((key,i)=>tripLater(490+i*550,()=>{
+      if(actor.classList.contains('traveling'))actor.dataset.travelFrame=key;
+    }));
+  }
+  const scenes={
+    '156':{name:'taichi',frames:[],duration:6100},
+    '356':{name:'yoga',frames:[],duration:4900},
+    '764':{name:'elephant',frames:['rest','action','action','smile','smile','action','rest']},
+    '704':{name:'lotusBoat',frames:['rest','action','action','rest','action','rest','action']},
+    '462':{name:'reef',frames:['action','rest','action','rest','action','rest','action']},
+    '144':{name:'tea',frames:['action','rest','action','action','action','action','smile']},
+    '496':{name:'steppe',frames:['action','rest','action','smile','rest','action','smile']},
+    '410':{name:'fan',frames:['action','action','smile','action','action','rest','smile']},
+    '398':{name:'launch',frames:['rest','action','rest','smile','smile','action','smile']}
+  };
+  function playScene(scene){
+    actor.dataset.scene=scene.name;
+    scene.frames.forEach((key,i)=>tripLater(400+i*450,()=>actor.dataset.travelFrame=key));
+    if(scene.name==='taichi'){
+      // Full-body cloud hands. Pause on the extended palms, then settle.
+      frame(0);
+      const poses=[[400,1],[800,2],[1160,5],[1460,3],[1720,4],
+        [2400,3],[2680,5],[3030,6],[3400,7],[3740,8],
+        [4420,9],[4750,6],[5060,10],[5480,11]];
+      poses.forEach(([ms,index])=>tripLater(ms,()=>frame(index)));
+    }else if(scene.name==='yoga'){
+      tripLater(4100,()=>{delete actor.dataset.scene;actor.dataset.travelFrame='smile'});
+    }else if(scene.name==='elephant'){
+      tripLater(1430,()=>tripAnimate(['none','rotate(13deg) translateX(8%)','rotate(-4deg)','none'],800));
+    }else if(scene.name==='lotusBoat'){
+      frame(11);
+      tripAnimate(['none','rotate(3deg)','rotate(-3deg)','none'],1900,2);
+    }else if(scene.name==='reef'){
+      tripAnimate(['none','translate(-10%,-13%) rotate(8deg)','translate(5%,2%)','none'],1800,2);
+    }else if(scene.name==='tea'){
+      tripLater(1900,()=>tripAnimate(['none','rotate(5deg)','rotate(5deg)','none'],1080));
+    }else if(scene.name==='steppe'){
+      tripAnimate(['translateX(26%)','translateX(-23%)','translateX(-23%)','translateX(26%)','none'],3700);
+    }else if(scene.name==='fan'){
+      tripAnimate(['none','rotate(-10deg)','rotate(8deg)','rotate(-9deg)','none','scaleY(.88)','none'],3550);
+    }else{
+      tripLater(1700,()=>tripAnimate(['none','rotate(-8deg)','none'],850,2));
+    }
+  }
+  function visit(code){
+    const index=outfits.get(code);
+    pose('visit',false);
+    if(index!==12)frame(index);
+    label.textContent=COUNTRY_DATA[code].name;
+    if(scenes[code]){playScene(scenes[code]);return}
+    travelFrames(index);
+    if(index===3||index===4)tripAnimate(['none','translateY(-9%)','none'],540,4);
+    else if(index===2)tripAnimate(['none','rotate(7deg) translateY(5%)','none'],1300);
+    else if(index===7||index===11)tripAnimate(['none','translate(5%,-5%) rotate(6deg)','none'],1200,2);
+    else tripAnimate(['none','rotate(-6deg)','rotate(5deg)','none'],1200,2);
+  }
+  function journey(){
+    if(!canTravel||reduced.matches||document.getElementById('worldSvg').classList.contains('zoomed')){
+      rest();return;
+    }
+    actor.classList.add('traveling');
+    pose('walk',true);
+    const base=actor.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
+    let x=0,y=0;
+    const surprise=secrets.pick();
+    // One break between two countries, never on the way home.
+    const breakAt=1+Math.floor(Math.random()*3);
+    function walk(dx,dy,duration,done){
+      label.textContent='';
+      pose('walk',true);
+      sprite.style.transform=dx<x?'scaleX(-1)':'';
+      for(let t=210;t<duration;t+=210)tripLater(t,()=>frame(9+Math.round(t/210)%2));
+      trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration:duration/tripSpeed,fill:'forwards'});
+      trip.onfinish=()=>{
+        if(!active()||!actor.classList.contains('traveling'))return;
+        x=dx;y=dy;
+        actor.style.translate=x+'px '+y+'px';trip.cancel();trip=null;
+        sprite.style.transform='';
+        done();
+      };
+    }
+    function leg(remaining){
+      const special=remaining===4&&surprise;
+      const code=special?special.code:remaining?nextStop():null;
+      let dx=0,dy=0,local=false;
+      if(code){
+        const country=COUNTRY_DATA[code];
+        const matrix=document.getElementById('mapZoomLayer').getScreenCTM();
+        if(!matrix){rest();return}
+        const point=new DOMPoint(...country.centroid).matrixTransform(matrix);
+        dx=Math.max(bounds.left+9,Math.min(bounds.right-base.width-10,point.x-base.width/2))-base.left;
+        if(['398','764','462'].includes(code))dx=Math.max(dx,bounds.left+base.width*.48-base.left);
+        const tools=stage.querySelector('.map-tools').getBoundingClientRect();
+        const top=base.right+dx+base.width*.35>tools.left?tools.bottom:bounds.top;
+        dy=Math.min(bounds.bottom-26,Math.max(top+base.height*1.15,point.y))-base.bottom;
+        local=country.region==='Southeast Asia';
+      }
+      const duration=Math.min(2700,Math.max(850,Math.hypot(dx-x,dy-y)*10));
+      if(remaining===breakAt){
+        walk((x+dx)/2,(y+dy)/2,duration/2,()=>{
+          pose(Math.random()<.5?'seated':'breather',false);
+          later(20000,()=>walk(dx,dy,duration/2,arrive));
+        });
+      }else{
+        walk(dx,dy,duration,arrive);
+      }
+      function arrive(){
+        if(!code){
+          delayJourney();
+          rest();
+          return;
+        }
+        if(special){
+          secrets.play(special,()=>leg(remaining-1),tripSpeed);
+          return;
+        }
+        if(local){
+          pose('lotus',true);label.textContent=COUNTRY_DATA[code].name;
+          tripLater(540,()=>actor.dataset.travelFrame='smile');
+          tripLater(1230,()=>actor.dataset.travelFrame='rest');
+          tripLater(1550,()=>visit(code));
+        }else visit(code);
+        const stay=scenes[code]?(scenes[code].duration||3900):2800;
+        tripLater(stay+(local?1550:0),()=>leg(remaining-1));
+      }
+    }
+    leg(6);
+  }
+  function wake(e){
+    if(active()&&canTravel)delayJourney();
+    if(actor.classList.contains('inSecret')){rest();return}
+    if(!active()||gesture||actor.contains(e.target))return;
+    if(actor.classList.contains('leaving'))return;
+    if(actor.classList.contains('traveling')||actor.dataset.idle||['sleep','kick','nap','yawn'].includes(actor.dataset.pose))rest();
+  }
+  for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,wake,{capture:true,passive:true});
+  const swimDuration=18000;
+  function swim(aoDai){
+    const map=document.getElementById('worldSvg');
+    if(reduced.matches)return;
+    if(map.classList.contains("zoomed")){pose("kick",false);return}
+    const matrix=map.getScreenCTM();
+    if(!matrix)return;
+    // Indian Ocean, between the Maldives and Sumatra.
+    const sea=new DOMPoint(590,976).matrixTransform(matrix);
+    const base=stage.getBoundingClientRect(), arms=actor.getBoundingClientRect();
+    const whale=document.createElement('div');
+    whale.className='deepWhale';
+    whale.setAttribute('aria-hidden','true');
+    for(let i=0;i<3;i++)whale.append(document.createElement('i'));
+    const surface=document.createElement('span'),surf=document.createElement('span');
+    surface.className='whaleSurface';
+    surf.className='whaleSurf';
+    const spray=document.createElement('span');
+    spray.className='whaleSpout';
+    whale.append(surface,surf,spray);
+    stage.append(whale);
+    const w=whale.offsetWidth;
+    whale.style.left=(sea.x-base.left-w/2)+'px';
+    whale.style.top=(sea.y-base.top-whale.offsetHeight/2)+'px';
+    const dx=arms.left+arms.width*.45-sea.x,dy=arms.top+arms.height*.54-sea.y;
+    const home='translate('+dx+'px,'+dy+'px)';
+    const arc='translate('+dx*.5+'px,'+(dy*.5-w*.68)+'px)';
+    // Swim south of Indonesia, then up the Philippine Sea to Okinawa.
+    const stop=(x,y,offset,scale)=>{
+      const pt=new DOMPoint(x,y).matrixTransform(matrix);
+      const tx=pt.x-sea.x,ty=Math.min(pt.y,base.bottom-w*.32)-sea.y;
+      return {transform:'translate('+tx+'px,'+ty+'px) scale('+scale+','+Math.abs(scale)+')',offset};
+    };
+    whale.style.setProperty('--swim',swimDuration+'ms');
+    // Raise the toy between her hands, then follow a parabolic path into the sea.
+    const release=[
+      {transform:home+' scale(.73)',offset:0},
+      {transform:'translate('+dx+'px,'+(dy+arms.height*.035)+'px) scale(.73)',offset:.014}
+    ];
+    for(let n=0;n<=20;n++){
+      const t=n/20,x=(dx+arms.width*.30)*(1-t);
+      const y=(dy-arms.height*.26)*(1-t)-4*t*(1-t)*arms.height*.42;
+      release.push({transform:'translate('+x+'px,'+y+'px) rotate('+(42*t-25)+'deg) scale('+(.76+.24*t)+')',offset:.032+t*.048});
+    }
+    whale.animate([
+      ...release,
+      stop(590,976,.08,1),stop(590,976,.20,1),
+      stop(810,1100,.23,.57),stop(1110,1100,.26,.57),
+      stop(1200,966,.285,.57),stop(1215,765,.31,.62),
+      stop(1180,615,.35,-.78),stop(1140,563,.39,-.9),
+      // Dive near Okinawa, surface in the Sea of Japan, then retrace the route.
+      stop(1130,565,.46,-.9),stop(1135,436,.485,-.65),
+      stop(1225,326,.51,-.63),stop(1225,326,.68,-.63),
+      stop(1135,436,.71,-.65),stop(1140,563,.74,-.8),
+      stop(1210,710,.78,-.62),stop(1200,960,.82,-.57),
+      stop(1110,1100,.85,-.57),stop(790,1100,.90,-.57),stop(590,976,.94,-.85),
+      {transform:arc+' scaleX(-1)',offset:.965},
+      {transform:home+' scale(-.65,.65)',offset:1}
+    ],{duration:swimDuration,easing:'linear',fill:'both'});
+    function sendOff(name){
+      pose(name,false);
+      actor.dataset.idle='release';
+    }
+    sendOff('shock');
+    animate(['none','scaleY(.93)','none'],480);
+    later(410,()=>{sendOff('jump');animate(['none','translateY(-8%) rotate(7deg)','none'],540)});
+    later(1010,()=>sendOff('point'));
+    later(2100,()=>{
+      if(aoDai)sendOff('idle');
+      else pose('kick',false);
+    });
+    later(swimDuration,()=>{
+      whale.remove();
+      pose('sleep',false);
+      actor.dataset.idle='hug';
+      burst('♥',2);
+    });
+  }
+  // Nine hand-keyed poses, with the shoes aligned to the idle baseline.
+  const danceArt=new Image();
+  danceArt.src='./actor-dance.webp';
+  // Single swings alternate with a second pulse on the same side.
+  const swings=[0,-1,1,-1,-1,1,1,-1,1,-1,1,1,0];
+  const beatMs=414, cycleMs=(swings.length-1)*beatMs;
+  const danceMs=3*cycleMs;
+  let danceFrame=0;
+  function stopDance(){
+    cancelAnimationFrame(danceFrame);
+    figure.querySelector('canvas')?.remove();
+  }
+  function sailorDance(){
+    if(!danceArt.naturalWidth||reduced.matches)return;
+    pose('idle',false);
+    actor.dataset.idle='dance';
+    const canvas=document.createElement('canvas');
+    canvas.width=360;canvas.height=380;
+    canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    figure.append(canvas);
+    const start=performance.now();
+    function draw(now){
+      const elapsed=Math.max(0,now-start);
+      if(elapsed>=danceMs){stopDance();pose('idle',false);return}
+      ctx.setTransform(1,0,0,1,36,20);
+      ctx.clearRect(-36,-20,360,380);
+      drawStep(ctx,(elapsed%cycleMs)/beatMs);
+      danceFrame=requestAnimationFrame(draw);
+    }
+    draw(start);
+  }
+  // Shoe midpoints in the 3 x 3 sheet. The center row is slightly taller.
+  const footCenters=[233,631,1048,230,634,1044,219,619,1035];
+  const baselines=[409,827,1246];
+  const tops=[8,420,840];
+  // Cache each cel once. Keep the face full width and taper below the chin.
+  const danceCels=[];
+  // Left and right ankle centers at row 316 of each rendered cel.
+  const ankles=[[115,245],[118,243],[121,238],[125,233],[123,236],
+    [123,234],[123,233],[117,239],[117,244]];
+  function danceCel(frame){
+    const cel=document.createElement('canvas');
+    cel.width=360;cel.height=354;
+    const ctx=cel.getContext('2d');
+    const row=Math.floor(frame/3);
+    const left=frame%3*418,top=tops[row]-2;
+    const height=baselines[row]-top+2;
+    const scale=354/height;
+    // Counterbalance the shoulder lean, keeping the head and shoes anchored.
+    const hipShift=18*(4-frame)/4;
+    const rows=frame===4?354:316;
+    for(let y=0;y<rows;y++){
+      const t=Math.max(0,Math.min(1,(y-144)/58));
+      const widthScale=scale*(1-.14*t*t*(3-2*t));
+      const weight=Math.max(0,1-Math.abs(y-232)/90);
+      const offset=hipShift*weight*weight*(3-2*weight);
+      const x=180+offset+(left-footCenters[frame])*widthScale;
+      if(frame===4||y<275){
+        ctx.drawImage(danceArt,left,top+y/scale,418,1/scale,x,y,418*widthScale,1);
+      }else{
+        // Ease each shin into the neutral stance at the ankle.
+        const u=(y-275)/41;
+        for(let side=0;side<2;side++){
+          const dx=ankles[4][side]-ankles[frame][side];
+          ctx.drawImage(danceArt,left+209*side,top+y/scale,209,1/scale,
+            x+209*side*widthScale+dx*u*u*(3-2*u),y,209*widthScale,1);
+        }
+      }
+    }
+    if(frame!==4){
+      if(!danceCels[4])danceCels[4]=danceCel(4);
+      ctx.drawImage(danceCels[4],0,316,360,38,0,316,360,38);
+    }
+    return cel;
+  }
+  function drawStep(c,beat){
+    const i=Math.floor(beat),t=beat-i;
+    const ease=(1-Math.cos(Math.PI*t))/2;
+    const sway=swings[i]===swings[i+1]
+      ?swings[i]*(1-.55*Math.sin(Math.PI*t)**2)
+      :swings[i]*(1-ease)+swings[i+1]*ease;
+    const frame=Math.round(4+4*sway);
+    if(!danceCels[frame])danceCels[frame]=danceCel(frame);
+    c.drawImage(danceCels[frame],-36,5);
+  }
+  let lastActivity=null, napAfter=Infinity, nextJourneyAt=Infinity;
+  // Only real input, a new round, resuming play or returning home resets the wait.
+  function delayJourney(){
+    const seconds=30+Math.floor(Math.random()*31);
+    nextJourneyAt=performance.now()+seconds*1000;
+  }
+  function rest(){
+    cancel();
+    if(presenting){pose('guide',false);return}
+    if(look.key==='auto')pose(homePose);
+    else pose(look.key==='lotus'?'lotus':'idle',false);
+    if(!active())return;
+    actor.dataset.breathing="";
+    startHair();
+    if(look.key==="auto"&&homePose==="idle"&&!reduced.matches){
+      // Queue the next idle action only after the full look-back pose.
+      later(15000+Math.random()*1500,()=>{
+        actor.dataset.pose="lookback";startHair();
+        later(30000,()=>{
+          actor.dataset.pose="idle";startHair();
+          later(Math.max(2000,nextJourneyAt-performance.now()),chooseActivity);
+        });
+      });
+      return;
+    }
+    const quietMs=20000+Math.random()*8000;
+    const untilTrip=nextJourneyAt-performance.now();
+    later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);
+  }
+
+  function chooseActivity(){
+    const fullMap=!reduced.matches&&!document.getElementById('worldSvg').classList.contains('zoomed');
+    // Separate 5% ranges keep rare actions rare even after a trip.
+    const chance=Math.random();
+    const canSwim=fullMap&&canTravel&&(!reverseMap||look.key==='auto');
+    if(chance<.05&&canSwim&&lastActivity!==whaleTrip){
+      lastActivity=whaleTrip;
+      whaleTrip();
+      return;
+    }
+    if(chance>=.05&&chance<.10&&performance.now()>=napAfter&&lastActivity!==nap){
+      lastActivity=nap;
+      nap();
+      return;
+    }
+
+    const options=[[thinkBreak,10],[kickBreak,10]];
+    if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20]);
+    if(fullMap&&canTravel&&performance.now()>=nextJourneyAt)options.unshift([journey,55]);
+    const pool=options.filter(([activity])=>activity!==lastActivity);
+    let roll=Math.random()*pool.reduce((sum,[,weight])=>sum+weight,0);
+    for(const [activity,weight] of pool){
+      roll-=weight;
+      if(roll<0){
+        lastActivity=activity;
+        activity();
+        return;
+      }
+    }
+  }
+
+  function whaleTrip(){
+    pose('sleep',false);
+    actor.dataset.idle='hug';
+    burst('♥',3);
+    later(2200,()=>swim(look.key==='auto'));
+    later(2200+swimDuration+1300,rest);
+  }
+
+  function danceBreak(){
+    sailorDance();
+    later(danceMs+800,rest);
+  }
+
+  function thinkBreak(){
+    pose('think',false);
+    actor.dataset.idle='curious';
+    later(2600,rest);
+  }
+
+  function kickBreak(){
+    pose('kick',false);
+    later(4800,rest);
+  }
+
+  function nap(){
+    pose('yawn',false);
+    later(2000,()=>{
+      pose('nap',false);
+      const seconds=30+Math.floor(Math.random()*91);
+      later(seconds*1000,chooseActivity);
+    });
+  }
+  function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
+    cancel();pose(name,southeast,result);
+    if(name==='cry')animate(['none','translateX(-4%) rotate(-4deg)','translateX(4%) rotate(4deg)','none'],350,4);
+    else if(name==='jump'||name==='shock'){
+      animate(['none','translateY(3%)','translateY('+(big?-36:-21)+'%)','none'],580,big?3:1);
+      if(name==='jump')burst('★',big?7:3);
+    }else if(name!=='think'){
+      animate(['none','rotate(-9deg)','rotate(5deg)','none'],760);
+      if(name==='kiss'||name==='blush')burst('♥',3);
+    }
+    later(hold,finish);
+  }
+  function answer(correct,streak){
+    if(correct)earn();
+    taps=[];
+    if(!active()||actor.classList.contains('leaving'))return;
+    if(!correct){react('cry',2100,{result:true});return}
+    if(streak%10===0){react('jump',2300,{big:true,result:true});return}
+    if(streak%5===0){
+      react('wink',1900,{result:true});
+      animate(['none','translateY(-18%) rotate(-14deg)','translateY(-6%) rotate(12deg)','none'],680,2);
+      burst('★',5);return;
+    }
+    react(['jump','wink','point','jump'][(streak%5)-1],1550,{result:true});
+  }
+  function cryAndLeave(){
+    const delay=950, fade=850, wait=5000+Math.random()*5000;
+    react('cry',delay+fade+wait,{result:true,finish:peek});
+    actor.classList.add('leaving');
+    const edge=actor.closest('.wrap').getBoundingClientRect().left;
+    const box=actor.getBoundingClientRect();
+    const outside=reduced.matches?'0px':(edge-box.right-box.width*.25)+'px';
+    trip=actor.animate([{translate:'0px',opacity:1},{translate:outside,opacity:0}],
+      {delay,duration:fade,easing:'ease-in',fill:'forwards'});
+
+    function peek(){
+      trip.cancel();
+      pose('think',false);
+      if(presenting)frame(frames.indexOf("blush")); // The narrowed eyes align with the hands-on-cheeks pose.
+      const hold=presenting?4000:900;
+      if(reduced.matches){later(presenting?hold:1000,rest);return}
+      const enter=presenting?750:460, duration=enter+hold+(presenting?1050:640);
+      const lean={translate:(edge-box.left-box.width*(presenting ? .54 : .61))+'px',
+        rotate:presenting?'18deg':'26deg',opacity:1};
+      trip=actor.animate([
+        {translate:outside,rotate:'0deg',opacity:0,offset:0,easing:presenting?'ease-out':'linear'},
+        {...lean,offset:enter/duration},
+        {...lean,offset:(enter+hold)/duration,easing:presenting?'ease-in-out':'linear'},
+        {translate:'0px',rotate:'0deg',opacity:1,offset:1}
+      ],{duration,easing:presenting?'linear':'ease-in-out',fill:'forwards'});
+      trip.onfinish=rest;
+    }
+  }
+  function tap(){
+    const now=performance.now();
+    taps=taps.filter(t=>now-t<=2000);taps.push(now);
+    window.deepPlayAvatarTapSound?.(taps.length);
+    if(taps.length===4){taps=[];cryAndLeave();return}
+    if(['nap','yawn','sleep'].includes(actor.dataset.pose)&&!actor.dataset.idle){
+      react('shock',1400);
+      burst('!',2);
+      return;
+    }
+    if(presenting||(look.key==='auto'&&!southeast)){
+      if(taps.length===1){
+        cancel();pose('idle',false);actor.dataset.idle='bow';
+        animate(['none','translateY(3%) rotate(5deg) scaleY(.94)','translateY(3%) rotate(5deg) scaleY(.94)','none'],650);
+        burst('♥',3);later(730,rest);
+      }else if(taps.length===2){
+        react('wink',1150);burst('★',3);
+      }else{
+        react('shock',1200);burst('!',2);
+      }
+      return;
+    }
+    const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
+    lastTap=pool[Math.floor(Math.random()*pool.length)];
+    react(lastTap);
+  }
+  // Test the character's feet in the current SVG coordinate system, including zoom.
+  function inSoutheast(x,y){
+    const layer=document.getElementById('mapZoomLayer'),matrix=layer.getScreenCTM();
+    if(!matrix)return false;
+    const pt=new DOMPoint(x,y).matrixTransform(matrix.inverse());
+    const hit=Array.from(layer.querySelectorAll('path[data-code]')).find(p=>p.isPointInFill(pt));
+    if(hit)return COUNTRY_DATA[hit.dataset.code]?.region==='Southeast Asia';
+    return pt.x>680&&pt.x<1160&&pt.y>665&&pt.y<1085;
+  }
+  function walkHome(x,y){
+    if(reduced.matches||Math.hypot(x,y)<5){rest();return}
+    pose('walk',true);
+    sprite.style.transform=x>0?'scaleX(-1)':'';
+    let step=0;
+    function stride(){frame(9+(step++%2));later(210,stride)}
+    stride();
+    const ms=Math.min(3500,Math.max(840,Math.hypot(x,y)*11));
+    trip=actor.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:ms,easing:'linear'});
+    actor.style.translate='';
+    trip.onfinish=rest;
+  }
+  function move(e){
+    const g=gesture;
+    if(!g||g.id!==e.pointerId)return;
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.held&&Math.hypot(dx,dy)<6)return;
+    if(!g.held){clearTimeout(g.timer);lift()}
+    const r=g.box,b=stage.getBoundingClientRect();
+    g.dx=Math.max(b.left-r.left,Math.min(b.right-r.right,dx));
+    g.dy=Math.max(b.top-r.top+r.height*.12,Math.min(b.bottom-r.bottom,dy));
+    actor.style.translate=g.dx+'px '+g.dy+'px';
+    g.local=inSoutheast(r.left+r.width/2+g.dx,r.bottom+g.dy);
+    actor.classList.toggle('hat',g.local);
+  }
+  function lift(){gesture.held=true;taps=[];pose('held',gesture.local)}
+  actor.onpointerdown=e=>{
+    if(presenting||!e.isPrimary||e.button!==0||gesture||!active())return;
+    e.preventDefault();
+    const box=actor.getBoundingClientRect();
+    cancel();
+    const base=actor.getBoundingClientRect();
+    actor.style.translate=(box.left-base.left)+'px '+(box.top-base.top)+'px';
+    actor.setPointerCapture(e.pointerId);
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,box,base,local:actor.classList.contains('hat'),timer:setTimeout(lift,430)};
+  };
+  actor.onpointermove=move;
+  actor.onpointerup=e=>{
+    const g=gesture;
+    if(!g||g.id!==e.pointerId)return;
+    clearTimeout(g.timer);
+    if(!g.held){gesture=null;tap();return}
+    move(e);gesture=null;
+    const r=actor.getBoundingClientRect();
+    pose(g.local?'lotus':'wink',g.local);
+    later(g.local?1800:450,()=>walkHome(r.left-g.base.left,r.top-g.base.top));
+  };
+  actor.onpointercancel=actor.onlostpointercapture=()=>{if(gesture)rest()};
+  actor.onclick=e=>{if((presenting||e.detail===0)&&active()&&!actor.classList.contains('leaving'))tap()};
+  actor.oncontextmenu=e=>e.preventDefault();
+  function sync(){
+    if(active())delayJourney();
+    toggle.setAttribute('aria-pressed',String(!actor.hidden));
+    toggle.querySelector('span').textContent=actor.hidden?'OFF':'ON';
+    toggle.title=actor.hidden?'Show Deep':'Hide Deep';
+    taps=[];rest();
+  }
+  try{actor.hidden=localStorage.getItem('deep_actor_visible')==='false'}catch{}
+  toggle.onclick=()=>{
+    actor.hidden=!actor.hidden;
+    try{localStorage.setItem('deep_actor_visible',String(!actor.hidden))}catch{}
+    sync();
+  };
+  new MutationObserver(()=>{
+    if(title.hidden){
+      napAfter=performance.now()+60000;
+      lastActivity=null;
+    }
+    sync();
+  }).observe(title,{attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('visibilitychange',sync);
+  new ResizeObserver(()=>{if(gesture||trip||actor.classList.contains('traveling'))rest()}).observe(stage);
+  window.deepMotion={
+    pauseTour(paused){actor.classList.toggle('paused',paused||reduced.matches)},
+    round(region,reverse,tour=false,silhouette=false){
+      // Changing slides must not interrupt a tap sequence or the return animation.
+      if(tour&&presenting)return;
+      const wasPresenting=presenting;
+      presenting=tour;
+      actor.classList.toggle('presenting',tour);
+      actor.title=tour?'Tap to react':'Tap to react · hold to move';
+      actor.setAttribute('aria-label',tour?'Touch Deep while she\'s guiding':'Touch Deep');
+      document.getElementById('deepDress').hidden=tour;
+      if(!tour)actor.classList.remove('paused');
+      reverseMap=reverse&&!tour&&!silhouette;
+      canTravel=!tour&&!silhouette;
+      if(canTravel)delayJourney();
+      southeast=region==='Southeast Asia';
+      homePose=southeast?'lotus':'idle';
+      taps=[];
+      if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
+    },
+    answer,setupCloset,unlockSailor,
+    clear(){reverseMap=false;canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
+  };
+  sync();
+})();

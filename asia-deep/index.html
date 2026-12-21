@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ディープちゃんと行く！アジア地図クイズ</title>
 <meta name="description" content="東アジア・東南アジア・南アジア・中央アジアの30の国・地域の位置を地図で当てるクイズ。国旗当てモードつき。無料・登録不要、スマホ対応。">
-<link rel="canonical" href="https://sao8-quiz.github.io/asia-deep/">
+<link rel="canonical" href="https://sao8-quiz.github.io/asia-deep/"><link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/asia-deep/"><link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/asia-deep/en.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 地図クイズ">
 <meta property="og:title" content="アジア地図クイズ｜国の場所と国旗を覚える無料ゲーム">
@@ -645,6 +645,11 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
 </style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./deep-app.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=11"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
+<style id="lang-switch-css">
+#deepTitle .lang-switch{position:absolute;z-index:8;top:1.4%;right:3%;display:flex;align-items:center;gap:.25em;padding:.28em .7em;border:1px solid #e7c06a;border-radius:999px;background:linear-gradient(#1c3a8a,#0a1747);color:#fff2d8;font:800 clamp(10px,3cqw,16px)/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #02081f88;touch-action:manipulation}
+#deepTitle .lang-switch:hover,#deepTitle .lang-switch:active{filter:brightness(1.2)}
+#mapLangSwitch{display:flex;align-items:center;justify-content:center;min-width:30px;padding:0 7px;border:1px solid var(--choice-border);border-radius:16px;background:var(--surface);color:var(--accent,#1c3a8a);font:800 11px/1 system-ui,sans-serif;text-decoration:none;pointer-events:auto;box-sizing:border-box}
+</style>
 </head>
 <body class="deep-title-open">
 <template id="profileStoryText">
@@ -679,6 +684,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
   </g>
 </svg>
 <span id="deepMerlion" aria-hidden="true"></span>
+<a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <div class="deep-menu">
 <button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">最初から<small>記録を残してやり直す</small></button>
 <button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">購入版 <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">300円</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button>
@@ -793,6 +799,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
       </svg>
       <div class="map-tools">
         <div class="deep-gamebar">
+          <a class="map-lang" id="mapLangSwitch" href="en.html?play=1" hreflang="en" lang="en" aria-label="English version">EN</a>
           <button id="deepDress" type="button" aria-label="着せ替え" aria-haspopup="dialog" aria-controls="deepCloset"><span aria-hidden="true">👗</span></button>
           <button id="deepActorToggle" type="button" aria-label="ディープちゃんの表示" aria-pressed="true"><img src="./deep-wink-192.png" alt=""><span>ON</span></button>
         </div>
@@ -2896,5 +2903,11 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   new MutationObserver(function(){ if(title.hidden){ hide(); clearTimeout(timer); } else schedule(FIRST_DELAY); }).observe(title,{attributes:true,attributeFilter:["hidden"]});
   schedule(force?2500:FIRST_DELAY);
 })();
+</script>
+<script id="lang-autoplay-js">
+/* プレイ画面の言語切り替えから来たときは、タイトルを一瞬見せてからプレイ画面に戻る */
+(function(){try{if(!/[?&]play=1(&|$)/.test(location.search))return;history.replaceState(null,"",location.pathname+location.search.replace(/([?&])play=1(&|$)/,"$1").replace(/[?&]$/,"")+location.hash);
+var go=function(){setTimeout(function(){var b=document.getElementById("deepStart");if(b)b.click();},700);};
+if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
 </body></html>
