@@ -509,15 +509,17 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu [data-guide="purchase"].deep-buy-trial{font-size:clamp(9px,3.2cqw,23px)!important;line-height:1.05;padding-top:.85em;background:linear-gradient(#f6d27a,#c8922e 55%,#8f5f14);color:#2a1500;text-shadow:0 1px 0 #ffe9b0;border-color:#fff0c2;box-shadow:inset 0 0 0 1px #a8761f,0 0 7px #ffd47a99,0 2px 4px #0009;position:relative;overflow:hidden}
 .deep-menu [data-guide="purchase"].deep-buy-trial::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#fff8 50%,transparent);animation:deepBuyShine 3.2s ease-in-out infinite;pointer-events:none}
 .deep-buy-price{display:block;font:800 clamp(7px,2.5cqw,18px)/1.1 system-ui,sans-serif;margin-top:1px}
-#deepFriend{position:absolute;left:27%;width:31%;top:79.5%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:1cqw;opacity:0;transform:translateY(12cqw) scale(.85);transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .35s;pointer-events:none}
-#deepFriend.in{opacity:1;transform:none;pointer-events:auto}
-#deepFriend .fr-bubble{position:relative;background:#fffaf0;color:#2a1c10;border:1.5px solid #e9c070;border-radius:2.4cqw;padding:1.3cqw 1.8cqw;font:800 clamp(8px,2.7cqw,19px)/1.35 system-ui,sans-serif;box-shadow:0 2px 6px #0007;text-decoration:none;white-space:normal;text-align:center}
-#deepFriend .fr-bubble small{display:block;font-weight:700;font-size:.85em;color:#7a4b12}
-#deepFriend .fr-bubble::after{content:"";position:absolute;left:50%;bottom:-1.5cqw;margin-left:-1.2cqw;border:1.2cqw solid transparent;border-top-color:#e9c070;border-bottom:0}
-#deepFriend img{width:15cqw;height:15cqw;border-radius:50%;border:2px solid #ffe2a0;box-shadow:0 2px 8px #000a;animation:deepFriendBob 1.6s ease-in-out infinite;cursor:pointer}
-#deepFriend .fr-close{position:absolute;top:-2.4cqw;right:-1.6cqw;width:5.5cqw;height:5.5cqw;min-width:20px;min-height:20px;border-radius:50%;border:1px solid #e9c070;background:#0b1d4a;color:#fff;font:700 clamp(10px,3cqw,18px)/1 system-ui;padding:0;cursor:pointer;z-index:1}
+#deepFriend{position:absolute;left:24%;width:41%;top:78%;z-index:5;display:flex;align-items:center;gap:1.4cqw;box-sizing:border-box;padding:1.6cqw 1.8cqw;border:1.5px solid #edc576;border-radius:7px;background:linear-gradient(#aa7938,#273653 34%,#071a47);box-shadow:inset 0 0 0 1px #73582e,0 2px 6px #000b;color:#fff2d2;opacity:0;transform:scale(.08);transform-origin:50% 50%;pointer-events:none}
+#deepFriend.in{animation:deepFriendZoom .55s cubic-bezier(.2,1.5,.45,1) forwards;pointer-events:auto}
+#deepFriend.out{animation:deepFriendShrink .35s ease-in forwards}
+#deepFriend .fr-bubble{flex:1;min-width:0;color:#fff2d2;text-shadow:0 1px 3px #010923;font:800 clamp(8px,2.35cqw,17px)/1.35 system-ui,sans-serif;text-decoration:none;white-space:normal;text-align:left}
+#deepFriend .fr-bubble small{display:block;font-weight:700;font-size:.86em;color:#ffd98a}
+#deepFriend img{flex:none;width:11cqw;height:11cqw;border-radius:50%;border:1.5px solid #edc576;box-shadow:0 1px 4px #0009;cursor:pointer;order:-1;animation:deepFriendBob 1.6s ease-in-out infinite}
+#deepFriend .fr-close{position:absolute;top:-2.4cqw;right:-2.2cqw;width:5.2cqw;height:5.2cqw;min-width:20px;min-height:20px;border-radius:50%;border:1px solid #edc576;background:#0b1d4a;color:#fff;font:700 clamp(10px,3cqw,18px)/1 system-ui;padding:0;cursor:pointer;z-index:1}
+@keyframes deepFriendZoom{0%{opacity:0;transform:scale(.08)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes deepFriendShrink{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.08)}}
 @keyframes deepFriendBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-1.2cqw) rotate(3deg)}}
-@media (prefers-reduced-motion:reduce){#deepFriend{transition:none}#deepFriend img{animation:none}}
+@media (prefers-reduced-motion:reduce){#deepFriend.in{animation:none;opacity:1;transform:none}#deepFriend img{animation:none}}
 @keyframes deepBuyShine{0%,60%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.deep-menu [data-guide="purchase"].deep-buy-trial::after{animation:none}}
 @container (max-width: 310px){
@@ -2747,9 +2749,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
 /* 他シリーズの友達がタイトル画面にときどき遊びに来る（3回に1回くらい・初回は出さない） */
 (function(){
   var FRIENDS=[
-    {k:"sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",t:"ディープちゃん、来ちゃった！🌸",s:"次は日本一周しようよ！"},
-    {k:"muse",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",t:"Hi！ディープちゃん！🇺🇸",s:"アメリカ50州も行ってみない？"},
-    {k:"rock",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",t:"ディープちゃん、やっほー！",s:"ヨーロッパも案内するよ！"}
+    {k:"sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",t:"サナが来たよ🌸",s:"次は日本一周しよ！"},
+    {k:"muse",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/",t:"Hi！ミューだよ🇺🇸",s:"アメリカ50州もどう？"},
+    {k:"rock",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/",t:"やっほー！ロックだよ",s:"ヨーロッパも行こう！"}
   ];
   function ga(n,f){ try{ gtag('event',n,{feature:f}); }catch(e){} }
   var n=0; try{ n=(parseInt(localStorage.getItem("deep_title_visits")||"0",10)||0)+1; localStorage.setItem("deep_title_visits",String(n)); }catch(e){}
@@ -2762,7 +2764,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   var img=document.createElement("img"); img.src=f.img; img.alt=""; img.width=112; img.height=112;
   var x=document.createElement("button"); x.type="button"; x.className="fr-close"; x.setAttribute("aria-label","閉じる"); x.textContent="×";
   box.appendChild(x); box.appendChild(a); box.appendChild(img); art.appendChild(box);
-  function hide(){ box.classList.remove("in"); }
+  function hide(){ if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
   a.addEventListener("click",function(){ ga("friend_visit_click",f.k); });
   img.addEventListener("click",function(){ ga("friend_visit_click",f.k); window.open(a.href,"_blank","noopener"); });
   x.addEventListener("click",function(e){ e.stopPropagation(); hide(); });
