@@ -56,6 +56,8 @@
     '#tbFriend .tb-fr-close{position:absolute;top:-2.4cqw;right:-2.2cqw;width:5.2cqw;height:5.2cqw;min-width:20px;min-height:20px;border-radius:50%;border:1px solid #edc576;background:#0b1d4a;color:#fff;font:700 clamp(10px,3cqw,18px)/1 system-ui;padding:0;cursor:pointer}',
     '@keyframes tbZoom{0%{opacity:0;transform:scale(.08)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}',
     '@keyframes tbShrink{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.08)}}',
+    '.tb-lotus{display:inline-block;width:1.4em;height:1.12em;vertical-align:-.18em;background:url("../asia-deep/lotus-float.svg") center/contain no-repeat;pointer-events:none}',
+    '.tb-gift .tb-lotus{display:block;width:100%;height:100%}',
     '.tb-gift{position:absolute;z-index:7;width:8cqw;height:8cqw;margin:0;padding:0;border:0;background:none;font-size:6.2cqw;line-height:8cqw;text-align:center;cursor:pointer;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.55))}',
     '.tb-gift-x{display:none;position:absolute;top:-1.6cqw;right:-1.6cqw;width:4.4cqw;height:4.4cqw;min-width:18px;min-height:18px;border-radius:50%;border:1px solid #edc576;background:#0b1d4a;color:#fff;font:700 clamp(9px,2.6cqw,15px)/1 system-ui;align-items:center;justify-content:center}',
     '.tb-gift.sel .tb-gift-x{display:flex}.tb-gift.sel{outline:1.5px dashed #edc576;outline-offset:.4cqw;border-radius:50%}',
@@ -172,6 +174,17 @@
   };
 
   /* ---------- title screen ---------- */
+  // Render the lotus in the greeting, gift and tooltip even on older emoji fonts.
+  function giftText(node, text){
+    var parts = text.split("🪷");
+    node.textContent = parts[0];
+    if (parts.length === 1) return;
+    var flower = document.createElement("span");
+    flower.className = "tb-lotus";
+    flower.setAttribute("aria-hidden","true");
+    node.append(flower, parts[1]);
+  }
+
   function initTitle(){
     var title = document.querySelector(C.titleSel), art = document.querySelector(C.artSel);
     if (!title || !art) return;
@@ -193,7 +206,7 @@
     var P = C.friendBox; box.style.left = P.left; box.style.top = P.top; box.style.width = P.width;
     if (ref) { var cs = getComputedStyle(ref); box.style.background = cs.backgroundImage !== "none" ? cs.backgroundImage : cs.backgroundColor; box.style.borderColor = cs.borderTopColor; }
     var a = document.createElement("a"); a.className = "tb-fr-text"; a.target = "_blank"; a.rel = "noopener";
-    var t1 = document.createTextNode(""); var sm = document.createElement("small"); a.appendChild(t1); a.appendChild(sm);
+    var t1 = document.createElement("span"); var sm = document.createElement("small"); a.appendChild(t1); a.appendChild(sm);
     var img = document.createElement("img"); img.alt = ""; img.width = 112; img.height = 112;
     var x = document.createElement("button"); x.type = "button"; x.className = "tb-fr-close"; x.setAttribute("aria-label", EN ? "Close" : "閉じる"); x.textContent = "×";
     box.appendChild(x); box.appendChild(a); box.appendChild(img); art.appendChild(box);
@@ -214,7 +227,7 @@
         if (turn === 1 && !force) i = 0;
         lastLine[f.k] = i; line = f.lines[i];
       }
-      t1.nodeValue = host(line[0]); sm.textContent = host(line[1]);
+      giftText(t1, host(line[0])); sm.textContent = host(line[1]);
       img.src = f.img; a.href = f.url + "?utm_source=" + C.site + "&utm_medium=title_friend";
       box.classList.remove("out"); void box.offsetWidth; box.classList.add("in");
       TB.track("friend_visit_show", f.k);
@@ -226,7 +239,7 @@
       if (gifts.length >= 3 || hidden() || !box.classList.contains("in")) return;
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
-      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; el.textContent = gl[2];
+      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; giftText(el, gl[2]);
       el.setAttribute("aria-label", EN ? "Gift from " + f.name + ": " + gl[3] : f.name + "のおみやげ：" + gl[3]);
       var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label", EN ? "Put the gift away" : "おみやげを片づける"); el.appendChild(del);
       art.appendChild(el);
@@ -251,9 +264,13 @@
         art.querySelectorAll(".tb-gift.sel").forEach(function(o){ if (o !== el) o.classList.remove("sel"); });
         el.classList.toggle("sel"); if (tipOld) tipOld.remove();
         if (el.classList.contains("sel")) {
-          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; tip.textContent = gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3];
+          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; giftText(tip, gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3]);
           tip.style.left = C.tipBox.left; tip.style.width = C.tipBox.width; tip.style.top = C.tipBox.top;
-          art.appendChild(tip); setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
+          art.appendChild(tip);
+          if (tip.offsetTop + tip.offsetHeight > art.clientHeight) {
+            tip.style.top = "auto"; tip.style.bottom = "0.5%";
+          }
+          setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
         }
       });
     }
