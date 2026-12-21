@@ -7,7 +7,11 @@
   var TB = window.TB = {};
   var SEMI_LIMIT = C.semiLimit || 5;
   var lastKey = "";
-  function FR(){ return (C.friendKeys||[]).map(function(k){ return TB.FRIENDS[k]; }).filter(Boolean); }
+  function FR(){ return (C.friendKeys||[]).map(function(k){
+    var f = TB.FRIENDS[k]; var e = window.SAO8_LANG === "en" && TB.FRIENDS_EN && TB.FRIENDS_EN[k];
+    if (!f || !e) return f;
+    var o = {}; for (var a in f) o[a] = f[a]; for (var b in e) o[b] = e[b]; return o;
+  }).filter(Boolean); }
 
   function trial(){ try { return !localStorage.getItem(C.unlockKey); } catch(e){ return true; } }
   TB.isTrial = trial;
@@ -62,6 +66,20 @@
   var st = document.createElement('style'); st.id = 'trial-boost-css'; st.textContent = css; document.head.appendChild(st);
 
   var EN = window.SAO8_LANG === "en";
+
+  /* 英語版（window.SAO8_LANG="en"）で使う、友達の名前・セリフ・おみやげ。飛び先は日本語版のまま。 */
+  TB.FRIENDS_EN = {
+    muse: {name:"Mu",area:"US 50 States",
+      gifts:[["Have a burger🍔","A taste of America!","🍔","an American burger"],["NY hot dog🌭","A street-food classic!","🌭","a New York hot dog"],["Donut for you🍩","Snack time!","🍩","an American donut"],["Catch! Go long🏈","It's a football!","🏈","an American football"],["Arizona cactus🌵","A little souvenir!","🌵","an Arizona cactus"]],
+      lines:[["Hi! It's Mu🇺🇸","How about the USA?"],["Surf in California🏄","Wanna come?"],["NYC at night🗽","Let's see it together!"],["Grand Canyon🏜","It's sooo big!"],["Hula in Hawaii🌺","I'll teach you!"],["Can you name all 50?","Race you!"],["Texas BBQ🤠","The meat's ready!"],["Aurora in Alaska✨","Wanna go see?"],["Rocket in Florida🚀","Let's watch the launch!"],["Chicago pizza🍕","Thick and yummy!"],["Hi, {host}!","Let's go to America🇺🇸"],["{host}, let's swim","in the Hawaiian sea!"],["Look, {host}!","The Statue of Liberty🗽"]]},
+    rock: {name:"Rock",area:"Europe",
+      gifts:[["Have a pretzel🥨","Bread from Germany!","🥨","a German pretzel"],["Paris croissant🥐","Fresh from the oven!","🥐","a French croissant"],["Swiss cheese🧀","So melty and good!","🧀","Swiss cheese"],["A tulip for you🌷","From the Netherlands!","🌷","a Dutch tulip"],["Kick it here⚽","Let's play soccer!","⚽","a soccer ball"]],
+      lines:[["Hey! It's Rock","Come to Europe too!"],["Croissants in Paris🥐","Breakfast time!"],["The Swiss Alps🏔","Let's go hiking!"],["Let's get gelato🍨","The real Italian kind!"],["London's clock tower🕰","Let's see Big Ben!"],["How many countries?","Race you!"],["German castles🏰","Like a fairy tale!"],["Let's dance flamenco💃","Spanish passion!"],["Dutch windmills🌷","On to the tulip fields!"],["Greece's blue sea🌊","Walk the white town!"],["{host}!","Let's go to Europe!"],["{host}, let's tour","the castles🏰"],["{host}, let's dress up","in Paris👗"]]},
+    deep: {name:"Deep",area:"Asia, 30 countries",
+      gifts:[["Ceylon tea☕","Tea from Sri Lanka","☕","Sri Lankan Ceylon tea"],["Soup dumplings🥟","A Taiwan favorite!","🥟","Taiwanese xiaolongbao"],["Have a mango🥭","Ripe from Thailand!","🥭","a Thai mango"],["Panda plushie🐼","A gift from China!","🐼","a Chinese panda plushie"],["Have some pho🍜","Noodles from Vietnam!","🍜","Vietnamese pho"],["A lotus flower🪷","It bloomed in Vietnam!","🪷","a Vietnamese lotus"]],
+      lines:[["It's Deep🐳","Let's travel Asia!"],["Ceylon tea?☕","It's from Sri Lanka"],["Thai street food🍢","Let's go together!"],["Walk the Great Wall!","It's sooo long!"],["Angkor Wat🛕","Let's see the sunrise!"],["Singapore at night✨","The Merlion's there too"],["Can you name all 30?","Race you!"],["Curry in India🍛","The real taste!"],["Vietnamese ao dai👗","Let's match!"],["Let's meet whales🐳","Sea trips are fun!"],["{host}!🐳","Let's go to Asia!"],["{host}, let's snack","at the food stalls"],["Look, {host}!","A whale plushie🐳"]]},
+    sana: {name:"Sana",area:"Japan, 47 prefectures"}
+  };
   /* ---------- lock screen ---------- */
   TB.lock = function(key){
     lastKey = key || "";
@@ -122,7 +140,7 @@
     if (!FR().length) return;
     var sr = document.createElement("div"); sr.className = "tb-series";
     sr.innerHTML = '<p></p><div class="tb-series-row"></div>';
-    sr.querySelector("p").textContent = C.hostName + "の仲間とも、旅に出てみませんか？";
+    sr.querySelector("p").textContent = EN ? "Travel with " + C.hostName + "'s friends, too!" : C.hostName + "の仲間とも、旅に出てみませんか？";
     FR().forEach(function(f){
       var a = document.createElement("a"); a.href = f.url + "?utm_source=" + C.site + "&utm_medium=complete"; a.target = "_blank"; a.rel = "noopener";
       a.innerHTML = '<img alt="" width="56" height="56"><span></span>';
@@ -171,13 +189,13 @@
     var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);
     order = order.slice(s0).concat(order.slice(0, s0));
     if (force) { var fi = order.map(function(x){return x.k;}).indexOf(force); if (fi > 0) order = order.slice(fi).concat(order.slice(0, fi)); }
-    var box = document.createElement("div"); box.id = "tbFriend"; box.setAttribute("role","complementary"); box.setAttribute("aria-label","他シリーズの友達");
+    var box = document.createElement("div"); box.id = "tbFriend"; box.setAttribute("role","complementary"); box.setAttribute("aria-label", EN ? "A friend from another map quiz" : "他シリーズの友達");
     var P = C.friendBox; box.style.left = P.left; box.style.top = P.top; box.style.width = P.width;
     if (ref) { var cs = getComputedStyle(ref); box.style.background = cs.backgroundImage !== "none" ? cs.backgroundImage : cs.backgroundColor; box.style.borderColor = cs.borderTopColor; }
     var a = document.createElement("a"); a.className = "tb-fr-text"; a.target = "_blank"; a.rel = "noopener";
     var t1 = document.createTextNode(""); var sm = document.createElement("small"); a.appendChild(t1); a.appendChild(sm);
     var img = document.createElement("img"); img.alt = ""; img.width = 112; img.height = 112;
-    var x = document.createElement("button"); x.type = "button"; x.className = "tb-fr-close"; x.setAttribute("aria-label","閉じる"); x.textContent = "×";
+    var x = document.createElement("button"); x.type = "button"; x.className = "tb-fr-close"; x.setAttribute("aria-label", EN ? "Close" : "閉じる"); x.textContent = "×";
     box.appendChild(x); box.appendChild(a); box.appendChild(img); art.appendChild(box);
     var turn = 0, lastLine = {}, timer = null, hideT = null, cur = null, gifts = [];
     function host(s){ return s.replace(/\{host\}/g, C.hostName); }
@@ -209,8 +227,8 @@
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
       var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; el.textContent = gl[2];
-      el.setAttribute("aria-label", f.name + "のおみやげ：" + gl[3]);
-      var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label","おみやげを片づける"); el.appendChild(del);
+      el.setAttribute("aria-label", EN ? "Gift from " + f.name + ": " + gl[3] : f.name + "のおみやげ：" + gl[3]);
+      var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label", EN ? "Put the gift away" : "おみやげを片づける"); el.appendChild(del);
       art.appendChild(el);
       var dir = Math.random() < .5 ? -1 : 1, roll = dir*(3+Math.random()*3), gt = C.groundTop, sx = parseFloat(P.left) + 6;
       el.style.left = slot + "%"; el.style.top = gt + "%";
@@ -233,7 +251,7 @@
         art.querySelectorAll(".tb-gift.sel").forEach(function(o){ if (o !== el) o.classList.remove("sel"); });
         el.classList.toggle("sel"); if (tipOld) tipOld.remove();
         if (el.classList.contains("sel")) {
-          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; tip.textContent = gl[2] + " " + f.name + "のおみやげ：" + gl[3];
+          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; tip.textContent = gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3];
           tip.style.left = C.tipBox.left; tip.style.width = C.tipBox.width; tip.style.top = C.tipBox.top;
           art.appendChild(tip); setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
         }

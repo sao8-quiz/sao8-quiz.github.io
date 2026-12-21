@@ -222,7 +222,6 @@ cfg = json.loads(m.group(1))
 cfg["hostName"] = "Sana"
 cfg["nextText"] = "Next step: Find Lv.2–4. Finding prefectures on the map by name is in the full version."
 cfg["lockInfo"] = LOCK_EN
-cfg["friendKeys"] = []
 src = src[:m.start(1)] + json.dumps(cfg, ensure_ascii=False) + src[m.end(1):]
 
 # ---------- 6. タイトル画面用スクリプト（英語版） ----------
