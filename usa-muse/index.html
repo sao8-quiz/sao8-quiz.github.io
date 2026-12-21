@@ -2182,6 +2182,10 @@ function voyage(v){
  }
 }
 function show(c){
+ // A surprise dance borrows the cheer sprites without changing the selected outfit.
+ if(c==='cheerSway'||el.classList.contains('cheerSway')){
+  el.toggleAttribute('data-cheer',isCheerSelected()||(c==='cheerSway'&&canWearCheer()));
+ }
  if(swayFrame){cancelAnimationFrame(swayFrame);swayFrame=0}
  if(c==='cheerSway')sideDance();
  if(adventures&&c!=='outing')adventures.clear();if(enabled){discover(c);if((c===''||c==='point')&&isCheerSelected())discover('cheerIdle')}if(sulkFrame){cancelAnimationFrame(sulkFrame);sulkFrame=0}if(c.startsWith('reaction'))document.getElementById('reactFrame').setAttribute('viewBox',(c.endsWith('moon')?1448:c.endsWith('wave')?0:724)+' 0 724 724');if(c==='cheerJump')el.setAttribute('data-cheer-leap',String(++cheerLeap%2));el.setAttribute('class',c);
@@ -2255,6 +2259,8 @@ let totalWins=0,outfit=0,savedOutfit=0,taps=0,noticeTimer,cheerPaid=false,cheerC
 try{totalWins=Number(localStorage.getItem('museWins'))||0;savedOutfit=Number(localStorage.getItem('museLook'))||0;cheerClear=localStorage.getItem(CHEER_CLEAR_KEY)==='1'}catch{}
 function canWearCheer(){return cheerPaid&&cheerClear}
 function canWearSuit(i){return !!suits[i]&&(i===CHEER_INDEX?canWearCheer():totalWins>=suits[i][1])}
+// Cheer is a session-only choice. Older saves may still have it selected.
+if(savedOutfit===CHEER_INDEX)savedOutfit=0;
 outfit=canWearSuit(savedOutfit)?savedOutfit:0;
 function isCheerSelected(){return outfit===CHEER_INDEX&&canWearCheer()}
 function dress(){
@@ -2292,7 +2298,7 @@ function openCloset(){museum();clearTimeout(idle);
  const b=document.createElement('button');b.type='button';b.disabled=!canWearSuit(i);
  b.textContent=(i===outfit?'✓ ':'')+name+(b.disabled?(i===CHEER_INDEX?'　🔒 購入版で全50州クリア':'　あと'+(min-totalWins)+'問'):'');
  b.setAttribute('aria-pressed',String(i===outfit));
- b.onclick=()=>{if(!canWearSuit(i))return;outfit=savedOutfit=i;try{localStorage.setItem('museLook',i)}catch{}dress();$m('closet').close();reset()};
+ b.onclick=()=>{if(!canWearSuit(i))return;outfit=i;if(i!==CHEER_INDEX){savedOutfit=i;try{localStorage.setItem('museLook',i)}catch{}}dress();$m('closet').close();reset()};
  list.appendChild(b)
  });
  $m('closet').showModal()
@@ -2466,11 +2472,17 @@ function relax(){
  show('relax');
  done=setTimeout(()=>{if(el.getAttribute('class')==='relax'){show('');wake()}},12000)
 }
+const RARE_CHEER_CHANCE=.10;
 function idleAction(){
  if(!enabled||tourPresenting)return;
  if(isCheerSelected()){
   if(cheerRunNext&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cheerRunNext=false;play('cheerRun',cheerMotionTimes.cheerRun)}
   else{cheerRunNext=true;start()}
+  return;
+ }
+ if(canWearCheer()&&!el.getAttribute('class')&&!el.closest('[inert]')&&el.getClientRects().length
+    &&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.random()<RARE_CHEER_CHANCE){
+  play('cheerSway',cheerMotionTimes.cheerSway);
   return;
  }
  if(relaxNext){relaxNext=false;relax()}
@@ -2492,7 +2504,7 @@ if(isCheerSelected()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 function play(c,t){if(!enabled||tourPresenting)return;wake();clearTimeout(done);show('');void el.getBoundingClientRect();show(c);
  if(c==='cheerSway'){
   clearTimeout(idle);
-  idle=setTimeout(idleAction,t+800);
+  idle=setTimeout(idleAction,t+(isCheerSelected()?800:15000));
  }
  done=setTimeout(()=>show(''),t)}
 function reset(){misses=0;clearTimeout(done);n=0;show('');wake()}
