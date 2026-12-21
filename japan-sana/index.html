@@ -825,7 +825,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
         <a class="official-link-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer" aria-label="note（新しいタブで開く）">note<span aria-hidden="true">›</span></a>
       </nav>
     </details>
-    <script id="official-links-js">(function(){
+    <script id="lang-autoplay-js">
+/* プレイ画面の言語切り替えから来たときは、タイトルを一瞬見せてからプレイ画面に戻る */
+(function(){try{if(!/[?&]play=1(&|$)/.test(location.search))return;history.replaceState(null,"",location.pathname+location.search.replace(/([?&])play=1(&|$)/,"$1").replace(/[?&]$/,"")+location.hash);
+var go=function(){setTimeout(function(){var b=document.getElementById("sanaStart");if(b)b.click();},700);};
+if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
+</script>
+<script id="official-links-js">(function(){
       const menu=document.getElementById('officialLinks'), series=document.getElementById('sanaSeries'), toggle=document.getElementById('officialLinksToggle');
       menu.addEventListener('toggle',()=>{if(menu.open)series.open=false;});
       series.addEventListener('toggle',()=>{if(series.open)menu.open=false;});
@@ -978,7 +984,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       </svg>
       <button class="icon-btn zoom-toggle" id="zoomToggle" type="button" aria-label="拡大表示切替">🔍</button>
       <button class="icon-btn" id="sanaStrollToggle" type="button" aria-pressed="true" aria-label="サナちゃんの自動お散歩を切り替える" title="自動お散歩 ON／OFF">🚶</button>
-       <a class="icon-btn map-lang" id="mapLangSwitch" href="en.html" hreflang="en" lang="en" aria-label="English version">🌐 EN</a>
+       <a class="icon-btn map-lang" id="mapLangSwitch" href="en.html?play=1" hreflang="en" lang="en" aria-label="English version">🌐 EN</a>
 <div class="tour-count" id="tourCount" hidden></div>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>対象</span><span><i class="lg-n"></i>隣の都府県</span></div>
       <div class="flag-badge" id="flagBadge"></div>

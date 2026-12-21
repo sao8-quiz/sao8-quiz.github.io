@@ -171,8 +171,8 @@ src = must_replace(src, 'aria-pressed="false" hidden><span>Full version</span></
 src = must_replace(src, '<div class="sana-splash-menu"',
                    '<img class="sana-en-title" src="title-en.webp?v=1" alt="" aria-hidden="true" width="715" height="320">\n<div class="sana-splash-menu"')
 EN_CSS_TITLE = "#sanaTitle .sana-en-title{position:absolute;left:12.221%;top:9.569%;width:75.983%;height:auto;z-index:2;pointer-events:none}"
-src = must_replace(src, '<a class="icon-btn map-lang" id="mapLangSwitch" href="en.html" hreflang="en" lang="en" aria-label="English version">🌐 EN</a>',
-                   '<a class="icon-btn map-lang" id="mapLangSwitch" href="./" hreflang="ja" lang="ja" aria-label="日本語版">🌐 JP</a>')
+src = must_replace(src, '<a class="icon-btn map-lang" id="mapLangSwitch" href="en.html?play=1" hreflang="en" lang="en" aria-label="English version">🌐 EN</a>',
+                   '<a class="icon-btn map-lang" id="mapLangSwitch" href="./?play=1" hreflang="ja" lang="ja" aria-label="日本語版">🌐 JP</a>')
 # ---------- 4. head（言語・題名・説明・正規URL） ----------
 TITLE = "Japan Map Quiz with Sana — 47 Prefectures | Free trial"
 DESC = "Learn all 47 prefectures of Japan on the map with Sana. Name the prefecture, find it on the map, guess from its shape or flag, and learn the capitals. Plays right in your phone or PC browser."

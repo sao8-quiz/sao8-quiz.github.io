@@ -829,7 +829,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
         <a class="official-link-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer" aria-label="note (opens in a new tab)">note<span aria-hidden="true">›</span></a>
       </nav>
     </details>
-    <script id="official-links-js">(function(){
+    <script id="lang-autoplay-js">
+/* プレイ画面の言語切り替えから来たときは、タイトルを一瞬見せてからプレイ画面に戻る */
+(function(){try{if(!/[?&]play=1(&|$)/.test(location.search))return;history.replaceState(null,"",location.pathname+location.search.replace(/([?&])play=1(&|$)/,"$1").replace(/[?&]$/,"")+location.hash);
+var go=function(){setTimeout(function(){var b=document.getElementById("sanaStart");if(b)b.click();},700);};
+if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
+</script>
+<script id="official-links-js">(function(){
       const menu=document.getElementById('officialLinks'), series=document.getElementById('sanaSeries'), toggle=document.getElementById('officialLinksToggle');
       menu.addEventListener('toggle',()=>{if(menu.open)series.open=false;});
       series.addEventListener('toggle',()=>{if(series.open)menu.open=false;});
@@ -982,7 +988,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       </svg>
       <button class="icon-btn zoom-toggle" id="zoomToggle" type="button" aria-label="Zoom in/out">🔍</button>
       <button class="icon-btn" id="sanaStrollToggle" type="button" aria-pressed="true" aria-label="Turn Sana's walks on/off" title="Auto walk ON/OFF">🚶</button>
-       <a class="icon-btn map-lang" id="mapLangSwitch" href="./" hreflang="ja" lang="ja" aria-label="日本語版">🌐 JP</a>
+       <a class="icon-btn map-lang" id="mapLangSwitch" href="./?play=1" hreflang="ja" lang="ja" aria-label="日本語版">🌐 JP</a>
 <div class="tour-count" id="tourCount" hidden></div>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>Featured</span><span><i class="lg-n"></i>Neighbors</span></div>
       <div class="flag-badge" id="flagBadge"></div>
