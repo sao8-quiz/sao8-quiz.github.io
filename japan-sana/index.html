@@ -747,6 +747,8 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 #sanaTitle .sana-series-panel[aria-label]{top:49.5%!important;bottom:28.5%!important;grid-template-rows:repeat(3,minmax(0,1fr))}
 .sana-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
+<script>window.TB_CONFIG={"site": "japan-sana", "hostName": "サナちゃん", "unlockKey": "sao8_japansana_unlock", "booth": "https://sao8.booth.pm/items/9412736", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_japan-sana_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。県名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"capitalRandom": ["県庁所在地クイズ", "県庁所在地の名前から、どの都道府県かを当てます。地名と場所がいっしょに覚えられます。"], "capitalKana": ["県庁所在地（50音別）", "県庁所在地を50音のグループごとに出題します。少しずつ確実に覚えられます。"], "capitalWeak": ["苦手な県庁所在地", "まちがえた県庁所在地だけを集めて、くり返し練習できます。"], "capitalReverse": ["県庁所在地の逆引き", "県庁所在地の名前を見て、地図から場所を探します。"], "kana": ["50音順の学習", "47都道府県を50音順に1つずつ学べます。"], "weak": ["苦手県の復習", "まちがえた都道府県だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "autoTour": ["自動解説", "地図をながめているだけで、地方ごとの名所や特徴を順番に解説します。"], "reverseBlock": ["逆引き Lv.2", "県名を見て、同じ地方の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、日本地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、日本地図はもう完璧です。"], "mastery": ["習得マップ", "都道府県ごとの得意・苦手が、地図の色でひと目でわかります。"], "ency": ["豆知識図鑑", "正解した都道府県の豆知識が図鑑にたまっていきます。"], "flag": ["県旗", "購入版なら、47都道府県すべての県旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 県旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、47都道府県すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#sanaTitle", "artSel": "#sanaTitle .sana-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["muse", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [17, 27, 37], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
+<script src="../common/trial-boost.js?v=1"></script>
 </head>
 <body>
 <main id="sanaTitle" data-loading aria-label="サナちゃんと行く！日本全国47都道府県地図クイズ">
@@ -3938,7 +3940,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function isLockedMode(mode) {
     return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1;
   }
-  function openTrialLock() {
+  window.__tbOpenLock=function(k){ openTrialLock(k); };
+function openTrialLock(key){ if(window.TB) TB.lock(key);
     var ov = document.getElementById("trialLockOverlay");
     if (ov) ov.classList.add("show");
   }
@@ -4424,8 +4427,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   var autoTourState = { active: false, idx: 0, timer: null, paused: false };
 
   function syncWeakModeButton() {
-    if (els.weakModeBtn) els.weakModeBtn.disabled = weakCodes().length === 0;
-    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = capitalWeakCodes().length === 0;
+    if (els.weakModeBtn) els.weakModeBtn.disabled = !TRIAL_BUILD && weakCodes().length === 0;
+    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = !TRIAL_BUILD && capitalWeakCodes().length === 0;
   }
 
   // 逆引きLv.4の地域限定セレクタ自体の色付けはしない（Lv.4ボタンの点灯と
@@ -4589,7 +4592,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.prefLabel.textContent = "";
   }
 
-  function showComplete() {
+  function showComplete() { if(window.TB) setTimeout(function(){ TB.complete(game.mode, ((game.wrong||game.miss||0)===0)); },0);
     recordSanaYukataClear(game,true);
     var yukataNotice=document.getElementById('sanaYukataNotice');
     yukataNotice.hidden=sanaYukataNew.length===0;
@@ -4681,7 +4684,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     return out;
   }
 
-  function renderRound() {
+  function renderRound() { if(window.TB&&TB.semiBlocked(game.mode)&&game.idx<game.queue.length){ if(els.choices) els.choices.innerHTML=""; openTrialLock(game.mode); return; }
     sanaPose("idle");
     while (game.idx < game.queue.length && game.answered[game.queue[game.idx]]) game.idx++;
     if (Object.keys(game.answered).length >= game.total || game.idx >= game.queue.length) {
@@ -5716,7 +5719,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         b.insertAdjacentText("afterbegin", "🔒 ");
       }
       b.addEventListener("click", function () {
-        if (isLockedMode(b.dataset.mode)) { openTrialLock(); return; }
+        if (isLockedMode(b.dataset.mode)) { openTrialLock(b.dataset.mode); return; }
         startMode(b.dataset.mode);
       });
     });
@@ -5733,9 +5736,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show");
       });
     }
-    if (TRIAL_BUILD && els.encyBtn) els.encyBtn.classList.add("trial-locked");
+    
 
-    els.nextBtn.addEventListener("click", function () { game.idx++; renderRound(); });
+    els.nextBtn.addEventListener("click", function () { if(window.TB&&TB.isSemi(game.mode)) TB.semiBump(game.mode); game.idx++; renderRound(); });
     els.hintBtn.addEventListener("click", showHint);
     els.zoomToggle.addEventListener("click", function () {
       if (isRegionFiltered(game.mode)) {
@@ -5804,7 +5807,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     if (mBtn && mOv) {
       if (TRIAL_BUILD) mBtn.classList.add("trial-locked");
       mBtn.addEventListener("click", function () {
-        if (TRIAL_BUILD) { openTrialLock(); return; }
+        if (TRIAL_BUILD) { openTrialLock("mastery"); return; }
         renderMastery(); mOv.classList.add("show");
       });
       if (mClose) mClose.addEventListener("click", function () { mOv.classList.remove("show"); });
@@ -5812,7 +5815,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
 
     els.encyBtn.addEventListener("click", function () {
-      if (TRIAL_BUILD) { openTrialLock(); return; }
+      if (TRIAL_BUILD) { setTimeout(function(){ if(window.TB) TB.encyPreview(els.encyList); }, 0); }
       renderEncyclopedia(); els.encyOverlay.classList.add("show");
     });
     els.encyClose.addEventListener("click", function () { els.encyOverlay.classList.remove("show"); });

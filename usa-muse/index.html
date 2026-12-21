@@ -149,6 +149,8 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 #museTitle .muse-series-panel[aria-label]{top:49.5%!important;bottom:28.5%!important;grid-template-rows:repeat(3,minmax(0,1fr))}
 .muse-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
+<script>window.TB_CONFIG={"site": "usa-muse", "hostName": "ミューちゃん", "unlockKey": "sao8_usamuse_unlock", "booth": "https://sao8.booth.pm/items/9401255", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_usa-muse_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。州名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"alpha": ["ABC順の学習", "50州をABC順に1つずつ学べます。となりの州もいっしょに覚えられます。"], "kana": ["50音順の学習", "50州を50音順に1つずつ学べます。"], "weak": ["苦手州の復習", "まちがえた州だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "capital": ["州都クイズ", "州都の名前を見て、どの州かを当てます。アメリカのニュースや旅行で役立ちます。"], "reverseBlock": ["逆引き Lv.2", "州名を見て、同じ地域の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、アメリカ地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、50州はもう完璧です。"], "mastery": ["習得マップ", "州ごとの得意・苦手が、地図の色でひと目でわかります。"], "ency": ["豆知識図鑑", "正解した州の豆知識が図鑑にたまっていきます。"], "flag": ["州旗", "購入版なら、50州すべての州旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 州旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、50州すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#museTitle", "artSel": "#museTitle .muse-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [15, 25, 35], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
+<script src="../common/trial-boost.js?v=1"></script>
 </head>
 <body><script>(function(){try{if(!/^https?:$/.test(location.protocol)&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){document.body.style.paddingTop='104px';}}catch(e){}})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2764,7 +2766,8 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   var BOOTH_URL = "https://sao8.booth.pm/items/9401255";
   var LOCKED_MODES = ["alpha","kana","weak","reverseBlock","reverseMid","reverse","capital"];
   function isLockedMode(mode){ return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1; }
-  function openTrialLock(){
+  window.__tbOpenLock=function(k){ openTrialLock(k); };
+function openTrialLock(key){ if(window.TB) TB.lock(key);
     var ov = document.getElementById("trialLockOverlay");
     if (ov) ov.classList.add("show");
   }
@@ -3155,7 +3158,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     if (!els.weakModeBtn) return;
     var count = weakAbbrs().length;
     els.weakModeBtn.textContent = count > 0 ? '苦手州（' + count + '）' : '苦手州';
-    els.weakModeBtn.disabled = count === 0;
+    els.weakModeBtn.disabled = !TRIAL_BUILD && count === 0;
     els.weakModeBtn.title = count === 0
       ? 'ランダム・地域順モードで間違えると、ここに復習対象として追加されます'
       : '';
@@ -4213,7 +4216,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   }
   function hideFlagQuestion(){ var fq = document.getElementById('flagQuestion'); if (fq) fq.classList.remove('show'); }
 
-  function renderRound(){window.buddy.point();
+  function renderRound(){ if(window.TB&&TB.semiBlocked(game.mode)&&game.idx<game.queue.length){ if(els.choices) els.choices.innerHTML=""; openTrialLock(game.mode); return; }window.buddy.point();
     hideFlagQuestion();
     syncFlagPins();
     // Skip past any queue entries for states already answered correctly (can happen
@@ -4636,7 +4639,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     els.hintBtn.hidden = true;
   });
 
-  els.nextBtn.addEventListener('click', function(){
+  els.nextBtn.addEventListener('click', function(){ if(window.TB&&TB.isSemi(game.mode)) TB.semiBump(game.mode);
     game.idx++;
     saveState(game);
     renderRound();
@@ -4645,7 +4648,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     }
   });
 
-  function showComplete(){document.getElementById("tripPhoto").open=false;
+  function showComplete(){ if(window.TB) setTimeout(function(){ TB.complete(game.mode, ((game.wrong||game.miss||0)===0)); },0);document.getElementById("tripPhoto").open=false;
     document.getElementById("museCheerNotice").hidden=!window.buddy.takeCheerReward();
     hideVerdict();
     els.choices.innerHTML = '';
@@ -4731,7 +4734,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   // this preserves whatever progress is already saved for the mode being
   // left AND the mode being entered, so hopping between modes mid-play no
   // longer wipes anything out - each mode just resumes where it was.
-  function switchToMode(mode){if(isLockedMode(mode)){openTrialLock();return}window.buddy.reset();
+  function switchToMode(mode){if (isLockedMode(mode)) { openTrialLock(mode);return}window.buddy.reset();
     if (mode === 'weak' && weakAbbrs().length === 0) return;
     saveState(game); // persist the mode we're leaving before switching away
     var saved = allStates.states[mode];
@@ -4970,7 +4973,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       det.textContent = '州をタップすると、正解とまちがいの回数が出ます。';
     }
     btn.addEventListener('click', function(){
-      if (TRIAL_BUILD) { openTrialLock(); return; }
+      if (TRIAL_BUILD) { openTrialLock("mastery"); return; }
       render(); ov.classList.add('show');
     });
     document.getElementById('masteryCloseBtn').addEventListener('click', function(){ ov.classList.remove('show'); });
@@ -4980,7 +4983,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
 
   if (els.encyBtn && els.encyOverlay){
     els.encyBtn.addEventListener('click', function(){
-      if (TRIAL_BUILD) { openTrialLock(); return; }
+      if (TRIAL_BUILD) { setTimeout(function(){ if(window.TB) TB.encyPreview(els.encyList); }, 0); }
       renderEncyclopedia();
       els.encyOverlay.classList.add('show');
     });
@@ -5302,7 +5305,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
     }
     btn.addEventListener('click', function(){
       var mode = btn.dataset.mode;
-      if (isLockedMode(mode)) { openTrialLock(); return; }
+      if (isLockedMode(mode)) { openTrialLock(mode); return; }
       if (mode === 'autoTour'){
         if (!autoTourActive) startAutoTour();
         return;
@@ -5321,7 +5324,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
       switchToMode(mode);
     });
   });
-  if (TRIAL_BUILD && els.encyBtn) els.encyBtn.classList.add('trial-locked');
+  
   if (els.trialLockBuy) els.trialLockBuy.href = BOOTH_URL;
   if (els.trialLockClose) els.trialLockClose.addEventListener('click', function(){ els.trialLockOverlay.classList.remove('show'); });
   if (els.trialLockOverlay) els.trialLockOverlay.addEventListener('click', function(e){ if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove('show'); });
