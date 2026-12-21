@@ -57,7 +57,7 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();pen
 function setup(){
  const root=document.getElementById(rootId), links=document.getElementById('officialLinks');
  if(!root||!links||document.getElementById('mapQuizTitleHelp'))return;
- const style=document.createElement('style');style.id='map-quiz-title-guide-style';style.textContent=styleText;document.head.appendChild(style);
+ const style=document.createElement('style');style.id='map-quiz-title-guide-style';style.textContent=styleText+'#mapHelpCopyUrl.copied{background:#116052;color:#fff;border-color:#8ff1d5}';document.head.appendChild(style);
  const help=document.createElement('details');help.id='mapQuizTitleHelp';help.className='official-link-menu';help.innerHTML=html;links.before(help);
  const installGuide=document.createElement('details');installGuide.id='mapQuizTitleInstall';installGuide.className='official-link-menu';
  installGuide.innerHTML='<summary id="mapQuizTitleInstallToggle" class="official-link-trigger" aria-controls="mapQuizTitleInstallPanel">インストール方法 <span class="official-link-caret" aria-hidden="true">▶</span></summary><section id="mapQuizTitleInstallPanel" class="map-help-panel" aria-label="インストール方法"><h2 class="map-help-title">インストール方法</h2></section>';
@@ -82,16 +82,33 @@ function setup(){
  const copyButton=document.getElementById('mapHelpCopyUrl'),copyStatus=document.getElementById('mapHelpCopyStatus'),copyField=document.getElementById('mapHelpCopyField');
  if(copyButton&&copyStatus&&copyField){
   const feedback=message=>{copyStatus.textContent=message;copyStatus.hidden=false;};
+  const copyLabel=copyButton.textContent;
+  let resetTimer;
+  function resetCopyLabel(){
+   copyButton.classList.remove('copied');
+   copyButton.textContent=copyLabel;
+  }
+  function showCopied(){
+   copyField.hidden=true;
+   copyButton.textContent='✓ URLをコピーしました';
+   copyButton.classList.add('copied');
+   feedback('URLをコピーしました。SafariまたはChromeのアドレス欄に貼り付けて開いてください。');
+   clearTimeout(resetTimer);
+   resetTimer=setTimeout(resetCopyLabel,3000);
+  }
   copyButton.addEventListener('click',async()=>{
+   clearTimeout(resetTimer);
+   resetCopyLabel();
+   copyStatus.hidden=true;
    try{
     if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
      await navigator.clipboard.writeText(copyField.value);
-     copyField.hidden=true;feedback('URLをコピーしました。SafariまたはChromeのアドレス欄に貼り付けて開いてください。');return;
+     showCopied();return;
     }
    }catch(error){}
    copyField.hidden=false;copyField.focus();copyField.select();copyField.setSelectionRange(0,copyField.value.length);
    let copied=false;try{copied=document.execCommand('copy');}catch(error){}
-   if(copied){copyField.hidden=true;feedback('URLをコピーしました。SafariまたはChromeのアドレス欄に貼り付けて開いてください。');}
+   if(copied){showCopied();}
    else feedback('自動コピーできませんでした。表示されたURLを長押ししてコピーしてください。');
   });
  }
