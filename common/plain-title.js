@@ -65,7 +65,7 @@
     #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
     #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
     #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
-    #plainTitle .pt-menu .pt-buy{background:#ffd267;color:#423116}
+    #plainTitle .pt-menu .pt-buy{-webkit-tap-highlight-color:transparent;background:#ffd267;color:#423116}
     #plainTitle .pt-menu .pt-b:active{transform:translateY(2px);box-shadow:none}
     #plainTitle .pt-menu .pt-b:focus-visible{outline:3px solid #db4b37;outline-offset:2px}
     #plainTitle .pt-menu{gap:min(2.2cqw,12px)}
@@ -79,6 +79,22 @@
       #plainTitle .pt-about .pt-panel{max-height:calc(46dvh + 49cqw)}
     }
     #plainTitle .pt-buy small{color:inherit}
+  `;
+  css += `
+    #plainTitle .pt-purchase{box-sizing:border-box;width:min(92vw,420px);max-height:92dvh;overflow:auto;margin:auto;padding:clamp(16px,5vw,26px);border:2px solid #d9b25f;border-radius:18px;background:#102d50;color:#fff9ed;font:500 clamp(14px,4vw,17px)/1.55 system-ui,sans-serif;text-align:left}
+    #plainTitle .pt-purchase::backdrop{background:#081c37a1}
+    #plainTitle .pt-purchase button,#plainTitle .pt-purchase a{display:block;box-sizing:border-box;cursor:pointer;background:#215182;color:#fff;border:1px solid #9fc6df;border-radius:10px;padding:10px;width:100%;font:750 1em/1.4 system-ui;text-align:center;text-decoration:none}
+    #plainTitle .pt-purchase .pt-x{position:absolute;right:10px;top:10px;width:34px;padding:4px;font-size:18px}
+    #plainTitle .pt-purchase h2{font-size:1.32em;color:#ffdc84;text-align:center;margin:0 22px 4px}
+    #plainTitle .pt-purchase p{margin:0 0 14px}
+    #plainTitle .pt-purchase .pt-cost{text-align:center;font-size:.88em}
+    #plainTitle .pt-purchase ol{margin:14px 0;padding:12px 0 0 1.55em;border-top:1px solid #ffffff42}
+    #plainTitle .pt-purchase li{margin:6px 0}
+    #plainTitle .pt-purchase li::marker,#plainTitle .pt-purchase strong{font-weight:bold;color:#ffda7d}
+    #plainTitle .pt-purchase .pt-benefits{background:#ffffff0f;padding:12px;border-radius:10px;font-size:.91em}
+    #plainTitle .pt-purchase .pt-gold{background:#ffd267;color:#342a16;border-color:#ffe4a0;margin:10px 0}
+    #plainTitle .pt-purchase input{box-sizing:border-box;display:block;text-align:center;width:100%;margin-top:10px;padding:10px;border:1px solid #a9c8df;border-radius:8px;color:#102d50;background:white;font:bold 22px system-ui;letter-spacing:.2em}
+    #plainTitle .pt-purchase [role=status]{color:#ffbeb2;font-size:.9em}
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -123,7 +139,7 @@
     '<div class="pt-menu">' +
       '<button type="button" class="pt-b pt-wide pt-big pt-start">' + C.start + '<small>' + C.startSub + '</small></button>' +
       '<button type="button" class="pt-b pt-wide pt-big pt-fresh">' + C.fresh + '<small>' + C.freshSub + '</small></button>' +
-      (full ? '' : '<a class="pt-b pt-buy" href="' + C.buyUrl + '" target="_blank" rel="noopener"><span>' + C.buy + A + '</span><small>' + C.price + '</small></a>') +
+      (full ? '' : '<button type="button" class="pt-b pt-buy" aria-haspopup="dialog"><span>' + C.buy + A + '</span><small>' + C.price + '</small></button>') +
       '<button type="button" class="pt-b pt-help"><span>' + C.help + A + '</span></button>' +
       '<button type="button" class="pt-b pt-inst' + (full ? '' : ' pt-wide') + '"><span>' + C.install + A + '</span></button>' +
       (C.aboutHtml ? '<details class="pt-wide pt-about"><summary class="pt-b"><span>' + C.about + ' <span aria-hidden="true">▶︎</span>' + '</span></summary>' +
@@ -215,8 +231,70 @@
       window.setupPlainInstall(el.querySelector(".pt-stage > .pt-panel"));
     });
     var n = 0; (function tryCopy() { if (!copyMap() && n++ < 30) setTimeout(tryCopy, 150); })();
-    var b = el.querySelector(".pt-buy");
-    if (b) b.addEventListener("click", function () { try { if (window.gtag) gtag("event", "trial_title_buy"); } catch (e) {} });
+    const buy = el.querySelector(".pt-buy");
+    if (buy) setupPurchase(buy);
+  }
+  function setupPurchase(buy) {
+    const t = (ja, en) => document.documentElement.lang === "en" ? en : ja;
+    const dialog = document.createElement("dialog");
+    dialog.className = "pt-purchase";
+    dialog.innerHTML = `
+      <button class="pt-x" type="button" aria-label="${C.close}">×</button>
+      <div class="pt-guide">
+        <h2 id="pt-guide-heading">${C.buy} ${t("300円", "¥300")}</h2>
+        <p class="pt-cost">${t("買い切り・追加料金なし", "One-time purchase · No extra fees")}</p>
+        <ol>
+          <li>${t("下の「BOOTHで購入する」から購入します。", "Select “Buy on BOOTH” to make your purchase.")}</li>
+          <li>${t("購入後にPDFを開き、6桁の解除コードを確認します。", "Open the PDF and find your 6-digit code.")}</li>
+          <li>${t("この画面に戻り、「アンロック」でコードを入力します。", "Return here, select “Unlock” and enter the code.")}</li>
+        </ol>
+        <p class="pt-benefits"><strong>${t("購入版でできること", "What’s included")}</strong><br>
+        ${t("全モードと習得マップ、豆知識図鑑が使えます。シルエットと県旗も毎日何問でも練習できます。", "All modes, the mastery map and the full fact book, plus unlimited practice with silhouettes and flags.")}</p>
+        <a class="pt-gold" href="${C.buyUrl}" target="_blank" rel="noopener noreferrer">${t("BOOTHで購入する", "Buy on BOOTH")} ›</a>
+        <button type="button" class="pt-unlock">🔒 ${t("アンロック","Unlock")}</button>
+      </div>
+      <form hidden>
+        <h2 id="pt-code-heading">${t("購入版をアンロック","Unlock the full version")}</h2>
+        <label>${t("購入したPDFの6桁の解除コードを入力してください。","Enter the 6-digit code from your PDF.")}
+          <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" required aria-describedby="pt-code-msg">
+        </label>
+        <div role="status" id="pt-code-msg"></div>
+        <button type="submit" class="pt-gold">${t("アンロック","Unlock")}</button>
+        <button type="button" class="pt-return">${t("購入方法に戻る","Back to purchase guide")}</button>
+      </form>`;
+    el.appendChild(dialog);
+    const guide = dialog.querySelector(".pt-guide");
+    const form = dialog.querySelector("form");
+    const input = form.querySelector("input");
+    const unlock = guide.querySelector("button");
+    function view(enterCode) {
+      guide.hidden = enterCode;
+      form.hidden = !enterCode;
+      dialog.setAttribute("aria-labelledby", enterCode ? "pt-code-heading" : "pt-guide-heading");
+      dialog.scrollTop = 0;
+    }
+    buy.onclick = () => { view(false); dialog.showModal(); };
+    dialog.querySelector(".pt-x").onclick = () => dialog.close();
+    guide.querySelector("a").onclick = () => {
+      try { if (window.gtag) gtag("event", "trial_title_buy"); } catch (e) {}
+    };
+    unlock.onclick = () => {
+      form.reset();
+      form.querySelector("[role=status]").textContent = "";
+      view(true);
+      input.focus();
+    };
+    form.querySelector(".pt-return").onclick = () => { view(false); unlock.focus(); };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const msg = form.querySelector("[role=status]");
+      if (!/^[0-9０-９]{6}$/.test(input.value)) {
+        msg.textContent = t("数字を6桁入力してください。", "Please enter six digits.");
+        input.focus();
+        return;
+      }
+      window.__jpqUnlock(input.value, msg);
+    };
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();

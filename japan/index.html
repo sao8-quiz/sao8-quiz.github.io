@@ -3683,6 +3683,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     Object.keys(game.answered || {}).forEach(function (c) { addFlagPin(c, false); });
   }
 
+  window.__jpqUnlock = tryUnlock;
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
     if (window.TB && TB.semiBlocked(mode)) { openTrialLock(mode); return; }
@@ -5172,6 +5173,6 @@ b.addEventListener('click',function(){
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=11"></script>
+<script src="../common/plain-title.js?v=12"></script>
 </body>
 </html>
