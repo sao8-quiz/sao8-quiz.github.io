@@ -539,6 +539,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan 47 Prefectures Map Quiz"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
+<script src="../common/quiz-correct.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2818,15 +2819,19 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     } catch (e) {}
   }
   function playCorrectSound() {
-    if (!soundOn) return;
+    if (soundOn) playMelody(window.quizCorrect);
+  }
+  window.__jpqPlayMelody = playMelody;
+  function playMelody(preset) {
     var ctx = getCtx();
     if (!ctx) return;
-    if (ctx.state === "suspended") ctx.resume();
+    if (preset?.play(ctx, playTone)) return;
+    if (!preset && ctx.state === "suspended") ctx.resume();
     var now = ctx.currentTime;
     // ド(C5)→ミ(E5)→ソ(G5) の3音アルペジオ
-    playTone(523.25, now, 0.14, "sine");
-    playTone(659.25, now + 0.09, 0.14, "sine");
-    playTone(783.99, now + 0.18, 0.22, "sine");
+    playTone(523.25, now, 0.14, "sine", 0.075);
+    playTone(659.25, now + 0.09, 0.14, "sine", 0.075);
+    playTone(783.99, now + 0.18, 0.22, "sine", 0.075);
   }
   function playWrongSound() {
     if (soundOn) window.JapanStudy?.playMiss?.();
@@ -4247,12 +4252,17 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     });
 
     els.soundToggle.addEventListener("click", function () {
-      soundOn = !soundOn;
+      soundOn = window.quizCorrect?.next(soundOn) ?? !soundOn;
       try { localStorage.setItem("jpqen_sound_v1", soundOn ? "1" : "0"); } catch (e) {}
+      updateSpeaker();
+      playCorrectSound();
+    });
+    function updateSpeaker() {
+      if (window.quizCorrect) return window.quizCorrect.render(els.soundToggle, soundOn);
       els.soundToggle.textContent = soundOn ? "🔊" : "🔇";
       els.soundToggle.classList.toggle("muted", !soundOn);
-    });
-    els.soundToggle.textContent = soundOn ? "🔊" : "🔇";
+    }
+    updateSpeaker();
 
     els.themeToggle.addEventListener("click", function () {
       var idx = THEME_CYCLE.indexOf(currentTheme);
@@ -4417,7 +4427,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <div><dt><span aria-hidden="true">5</span>Retry missed questions</dt><dd>After a round with mistakes, tap Retry missed questions. Each missed question appears once. After View map, tap Results to reopen the summary.</dd></div>
 </dl></details>
 <details><summary>Blank map · Menu and printing</summary><dl>
-<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to toggle audio cues for correct answers, mistakes and completing the round.</dd></div>
+<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to preview three melodies or mute effects. The blank map and main quiz save their settings separately.</dd></div>
 <div><dt><span aria-hidden="true">2</span>Solved labels</dt><dd>Tap Solved labels to cycle through Off, Prefectures and Capitals. Tap Return to map to check the names of places you solved.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Print and practice</dt><dd>Choose Print worksheet for a numbered map and answer spaces for your current selection. Write each name beside its number. Use Print answers to check your work.</dd></div>
 </dl></details>
@@ -4448,7 +4458,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 </dl></details>
 <details><summary>Screen and map buttons</summary>
 <dl>
-<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Turn sound effects on or off.</dd></div>
+<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Tap the speaker to cycle through Classic, Soft duo, Sparkle and Mute. Each melody plays as you select it. Your choice is saved. The wrong-answer sound stays the same.</dd></div>
 <div><dt><span aria-hidden="true">🌓</span>Theme</dt><dd>Cycle through automatic, light and dark. Automatic follows your device settings.</dd></div>
 <div><dt><span aria-hidden="true">📊</span>Mastery map</dt><dd>See strengths and weaknesses by color in the full version.</dd></div>
 <div><dt><span aria-hidden="true">📖</span>Fact book</dt><dd>Revisit facts about prefectures you answered correctly. The trial previews up to three discovered facts.</dd></div>
@@ -4655,7 +4665,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=25"></script>
+<script src="../common/japan-study.js?v=26"></script>
 <script src="../common/plain-title.js?v=24"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // Each game keeps its original sound switch and first melody.
-window.quizCorrect = (() => {
+window.quizCorrect = (function create(suffix = '') {
   const en = document.documentElement.lang === 'en';
   const names = en ? ['Muted','Classic','Soft duo','Sparkle'] : ['消音','ド・ミ・ソ','やわらかい2音','きらめく4音'];
-  const key = 'quiz_correct_' + location.pathname.split('/')[1] + '_v1';
+  const key = 'quiz_correct_' + location.pathname.split('/')[1] + suffix + '_v1';
   let choice = 1;
   try {
     const saved = Number(localStorage.getItem(key));
@@ -43,5 +43,8 @@ window.quizCorrect = (() => {
     }
     return true;
   }
-  return {render,next,play};
+  function label(enabled) {
+    return enabled ? choice + ' · ' + names[choice] : names[0];
+  }
+  return {render,next,play,label,create};
 })();

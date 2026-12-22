@@ -249,6 +249,10 @@
     t('近畿','Kinki'),t('中国','Chugoku'),t('四国','Shikoku'),t('九州・沖縄','Kyushu & Okinawa'),t('復習','Review')];
   const areaOf=c=>1+[7,14,23,30,35,39,47].findIndex(end=>+c<=end);
   const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blankMelody = window.quizCorrect?.create('_blank');
+  function playBlankCorrect() {
+    if (state.blankSound) window.__jpqPlayMelody(blankMelody);
+  }
   let audio;
   function chime(notes) {
     if (state.blankSound) playChime(notes);
@@ -445,12 +449,18 @@
         <button class="wide primary done">${t('地図に戻る','Return to map')}</button>`);
       const sound=panel.querySelector('.sound'), labels=panel.querySelector('.labels');
       function sync() {
-        sound.textContent=t('効果音','Sound')+'　'+(state.blankSound?'ON':'OFF');
+        const label=blankMelody?.label(state.blankSound) ?? (state.blankSound?'ON':'OFF');
+        sound.textContent=(state.blankSound?'🔊 ':'🔇 ')+t('効果音','Sound')+'　'+label;
         sound.setAttribute('aria-pressed',!!state.blankSound);
         labels.textContent=t('正解した場所の表示','Solved labels')+'　'+names[state.labelMode||0];
       }
       sync();
-      sound.onclick=()=>{state.blankSound=!state.blankSound;save();sync();chime([660,880]);};
+      sound.onclick=()=>{
+        state.blankSound=blankMelody?.next(state.blankSound) ?? !state.blankSound;
+        save();
+        sync();
+        playBlankCorrect();
+      };
       labels.onclick=()=>{state.labelMode=((state.labelMode||0)+1)%3;refreshLabels();save();sync();};
       panel.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printMap(codes.filter(c=>list.includes(c)),capital,b.dataset.print==='1'));
       panel.querySelector('.done').onclick=()=>panel.close();
@@ -635,7 +645,8 @@
       }
       refreshLabels();
       if(motion()) path.animate([{fill:'#fff4ae'},{fill:'#ffe692'},{fill:'#51bba0'}],480);
-      chime(select.options.length===1?[523,659,784,1047]:[659,880]);
+      if (select.options.length===1) chime([523,659,784,1047]);
+      else playBlankCorrect();
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
       msg.textContent='';
