@@ -31,6 +31,10 @@
     "#plainTitle .pt-lang{position:absolute;top:2.4%;right:3.5%;z-index:2;padding:1.4cqw 3.4cqw;border-radius:999px;background:#ffffff22;color:#fff;border:1px solid #ffd36e;font-weight:800;font-size:3.6cqw;text-decoration:none}" +
     "#plainTitle .pt-badge{position:absolute;top:2.4%;left:3.5%;z-index:2;padding:1.4cqw 3.4cqw;border-radius:999px;background:#2e7d5b;color:#fff;font-weight:800;font-size:3.4cqw}" +
     "#plainTitle .pt-panel{position:absolute;left:5%;right:5%;top:6%;bottom:6%;z-index:5;overflow:auto;padding:5cqw 5cqw 6cqw;border-radius:3cqw;border:1px solid #d9b25f;background:#0d1b46;color:#fff3dc;font-size:3.7cqw;line-height:1.6;box-shadow:0 2cqw 6cqw #000a}" +
+    "#plainTitle .pt-about summary{list-style:none}#plainTitle .pt-about summary::-webkit-details-marker{display:none}" +
+    "#plainTitle .pt-about[open] summary span span{display:inline-block;transform:rotate(-90deg)}" +
+    "#plainTitle .pt-about .pt-panel{top:auto;bottom:14.2cqw;left:-3cqw;right:-3cqw;box-sizing:border-box;max-height:calc(45dvh + 54cqw);font-size:4cqw}" +
+    "#plainTitle .pt-about p{margin:1.2cqw 0 0}#plainTitle .pt-about strong{color:#ffdb83;white-space:nowrap}" +
     "#plainTitle .pt-panel[hidden]{display:none}" +
     "#plainTitle .pt-panel h2{margin:0 0 2cqw;font-size:5.4cqw;color:#ffd36e}#plainTitle .pt-panel h3{margin:4cqw 0 1cqw;font-size:4.3cqw;color:#ffd36e}" +
     "#plainTitle .pt-panel ul,#plainTitle .pt-panel ol{margin:0;padding-left:5cqw}#plainTitle .pt-panel li{margin:.8cqw 0}" +
@@ -61,13 +65,16 @@
       (full ? '' : '<a class="pt-b pt-buy" href="' + C.buyUrl + '" target="_blank" rel="noopener"><span>' + C.buy + A + '</span><small>' + C.price + '</small></a>') +
       '<button type="button" class="pt-b pt-help"><span>' + C.help + A + '</span></button>' +
       '<button type="button" class="pt-b pt-inst' + (full ? '' : ' pt-wide') + '"><span>' + C.install + A + '</span></button>' +
+      (C.aboutHtml ? '<details class="pt-wide pt-about"><summary class="pt-b"><span>' + C.about + ' <span aria-hidden="true">▶︎</span>' + '</span></summary>' +
+        '<section class="pt-panel" tabindex="0" aria-label="' + C.about + '"><button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' +
+        C.aboutHtml + '</section></details>' : '') +
     '</div>' +
     '<section class="pt-panel" hidden></section>' +
     '</div>';
 
   function hide() { el.classList.add("pt-hide"); setTimeout(function () { el.remove(); }, 400); }
   function panel(html) {
-    var p = el.querySelector(".pt-panel");
+    var p = el.querySelector(".pt-stage > .pt-panel");
     p.innerHTML = '<button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' + html;
     p.hidden = false; p.scrollTop = 0;
     p.querySelector(".pt-close").addEventListener("click", function () { p.hidden = true; });
@@ -84,6 +91,23 @@
   }
   function mount() {
     document.body.appendChild(el);
+    const about = el.querySelector(".pt-about");
+    if (about) {
+      const closeAbout = () => {
+        about.open = false;
+        about.querySelector("summary").focus();
+      };
+      about.querySelector("button").addEventListener("click", closeAbout);
+      about.addEventListener("toggle", () => {
+        if (about.open) about.querySelector("section").scrollTop = 0;
+      });
+      el.addEventListener("keydown", event => {
+        if (about.open && event.key === "Escape") closeAbout();
+      });
+      el.addEventListener("click", event => {
+        if (!about.contains(event.target)) about.open = false;
+      });
+    }
     el.querySelector(".pt-start").addEventListener("click", hide);
     el.querySelector(".pt-fresh").addEventListener("click", function () {
       if (!confirm(C.freshConfirm)) return;
@@ -93,7 +117,7 @@
     el.querySelector(".pt-help").addEventListener("click", function () { panel(C.helpHtml); });
     el.querySelector(".pt-inst").addEventListener("click", function () {
       panel('<h2>' + C.installTitle + '</h2>' + C.installHtml);
-      window.setupPlainInstall(el.querySelector(".pt-panel"));
+      window.setupPlainInstall(el.querySelector(".pt-stage > .pt-panel"));
     });
     var n = 0; (function tryCopy() { if (!copyMap() && n++ < 30) setTimeout(tryCopy, 150); })();
     var b = el.querySelector(".pt-buy");
