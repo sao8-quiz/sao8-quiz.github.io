@@ -8,22 +8,22 @@
   launch.className = 'office-preview';
   launch.setAttribute('aria-label', en ? 'Play Deep at work with sound' : 'お仕事中のディープちゃんを音声付きで再生');
   launch.setAttribute('aria-haspopup','dialog');
-  launch.innerHTML = '<video muted playsinline preload="none" poster="deep-office.webp?v=2" aria-hidden="true"></video><span aria-hidden="true">▶</span>';
+  launch.innerHTML = '<video muted playsinline preload="none" poster="deep-office.webp?v=3" aria-hidden="true"></video><span aria-hidden="true">▶</span>';
   const preview = launch.querySelector('video');
   const modal = document.createElement('dialog');
   modal.className = 'office-viewer';
   modal.setAttribute('aria-label',title);
-  modal.innerHTML = '<div><strong></strong><button type="button">×</button></div><video playsinline controls preload="none" poster="deep-office.webp?v=2"></video>';
+  modal.innerHTML = '<div><strong></strong><button type="button">×</button></div><video playsinline controls preload="none" poster="deep-office.webp?v=3"></video>';
   modal.querySelector('strong').textContent=title;
   const player = modal.querySelector('video');
-  player.setAttribute("aria-label",en ? "Deep calculates travel expenses and waves to her giant whale friend flying outside the window." : "ディープちゃんが旅費を計算し、窓の外まで迎えに来た大きなくじらちゃんに手を振ります。");
+  player.setAttribute("aria-label",en ? "Deep calculates travel expenses and waves as her whale friend disappears into the sky and peeks back in from the right, now enormous." : "ディープちゃんが旅費を計算し、空に一度消えてから窓の右端から大きな顔をのぞかせたくじらちゃんに手を振ります。");
   document.body.append(modal);
   function sync() {
     if (profile.hidden || !launch.isConnected || modal.open || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       preview.pause();
       return;
     }
-    if (!preview.src) preview.src='deep-office.mp4?v=2';
+    if (!preview.src) preview.src='deep-office.mp4?v=4';
     preview.muted=true;
     preview.currentTime=0;
     preview.play().catch(()=>{});
@@ -37,7 +37,7 @@
   launch.onclick=()=>{
     preview.pause();
     modal.showModal();
-    if (!player.src) player.src='deep-office.mp4?v=2';
+    if (!player.src) player.src='deep-office.mp4?v=4';
     player.currentTime=0;
     player.play().catch(()=>{});
   };
