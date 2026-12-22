@@ -767,7 +767,7 @@ if ('serviceWorker' in navigator) {
 #mapLangSwitch{position:absolute;top:4px;left:4px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#5b2189);background:var(--surface);box-sizing:border-box}
 </style>
 <style id="en-fit-css">#rockTitle .rock-en-title{position:absolute;left:15.940%;top:9.569%;width:68.225%;height:auto;z-index:2;pointer-events:none}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}@media (max-width:370px){.header .title>span:first-child{font-size:.86em;letter-spacing:-.02em}}</style>
-<script src="../common/quiz-correct.js?v=1"></script>
+<script src="../common/quiz-correct.js?v=3"></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
 </head><body><main id="rockTitle" aria-label="Europe Map Quiz with Rock">
   <div class="rock-splash">
@@ -2583,6 +2583,7 @@ function handleAnswer(code, isCorrect){
     pathEls[code] && pathEls[code].classList.remove("active");
     pathEls[code] && pathEls[code].classList.add("done-correct");
     clearActiveTinyRings();
+    window.quizCorrect?.ripple?.(els.choices.querySelector(".choice.correct") || pathEls[code]);
     playCorrectSound();
     weakness[code] = 0; saveWeakness();
   } else {
@@ -2607,6 +2608,7 @@ function handleReverseTap(tappedCode){
     pathEls[correctCode] && pathEls[correctCode].classList.remove("active","hint-outline");
     pathEls[correctCode] && pathEls[correctCode].classList.add("done-correct");
     bump(pathEls[correctCode]);
+    window.quizCorrect?.ripple?.(pathEls[correctCode]);
     playCorrectSound();
     weakness[correctCode] = 0; saveWeakness();
     recordRockWardrobeClear(game,ALL_CODES,game.mode,true);

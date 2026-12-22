@@ -539,7 +539,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan 47 Prefectures Map Quiz"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
-<script src="../common/quiz-correct.js?v=2"></script>
+<script src="../common/quiz-correct.js?v=3"></script>
 </head>
 <body>
 <div class="wrap">
@@ -3509,6 +3509,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
 
     if (isCorrect) {
+      window.quizCorrect?.ripple?.(btnEl || el);
       playCorrectSound();
       game.correct++;
       game.streak++;
@@ -4427,7 +4428,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <div><dt><span aria-hidden="true">5</span>Retry missed questions</dt><dd>After a round with mistakes, tap Retry missed questions. Each missed question appears once. After View map, tap Results to reopen the summary.</dd></div>
 </dl></details>
 <details><summary>Blank map · Menu and printing</summary><dl>
-<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to preview three melodies or mute effects. The blank map and main quiz save their settings separately.</dd></div>
+<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to preview four melodies or mute effects. The blank map and main quiz save their settings separately.</dd></div>
 <div><dt><span aria-hidden="true">2</span>Solved labels</dt><dd>Tap Solved labels to cycle through Off, Prefectures and Capitals. Tap Return to map to check the names of places you solved.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Print and practice</dt><dd>Choose Print worksheet for a numbered map and answer spaces for your current selection. Write each name beside its number. Use Print answers to check your work.</dd></div>
 </dl></details>
@@ -4458,7 +4459,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 </dl></details>
 <details><summary>Screen and map buttons</summary>
 <dl>
-<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Tap the speaker to cycle through Classic, Soft duo, Sparkle and Mute. Each melody plays as you select it. Your choice is saved. The wrong-answer sound stays the same.</dd></div>
+<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Tap the speaker to cycle through Classic, Soft duo, Sparkle, Major scale and Mute. Each melody plays as you select it. Your choice is saved. The wrong-answer sound stays the same. Adjust Ripple with the slider or set it to 0% to turn it off.</dd></div>
 <div><dt><span aria-hidden="true">🌓</span>Theme</dt><dd>Cycle through automatic, light and dark. Automatic follows your device settings.</dd></div>
 <div><dt><span aria-hidden="true">📊</span>Mastery map</dt><dd>See strengths and weaknesses by color in the full version.</dd></div>
 <div><dt><span aria-hidden="true">📖</span>Fact book</dt><dd>Revisit facts about prefectures you answered correctly. The trial previews up to three discovered facts.</dd></div>
@@ -4665,7 +4666,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=26"></script>
+<script src="../common/japan-study.js?v=27"></script>
 <script src="../common/plain-title.js?v=24"></script>
 </body>
 </html>

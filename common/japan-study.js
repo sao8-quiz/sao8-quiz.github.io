@@ -448,6 +448,7 @@
         <small>${t('ヒント使用・地域別・復習・途中からの計測は参考記録です。','Hints, regional rounds, reviews and late starts count as practice.')}</small>
         <button class="wide primary done">${t('地図に戻る','Return to map')}</button>`);
       const sound=panel.querySelector('.sound'), labels=panel.querySelector('.labels');
+      if (blankMelody?.control) sound.after(blankMelody.control());
       function sync() {
         const label=blankMelody?.label(state.blankSound) ?? (state.blankSound?'ON':'OFF');
         sound.textContent=(state.blankSound?'🔊 ':'🔇 ')+t('効果音','Sound')+'　'+label;
@@ -647,6 +648,7 @@
       if(motion()) path.animate([{fill:'#fff4ae'},{fill:'#ffe692'},{fill:'#51bba0'}],480);
       if (select.options.length===1) chime([523,659,784,1047]);
       else playBlankCorrect();
+      blankMelody?.ripple?.(path,event);
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
       msg.textContent='';
