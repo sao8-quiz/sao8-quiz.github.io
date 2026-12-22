@@ -304,7 +304,7 @@
       dot.setAttribute('cx',x);
       dot.setAttribute('cy',y);
       dot.setAttribute('r','7');
-      dot.setAttribute('fill','#111');
+      dot.setAttribute('fill','#ff7900');
       dot.setAttribute('stroke','white');
       dot.setAttribute('stroke-width','2.5');
       dot.setAttribute('pointer-events','none');
