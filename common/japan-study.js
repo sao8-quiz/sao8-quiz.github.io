@@ -13,10 +13,6 @@
   const count = map => codes.filter(c=>map[c]).length;
   let root, dlg, bars;
   function save() {
-    if (!state.date && count(state.places)===47) {
-      const d = new Date();
-      state.date = [d.getFullYear(),d.getMonth()+1,d.getDate()].join('/');
-    }
     try { localStorage.setItem(prefix+'study_v1',JSON.stringify(state)); } catch {}
   }
   function record(code,ok,capital=false) {
@@ -51,7 +47,7 @@
       [t('県庁所在地','Capitals'),count(state.capitals),47],
       [t('苦手克服','Reviewed'),misses.filter(v=>v===2).length,misses.length]
     ].map(([name,n,total])=>`<span>${name}<b>${n}/${total}</b></span><i><i style="width:${100*n/(total||1)}%"></i></i>`).join('')+
-      '<strong>'+ (state.date?t('認定証を見る','Certificate'):t('学習記録','Progress'))+' ›</strong>';
+      '<strong>'+ t('学習記録','Progress')+' ›</strong>';
   }
   function mount(el) {
     root=el;
@@ -114,8 +110,7 @@
     .blank-main summary{cursor:pointer}
     .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
     .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
-    .blank-screen .orders button,.blank-screen .primary{padding-block:5px}
-    .blank-screen .primary{margin:4px 0}
+    .blank-screen .orders button{padding-block:5px}
     .blank-screen details[open]{position:absolute;inset:0;z-index:1;background:#fffdf6;overflow:auto}
     .blank-screen details[open] summary{position:sticky;top:0;background:#e4f4f8;padding:10px;margin-bottom:8px}
     @media(max-height:740px){
@@ -173,35 +168,10 @@
     open(t('学習記録','Progress'),`
       <p>${t('一度でも正解した都道府県と県庁所在地を別々に数えます。間違えた問題は、次に正解すると苦手克服です。','Places and capitals count separately. Answer a missed question correctly to mark it reviewed.')}</p>
       <p>${t('都道府県','Places')}　${47-left.length}/47<br>${t('県庁所在地','Capitals')}　${count(state.capitals)}/47</p>
-      ${left.length ? `<p>${t('認定証まであと','Places left for certificate: ')}${left.length}${t('問','')}</p><small>${left.map(c=>pref(c).name).join(' · ')}</small>` : '<button class="primary">'+t('全国制覇の認定証','View certificate')+'</button>'}
+      ${left.length ? `<p>${t('残りの都道府県　','Places remaining: ')}${left.length}</p><small>${left.map(c=>pref(c).name).join(' · ')}</small>` : ''}
       <p>${t('もう一度挑戦','Try again')}　${remaining.length}</p>
       <small>${remaining.map(k=>pref(k.slice(1)).name+(k[0]==='C'?t('（県庁）',' (capital)'):'')).join(' · ')}</small>`);
-    if (!left.length) dlg.querySelector('.primary').onclick=certificate;
     annotate(dlg);
-  }
-  function certificate() {
-    if (!state.date) return;
-    const canvas=document.createElement('canvas');
-    canvas.width=1400;canvas.height=1000;
-    const ctx=canvas.getContext('2d');
-    ctx.fillStyle='#fffbeb';ctx.fillRect(0,0,1400,1000);
-    for (const [inset,color,width] of [[30,'#113958',18],[56,'#bc8934',5],[69,'#bc8934',2]]) {
-      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(inset,inset,1400-2*inset,1000-2*inset);
-    }
-    ctx.save();ctx.translate(603,90);ctx.scale(.194,.194);
-    for(const c of codes){ctx.fillStyle='#067979';ctx.fill(new Path2D(pref(c).d));}
-    ctx.restore();ctx.textAlign='center';
-    const line=(str,y,size,color='#113958')=>{
-      ctx.fillStyle=color;ctx.font='bold '+size+'px serif';ctx.fillText(str,700,y,1160);
-    };
-    line('J A P A N    /    4 7    P R E F E C T U R E S',335,30,'#96601a');
-    line(t('全国制覇 認定証','Certificate of Achievement'),466,88);
-    line('47 / 47',600,88,'#067979');
-    line(t('日本全国、すべての都道府県に正解しました。','You identified all 47 prefectures of Japan.'),705,44);
-    line(t('達成日　','Completed   ')+state.date,808,34);
-    line(t('日本全国47都道府県地図クイズ','Japan 47 Prefectures Map Quiz'),897,36,'#96601a');
-    const url=canvas.toDataURL();
-    open(t('全国制覇！','All 47 complete!'),`<img alt="${t('全国制覇 認定証','Certificate')}" src="${url}"><a class="primary" download="Japan-47.png" href="${url}">${t('認定証を画像で保存','Save certificate (PNG)')}</a><small>${t('保存できない場合は画像を長押ししてください。','You can also press and hold the image.')}</small>`);
   }
   function blank() {
     const modes = {
@@ -215,7 +185,7 @@
       <div class="blank-controls">
       <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
       <p class="blank-pick"><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
-      <p role="status"></p><div class="finish"></div>
+      <p role="status"></p>
       <details><summary>${t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
       <small style="margin-top:10px">${t('出題順を選んでやり直す','Start over in this order')}</small>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
@@ -230,12 +200,7 @@
       dlg.querySelector('b').textContent=count(state.blank)+'/47';
       if (!select.options.length) {
         select.hidden=true;
-        msg.textContent=t('完成！ 47都道府県すべて正解です。','All 47 filled in!');
-      }
-      if (state.date && !dlg.querySelector('.finish button')) {
-        const btn=document.createElement('button');
-        btn.className='primary';btn.textContent=t('全国制覇の認定証','View certificate');
-        btn.onclick=certificate;dlg.querySelector('.finish').append(btn);
+        msg.textContent=t('47都道府県すべて正解です。','All 47 filled in.');
       }
     }
     update();
@@ -249,8 +214,8 @@
       button.onclick=()=>{
         const mode=button.dataset.order;
         if (count(state.blank) && !confirm(t(
-          '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録と認定証は残ります。',
-          'Restart the blank map ('+modes[mode]+')? Your records and certificate will stay.'
+          '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録は残ります。',
+          'Restart the blank map ('+modes[mode]+')? Your progress will be kept.'
         ))) return;
         state.blank={};
         state.blankMode=mode;
