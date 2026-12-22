@@ -538,6 +538,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 }
 </style>
 <style>.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
+<style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
 </head>
 <body>
 <div class="wrap">
@@ -614,6 +615,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
         <g id="mapZoomLayer"></g>
       </svg>
       <button class="icon-btn zoom-toggle" id="zoomToggle" type="button" aria-label="拡大表示切替">🔍</button>
+      <a class="icon-btn map-lang" id="mapLangSwitch" href="../japan-en/?play=1" hreflang="en" lang="en" aria-label="English version">EN</a>
       <div class="tour-count" id="tourCount" hidden></div>
       <div class="tour-legend" id="tourLegend" hidden><span><i class="lg-a"></i>対象</span><span><i class="lg-n"></i>隣の都府県</span></div>
       <div class="map-verdict" id="mapVerdict" hidden></div>
@@ -3108,13 +3110,15 @@ var TRIVIA_DATA = {
   var TRIAL_BUILD = true;
 var UNLOCK_KEY = "sao8_japan_unlock", UNLOCK_HASH = "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+var ALT_UNLOCK_KEY = "sao8_japanen_unlock", ALT_UNLOCK_HASH = "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794";
+try { if (localStorage.getItem(ALT_UNLOCK_KEY) === ALT_UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
 function tryUnlock(code, msgEl){
   code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
   if (!code) return;
   if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
   crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
     var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
-    if (hh === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, hh); } catch(e) {} location.reload(); }
+    if (hh === UNLOCK_HASH || hh === ALT_UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, UNLOCK_HASH); } catch(e) {} location.reload(); }
     else if (msgEl) msgEl.textContent = "コードが違います。もう一度お確かめください";
   });
 }
@@ -5062,5 +5066,7 @@ b.addEventListener('click',function(){
 });
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
+<script>window.PLAIN_TITLE={"title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "ゲームスタート", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "others": "ほかの地図クイズ", "othersUrl": "../", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]]};</script>
+<script src="../common/plain-title.js?v=1"></script>
 </body>
 </html>
