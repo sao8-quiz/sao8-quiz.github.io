@@ -118,7 +118,21 @@
       .answer-history header{margin:1px 0}
     }
     .blank-pick b{margin-left:auto}
-    .blank-pick select{flex:1;text-align:left;padding-inline:12px}
+    .blank-pick{container-type:inline-size}
+    .blank-screen .blank-pick select{
+      flex:1;min-width:0;min-height:42px;padding:3px 6px;text-align:left;
+      font-size:clamp(20px,9cqi,30px);font-weight:800;line-height:1.2;
+      color:#103b60;background-color:#fff4cf;border:2px solid #c88c24
+    }
+    :lang(en) .blank-pick select{font-size:clamp(16px,6.5cqi,26px)}
+    .blank-pick option{font-size:16px;color:#103b60;background:white}
+    @keyframes blankPromptBlink{
+      0%,100%{color:#103b60;background-color:#fff4cf}
+      50%{color:#9a4016;background-color:#fff}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .blank-screen .blank-pick select:enabled{animation:blankPromptBlink 1.8s ease-in-out infinite}
+    }
     .blank-pick .zoom{min-width:44px}
     .blank-screen .blank-reset{display:none}
     @media (max-width:767px) and (orientation:portrait) {
