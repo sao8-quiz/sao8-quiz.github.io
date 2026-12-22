@@ -3049,6 +3049,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   window.__jpqUnlock = tryUnlock;
+  window.__jpqMapPref = code => DATA[code];
   window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
   window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
@@ -4526,7 +4527,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>The seven prefectures of Kyushu share their names with their capitals. For Okinawa, remember Naha.</p>
 <button type="button" class="pt-practice">Practice all 47 capitals ›</button>
 </article>
-<article hidden data-topic="Shikoku">
+<article hidden data-topic="Shikoku" data-map="shikoku">
 <h2>Circle Shikoku</h2>
 <p>With north at the top, start in the upper right corner of Shikoku and trace a clockwise loop.</p>
 <h3>Four sounds for four stops</h3>
@@ -4537,7 +4538,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>Which prefecture stretches along the southern coast?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Kochi. Did the bonito help you remember?</p></details>
 </article>
-<article hidden data-topic="Kyushu & Okinawa">
+<article hidden data-topic="Kyushu & Okinawa" data-map="kyushu">
 <h2>Two routes from Fukuoka</h2>
 <p>Find Fukuoka in northern Kyushu. Both routes start here.</p>
 <h3>Head west, then try the east coast</h3>
@@ -4548,7 +4549,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>What lies between Fukuoka and Nagasaki?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Saga. Trace the western route again to check.</p></details>
 </article>
-<article hidden data-topic="Chugoku">
+<article hidden data-topic="Chugoku" data-map="chugoku">
 <h2>Two rows by the sea</h2>
 <p>Look at the western end of Honshu. The Sea of Japan is to the north and the Seto Inland Sea to the south.</p>
 <h3>Trace two lines from east to west</h3>
@@ -4559,7 +4560,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>Which prefecture is just west of Tottori?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Shimane. The northern route goes from Tottori through Shimane to Yamaguchi.</p></details>
 </article>
-<article hidden data-topic="Kinki">
+<article hidden data-topic="Kinki" data-map="kinki">
 <h2>A lake and a peninsula</h2>
 <p>Find Lake Biwa in Shiga. Look west to Kyoto Prefecture and then farther west to Hyogo.</p>
 <h3>Connect three cities</h3>
@@ -4570,7 +4571,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>Which of these three has no coast?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Nara. Shiga is also landlocked, even with its huge lake.</p></details>
 </article>
-<article hidden data-topic="Chubu">
+<article hidden data-topic="Chubu" data-map="chubu">
 <h2>Group nine into 4, 3 and 2</h2>
 <p>Start along the Sea of Japan, move inland and finish on the Pacific coast.</p>
 <h3>Four by the Sea of Japan</h3>
@@ -4581,7 +4582,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>What lies between Ishikawa and Niigata?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Toyama. Look for Toyama Bay east of the Noto Peninsula.</p></details>
 </article>
-<article hidden data-topic="Kanto">
+<article hidden data-topic="Kanto" data-map="kanto">
 <h2>Start with the northern trio</h2>
 <p>With north at the top, move from left to right across northern Kanto. Say Gunma, Tochigi, Ibaraki.</p>
 <h3>Which one reaches the sea?</h3>
@@ -4592,7 +4593,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>What lies between Gunma and Ibaraki?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Tochigi. Say the three names in order as you trace the row.</p></details>
 </article>
-<article hidden data-topic="Tohoku">
+<article hidden data-topic="Tohoku" data-map="tohoku">
 <h2>Count the rows: 1, 2, 2, 1</h2>
 <p>Picture four rows running down northern Honshu. Aomori sits at the top, with two peninsulas reaching out to sea.</p>
 <h3>Two pairs in the middle</h3>
@@ -4603,7 +4604,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <p>Which prefecture east of Yamagata has Sendai as its capital?</p>
 <details class="pt-answer"><summary>Show answer</summary><p>Miyagi, just south of Iwate on the Pacific side.</p></details>
 </article>
-<article hidden data-topic="Hokkaido">
+<article hidden data-topic="Hokkaido" data-map="hokkaido">
 <h2>Use compass directions</h2>
 <p>Hokkaido forms a region of its own. Pick a landmark for each direction on the island.</p>
 <h3>Look north and south</h3>
@@ -4628,6 +4629,6 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=14"></script>
+<script src="../common/plain-title.js?v=15"></script>
 </body>
 </html>

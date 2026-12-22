@@ -3684,6 +3684,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   window.__jpqUnlock = tryUnlock;
+  window.__jpqMapPref = code => DATA[code];
   window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
   window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
@@ -5266,7 +5267,7 @@ b.addEventListener('click',function(){
 <p>九州の7県はすべて県名と県庁所在地の市名が同じです。沖縄県は那覇市と組にして覚えましょう。</p>
 <button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
 </article>
-<article hidden data-topic="四国">
+<article hidden data-topic="四国" data-map="shikoku">
 <h2>四国をぐるっと一周</h2>
 <p>北を上にして、四国の右上から時計回りに指を動かしましょう。</p>
 <h3>「か・と・こ・え」で一周</h3>
@@ -5277,7 +5278,7 @@ b.addEventListener('click',function(){
 <p>太平洋に沿って、南に大きく広がる県は？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>高知県。カツオを思い出せましたか？</p></details>
 </article>
-<article hidden data-topic="九州・沖縄">
+<article hidden data-topic="九州・沖縄" data-map="kyushu">
 <h2>九州は北から二つの道で</h2>
 <p>まず九州の北にある福岡県に指を置きます。ここが二つの道の出発点です。</p>
 <h3>西へ、そして東側を南へ</h3>
@@ -5288,7 +5289,7 @@ b.addEventListener('click',function(){
 <p>福岡と長崎の間にある県は？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>佐賀県。「福岡・佐賀・長崎」と西へたどりましょう。</p></details>
 </article>
-<article hidden data-topic="中国">
+<article hidden data-topic="中国" data-map="chugoku">
 <h2>中国地方は海で二列に</h2>
 <p>本州の西の端を見てみましょう。両側に海があります。北は日本海、南は瀬戸内海です。</p>
 <h3>東から西へ、二本の線</h3>
@@ -5299,7 +5300,7 @@ b.addEventListener('click',function(){
 <p>鳥取砂丘から西へ進むと何県？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>島根県。北の列を西へたどると、鳥取、島根、山口の順です。</p></details>
 </article>
-<article hidden data-topic="近畿">
+<article hidden data-topic="近畿" data-map="kinki">
 <h2>近畿は湖と半島を目印に</h2>
 <p>大きな琵琶湖を抱えているのが滋賀県です。湖から西へ目を移すと、京都府、その先に兵庫県があります。</p>
 <h3>「京・阪・神」を地図でたどる</h3>
@@ -5310,7 +5311,7 @@ b.addEventListener('click',function(){
 <p>紀伊半島で海に面していない県は？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>奈良県。近畿では琵琶湖のある滋賀県も海に面していません。</p></details>
 </article>
-<article hidden data-topic="中部">
+<article hidden data-topic="中部" data-map="chubu">
 <h2>中部は三つに分けよう</h2>
 <p>9県を一度に覚えるのは大変です。まずは地図を三つのまとまりに分けて見てみましょう。</p>
 <h3>日本海側を西から東へ</h3>
@@ -5321,7 +5322,7 @@ b.addEventListener('click',function(){
 <p>石川県と新潟県の間は何県？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>富山県。能登半島の東に富山湾が見えます。</p></details>
 </article>
-<article hidden data-topic="関東">
+<article hidden data-topic="関東" data-map="kanto">
 <h2>関東は北の三つから</h2>
 <p>地図の上が北、左が西です。関東の北側を左から右へ、群馬、栃木、茨城と指でたどりましょう。</p>
 <h3>海に届くのはどの県？</h3>
@@ -5332,7 +5333,7 @@ b.addEventListener('click',function(){
 <p>北の3県で、群馬と茨城の間は？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>栃木県。「ぐんま・とちぎ・いばらき」とリズムよく言ってみましょう。</p></details>
 </article>
-<article hidden data-topic="東北">
+<article hidden data-topic="東北" data-map="tohoku">
 <h2>東北は「1・2・2・1」</h2>
 <p>本州の北から南へ、県を四段に分けてみましょう。一番上は、二つの半島が目印の青森県です。</p>
 <h3>真ん中は二組のペア</h3>
@@ -5343,7 +5344,7 @@ b.addEventListener('click',function(){
 <p>山形の東で、仙台市がある県は？</p>
 <details class="pt-answer"><summary>答えを見る</summary><p>宮城県。太平洋側で岩手県の南にあります。</p></details>
 </article>
-<article hidden data-topic="北海道">
+<article hidden data-topic="北海道" data-map="hokkaido">
 <h2>北海道は方角で覚えよう</h2>
 <p>北海道は、それだけで一つの地方です。大きな島の形を見ながら、四つの方角に目印を置いてみましょう。</p>
 <h3>北と南の目印</h3>
@@ -5368,6 +5369,6 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=14"></script>
+<script src="../common/plain-title.js?v=15"></script>
 </body>
 </html>

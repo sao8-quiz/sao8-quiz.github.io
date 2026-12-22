@@ -57,6 +57,7 @@
     "#plainTitle.pt-hide{opacity:0;pointer-events:none;transition:opacity .35s}";
   css += `
     #plainTitle .pt-menu .pt-about>.pt-b{font-size:min(3.65cqw,18px);padding-inline:0}
+    #plainTitle .pt-region{display:block;width:100%;height:auto;margin:2cqw auto 3cqw;background:linear-gradient(#eaf9ff,#cde9f4);border-radius:2cqw;overflow:hidden}
     #plainTitle .pt-tips-guide select{margin:3cqw 14cqw 0 5cqw;padding:1.4cqw;border:1px solid #70bdbe;background:#163c60;color:white;font:inherit;border-radius:1.5cqw}
     #plainTitle .pt-tips-guide h2{padding-right:0;font-size:4.6cqw}
     #plainTitle .pt-tips-guide .pt-reading{padding-top:2.5cqw}
@@ -158,6 +159,57 @@
     <div class="pt-index" aria-hidden="true"><i></i> JAPAN　/　47 PREFECTURES</div>`;
   var A = ' <span aria-hidden="true">▶︎</span>';
   const english = document.documentElement.lang === "en";
+  // Map frame: height, scale, center in the quiz map, then callouts
+  // [prefecture, point on land, label position in the 360-unit frame, color].
+  function addRegionMap(page) {
+    const layouts = {
+      shikoku:[192,1.06,368,718,[
+        [37,416,662,294,24,1],[36,440,697,303,105,3],
+        [39,358,727,224,165,0],[38,335,709,55,62,2]]],
+      kyushu:[300,.69,110,798,[
+        [40,165,715,216,30,0],[41,119,729,60,49,1],[42,93,749,49,136,3],
+        [43,161,794,57,173,2],[44,226,750,307,75,1],[45,209,844,302,174,0],
+        [46,139,882,298,237,3],[47,606,913,52,279,2]]],
+      chugoku:[197,.82,320,584,[
+        [31,408,559,303,36,1],[32,321,571,94,38,0],[33,407,605,309,145,2],
+        [34,330,627,191,175,3],[35,239,653,56,116,1]]],
+      kinki:[239,1,538,634,[
+        [28,478,586,57,45,0],[26,521,573,150,18,1],[25,578,573,300,45,2],
+        [27,530,623,58,121,3],[29,560,664,300,171,0],[30,528,700,60,209,1],[24,605,652,313,109,3]]],
+      chubu:[278,.71,690,462,[
+        [15,776,375,305,28,0],[16,660,456,159,79,1],[17,629,437,59,65,3],
+        [18,583,517,50,163,2],[21,646,525,74,213,0],[20,722,498,297,116,2],
+        [19,760,548,307,181,1],[23,657,598,132,258,1],[22,742,608,287,253,3]]],
+      kanto:[232,1.06,837,506,[
+        [10,786,459,54,41,1],[9,843,446,191,18,0],[8,887,481,309,65,3],
+        [11,816,511,54,100,2],[13,826,534,51,154,1],[14,816,560,71,208,0],[12,875,554,303,180,2]]],
+      tohoku:[278,.6,900,218,[
+        [2,909,87,280,28,1],[5,881,173,71,75,0],[3,952,188,298,106,3],
+        [6,863,275,66,163,1],[4,926,286,296,189,2],[7,874,374,75,244,3]]],
+      hokkaido:[215,.46,347,239,[[1,335,223,228,156,0]]]
+    };
+    const [height,scale,cx,cy,points] = layouts[page.dataset.map];
+    const colors = ['#5dccae','#ffd36c','#89baff','#fa9783'];
+    const paths = [], labels = [], names = [];
+    for (const [id,x,y,lx,ly,color] of points) {
+      const {name,d} = window.__jpqMapPref(String(id).padStart(2,'0'));
+      names.push(name);
+      // Okinawa occupies a separate inset on the national map.
+      const dx = id === 47 ? -609 : 0, dy = id === 47 ? -6 : 0;
+      const px = 180 + (x+dx-cx)*scale, py = height/2 + (y+dy-cy)*scale;
+      paths.push(`<path transform="translate(${dx} ${dy})" d="${d}" fill="${colors[color]}"/>`);
+      const w = english ? name.length*8.6+20 : name.length*17+16;
+      labels.push(`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#234568" stroke-width="1.4"/>
+        <circle cx="${px}" cy="${py}" r="3.4" fill="#15385d" stroke="white" stroke-width="1.5"/>
+        <rect x="${lx-w/2}" y="${ly-13}" width="${w}" height="26" rx="7" fill="white" stroke="#aac8dc"/>
+        <text x="${lx}" y="${ly+5.5}" text-anchor="middle" font-size="${english?15:17}" font-weight="bold" fill="#133456">${name}</text>`);
+    }
+    page.querySelector('h2').insertAdjacentHTML('afterend',
+      `<svg class="pt-region" viewBox="0 0 360 ${height}" role="img" aria-label="${page.dataset.topic} · ${names.join(english?', ':'、')}">
+       ${page.dataset.map === "kyushu" ? '<rect x="6" y="197" width="111" height="99" rx="10" fill="#edfaff" stroke="#87b5cc" stroke-dasharray="4 3"/>' : ""}
+       <g transform="translate(180 ${height/2}) scale(${scale}) translate(${-cx} ${-cy})" stroke="white" stroke-width="${1.6/scale}" stroke-linejoin="round">${paths.join('')}</g>
+       ${labels.join('')}</svg>`);
+  }
   function guideButton(id, title, html) {
     if (!html) return "";
     return `<details class="pt-about pt-${id}-guide">
@@ -285,6 +337,8 @@
         current = index;
         if (jump) jump.selectedIndex = index;
         pages.forEach((page, i) => { page.hidden = i !== current; });
+        const page = pages[current];
+        if (page.dataset.map && !page.querySelector(".pt-region")) addRegionMap(page);
         prev.disabled = current === 0;
         next.disabled = current === pages.length - 1;
         about.querySelector(".pt-pages span").textContent = (current + 1) + " / " + pages.length;
