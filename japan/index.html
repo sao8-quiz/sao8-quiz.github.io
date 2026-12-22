@@ -552,6 +552,14 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日本全国47都道府県地図クイズ"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
 <style>
+@media (max-width: 767px) and (orientation: portrait) {
+  #plainTitle .study-tools button.study-blank {
+    font-size:min(4.2cqw,24px);
+    min-height:13cqw;
+    padding-inline:1cqw;
+    white-space:nowrap;
+  }
+}
 /* Portrait blank map: keep the question directly below the map and the return button over the sea. */
 @media (max-width: 767px) and (orientation: portrait) {
   dialog.study-dialog.blank-screen[open] {
