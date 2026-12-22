@@ -56,6 +56,18 @@
     "#plainTitle .pt-close{position:sticky;top:0;float:right;margin:-2cqw -2cqw 0 0;width:8cqw;height:8cqw;border-radius:50%;border:1px solid #d9b25f;background:#21386f;color:#fff;font-size:4.6cqw;cursor:pointer}" +
     "#plainTitle.pt-hide{opacity:0;pointer-events:none;transition:opacity .35s}";
   css += `
+    #plainTitle .pt-menu .pt-about>.pt-b{font-size:min(3.65cqw,18px);padding-inline:0}
+    #plainTitle .pt-tips-guide select{margin:3cqw 14cqw 0 5cqw;padding:1.4cqw;border:1px solid #70bdbe;background:#163c60;color:white;font:inherit;border-radius:1.5cqw}
+    #plainTitle .pt-tips-guide h2{padding-right:0;font-size:4.6cqw}
+    #plainTitle .pt-tips-guide .pt-reading{padding-top:2.5cqw}
+    #plainTitle .pt-tips-guide article:has(.pt-pairs){font-size:.94em}
+    #plainTitle .pt-tips-guide article:has(.pt-pairs) h2{margin:0;padding:0}
+    #plainTitle .pt-pairs{list-style:none;padding:0;margin:2cqw 0}
+    #plainTitle .pt-pairs button{display:grid;width:100%;grid-template-columns:1fr auto 1fr;text-align:left;gap:3cqw;padding:.75cqw 2cqw;border:0;border-bottom:1px solid #ffffff33;background:#ffffff09;color:inherit;cursor:pointer;font:inherit}
+    #plainTitle .pt-pairs b{color:#ffdb83}
+    #plainTitle .pt-mask,#plainTitle .pt-practice,#plainTitle .pt-answer summary{display:block;cursor:pointer;padding:1.4cqw 3cqw;background:#17496c;border:1px solid #83c5c4;color:white;font:inherit;border-radius:1.6cqw;margin-top:2cqw;text-align:center}
+    #plainTitle .pt-practice{background:#ffdb83;color:#102d50;font-weight:bold;width:100%}
+    #plainTitle .pt-answer[open] summary{color:#ffdb83}
     #plainTitle .pt-grid{position:absolute;inset:0;background-image:linear-gradient(#33828416 1px,transparent 1px),linear-gradient(90deg,#33828416 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(transparent,#000 25%,#000 52%,transparent 86%)}
     #plainTitle .pt-atlas,#plainTitle .pt-land{position:absolute;left:0;width:100%;pointer-events:none}
     #plainTitle .pt-atlas{top:35%;transform:translateY(-50%)}
@@ -130,6 +142,17 @@
     </svg>
     <div class="pt-index" aria-hidden="true"><i></i> JAPAN　/　47 PREFECTURES</div>`;
   var A = ' <span aria-hidden="true">▶︎</span>';
+  const english = document.documentElement.lang === "en";
+  function guideButton(id, title, html) {
+    if (!html) return "";
+    return `<details class="pt-about pt-${id}-guide">
+      <summary class="pt-b"><span>${title}${A}</span></summary>
+      <section class="pt-panel" aria-label="${title}">
+        <button type="button" class="pt-close" aria-label="${C.close}">×</button>
+        ${html}
+      </section>
+    </details>`;
+  }
   var el = document.createElement("div"); el.id = "plainTitle"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", C.title);
   el.innerHTML = '<div class="pt-stage">' + bg +
     '<svg class="pt-map" aria-hidden="true"></svg>' +
@@ -142,9 +165,8 @@
       (full ? '' : '<button type="button" class="pt-b pt-buy" aria-haspopup="dialog"><span>' + C.buy + A + '</span><small>' + C.price + '</small></button>') +
       '<button type="button" class="pt-b pt-help"><span>' + C.help + A + '</span></button>' +
       '<button type="button" class="pt-b pt-inst' + (full ? '' : ' pt-wide') + '"><span>' + C.install + A + '</span></button>' +
-      (C.aboutHtml ? '<details class="pt-wide pt-about"><summary class="pt-b"><span>' + C.about + ' <span aria-hidden="true">▶︎</span>' + '</span></summary>' +
-        '<section class="pt-panel" tabindex="0" aria-label="' + C.about + '"><button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' +
-        C.aboutHtml + '</section></details>' : '') +
+      guideButton("tips", C.tips, C.tipsHtml) +
+      guideButton("about", C.about, C.aboutHtml) +
     '</div>' +
     '<section class="pt-panel" hidden></section>' +
     '</div>';
@@ -188,8 +210,7 @@
   function mount() {
     if (back) back.addEventListener("click", showTitle);
     if (!skipTitle) showTitle();
-    const about = el.querySelector(".pt-about");
-    if (about) {
+    for (const about of el.querySelectorAll(".pt-about")) {
       const closeAbout = () => {
         about.open = false;
         about.querySelector("summary").focus();
@@ -198,9 +219,54 @@
       const reading = about.querySelector(".pt-reading");
       const pages = reading.querySelectorAll("article");
       const [prev, next] = about.querySelectorAll(".pt-pages button");
+      let jump;
+      if (about.classList.contains("pt-tips-guide")) {
+        jump = document.createElement("select");
+        jump.setAttribute("aria-label", english ? "Choose a topic" : "目次から選ぶ");
+        pages.forEach((page, i) => jump.add(new Option((i + 1) + ". " + page.dataset.topic, i)));
+        reading.before(jump);
+        jump.onchange = () => showPage(jump.selectedIndex);
+        reading.querySelectorAll(".pt-pairs").forEach(list => {
+          const mask = list.nextElementSibling;
+          const rows = list.dataset.codes.split(" ").map(code => {
+            const [name, capital] = window.__jpqCapitalPair(code);
+            const item = document.createElement("li");
+            const row = document.createElement("button");
+            row.type = "button";
+            row.innerHTML = `<span>${name}</span><span>→</span><b></b>`;
+            function reveal(visible) {
+              row.setAttribute("aria-expanded", visible);
+              row.querySelector("b").textContent = visible ? capital : "？";
+            }
+            reveal(true);
+            row.onclick = () => { reveal(row.getAttribute("aria-expanded") !== "true"); updateMask(); };
+            item.append(row);
+            list.append(item);
+            return reveal;
+          });
+          function updateMask() {
+            mask.textContent = list.querySelector('[aria-expanded="true"]')
+              ? (english ? "Hide all answers" : "全部隠す") : (english ? "Show all answers" : "全部見る");
+          }
+          mask.onclick = () => {
+            const show = !list.querySelector('[aria-expanded="true"]');
+            rows.forEach(reveal => reveal(show));
+            updateMask();
+          };
+          updateMask();
+        });
+        reading.querySelectorAll(".pt-practice").forEach(button => {
+          button.onclick = () => {
+            window.__jpqPracticeCapitals();
+            about.open = false;
+            hide();
+          };
+        });
+      }
       let current = 0;
       function showPage(index) {
         current = index;
+        if (jump) jump.selectedIndex = index;
         pages.forEach((page, i) => { page.hidden = i !== current; });
         prev.disabled = current === 0;
         next.disabled = current === pages.length - 1;

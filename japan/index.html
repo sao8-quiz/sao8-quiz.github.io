@@ -3684,6 +3684,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   window.__jpqUnlock = tryUnlock;
+  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
+  window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
     if (window.TB && TB.semiBlocked(mode)) { openTrialLock(mode); return; }
@@ -5153,7 +5155,16 @@ b.addEventListener('click',function(){
 <h3>明日の自分に一問</h3>
 <p>今日、迷った名前を一つだけ紙に書いておきましょう。明日、地図のどこにあるか、ヒントなしで見つけられるかな？</p>
 </article>
-<article hidden>
+</div>
+<div class="pt-pages">
+  <button type="button" disabled>‹ 前へ</button>
+  <span role="status">1 / 3</span>
+  <button type="button">次へ ›</button>
+</div>
+</template>
+<template id="plainTips">
+<div class="pt-reading" tabindex="0" aria-live="polite">
+<article data-topic="県庁所在地の覚え方">
 <h2>県庁所在地の覚え方</h2>
 <p>県庁があるまちを<strong>県庁所在地</strong>といいます。まずは、県とまちの名前を比べてみましょう。</p>
 <h3>名前が同じ？ それとも違う？</h3>
@@ -5162,17 +5173,131 @@ b.addEventListener('click',function(){
 <h3>地図を見ながら一問ずつ</h3>
 <p>「県庁」の「ランダム」で、光った県の名前を声に出してから、県庁所在地を選びます。答えたら「仙台市は何県？」と逆に問いかけてみてください。</p>
 </article>
+<article hidden data-topic="一覧 · 北海道・東北・関東">
+<h2>名前が違う県庁所在地</h2>
+<p>行を押すと答えを隠したり、表示したりできます。</p>
+<ul class="pt-pairs" data-codes="01 03 04 08 09 10 13 14"></ul>
+<button type="button" class="pt-mask"></button>
+<p>都庁は新宿区にあります。埼玉県とさいたま市は読みが同じで、表記が違います。</p>
+<button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
+</article>
+<article hidden data-topic="一覧 · 中部・近畿">
+<h2>名前が違う県庁所在地</h2>
+<p>行を押すと答えを隠したり、表示したりできます。</p>
+<ul class="pt-pairs" data-codes="17 19 23 24 25 28"></ul>
+<button type="button" class="pt-mask"></button>
+<p>三重県は「津」、滋賀県は「大津」。琵琶湖のある滋賀に「大」をつけて覚えましょう。</p>
+<button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
+</article>
+<article hidden data-topic="一覧 · 中国・四国・九州と沖縄">
+<h2>名前が違う県庁所在地</h2>
+<p>行を押すと答えを隠したり、表示したりできます。</p>
+<ul class="pt-pairs" data-codes="32 37 38 47"></ul>
+<button type="button" class="pt-mask"></button>
+<p>九州の7県はすべて県名と県庁所在地の市名が同じです。沖縄県は那覇市と組にして覚えましょう。</p>
+<button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
+</article>
+<article hidden data-topic="四国">
+<h2>四国をぐるっと一周</h2>
+<p>北を上にして、四国の右上から時計回りに指を動かしましょう。</p>
+<h3>「か・と・こ・え」で一周</h3>
+<p>北東の香川から、東の徳島、南の高知、西の愛媛へ。最初の音をつなげると「か・と・こ・え」です。</p>
+<h3>食べ物でもう一周</h3>
+<p>香川のうどん、徳島のすだち、高知のカツオ、愛媛のみかん。地図を指さしながら、四つの名物を順に並べてみましょう。</p>
+<h3>確認クイズ</h3>
+<p>太平洋に沿って、南に大きく広がる県は？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>高知県。カツオを思い出せましたか？</p></details>
+</article>
+<article hidden data-topic="九州・沖縄">
+<h2>九州は北から二つの道で</h2>
+<p>まず九州の北にある福岡県に指を置きます。ここが二つの道の出発点です。</p>
+<h3>西へ、そして東側を南へ</h3>
+<p>福岡から西へ進むと佐賀、その先が長崎。福岡に戻り、今度は東側を大分、宮崎と南下して、南の鹿児島へ向かいます。</p>
+<h3>真ん中と南の島も忘れずに</h3>
+<p>九州の中央で、阿蘇山があるのが熊本。これで九州の7県です。さらに南西へ島々をたどると沖縄県があります。</p>
+<h3>確認クイズ</h3>
+<p>福岡と長崎の間にある県は？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>佐賀県。「福岡・佐賀・長崎」と西へたどりましょう。</p></details>
+</article>
+<article hidden data-topic="中国">
+<h2>中国地方は海で二列に</h2>
+<p>本州の西の端を見てみましょう。両側に海があります。北は日本海、南は瀬戸内海です。</p>
+<h3>東から西へ、二本の線</h3>
+<p>北の列は鳥取、島根。南の列は岡山、広島。上下を組にして「鳥取の南は岡山、島根の南は広島」と唱えてみましょう。</p>
+<h3>二つの海に面した県</h3>
+<p>二列の西の端をつなぐのが山口県。そこから関門海峡を渡ると、九州の福岡県です。</p>
+<h3>確認クイズ</h3>
+<p>鳥取砂丘から西へ進むと何県？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>島根県。北の列を西へたどると、鳥取、島根、山口の順です。</p></details>
+</article>
+<article hidden data-topic="近畿">
+<h2>近畿は湖と半島を目印に</h2>
+<p>大きな琵琶湖を抱えているのが滋賀県です。湖から西へ目を移すと、京都府、その先に兵庫県があります。</p>
+<h3>「京・阪・神」を地図でたどる</h3>
+<p>京都、大阪、神戸の三つの都市を結ぶと「京阪神」。神戸市があるのは兵庫県です。</p>
+<h3>紀伊半島の三つの県</h3>
+<p>半島の内陸に奈良県。西側の海岸に和歌山県、東側の海岸に三重県があります。海岸線を指でたどってみましょう。</p>
+<h3>確認クイズ</h3>
+<p>紀伊半島で海に面していない県は？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>奈良県。近畿では琵琶湖のある滋賀県も海に面していません。</p></details>
+</article>
+<article hidden data-topic="中部">
+<h2>中部は三つに分けよう</h2>
+<p>9県を一度に覚えるのは大変です。まずは地図を三つのまとまりに分けて見てみましょう。</p>
+<h3>日本海側を西から東へ</h3>
+<p>福井、石川、富山、新潟の順です。海に向かって長く突き出した能登半島が石川県の目印です。</p>
+<h3>内陸の3県と太平洋側の2県</h3>
+<p>海に面していない県を西から並べると、岐阜、長野、山梨。南の海岸には西から愛知、静岡が並びます。地図で「4・3・2」を確かめましょう。</p>
+<h3>確認クイズ</h3>
+<p>石川県と新潟県の間は何県？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>富山県。能登半島の東に富山湾が見えます。</p></details>
+</article>
+<article hidden data-topic="関東">
+<h2>関東は北の三つから</h2>
+<p>地図の上が北、左が西です。関東の北側を左から右へ、群馬、栃木、茨城と指でたどりましょう。</p>
+<h3>海に届くのはどの県？</h3>
+<p>北の3県で太平洋に面しているのは、いちばん東の茨城県です。群馬県と栃木県には海がありません。</p>
+<h3>東京湾をぐるりと囲む</h3>
+<p>湾の西に神奈川、奥に東京、東に千葉。東京のすぐ北に、海に面していない埼玉県があります。</p>
+<h3>確認クイズ</h3>
+<p>北の3県で、群馬と茨城の間は？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>栃木県。「ぐんま・とちぎ・いばらき」とリズムよく言ってみましょう。</p></details>
+</article>
+<article hidden data-topic="東北">
+<h2>東北は「1・2・2・1」</h2>
+<p>本州の北から南へ、県を四段に分けてみましょう。一番上は、二つの半島が目印の青森県です。</p>
+<h3>真ん中は二組のペア</h3>
+<p>青森の下は、西に秋田、東に岩手。その下は、西に山形、東に宮城。日本海側は「秋田・山形」、太平洋側は「岩手・宮城」です。</p>
+<h3>一番下は横に広い県</h3>
+<p>南で東西に広がるのが福島県。指を上から下へ動かしながら、各段の県の数を「1・2・2・1」と数えてみましょう。</p>
+<h3>確認クイズ</h3>
+<p>山形の東で、仙台市がある県は？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>宮城県。太平洋側で岩手県の南にあります。</p></details>
+</article>
+<article hidden data-topic="北海道">
+<h2>北海道は方角で覚えよう</h2>
+<p>北海道は、それだけで一つの地方です。大きな島の形を見ながら、四つの方角に目印を置いてみましょう。</p>
+<h3>北と南の目印</h3>
+<p>北の端には稚内市の宗谷岬。南西に曲がった半島の先には函館市があります。津軽海峡の向こうは本州の青森県です。</p>
+<h3>西と東を見比べよう</h3>
+<p>道庁所在地の札幌市は、北海道の中心より西にあります。東の端には根室市の納沙布岬があります。</p>
+<h3>確認クイズ</h3>
+<p>青森から津軽海峡を渡り、函館に着きました。道庁所在地も函館かな？</p>
+<details class="pt-answer"><summary>答えを見る</summary><p>道庁所在地は札幌市です。函館から見ると北の方にあります。</p></details>
+</article>
 </div>
 <div class="pt-pages">
   <button type="button" disabled>‹ 前へ</button>
-  <span role="status">1 / 4</span>
+  <span role="status">1 / 12</span>
   <button type="button">次へ ›</button>
 </div>
 </template>
 <script>
+window.PLAIN_TITLE.tips = "覚え方のコツ";
+window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=12"></script>
+<script src="../common/plain-title.js?v=13"></script>
 </body>
 </html>

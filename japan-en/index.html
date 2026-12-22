@@ -3049,6 +3049,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   window.__jpqUnlock = tryUnlock;
+  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
+  window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
     if (window.TB && TB.semiBlocked(mode)) { openTrialLock(mode); return; }
@@ -4413,7 +4415,16 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <h3>A question for tomorrow</h3>
 <p>Write down one name you found tricky today. Tomorrow, can you find it on the map without a hint?</p>
 </article>
-<article hidden>
+</div>
+<div class="pt-pages">
+  <button type="button" disabled>‹ Back</button>
+  <span role="status">1 / 3</span>
+  <button type="button">Next ›</button>
+</div>
+</template>
+<template id="plainTips">
+<div class="pt-reading" tabindex="0" aria-live="polite">
+<article data-topic="Capital tips">
 <h2>Remembering capitals</h2>
 <p>A <strong>prefectural capital</strong> is where the prefectural government has its offices. Compare the city’s name with the prefecture’s.</p>
 <h3>Do the names match?</h3>
@@ -4422,17 +4433,131 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <h3>Practice both ways</h3>
 <p>Choose <strong>Random</strong> under Capitals. Say the name of the highlighted prefecture, then choose its capital. Now reverse the question. Which prefecture is Sendai in?</p>
 </article>
+<article hidden data-topic="List · Hokkaido, Tohoku & Kanto">
+<h2>Different capital names</h2>
+<p>Tap a row to hide its answer. Tap again to check.</p>
+<ul class="pt-pairs" data-codes="01 03 04 08 09 10 13 14"></ul>
+<button type="button" class="pt-mask"></button>
+<p>Tokyo’s government is in Shinjuku. Saitama and its capital sound the same but use different Japanese scripts.</p>
+<button type="button" class="pt-practice">Practice all 47 capitals ›</button>
+</article>
+<article hidden data-topic="List · Chubu & Kinki">
+<h2>Different capital names</h2>
+<p>Tap a row to hide its answer. Tap again to check.</p>
+<ul class="pt-pairs" data-codes="17 19 23 24 25 28"></ul>
+<button type="button" class="pt-mask"></button>
+<p>Tsu is in Mie. Add the sound “O” for Otsu in Shiga, home of Lake Biwa.</p>
+<button type="button" class="pt-practice">Practice all 47 capitals ›</button>
+</article>
+<article hidden data-topic="List · Chugoku, Shikoku & Kyushu">
+<h2>Different capital names</h2>
+<p>Tap a row to hide its answer. Tap again to check.</p>
+<ul class="pt-pairs" data-codes="32 37 38 47"></ul>
+<button type="button" class="pt-mask"></button>
+<p>The seven prefectures of Kyushu share their names with their capitals. For Okinawa, remember Naha.</p>
+<button type="button" class="pt-practice">Practice all 47 capitals ›</button>
+</article>
+<article hidden data-topic="Shikoku">
+<h2>Circle Shikoku</h2>
+<p>With north at the top, start in the upper right corner of Shikoku and trace a clockwise loop.</p>
+<h3>Four sounds for four stops</h3>
+<p>Go from Kagawa in the northeast to Tokushima in the east, Kochi in the south and Ehime in the west. Say the first sounds as you go, “Ka, To, Ko, E.”</p>
+<h3>Try a food tour</h3>
+<p>Picture udon in Kagawa, sudachi citrus in Tokushima, bonito in Kochi and mandarins in Ehime. Point to each stop as you name the food.</p>
+<h3>Quick check</h3>
+<p>Which prefecture stretches along the southern coast?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Kochi. Did the bonito help you remember?</p></details>
+</article>
+<article hidden data-topic="Kyushu & Okinawa">
+<h2>Two routes from Fukuoka</h2>
+<p>Find Fukuoka in northern Kyushu. Both routes start here.</p>
+<h3>Head west, then try the east coast</h3>
+<p>Trace west from Fukuoka through Saga to Nagasaki. Return to Fukuoka. This time, go southeast to Oita, south to Miyazaki and on to Kagoshima at the southern end.</p>
+<h3>Fill in the middle</h3>
+<p>Mount Aso marks Kumamoto in central Kyushu. That makes seven prefectures. Follow the islands farther southwest to find Okinawa.</p>
+<h3>Quick check</h3>
+<p>What lies between Fukuoka and Nagasaki?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Saga. Trace the western route again to check.</p></details>
+</article>
+<article hidden data-topic="Chugoku">
+<h2>Two rows by the sea</h2>
+<p>Look at the western end of Honshu. The Sea of Japan is to the north and the Seto Inland Sea to the south.</p>
+<h3>Trace two lines from east to west</h3>
+<p>In the north, go from Tottori to Shimane. In the south, go from Okayama to Hiroshima. Picture the pairs. Okayama sits below Tottori, and Hiroshima below Shimane.</p>
+<h3>Where the rows meet</h3>
+<p>Yamaguchi touches both seas at the western end. Cross the Kanmon Strait to reach Fukuoka in Kyushu.</p>
+<h3>Quick check</h3>
+<p>Which prefecture is just west of Tottori?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Shimane. The northern route goes from Tottori through Shimane to Yamaguchi.</p></details>
+</article>
+<article hidden data-topic="Kinki">
+<h2>A lake and a peninsula</h2>
+<p>Find Lake Biwa in Shiga. Look west to Kyoto Prefecture and then farther west to Hyogo.</p>
+<h3>Connect three cities</h3>
+<p>Trace a route from Kyoto to Osaka and then Kobe. The Japanese name for this urban area, Keihanshin, combines characters from all three cities. Kobe is in Hyogo.</p>
+<h3>Explore the Kii Peninsula</h3>
+<p>Nara is inland. Wakayama follows the western shore and Mie the eastern shore. Trace the coastline with a finger.</p>
+<h3>Quick check</h3>
+<p>Which of these three has no coast?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Nara. Shiga is also landlocked, even with its huge lake.</p></details>
+</article>
+<article hidden data-topic="Chubu">
+<h2>Group nine into 4, 3 and 2</h2>
+<p>Start along the Sea of Japan, move inland and finish on the Pacific coast.</p>
+<h3>Four by the Sea of Japan</h3>
+<p>Go east from Fukui through Ishikawa and Toyama to Niigata. The long Noto Peninsula pointing out to sea marks Ishikawa.</p>
+<h3>Three inland, two by the Pacific</h3>
+<p>From west to east, the inland group is Gifu, Nagano and Yamanashi. South of them, Aichi lies west of Shizuoka on the coast. Count the groups again, 4, 3, 2.</p>
+<h3>Quick check</h3>
+<p>What lies between Ishikawa and Niigata?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Toyama. Look for Toyama Bay east of the Noto Peninsula.</p></details>
+</article>
+<article hidden data-topic="Kanto">
+<h2>Start with the northern trio</h2>
+<p>With north at the top, move from left to right across northern Kanto. Say Gunma, Tochigi, Ibaraki.</p>
+<h3>Which one reaches the sea?</h3>
+<p>Only Ibaraki, the easternmost of the three, touches the Pacific. Gunma and Tochigi are landlocked.</p>
+<h3>Follow Tokyo Bay</h3>
+<p>Find Kanagawa on the west, Tokyo at the head of the bay and Chiba on the east. Saitama lies just north of Tokyo, away from the coast.</p>
+<h3>Quick check</h3>
+<p>What lies between Gunma and Ibaraki?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Tochigi. Say the three names in order as you trace the row.</p></details>
+</article>
+<article hidden data-topic="Tohoku">
+<h2>Count the rows: 1, 2, 2, 1</h2>
+<p>Picture four rows running down northern Honshu. Aomori sits at the top, with two peninsulas reaching out to sea.</p>
+<h3>Two pairs in the middle</h3>
+<p>Below Aomori, put Akita on the west and Iwate on the east. One row down, Yamagata is on the west and Miyagi on the east. Trace the western pair, then the eastern pair.</p>
+<h3>One wide prefecture at the base</h3>
+<p>Fukushima stretches across the south. Count the prefectures in each row from top to bottom, 1, 2, 2, 1.</p>
+<h3>Quick check</h3>
+<p>Which prefecture east of Yamagata has Sendai as its capital?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>Miyagi, just south of Iwate on the Pacific side.</p></details>
+</article>
+<article hidden data-topic="Hokkaido">
+<h2>Use compass directions</h2>
+<p>Hokkaido forms a region of its own. Pick a landmark for each direction on the island.</p>
+<h3>Look north and south</h3>
+<p>Cape Soya in Wakkanai is at the northern tip. Find Hakodate on the curved peninsula in the southwest. Aomori is across the Tsugaru Strait on Honshu.</p>
+<h3>Compare west and east</h3>
+<p>Sapporo, the capital of Hokkaido, lies west of the island’s center. Cape Nosappu in Nemuro marks the eastern tip.</p>
+<h3>Quick check</h3>
+<p>You arrive in Hakodate from Aomori. Are you in the capital of Hokkaido?</p>
+<details class="pt-answer"><summary>Show answer</summary><p>The capital is Sapporo, farther north.</p></details>
+</article>
 </div>
 <div class="pt-pages">
   <button type="button" disabled>‹ Back</button>
-  <span role="status">1 / 4</span>
+  <span role="status">1 / 12</span>
   <button type="button">Next ›</button>
 </div>
 </template>
 <script>
-window.PLAIN_TITLE.about = "About this resource";
+window.PLAIN_TITLE.tips = "Study tips";
+window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
+window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=12"></script>
+<script src="../common/plain-title.js?v=13"></script>
 </body>
 </html>
