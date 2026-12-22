@@ -80,7 +80,18 @@
     #plainTitle .pt-mask,#plainTitle .pt-practice,#plainTitle .pt-answer summary{display:block;cursor:pointer;padding:1.4cqw 3cqw;background:#17496c;border:1px solid #83c5c4;color:white;font:inherit;border-radius:1.6cqw;margin-top:2cqw;text-align:center}
     #plainTitle .pt-practice{background:#ffdb83;color:#102d50;font-weight:bold;width:100%}
     #plainTitle .pt-answer[open] summary{color:#ffdb83}
-    #plainTitle .pt-panel.pt-help-open{overflow:hidden;padding-bottom:3cqw}
+    #plainTitle .pt-panel.pt-help-open{top:max(2dvh,env(safe-area-inset-top,0px));bottom:max(2dvh,env(safe-area-inset-bottom,0px));overflow:hidden;padding-bottom:0}
+    #plainTitle .pt-manual .pt-pages{margin:0 -5cqw;flex:none;margin-top:auto}
+    #plainTitle .pt-menu .pt-inst{font-size:min(3.65cqw,18px);padding-inline:0;white-space:nowrap}
+    #plainTitle .pt-series{position:relative}
+    #plainTitle .pt-series summary{list-style:none;height:100%}
+    #plainTitle .pt-series summary::-webkit-details-marker{display:none}
+    #plainTitle .pt-series[open] summary span span{transform:rotate(-90deg)}
+    #plainTitle .pt-series nav{position:absolute;bottom:calc(100% + 2cqw);right:0;z-index:2;width:min(66cqw,340px);padding:2cqw;border:1px solid #d9b25f;border-radius:3cqw;background:#0d1b46;box-shadow:0 2cqw 5cqw #0006;max-height:45dvh;overflow:auto}
+    #plainTitle .pt-series.pt-wide nav{left:50%;transform:translateX(-50%)}
+    #plainTitle .pt-series a{display:flex;justify-content:space-between;align-items:center;padding:3cqw 2cqw;color:#fff3dc;text-decoration:none;font-weight:bold;font-size:min(3.9cqw,19px)}
+    #plainTitle .pt-series a+a{border-top:1px solid #ffffff44}
+    #plainTitle .pt-series a:hover,#plainTitle .pt-series a:focus-visible{background:#19366d}
     #plainTitle .pt-help-open .pt-close{position:absolute;top:5cqw;right:5cqw}
     #plainTitle .pt-manual .pt-sections{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
     #plainTitle .pt-manual h2{padding-right:9cqw}
@@ -312,6 +323,25 @@
       tag.onclick = () => rows[i].click();
     });
   }
+  function returnButton(onReturn) {
+    const home = document.createElement("button");
+    home.type = "button";
+    home.className = "pt-return";
+    home.textContent = english ? "Back to title" : "タイトルに戻る";
+    home.onclick = onReturn;
+    return home;
+  }
+  function seriesMenu() {
+    const title = english ? "More quizzes" : "他シリーズ";
+    const items = english
+      ? [["usa-en","50 U.S. States"], ["europe-en","Europe"], ["asia","Asia (Japanese)"]]
+      : [["usa","全米50州地図クイズ"], ["europe","ヨーロッパ地図クイズ"], ["asia","アジア地図クイズ"]];
+    return `<details class="pt-series${full ? ' pt-wide' : ''}">
+      <summary class="pt-b"><span>${title}${A}</span></summary>
+      <nav aria-label="${title}">${items.map(([path,label]) =>
+        `<a href="../${path}/" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`).join('')}</nav>
+    </details>`;
+  }
   function guideButton(id, title, html) {
     if (!html) return "";
     return `<details class="pt-about pt-${id}-guide">
@@ -332,8 +362,9 @@
       '<button type="button" class="pt-b pt-wide pt-big pt-start">' + C.start + '<small>' + C.startSub + '</small></button>' +
       '<button type="button" class="pt-b pt-wide pt-big pt-fresh">' + C.fresh + '<small>' + C.freshSub + '</small></button>' +
       (full ? '' : '<button type="button" class="pt-b pt-buy" aria-haspopup="dialog"><span>' + C.buy + A + '</span><small>' + C.price + '</small></button>') +
+      seriesMenu() +
       '<button type="button" class="pt-b pt-help"><span>' + C.help + A + '</span></button>' +
-      '<button type="button" class="pt-b pt-inst' + (full ? '' : ' pt-wide') + '"><span>' + C.install + A + '</span></button>' +
+      '<button type="button" class="pt-b pt-inst"><span>' + C.install + A + '</span></button>' +
       guideButton("tips", C.tips, C.tipsHtml) +
       guideButton("about", C.about, C.aboutHtml) +
     '</div>' +
@@ -390,12 +421,7 @@
       const reading = about.querySelector(".pt-reading");
       const pages = reading.querySelectorAll("article");
       const [prev, next] = about.querySelectorAll(".pt-pages button");
-      const home = document.createElement("button");
-      home.type = "button";
-      home.className = "pt-return";
-      home.textContent = english ? "Back to title" : "タイトルに戻る";
-      home.onclick = closeAbout;
-      prev.before(home);
+      prev.before(returnButton(closeAbout));
       let jump;
       if (about.classList.contains("pt-tips-guide")) {
         jump = document.createElement("select");
@@ -480,6 +506,16 @@
       try { if (typeof window[C.freshFn] === "function") window[C.freshFn](); } catch (e) {}
       hide();
     });
+    const series = el.querySelector(".pt-series");
+    el.addEventListener("click", event => {
+      if (!series.contains(event.target) || event.target.closest("a")) series.open = false;
+    });
+    el.addEventListener("keydown", event => {
+      if (series.open && event.key === "Escape") {
+        series.open = false;
+        series.querySelector("summary").focus();
+      }
+    });
     el.querySelector(".pt-help").addEventListener("click", function () {
       panel(C.helpHtml);
       const manual = el.querySelector(".pt-manual");
@@ -487,11 +523,16 @@
       container.classList.add("pt-help-open");
       const sections = manual.querySelector(".pt-sections");
       const close = container.querySelector(".pt-close");
+      const footer = document.createElement("div");
+      footer.className = "pt-pages";
+      footer.append(returnButton(() => close.click()));
+      manual.append(footer);
+      close.addEventListener("click", () => el.querySelector(".pt-help").focus({preventScroll:true}));
       close.focus({preventScroll:true});
       container.onkeydown = event => {
         if (event.key === "Escape") {
           close.click();
-          el.querySelector(".pt-help").focus();
+
         }
       };
       manual.addEventListener("click", event => {
