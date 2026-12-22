@@ -106,9 +106,8 @@
     .blank-main .atlas-lens::before{content:attr(data-sign);font:800 17px/18px system-ui;border:2px solid currentColor;
       border-radius:50%;width:19px;height:19px;text-align:center;transform:translate(-2px,-2px)}
     .blank-main .atlas-lens::after{content:"";position:absolute;width:11px;height:4px;border-radius:4px;background:currentColor;transform:translate(9px,9px) rotate(45deg)}
-    .blank-main .atlas-lens:disabled{opacity:.55;pointer-events:none}
-    .blank-main .atlas-plus{place-self:start end}
-    .blank-main .atlas-minus{place-self:end start}
+    .blank-main .atlas-top-right{place-self:start end}
+    .blank-main .atlas-bottom-left{place-self:end start}
     @media(max-width:767px) and (orientation:portrait){
       html:lang(ja) .blank-screen .blank-main .atlas-lens{grid-column:1/-1}
     }
@@ -390,8 +389,7 @@
   }
   function setupBlankZoom(svg,button) {
     const atlas=svg.parentElement;
-    const plus=atlas.parentElement.querySelector('.atlas-plus');
-    const minus=atlas.parentElement.querySelector('.atlas-minus');
+    const lenses=atlas.parentElement.querySelectorAll('.atlas-lens');
     let scale=1, pinch=null, pan=null, safari=null;
     function anchorAt(x,y) {
       const box=svg.getBoundingClientRect();
@@ -401,10 +399,13 @@
       scale=Math.min(4,Math.max(1,next));
       svg.style.setProperty('--blank-scale',scale);
       atlas.classList.toggle('magnified',scale>1);
-      plus.disabled=scale>=4;
-      minus.disabled=scale<=1;
+      const label=scale>1?t('地図を元の大きさに戻す','Reset map zoom'):t('地図を拡大','Zoom in');
       button.textContent=scale>1?'−':'＋';
-      button.setAttribute('aria-label',scale>1?t('地図を元の大きさに戻す','Reset map zoom'):t('地図を拡大','Zoom in'));
+      button.setAttribute('aria-label',label);
+      for (const lens of lenses) {
+        lens.dataset.sign=scale>1?'−':'+';
+        lens.setAttribute('aria-label',label);
+      }
       if (scale===1) {
         atlas.scrollTo(0,0);
         return;
@@ -417,10 +418,9 @@
       const x=view.left+view.width/2,y=view.top+view.height/2;
       zoom(next,x,y,anchorAt(x,y));
     }
-    const steps=[1,1.5,2,3,4];
-    plus.onclick=()=>centered(steps.find(n=>n>scale) || 4);
-    minus.onclick=()=>centered(steps.filter(n=>n<scale).pop() || 1);
-    button.onclick=()=>centered(scale>1?1:2.4);
+    const toggleZoom=()=>centered(scale>1?1:2.4);
+    button.onclick=toggleZoom;
+    for (const lens of lenses) lens.onclick=toggleZoom;
     zoom(1);
 
     // Own both gestures within the atlas, including a second finger joining a drag.
@@ -487,8 +487,8 @@
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
-      <button type="button" class="atlas-lens atlas-plus" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
-      <button type="button" class="atlas-lens atlas-minus" data-sign="−" aria-label="${t('地図を縮小','Zoom out')}"></button>
+      <button type="button" class="atlas-lens atlas-top-right" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
+      <button type="button" class="atlas-lens atlas-bottom-left" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <div class="blank-controls">
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
