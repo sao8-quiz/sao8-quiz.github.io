@@ -63,6 +63,9 @@
     #plainTitle .pt-tips-guide .pt-reading{padding-top:2.5cqw}
     #plainTitle .pt-tips-guide article:has(.pt-pairs){font-size:.94em}
     #plainTitle .pt-tips-guide article:has(.pt-pairs) h2{margin:0;padding:0}
+    #plainTitle .pt-name{cursor:pointer;touch-action:manipulation;user-select:none}
+    #plainTitle .pt-name:focus{outline:none}
+    #plainTitle .pt-name:focus-visible rect{stroke:#16467c;stroke-width:3}
     #plainTitle .pt-map-instruction{display:flex;align-items:center;gap:2cqw}
     #plainTitle .pt-map-instruction .pt-mask{flex:none;margin:0;padding:1.8cqw 2cqw}
     #plainTitle .pt-pairs{list-style:none;padding:0;margin:2cqw 0}
@@ -203,14 +206,50 @@
       const w = english ? name.length*8.6+20 : name.length*17+16;
       labels.push(`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#234568" stroke-width="1.4"/>
         <circle cx="${px}" cy="${py}" r="3.4" fill="#15385d" stroke="white" stroke-width="1.5"/>
-        <rect x="${lx-w/2}" y="${ly-13}" width="${w}" height="26" rx="7" fill="white" stroke="#aac8dc"/>
-        <text x="${lx}" y="${ly+5.5}" text-anchor="middle" font-size="${english?15:17}" font-weight="bold" fill="#133456">${name}</text>`);
+        <g class="pt-name" role="button" tabindex="0">
+        <rect x="${lx-w/2}" y="${ly-15}" width="${w}" height="30" rx="7" fill="white" stroke="#aac8dc"/>
+        <text x="${lx}" y="${ly+5.5}" text-anchor="middle" font-size="${english?15:17}" font-weight="bold" fill="#133456">${name}</text></g>`);
     }
     page.querySelector('h2').insertAdjacentHTML('afterend',
-      `<svg class="pt-region" viewBox="0 0 360 ${height}" role="img" aria-label="${page.dataset.topic} · ${names.join(english?', ':'、')}">
+      `<svg class="pt-region" viewBox="0 0 360 ${height}" role="group" aria-label="${page.dataset.topic}">
        ${page.dataset.map === "kyushu" ? '<rect x="6" y="197" width="111" height="99" rx="10" fill="#edfaff" stroke="#87b5cc" stroke-dasharray="4 3"/>' : ""}
        <g transform="translate(180 ${height/2}) scale(${scale}) translate(${-cx} ${-cy})" stroke="white" stroke-width="${1.6/scale}" stroke-linejoin="round">${paths.join('')}</g>
-       ${labels.join('')}</svg>`);
+       ${labels.join('')}</svg>
+       <p class="pt-map-instruction">${english ? "Tap a name to hide it or ? to show it." : "名前をタップして隠し、「？」で答え合わせ。"}
+         <button type="button" class="pt-mask"></button></p>`);
+    const mask = page.querySelector('.pt-mask');
+    const tags = [...page.querySelectorAll('.pt-name')];
+    function showName(tag, i, visible) {
+      tag.querySelector('text').textContent = visible ? names[i] : (english ? '?' : '？');
+      tag.setAttribute('aria-expanded', visible);
+      tag.setAttribute('aria-label', visible
+        ? (english ? 'Hide ' + names[i] : names[i] + 'を隠す')
+        : (english ? 'Show name ' + (i+1) : (i+1) + '番の名前を表示'));
+    }
+    const anyVisible = () => tags.some(tag => tag.getAttribute('aria-expanded') === 'true');
+    function updateMask() {
+      mask.textContent = anyVisible() ? (english ? 'Hide all' : '全部隠す') : (english ? 'Show all' : '全部見る');
+    }
+    tags.forEach((tag,i) => {
+      showName(tag,i,true);
+      function toggle() {
+        showName(tag,i,tag.getAttribute('aria-expanded') !== 'true');
+        updateMask();
+      }
+      tag.addEventListener('click',toggle);
+      tag.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) toggle();
+        }
+      });
+    });
+    mask.onclick = () => {
+      const show = !anyVisible();
+      tags.forEach((tag,i) => showName(tag,i,show));
+      updateMask();
+    };
+    updateMask();
   }
   function addCapitalMap(list) {
     // Each frame projects both the quiz outline and its capital pin.
