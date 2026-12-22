@@ -325,10 +325,7 @@
       blank();
     }
     const reset=dlg.querySelector('.blank-reset');
-    if (reset) reset.onclick=()=>{
-      const mode=state[modeKey] || 'north';
-      if (confirm((capital?'県庁所在地':'都道府県')+'の白地図をリセットしますか？\n現在の正解とタイムを消し、「'+modes[mode]+'」でやり直します。学習記録とベストタイムは残ります。')) restartBlank(mode);
-    };
+    if (reset) reset.onclick=()=>restartBlank(state[modeKey] || 'north');
     dlg.querySelectorAll('[data-order]').forEach(button=>{
       button.onclick=()=>{
         const mode=button.dataset.order;
