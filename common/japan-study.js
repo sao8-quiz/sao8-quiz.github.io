@@ -101,11 +101,11 @@
     }
     .blank-screen h2{grid-area:1/1;margin:0}
     .blank-screen .exit{grid-area:1/2;min-height:38px}
-    .blank-main{grid-area:2/1/3/-1;align-self:stretch;min-width:0;overflow:auto;overscroll-behavior:contain}
+    .blank-main{grid-area:2/1/3/-1;align-self:stretch;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative}
     .blank-main p{margin:0 0 6px}
-    .blank-controls{padding-top:10px}
-    .blank-main .atlas{overflow:auto;border-radius:12px;background:#e4f4f8;max-height:72dvh}
-    .blank-main .atlas svg{margin:auto;max-width:none;touch-action:manipulation}
+    .blank-controls{padding-top:6px}
+    .blank-main .atlas{overflow:auto;border-radius:12px;background:#e4f4f8;container-type:size;min-height:0;display:grid;grid-template:100% / 100%;place-items:safe center}
+    .blank-main .atlas svg{width:min(100cqw,100cqh,600px);max-width:none;touch-action:manipulation}
     .blank-main .blank-pick{display:flex;gap:8px;align-items:center;margin:8px 0 0}
     .blank-pick b{margin-left:auto}
     .blank-pick select{flex:1;text-align:left;padding-inline:12px}
@@ -114,13 +114,31 @@
     .blank-main summary{cursor:pointer}
     .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
     .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
-    @media(min-aspect-ratio:1/1) and (min-width:560px){
-      .blank-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,420px);grid-template-rows:1fr;gap:16px;overflow:hidden}
-      .blank-main .atlas{grid-area:1/1;max-height:none;min-height:0;container-type:size}
-      .blank-main .atlas svg{width:min(100cqw,100cqh)}
-      .blank-main .blank-controls{grid-area:1/2;overflow:auto;padding:2px 4px 8px}
+    .blank-screen .orders button,.blank-screen .primary{padding-block:5px}
+    .blank-screen .primary{margin:4px 0}
+    .blank-screen details[open]{position:absolute;inset:0;z-index:1;background:#fffdf6;overflow:auto}
+    .blank-screen details[open] summary{position:sticky;top:0;background:#e4f4f8;padding:10px;margin-bottom:8px}
+    @media(max-height:740px){
+      .study-dialog.blank-screen[open]{font-size:14px;line-height:1.3;gap:4px}
+      .blank-screen .blank-pick{margin:2px 0}
+      .blank-screen .orders button{min-height:36px}
+      .blank-screen footer{padding-top:4px}
+    }
+    @media(min-aspect-ratio:1/1) and (min-width:480px){
+      .blank-main{grid-template-columns:minmax(0,1fr) clamp(250px,30vw,420px);grid-template-rows:minmax(0,1fr);gap:16px}
+      .blank-main .blank-controls{grid-area:1/2;padding:2px 4px 8px}
       .blank-screen footer{text-align:right}
       .blank-screen .back-title{width:clamp(250px,30vw,420px)}
+    }
+    @media(max-height:490px) and (min-width:480px){
+      .study-dialog.blank-screen[open]{grid-template-columns:1fr auto auto;grid-template-rows:auto minmax(0,1fr);font-size:13px}
+      .blank-screen .exit{grid-area:1/3}
+      .blank-screen footer{grid-area:1/2;border:0;padding:0}
+      .blank-screen .back-title{width:auto;min-height:36px;padding:4px 10px}
+      .blank-main .blank-controls{padding:0}
+      .blank-screen .blank-pick>*{padding-block:6px}
+      .blank-screen .orders{gap:3px;margin-top:2px}
+      .blank-screen .orders button{min-height:32px}
     }
 
     .study-dialog .atlas path{cursor:pointer}
