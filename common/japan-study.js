@@ -200,6 +200,16 @@
     const tenths=Math.floor(ms/100);
     return Math.floor(tenths/600)+':'+String(Math.floor(tenths/10)%60).padStart(2,'0')+'.'+tenths%10;
   }
+  function startBlankRound(subject,mode,enabled) {
+    const capital=subject==='capitals';
+    state.blankSubject=subject;
+    state.blankTimers[subject]={enabled};
+    state[capital?'blankCapitals':'blank']={};
+    state[capital?'capitalBlankMode':'blankMode']=mode;
+    state[capital?'capitalBlankOrder':'blankOrder']=blankOrder(mode);
+    save();
+    blank();
+  }
   function blank() {
     const capital=state.blankSubject==='capitals';
     const subject=capital?'capitals':'places';
@@ -211,7 +221,6 @@
     const filled=state[mapKey];
     const prompt=c=>capital?pref(c).capital:pref(c).name;
     const pair=c=>capital?prompt(c)+' → '+pref(c).name:prompt(c);
-    const instruction=capital?t('この都市がある都道府県をタップ','Tap the prefecture of this capital'):t('選んだ都道府県をタップ','Tap the selected prefecture');
     const modes = {
       north:t('北から','North first'), south:t('南から','South first'),
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
@@ -230,7 +239,7 @@
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small></div>
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
-      <p role="status">${instruction}</p>
+      <p role="status"></p>
       <details><summary>${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
       <div><small>${t('出題順を選んでやり直す','Start over in this order')}</small>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
@@ -246,9 +255,11 @@
     dlg.querySelectorAll('[data-subject]').forEach(button=>{
       button.onclick=()=>{
         if (subject===button.dataset.subject) return;
-        state.blankSubject=button.dataset.subject;
-        save();
-        blank();
+        const next=button.dataset.subject;
+        const nextMode=state[next==='capitals'?'capitalBlankMode':'blankMode'] || 'north';
+        timers[subject]={enabled:timer.enabled};
+        state[mapKey]={};
+        startBlankRound(next,nextMode,timer.enabled);
       };
     });
     let frame;
@@ -310,31 +321,16 @@
       }
     }
     update();
-    select.onchange=()=>{delete msg.dataset.miss;msg.textContent=instruction;};
+    select.onchange=()=>{delete msg.dataset.miss;msg.textContent='';};
     dlg.querySelector('.zoom').onclick=e=>{
       const large=svg.style.width==='240%';
       svg.style.width=large?'':'240%';
       e.currentTarget.textContent=large?'＋':'−';
     };
-    function restartBlank(mode) {
-      timers[subject]={enabled:timer.enabled};
-      state[mapKey]={};
-      state[modeKey]=mode;
-      state[orderKey]=blankOrder(mode);
-      save();
-      blank();
-    }
     const reset=dlg.querySelector('.blank-reset');
-    if (reset) reset.onclick=()=>restartBlank(state[modeKey] || 'north');
+    if (reset) reset.onclick=()=>startBlankRound(subject,state[modeKey] || 'north',timer.enabled);
     dlg.querySelectorAll('[data-order]').forEach(button=>{
-      button.onclick=()=>{
-        const mode=button.dataset.order;
-        if (count(filled) && !confirm(t(
-          '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録は残ります。',
-          'Restart the blank map ('+modes[mode]+')? Your progress will be kept.'
-        ))) return;
-        restartBlank(mode);
-      };
+      button.onclick=()=>startBlankRound(subject,button.dataset.order,timer.enabled);
     });
     function guess(event) {
       // Compare input timestamps across reloads, excluding rendering and storage work.
