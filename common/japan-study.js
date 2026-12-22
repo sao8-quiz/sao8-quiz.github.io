@@ -99,6 +99,13 @@
     .blank-controls .race[aria-checked=true]{background:#e2f6f1;border-color:#116d71}
     .blank-controls .race[aria-checked=true] span{background:#116d71;flex-direction:row-reverse}
     .blank-controls .race-info{text-align:right;line-height:1.2;white-space:nowrap}
+    .race-row button.reset-best{margin:3px 0 0 auto;padding:3px 6px;min-height:28px;font-size:12px;color:#943e2b;border-color:#cf917a;background:#fffdf6}
+    .race-row button.reset-best:disabled{opacity:.55;cursor:default}
+    .race-row button.reset-best[hidden]{display:none}
+    .blank-controls .race-row{container-type:inline-size}
+    @container (max-width:290px){
+      .blank-controls .race-row .race{flex-direction:column;gap:2px;font-size:12px}
+    }
     .blank-controls .race-clock{font-weight:800;color:#116d71}
     .blank-controls .blank-pick select:disabled{opacity:1;color:#133554;-webkit-text-fill-color:#133554;appearance:none}
     .blank-main .blank-controls,.blank-controls .answer-history{min-width:0}
@@ -239,7 +246,9 @@
       </div>
       <div class="race-row">
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
-        <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small></div>
+        <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small>
+          <button type="button" class="reset-best">${t('ベストをリセット','Reset best')}</button>
+        </div>
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
       <section class="answer-history">
@@ -256,7 +265,18 @@
     for(const c of todo) select.add(new Option(prompt(c),c));
     const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
     const best=dlg.querySelector('.best');
-    best.textContent=state.blankBest[subject]?clockText(state.blankBest[subject]):'—';
+    const resetBest=dlg.querySelector('.reset-best');
+    resetBest.onclick=()=>{
+      const time=state.blankBest[subject];
+      if (!time) return;
+      const mode=capital?t('県庁所在地','Capitals'):t('都道府県','Prefectures');
+      if (!window.confirm(t(`「${mode}」のベスト記録（${clockText(time)}）を本当に消しますか？`,
+                            `Delete your best time for ${mode} (${clockText(time)})?`))) return;
+      delete state.blankBest[subject];
+      save();
+      best.textContent='—';
+      resetBest.disabled=true;
+    };
     dlg.querySelectorAll('[data-subject]').forEach(button=>{
       button.onclick=()=>{
         if (subject===button.dataset.subject) return;
@@ -279,6 +299,8 @@
       clock.parentElement.hidden=!timer.enabled;
       if (!timer.enabled) return;
       const partial=timer.partial || (!timer.start && !timer.elapsed && count(filled)>0);
+      resetBest.hidden=!!partial;
+      resetBest.disabled=!state.blankBest[subject];
       best.previousElementSibling.textContent=partial?t('参考','Partial'):t('ベスト','Best');
       best.textContent=partial?'':state.blankBest[subject]?clockText(state.blankBest[subject]):'—';
       clock.textContent=timer.elapsed?clockText(timer.elapsed):select.options.length?'0:00.0':'—';
