@@ -1,0 +1,17 @@
+#titleProfilePanel header {gap:1.5cqw;margin-right:calc(clamp(26px,6.5cqw,44px) - 1.5cqw)}
+#titleProfilePanel header > button:first-of-type {top:.9cqw;right:.9cqw}
+#titleProfilePanel header > img {width:15cqw;height:15cqw}
+#titleProfilePanel header small {font-size:clamp(9px,2.78cqw,20px)}
+#titleProfilePanel button.office-preview {
+  position:relative;inset:auto;margin-left:auto;flex:0 1 32cqw;min-width:0;width:32cqw;
+  aspect-ratio:3/2;overflow:hidden;border-radius:1.6cqw;border:1px solid #efc777;
+  box-shadow:0 .5cqw 1.3cqw #00103870;background:#112b59;
+}
+#titleProfilePanel header > div {flex:none}
+#titleProfilePanel .office-preview video {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.office-preview span {position:absolute;right:4%;bottom:5%;display:grid;place-items:center;width:4.6cqw;aspect-ratio:1;border-radius:50%;background:#092356dd;color:white;font:normal 2.2cqw/1 sans-serif}
+dialog.office-viewer {padding:0;width:min(92vw,780px,120dvh);max-height:95dvh;background:#0c2353;color:#ffdf96;border:1px solid #edc576;border-radius:15px;overflow:hidden}
+.office-viewer::backdrop {background:#020c23ce}
+.office-viewer > div {display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 16px;font:16px system-ui}
+.office-viewer button {background:transparent;border:0;color:white;font-size:24px;width:40px;height:40px;cursor:pointer}
+.office-viewer video {width:100%;display:block;aspect-ratio:3/2}
