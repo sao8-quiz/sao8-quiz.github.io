@@ -691,7 +691,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 <span id="deepMerlion" aria-hidden="true"></span>
 <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <div class="deep-menu">
-<button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">最初から<small>記録を残してやり直す</small></button>
+<button class="major start" id="deepStart" type="button">ゲームスタート<small>初回・続きから</small></button><button class="major" id="deepFresh" type="button">もう一度最初から<small>記録を残してやり直す</small></button>
 <button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">購入版 <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">300円</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">他<wbr>シリーズ <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">遊び方 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">公式<wbr>リンク <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">インストール<wbr>方法 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 ボイスOFF</button>
 <button type="button" id="deepAbout" data-guide="about" aria-controls="deepPanel" aria-expanded="false">ディープちゃんについて <span class="deep-caret" aria-hidden="true">▶</span></button></div><button id="deepPoseTap" type="button" aria-label="ディープちゃんの見返りポーズを切り替える" aria-pressed="false"></button>
     <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="体験版：正面と見返りを切り替える" aria-pressed="false" hidden>
@@ -2919,4 +2919,5 @@ var go=function(){setTimeout(function(){var b=document.getElementById("deepStart
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
 <script src="../common/series-shortcut.js?v=7"></script>
+<script src="../common/start-glow.js?v=8"></script>
 </body></html>

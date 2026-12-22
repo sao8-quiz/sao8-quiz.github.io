@@ -831,7 +831,7 @@ if ('serviceWorker' in navigator) {
 <div class="rock-splash-menu" id="rockSplashMenu" aria-label="ゲーム開始の選択肢">
       <button type="button" class="rock-splash-plaque rock-splash-start" id="rockStart"><span>ゲームスタート</span><small>初回・続きから</small></button>
       
-      <button type="button" class="rock-splash-plaque" id="rockFresh"><span>最初から</span><small>記録を残してやり直す</small></button>
+      <button type="button" class="rock-splash-plaque" id="rockFresh"><span>もう一度最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" class="rock-splash-plaque rock-splash-reset" id="rockFull"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </div>
     
@@ -3798,4 +3798,5 @@ var go=function(){setTimeout(function(){var b=document.getElementById("rockStart
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
 <script src="../common/series-shortcut.js?v=7"></script>
+<script src="../common/start-glow.js?v=8"></script>
 </body></html>

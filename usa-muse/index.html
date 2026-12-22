@@ -1481,7 +1481,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
-      <button type="button" id="museFresh" class="muse-plaque"><span>最初から</span><small>記録を残してやり直す</small></button>
+      <button type="button" id="museFresh" class="muse-plaque"><span>もう一度最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </nav>
     
@@ -5558,5 +5558,6 @@ b.addEventListener('click',function(){
 <script>if(!window.museTitleController){document.documentElement.classList.remove('muse-title-boot','muse-title-direct');}</script>
 <script id="lang-skip-js">(function(){var a=document.getElementById("mapLangSwitch");if(a)a.addEventListener("click",function(){try{sessionStorage.setItem("museTitleSkipOnce","1");}catch(e){}});})();</script>
 <script src="../common/series-shortcut.js?v=7"></script>
+<script src="../common/start-glow.js?v=8"></script>
 </body>
 </html>

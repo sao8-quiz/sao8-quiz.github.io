@@ -18,7 +18,10 @@
     "#plainTitle svg.pt-bg{position:absolute;inset:0;width:100%;height:100%}" +
     "#plainTitle .pt-map{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);width: min(61cqw,30dvh);aspect-ratio:1;filter:drop-shadow(0 .55cqw 0 #176c7e);pointer-events:none}" +
     "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#28b2a0!important;stroke:#fafcf2!important;stroke-width:2.1!important;opacity:1!important}" +
-    "#plainTitle .pt-map .pt-hl{fill:#ef5141!important}" +
+    "@property --pthl{syntax:'<color>';inherits:false;initial-value:#ef5141}" +
+    "#plainTitle .pt-map .pt-hl{fill:var(--pthl,#ef5141)!important;animation:ptHlBlink 2.6s ease-in-out infinite}" +
+    "@keyframes ptHlBlink{0%,100%{--pthl:#28b2a0}45%,60%{--pthl:#ef5141}}" +
+    "@media (prefers-reduced-motion:reduce){#plainTitle .pt-map .pt-hl{animation:none}}" +
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
     `#plainTitle .pt-heading{position:absolute;top:13%;transform:translateY(-50%);left:0;right:0;text-align:center;line-height:1.12;font-weight:950;white-space:nowrap}
     #plainTitle .pt-t1{font-size:6.65cqw;color:#12686e;letter-spacing:.035em}
@@ -144,9 +147,9 @@
     #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
     #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
     #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
-    #plainTitle .pt-menu .pt-start{background:linear-gradient(#ee6a45,#d0452c);border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566;font-size:115%;animation:ptStartPulse 2s ease-in-out infinite}
+    #plainTitle .pt-menu .pt-start{background:linear-gradient(#ee6a45,#d0452c);border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566;font-size:115%;animation:ptStartPulse 2.2s ease-in-out infinite}
     #plainTitle .pt-menu .pt-start small{color:#fff3e8}
-    @keyframes ptStartPulse{0%,100%{transform:scale(1);box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566}50%{transform:scale(1.04);box-shadow:0 4px 0 #84271a,0 0 0 2.2cqw #ee6a4500}}
+    @keyframes ptStartPulse{0%,100%{box-shadow:0 4px 0 #84271a,0 0 0 0 rgba(235,60,40,0)}50%{box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}}
     @media (prefers-reduced-motion:reduce){#plainTitle .pt-menu .pt-start{animation:none}}
     #plainTitle .pt-menu .pt-buy{-webkit-tap-highlight-color:transparent;background:#ffd267;color:#423116}
     #plainTitle .pt-menu .pt-b:active{transform:translateY(2px);box-shadow:none}
