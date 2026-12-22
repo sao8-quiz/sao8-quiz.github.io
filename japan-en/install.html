@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Map Quiz – How to install</title>
+<meta name="theme-color" content="#1c2766">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script src="../common/plain-install.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#0b1236;color:#fff3dc;font:500 16px/1.6 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:22px;background:#102257;border:1px solid #d9b25f;border-radius:16px}
+header{text-align:center}img{border-radius:24%}h1,h3,a{color:#ffdb83}h1{font-size:1.4rem}
+button,input{width:100%;font:inherit;padding:12px;border-radius:9px}
+button{background:#173978;border:1px solid #d9b25f;color:white;font-weight:bold;cursor:pointer}
+.pt-ib{background:linear-gradient(#a47320,#694310)}[role=status]{color:#9fe0c0}
+ol{padding-left:1.5em}h3{margin-bottom:0}ol{margin-top:4px}
+</style>
+</head>
+<body><main>
+<header><img src="./apple-touch-icon.png" width="98" height="98" alt="">
+<h1>Japan Map Quiz</h1></header>
+<button type="button" class="pt-b pt-ib">📱 Add to Home Screen</button>
+<div class="pt-msg" role="status"></div>
+<p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>
+<button type="button" class="pt-b pt-cb">📋 Copy game URL</button>
+<div class="pt-feedback" role="status"></div>
+<input class="pt-url" aria-label="URL" readonly hidden>
+<p><a href="./">Open the game →</a></p>
+<h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>
+</main>
+<script>
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('./');
+else setupPlainInstall(document.querySelector('main'));
+</script>
+</body></html>
