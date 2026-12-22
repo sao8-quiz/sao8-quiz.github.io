@@ -85,10 +85,36 @@
     .blank-screen h2{grid-area:1/1;margin:0}
     .blank-screen .exit{grid-area:1/2;min-height:38px}
     .blank-main{grid-area:2/1/3/-1;align-self:stretch;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative}
+    .blank-main .blank-streak[role=status],.map-sheet .blank-streak[role=status]{
+      position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
+      display:flex;align-items:center;gap:.32em;padding:.42em .85em;
+      background:linear-gradient(120deg,#12385d,#056a70);color:white;
+      border:2px solid #ffcf67;border-radius:2em;box-shadow:0 3px 8px #12385d33;
+      font:800 clamp(14px,3.8vw,20px)/1.15 system-ui,sans-serif;
+    }
+    .blank-streak[role=status] > b{font-size:clamp(39px,10.75vw,54px);font-weight:900;color:#ffdc80;line-height:.84}
+    .map-sheet .blank-streak{position:static;width:fit-content;margin:8px auto}
     .blank-main p{margin:0 0 6px}
     .blank-controls{padding-top:6px}
-    .blank-main .atlas{overflow:auto;border-radius:12px;background:#e4f4f8;container-type:size;min-height:0;display:grid;grid-template:100% / 100%;place-items:safe center}
-    .blank-main .atlas svg{width:min(100cqw,100cqh,600px);max-width:none;touch-action:manipulation}
+    .blank-main .atlas{grid-area:1/1;overflow:auto;overscroll-behavior:contain;touch-action:none;border-radius:12px;background:#e4f4f8;container-type:size;min-height:0;display:grid;grid-template:100% / 100%;place-items:safe center}
+    .blank-main .atlas svg{width:calc(min(100cqw,100cqh,600px) * var(--blank-scale,1));max-width:none;touch-action:none}
+    .blank-screen .blank-main .atlas-lens{
+      grid-area:1/1;position:relative;z-index:2;margin:6px;padding:0;display:grid;place-items:center;
+      width:42px;height:42px;min-height:42px;touch-action:manipulation;line-height:1;
+      background:#fffef8;color:#0d5263;border:1px solid #6fabb2;border-radius:50%;box-shadow:0 2px 4px #113a5824
+    }
+    .blank-main .atlas-lens::before{content:attr(data-sign);font:800 17px/18px system-ui;border:2px solid currentColor;
+      border-radius:50%;width:19px;height:19px;text-align:center;transform:translate(-2px,-2px)}
+    .blank-main .atlas-lens::after{content:"";position:absolute;width:11px;height:4px;border-radius:4px;background:currentColor;transform:translate(9px,9px) rotate(45deg)}
+    .blank-main .atlas-lens:disabled{opacity:.55;pointer-events:none}
+    .blank-main .atlas-plus{place-self:start end}
+    .blank-main .atlas-minus{place-self:end start}
+    @media(max-width:767px) and (orientation:portrait){
+      html:lang(ja) .blank-screen .blank-main .atlas-lens{grid-column:1/-1}
+    }
+    @media(max-aspect-ratio:1/1),(max-width:479px){
+      .blank-main .blank-pick .blank-streak{bottom:calc(100% + 51px)}
+    }
     .blank-main .blank-pick{display:flex;gap:8px;align-items:center;margin:8px 0 0}
     .blank-controls .subjects,.blank-controls .race-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
     .blank-controls .subjects button{flex:1;padding:6px 2px;min-height:36px}
@@ -125,8 +151,20 @@
       .answer-track span{font-size:1em;padding:.18em .5em}
       .answer-history header{margin:1px 0}
     }
-    .blank-pick b{margin-left:auto}
-    .blank-pick{container-type:inline-size}
+    @media(max-width:359px){.blank-main .blank-streak[role=status]{padding-inline:.48em}}
+    .blank-pick > b{margin-left:auto}
+    .blank-pick{container-type:inline-size;position:relative}
+    .blank-pick .blank-streak{width:max-content;bottom:calc(100% + 12px);translate:-50% 0;white-space:nowrap}
+    @media (max-aspect-ratio:1/1), (max-width:479px){
+      .blank-controls{display:flex;flex-direction:column}
+      .blank-main .blank-pick{order:-1;margin:6px 0}
+    }
+    @media (min-aspect-ratio:1/1) and (min-width:480px) and (min-height:560px){
+      .blank-screen .blank-main .blank-pick{order:0;margin-top:106px}
+    }
+    @media (min-aspect-ratio:1/1) and (min-width:480px) and (max-height:559px){
+      .blank-pick .blank-streak{left:auto!important;right:calc(100% + 24px);translate:none;font-size:14px}
+    }
     .blank-screen .blank-pick select{
       flex:1;min-width:0;min-height:42px;padding:3px 21px;text-align:center;text-align-last:center;
       appearance:none;-webkit-appearance:none;
@@ -155,7 +193,7 @@
       .blank-screen footer:has(.blank-reset){display:grid;gap:10px;pointer-events:none}
       .blank-screen footer button{pointer-events:auto}
       .blank-screen footer .blank-reset{display:block;min-height:40px;padding:5px 6px;background:#fffdf6;color:#943e2b;border-color:#c77961;font-size:clamp(12px,3.5vw,15px);line-height:1.2;font-weight:750}
-      .study-dialog.blank-screen .blank-main .atlas svg[style*="240%"]{margin-bottom:100px}
+      .study-dialog.blank-screen .blank-main .atlas.magnified svg{margin-bottom:100px}
     }
     .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
     .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
@@ -350,6 +388,84 @@
     save();
     blank();
   }
+  function setupBlankZoom(svg,button) {
+    const atlas=svg.parentElement;
+    const plus=atlas.parentElement.querySelector('.atlas-plus');
+    const minus=atlas.parentElement.querySelector('.atlas-minus');
+    let scale=1, pinch=null, pan=null, safari=null;
+    function anchorAt(x,y) {
+      const box=svg.getBoundingClientRect();
+      return {scale,x:(x-box.left)/box.width,y:(y-box.top)/box.height};
+    }
+    function zoom(next,x,y,anchor) {
+      scale=Math.min(4,Math.max(1,next));
+      svg.style.setProperty('--blank-scale',scale);
+      atlas.classList.toggle('magnified',scale>1);
+      plus.disabled=scale>=4;
+      minus.disabled=scale<=1;
+      button.textContent=scale>1?'−':'＋';
+      button.setAttribute('aria-label',scale>1?t('地図を元の大きさに戻す','Reset map zoom'):t('地図を拡大','Zoom in'));
+      if (scale===1) {
+        atlas.scrollTo(0,0);
+        return;
+      }
+      const after=svg.getBoundingClientRect();
+      atlas.scrollBy(after.left+anchor.x*after.width-x,after.top+anchor.y*after.height-y);
+    }
+    function centered(next) {
+      const view=atlas.getBoundingClientRect();
+      const x=view.left+view.width/2,y=view.top+view.height/2;
+      zoom(next,x,y,anchorAt(x,y));
+    }
+    const steps=[1,1.5,2,3,4];
+    plus.onclick=()=>centered(steps.find(n=>n>scale) || 4);
+    minus.onclick=()=>centered(steps.filter(n=>n<scale).pop() || 1);
+    button.onclick=()=>centered(scale>1?1:2.4);
+    zoom(1);
+
+    // Own both gestures within the atlas, including a second finger joining a drag.
+    function gesture(event) {
+      const [a,b]=event.touches;
+      if (event.type==='touchcancel' || !a) {
+        pinch=pan=safari=null;
+        return;
+      }
+      if (b || pinch || event.type==='touchmove') {
+        if (event.cancelable) event.preventDefault();
+      }
+      if (!b) {
+        pinch=null;
+        if (pan && event.type==='touchmove' && scale>1) {
+          atlas.scrollBy(pan.x-a.clientX,pan.y-a.clientY);
+        }
+        pan={x:a.clientX,y:a.clientY};
+        return;
+      }
+      pan=null;
+      const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
+      const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+      if (!pinch || event.type!=='touchmove') {
+        pinch={...anchorAt(x,y),distance:Math.max(1,distance)};
+      } else {
+        zoom(pinch.scale*distance/pinch.distance,x,y,pinch);
+      }
+    }
+    for (const type of ['touchstart','touchmove','touchend','touchcancel']) {
+      atlas.addEventListener(type,gesture,{passive:false});
+    }
+    // WebKit may report a native gesture instead of two touch points.
+    for (const type of ['gesturestart','gesturechange','gestureend']) {
+      atlas.addEventListener(type,event=>{
+        event.preventDefault();
+        if(type==='gestureend'){safari=null;return}
+        if(pinch) return;
+        const view=atlas.getBoundingClientRect();
+        const x=event.clientX || view.left+view.width/2, y=event.clientY || view.top+view.height/2;
+        if(type==='gesturestart' || !safari) safari=anchorAt(x,y);
+        if(type==='gesturechange' && event.scale>0) zoom(safari.scale*event.scale,x,y,safari);
+      },{passive:false});
+    }
+  }
   function blank() {
     const capital=state.blankSubject==='capitals';
     const subject=capital?'capitals':'places';
@@ -371,6 +487,8 @@
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
+      <button type="button" class="atlas-lens atlas-plus" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
+      <button type="button" class="atlas-lens atlas-minus" data-sign="−" aria-label="${t('地図を縮小','Zoom out')}"></button>
       <div class="blank-controls">
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
@@ -415,6 +533,35 @@
       panel.close();
       restart('north',8,Object.keys(round.wrong));
     }
+    function showStreak(panel) {
+      if (round.streak < 2) return;
+      const badge=document.createElement('span');
+      badge.className='blank-streak';
+      badge.setAttribute('role','status');
+      const number=document.createElement('b');
+      number.textContent=round.streak;
+      badge.append(number,t('連続正解！','in a row!'));
+      if (panel) {
+        // The completion dialog covers the map on the last answer.
+        panel.querySelector('header').after(badge);
+      } else {
+        select.after(badge);
+        badge.style.left=(select.offsetLeft+select.offsetWidth/2)+'px';
+      }
+      if (!motion() || !badge.animate) {
+        if (!panel) setTimeout(()=>badge.remove(),1250);
+        return;
+      }
+      const frames=[
+        {opacity:0,transform:'translateY(9px) scale(.78)',offset:0},
+        {opacity:1,transform:'scale(1.06)',offset:.14},
+        {opacity:1,transform:'scale(1)',offset:.24}
+      ];
+      if (!panel) frames.push({opacity:1,transform:'scale(1)',offset:.72},
+        {opacity:0,transform:'translateY(-9px)',offset:1});
+      const animation=badge.animate(frames,{duration:1250,easing:'linear'});
+      if (!panel) animation.onfinish=()=>badge.remove();
+    }
     function summary() {
       const misses=missCount(), pct=Math.round(100*list.length/(list.length+misses));
       const line=(a,b)=>`<div class="scoreline"><span>${a}</span><strong>${b}</strong></div>`;
@@ -430,6 +577,7 @@
       panel.querySelector('.view').onclick=()=>panel.close();
       panel.querySelector('.again').onclick=()=>{panel.close();restart();};
       if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);
+      return panel;
     }
     scope.onclick=()=>{
       const panel=sheet(t('地域を選んでスタート','Start a new round'),`
@@ -593,7 +741,7 @@
     const rank=c=>filled[c]===true?0:filled[c];
     (state[orderKey] || codes).filter(c=>filled[c]).sort((a,b)=>rank(a)-rank(b)).forEach(c=>addAnswer(c));
     function update() {
-      dlg.querySelector('.blank-pick b').textContent=count(filled)+'/'+list.length;
+      dlg.querySelector('.blank-pick > b').textContent=count(filled)+'/'+list.length;
       find('.misses').textContent=t('ミス ','Misses ')+missCount();
       if (!select.options.length) {
         select.hidden=true;
@@ -604,11 +752,7 @@
     }
     update();
     select.onchange=()=>{clearHint();delete msg.dataset.miss;msg.textContent='';};
-    dlg.querySelector('.zoom').onclick=e=>{
-      const large=svg.style.width==='240%';
-      svg.style.width=large?'':'240%';
-      e.currentTarget.textContent=large?'＋':'−';
-    };
+    setupBlankZoom(svg,find('.zoom'));
     const reset=dlg.querySelector('.blank-reset');
     if (reset) reset.onclick=()=>restart();
     dlg.querySelectorAll('[data-order]').forEach(button=>{
@@ -627,6 +771,7 @@
         timer.start=at;
         tick();
       }
+      find('.blank-streak')?.remove();
       if (c!==target) {
         round.streak=0;
         round.wrong[target]=(round.wrong[target]||0)+1;
@@ -658,7 +803,7 @@
       select.remove(index);
       if(select.options.length) select.selectedIndex=index%select.options.length;
       update();
-      if(!select.options.length) summary();
+      showStreak(select.options.length ? null : summary());
     }
     svg.onclick=guess;
     svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e);}};

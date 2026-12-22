@@ -582,7 +582,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     grid-area:1/1/2/-1;place-self:end;position:relative;margin:0 5px 5px;border:0;padding:0;
   }
   .study-dialog.blank-screen .back-title {font-size:clamp(12px,3.5vw,15px);padding:5px 6px;min-height:40px;line-height:1.2;white-space:nowrap}
-  .blank-screen .blank-main .atlas svg[style*="240%"] {margin-bottom:50px}
+  .blank-screen .blank-main .atlas.magnified svg {margin-bottom:50px}
   .blank-screen .blank-controls .orders {margin-top:3px}
 }
 </style>
@@ -5187,7 +5187,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">1</span>表紙からスタート</dt><dd>「シンプル機能」の下の「白地図で腕試し」を押します。点滅する札の名前を見て、地図上の場所をタップしましょう。札を押すと、残りの問題から選べます。</dd></div>
 <div><dt><span aria-hidden="true">2</span>どこをタップするの？</dt><dd>「都道府県」で「宮城県」が出たら、宮城県をタップ。「県庁所在地」で「仙台市」が出たときも、宮城県の中をタップすれば正解です。</dd></div>
 <div><dt><span aria-hidden="true">3</span>正解のしるし</dt><dd>正解した場所が一瞬光って緑色に変わり、名前が履歴の左端に並びます。県庁所在地では、街の位置にオレンジ色の点が現れます。</dd></div>
-<div><dt><span aria-hidden="true">4</span>小さな県を探す</dt><dd>「＋」で地図を拡大し、指で動かして探しましょう。「−」で元の大きさに戻ります。</dd></div>
+<div><dt><span aria-hidden="true">4</span>小さな県を探す</dt><dd>地図の上で2本指を広げると拡大し、閉じると縮小します。拡大中は1本指で地図を動かせます。右上の虫眼鏡で拡大、左下の虫眼鏡で縮小できます。出題札の横の「−」で元の大きさに戻ります。</dd></div>
 </dl></details>
 <details><summary>白地図の地域・出題順・ヒント</summary><dl>
 <div><dt><span aria-hidden="true">1</span>地域をしぼる</dt><dd>「全国 ▾」から、北海道・東北、関東、中部、近畿、中国、四国、九州・沖縄の7地域を選べます。まずは四国の4県から挑戦してみましょう。</dd></div>
@@ -5441,7 +5441,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=28"></script>
+<script src="../common/japan-study.js?v=36"></script>
 <script src="../common/plain-title.js?v=24"></script>
 </body>
 </html>
