@@ -120,7 +120,10 @@
     .blank-pick b{margin-left:auto}
     .blank-pick{container-type:inline-size}
     .blank-screen .blank-pick select{
-      flex:1;min-width:0;min-height:42px;padding:3px 6px;text-align:left;
+      flex:1;min-width:0;min-height:42px;padding:3px 21px;text-align:center;text-align-last:center;
+      appearance:none;-webkit-appearance:none;
+      background-image:linear-gradient(45deg,transparent 50%,#103b60 50%),linear-gradient(135deg,#103b60 50%,transparent 50%);
+      background-position:right 13px center,right 8px center;background-size:5px 5px;background-repeat:no-repeat;
       font-size:clamp(20px,9cqi,30px);font-weight:800;line-height:1.2;
       color:#103b60;background-color:#fff4cf;border:2px solid #c88c24
     }
