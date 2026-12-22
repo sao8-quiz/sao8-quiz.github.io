@@ -128,6 +128,11 @@
       color:#103b60;background-color:#fff4cf;border:2px solid #c88c24
     }
     :lang(en) .blank-pick select{font-size:clamp(16px,6.5cqi,26px)}
+    @media (max-width:767px) and (orientation:portrait){
+      /* The Japanese picker row excludes the 40px close button and 6px gap. */
+      html:lang(ja) .blank-screen .blank-pick select{max-width:max(190px,calc(50% + 20px))}
+      html:lang(en) .blank-screen .blank-pick select{max-width:max(205px,calc(50% - 3px))}
+    }
     .blank-pick option{font-size:16px;color:#103b60;background:white}
     @keyframes blankPromptBlink{
       0%,100%{color:#103b60;background-color:#fff4cf}
