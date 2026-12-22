@@ -5,7 +5,7 @@
   toggle.style.touchAction = 'manipulation';
   const en = document.documentElement.lang === 'en';
   const lessons = [
-    { ja:['japan','日本地図クイズ','47都道府県・県庁所在地'], en:['japan-en','Japan Map Quiz','47 prefectures and capitals'] }
+    { ja:['japan','日本全国47都道府県<br>地図クイズ','白地図・県庁所在地'], en:['japan-en','JAPAN 47 PREFECTURES<br>MAP QUIZ','Blank map and capitals'] }
   ];
   const shelf = document.createElement('dialog');
   shelf.id = 'studySeries';
@@ -25,6 +25,7 @@
     #studySeries a+a{margin-top:10px}
     #studySeries a:hover,#studySeries a:focus-visible{background-color:#ffffff20}
     #studySeries img{width:clamp(40px,13vw,60px);border-radius:10px}
+    #studySeries a span{font-size:clamp(12px,3.9vw,17px)}
     #studySeries small{display:block;font-size:12px;color:#ffda84;margin-top:3px}
     #studySeries a::after{content:"›";margin-left:auto;font-size:25px;color:#ffda84}
   `;

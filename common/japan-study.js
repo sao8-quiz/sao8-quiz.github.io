@@ -181,7 +181,7 @@
     line('47 / 47',600,88,'#067979');
     line(t('日本全国、すべての都道府県に正解しました。','You identified all 47 prefectures of Japan.'),705,44);
     line(t('達成日　','Completed   ')+state.date,808,34);
-    line(t('日本地図クイズ','Japan Map Quiz'),897,36,'#96601a');
+    line(t('日本全国47都道府県地図クイズ','Japan 47 Prefectures Map Quiz'),897,36,'#96601a');
     const url=canvas.toDataURL();
     open(t('全国制覇！','All 47 complete!'),`<img alt="${t('全国制覇 認定証','Certificate')}" src="${url}"><a class="primary" download="Japan-47.png" href="${url}">${t('認定証を画像で保存','Save certificate (PNG)')}</a><small>${t('保存できない場合は画像を長押ししてください。','You can also press and hold the image.')}</small>`);
   }

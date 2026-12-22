@@ -6,12 +6,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>都道府県地図クイズ｜47都道府県を地図で覚える無料テスト</title>
+<title>日本全国47都道府県地図クイズ｜無料テスト</title>
 <meta name="description" content="日本地図で47都道府県の位置を当てるクイズ。ランダム・漢字入力・地域順・シルエット・県旗当てを無料で遊べます。スマホ対応、登録不要。">
 <link rel="canonical" href="https://sao8-quiz.github.io/japan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 地図クイズ">
-<meta property="og:title" content="都道府県地図クイズ｜47都道府県を地図で覚える無料テスト">
+<meta property="og:title" content="日本全国47都道府県地図クイズ｜無料テスト">
 <meta property="og:description" content="日本地図で47都道府県の位置を当てるクイズ。ランダム・漢字入力・地域順・シルエット・県旗当てを無料で遊べます。スマホ対応、登録不要。">
 <meta property="og:url" content="https://sao8-quiz.github.io/japan/">
 <meta property="og:image" content="https://sao8-quiz.github.io/img/japan.jpg">
@@ -417,9 +417,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .stats{ gap:7px; }
   .header-controls{ gap:5px; }
 }
-/* とても狭い画面（360px未満）では入りきらないので、タイトルを1行目、
+/* 幅580px以下の画面では入りきらないので、タイトルを1行目、
    バージョン・成績・ボタンを2行目に並べる */
-@media (max-width: 359px){
+@media (max-width: 580px){
   .header{ display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"main main main" "sub stats ctrl"; align-items:center; column-gap:6px; row-gap:0; }
   .title{ display:contents; }
   .title-main{ grid-area:main; font-size:1rem; }
@@ -427,6 +427,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .title-sub{ grid-area:sub; }
   .stats{ grid-area:stats; }
   .header-controls{ grid-area:ctrl; }
+}
+@media (max-width:340px){
+  .header .header-controls{gap:3px}
 }
 /* 「〇連続正解中!」の表示は不要とのことで非表示（連続数はヘッダーの「連続」に出ている） */
 .streak-badge{ display:none !important; }
@@ -546,13 +549,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 </style>
 <style>.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日本地図クイズ"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日本全国47都道府県地図クイズ"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="title"><span class="title-main">都道府県 <span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver2.0</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">日本全国47都道府県<span class="title-main2">地図クイズ</span></span><span class="title-sub"><span class="title-ver">Ver2.0</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">正解</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">連続</span></div>
@@ -5128,7 +5131,7 @@ b.addEventListener('click',function(){
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 <script src="../common/trial-boost.js?v=9"></script>
-<script>window.PLAIN_TITLE={"islandReset":true,"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
+<script>window.PLAIN_TITLE={"islandReset":true,"highlight": "pref-20", "title": "日本全国47都道府県地図クイズ", "heading": "日本全国47都道府県", "subject": "地図クイズ", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
 <template id="plainHelp">
 <div class="pt-manual">
 <h2>使い方</h2>
@@ -5206,8 +5209,8 @@ b.addEventListener('click',function(){
 <template id="plainAbout">
 <div class="pt-reading" tabindex="0" aria-live="polite">
 <article>
-<h2>日本地図クイズの目的</h2>
-<p>日本地図クイズは、クイズを楽しみながら<strong>47都道府県の名前と位置</strong>を覚えるための学習ゲームです。</p>
+<h2>日本全国47都道府県地図クイズの目的</h2>
+<p>日本全国47都道府県地図クイズは、クイズを楽しみながら<strong>47都道府県の名前と位置</strong>を覚えるための学習ゲームです。</p>
 <p>地図を見て名前がわかること。名前を聞いて、地図の上でその場所を指させること。この二つが目標です。</p>
 <h3>まずは一問、解いてみよう</h3>
 <p>「はじめる」を押すと、地図の一部が光ります。そこはどの都道府県でしょう？　選択肢から名前を選んでみましょう。</p>
@@ -5375,7 +5378,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=4"></script>
-<script src="../common/plain-title.js?v=22"></script>
+<script src="../common/japan-study.js?v=5"></script>
+<script src="../common/plain-title.js?v=23"></script>
 </body>
 </html>

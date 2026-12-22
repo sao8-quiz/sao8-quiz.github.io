@@ -7,14 +7,14 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Japan Map Quiz | Learn All 47 Prefectures (Free, English)</title>
+<title>Japan 47 Prefectures Map Quiz | Free English Edition</title>
 <meta name="description" content="Free map quiz to learn Japan's 47 prefectures in English: locations, capitals, prefectural flags and 580+ fun facts. Plays in your browser on phone or PC, no sign-up.">
 <link rel="canonical" href="https://sao8-quiz.github.io/japan-en/">
 <link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/japan/">
 <link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/japan-en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 Map Quiz">
-<meta property="og:title" content="Japan Map Quiz | Learn All 47 Prefectures (Free, English)">
+<meta property="og:title" content="Japan 47 Prefectures Map Quiz | Free English Edition">
 <meta property="og:description" content="Free map quiz to learn Japan's 47 prefectures in English: locations, capitals, prefectural flags and 580+ fun facts. Plays in your browser on phone or PC, no sign-up.">
 <meta property="og:url" content="https://sao8-quiz.github.io/japan-en/">
 <meta property="og:image" content="https://sao8-quiz.github.io/img/japan-en-og.jpg">
@@ -420,9 +420,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .stats{ gap:7px; }
   .header-controls{ gap:5px; }
 }
-/* とても狭い画面（360px未満）では入りきらないので、タイトルを1行目、
+/* 幅580px以下の画面では入りきらないので、タイトルを1行目、
    バージョン・成績・ボタンを2行目に並べる */
-@media (max-width: 359px){
+@media (max-width: 580px){
   .header{ display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"main main main" "sub stats ctrl"; align-items:center; column-gap:6px; row-gap:0; }
   .title{ display:contents; }
   .title-main{ grid-area:main; font-size:1rem; }
@@ -430,6 +430,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .title-sub{ grid-area:sub; }
   .stats{ grid-area:stats; }
   .header-controls{ grid-area:ctrl; }
+}
+@media (max-width:340px){
+  .header .header-controls{gap:3px}
 }
 /* 「〇連続正解中!」の表示は不要とのことで非表示（連続数はヘッダーの「連続」に出ている） */
 .streak-badge{ display:none !important; }
@@ -534,13 +537,13 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .next-btn.show{ display:block; }
 </style>
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan Map Quiz"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan 47 Prefectures Map Quiz"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="title"><span class="title-main">Japan <span class="title-main2">Map Quiz</span></span><span class="title-sub"><span class="title-ver">Ver1.1</span><span class="streak-badge" id="streakBadge"></span></span></div>
+    <div class="title"><span class="title-main">Japan 47 Prefectures <span class="title-main2">Map Quiz</span></span><span class="title-sub"><span class="title-ver">Ver1.1</span><span class="streak-badge" id="streakBadge"></span></span></div>
     <div class="stats">
       <div class="stat" id="statCorrectWrap"><span class="num" id="statCorrect">0</span><span class="lbl">Correct</span></div>
       <div class="stat" id="statStreakWrap"><span class="num" id="statStreak">0</span><span class="lbl">Streak</span></div>
@@ -4388,7 +4391,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 })();
 </script>
 <script src="../common/trial-boost.js?v=9"></script>
-<script>window.PLAIN_TITLE={"islandReset":true,"highlight": "pref-20", "title": "Japan Map Quiz", "sub": "Learn all 47 prefectures on the map", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
+<script>window.PLAIN_TITLE={"islandReset":true,"highlight": "pref-20", "title": "Japan 47 Prefectures Map Quiz", "heading": "JAPAN 47 PREFECTURES", "subject": "MAP QUIZ", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
 <template id="plainHelp">
 <div class="pt-manual">
 <h2>How to use</h2>
@@ -4467,7 +4470,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <div class="pt-reading" tabindex="0" aria-live="polite">
 <article>
 <h2>What this quiz teaches</h2>
-<p>Japan Map Quiz helps you learn the names and locations of <strong>all 47 prefectures</strong> through short map challenges.</p>
+<p>Japan 47 Prefectures Map Quiz helps you learn the names and locations of <strong>all 47 prefectures</strong> through short map challenges.</p>
 <p>There are two goals. Can you name a place when you see it on the map? Can you point to it when you hear its name?</p>
 <h3>Try your first question</h3>
 <p>Tap Start and look for the highlighted area. Which prefecture is it? Choose a name from the list.</p>
@@ -4635,7 +4638,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=4"></script>
-<script src="../common/plain-title.js?v=22"></script>
+<script src="../common/japan-study.js?v=5"></script>
+<script src="../common/plain-title.js?v=23"></script>
 </body>
 </html>

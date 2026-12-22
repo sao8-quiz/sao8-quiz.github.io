@@ -20,8 +20,11 @@
     "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#28b2a0!important;stroke:#fafcf2!important;stroke-width:2.1!important;opacity:1!important}" +
     "#plainTitle .pt-map .pt-hl{fill:#ef5141!important}" +
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
-    "#plainTitle .pt-t1{position:absolute;top:8%;left:0;right:0;text-align:center;color:#102f55;font-weight:950;font-size:10.9cqw;letter-spacing:.01em;text-shadow:0 .5cqw 0 #fff,0 .85cqw 0 #c4ddd7;line-height:1.1}" +
-    "#plainTitle .pt-t2{position:absolute;top:15.4%;left:0;right:0;text-align:center;color:#12686e;font-weight:800;font-size:4cqw}" +
+    `#plainTitle .pt-heading{position:absolute;top:13%;transform:translateY(-50%);left:0;right:0;text-align:center;line-height:1.12;font-weight:950;white-space:nowrap}
+    #plainTitle .pt-t1{font-size:6.65cqw;color:#12686e;letter-spacing:.035em}
+    #plainTitle .pt-t2{font-size:11cqw;color:#102f55;text-shadow:0 .5cqw 0 #fff,0 .85cqw 0 #c4ddd7}
+    #plainTitle .pt-t2::before,#plainTitle .pt-t2::after{content:"";display:inline-block;vertical-align:middle;width:2cqw;height:2cqw;transform:rotate(45deg);background:#e5a22c;margin:0 4cqw}
+    html[lang=en] #plainTitle .pt-t1{font-size:6cqw;letter-spacing:.015em}` +
     "#plainTitle .pt-menu{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(74%,360px);--menu-top:51.5dvh;top:var(--menu-top);display:grid;grid-template-columns:1fr 1fr;gap:min(1.6cqw,10px)}" +
     "#plainTitle .pt-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;box-sizing:border-box;min-height:12cqw;padding:2cqw 1cqw;border-radius:2.4cqw;border:1px solid #d9b25f;background:linear-gradient(#21386f,#0f2d5c 55%,#0b2350);color:#fff3dc;font:800 4.3cqw/1.15 system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;text-decoration:none;text-align:center;cursor:pointer;box-shadow:inset 0 .3cqw 0 #ffffff26,0 .8cqw 1.8cqw #0006}" +
     "#plainTitle .pt-b small{font-size:3.4cqw;font-weight:700;opacity:.95}" +
@@ -382,7 +385,7 @@
     (full ? '<span class="pt-badge">' + C.fullBadge + '</span>' :
       '<span class="pt-badge pt-trial"><i aria-hidden="true">★</i>' + (english ? 'Trial' : '体験版') + '</span>') +
     '<a class="pt-lang" href="' + C.langUrl + '" hreflang="' + C.langCode + '" lang="' + C.langCode + '">🌐 ' + C.langLabel + '</a>' +
-    '<div class="pt-t1">' + C.title + '</div><div class="pt-t2">' + C.sub + '</div>' +
+    '<div class="pt-heading"><div class="pt-t1">' + C.heading + '</div><div class="pt-t2">' + C.subject + '</div></div>' +
     '<div class="pt-menu">' +
       '<button type="button" class="pt-b pt-wide pt-big pt-start">' + C.start + '<small>' + C.startSub + '</small></button>' +
       '<button type="button" class="pt-b pt-wide pt-big pt-fresh">' + C.fresh + '<small>' + C.freshSub + '</small></button>' +
