@@ -48,7 +48,7 @@
     '<div class="pt-t1">' + C.title + '</div><div class="pt-t2">' + C.sub + '</div>' +
     '<div class="pt-menu"><button type="button" class="pt-start">' + C.start + '<small>' + C.startSub + '</small></button>' +
     '<div class="pt-row">' + (full ? '' : '<a class="pt-sub buy" href="' + C.buyUrl + '" target="_blank" rel="noopener">' + C.buy + '<small>' + C.price + '</small></a>') +
-    '<a class="pt-sub" href="' + C.othersUrl + '">' + C.others + '</a></div></div></div>';
+    (C.othersUrl ? '<a class="pt-sub" href="' + C.othersUrl + '">' + C.others + '</a>' : '') + '</div></div></div>';
 
   function hide() { el.classList.add("pt-hide"); setTimeout(function () { el.remove(); }, 400); }
   function copyMap() {
