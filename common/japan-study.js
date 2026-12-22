@@ -107,8 +107,13 @@
     .blank-controls .subjects button{flex:1;padding:6px 2px;min-height:36px}
     .blank-controls .subjects [aria-pressed=true]{background:#143c64;color:white;border-color:#143c64}
     .blank-controls .race-row{justify-content:space-between;font-size:.88em;font-variant-numeric:tabular-nums}
-    .blank-controls .race-row button{background:#fff2cd;color:#714716;border-color:#cc9f45;padding:6px 8px;min-height:34px}
-    .blank-controls .race-clock{font:700 1.6em/1.4 system-ui;font-variant-numeric:tabular-nums;color:#116d71;text-align:center}
+    .blank-controls .race-row button{display:flex;align-items:center;gap:6px;background:white;color:#143c64;border-color:#8097a6;padding:5px 7px;min-height:36px;white-space:nowrap}
+    .blank-controls .race span{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:4em;padding:3px 5px;box-sizing:border-box;border-radius:20px;background:#536779;color:white;font:800 .9em/1.2 system-ui}
+    .blank-controls .race span::before{content:"";width:1em;height:1em;background:white;border-radius:50%}
+    .blank-controls .race[aria-checked=true]{background:#e2f6f1;border-color:#116d71}
+    .blank-controls .race[aria-checked=true] span{background:#116d71;flex-direction:row-reverse}
+    .blank-controls .race-info{text-align:right;line-height:1.2;white-space:nowrap}
+    .blank-controls .race-clock{font-weight:800;color:#116d71}
     .blank-controls .blank-pick select:disabled{opacity:1;color:#133554;-webkit-text-fill-color:#133554;appearance:none}
     .blank-screen .blank-controls [role=status]{font-size:.9em;line-height:1.4;min-height:1.4em}
     .blank-controls [role=status]:not([data-miss]){color:#135d60}
@@ -188,14 +193,15 @@
     const tenths=Math.floor(ms/100);
     return Math.floor(tenths/600)+':'+String(Math.floor(tenths/10)%60).padStart(2,'0')+'.'+tenths%10;
   }
-  function blank(trial=false) {
+  function blank() {
     const capital=state.blankSubject==='capitals';
     const subject=capital?'capitals':'places';
-    // Keep existing prefecture saves intact. Timed runs have their own temporary map.
+    const timers=state.blankTimers ||= {};
+    const timer=timers[subject] ||= {enabled:false};
     const mapKey=capital?'blankCapitals':'blank';
     const orderKey=capital?'capitalBlankOrder':'blankOrder';
     const modeKey=capital?'capitalBlankMode':'blankMode';
-    const filled=trial?{}:state[mapKey];
+    const filled=state[mapKey];
     const prompt=c=>capital?pref(c).capital:pref(c).name;
     const pair=c=>capital?prompt(c)+' → '+pref(c).name:prompt(c);
     const instruction=capital?t('この都市がある都道府県をタップ','Tap the prefecture of this capital'):t('選んだ都道府県をタップ','Tap the selected prefecture');
@@ -203,24 +209,23 @@
       north:t('北から','North first'), south:t('南から','South first'),
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
     };
-    const todo=(trial?shuffle(codes):state[orderKey] || codes).filter(c=>!filled[c]);
+    const todo=(state[orderKey] || codes).filter(c=>!filled[c]);
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <div class="blank-controls">
       <div class="subjects">
-        <button data-subject="places" aria-pressed="${!capital}" ${trial?'disabled':''}>${t('都道府県','Prefectures')}</button>
-        <button data-subject="capitals" aria-pressed="${capital}" ${trial?'disabled':''}>${t('県庁所在地','Capitals')}</button>
+        <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
+        <button data-subject="capitals" aria-pressed="${capital}">${t('県庁所在地','Capitals')}</button>
       </div>
       <div class="race-row">
-        <button class="race">${trial?t('計測をやめる','Stop trial'):t('タイムトライアル','Time trial')}</button>
-        <span>${t('ベスト','Best')} <span class="best"></span></span>
+        <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
+        <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small></div>
       </div>
-      <p class="blank-pick"><select ${trial?'disabled':''} aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
       <p role="status">${instruction}</p>
-      ${trial?'<div class="race-clock" role="timer"></div><small style="text-align:center">'+t('全47問・ランダム出題','47 questions in random order')+'</small>':''}
       <details><summary>${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
-      <div ${trial?'hidden':''}><small>${t('出題順を選んでやり直す','Start over in this order')}</small>
+      <div><small>${t('出題順を選んでやり直す','Start over in this order')}</small>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
         `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
       </div></div>
@@ -233,31 +238,48 @@
     best.textContent=state.blankBest[subject]?clockText(state.blankBest[subject]):'—';
     dlg.querySelectorAll('[data-subject]').forEach(button=>{
       button.onclick=()=>{
-        if (trial || subject===button.dataset.subject) return;
+        if (subject===button.dataset.subject) return;
         state.blankSubject=button.dataset.subject;
         save();
         blank();
       };
     });
-    race.onclick=()=>blank(!trial);
-    const start=performance.now();
     let frame;
     function tick() {
-      if (!dlg.open || !clock.isConnected) return;
-      clock.textContent=clockText(performance.now()-start);
+      if (!dlg.open || !clock.isConnected || !timer.start) return;
+      clock.textContent=clockText(Math.max(0,Date.now()-timer.start));
       frame=requestAnimationFrame(tick);
     }
-    if (trial) tick();
+    function showTimer() {
+      race.setAttribute('aria-checked',String(timer.enabled));
+      race.querySelector('span').textContent=timer.enabled?'ON':'OFF';
+      clock.parentElement.hidden=!timer.enabled;
+      if (!timer.enabled) return;
+      const partial=timer.partial || (!timer.start && !timer.elapsed && count(filled)>0);
+      best.previousElementSibling.textContent=partial?t('参考','Partial'):t('ベスト','Best');
+      best.textContent=partial?'':state.blankBest[subject]?clockText(state.blankBest[subject]):'—';
+      clock.textContent=timer.elapsed?clockText(timer.elapsed):select.options.length?'0:00.0':'—';
+      if (timer.start) tick();
+    }
+    showTimer();
+    race.onclick=()=>{
+      cancelAnimationFrame(frame);
+      timer.enabled=!timer.enabled;
+      delete timer.start;
+      if (!timer.elapsed) delete timer.partial;
+      save();
+      showTimer();
+    };
     function finish() {
       cancelAnimationFrame(frame);
-      const elapsed=Math.max(100,Math.round(performance.now()-start));
-      clock.textContent=clockText(elapsed);
-      if (!state.blankBest[subject] || elapsed<state.blankBest[subject]) {
+      const elapsed=Math.max(100,Date.now()-timer.start);
+      timer.elapsed=elapsed;
+      delete timer.start;
+      if (!timer.partial && (!state.blankBest[subject] || elapsed<state.blankBest[subject])) {
         state.blankBest[subject]=elapsed;
-        best.textContent=clockText(elapsed);
-        save();
       }
-      race.textContent=t('練習に戻る','Back to practice');
+      save();
+      showTimer();
     }
     function markCapital(code) {
       const [x,y]=window.__jpqCapitalPair(code)[2];
@@ -278,7 +300,7 @@
       dlg.querySelector('b').textContent=count(filled)+'/47';
       if (!select.options.length) {
         select.hidden=true;
-        if (trial) finish();
+        if (timer.start) finish();
         msg.textContent=t('全47問正解です。','All 47 filled in.');
       }
     }
@@ -296,6 +318,7 @@
           '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録は残ります。',
           'Restart the blank map ('+modes[mode]+')? Your progress will be kept.'
         ))) return;
+        timers[subject]={enabled:timer.enabled};
         state[mapKey]={};
         state[modeKey]=mode;
         state[orderKey]=blankOrder(mode);
@@ -308,6 +331,11 @@
       if (!c || !target) return;
       delete msg.dataset.miss;
       if (filled[c]) {msg.textContent=pair(c);return;}
+      if (timer.enabled && !timer.start) {
+        timer.partial=count(filled)>0;
+        timer.start=Date.now();
+        tick();
+      }
       if (c!==target) {
         record(target,false,capital);
         msg.dataset.miss=true;
