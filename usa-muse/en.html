@@ -178,6 +178,7 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
 <style id="en-fit-css">#museTitle .muse-en-title{position:absolute;left:18.066%;top:5.266%;width:64.293%;height:auto;z-index:2;pointer-events:none}.mode-btn[data-mode="kana"]{display:none!important}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}</style>
+<script defer src="../common/quiz-miss.js?v=1"></script>
 </head>
 <body>
 <template id="profileStoryText">
@@ -3085,13 +3086,8 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     playTone(659.25, now + 0.09, 0.14, 'sine');
     playTone(783.99, now + 0.18, 0.22, 'sine');
   }
-  function playWrongSound(){
-    if (!soundOn) return;
-    var ctx = getAudioCtx();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume();
-    var now = ctx.currentTime;
-    playTone(220, now, 0.22, 'sawtooth', 0.09);
+  function playWrongSound() {
+    if (soundOn) window.playQuizMiss?.(getAudioCtx());
   }
 
   // Same quiet character-tap pop as Rock, following game sound settings.

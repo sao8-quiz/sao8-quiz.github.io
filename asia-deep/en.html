@@ -652,6 +652,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #mapLangSwitch{display:flex;align-items:center;justify-content:center;min-width:30px;padding:0 7px;border:1px solid var(--choice-border);border-radius:16px;background:var(--surface);color:var(--accent,#1c3a8a);font:800 11px/1 system-ui,sans-serif;text-decoration:none;pointer-events:auto;box-sizing:border-box}
 </style>
 <style id="en-fit-css">#deepTitle .deep-en-title{position:absolute;left:19.129%;top:11.969%;width:62.274%;height:auto;z-index:2;pointer-events:none}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}@media (max-width:370px){.header .title>span:first-child{font-size:.86em;letter-spacing:-.02em}}</style>
+<script defer src="../common/quiz-miss.js?v=1"></script>
 </head>
 <body class="deep-title-open">
 <template id="profileStoryText">
@@ -1965,9 +1966,8 @@ function playCorrectSound(){
   if(!soundOn) return; var ctx = getCtx(); if(!ctx) return; var t = ctx.currentTime;
   playTone(523.25, t, 0.16, "sine"); playTone(659.25, t+0.07, 0.16, "sine"); playTone(783.99, t+0.14, 0.22, "sine");
 }
-function playWrongSound(){
-  if(!soundOn) return; var ctx = getCtx(); if(!ctx) return; var t = ctx.currentTime;
-  playTone(220, t, 0.28, "sawtooth", 0.09);
+function playWrongSound() {
+  if (soundOn) window.playQuizMiss?.(getCtx());
 }
 
 // ---------- svg paths ----------

@@ -770,6 +770,7 @@ if ('serviceWorker' in navigator) {
 </script>
 <link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
+<script defer src="../common/quiz-miss.js?v=1"></script>
 </head>
 <body>
 <template id="profileStoryText">
@@ -4292,12 +4293,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     playTone(783.99, now + 0.18, 0.22, "sine");
   }
   function playWrongSound() {
-    if (!soundOn) return;
-    var ctx = getCtx();
-    if (!ctx) return;
-    if (ctx.state === "suspended") ctx.resume();
-    var now = ctx.currentTime;
-    playTone(220, now, 0.22, "sawtooth", 0.09);
+    if (soundOn) window.playQuizMiss?.(getCtx());
   }
 
   // Same quiet character-tap pop as Rock and Muse, following game sound settings.
