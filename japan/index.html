@@ -3657,6 +3657,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     Object.keys(game.answered || {}).forEach(function (c) { addFlagPin(c, false); });
   }
 
+  window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
     stopAutoTour();
     allStates.mode = mode;
@@ -5066,7 +5067,7 @@ b.addEventListener('click',function(){
 });
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
-<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]]};</script>
-<script src="../common/plain-title.js?v=4"></script>
+<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "helpHtml": "<h2>使い方</h2><h3>クイズ</h3><ul><li><b>ランダム・地域順：</b>光った県の名前を選びます。</li><li><b>漢字入力：</b>県名を漢字で入力します。</li><li><b>シルエット・県旗：</b>形や県旗から県を当てます。</li></ul><h3>県庁</h3><ul><li>県庁所在地を覚えます（購入版）。</li></ul><h3>学習</h3><ul><li><b>50音順：</b>県を1つずつ順に学びます（購入版）。</li><li><b>苦手県：</b>まちがえた県だけをくり返します（購入版）。</li><li><b>自動解説：</b>地図を見ながらテーマごとに学べます。</li></ul><h3>逆引き</h3><ul><li>県名を見て、地図から場所を探します。Lv.1〜4（Lv.2〜4は購入版）。</li></ul><h3>画面上のボタン</h3><ul><li>🔊 効果音のオン・オフ／🌓 表示の明るさ／📊 習得マップ／📖 豆知識図鑑／🔄 いまのモードをやり直す／🗑️ 進み具合を消す</li></ul><p>学習記録はこの端末のブラウザに保存されます。</p>", "installHtml": "<h2>インストール方法</h2><p>ホーム画面に追加すると、次からアプリのように開けます。</p><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選ぶ。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh"};</script>
+<script src="../common/plain-title.js?v=5"></script>
 </body>
 </html>
