@@ -21,25 +21,29 @@
     card.querySelector('img').src = '../'+path+'/icon-192.png';
     return card;
   });
-  const label = panel.getAttribute('aria-label');
+  const label = en?'Character series':'キャラクターシリーズ';
   const style = document.createElement('style');
   style.textContent = `
     [data-study-toggle] [class*="caret"]{transform:rotate(-90deg)!important}
     nav[data-study] a{display:flex!important;align-items:center;justify-content:space-between;gap:1cqw!important;padding-inline:1.4cqw!important}
     nav[data-study] a>span:first-child{display:none!important}
     nav[data-study] a>span:nth-child(2){flex:1;min-width:0}
-    nav[data-study] .study-heading{display:grid;place-items:center;color:#ffdf8a;font:800 3.6cqw system-ui}
+    nav.series-catalogue{height:26%!important;grid-template-rows:6cqw repeat(3,minmax(0,1fr))!important}
+    nav.series-catalogue[data-study]{height:12.5%!important;grid-template-rows:6cqw minmax(0,1fr)!important}
+    nav.series-catalogue[data-study]::before{top:50%!important}
+    nav.series-catalogue .series-heading{display:grid;place-items:center;color:#ffdf8a;font:800 3.6cqw system-ui}
     nav[data-study] a strong{font-size:${en?'2.45':'2.9'}cqw!important;white-space:nowrap}
     nav[data-study] a small{font-size:2.8cqw!important}
-    nav[data-study] .study-hint{display:grid;place-items:center;color:#fff6df;font:600 2.6cqw system-ui}
   `;
   document.head.append(style);
   const heading = document.createElement('div');
-  heading.className='study-heading';
+  heading.className='series-heading';
+  const characters = heading.cloneNode();
+  characters.textContent=label;
+  panel.classList.add('series-catalogue');
+  panel.setAttribute('aria-label',label);
+  panel.prepend(characters);
   heading.textContent=en?'Study series':'学習版シリーズ';
-  const hint = document.createElement('div');
-  hint.className='study-hint';
-  hint.textContent=en?'Select a quiz to open it':'札を選んで教材を開く';
   const open = () => menu ? menu.open : !panel.hidden;
   let originals;
   function restore() {
@@ -60,7 +64,7 @@
     panel.dataset.study='';
     toggle.dataset.studyToggle='';
     panel.setAttribute('aria-label',heading.textContent);
-    panel.replaceChildren(heading,...cards,hint);
+    panel.replaceChildren(heading,...cards);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       panel.animate([{opacity:0,transform:'translateX(-6px)'},{opacity:1,transform:'translateX(0)'}],180);
   },true);
