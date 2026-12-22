@@ -37,6 +37,14 @@
     "#plainTitle .pt-about summary{list-style:none}#plainTitle .pt-about summary::-webkit-details-marker{display:none}" +
     "#plainTitle .pt-about[open] summary span span{display:inline-block;transform:rotate(-90deg)}" +
     "#plainTitle .pt-about .pt-panel{top:auto;bottom:min(13.3cqw,76px);left:50%;transform:translateX(-50%);right:auto;width:90cqw;box-sizing:border-box;max-height:calc(47dvh + min(54cqw,360px));font-size:min(4cqw,24px)}" +
+    "#plainTitle .pt-about .pt-panel{display:flex;flex-direction:column;height:calc(47dvh + min(54cqw,360px));padding:0;overflow:hidden}" +
+    "#plainTitle .pt-about .pt-close{position:absolute;right:5cqw;top:5cqw;z-index:1}" +
+    "#plainTitle .pt-reading{flex:1;overflow:auto;padding:4cqw 5cqw;overscroll-behavior:contain}" +
+    "html[lang=en] #plainTitle .pt-reading{line-height:1.42}" +
+    "#plainTitle .pt-reading h2{padding-right:7cqw;line-height:1.3;font-size:4.9cqw}" +
+    "#plainTitle .pt-pages{display:flex;align-items:center;justify-content:space-between;padding:2cqw 5cqw;border-top:1px solid #d9b25f75;color:#ffdb83;font-weight:bold}" +
+    "#plainTitle .pt-pages button{padding:1.6cqw 3cqw;min-width:23cqw;border-radius:1.5cqw;border:1px solid #d9b25f;background:#19366d;color:#fff3dc;font:inherit;cursor:pointer}" +
+    "#plainTitle .pt-pages button:disabled{opacity:.45;cursor:default}" +
     "#plainTitle .pt-about p{margin:1.2cqw 0 0}#plainTitle .pt-about strong{color:#ffdb83;white-space:nowrap}" +
     "#plainTitle .pt-panel[hidden]{display:none}" +
     "#plainTitle .pt-panel h2{margin:0 0 2cqw;font-size:5.4cqw;color:#ffd36e}#plainTitle .pt-panel h3{margin:4cqw 0 1cqw;font-size:4.3cqw;color:#ffd36e}" +
@@ -100,9 +108,23 @@
         about.open = false;
         about.querySelector("summary").focus();
       };
-      about.querySelector("button").addEventListener("click", closeAbout);
+      about.querySelector(".pt-close").addEventListener("click", closeAbout);
+      const reading = about.querySelector(".pt-reading");
+      const pages = reading.querySelectorAll("article");
+      const [prev, next] = about.querySelectorAll(".pt-pages button");
+      let current = 0;
+      function showPage(index) {
+        current = index;
+        pages.forEach((page, i) => { page.hidden = i !== current; });
+        prev.disabled = current === 0;
+        next.disabled = current === pages.length - 1;
+        about.querySelector(".pt-pages span").textContent = (current + 1) + " / " + pages.length;
+        reading.scrollTop = 0;
+      }
+      prev.onclick = () => showPage(current - 1);
+      next.onclick = () => showPage(current + 1);
       about.addEventListener("toggle", () => {
-        if (about.open) about.querySelector("section").scrollTop = 0;
+        if (about.open) showPage(0);
       });
       el.addEventListener("keydown", event => {
         if (about.open && event.key === "Escape") closeAbout();

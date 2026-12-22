@@ -5099,19 +5099,44 @@ b.addEventListener('click',function(){
 <script src="../common/trial-boost.js?v=9"></script>
 <script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "helpHtml": "<h2>使い方</h2><h3>クイズ</h3><ul><li><b>ランダム・地域順：</b>光った県の名前を選びます。</li><li><b>漢字入力：</b>県名を漢字で入力します。</li><li><b>シルエット・県旗：</b>形や県旗から県を当てます。緑の鍵は体験版で各1日5問まで。上限に達すると黄色に変わります。</li></ul><h3>県庁</h3><ul><li>ランダム・50音別で県庁所在地を学べます。苦手県庁と逆引きは購入版で使えます。</li></ul><h3>学習</h3><ul><li><b>50音順：</b>県を1つずつ順に学びます（購入版）。</li><li><b>苦手県：</b>まちがえた県だけをくり返します（購入版）。</li><li><b>自動解説：</b>地図を見ながらテーマごとに学べます。</li></ul><h3>逆引き</h3><ul><li>県名を見て、地図から場所を探します。Lv.1〜4（Lv.2〜4は購入版）。</li></ul><h3>画面上のボタン</h3><ul><li>🔊 効果音のオン・オフ／🌓 表示の明るさ／📊 習得マップ／📖 豆知識図鑑／🔄 いまのモードをやり直す／🗑️ 進み具合を消す</li></ul><p>学習記録はこの端末のブラウザに保存されます。</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
 <template id="plainAbout">
-<h2>この教材について</h2>
-<p>日本の<strong>47都道府県</strong>の名前と位置を、地図を見ながら結びつけるための学習教材です。</p>
-<h3>赤い県はどこでしょう？</h3>
-<p>タイトルの地図で赤くなっているのは<strong>長野県</strong>です。海に面していません。では、いくつの県と接しているでしょう？</p>
-<p>この札を閉じて、県境を指でたどってみましょう。答えは<strong>8県</strong>。日本でいちばん多いんですよ。</p>
-<h3>覚えたら、今度は逆に</h3>
-<p>地図を見て名前が言えたら、今度は「長野県」と聞いて、地図の上で指さしてみましょう。</p>
-<p>迷ったときは、隣の県や海の位置がヒントです。明日も同じ場所を探せるかな？</p>
+<div class="pt-reading" tabindex="0" aria-live="polite">
+<article>
+<h2>地図を読めるようになる</h2>
+<p>「長野県はどこ？」と聞かれたら、日本地図のどのあたりを指さしますか？</p>
+<p>この教材の目標は、<strong>47都道府県の名前と位置</strong>を結びつけ、自分の言葉で場所を説明できるようになることです。</p>
+<h3>身近な場所から始めよう</h3>
+<p>まずは、住んでいる町がある都道府県を探してみましょう。海に面していますか？　隣にはどんな県がありますか？</p>
+<p>次は、天気予報で聞いた地名や、食卓に並んだ野菜の産地を探してみてください。「このりんごは、ここから来たんだ」とわかると、地図の中に知っている場所が一つ増えます。</p>
+</article>
+<article hidden>
+<h2>赤い県から広がる日本地図</h2>
+<p>タイトルの地図で、赤く色づいているのは<strong>長野県</strong>です。海に面していない長野県は、いくつの県と接していると思いますか？</p>
+<h3>日本でいちばん隣が多い県</h3>
+<p>答えは<strong>8県</strong>。北の新潟県から時計回りに、群馬県、埼玉県、山梨県、静岡県、愛知県、岐阜県、富山県です。</p>
+<p>地図に戻ったら、長野県のまわりを指で一周してみましょう。埼玉県とは、山の中でほんの少しだけ接しています。</p>
+<h3>海までの道を探そう</h3>
+<p>長野県から新潟県を通ると日本海へ、静岡県を通ると太平洋へ出られます。ほかにも、隣の県を一つ通るだけで海に出られる道はあるでしょうか？</p>
+</article>
+<article hidden>
+<h2>覚えたことを確かめよう</h2>
+<p>たとえば、長野県から富山県に入ると、その先には日本海があります。こんなふうに、隣の県や海を手がかりにしてみましょう。</p>
+<h3>地図から名前、名前から地図</h3>
+<p>まずは「ランダム」で、光った都道府県の名前を選びます。正解したら、どこを見てわかったのか、一つだけ言葉にしてみましょう。</p>
+<p>次に<strong>「逆引き」のLv.1</strong>で、今度は名前を見て場所を探します。答えに迷ったら、正解の県と自分が選んだ県を見比べてみてください。</p>
+<h3>明日の自分に一問</h3>
+<p>今日は、迷った県を一つだけ紙に書いておきましょう。明日、地図を開いてすぐに見つけられるかな？　誰かにヒントを出して、当ててもらうのもおすすめです。</p>
+</article>
+</div>
+<div class="pt-pages">
+  <button type="button" disabled>‹ 前へ</button>
+  <span role="status">1 / 3</span>
+  <button type="button">次へ ›</button>
+</div>
 </template>
 <script>
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=9"></script>
+<script src="../common/plain-title.js?v=10"></script>
 </body>
 </html>
