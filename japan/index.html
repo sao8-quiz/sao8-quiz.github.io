@@ -552,26 +552,26 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日本全国47都道府県地図クイズ"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/plain-install.js?v=1"></script>
 <style>
-/* Portrait blank map: keep the question above the map and the return button over the sea. */
+/* Portrait blank map: keep the question directly below the map and the return button over the sea. */
 @media (max-width: 767px) and (orientation: portrait) {
   .study-dialog.blank-screen[open] {
     grid-template-columns:minmax(0,1fr) 40px;
-    grid-template-rows:auto minmax(230px,1fr);
+    grid-template-rows:minmax(230px,1fr) auto;
     gap:4px 6px;
     overflow-y:auto;
   }
   .study-dialog.blank-screen h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .study-dialog.blank-screen .exit {margin:0;min-height:42px}
+  .study-dialog.blank-screen .exit {grid-area:2/2;margin:0;min-height:42px}
   .blank-screen .blank-main,.blank-screen .blank-controls {display:contents}
   .blank-screen .blank-controls>* {grid-column:1/-1;margin:0}
-  .blank-screen .blank-main .blank-pick {grid-area:1/1;margin:0;gap:6px;min-width:0;font-size:16px}
+  .blank-screen .blank-main .blank-pick {grid-area:2/1;margin:0;gap:6px;min-width:0;font-size:16px}
   .blank-screen .blank-pick select {min-width:0;min-height:42px;padding:5px 8px;font-weight:750}
   .blank-screen .blank-pick .zoom {min-height:42px;padding:4px}
   .blank-screen .blank-pick b {font-size:14px;white-space:nowrap}
-  .blank-screen .blank-main .atlas {grid-area:2/1/3/-1;align-self:stretch}
+  .blank-screen .blank-main .atlas {grid-area:1/1/2/-1;align-self:stretch}
   .blank-screen .blank-main .atlas svg {justify-self:safe start;margin-inline:auto}
   .study-dialog.blank-screen footer {
-    grid-area:2/1/3/-1;place-self:end;position:relative;margin:0 5px 5px;border:0;padding:0;
+    grid-area:1/1/2/-1;place-self:end;position:relative;margin:0 5px 5px;border:0;padding:0;
   }
   .study-dialog.blank-screen .back-title {font-size:clamp(12px,3.5vw,15px);padding:5px 6px;min-height:40px;line-height:1.2;white-space:nowrap}
   .blank-screen .blank-main .atlas svg[style*="240%"] {margin-bottom:50px}
