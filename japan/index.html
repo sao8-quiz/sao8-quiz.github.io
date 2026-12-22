@@ -3685,7 +3685,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   window.__jpqUnlock = tryUnlock;
   window.__jpqMapPref = code => DATA[code];
-  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
+  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital, CAPITAL_XY[code]];
   window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
@@ -5245,24 +5245,24 @@ b.addEventListener('click',function(){
 </article>
 <article hidden data-topic="一覧 · 北海道・東北・関東">
 <h2>名前が違う県庁所在地</h2>
-<p>行を押すと答えを隠したり、表示したりできます。</p>
-<ul class="pt-pairs" data-codes="01 03 04 08 09 10 13 14"></ul>
+<p>赤い点が所在地です。市区名か一覧の行を押すと答えが隠れます。</p>
+<ul class="pt-pairs" data-area="east" data-codes="01 03 04 08 09 10 13 14"></ul>
 <button type="button" class="pt-mask"></button>
 <p>都庁は新宿区にあります。埼玉県とさいたま市は読みが同じで、表記が違います。</p>
 <button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
 </article>
 <article hidden data-topic="一覧 · 中部・近畿">
 <h2>名前が違う県庁所在地</h2>
-<p>行を押すと答えを隠したり、表示したりできます。</p>
-<ul class="pt-pairs" data-codes="17 19 23 24 25 28"></ul>
+<p>赤い点が所在地です。市区名か一覧の行を押すと答えが隠れます。</p>
+<ul class="pt-pairs" data-area="central" data-codes="17 19 23 24 25 28"></ul>
 <button type="button" class="pt-mask"></button>
 <p>三重県は「津」、滋賀県は「大津」。琵琶湖のある滋賀に「大」をつけて覚えましょう。</p>
 <button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
 </article>
 <article hidden data-topic="一覧 · 中国・四国・九州と沖縄">
 <h2>名前が違う県庁所在地</h2>
-<p>行を押すと答えを隠したり、表示したりできます。</p>
-<ul class="pt-pairs" data-codes="32 37 38 47"></ul>
+<p>赤い点が所在地です。市区名か一覧の行を押すと答えが隠れます。</p>
+<ul class="pt-pairs" data-area="west" data-codes="32 37 38 47"></ul>
 <button type="button" class="pt-mask"></button>
 <p>九州の7県はすべて県名と県庁所在地の市名が同じです。沖縄県は那覇市と組にして覚えましょう。</p>
 <button type="button" class="pt-practice">県庁クイズで練習する（全国） ›</button>
@@ -5369,6 +5369,6 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=15"></script>
+<script src="../common/plain-title.js?v=16"></script>
 </body>
 </html>

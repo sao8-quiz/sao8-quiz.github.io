@@ -3050,7 +3050,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   window.__jpqUnlock = tryUnlock;
   window.__jpqMapPref = code => DATA[code];
-  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital];
+  window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital, CAPITAL_XY[code]];
   window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
@@ -4505,24 +4505,24 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 </article>
 <article hidden data-topic="List · Hokkaido, Tohoku & Kanto">
 <h2>Different capital names</h2>
-<p>Tap a row to hide its answer. Tap again to check.</p>
-<ul class="pt-pairs" data-codes="01 03 04 08 09 10 13 14"></ul>
+<p>Tap a label or row to hide or show a capital.</p>
+<ul class="pt-pairs" data-area="east" data-codes="01 03 04 08 09 10 13 14"></ul>
 <button type="button" class="pt-mask"></button>
 <p>Tokyo’s government is in Shinjuku. Saitama and its capital sound the same but use different Japanese scripts.</p>
 <button type="button" class="pt-practice">Practice all 47 capitals ›</button>
 </article>
 <article hidden data-topic="List · Chubu & Kinki">
 <h2>Different capital names</h2>
-<p>Tap a row to hide its answer. Tap again to check.</p>
-<ul class="pt-pairs" data-codes="17 19 23 24 25 28"></ul>
+<p>Tap a label or row to hide or show a capital.</p>
+<ul class="pt-pairs" data-area="central" data-codes="17 19 23 24 25 28"></ul>
 <button type="button" class="pt-mask"></button>
 <p>Tsu is in Mie. Add the sound “O” for Otsu in Shiga, home of Lake Biwa.</p>
 <button type="button" class="pt-practice">Practice all 47 capitals ›</button>
 </article>
 <article hidden data-topic="List · Chugoku, Shikoku & Kyushu">
 <h2>Different capital names</h2>
-<p>Tap a row to hide its answer. Tap again to check.</p>
-<ul class="pt-pairs" data-codes="32 37 38 47"></ul>
+<p>Tap a label or row to hide or show a capital.</p>
+<ul class="pt-pairs" data-area="west" data-codes="32 37 38 47"></ul>
 <button type="button" class="pt-mask"></button>
 <p>The seven prefectures of Kyushu share their names with their capitals. For Okinawa, remember Naha.</p>
 <button type="button" class="pt-practice">Practice all 47 capitals ›</button>
@@ -4629,6 +4629,6 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=15"></script>
+<script src="../common/plain-title.js?v=16"></script>
 </body>
 </html>

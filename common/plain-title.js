@@ -63,6 +63,8 @@
     #plainTitle .pt-tips-guide .pt-reading{padding-top:2.5cqw}
     #plainTitle .pt-tips-guide article:has(.pt-pairs){font-size:.94em}
     #plainTitle .pt-tips-guide article:has(.pt-pairs) h2{margin:0;padding:0}
+    #plainTitle .pt-map-instruction{display:flex;align-items:center;gap:2cqw}
+    #plainTitle .pt-map-instruction .pt-mask{flex:none;margin:0;padding:1.8cqw 2cqw}
     #plainTitle .pt-pairs{list-style:none;padding:0;margin:2cqw 0}
     #plainTitle .pt-pairs button{display:grid;width:100%;grid-template-columns:1fr auto 1fr;text-align:left;gap:3cqw;padding:.75cqw 2cqw;border:0;border-bottom:1px solid #ffffff33;background:#ffffff09;color:inherit;cursor:pointer;font:inherit}
     #plainTitle .pt-pairs b{color:#ffdb83}
@@ -210,6 +212,61 @@
        <g transform="translate(180 ${height/2}) scale(${scale}) translate(${-cx} ${-cy})" stroke="white" stroke-width="${1.6/scale}" stroke-linejoin="round">${paths.join('')}</g>
        ${labels.join('')}</svg>`);
   }
+  function addCapitalMap(list) {
+    // Each frame projects both the quiz outline and its capital pin.
+    // [first, last, scale, left, top, source x, source y]
+    const layouts = {
+      east: {
+        height:280, frames:[[2,14,.42,194,10,850,0],[1,1,.205,12,10,51,31]],
+        inset:[6,5,140,133],
+        labels:[[93,116],[305,58],[305,121],[309,204],[296,164],[75,171],[302,249],[82,248]]
+      },
+      central: {
+        height:262, frames:[[15,30,.52,70,10,438,277]],
+        labels:[[75,58],[304,129],[291,203],[212,237],[61,137],[46,202]]
+      },
+      west: {
+        height:263, frames:[[31,46,.46,29,9,0,471],[47,47,.72,254,153,568,871]],
+        inset:[234,143,119,114],
+        labels:[[151,21],[298,80],[181,167],[305,237]]
+      }
+    };
+    const {height,frames,inset,labels} = layouts[list.dataset.area];
+    const codes = list.dataset.codes.split(' ');
+    const colors = ['#55c6aa','#ffcf63','#83baff','#ff9781','#c5a5f7','#91d575','#ffb664','#64cddd'];
+    const land = [], pins = [], lines = [], tags = [];
+    for (const [first,last,s,left,top,x0,y0] of frames) {
+      for (let id=first;id<=last;id++) {
+        const code = String(id).padStart(2,'0');
+        const i = codes.indexOf(code);
+        const {d} = window.__jpqMapPref(code);
+        land.push(`<path transform="translate(${left} ${top}) scale(${s}) translate(${-x0} ${-y0})" d="${d}"
+          fill="${colors[i] || '#cadbe0'}" stroke="white" stroke-linejoin="round" stroke-width="${1.2/s}"/>`);
+        if (i < 0) continue;
+        const [,name,[cx,cy]] = window.__jpqCapitalPair(code);
+        const x = left+(cx-x0)*s, y = top+(cy-y0)*s;
+        const [lx,ly] = labels[i];
+        const w = (english ? 8.6 : 17)*name.length+21;
+        lines.push(`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#214362" stroke-width="1.4"/>`);
+        pins.push(`<circle cx="${x}" cy="${y}" r="4.2" fill="#bd3426" stroke="white" stroke-width="1.6"/>`);
+        tags[i] = `<g transform="translate(${lx} ${ly})" style="cursor:pointer">
+          <rect x="${-w/2}" y="-14" width="${w}" height="28" rx="8" fill="white" stroke="#aec8db"/>
+          <rect x="${4-w/2}" y="-9" width="5" height="18" rx="2.5" fill="${colors[i]}"/>
+          <text x="3" y="5.5" font-size="${english?15:17}" font-weight="bold" text-anchor="middle" fill="#133456"></text></g>`;
+      }
+    }
+    const page = list.closest('article');
+    page.querySelector('h2').insertAdjacentHTML('afterend',
+      `<svg class="pt-region" viewBox="0 0 360 ${height}" role="img" aria-label="${page.dataset.topic}">
+       ${inset ? `<rect x="${inset[0]}" y="${inset[1]}" width="${inset[2]}" height="${inset[3]}" rx="10" fill="#f3fcff" stroke="#87b5cc" stroke-dasharray="4 3"/>` : ''}
+       ${land.join('')}${lines.join('')}${pins.join('')}${tags.join('')}</svg>`);
+    const rows = list.querySelectorAll('button');
+    page.querySelectorAll('.pt-region g').forEach((tag,i) => {
+      rows[i].style.borderLeft = '1.6cqw solid '+colors[i];
+      tag.querySelector('text').textContent = rows[i].querySelector('b').textContent;
+      tag.onclick = () => rows[i].click();
+    });
+  }
   function guideButton(id, title, html) {
     if (!html) return "";
     return `<details class="pt-about pt-${id}-guide">
@@ -297,7 +354,11 @@
         jump.onchange = () => showPage(jump.selectedIndex);
         reading.querySelectorAll(".pt-pairs").forEach(list => {
           const mask = list.nextElementSibling;
-          const rows = list.dataset.codes.split(" ").map(code => {
+          const hint = mask.nextElementSibling;
+          const instruction = list.previousElementSibling;
+          instruction.classList.add("pt-map-instruction");
+          instruction.append(mask);
+          const rows = list.dataset.codes.split(" ").map((code,i) => {
             const [name, capital] = window.__jpqCapitalPair(code);
             const item = document.createElement("li");
             const row = document.createElement("button");
@@ -305,7 +366,10 @@
             row.innerHTML = `<span>${name}</span><span>→</span><b></b>`;
             function reveal(visible) {
               row.setAttribute("aria-expanded", visible);
-              row.querySelector("b").textContent = visible ? capital : "？";
+              const answer = visible ? capital : "？";
+              row.querySelector("b").textContent = answer;
+              const label = list.closest('article').querySelectorAll('.pt-region text')[i];
+              if (label) label.textContent = answer;
             }
             reveal(true);
             row.onclick = () => { reveal(row.getAttribute("aria-expanded") !== "true"); updateMask(); };
@@ -314,6 +378,7 @@
             return reveal;
           });
           function updateMask() {
+            hint.hidden = !!list.querySelector('[aria-expanded="false"]');
             mask.textContent = list.querySelector('[aria-expanded="true"]')
               ? (english ? "Hide all answers" : "全部隠す") : (english ? "Show all answers" : "全部見る");
           }
@@ -338,6 +403,8 @@
         if (jump) jump.selectedIndex = index;
         pages.forEach((page, i) => { page.hidden = i !== current; });
         const page = pages[current];
+        const list = page.querySelector(".pt-pairs[data-area]");
+        if (list && !page.querySelector(".pt-region")) addCapitalMap(list);
         if (page.dataset.map && !page.querySelector(".pt-region")) addRegionMap(page);
         prev.disabled = current === 0;
         next.disabled = current === pages.length - 1;
