@@ -11,7 +11,7 @@
   const state = read('study');
   for (const key of ['places','capitals','missed','blank','blankCapitals','blankBest']) state[key] ||= {};
   const count = map => codes.filter(c=>map[c]).length;
-  let root, dlg, bars;
+  let root, dlg;
   function save() {
     try { localStorage.setItem(prefix+'study_v1',JSON.stringify(state)); } catch {}
   }
@@ -21,7 +21,6 @@
     const key = (capital?'C':'P')+code;
     if (!ok || state.missed[key]) state.missed[key]=ok?2:1;
     save();
-    refresh();
   }
   // Import only records that distinguish a prefecture answer from a capital answer.
   function importRecords() {
@@ -39,16 +38,6 @@
     state.imported=true;
     save();
   }
-  function refresh() {
-    if (!bars) return;
-    const misses=Object.values(state.missed);
-    bars.innerHTML=[
-      [t('都道府県','Places'),count(state.places),47],
-      [t('県庁所在地','Capitals'),count(state.capitals),47],
-      [t('苦手克服','Reviewed'),misses.filter(v=>v===2).length,misses.length]
-    ].map(([name,n,total])=>`<span>${name}<b>${n}/${total}</b></span><i><i style="width:${100*n/(total||1)}%"></i></i>`).join('')+
-      '<strong>'+ t('学習記録','Progress')+' ›</strong>';
-  }
   function mount(el) {
     root=el;
     importRecords();
@@ -62,12 +51,8 @@
     #plainTitle .pt-reading:has(ruby){line-height:1.95}
     #plainTitle .pt-reading:has(ruby) h2{line-height:1.8}
     #plainTitle .pt-reading:has(ruby) strong{white-space:normal}
-    #plainTitle .study-tools{position:absolute;right:5%;top:35%;transform:translateY(-50%);width:38%;display:grid;gap:1.2cqw}
-    #plainTitle .study-tools button{font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
-    #plainTitle .study-tools span{display:flex;justify-content:space-between}
-    #plainTitle .study-tools i{display:block;height:1cqw;background:#dfebe9;border-radius:1cqw;margin:.55cqw 0 1cqw}
-    #plainTitle .study-tools i i{background:#058678;margin:0}
-    #plainTitle .study-tools strong{color:#12686e}
+    #plainTitle .study-tools{position:absolute;right:5%;top:35%;transform:translateY(-50%);width:38%}
+    #plainTitle .study-tools button{width:100%;font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
     #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:9cqw}
     #plainTitle .study-kana{position:absolute;top:2.4%;left:41%;z-index:2;padding:1.3cqw 2cqw;background:#fffef7;color:#18436b;border:1px solid #629291;font:bold 3.3cqw system-ui;border-radius:5cqw;cursor:pointer}
     #plainTitle .study-kana[aria-pressed=true]{background:#12686e;color:white}
@@ -167,14 +152,11 @@
     `;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
-    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button type="button"></button><button class="study-blank" type="button">${t('白地図で腕試し','Blank map')} ›</button></div>`);
-    bars=stage.querySelector('.study-tools button');
-    bars.onclick=progress;
+    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button class="study-blank" type="button">${t('白地図で腕試し','Blank map')} ›</button></div>`);
     stage.querySelector('.study-blank').onclick=()=>blank();
     dlg=document.createElement('dialog');
     dlg.className='study-dialog';
     document.body.append(dlg);
-    refresh();
     if (!en) setupKana(stage);
   }
   function open(title,html,blankScreen=false) {
@@ -184,17 +166,6 @@
     dlg.setAttribute('aria-label',title);
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop=0;
-  }
-  function progress() {
-    const left=codes.filter(c=>!state.places[c]);
-    const remaining=Object.keys(state.missed).filter(k=>state.missed[k]===1);
-    open(t('学習記録','Progress'),`
-      <p>${t('一度でも正解した都道府県と県庁所在地を別々に数えます。間違えた問題は、次に正解すると苦手克服です。','Places and capitals count separately. Answer a missed question correctly to mark it reviewed.')}</p>
-      <p>${t('都道府県','Places')}　${47-left.length}/47<br>${t('県庁所在地','Capitals')}　${count(state.capitals)}/47</p>
-      ${left.length ? `<p>${t('残りの都道府県　','Places remaining: ')}${left.length}</p><small>${left.map(c=>pref(c).name).join(' · ')}</small>` : ''}
-      <p>${t('もう一度挑戦','Try again')}　${remaining.length}</p>
-      <small>${remaining.map(k=>pref(k.slice(1)).name+(k[0]==='C'?t('（県庁）',' (capital)'):'')).join(' · ')}</small>`);
-    annotate(dlg);
   }
   function clockText(ms) {
     const tenths=Math.floor(ms/100);
