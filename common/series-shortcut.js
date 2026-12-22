@@ -21,7 +21,7 @@
     card.querySelector('img').src = '../'+path+'/icon-192.png';
     return card;
   });
-  const label = en?'Journey Together':'きみと旅するシリーズ';
+  const label = en?'Journey Together':'旅する★シリーズ';
   const style = document.createElement('style');
   style.textContent = `
     [data-study-toggle] [class*="caret"]{transform:rotate(-90deg)!important}
