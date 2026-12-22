@@ -109,6 +109,28 @@
     #plainTitle .pt-grid{position:absolute;inset:0;background-image:linear-gradient(#33828416 1px,transparent 1px),linear-gradient(90deg,#33828416 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(transparent,#000 25%,#000 52%,transparent 86%)}
     #plainTitle .pt-atlas,#plainTitle .pt-land{position:absolute;left:0;width:100%;pointer-events:none}
     #plainTitle .pt-atlas{top:35%;transform:translateY(-50%)}
+    #plainTitle .pt-trial{display:flex;align-items:center;gap:1.5cqw;background:#b73531;color:#fffbea;
+      box-shadow:inset 0 0 0 1px #ad3529,inset 0 0 0 2px #ffda8a,0 .5cqw 0 #81322724}
+    #plainTitle .pt-trial i{color:#ffe597;font-style:normal}
+    #plainTitle .pt-spark path{fill:#eca51e;stroke:#fffbde;stroke-width:1;transform-origin:0 0}
+    #plainTitle .pt-needle{transform-origin:0 0}
+    @media (prefers-reduced-motion:no-preference){
+      #plainTitle .pt-spark path{animation:atlasTwinkle 5.6s ease-in-out infinite;animation-delay:var(--delay)}
+      #plainTitle .pt-needle{animation:northSettle 8s ease-in-out infinite}
+      #plainTitle .pt-trial i{animation:atlasTwinkle 6s ease-in-out -2.6s infinite}
+    }
+    @keyframes atlasTwinkle{
+      0%,30%,100%{opacity:.52;transform:scale(.68)}
+      10%{opacity:1;transform:scale(1.24)}
+      15%{opacity:.65;transform:scale(.85)}
+      22%{opacity:1;transform:scale(1.08)}
+    }
+    @keyframes northSettle{
+      0%,22%,100%{transform:rotate(0deg)}
+      4%{transform:rotate(25deg)} 8%{transform:rotate(-17deg)}
+      12%{transform:rotate(10deg)} 15%{transform:rotate(-6deg)}
+      18%{transform:rotate(3deg)} 20%{transform:rotate(-1deg)}
+    }
     #plainTitle .pt-land{bottom:0}
     #plainTitle .pt-index{position:absolute;top:3.3%;left:6%;display:flex;align-items:center;gap:2cqw;color:#27526c;font:bold 2.6cqw system-ui;letter-spacing:.28cqw}
     #plainTitle .pt-index i{width:4cqw;height:2.9cqw;background:radial-gradient(circle,#ed5344 26%,white 30%);border:1px solid #b6cdce}
@@ -151,20 +173,22 @@
   var bg = `
     <div class="pt-grid" aria-hidden="true"></div>
     <svg class="pt-atlas" viewBox="0 0 390 260" aria-hidden="true">
-      <g transform="translate(49 59)" stroke="#245273" fill="none">
+      <g transform="translate(28 47) scale(.74)" stroke="#245273" fill="none">
         <circle r="26"/><circle r="22" stroke-dasharray="1 3"/>
         <path d="M-34 0H34M0 -32V32" opacity=".5"/>
-        <path fill="#f3684d" stroke="none" d="M0 -32L7 0 0 6 -7 0Z"/>
+        <g class="pt-needle"><path fill="#f3684d" stroke="none" d="M0 -32L7 0 0 6 -7 0Z"/>
         <path fill="#193c60" stroke="none" d="M0 32L7 0 0 -6 -7 0Z"/>
-        <circle r="3" fill="#fffaf0"/>
+        <circle r="3" fill="#fffaf0"/></g>
         <text y="-36" fill="#193c60" stroke="none" text-anchor="middle" font-size="11" font-weight="800">N</text>
       </g>
-      <g fill="none" stroke="#448c9b" stroke-width="1.6" stroke-linecap="round">
+      <g opacity=".22" fill="none" stroke="#448c9b" stroke-width="1.6" stroke-linecap="round">
         <path stroke-dasharray="3 5" d="M398 216Q310 238 292 194C280 164 328 185 299 199Q262 218 251 192"/>
         <path d="M43 137q6 -5 12 0t12 0t12 0M53 143q6 -5 12 0t12 0M311 134q6 -5 12 0t12 0t12 0M323 140q6 -5 12 0t12 0"/>
       </g>
-      <path d="M239 176l32 10-13 5-6 13z" fill="#ed6548"/><path d="M239 176l19 15-6 13z" fill="#b94136"/>
-      <g fill="#e9aa29"><path id="pt-star" d="M0 -9Q1 0 8 0Q1 1 0 9Q-1 1 -8 0Q-1 0 0 -9" transform="translate(153 46)"/><use href="#pt-star" x="184" y="12"/><use href="#pt-star" x="-120" y="148"/></g>
+      ${[[109,29,0],[170,59,-3.5],[22,123,-1.5],[173,222,-4.6],[330,240,-2.6]].map(([x,y,delay])=>
+        `<g class="pt-spark" transform="translate(${x} ${y})" style="--delay:${delay}s">
+          <path d="M0 -11Q1 0 9 0Q1 1 0 11Q-1 1 -9 0Q-1 0 0 -11Z"/>
+        </g>`).join('')}
     </svg>
     <svg class="pt-land" viewBox="0 0 390 190" aria-hidden="true">
       <circle cx="353" cy="90" r="35" fill="#ffb642"/>
@@ -355,7 +379,8 @@
   var el = document.createElement("div"); el.id = "plainTitle"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", C.title);
   el.innerHTML = '<div class="pt-stage">' + bg +
     '<svg class="pt-map" aria-hidden="true"></svg>' +
-    (full ? '<span class="pt-badge">' + C.fullBadge + '</span>' : '') +
+    (full ? '<span class="pt-badge">' + C.fullBadge + '</span>' :
+      '<span class="pt-badge pt-trial"><i aria-hidden="true">★</i>' + (english ? 'Trial' : '体験版') + '</span>') +
     '<a class="pt-lang" href="' + C.langUrl + '" hreflang="' + C.langCode + '" lang="' + C.langCode + '">🌐 ' + C.langLabel + '</a>' +
     '<div class="pt-t1">' + C.title + '</div><div class="pt-t2">' + C.sub + '</div>' +
     '<div class="pt-menu">' +

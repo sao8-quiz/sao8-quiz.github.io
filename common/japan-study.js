@@ -59,8 +59,6 @@
     const style=document.createElement('style');
     style.textContent=`
     #plainTitle .pt-map{left:31%;width:min(50cqw,27dvh)}
-    #plainTitle .pt-atlas{opacity:.16}
-    #plainTitle:has(.study-kana) .pt-index{letter-spacing:.04cqw;font-size:2.05cqw;gap:1cqw}
     #plainTitle .pt-map-instruction>span{flex:1}
     #plainTitle .pt-manual summary:has(ruby){display:block}
     #plainTitle .pt-manual summary:has(ruby)::after{float:right}
