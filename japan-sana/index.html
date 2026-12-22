@@ -4289,9 +4289,9 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     if (window.quizCorrect?.play(ctx, playTone)) return;
     var now = ctx.currentTime;
     // ド(C5)→ミ(E5)→ソ(G5) の3音アルペジオ
-    playTone(523.25, now, 0.14, "sine");
-    playTone(659.25, now + 0.09, 0.14, "sine");
-    playTone(783.99, now + 0.18, 0.22, "sine");
+    playTone(523.25, now, 0.14, "sine", 0.075);
+    playTone(659.25, now + 0.09, 0.14, "sine", 0.075);
+    playTone(783.99, now + 0.18, 0.22, "sine", 0.075);
   }
   function playWrongSound() {
     if (soundOn) window.playQuizMiss?.(getCtx());
