@@ -15,7 +15,7 @@
   var css = "#plainTitle{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;background:#0b1236;font-family:system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;overflow:hidden}" +
     "#plainTitle .pt-stage{position:relative;width:min(100vw,56dvh);height:100%;max-height:100dvh;container-type:inline-size;overflow:hidden;background:linear-gradient(#0f1a4a,#24246a 50%,#8f3f6e 82%,#f08a5d)}" +
     "#plainTitle svg.pt-bg{position:absolute;inset:0;width:100%;height:100%}" +
-    "#plainTitle .pt-map{position:absolute;left:30%;top:22%;width:66%;height:auto;opacity:.92;pointer-events:none}" +
+    "#plainTitle .pt-map{position:absolute;left:17%;top:22%;width:66%;height:auto;opacity:.92;pointer-events:none}" +
     "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#7fd0a8!important;stroke:#0f1a4a!important;stroke-width:.8!important;opacity:1!important}" +
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
     "#plainTitle .pt-t1{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:11.5cqw;letter-spacing:.03em;text-shadow:0 .6cqw 0 #0007;line-height:1.1}" +
@@ -34,7 +34,7 @@
 
   var bg = '<svg class="pt-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
     '<g fill="#fff"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="34" r="1.2"/><circle cx="300" cy="150" r="1.5"/><circle cx="358" cy="230" r="1.2"/><circle cx="60" cy="250" r="1.3"/><circle cx="210" cy="24" r="1"/><circle cx="24" cy="160" r="1"/><circle cx="250" cy="200" r="1"/></g>' +
-    '<path d="M44 196a22 22 0 1 0 19 34a17 17 0 1 1-19-34z" fill="#ffe9a8"/>' +
+    '<path d="M356 214a20 20 0 1 0 17 31a15 15 0 1 1-17-31z" fill="#ffe9a8"/>' +
     '<g fill="#ff9bb3"><circle cx="350" cy="330" r="5"/><circle cx="368" cy="350" r="5"/><circle cx="384" cy="366" r="5"/></g>' +
     '<path d="M40 844L140 690L240 844Z" fill="#3b3b7a"/><path d="M116 727L140 690L164 727L152 720L140 732L128 720Z" fill="#fff"/>' +
     '<g fill="#191a40"><rect x="292" y="740" width="66" height="104"/><rect x="284" y="730" width="82" height="12"/><rect x="298" y="700" width="54" height="30"/><rect x="290" y="692" width="70" height="10"/><rect x="304" y="664" width="42" height="28"/><rect x="298" y="656" width="54" height="10"/><rect x="322" y="626" width="6" height="30"/></g>' +
