@@ -101,13 +101,25 @@
     .blank-controls .race-info{text-align:right;line-height:1.2;white-space:nowrap}
     .blank-controls .race-clock{font-weight:800;color:#116d71}
     .blank-controls .blank-pick select:disabled{opacity:1;color:#133554;-webkit-text-fill-color:#133554;appearance:none}
-    .blank-screen .blank-controls [role=status]{font-size:.9em;line-height:1.4;min-height:1.4em}
-    .blank-controls [role=status]:not([data-miss]){color:#135d60}
+    .blank-main .blank-controls,.blank-controls .answer-history{min-width:0}
+    .answer-history header{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.4;margin:3px 0}
+    .answer-history strong{font-size:.94em;white-space:nowrap}
+    .blank-screen .answer-history [role=status]{font-size:.8em;min-height:0;text-align:right;color:#12686e}
+    .blank-screen .answer-history [data-miss]{color:#a33d21}
+    .answer-window{overflow:hidden;background:#edf7f6;border:1px solid #9ec8c5;border-radius:11px}
+    .answer-mask{overflow:hidden;mask-image:linear-gradient(to right,black 72%,transparent);-webkit-mask-image:linear-gradient(to right,black 72%,transparent)}
+    .answer-track{display:flex;align-items:center;gap:8px;padding:0 8px;height:clamp(48px,7dvh,80px);white-space:nowrap}
+    .answer-track span{flex:none;padding:.45em .7em;border-radius:8px;font-size:1.08em;font-weight:700;line-height:1.15;background:white;color:#15465c;border:1px solid #c8e2de}
+    .answer-track span:first-child{background:#116d71;color:white;border-color:#116d71}
+    .answer-track small{font-size:.74em;font-weight:500;margin-top:2px}
+    @media(max-height:490px) and (min-width:480px){
+      .answer-track{height:38px}
+      .answer-track span{font-size:1em;padding:.18em .5em}
+      .answer-history header{margin:1px 0}
+    }
     .blank-pick b{margin-left:auto}
     .blank-pick select{flex:1;text-align:left;padding-inline:12px}
     .blank-pick .zoom{min-width:44px}
-    .blank-main [role=status]{margin:4px 0;min-height:0}
-    .blank-main summary{cursor:pointer}
     .blank-screen .blank-reset{display:none}
     @media (max-width:767px) and (orientation:portrait) {
       .blank-screen footer:has(.blank-reset){display:grid;gap:10px;pointer-events:none}
@@ -118,8 +130,6 @@
     .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
     .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
     .blank-screen .orders button{padding-block:5px}
-    .blank-screen details[open]{position:absolute;inset:0;z-index:1;background:#fffdf6;overflow:auto}
-    .blank-screen details[open] summary{position:sticky;top:0;background:#e4f4f8;padding:10px;margin-bottom:8px}
     @media(max-height:740px){
       .study-dialog.blank-screen[open]{font-size:14px;line-height:1.3;gap:4px}
       .blank-screen .blank-pick{margin:2px 0}
@@ -192,7 +202,6 @@
     const modeKey=capital?'capitalBlankMode':'blankMode';
     const filled=state[mapKey];
     const prompt=c=>capital?pref(c).capital:pref(c).name;
-    const pair=c=>capital?prompt(c)+' → '+pref(c).name:prompt(c);
     const modes = {
       north:t('北から','North first'), south:t('南から','South first'),
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
@@ -211,9 +220,11 @@
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small></div>
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
-      <p role="status"></p>
-      <details><summary>${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
-      <div><small>${t('出題順を選んでやり直す','Start over in this order')}</small>
+      <section class="answer-history">
+        <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
+        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
+      </section>
+      <div>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
         `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
       </div></div>
@@ -284,8 +295,32 @@
       svg.append(dot);
     }
     if (capital) codes.filter(c=>filled[c]).forEach(markCapital);
+    const track=dlg.querySelector('.answer-track');
+    let slide;
+    function addAnswer(code,animate=false) {
+      const chip=document.createElement('span');
+      chip.textContent=prompt(code);
+      if (capital) {
+        const place=document.createElement('small');
+        place.textContent=pref(code).name;
+        chip.append(place);
+      }
+      const previous=track.firstElementChild;
+      const move=animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const left=move && previous ? previous.getBoundingClientRect().left : 0;
+      slide?.cancel();
+      track.prepend(chip);
+      if (move) {
+        // Start at the current visual position even when answers arrive mid-slide.
+        const offset=previous ? left-previous.getBoundingClientRect().left : -chip.offsetWidth;
+        slide=track.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX(0)'}],
+          {duration:420,easing:'cubic-bezier(.2,.75,.3,1)'});
+      }
+    }
+    // Older saves use true instead of the answer number. Use question order for those.
+    const rank=c=>filled[c]===true?0:filled[c];
+    (state[orderKey] || codes).filter(c=>filled[c]).sort((a,b)=>rank(a)-rank(b)).forEach(c=>addAnswer(c));
     function update() {
-      dlg.querySelector('.filled').textContent=codes.filter(c=>filled[c]).map(pair).join(' · ') || '—';
       dlg.querySelector('b').textContent=count(filled)+'/47';
       if (!select.options.length) {
         select.hidden=true;
@@ -311,7 +346,7 @@
       const c=path.dataset.code, target=select.value;
       if (!c || !target) return;
       delete msg.dataset.miss;
-      if (filled[c]) {msg.textContent=pair(c);return;}
+      if (filled[c]) {msg.textContent=prompt(c);return;}
       if (timer.enabled && !timer.start) {
         timer.partial=count(filled)>0;
         timer.start=at;
@@ -320,16 +355,17 @@
       if (c!==target) {
         record(target,false,capital);
         msg.dataset.miss=true;
-        msg.textContent=t('もう一度、場所を探そう。','Try another spot.');
+        msg.textContent=t('もう一度！','Try another spot.');
         path.animate([{fill:'#fb9884'},{fill:'#fff'}],450);
         return;
       }
       if (timer.start && select.options.length===1) finish(at);
-      filled[c]=true;
+      filled[c]=count(filled)+1;
       if (capital) markCapital(c);
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
-      msg.textContent='✓ '+pair(c);
+      msg.textContent='';
+      addAnswer(c,true);
       const index=select.selectedIndex;
       select.remove(index);
       if(select.options.length) select.selectedIndex=index%select.options.length;
