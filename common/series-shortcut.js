@@ -1,75 +1,67 @@
-// Keep the first activation native so the series menu opens immediately.
+// Cycle through both catalogues inside the title's existing series panel.
 (() => {
   const toggle = document.querySelector('#sanaSeries > summary, #museSeriesToggle, #rockSeriesToggle, #deepSeriesToggle');
   if (!toggle) return;
-  toggle.style.touchAction = 'manipulation';
+  const menu = toggle.closest('details');
+  const panel = menu ? menu.querySelector('nav') : document.getElementById('deepSeriesPanel');
+  const template = panel.querySelector('a');
   const en = document.documentElement.lang === 'en';
   const lessons = [
-    { ja:['japan','日本全国47都道府県<br>地図クイズ','白地図・県庁所在地'], en:['japan-en','JAPAN 47 PREFECTURES<br>MAP QUIZ','Blank map and capitals'] }
+    {ja:['japan','日本全国47都道府県','地図クイズ'], en:['japan-en','JAPAN 47 PREFECTURES','MAP QUIZ']}
   ];
-  const shelf = document.createElement('dialog');
-  shelf.id = 'studySeries';
-  shelf.setAttribute('aria-labelledby','studySeriesHeading');
-  const color = document.getElementById('sanaTitle') ? '#702549' :
-    document.getElementById('rockTitle') ? '#50256a' :
-    document.getElementById('museTitle') ? '#163e82' : '#103956';
-  shelf.style.setProperty('--tone',color);
+  const cards = lessons.map(item => {
+    const [path,title,subtitle] = en ? item.en : item.ja;
+    const card = template.cloneNode(true);
+    card.removeAttribute('data-game');
+    card.href = '../'+path+'/';
+    card.setAttribute('aria-label',title+' '+subtitle);
+    card.querySelector('span').textContent = '';
+    card.querySelector('strong').textContent = title;
+    card.querySelector('small').textContent = subtitle;
+    card.querySelector('img').src = '../'+path+'/icon-192.png';
+    return card;
+  });
+  const label = panel.getAttribute('aria-label');
   const style = document.createElement('style');
   style.textContent = `
-    #studySeries{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(90vw,424px);height:fit-content;max-height:88dvh;overflow:auto;padding:18px;background:linear-gradient(var(--tone),#111731);border:1px solid #edc574;border-radius:16px;color:#ffda84;box-shadow:0 12px 48px #0007;font:700 16px/1.45 system-ui,sans-serif}
-    #studySeries::backdrop{background:#09092396}
-    #studySeries header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-    #studySeries h2{margin:0;color:inherit;font-size:21px}
-    #studySeries button{background:#ffffff0d;border:1px solid #eec47a;color:#fff6d8;border-radius:9px;width:40px;height:40px;font:inherit;cursor:pointer}
-    #studySeries a{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:10px;background:linear-gradient(#ffffff21,#ffffff04);border:1px solid #dfbd75;color:#fff7dc;text-align:left;text-decoration:none}
-    #studySeries a+a{margin-top:10px}
-    #studySeries a:hover,#studySeries a:focus-visible{background-color:#ffffff20}
-    #studySeries img{width:clamp(40px,13vw,60px);border-radius:10px}
-    #studySeries a span{font-size:clamp(12px,3.9vw,17px)}
-    #studySeries small{display:block;font-size:12px;color:#ffda84;margin-top:3px}
-    #studySeries a::after{content:"›";margin-left:auto;font-size:25px;color:#ffda84}
+    [data-study-toggle] [class*="caret"]{transform:rotate(-90deg)!important}
+    nav[data-study] a{display:flex!important;align-items:center;justify-content:space-between;gap:1cqw!important;padding-inline:1.4cqw!important}
+    nav[data-study] a>span:first-child{display:none!important}
+    nav[data-study] a>span:nth-child(2){flex:1;min-width:0}
+    nav[data-study] .study-heading{display:grid;place-items:center;color:#ffdf8a;font:800 3.6cqw system-ui}
+    nav[data-study] a strong{font-size:${en?'2.45':'2.9'}cqw!important;white-space:nowrap}
+    nav[data-study] a small{font-size:2.8cqw!important}
+    nav[data-study] .study-hint{display:grid;place-items:center;color:#fff6df;font:600 2.6cqw system-ui}
   `;
   document.head.append(style);
-  shelf.innerHTML = `<header><h2 id="studySeriesHeading">${en?'Study series':'学習版シリーズ'}</h2>
-    <button type="button" aria-label="${en?'Close':'閉じる'}">×</button></header>`+
-    lessons.map(item=>{
-      const [path,name,subtitle]=en?item.en:item.ja;
-      return `<a href="../${path}/"><img src="../${path}/icon-192.png" loading="lazy" alt=""><span>${name}<small>${subtitle}</small></span></a>`;
-    }).join('');
-  document.body.append(shelf);
-  shelf.querySelector('button').onclick=()=>shelf.close();
-  shelf.addEventListener('click',event=>{
-    if(event.target.closest('a')) shelf.close();
-    else if(event.target===shelf) {
-      const rect=shelf.getBoundingClientRect();
-      if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) shelf.close();
-    }
-  });
-  let first = -Infinity;
-  const clear = () => { first = -Infinity; };
-  document.addEventListener('pointerdown', event => {
-    if (!toggle.contains(event.target) || event.button !== 0 || !event.isPrimary) clear();
-  }, true);
-  document.addEventListener('pointercancel', clear, true);
-  document.addEventListener('keydown', clear, true);
-  document.addEventListener('visibilitychange', clear);
-  window.addEventListener('pagehide', clear);
-  document.addEventListener('click', event => {
-    if (!toggle.contains(event.target) || event.detail === 0 || event.button !== 0) {
-      clear();
-      return;
-    }
-    const now = performance.now();
-    if (now - first > 500) {
-      first = now;
-      return;
-    }
-    clear();
+  const heading = document.createElement('div');
+  heading.className='study-heading';
+  heading.textContent=en?'Study series':'学習版シリーズ';
+  const hint = document.createElement('div');
+  hint.className='study-hint';
+  hint.textContent=en?'Select a quiz to open it':'札を選んで教材を開く';
+  const open = () => menu ? menu.open : !panel.hidden;
+  let originals;
+  function restore() {
+    if (!originals || open()) return;
+    panel.replaceChildren(...originals);
+    originals = null;
+    delete panel.dataset.study;
+    delete toggle.dataset.studyToggle;
+    panel.setAttribute('aria-label',label);
+  }
+  new MutationObserver(restore).observe(menu || panel,{attributes:true,attributeFilter:[menu?'open':'hidden']});
+  toggle.style.touchAction='manipulation';
+  document.addEventListener('click',event=>{
+    if (!toggle.contains(event.target) || !open() || originals) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const menu = toggle.closest('details');
-    if (menu) menu.open = false;
-    else if (toggle.getAttribute('aria-expanded') === 'true') toggle.click();
-    shelf.showModal();
-  }, true);
+    originals = [...panel.childNodes];
+    panel.dataset.study='';
+    toggle.dataset.studyToggle='';
+    panel.setAttribute('aria-label',heading.textContent);
+    panel.replaceChildren(heading,...cards,hint);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      panel.animate([{opacity:0,transform:'translateX(-6px)'},{opacity:1,transform:'translateX(0)'}],180);
+  },true);
 })();
