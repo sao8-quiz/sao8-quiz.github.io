@@ -17,6 +17,7 @@
     "#plainTitle svg.pt-bg{position:absolute;inset:0;width:100%;height:100%}" +
     "#plainTitle .pt-map{position:absolute;left:17%;top:22%;width:66%;height:auto;opacity:.92;pointer-events:none}" +
     "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#7fd0a8!important;stroke:#0f1a4a!important;stroke-width:.8!important;opacity:1!important}" +
+    "#plainTitle .pt-map .pt-hl{fill:#e0453a!important}" +
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
     "#plainTitle .pt-t1{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:11.5cqw;letter-spacing:.03em;text-shadow:0 .6cqw 0 #0007;line-height:1.1}" +
     "#plainTitle .pt-t2{position:absolute;top:19.5%;left:0;right:0;text-align:center;color:#ffd36e;font-weight:800;font-size:4.4cqw}" +
@@ -56,7 +57,9 @@
     if (!src || !svg || !dst || !src.querySelector("path")) return false;
     dst.setAttribute("viewBox", C.mapViewBox || svg.getAttribute("viewBox") || "0 0 1000 1000");
     var g = src.cloneNode(true); g.removeAttribute("id"); g.removeAttribute("transform");
+    var hl = C.highlight ? g.querySelector("#" + C.highlight) : null;
     g.querySelectorAll("*").forEach(function (n) { n.removeAttribute("id"); n.removeAttribute("class"); n.removeAttribute("style"); n.removeAttribute("filter"); });
+    if (hl) { hl.setAttribute("class", "pt-hl"); if (hl.tagName.toLowerCase() === "g") hl.querySelectorAll("*").forEach(function (n) { n.setAttribute("class", "pt-hl"); }); }
     dst.appendChild(g); return true;
   }
   function mount() {
