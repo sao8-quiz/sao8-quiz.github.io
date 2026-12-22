@@ -250,8 +250,8 @@
   const areaOf=c=>1+[7,14,23,30,35,39,47].findIndex(end=>+c<=end);
   const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const blankMelody = window.quizCorrect?.create('_blank');
-  function playBlankCorrect() {
-    if (state.blankSound) window.__jpqPlayMelody(blankMelody);
+  function playBlankCorrect(streak) {
+    if (state.blankSound) window.__jpqPlayMelody(blankMelody, streak);
   }
   let audio;
   function chime(notes) {
@@ -628,6 +628,7 @@
         tick();
       }
       if (c!==target) {
+        round.streak=0;
         round.wrong[target]=(round.wrong[target]||0)+1;
         update();
         chime(missNotes);
@@ -646,9 +647,9 @@
       }
       refreshLabels();
       if(motion()) path.animate([{fill:'#fff4ae'},{fill:'#ffe692'},{fill:'#51bba0'}],480);
-      if (select.options.length===1) chime([523,659,784,1047]);
-      else playBlankCorrect();
-      blankMelody?.ripple?.(path,event);
+      round.streak=(round.streak || 0)+1;
+      playBlankCorrect(round.streak);
+      blankMelody?.ripple?.(svg,window.__jpqCapitalPair(c)[2]);
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
       msg.textContent='';

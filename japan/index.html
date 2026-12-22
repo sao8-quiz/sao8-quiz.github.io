@@ -586,7 +586,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .blank-screen .blank-controls .orders {margin-top:3px}
 }
 </style>
-<script src="../common/quiz-correct.js?v=3"></script>
+<script src="../common/quiz-correct.js?v=4"></script>
 </head>
 <body>
 <div class="wrap">
@@ -3488,14 +3488,14 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
       osc.stop(startTime + duration + 0.02);
     } catch (e) {}
   }
-  function playCorrectSound() {
-    if (soundOn) playMelody(window.quizCorrect);
+  function playCorrectSound(streak) {
+    if (soundOn) playMelody(window.quizCorrect, streak);
   }
   window.__jpqPlayMelody = playMelody;
-  function playMelody(preset) {
+  function playMelody(preset, streak) {
     var ctx = getCtx();
     if (!ctx) return;
-    if (preset?.play(ctx, playTone)) return;
+    if (preset?.play(ctx, playTone, streak)) return;
     if (!preset && ctx.state === "suspended") ctx.resume();
     var now = ctx.currentTime;
     // ド(C5)→ミ(E5)→ソ(G5) の3音アルペジオ
@@ -4177,8 +4177,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
 
     if (isCorrect) {
-      window.quizCorrect?.ripple?.(btnEl || el);
-      playCorrectSound();
+      window.quizCorrect?.ripple?.(els.zoomLayer, CAPITAL_XY[currentCode]);
+      playCorrectSound(game.streak + 1);
       game.correct++;
       game.streak++;
       if (markAsDone) { game.answered[currentCode] = true; learned[currentCode] = true; saveLearned(); }
@@ -5234,7 +5234,7 @@ b.addEventListener('click',function(){
 </dl></details>
 <details><summary>画面上部と地図のボタン</summary>
 <dl>
-<div><dt><span aria-hidden="true">🔊</span>効果音</dt><dd>スピーカーを押すと、①ド・ミ・ソ → ②やわらかい2音 → ③きらめく4音 → ④ドレミファソラシド → 消音の順に切り替わります。選んだ正解音がその場で鳴り、次回も設定が残ります。不正解音は1種類です。スピーカーを押すと正解時の波紋の濃さも調整できます。0%でオフになります。</dd></div>
+<div><dt><span aria-hidden="true">🔊</span>効果音</dt><dd>スピーカーを押すと、①連続正解で音階アップ（1問につき1音） → ②やわらかい2音 → ③きらめく4音 → ④ド・ミ・ソ → 消音の順に切り替わります。選んだ正解音がその場で鳴り、次回も設定が残ります。不正解音は1種類です。スピーカーを押すと正解時の波紋の濃さも調整できます。「なし・薄め・標準・濃い」から選べます。波紋は県庁所在地から広がります。</dd></div>
 <div><dt><span aria-hidden="true">🌓</span>表示テーマ</dt><dd>自動・昼・夜の順に切り替えます。自動では端末の設定に合わせます。</dd></div>
 <div><dt><span aria-hidden="true">📊</span>習得マップ</dt><dd>都道府県ごとの得意・苦手を色で確認できます（購入版）。</dd></div>
 <div><dt><span aria-hidden="true">📖</span>豆知識図鑑</dt><dd>正解した都道府県の豆知識を読み返せます。体験版では見つけた豆知識のうち3件まで読めます。</dd></div>
@@ -5441,7 +5441,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=27"></script>
+<script src="../common/japan-study.js?v=28"></script>
 <script src="../common/plain-title.js?v=24"></script>
 </body>
 </html>
