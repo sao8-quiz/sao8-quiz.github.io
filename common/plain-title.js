@@ -90,9 +90,16 @@
     #plainTitle .pt-manual .pt-pages{margin:0 -5cqw;flex:none;margin-top:auto}
     #plainTitle .pt-menu .pt-inst{font-size:min(3.65cqw,18px);padding-inline:0;white-space:nowrap}
     #plainTitle .pt-series{position:relative}
-    #plainTitle .pt-series summary{list-style:none;height:100%}
+    #plainTitle .pt-series summary{list-style:none;height:100%;touch-action:manipulation;user-select:none}
     #plainTitle .pt-series summary::-webkit-details-marker{display:none}
-    #plainTitle .pt-series[open] summary span span{transform:rotate(-90deg)}
+    #plainTitle .pt-series[open] summary span span{transform:rotate(90deg)}
+    #plainTitle .pt-series[open].pt-journey summary span span{transform:rotate(-90deg)}
+    #plainTitle .pt-series.pt-journey .pt-study-list,#plainTitle .pt-series:not(.pt-journey) .pt-journey-list{display:none}
+    #plainTitle .pt-series nav strong{display:block;text-align:center;color:#ffda82;font-size:min(4cqw,20px)}
+    #plainTitle .pt-series .pt-journey-list a{gap:2cqw;padding:1.5cqw 1cqw;font-size:min(3.5cqw,18px)}
+    #plainTitle .pt-journey-list img{width:min(10cqw,48px);border-radius:50%}
+    #plainTitle .pt-journey-list b{flex:1}
+    #plainTitle .pt-journey-list small{display:block;color:#c5e3ff;font-size:.88em}
     #plainTitle .pt-series nav{position:absolute;bottom:calc(100% + 2cqw);right:0;z-index:2;width:min(66cqw,340px);padding:2cqw;border:1px solid #d9b25f;border-radius:3cqw;background:#0d1b46;box-shadow:0 2cqw 5cqw #0006;max-height:45dvh;overflow:auto}
     #plainTitle .pt-series.pt-wide nav{left:50%;transform:translateX(-50%)}
     #plainTitle .pt-series a{display:flex;justify-content:space-between;align-items:center;padding:3cqw 2cqw;color:#fff3dc;text-decoration:none;font-weight:bold;font-size:min(3.9cqw,19px)}
@@ -376,10 +383,24 @@
     const items = english
       ? [["usa-en","50 U.S. States"], ["europe-en","Europe"], ["asia","Asia (Japanese)"]]
       : [["usa","全米50州地図クイズ"], ["europe","ヨーロッパ地図クイズ"], ["asia","アジア地図クイズ"]];
+    const study = english ? "Study series" : "学習版シリーズ";
+    const journey = english ? "World Tour Series" : "旅する★世界シリーズ";
+    const guides = [
+      ["usa-muse", "ミューちゃん", "全米50州", "Mu", "50 U.S. States"],
+      ["japan-sana", "サナちゃん", "日本全国47都道府県", "Sana", "Japan · 47 Prefectures"],
+      ["europe-rock", "ロックちゃん", "ヨーロッパ", "Rock", "Europe"],
+      ["asia-deep", "ディープちゃん", "アジア", "Deep", "Asia"]
+    ];
     return `<details class="pt-series${full ? ' pt-wide' : ''}">
       <summary class="pt-b"><span>${title}${A}</span></summary>
-      <nav aria-label="${title}">${items.map(([path,label]) =>
+      <nav class="pt-study-list" aria-label="${study}"><strong>${study}</strong>${items.map(([path,label]) =>
         `<a href="../${path}/" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`).join('')}</nav>
+      <nav class="pt-journey-list" aria-label="${journey}"><strong>${journey}</strong>
+        ${guides.map(([path,name,area,enName,enArea]) =>
+          `<a href="../${path}/${english ? 'en.html' : ''}" target="_blank" rel="noopener noreferrer">
+            <img alt="" src="../${path}/icon-192.png"><b>${english ? enName : name}<small>${english ? enArea : area}</small></b><span aria-hidden="true">↗</span>
+          </a>`).join('')}
+      </nav>
     </details>`;
   }
   function guideButton(id, title, html) {
@@ -603,6 +624,15 @@
       hide();
     });
     const series = el.querySelector(".pt-series");
+    // The first and third presses use native details open/close.
+    series.querySelector("summary").addEventListener("click", event => {
+      if (!series.open) {
+        series.classList.remove("pt-journey");
+      } else if (!series.classList.contains("pt-journey")) {
+        event.preventDefault();
+        series.classList.add("pt-journey");
+      }
+    });
     el.addEventListener("click", event => {
       if (!series.contains(event.target) || event.target.closest("a")) series.open = false;
     });
