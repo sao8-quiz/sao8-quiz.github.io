@@ -1,7 +1,7 @@
 {
   "id": "/japan/",
-  "name": "日本全国47都道府県地図クイズ",
-  "short_name": "日本全国47都道府県地図クイズ",
+  "name": "日本地図クイズ",
+  "short_name": "日本地図クイズ",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
