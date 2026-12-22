@@ -89,6 +89,10 @@
     .study-dialog .choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
     .study-dialog button:disabled{opacity:.5}
     .study-dialog svg,.study-dialog img{display:block;width:100%;background:#e4f4f8;border-radius:12px}
+    .study-dialog .orders{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+    .study-dialog .orders button{min-height:42px;font-size:.94em}
+    .study-dialog .orders [aria-pressed=true]{background:#12686e;color:white}
+    .study-dialog .orders [aria-pressed=true]::before{content:"✓ "}
     .study-dialog .atlas{overflow:auto;max-height:52dvh;border-radius:12px}
     .study-dialog .atlas svg{max-width:none;touch-action:manipulation}
     .study-dialog .atlas path{cursor:pointer}
@@ -153,14 +157,20 @@
     open(t('全国制覇！','All 47 complete!'),`<img alt="${t('全国制覇 認定証','Certificate')}" src="${url}"><a class="primary" download="Japan-47.png" href="${url}">${t('認定証を画像で保存','Save certificate (PNG)')}</a><small>${t('保存できない場合は画像を長押ししてください。','You can also press and hold the image.')}</small>`);
   }
   function blank() {
-    const todo=codes.filter(c=>!state.blank[c]);
+    const modes = {
+      north:t('北から','North first'), south:t('南から','South first'),
+      random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
+    };
+    const todo=(state.blankOrder || codes).filter(c=>!state.blank[c]);
     open(t('白地図で腕試し','Blank map'),`
       <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${state.blank[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <p><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
       <p role="status"></p><div class="finish"></div>
       <details><summary>${t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
-      <button class="reset">${t('白地図をやり直す','Clear this map')}</button>`);
+      <small style="margin-top:10px">${t('出題順を選んでやり直す','Start over in this order')}</small>
+      <div class="orders">${Object.entries(modes).map(([key,label])=>
+        `<button data-order="${key}" aria-pressed="${key===(state.blankMode || 'north')}">${label}</button>`).join('')}</div>`);
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
     for(const c of todo) select.add(new Option(pref(c).name,c));
     function update() {
@@ -183,11 +193,20 @@
       svg.style.width=large?'100%':'240%';
       e.currentTarget.textContent=large?'＋':'−';
     };
-    dlg.querySelector('.reset').onclick=()=>{
-      if (confirm(t('白地図だけを白紙に戻します。学習記録は残ります。','Clear the blank map? Your achievements will stay.'))) {
-        state.blank={};save();blank();
-      }
-    };
+    dlg.querySelectorAll('[data-order]').forEach(button=>{
+      button.onclick=()=>{
+        const mode=button.dataset.order;
+        if (count(state.blank) && !confirm(t(
+          '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録と認定証は残ります。',
+          'Restart the blank map ('+modes[mode]+')? Your records and certificate will stay.'
+        ))) return;
+        state.blank={};
+        state.blankMode=mode;
+        state.blankOrder=blankOrder(mode);
+        save();
+        blank();
+      };
+    });
     function guess(path) {
       const c=path.dataset.code, target=select.value;
       if (!c || !target) return;
@@ -217,6 +236,21 @@
       [a[i],a[j]]=[a[j],a[i]];
     }
     return a;
+  }
+  function blankOrder(mode) {
+    if (mode==='south') return codes.slice().reverse();
+    if (mode==='random') return shuffle(codes);
+    if (mode==='region') {
+      // Use the same eight regions as the study guide, including Kyushu and Okinawa together.
+      const groups=new Map();
+      for (const c of codes) {
+        const region=pref(c==='47'?'40':c).region;
+        if (!groups.has(region)) groups.set(region,[]);
+        groups.get(region).push(c);
+      }
+      return shuffle([...groups.values()]).flatMap(shuffle);
+    }
+    return codes.slice();
   }
   function practice(page) {
     const map=page.querySelector('.pt-region');
@@ -331,6 +365,7 @@
   }
   // Readings are bundled with the lessons so the switch also works offline.
   const readings = {
+    "完全":"かんぜん", "混":"ま", "出題順":"しゅつだいじゅん",
     "白地図": "はくちず", "達成度": "たっせいど", "印刷": "いんさつ", "別": "べつ", "練習問題": "れんしゅうもんだい", "拡大": "かくだい",
     "登録": "とうろく", "後": "あと", "確認後": "かくにんご", "達成日": "たっせいび", "一度": "いちど", "出た": "でた",
     "出て": "でて", "形": "かたち", "読み": "よみ", "白": "しろ", "助": "たす", "最初": "さいしょ",
