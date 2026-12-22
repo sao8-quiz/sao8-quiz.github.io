@@ -93,8 +93,36 @@
     .study-dialog .orders button{min-height:42px;font-size:.94em}
     .study-dialog .orders [aria-pressed=true]{background:#12686e;color:white}
     .study-dialog .orders [aria-pressed=true]::before{content:"✓ "}
-    .study-dialog .atlas{overflow:auto;max-height:52dvh;border-radius:12px}
-    .study-dialog .atlas svg{max-width:none;touch-action:manipulation}
+    .study-dialog.blank-screen[open]{
+      position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;
+      padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+      border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;
+      gap:8px;overflow:hidden;align-items:center
+    }
+    .blank-screen h2{grid-area:1/1;margin:0}
+    .blank-screen .exit{grid-area:1/2;min-height:38px}
+    .blank-main{grid-area:2/1/3/-1;align-self:stretch;min-width:0;overflow:auto;overscroll-behavior:contain}
+    .blank-main p{margin:0 0 6px}
+    .blank-controls{padding-top:10px}
+    .blank-main .atlas{overflow:auto;border-radius:12px;background:#e4f4f8;max-height:72dvh}
+    .blank-main .atlas svg{margin:auto;max-width:none;touch-action:manipulation}
+    .blank-main .blank-pick{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+    .blank-pick b{margin-left:auto}
+    .blank-pick select{flex:1;text-align:left;padding-inline:12px}
+    .blank-pick .zoom{min-width:44px}
+    .blank-main [role=status]{margin:4px 0;min-height:0}
+    .blank-main summary{cursor:pointer}
+    .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
+    .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
+    @media(min-aspect-ratio:1/1) and (min-width:560px){
+      .blank-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,420px);grid-template-rows:1fr;gap:16px;overflow:hidden}
+      .blank-main .atlas{grid-area:1/1;max-height:none;min-height:0;container-type:size}
+      .blank-main .atlas svg{width:min(100cqw,100cqh)}
+      .blank-main .blank-controls{grid-area:1/2;overflow:auto;padding:2px 4px 8px}
+      .blank-screen footer{text-align:right}
+      .blank-screen .back-title{width:clamp(250px,30vw,420px)}
+    }
+
     .study-dialog .atlas path{cursor:pointer}
     .study-dialog .atlas path:focus-visible{fill:#eeb447}
     .study-dialog select{max-width:70%}
@@ -113,7 +141,8 @@
     refresh();
     if (!en) setupKana(stage);
   }
-  function open(title,html) {
+  function open(title,html,blankScreen=false) {
+    dlg.classList.toggle('blank-screen',blankScreen);
     dlg.innerHTML=`<button class="exit" aria-label="${t('閉じる','Close')}">×</button><h2>${title}</h2>${html}`;
     dlg.querySelector('.exit').onclick=()=>dlg.close();
     dlg.setAttribute('aria-label',title);
@@ -163,14 +192,19 @@
     };
     const todo=(state.blankOrder || codes).filter(c=>!state.blank[c]);
     open(t('白地図で腕試し','Blank map'),`
-      <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
+      <div class="blank-main">
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${state.blank[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
-      <p><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <div class="blank-controls">
+      <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
+      <p class="blank-pick"><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
       <p role="status"></p><div class="finish"></div>
       <details><summary>${t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
       <small style="margin-top:10px">${t('出題順を選んでやり直す','Start over in this order')}</small>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
-        `<button data-order="${key}" aria-pressed="${key===(state.blankMode || 'north')}">${label}</button>`).join('')}</div>`);
+        `<button data-order="${key}" aria-pressed="${key===(state.blankMode || 'north')}">${label}</button>`).join('')}</div>
+      </div></div>
+      <footer><button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
+    dlg.querySelector('.back-title').onclick=()=>dlg.close();
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
     for(const c of todo) select.add(new Option(pref(c).name,c));
     function update() {
@@ -190,7 +224,7 @@
     select.onchange=()=>{msg.textContent='';};
     dlg.querySelector('.zoom').onclick=e=>{
       const large=svg.style.width==='240%';
-      svg.style.width=large?'100%':'240%';
+      svg.style.width=large?'':'240%';
       e.currentTarget.textContent=large?'＋':'−';
     };
     dlg.querySelectorAll('[data-order]').forEach(button=>{
