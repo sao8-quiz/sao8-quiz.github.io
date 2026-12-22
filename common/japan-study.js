@@ -122,6 +122,13 @@
     .blank-pick .zoom{min-width:44px}
     .blank-main [role=status]{margin:4px 0;min-height:0}
     .blank-main summary{cursor:pointer}
+    .blank-screen .blank-reset{display:none}
+    @media (max-width:767px) and (orientation:portrait) {
+      .blank-screen footer:has(.blank-reset){display:grid;gap:10px;pointer-events:none}
+      .blank-screen footer button{pointer-events:auto}
+      .blank-screen footer .blank-reset{display:block;min-height:40px;padding:5px 6px;background:#fffdf6;color:#943e2b;border-color:#c77961;font-size:clamp(12px,3.5vw,15px);line-height:1.2;font-weight:750}
+      .study-dialog.blank-screen .blank-main .atlas svg[style*="240%"]{margin-bottom:100px}
+    }
     .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
     .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
     .blank-screen .orders button{padding-block:5px}
@@ -229,7 +236,7 @@
       <div class="orders">${Object.entries(modes).map(([key,label])=>
         `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
       </div></div>
-      <footer><button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
+      <footer>${en?'':'<button type="button" class="blank-reset">リセット</button>'}<button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
     for(const c of todo) select.add(new Option(prompt(c),c));
@@ -309,6 +316,19 @@
       svg.style.width=large?'':'240%';
       e.currentTarget.textContent=large?'＋':'−';
     };
+    function restartBlank(mode) {
+      timers[subject]={enabled:timer.enabled};
+      state[mapKey]={};
+      state[modeKey]=mode;
+      state[orderKey]=blankOrder(mode);
+      save();
+      blank();
+    }
+    const reset=dlg.querySelector('.blank-reset');
+    if (reset) reset.onclick=()=>{
+      const mode=state[modeKey] || 'north';
+      if (confirm((capital?'県庁所在地':'都道府県')+'の白地図をリセットしますか？\n現在の正解とタイムを消し、「'+modes[mode]+'」でやり直します。学習記録とベストタイムは残ります。')) restartBlank(mode);
+    };
     dlg.querySelectorAll('[data-order]').forEach(button=>{
       button.onclick=()=>{
         const mode=button.dataset.order;
@@ -316,12 +336,7 @@
           '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録は残ります。',
           'Restart the blank map ('+modes[mode]+')? Your progress will be kept.'
         ))) return;
-        timers[subject]={enabled:timer.enabled};
-        state[mapKey]={};
-        state[modeKey]=mode;
-        state[orderKey]=blankOrder(mode);
-        save();
-        blank();
+        restartBlank(mode);
       };
     });
     function guess(event) {
