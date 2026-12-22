@@ -18,10 +18,12 @@
       if (mc.position === "absolute" && mc.display === "grid" && vis.length === 2) {
         // メニューの高さが決まっている版（サナ・ミュー・ロック）：上の段を広く、下の段を狭くする
         m.style.setProperty("grid-template-rows", "1.45fr 1fr", "important");
+      } else if (id === "deepStart" && mc.display === "grid") {
+        // ディープ版：1段目（ゲームスタート）を広く、2段目を少し狭くする
+        m.style.setProperty("grid-template-rows", "1.9fr 1.3fr repeat(4,1fr)", "important");
       } else {
-        // メニュー全体の高さが決まっている版（ディープ）は、色と光だけにする
       }
-      if (id !== "deepStart") b.style.fontSize = (fs * 1.15).toFixed(2) + "px";
+      b.style.fontSize = (fs * 1.15).toFixed(2) + "px";
     });
   }
   function run() { grow(); setTimeout(grow, 600); }
