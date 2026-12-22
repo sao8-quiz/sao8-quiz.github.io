@@ -4066,6 +4066,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
     var trackWeak = game.mode !== "kana";
     var isCapModeNow = isCapitalFamily(game.mode);
+    if (isCorrect || countThisMiss) window.JapanStudy?.record(currentCode, isCorrect, isCapModeNow);
     var weakStore = isCapModeNow ? capitalWeakness : weakness;
     var saveWeakStore = isCapModeNow ? saveCapitalWeakness : saveWeakness;
     var isWeakReviewMode = (game.mode === "weak" || game.mode === "capitalWeak");
@@ -5138,6 +5139,11 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">2</span>答えを確かめる</dt><dd>正解の名前や豆知識を読んだら「つぎへ」。間違えた問題は、少しあとでもう一度出てきます。</dd></div>
 <div><dt><span aria-hidden="true">3</span>進み具合を見る</dt><dd>画面上部に正解数、連続正解数、今のモードで正解した都道府県の数が並びます。</dd></div>
 </dl></details>
+<details><summary>白地図・地方別の練習と認定証</summary><dl>
+<div><dt><span aria-hidden="true">白</span>白地図で腕試し</dt><dd>表紙で「白地図で腕試し」を押し、名前を選んで地図をタップ。小さな県は「＋」で拡大できます。白地図の続きはこの端末に保存します。</dd></div>
+<div><dt><span aria-hidden="true">地</span>地方別の練習</dt><dd>「覚え方のコツ」で地方を選び、地図の下のボタンで挑戦します。北海道は道庁所在地の問題です。表紙の「ふりがな」で教材の読みを表示できます。</dd></div>
+<div><dt><span aria-hidden="true">賞</span>全国制覇の認定証</dt><dd>都道府県の問題で47都道府県すべてに正解すると、表紙の「認定証を見る」から画像を保存できます。県庁所在地の正解は別に数えます。</dd></div>
+</dl></details>
 <details><summary>クイズの選び方</summary>
 <dl>
 <div><dt><span aria-hidden="true">地図</span>ランダム・地域順</dt><dd>全国から順不同で挑むなら「ランダム」。近くの県をまとめて覚えたいときは「地域順」を選びます。</dd></div>
@@ -5369,6 +5375,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=19"></script>
+<script src="../common/japan-study.js?v=1"></script>
+<script src="../common/plain-title.js?v=20"></script>
 </body>
 </html>

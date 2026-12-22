@@ -77,7 +77,7 @@
     #plainTitle .pt-pairs{list-style:none;padding:0;margin:2cqw 0}
     #plainTitle .pt-pairs button{display:grid;width:100%;grid-template-columns:1fr auto 1fr;text-align:left;gap:3cqw;padding:.75cqw 2cqw;border:0;border-bottom:1px solid #ffffff33;background:#ffffff09;color:inherit;cursor:pointer;font:inherit}
     #plainTitle .pt-pairs b{color:#ffdb83}
-    #plainTitle .pt-mask,#plainTitle .pt-practice,#plainTitle .pt-answer summary{display:block;cursor:pointer;padding:1.4cqw 3cqw;background:#17496c;border:1px solid #83c5c4;color:white;font:inherit;border-radius:1.6cqw;margin-top:2cqw;text-align:center}
+    #plainTitle .pt-mask,#plainTitle .pt-practice-link,#plainTitle .pt-practice,#plainTitle .pt-answer summary{display:block;cursor:pointer;padding:1.4cqw 3cqw;background:#17496c;border:1px solid #83c5c4;color:white;font:inherit;border-radius:1.6cqw;margin-top:2cqw;text-align:center}
     #plainTitle .pt-practice{background:#ffdb83;color:#102d50;font-weight:bold;width:100%}
     #plainTitle .pt-answer[open] summary{color:#ffdb83}
     #plainTitle .pt-panel.pt-help-open{top:max(2dvh,env(safe-area-inset-top,0px));bottom:max(2dvh,env(safe-area-inset-bottom,0px));overflow:hidden;padding-bottom:0}
@@ -219,7 +219,7 @@
       // Okinawa occupies a separate inset on the national map.
       const dx = id === 47 ? -609 : 0, dy = id === 47 ? -6 : 0;
       const px = 180 + (x+dx-cx)*scale, py = height/2 + (y+dy-cy)*scale;
-      paths.push(`<path transform="translate(${dx} ${dy})" d="${d}" fill="${colors[color]}"/>`);
+      paths.push(`<path data-pref="${String(id).padStart(2,'0')}" transform="translate(${dx} ${dy})" d="${d}" fill="${colors[color]}"/>`);
       const w = english ? name.length*8.6+20 : name.length*17+16;
       labels.push(`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#234568" stroke-width="1.4"/>
         <circle cx="${px}" cy="${py}" r="3.4" fill="#15385d" stroke="white" stroke-width="1.5"/>
@@ -419,6 +419,7 @@
       };
       about.querySelector(".pt-close").addEventListener("click", closeAbout);
       const reading = about.querySelector(".pt-reading");
+      if (about.classList.contains("pt-tips-guide")) window.JapanStudy?.prepare(reading);
       const pages = reading.querySelectorAll("article");
       const [prev, next] = about.querySelectorAll(".pt-pages button");
       prev.before(returnButton(closeAbout));
@@ -486,6 +487,7 @@
         prev.disabled = current === 0;
         next.disabled = current === pages.length - 1;
         about.querySelector(".pt-pages span").textContent = (current + 1) + " / " + pages.length;
+        window.JapanStudy?.decorate(page);
         reading.scrollTop = 0;
       }
       prev.onclick = () => showPage(current - 1);
@@ -500,6 +502,7 @@
         if (!about.contains(event.target)) about.open = false;
       });
     }
+    window.JapanStudy?.mount(el);
     el.querySelector(".pt-start").addEventListener("click", hide);
     el.querySelector(".pt-fresh").addEventListener("click", function () {
       if (!confirm(C.freshConfirm)) return;
@@ -518,6 +521,7 @@
     });
     el.querySelector(".pt-help").addEventListener("click", function () {
       panel(C.helpHtml);
+      window.JapanStudy?.decorate(el.querySelector(".pt-manual"));
       const manual = el.querySelector(".pt-manual");
       const container = manual.parentElement;
       container.classList.add("pt-help-open");

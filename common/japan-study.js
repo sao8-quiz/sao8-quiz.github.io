@@ -1,0 +1,463 @@
+// Companion activities for the two character-free Japan editions.
+(() => {
+  const en = document.documentElement.lang === 'en';
+  const t = (ja,eng) => en ? eng : ja;
+  const prefix = en ? 'jpqen_' : 'jpq_';
+  const codes = Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0'));
+  const pref = code => window.__jpqMapPref(code);
+  const read = key => {
+    try { return JSON.parse(localStorage.getItem(prefix+key+'_v1')) || {}; } catch { return {}; }
+  };
+  const state = read('study');
+  for (const key of ['places','capitals','missed','blank']) state[key] ||= {};
+  const count = map => codes.filter(c=>map[c]).length;
+  let root, dlg, bars;
+  function save() {
+    if (!state.date && count(state.places)===47) {
+      const d = new Date();
+      state.date = [d.getFullYear(),d.getMonth()+1,d.getDate()].join('/');
+    }
+    try { localStorage.setItem(prefix+'study_v1',JSON.stringify(state)); } catch {}
+  }
+  function record(code,ok,capital=false) {
+    if (!codes.includes(code)) return;
+    if (ok) state[capital?'capitals':'places'][code]=true;
+    const key = (capital?'C':'P')+code;
+    if (!ok || state.missed[key]) state.missed[key]=ok?2:1;
+    save();
+    refresh();
+  }
+  // Import only records that distinguish a prefecture answer from a capital answer.
+  function importRecords() {
+    if (state.imported) return;
+    const mastery=read('mastery'), weak=read('weak'), capWeak=read('capital_weak');
+    for (const c of codes) {
+      if (mastery[c]?.[0]) state.places[c]=true;
+      if (weak[c] || mastery[c]?.[1]) state.missed['P'+c]=weak[c]?1:2;
+      if (capWeak[c]) state.missed['C'+c]=1;
+    }
+    for (const [mode,game] of Object.entries(read('state').states || {})) {
+      for (const c of codes) if (game.answered?.[c])
+        state[mode.startsWith('capital')?'capitals':'places'][c]=true;
+    }
+    state.imported=true;
+    save();
+  }
+  function refresh() {
+    if (!bars) return;
+    const misses=Object.values(state.missed);
+    bars.innerHTML=[
+      [t('都道府県','Places'),count(state.places),47],
+      [t('県庁所在地','Capitals'),count(state.capitals),47],
+      [t('苦手克服','Reviewed'),misses.filter(v=>v===2).length,misses.length]
+    ].map(([name,n,total])=>`<span>${name}<b>${n}/${total}</b></span><i><i style="width:${100*n/(total||1)}%"></i></i>`).join('')+
+      '<strong>'+ (state.date?t('認定証を見る','Certificate'):t('学習記録','Progress'))+' ›</strong>';
+  }
+  function mount(el) {
+    root=el;
+    importRecords();
+    const style=document.createElement('style');
+    style.textContent=`
+    #plainTitle .pt-map{left:31%;width:min(50cqw,27dvh)}
+    #plainTitle .pt-atlas{opacity:.16}
+    #plainTitle:has(.study-kana) .pt-index{letter-spacing:.04cqw;font-size:2.05cqw;gap:1cqw}
+    #plainTitle .pt-map-instruction>span{flex:1}
+    #plainTitle .pt-manual summary:has(ruby){display:block}
+    #plainTitle .pt-manual summary:has(ruby)::after{float:right}
+    #plainTitle .pt-manual dt:has(ruby){line-height:1.9}
+    #plainTitle .pt-reading:has(ruby){line-height:1.95}
+    #plainTitle .pt-reading:has(ruby) h2{line-height:1.8}
+    #plainTitle .pt-reading:has(ruby) strong{white-space:normal}
+    #plainTitle .study-tools{position:absolute;right:5%;top:35%;transform:translateY(-50%);width:38%;display:grid;gap:1.2cqw}
+    #plainTitle .study-tools button{font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
+    #plainTitle .study-tools span{display:flex;justify-content:space-between}
+    #plainTitle .study-tools i{display:block;height:1cqw;background:#dfebe9;border-radius:1cqw;margin:.55cqw 0 1cqw}
+    #plainTitle .study-tools i i{background:#058678;margin:0}
+    #plainTitle .study-tools strong{color:#12686e}
+    #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:9cqw}
+    #plainTitle .study-kana{position:absolute;top:2.4%;left:41%;z-index:2;padding:1.3cqw 2cqw;background:#fffef7;color:#18436b;border:1px solid #629291;font:bold 3.3cqw system-ui;border-radius:5cqw;cursor:pointer}
+    #plainTitle .study-kana[aria-pressed=true]{background:#12686e;color:white}
+    #plainTitle rt,.study-dialog rt{font-size:.58em}
+    #plainTitle .study-links{display:flex;gap:2cqw;margin:2cqw 0}
+    #plainTitle .study-links button{flex:1;margin:0;padding:2cqw 0}
+    #plainTitle .study-picture{width:100%;display:block;background:#ebf8fd;border-radius:2cqw;margin:2cqw 0}
+    .study-dialog{box-sizing:border-box;width:min(94vw,510px);max-height:94dvh;padding:18px;border:1px solid #b89552;border-radius:18px;background:#fffdf6;color:#133554;font:600 clamp(14px,3.9vw,18px)/1.55 system-ui;overscroll-behavior:contain}
+    .study-dialog::backdrop{background:#061837ad}
+    .study-dialog h2{color:#113b60;font-size:1.24em;margin:0 0 10px}
+    .study-dialog p{margin:8px 0}
+    .study-dialog button,.study-dialog a,.study-dialog select{box-sizing:border-box;border:1px solid #357779;border-radius:10px;padding:9px 6px;background:#fff;color:#125b63;font:inherit;cursor:pointer;text-decoration:none;text-align:center}
+    .study-dialog .primary{display:block;background:#116d71;color:white;width:100%;margin:10px 0}
+    .study-dialog .exit{float:right;margin-left:8px;padding:3px 11px}
+    .study-dialog .choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .study-dialog button:disabled{opacity:.5}
+    .study-dialog svg,.study-dialog img{display:block;width:100%;background:#e4f4f8;border-radius:12px}
+    .study-dialog .atlas{overflow:auto;max-height:52dvh;border-radius:12px}
+    .study-dialog .atlas svg{max-width:none;touch-action:manipulation}
+    .study-dialog .atlas path{cursor:pointer}
+    .study-dialog .atlas path:focus-visible{fill:#eeb447}
+    .study-dialog select{max-width:70%}
+    .study-dialog small{display:block;font-size:.82em}
+    .study-dialog [role=status]{color:#a33d21;min-height:1.6em}
+    `;
+    document.head.append(style);
+    const stage=root.querySelector('.pt-stage');
+    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button type="button"></button><button class="study-blank" type="button">${t('白地図で腕試し','Blank map')} ›</button></div>`);
+    bars=stage.querySelector('.study-tools button');
+    bars.onclick=progress;
+    stage.querySelector('.study-blank').onclick=blank;
+    dlg=document.createElement('dialog');
+    dlg.className='study-dialog';
+    document.body.append(dlg);
+    refresh();
+    if (!en) setupKana(stage);
+  }
+  function open(title,html) {
+    dlg.innerHTML=`<button class="exit" aria-label="${t('閉じる','Close')}">×</button><h2>${title}</h2>${html}`;
+    dlg.querySelector('.exit').onclick=()=>dlg.close();
+    dlg.setAttribute('aria-label',title);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop=0;
+  }
+  function progress() {
+    const left=codes.filter(c=>!state.places[c]);
+    const remaining=Object.keys(state.missed).filter(k=>state.missed[k]===1);
+    open(t('学習記録','Progress'),`
+      <p>${t('一度でも正解した都道府県と県庁所在地を別々に数えます。間違えた問題は、次に正解すると苦手克服です。','Places and capitals count separately. Answer a missed question correctly to mark it reviewed.')}</p>
+      <p>${t('都道府県','Places')}　${47-left.length}/47<br>${t('県庁所在地','Capitals')}　${count(state.capitals)}/47</p>
+      ${left.length ? `<p>${t('認定証まであと','Places left for certificate: ')}${left.length}${t('問','')}</p><small>${left.map(c=>pref(c).name).join(' · ')}</small>` : '<button class="primary">'+t('全国制覇の認定証','View certificate')+'</button>'}
+      <p>${t('もう一度挑戦','Try again')}　${remaining.length}</p>
+      <small>${remaining.map(k=>pref(k.slice(1)).name+(k[0]==='C'?t('（県庁）',' (capital)'):'')).join(' · ')}</small>`);
+    if (!left.length) dlg.querySelector('.primary').onclick=certificate;
+    annotate(dlg);
+  }
+  function certificate() {
+    if (!state.date) return;
+    const canvas=document.createElement('canvas');
+    canvas.width=1400;canvas.height=1000;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fffbeb';ctx.fillRect(0,0,1400,1000);
+    for (const [inset,color,width] of [[30,'#113958',18],[56,'#bc8934',5],[69,'#bc8934',2]]) {
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(inset,inset,1400-2*inset,1000-2*inset);
+    }
+    ctx.save();ctx.translate(603,90);ctx.scale(.194,.194);
+    for(const c of codes){ctx.fillStyle='#067979';ctx.fill(new Path2D(pref(c).d));}
+    ctx.restore();ctx.textAlign='center';
+    const line=(str,y,size,color='#113958')=>{
+      ctx.fillStyle=color;ctx.font='bold '+size+'px serif';ctx.fillText(str,700,y,1160);
+    };
+    line('J A P A N    /    4 7    P R E F E C T U R E S',335,30,'#96601a');
+    line(t('全国制覇 認定証','Certificate of Achievement'),466,88);
+    line('47 / 47',600,88,'#067979');
+    line(t('日本全国、すべての都道府県に正解しました。','You identified all 47 prefectures of Japan.'),705,44);
+    line(t('達成日　','Completed   ')+state.date,808,34);
+    line(t('日本地図クイズ','Japan Map Quiz'),897,36,'#96601a');
+    const url=canvas.toDataURL();
+    open(t('全国制覇！','All 47 complete!'),`<img alt="${t('全国制覇 認定証','Certificate')}" src="${url}"><a class="primary" download="Japan-47.png" href="${url}">${t('認定証を画像で保存','Save certificate (PNG)')}</a><small>${t('保存できない場合は画像を長押ししてください。','You can also press and hold the image.')}</small>`);
+  }
+  function blank() {
+    const todo=codes.filter(c=>!state.blank[c]);
+    open(t('白地図で腕試し','Blank map'),`
+      <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
+      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${state.blank[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
+      <p><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <p role="status"></p><div class="finish"></div>
+      <details><summary>${t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
+      <button class="reset">${t('白地図をやり直す','Clear this map')}</button>`);
+    const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
+    for(const c of todo) select.add(new Option(pref(c).name,c));
+    function update() {
+      dlg.querySelector('.filled').textContent=codes.filter(c=>state.blank[c]).map(c=>pref(c).name).join(' · ') || '—';
+      dlg.querySelector('b').textContent=count(state.blank)+'/47';
+      if (!select.options.length) {
+        select.hidden=true;
+        msg.textContent=t('完成！ 47都道府県すべて正解です。','All 47 filled in!');
+      }
+      if (state.date && !dlg.querySelector('.finish button')) {
+        const btn=document.createElement('button');
+        btn.className='primary';btn.textContent=t('全国制覇の認定証','View certificate');
+        btn.onclick=certificate;dlg.querySelector('.finish').append(btn);
+      }
+    }
+    update();
+    select.onchange=()=>{msg.textContent='';};
+    dlg.querySelector('.zoom').onclick=e=>{
+      const large=svg.style.width==='240%';
+      svg.style.width=large?'100%':'240%';
+      e.currentTarget.textContent=large?'＋':'−';
+    };
+    dlg.querySelector('.reset').onclick=()=>{
+      if (confirm(t('白地図だけを白紙に戻します。学習記録は残ります。','Clear the blank map? Your achievements will stay.'))) {
+        state.blank={};save();blank();
+      }
+    };
+    function guess(path) {
+      const c=path.dataset.code, target=select.value;
+      if (!c || !target) return;
+      if (state.blank[c]) {msg.textContent=pref(c).name;return;}
+      if (c!==target) {
+        record(target,false);
+        msg.textContent=t('もう一度、場所を探そう。','Try another spot.');
+        path.animate([{fill:'#fb9884'},{fill:'#fff'}],450);
+        return;
+      }
+      state.blank[c]=true;
+      record(c,true);
+      path.setAttribute('fill','#51bba0');
+      msg.textContent='✓ '+pref(c).name;
+      const index=select.selectedIndex;
+      select.remove(index);
+      if(select.options.length) select.selectedIndex=index%select.options.length;
+      update();
+    }
+    svg.onclick=e=>guess(e.target);
+    svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e.target);}};
+  }
+  function shuffle(items) {
+    const a=items.slice();
+    for(let i=a.length-1;i>0;i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  function practice(page) {
+    const map=page.querySelector('.pt-region');
+    const region=[...map.querySelectorAll('path')].map(path=>path.dataset.pref);
+    const capital=region.length===1;
+    const queue=shuffle(region);
+    let right=0, index=0;
+    function ask() {
+      if (index===queue.length) {
+        open(page.dataset.topic+' · '+right+' / '+queue.length,`<p>${t('最初の答えが正解だった数です。','First-try score.')}</p>
+          <button class="primary">${t('もう一度練習する','Practice again')}</button><button class="back">${t('覚え方に戻る','Back to tips')}</button>`);
+        dlg.querySelector('.primary').onclick=()=>practice(page);
+        dlg.querySelector('.back').onclick=()=>dlg.close();
+        return;
+      }
+      const code=queue[index];
+      const clone=map.cloneNode(true);
+      clone.querySelectorAll('.pt-name,line,circle').forEach(n=>n.remove());
+      clone.querySelectorAll('path').forEach((n,i)=>n.setAttribute('fill',region[i]===code?'#ed8041':'#93c7bf'));
+      const options=shuffle([code,...shuffle((capital?codes:region).filter(c=>c!==code)).slice(0,3)]);
+      open(page.dataset.topic+'　'+(index+1)+' / '+queue.length,`
+        <p>${capital?t('北海道の道庁所在地は？','What is the capital of Hokkaido?'):t('オレンジ色の都府県は？','Which prefecture is orange?')}</p>
+        ${clone.outerHTML}<p role="status"></p><div class="choices"></div>`);
+      let first=true;
+      for(const c of options) {
+        const button=document.createElement('button');
+        button.textContent=capital?pref(c).capital:pref(c).name;
+        dlg.querySelector('.choices').append(button);
+        button.onclick=()=>{
+          record(code,c===code,capital);
+          const msg=dlg.querySelector('[role=status]');
+          if (c!==code) {
+            first=false;button.disabled=true;msg.textContent=t('もう一度考えよう。','Try again.');return;
+          }
+          if(first) right++;
+          msg.textContent='✓ '+(capital?pref(c).capital:pref(c).name);
+          index++;
+          const next=document.createElement('button');
+          next.className='primary';
+          next.textContent=index===queue.length?t('結果を見る','Results'):t('次の問題','Next');
+          next.onclick=ask;
+          dlg.querySelector('.choices').replaceWith(next);
+          next.focus();
+        };
+      }
+      annotate(dlg);
+    }
+    ask();
+  }
+  const pictures=[
+    ['02','カニのはさみ','Crab claws','陸奥湾をはさんで、西に津軽半島、東に下北半島。二つのはさみが向かい合います。','Tsugaru and Shimokita reach around Mutsu Bay from the west and east.',
+     '<path d="M43 67L23 42Q0 45 6 9L19 24L34 11Q46 31 29 38M77 67L97 42Q120 45 114 9L101 24L86 11Q74 31 91 38M18 58L39 68L21 79M102 58L81 68L99 79"/><ellipse cx="60" cy="62" rx="29" ry="19"/><g fill="white"><circle cx="50" cy="53" r="4"/><circle cx="70" cy="53" r="4"/></g>'],
+    ['10','翼を広げたツル','A flying crane','北側に広がる山地を翼に、南東に細く伸びた部分を首に見立ててみましょう。','Imagine the mountains as wings and the narrow southeast as the neck.',
+     '<path d="M55 54L3 14L13 41L38 60L21 69L56 66L100 76L117 75L104 68L70 59L90 32L94 4Z"/>'],
+    ['22','金魚','A goldfish','東の伊豆半島を頭、西の浜名湖の方を尾びれに見立ててみよう。駿河湾が深く切れ込んでいます。','Picture Izu as the head and Lake Hamana to the west as the tail. Look for the curve of Suruga Bay.',
+     '<path d="M44 48L6 21L12 48L6 77Z M49 36L60 12L78 30Z"/><ellipse cx="74" cy="49" rx="38" ry="23"/><circle cx="96" cy="44" r="5" fill="white"/>'],
+    ['39','大きな弓','A bow','海岸線は土佐湾を囲む弓のよう。西の足摺岬と東の室戸岬を線で結ぶと、弓の弦になります。','The coast curves around Tosa Bay. Connect Cape Ashizuri and Cape Muroto to draw the string.',
+     '<path d="M5 68Q60 -28 115 68Q60 -10 5 68Z"/><path d="M5 68H115" stroke-width="1.5"/>']
+  ];
+  const pairs=[
+    ['31','32','鳥取砂丘は東の鳥取県。出雲大社は西の島根県。日本海沿いを東から西へたどりましょう。','Tottori’s sand dunes lie east of Shimane’s Izumo Taisha shrine.'],
+    ['10','09','西の群馬県は長野県と、東の栃木県は茨城県と接しています。どちらも海のない県です。','Gunma borders Nagano to the west. Tochigi borders Ibaraki to the east. Both are landlocked.'],
+    ['18','17','北へ細く伸びる能登半島が石川県。南西へ海岸が続き、若狭湾に面するのが福井県です。','Find the Noto Peninsula in Ishikawa. Follow the coast southwest to Wakasa Bay in Fukui.'],
+    ['45','46','九州の南、太平洋に面する東側が宮崎県。二つの半島が鹿児島湾を囲む西側が鹿児島県です。','Miyazaki faces the Pacific in the east. Two peninsulas frame Kagoshima Bay to the west.'],
+    ['24','25','三重県の津市は伊勢湾の西岸。滋賀県の大津市は琵琶湖の南西岸。海なら津、湖なら大津です。','Tsu in Mie faces Ise Bay. Otsu in Shiga sits on Lake Biwa. Think sea for Tsu and lake for Otsu.']
+  ];
+  function outline(code,x,color,city=false) {
+    const {name,bbox:[l,u,r,b],d,capital}=pref(code);
+    const scale=Math.min(144/(r-l),110/(b-u));
+    const [px,py]=window.__jpqCapitalPair(code)[2];
+    return `<g transform="translate(${x} 64) scale(${scale}) translate(${-(l+r)/2} ${-(u+b)/2})">
+      <path d="${d}" fill="${color}"/>${city?`<circle cx="${px}" cy="${py}" r="${5/scale}" fill="#bf432b" stroke="white" stroke-width="${1.5/scale}"/>`:''}</g>
+      <text x="${x}" y="144">${name}</text>${city?`<text x="${x}" y="166" fill="#9f352a">${capital}</text>`:''}`;
+  }
+  function picture(title,body,height=156) {
+    return `<svg class="study-picture" role="img" aria-label="${title}" viewBox="0 0 350 ${height}" text-anchor="middle" font-size="17" font-weight="700" fill="#15395b">${body}</svg>`;
+  }
+  function prepare(reading) {
+    const shape=t('形で覚える','Shape clues'), compare=t('見分け方','Compare pairs');
+    const first=reading.querySelector('article');
+    const initial=reading.querySelectorAll('article').length;
+    function append(topic,body) {
+      const article=document.createElement('article');
+      article.hidden=true;article.dataset.topic=topic;
+      article.innerHTML=body;reading.append(article);
+    }
+    append(shape,`<h2>${t('県の形、何に見える？','What shape do you see?')}</h2>`+
+      pictures.map(([c,ja,eng,j,e,art])=>{
+        const label=t(ja,eng);
+        return `<h3>${pref(c).name} · ${label}</h3>`+picture(label,outline(c,87,'#139783')+
+          `<g transform="translate(202 21)" stroke="#bc5228" stroke-width="3" fill="#f5964b" stroke-linejoin="round">${art}</g><text x="262" y="144">${label}</text>`)+`<p>${t(j,e)}</p>`;
+      }).join(''));
+    append(compare,`<h2>${t('似ている名前と隣り合う県','Names and neighbors')}</h2>`+
+      pairs.map(([a,b,ja,eng])=>{
+        const city=a==='24';
+        const title=[a,b].map(c=>city?pref(c).capital:pref(c).name).join(t('と',' & '));
+        return `<h3>${title}</h3>`+picture(title,outline(a,87,'#139783',city)+outline(b,262,'#eb9140',city),city?180:156)+`<p>${t(ja,eng)}</p>`;
+      }).join(''));
+    first.querySelector('h2').insertAdjacentHTML('afterend',`<div class="study-links"><button class="pt-practice-link">${shape} ›</button><button class="pt-practice-link">${compare} ›</button></div>`);
+    first.querySelectorAll('.pt-practice-link').forEach((btn,i)=>btn.onclick=()=>{
+      const jump=reading.parentElement.querySelector('select');
+      jump.selectedIndex=initial+i;jump.dispatchEvent(new Event('change'));
+    });
+    reading.querySelectorAll('[data-map]').forEach(page=>{
+      const btn=document.createElement('button');
+      btn.className='pt-practice-link';
+      btn.style.width='100%';
+      btn.textContent=t(page.dataset.topic+'で練習する','Practice '+page.dataset.topic)+' ›';
+      btn.onclick=()=>practice(page);
+      page.querySelector('h2').after(btn);
+    });
+  }
+  // Readings are bundled with the lessons so the switch also works offline.
+  const readings = {
+    "白地図": "はくちず", "達成度": "たっせいど", "印刷": "いんさつ", "別": "べつ", "練習問題": "れんしゅうもんだい", "拡大": "かくだい",
+    "登録": "とうろく", "後": "あと", "確認後": "かくにんご", "達成日": "たっせいび", "一度": "いちど", "出た": "でた",
+    "出て": "でて", "形": "かたち", "読み": "よみ", "白": "しろ", "助": "たす", "最初": "さいしょ",
+    "一時": "いちじ", "一緒": "いっしょ", "何回": "なんかい", "拡": "ひろ", "交": "まじ", "画": "が",
+    "洋": "よう", "使": "つか", "方": "かた", "一": "いち", "問": "もん", "押": "お",
+    "学習": "がくしゅう", "始": "はじ", "初": "はじ", "地図": "ちず", "光": "ひか", "都": "と",
+    "道": "どう", "府": "ふ", "県": "けん", "名前": "なまえ", "下": "した", "選択": "せんたく",
+    "肢": "し", "選": "えら", "答": "こた", "確": "たし", "正解": "せいかい", "豆": "まめ",
+    "知識": "ちしき", "読": "よ", "間違": "まちが", "問題": "もんだい", "少": "すこ", "度": "ど",
+    "出": "で", "進": "すす", "具合": "ぐあい", "見": "み", "画面": "がめん", "上部": "じょうぶ",
+    "数": "かず", "連続": "れんぞく", "今": "いま", "並": "なら", "地域": "ちいき", "順": "じゅん",
+    "全国": "ぜんこく", "不同": "ふどう", "挑": "いど", "近": "ちか", "覚": "おぼ", "文字": "もじ",
+    "漢字": "かんじ", "入力": "にゅうりょく", "輪郭": "りんかく", "当": "あ", "海岸": "かいがん", "半島": "はんとう",
+    "注目": "ちゅうもく", "旗": "き", "表示": "ひょうじ", "上": "うえ", "位置": "いち", "県庁": "けんちょう",
+    "所在": "しょざい", "地": "ち", "苦手": "にがて", "復習": "ふくしゅう", "音別": "おんべつ", "一覧": "いちらん",
+    "隠": "かく", "練習": "れんしゅう", "挑戦": "ちょうせん", "庁": "ちょう", "逆引": "ぎゃくび", "仙台": "せんだい",
+    "市": "し", "宮城": "みやぎ", "県名": "けんめい", "別々": "べつべつ", "記録": "きろく", "購入": "こうにゅう",
+    "版": "ばん", "音": "おと", "確認": "かくにん", "出題": "しゅつだい", "範囲": "はんい", "場所": "ばしょ",
+    "結": "むす", "赤": "あか", "探": "さが", "候補": "こうほ", "絞": "しぼ", "自分": "じぶん",
+    "何": "なん", "地方": "ちほう", "欄": "らん", "変": "か", "全": "ぜん", "効果": "こうか",
+    "切": "き", "自動": "じどう", "昼": "ひる", "夜": "よる", "端末": "たんまつ", "設定": "せってい",
+    "合": "あ", "習得": "しゅうとく", "得意": "とくい", "色": "いろ", "図鑑": "ずかん", "体験": "たいけん",
+    "件": "けん", "縮小": "しゅくしょう", "小": "ちい", "元": "もと", "大": "だい", "戻": "もど",
+    "言語": "げんご", "切替": "きりかえ", "英語": "えいご", "開": "ひら", "日英": "にちえい", "保存": "ほぞん",
+    "解説": "かいせつ", "操作": "そうさ", "目次": "もくじ", "移": "うつ", "停止": "ていし", "再生": "さいせい",
+    "再開": "さいかい", "前": "まえ", "次": "つぎ", "速": "はや", "秒": "びょう", "扱": "あつか",
+    "右端": "みぎはし", "表紙": "ひょうし", "続": "つづ", "中": "なか", "間": "あいだ", "止": "と",
+    "他": "ほか", "残": "のこ", "直": "なお", "消": "け", "各": "かく", "途中": "とちゅう",
+    "経過": "けいか", "状態": "じょうたい", "先": "さき", "鍵": "かぎ", "緑": "みどり", "日": "ひ",
+    "日本": "にほん", "語": "ご", "回数": "かいすう", "共通": "きょうつう", "黄色": "きいろ", "今日": "きょう",
+    "分": "ぶん", "終": "お", "印": "しるし", "翌日": "よくじつ", "制限": "せいげん", "限定": "げんてい",
+    "機能": "きのう", "教材": "きょうざい", "無料": "むりょう", "済": "ず", "桁": "けた", "目的": "もくてき",
+    "楽": "たの", "聞": "き", "指": "ゆび", "二": "ふた", "目標": "もくひょう", "解": "と",
+    "一部": "いちぶ", "土地": "とち", "名物": "めいぶつ", "行事": "ぎょうじ", "知": "し", "思": "おも",
+    "浮": "う", "目": "め", "向": "む", "海": "うみ", "面": "めん", "長野": "ながの",
+    "囲": "かこ", "大切": "たいせつ", "手": "て", "見立": "みた", "本州": "ほんしゅう", "北": "きた",
+    "青森": "あおもり", "突": "つ", "動物": "どうぶつ", "身近": "みぢか", "道具": "どうぐ", "似": "に",
+    "同": "おな", "声": "こえ", "今度": "こんど", "迷": "まよ", "見比": "みくら", "違": "ちが",
+    "明日": "あす", "紙": "かみ", "書": "か", "地名": "ちめい", "埼玉": "さいたま", "組": "くみ",
+    "七夕": "たなばた", "祭": "まつ", "何県": "なにけん", "逆": "ぎゃく", "考": "かんが", "点": "てん",
+    "区名": "くめい", "行": "ぎょう", "都庁": "とちょう", "新宿": "しんじゅく", "区": "く", "表記": "ひょうき",
+    "三重": "みえ", "津": "つ", "滋賀": "しが", "大津": "おおつ", "琵琶": "びわ", "湖": "みずうみ",
+    "九州": "きゅうしゅう", "市名": "しめい", "沖縄": "おきなわ", "那覇": "なは", "四国": "しこく", "周": "しゅう",
+    "右上": "みぎうえ", "時計": "とけい", "回": "まわ", "動": "うご", "北東": "ほくとう", "香川": "かがわ",
+    "東": "ひがし", "徳島": "とくしま", "南": "みなみ", "高知": "こうち", "西": "にし", "愛媛": "えひめ",
+    "食": "た", "四": "よん", "太平": "たいへい", "沿": "そ", "広": "ひろ", "福岡": "ふくおか",
+    "置": "お", "出発": "しゅっぱつ", "東側": "ひがしがわ", "佐賀": "さが", "長崎": "ながさき", "大分": "おおいた",
+    "宮崎": "みやざき", "南下": "なんか", "鹿児島": "かごしま", "真": "ま", "島": "しま", "忘": "わす",
+    "中央": "ちゅうおう", "阿蘇": "あそ", "山": "やま", "熊本": "くまもと", "南西": "なんせい", "島々": "しまじま",
+    "中国": "ちゅうごく", "列": "れつ", "端": "はし", "両側": "りょうがわ", "瀬戸": "せと", "内海": "ないかい",
+    "本": "ほん", "線": "せん", "鳥取": "とっとり", "島根": "しまね", "岡山": "おかやま", "広島": "ひろしま",
+    "上下": "じょうげ", "唱": "とな", "山口": "やまぐち", "関門": "かんもん", "海峡": "かいきょう", "渡": "わた",
+    "砂丘": "さきゅう", "近畿": "きんき", "目印": "めじるし", "抱": "かか", "京都": "きょうと", "兵庫": "ひょうご",
+    "京": "けい", "阪": "はん", "神": "しん", "大阪": "おおさか", "神戸": "こうべ", "三": "さん",
+    "都市": "とし", "京阪神": "けいはんしん", "紀伊": "きい", "内陸": "ないりく", "奈良": "なら", "西側": "にしがわ",
+    "和歌山": "わかやま", "中部": "ちゅうぶ", "大変": "たいへん", "側": "がわ", "福井": "ふくい", "石川": "いしかわ",
+    "富山": "とやま", "新潟": "にいがた", "長": "なが", "能登": "のと", "岐阜": "ぎふ", "山梨": "やまなし",
+    "愛知": "あいち", "静岡": "しずおか", "湾": "わん", "関東": "かんとう", "左": "ひだり", "北側": "きたがわ",
+    "右": "みぎ", "群馬": "ぐんま", "栃木": "とちぎ", "茨城": "いばらき", "届": "とど", "東京": "とうきょう",
+    "神奈川": "かながわ", "奥": "おく", "千葉": "ちば", "言": "い", "東北": "とうほく", "段": "だん",
+    "一番": "いちばん", "秋田": "あきた", "岩手": "いわて", "山形": "やまがた", "横": "よこ", "東西": "とうざい",
+    "福島": "ふくしま", "各段": "かくだん", "北海道": "ほっかいどう", "方角": "ほうがく", "稚内": "わっかない", "宗谷": "そうや",
+    "岬": "みさき", "曲": "ま", "函館": "はこだて", "津軽": "つがる", "道庁": "どうちょう", "札幌": "さっぽろ",
+    "中心": "ちゅうしん", "根室": "ねむろ", "納沙布": "のさっぷ", "着": "つ", "克服": "こくふく", "認定": "にんてい",
+    "証": "しょう", "白地": "しろじ", "図": "ず", "腕試": "うでだめ", "閉": "と", "制覇": "せいは",
+    "達成": "たっせい", "画像": "がぞう", "場合": "ばあい", "長押": "ながお", "区画": "くかく", "完成": "かんせい",
+    "白紙": "はくし", "結果": "けっか", "陸奥": "みちのく", "下北": "しもきた", "翼": "つばさ", "山地": "さんち",
+    "南東": "なんとう", "細": "ほそ", "伸": "の", "部分": "ぶぶん", "首": "くび", "金魚": "きんぎょ",
+    "伊豆": "いず", "頭": "あたま", "浜名": "はまな", "尾": "お", "駿河": "するが", "深": "ふか",
+    "弓": "ゆみ", "土佐": "とさ", "足摺": "あしずり", "室戸": "むろと", "弦": "げん", "出雲": "いずも",
+    "大社": "たいしゃ", "接": "せっ", "若狭": "わかさ", "伊勢": "いせ", "西岸": "せいがん", "岸": "がん",
+    "見分": "みわ", "隣": "とな", "出し": "だし", "出す": "だす", "一つ": "ひとつ", "一周": "いっしゅう",
+    "一問": "いちもん", "二本": "にほん", "日本海": "にほんかい", "日本語": "にほんご", "三つ": "みっつ", "四つ": "よっつ",
+    "陸奥湾": "むつわん", "琵琶湖": "びわこ", "浜名湖": "はまなこ", "阿蘇山": "あそさん", "県旗": "けんき", "真ん中": "まんなか",
+    "時計回": "とけいまわ", "海岸線": "かいがんせん", "一日": "いちにち", "分け": "わけ", "消え": "きえ", "日本全国": "にほんぜんこく",
+    "何に": "なにに", "何度": "なんど", "地図上": "ちずじょう", "大き": "おおき", "道庁所在地": "どうちょうしょざいち", "出雲大社": "いずもたいしゃ",
+    "瀬戸内海": "せとないかい", "市区名": "しくめい", "一人": "ひとり", "何問": "なんもん", "県庁所在地": "けんちょうしょざいち", "都道府県": "とどうふけん",
+    "都府県": "とふけん", "大好き": "だいすき", "学習中": "がくしゅうちゅう", "解説中": "かいせつちゅう", "二列": "にれつ"
+  };
+  let furigana=false;
+  function setupKana(stage) {
+    const btn=document.createElement('button');
+    btn.className='study-kana';
+    stage.append(btn);
+    function set(on) {
+      furigana=on;
+      btn.textContent='ふりがな '+(on?'ON':'OFF');
+      btn.setAttribute('aria-pressed',on);
+      if (on) root.querySelectorAll('.pt-reading article:not([hidden])').forEach(annotate);
+      else root.querySelectorAll('ruby[data-study]').forEach(r=>r.replaceWith(r.firstChild));
+    }
+    set(read('kana')===true);
+    btn.onclick=()=>{
+      set(!furigana);
+      try {localStorage.setItem(prefix+'kana_v1',JSON.stringify(furigana));} catch {}
+    };
+  }
+  const words=Object.keys(readings).sort((a,b)=>b.length-a.length);
+  const pattern=new RegExp(words.join('|'),'g');
+  function annotate(container) {
+    if (en || !furigana || !words.length) return;
+    const instruction=container.querySelector('.pt-map-instruction');
+    if (instruction && instruction.firstChild.nodeType===3) {
+      const span=document.createElement('span');
+      span.append(instruction.firstChild);
+      instruction.prepend(span);
+    }
+    const walk=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);
+    const texts=[];
+    while(walk.nextNode()) if(!walk.currentNode.parentElement.closest('ruby,svg,button,select,.pt-pairs,[aria-hidden=true]')) texts.push(walk.currentNode);
+    for (const node of texts) {
+      const str=node.nodeValue;
+      const parts=[];
+      let offset=0;
+      for(const match of str.matchAll(pattern)) {
+        const word=match[0], ruby=document.createElement('ruby');
+        ruby.dataset.study='';
+        ruby.textContent=word;
+        const rt=document.createElement('rt');
+        rt.textContent=readings[word];ruby.append(rt);
+        parts.push(str.slice(offset,match.index),ruby);
+        offset=match.index+word.length;
+      }
+      if(parts.length) node.replaceWith(...parts,str.slice(offset));
+    }
+  }
+  window.JapanStudy={record,mount,prepare,decorate:annotate};
+})();

@@ -3435,6 +3435,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
     var trackWeak = game.mode !== "kana";
     var isCapModeNow = isCapitalFamily(game.mode);
+    if (isCorrect || countThisMiss) window.JapanStudy?.record(currentCode, isCorrect, isCapModeNow);
     var weakStore = isCapModeNow ? capitalWeakness : weakness;
     var saveWeakStore = isCapModeNow ? saveCapitalWeakness : saveWeakness;
     var isWeakReviewMode = (game.mode === "weak" || game.mode === "capitalWeak");
@@ -4398,6 +4399,11 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <div><dt><span aria-hidden="true">2</span>Check your answer</dt><dd>Read the answer and the fact about the prefecture, then tap Next. Missed questions come back later.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Track progress</dt><dd>The counters show correct answers, your current streak and how many prefectures you have completed in this mode.</dd></div>
 </dl></details>
+<details><summary>Blank map, practice and certificate</summary><dl>
+<div><dt><span aria-hidden="true">1</span>Blank map</dt><dd>Choose a name and tap its location. Use + to zoom. This map is saved on this device.</dd></div>
+<div><dt><span aria-hidden="true">2</span>Regional practice</dt><dd>Choose a region in Study Tips and use the button below the map. Hokkaido tests its capital.</dd></div>
+<div><dt><span aria-hidden="true">3</span>Certificate</dt><dd>Identify all 47 prefectures, then open Certificate on the title screen to save the image. Capitals count separately.</dd></div>
+</dl></details>
 <details><summary>Quiz modes</summary>
 <dl>
 <div><dt><span aria-hidden="true">Map</span>Random / By region</dt><dd>Choose Random for a mix from across Japan. Choose By region to learn nearby prefectures together.</dd></div>
@@ -4629,6 +4635,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=19"></script>
+<script src="../common/japan-study.js?v=1"></script>
+<script src="../common/plain-title.js?v=20"></script>
 </body>
 </html>
