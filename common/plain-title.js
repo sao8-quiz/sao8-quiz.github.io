@@ -34,6 +34,7 @@
     "#plainTitle .pt-panel[hidden]{display:none}" +
     "#plainTitle .pt-panel h2{margin:0 0 2cqw;font-size:5.4cqw;color:#ffd36e}#plainTitle .pt-panel h3{margin:4cqw 0 1cqw;font-size:4.3cqw;color:#ffd36e}" +
     "#plainTitle .pt-panel ul,#plainTitle .pt-panel ol{margin:0;padding-left:5cqw}#plainTitle .pt-panel li{margin:.8cqw 0}" +
+    "#plainTitle .pt-msg{min-height:1em;margin:1cqw 0;color:#9fe0c0;font-weight:700}" +
     "#plainTitle .pt-close{position:sticky;top:0;float:right;margin:-2cqw -2cqw 0 0;width:8cqw;height:8cqw;border-radius:50%;border:1px solid #d9b25f;background:#21386f;color:#fff;font-size:4.6cqw;cursor:pointer}" +
     "#plainTitle.pt-hide{opacity:0;pointer-events:none;transition:opacity .35s}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -88,7 +89,22 @@
       hide();
     });
     el.querySelector(".pt-help").addEventListener("click", function () { panel(C.helpHtml); });
-    el.querySelector(".pt-inst").addEventListener("click", function () { panel(C.installHtml); });
+    el.querySelector(".pt-inst").addEventListener("click", function () {
+      panel('<h2>' + C.installTitle + '</h2><p><button type="button" class="pt-b pt-ib" style="width:100%">' + C.instBtn + '</button></p><p class="pt-msg" role="status"></p>' +
+        '<p><button type="button" class="pt-b pt-cb" style="width:100%;min-height:10cqw;font-size:3.8cqw">' + C.copyBtn + '</button></p>' + C.installHtml);
+      var p = el.querySelector(".pt-panel"), msg = p.querySelector(".pt-msg");
+      p.querySelector(".pt-ib").addEventListener("click", function () {
+        var e = window.__bip;
+        if (!e) { msg.textContent = C.instManual; return; }
+        msg.textContent = C.instReady;
+        e.prompt(); e.userChoice.then(function (r) { if (r && r.outcome === "accepted") msg.textContent = C.instDone; window.__bip = null; }).catch(function () {});
+      });
+      p.querySelector(".pt-cb").addEventListener("click", function () {
+        var u = location.origin + location.pathname;
+        (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { msg.textContent = C.copied; }, function () { msg.textContent = u; });
+      });
+    });
+    window.addEventListener("appinstalled", function () { var m = el.querySelector(".pt-msg"); if (m) m.textContent = C.instDone; });
     var n = 0; (function tryCopy() { if (!copyMap() && n++ < 30) setTimeout(tryCopy, 150); })();
     var b = el.querySelector(".pt-buy");
     if (b) b.addEventListener("click", function () { try { if (window.gtag) gtag("event", "trial_title_buy"); } catch (e) {} });
