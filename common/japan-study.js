@@ -251,7 +251,10 @@
   const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
   let audio;
   function chime(notes) {
-    if (!state.blankSound) return;
+    if (state.blankSound) playChime(notes);
+  }
+  const missNotes=[330,247];
+  function playChime(notes) {
     try {
       audio ||= new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state==='suspended') audio.resume();
@@ -616,7 +619,7 @@
       if (c!==target) {
         round.wrong[target]=(round.wrong[target]||0)+1;
         update();
-        chime([330,247]);
+        chime(missNotes);
         record(target,false,capital);
         msg.dataset.miss=true;
         msg.textContent=t('もう一度！','Try another spot.');
@@ -909,5 +912,5 @@
       if(parts.length) node.replaceWith(...parts,str.slice(offset));
     }
   }
-  window.JapanStudy={record,mount,prepare,decorate:annotate};
+  window.JapanStudy={record,mount,prepare,decorate:annotate,playMiss:()=>playChime(missNotes)};
 })();

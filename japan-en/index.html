@@ -2829,12 +2829,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     playTone(783.99, now + 0.18, 0.22, "sine");
   }
   function playWrongSound() {
-    if (!soundOn) return;
-    var ctx = getCtx();
-    if (!ctx) return;
-    if (ctx.state === "suspended") ctx.resume();
-    var now = ctx.currentTime;
-    playTone(220, now, 0.22, "sawtooth", 0.09);
+    if (soundOn) window.JapanStudy?.playMiss?.();
   }
 
   // ---------- theme ----------
@@ -4660,7 +4655,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=24"></script>
+<script src="../common/japan-study.js?v=25"></script>
 <script src="../common/plain-title.js?v=24"></script>
 </body>
 </html>
