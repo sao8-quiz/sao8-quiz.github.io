@@ -13,7 +13,7 @@
     var o = {}; for (var a in f) o[a] = f[a]; for (var b in e) o[b] = e[b]; if (/\/$/.test(o.url)) o.url += "en.html"; return o;
   }).filter(Boolean); }
 
-  function trial(){ try { return !localStorage.getItem(C.unlockKey); } catch(e){ return true; } }
+  function trial(){ if (typeof C.isTrial === "boolean") return C.isTrial; try { return !localStorage.getItem(C.unlockKey); } catch(e){ return true; } }
   TB.isTrial = trial;
   TB.track = function(name, feature){ try { gtag('event', name, { feature: feature || "unknown" }); } catch(e){} };
 

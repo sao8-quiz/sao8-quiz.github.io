@@ -21,19 +21,22 @@
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
     "#plainTitle .pt-t1{position:absolute;top:8.5%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:11.5cqw;letter-spacing:.03em;text-shadow:0 .6cqw 0 #0007;line-height:1.1}" +
     "#plainTitle .pt-t2{position:absolute;top:16%;left:0;right:0;text-align:center;color:#ffd36e;font-weight:800;font-size:4.4cqw}" +
-    "#plainTitle .pt-menu{position:absolute;left:8%;right:8%;top:51%;display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}" +
+    "#plainTitle .pt-menu{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(84%,360px);top:53%;display:grid;grid-template-columns:1fr 1fr;gap:min(1.6cqw,10px)}" +
     "#plainTitle .pt-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;box-sizing:border-box;min-height:12cqw;padding:2cqw 1cqw;border-radius:2.4cqw;border:1px solid #d9b25f;background:linear-gradient(#21386f,#0f2d5c 55%,#0b2350);color:#fff3dc;font:800 4.3cqw/1.15 system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;text-decoration:none;text-align:center;cursor:pointer;box-shadow:inset 0 .3cqw 0 #ffffff26,0 .8cqw 1.8cqw #0006}" +
     "#plainTitle .pt-b small{font-size:3.4cqw;font-weight:700;opacity:.95}" +
     "#plainTitle .pt-wide{grid-column:1/-1}" +
     "#plainTitle .pt-big{min-height:17cqw;font-size:6.2cqw}" +
+    "#plainTitle .pt-menu .pt-b{min-height:min(11.7cqw,66px);padding:min(1.4cqw,8px) 1cqw;font-size:min(4cqw,20px);border-radius:min(1.6cqw,7px)}" +
+    "#plainTitle .pt-menu .pt-big{min-height:min(15.8cqw,110px);font-size:min(5.6cqw,30px)}" +
+    "#plainTitle .pt-menu small{font-size:min(3.2cqw,17px)}" +
     "#plainTitle .pt-buy{background:linear-gradient(#e8c67a,#c99a3e 55%,#a87a28);color:#3a2400;border-color:#ffe3a0}" +
     "#plainTitle .pt-buy small{color:#3a2400}" +
-    "#plainTitle .pt-lang{position:absolute;top:2.4%;right:3.5%;z-index:2;padding:1.4cqw 3.4cqw;border-radius:999px;background:#ffffff22;color:#fff;border:1px solid #ffd36e;font-weight:800;font-size:3.6cqw;text-decoration:none}" +
-    "#plainTitle .pt-badge{position:absolute;top:2.4%;left:3.5%;z-index:2;padding:1.4cqw 3.4cqw;border-radius:999px;background:#2e7d5b;color:#fff;font-weight:800;font-size:3.4cqw}" +
+    "#plainTitle .pt-lang{position:absolute;top:2.4%;right:3.5%;z-index:2;padding:min(1.4cqw,5px) min(3.4cqw,14px);border-radius:999px;background:#ffffff22;color:#fff;border:1px solid #ffd36e;font-weight:800;font-size:min(3.6cqw,17px);text-decoration:none}" +
+    "#plainTitle .pt-badge{position:absolute;top:2.4%;left:3.5%;z-index:2;padding:min(1.4cqw,5px) min(3.4cqw,14px);border-radius:999px;background:#2e7d5b;color:#fff;font-weight:800;font-size:3.4cqw}" +
     "#plainTitle .pt-panel{position:absolute;left:5%;right:5%;top:6%;bottom:6%;z-index:5;overflow:auto;padding:5cqw 5cqw 6cqw;border-radius:3cqw;border:1px solid #d9b25f;background:#0d1b46;color:#fff3dc;font-size:3.7cqw;line-height:1.6;box-shadow:0 2cqw 6cqw #000a}" +
     "#plainTitle .pt-about summary{list-style:none}#plainTitle .pt-about summary::-webkit-details-marker{display:none}" +
     "#plainTitle .pt-about[open] summary span span{display:inline-block;transform:rotate(-90deg)}" +
-    "#plainTitle .pt-about .pt-panel{top:auto;bottom:14.2cqw;left:-3cqw;right:-3cqw;box-sizing:border-box;max-height:calc(45dvh + 54cqw);font-size:4cqw}" +
+    "#plainTitle .pt-about .pt-panel{top:auto;bottom:min(13.3cqw,76px);left:50%;transform:translateX(-50%);right:auto;width:90cqw;box-sizing:border-box;max-height:calc(47dvh + min(54cqw,360px));font-size:min(4cqw,24px)}" +
     "#plainTitle .pt-about p{margin:1.2cqw 0 0}#plainTitle .pt-about strong{color:#ffdb83;white-space:nowrap}" +
     "#plainTitle .pt-panel[hidden]{display:none}" +
     "#plainTitle .pt-panel h2{margin:0 0 2cqw;font-size:5.4cqw;color:#ffd36e}#plainTitle .pt-panel h3{margin:4cqw 0 1cqw;font-size:4.3cqw;color:#ffd36e}" +

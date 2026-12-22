@@ -3131,15 +3131,31 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
 
   var BOOTH_URL = "https://sao8.booth.pm/items/9101123";
+  window.SAO8_LANG = document.documentElement.lang;
+  window.TB_CONFIG = {
+    site: "japan", isTrial: TRIAL_BUILD, booth: BOOTH_URL,
+    semiModes: ["flag", "silhouette"], semiPrefix: "sao8_semi_japan_",
+    lockInfo: {"capitalWeak": ["苦手な県庁所在地", "まちがえた県庁所在地だけを集めて、くり返し練習できます。"],
+      "capitalReverse": ["県庁所在地の逆引き", "県庁所在地の名前を見て、地図から場所を探します。"],
+      "kana": ["50音順の学習", "47都道府県を50音順に1つずつ学べます。"],
+      "weak": ["苦手県の復習", "まちがえた都道府県だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"],
+      "reverseBlock": ["逆引き Lv.2", "県名を見て、同じ地方の中から場所を探します。Lv.1の次のステップです。"],
+      "reverseMid": ["逆引き Lv.3", "ヒントなしで、日本地図全体から探します。まちがえても何度でもやり直せます。"],
+      "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、日本地図はもう完璧です。"],
+      "mastery": ["習得マップ", "都道府県ごとの得意・苦手が、地図の色でひと目でわかります。"],
+      "flag": ["県旗", "購入版なら、47都道府県すべての県旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 県旗クイズの続きは購入版で（体験版は1日5問まで）"],
+      "silhouette": ["シルエット", "購入版なら、47都道府県すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}
+  };
   var LOCKED_MODES = [
-    "capitalRandom", "capitalKana", "capitalWeak", "capitalReverse",
+    "capitalWeak", "capitalReverse",
     "kana", "weak",
     "reverseBlock", "reverseMid", "reverse"
   ];
   function isLockedMode(mode) {
     return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1;
   }
-  function openTrialLock() {
+  function openTrialLock(key) {
+    if (window.TB) TB.lock(key);
     var ov = document.getElementById("trialLockOverlay");
     if (ov) ov.classList.add("show");
   }
@@ -3599,8 +3615,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   var autoTourState = { active: false, idx: 0, timer: null, paused: false };
 
   function syncWeakModeButton() {
-    if (els.weakModeBtn) els.weakModeBtn.disabled = weakCodes().length === 0;
-    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = capitalWeakCodes().length === 0;
+    if (els.weakModeBtn) els.weakModeBtn.disabled = !TRIAL_BUILD && weakCodes().length === 0;
+    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = !TRIAL_BUILD && capitalWeakCodes().length === 0;
   }
 
   // 逆引きLv.4の地域限定セレクタ自体の色付けはしない（Lv.4ボタンの点灯と
@@ -3661,6 +3677,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
+    if (window.TB && TB.semiBlocked(mode)) { openTrialLock(mode); return; }
     stopAutoTour();
     allStates.mode = mode;
     if (REGION_MODES.indexOf(mode) !== -1) lastRegionMode = mode;
@@ -4027,6 +4044,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     var isCorrect = chosenCode === currentCode;
     var isRetry = isReverseMode(game.mode) && game.mode !== "reverse";
     var isRetryMiss = isRetry && !isCorrect;
+    if (window.TB && TB.semiBlocked(game.mode)) { openTrialLock(game.mode); return; }
     if (!isRetryMiss) answeredThisRound = true;
     var countThisMiss = !isCorrect && !reverseRetryMissed;
     if (!isCorrect) reverseRetryMissed = true;
@@ -4867,7 +4885,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         b.insertAdjacentText("afterbegin", "🔒 ");
       }
       b.addEventListener("click", function () {
-        if (isLockedMode(b.dataset.mode)) { openTrialLock(); return; }
+        if (isLockedMode(b.dataset.mode)) { openTrialLock(b.dataset.mode); return; }
         startMode(b.dataset.mode);
       });
     });
@@ -4884,9 +4902,17 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show");
       });
     }
-    if (TRIAL_BUILD && els.encyBtn) els.encyBtn.classList.add("trial-locked");
 
-    els.nextBtn.addEventListener("click", function () { game.idx++; renderRound(); });
+
+    els.nextBtn.addEventListener("click", function () {
+      if (window.TB && TB.isSemi(game.mode) && !TB.semiBlocked(game.mode)) TB.semiBump(game.mode);
+      if (window.TB && TB.semiBlocked(game.mode) && Object.keys(game.answered).length < game.total) {
+        openTrialLock(game.mode);
+        return;
+      }
+      game.idx++;
+      renderRound();
+    });
     els.hintBtn.addEventListener("click", showHint);
     els.zoomToggle.addEventListener("click", function () {
       if (isRegionFiltered(game.mode)) {
@@ -4955,7 +4981,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     if (mBtn && mOv) {
       if (TRIAL_BUILD) mBtn.classList.add("trial-locked");
       mBtn.addEventListener("click", function () {
-        if (TRIAL_BUILD) { openTrialLock(); return; }
+        if (TRIAL_BUILD) { openTrialLock("mastery"); return; }
         renderMastery(); mOv.classList.add("show");
       });
       if (mClose) mClose.addEventListener("click", function () { mOv.classList.remove("show"); });
@@ -4963,8 +4989,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
 
     els.encyBtn.addEventListener("click", function () {
-      if (TRIAL_BUILD) { openTrialLock(); return; }
+      if (TRIAL_BUILD && !window.TB) { openTrialLock("ency"); return; }
       renderEncyclopedia(); els.encyOverlay.classList.add("show");
+      if (TRIAL_BUILD) TB.encyPreview(els.encyList);
     });
     els.encyClose.addEventListener("click", function () { els.encyOverlay.classList.remove("show"); });
     els.encyOverlay.addEventListener("click", function (e) { if (e.target === els.encyOverlay) els.encyOverlay.classList.remove("show"); });
@@ -5020,7 +5047,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
     syncWeakModeButton();
     var startupMode = allStates.mode || "random";
-    if (isLockedMode(startupMode)) startupMode = "random";
+    if (isLockedMode(startupMode) || (window.TB && TB.semiBlocked(startupMode))) startupMode = "random";
     startMode(startupMode);
   }
 
@@ -5069,7 +5096,8 @@ b.addEventListener('click',function(){
 });
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
-<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "helpHtml": "<h2>使い方</h2><h3>クイズ</h3><ul><li><b>ランダム・地域順：</b>光った県の名前を選びます。</li><li><b>漢字入力：</b>県名を漢字で入力します。</li><li><b>シルエット・県旗：</b>形や県旗から県を当てます。</li></ul><h3>県庁</h3><ul><li>県庁所在地を覚えます（購入版）。</li></ul><h3>学習</h3><ul><li><b>50音順：</b>県を1つずつ順に学びます（購入版）。</li><li><b>苦手県：</b>まちがえた県だけをくり返します（購入版）。</li><li><b>自動解説：</b>地図を見ながらテーマごとに学べます。</li></ul><h3>逆引き</h3><ul><li>県名を見て、地図から場所を探します。Lv.1〜4（Lv.2〜4は購入版）。</li></ul><h3>画面上のボタン</h3><ul><li>🔊 効果音のオン・オフ／🌓 表示の明るさ／📊 習得マップ／📖 豆知識図鑑／🔄 いまのモードをやり直す／🗑️ 進み具合を消す</li></ul><p>学習記録はこの端末のブラウザに保存されます。</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
+<script src="../common/trial-boost.js?v=9"></script>
+<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "日本地図クイズ", "sub": "47都道府県を地図で覚えよう", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円・買い切り", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "helpHtml": "<h2>使い方</h2><h3>クイズ</h3><ul><li><b>ランダム・地域順：</b>光った県の名前を選びます。</li><li><b>漢字入力：</b>県名を漢字で入力します。</li><li><b>シルエット・県旗：</b>形や県旗から県を当てます。緑の鍵は体験版で各1日5問まで。上限に達すると黄色に変わります。</li></ul><h3>県庁</h3><ul><li>ランダム・50音別で県庁所在地を学べます。苦手県庁と逆引きは購入版で使えます。</li></ul><h3>学習</h3><ul><li><b>50音順：</b>県を1つずつ順に学びます（購入版）。</li><li><b>苦手県：</b>まちがえた県だけをくり返します（購入版）。</li><li><b>自動解説：</b>地図を見ながらテーマごとに学べます。</li></ul><h3>逆引き</h3><ul><li>県名を見て、地図から場所を探します。Lv.1〜4（Lv.2〜4は購入版）。</li></ul><h3>画面上のボタン</h3><ul><li>🔊 効果音のオン・オフ／🌓 表示の明るさ／📊 習得マップ／📖 豆知識図鑑／🔄 いまのモードをやり直す／🗑️ 進み具合を消す</li></ul><p>学習記録はこの端末のブラウザに保存されます。</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
 <template id="plainAbout">
 <h2>この教材について</h2>
 <p>日本の<strong>47都道府県</strong>の名前と位置を、地図を見ながら結びつけるための学習教材です。</p>
@@ -5084,6 +5112,6 @@ b.addEventListener('click',function(){
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=8"></script>
+<script src="../common/plain-title.js?v=9"></script>
 </body>
 </html>

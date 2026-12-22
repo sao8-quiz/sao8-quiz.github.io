@@ -2496,15 +2496,31 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
 
   var BOOTH_URL = "https://sao8.booth.pm/items/9471454";
+  window.SAO8_LANG = document.documentElement.lang;
+  window.TB_CONFIG = {
+    site: "japan-en", isTrial: TRIAL_BUILD, booth: BOOTH_URL,
+    semiModes: ["flag", "silhouette"], semiPrefix: "sao8_semi_japan_",
+    lockInfo: {"capitalWeak": ["Capitals review", "Practice only the capitals you got wrong, again and again."],
+      "capitalReverse": ["Find the capital", "See a capital's name and find its prefecture on the map."],
+      "kana": ["Learn A–Z", "Go through all 47 prefectures one at a time."],
+      "weak": ["Review", "Practice only the prefectures you got wrong. Watch your weak spots shrink."],
+      "reverseBlock": ["Find Lv.2", "See a prefecture's name and find it within its region. The next step after Lv.1."],
+      "reverseMid": ["Find Lv.3", "No hints — find it anywhere on the map of Japan. Wrong taps are fine; keep trying."],
+      "reverse": ["Find Lv.4", "No hints and only one tap. Get them all right and you know the map of Japan perfectly."],
+      "mastery": ["Mastery map", "See at a glance, by color, which prefectures you know and which you don't."],
+      "flag": ["Flags", "The full version lets you try all 47 prefectural flags. In the free trial you get 5 more tomorrow.", "🔒 More flag questions in the full version (free trial: 5 a day)"],
+      "silhouette": ["Silhouette", "The full version lets you try all 47 shapes. In the free trial you get 5 more tomorrow.", "🔒 More shape questions in the full version (free trial: 5 a day)"]}
+  };
   var LOCKED_MODES = [
-    "capitalRandom", "capitalKana", "capitalWeak", "capitalReverse",
+    "capitalWeak", "capitalReverse",
     "kana", "weak",
     "reverseBlock", "reverseMid", "reverse"
   ];
   function isLockedMode(mode) {
     return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1;
   }
-  function openTrialLock() {
+  function openTrialLock(key) {
+    if (window.TB) TB.lock(key);
     var ov = document.getElementById("trialLockOverlay");
     if (ov) ov.classList.add("show");
   }
@@ -2964,8 +2980,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   var autoTourState = { active: false, idx: 0, timer: null, paused: false };
 
   function syncWeakModeButton() {
-    if (els.weakModeBtn) els.weakModeBtn.disabled = weakCodes().length === 0;
-    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = capitalWeakCodes().length === 0;
+    if (els.weakModeBtn) els.weakModeBtn.disabled = !TRIAL_BUILD && weakCodes().length === 0;
+    if (els.capitalWeakModeBtn) els.capitalWeakModeBtn.disabled = !TRIAL_BUILD && capitalWeakCodes().length === 0;
   }
 
   // 逆引きLv.4の地域限定セレクタ自体の色付けはしない（Lv.4ボタンの点灯と
@@ -3026,6 +3042,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   window.__jpqStartFresh = function () { startMode("random", true); };
   function startMode(mode, forceFresh) {
+    if (window.TB && TB.semiBlocked(mode)) { openTrialLock(mode); return; }
     stopAutoTour();
     allStates.mode = mode;
     if (REGION_MODES.indexOf(mode) !== -1) lastRegionMode = mode;
@@ -3396,6 +3413,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     var isCorrect = chosenCode === currentCode;
     var isRetry = isReverseMode(game.mode) && game.mode !== "reverse";
     var isRetryMiss = isRetry && !isCorrect;
+    if (window.TB && TB.semiBlocked(game.mode)) { openTrialLock(game.mode); return; }
     if (!isRetryMiss) answeredThisRound = true;
     var countThisMiss = !isCorrect && !reverseRetryMissed;
     if (!isCorrect) reverseRetryMissed = true;
@@ -4180,7 +4198,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         b.insertAdjacentText("afterbegin", "🔒 ");
       }
       b.addEventListener("click", function () {
-        if (isLockedMode(b.dataset.mode)) { openTrialLock(); return; }
+        if (isLockedMode(b.dataset.mode)) { openTrialLock(b.dataset.mode); return; }
         startMode(b.dataset.mode);
       });
     });
@@ -4197,9 +4215,17 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
         if (e.target === els.trialLockOverlay) els.trialLockOverlay.classList.remove("show");
       });
     }
-    if (TRIAL_BUILD && els.encyBtn) els.encyBtn.classList.add("trial-locked");
 
-    els.nextBtn.addEventListener("click", function () { game.idx++; renderRound(); });
+
+    els.nextBtn.addEventListener("click", function () {
+      if (window.TB && TB.isSemi(game.mode) && !TB.semiBlocked(game.mode)) TB.semiBump(game.mode);
+      if (window.TB && TB.semiBlocked(game.mode) && Object.keys(game.answered).length < game.total) {
+        openTrialLock(game.mode);
+        return;
+      }
+      game.idx++;
+      renderRound();
+    });
     els.hintBtn.addEventListener("click", showHint);
     els.zoomToggle.addEventListener("click", function () {
       if (isRegionFiltered(game.mode)) {
@@ -4265,8 +4291,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.clearAllConfirmYes.addEventListener("click", clearAllProgress);
 
     els.encyBtn.addEventListener("click", function () {
-      if (TRIAL_BUILD) { openTrialLock(); return; }
+      if (TRIAL_BUILD && !window.TB) { openTrialLock("ency"); return; }
       renderEncyclopedia(); els.encyOverlay.classList.add("show");
+      if (TRIAL_BUILD) TB.encyPreview(els.encyList);
     });
     els.encyClose.addEventListener("click", function () { els.encyOverlay.classList.remove("show"); });
     els.encyOverlay.addEventListener("click", function (e) { if (e.target === els.encyOverlay) els.encyOverlay.classList.remove("show"); });
@@ -4322,14 +4349,15 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
     syncWeakModeButton();
     var startupMode = allStates.mode || "random";
-    if (isLockedMode(startupMode)) startupMode = "random";
+    if (isLockedMode(startupMode) || (window.TB && TB.semiBlocked(startupMode))) startupMode = "random";
     startMode(startupMode);
   }
 
   document.addEventListener("DOMContentLoaded", init);
 })();
 </script>
-<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "Japan Map Quiz", "sub": "Learn all 47 prefectures on the map", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300 · one-time", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "helpHtml": "<h2>How to use</h2><h3>Quiz</h3><ul><li><b>Random / By region:</b> name the highlighted prefecture.</li><li><b>Type it:</b> type the prefecture's name.</li><li><b>Silhouette / Flags:</b> guess the prefecture from its shape or flag.</li></ul><h3>Capitals</h3><ul><li>Learn the prefectural capitals (full version).</li></ul><h3>Learn</h3><ul><li><b>A–Z:</b> go through the prefectures one by one (full version).</li><li><b>Review:</b> practice only the ones you missed (full version).</li><li><b>Auto tour:</b> watch the map and learn topic by topic.</li></ul><h3>Find</h3><ul><li>See a prefecture's name and find it on the map. Lv.1–4 (Lv.2–4 in the full version).</li></ul><h3>Buttons at the top</h3><ul><li>🔊 sound on/off · 🌓 light/dark · 📖 fact book · 🔄 restart this mode · 🗑️ erase progress</li></ul><p>Your progress is saved in this browser on this device.</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
+<script src="../common/trial-boost.js?v=9"></script>
+<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "Japan Map Quiz", "sub": "Learn all 47 prefectures on the map", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300 · one-time", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "helpHtml": "<h2>How to use</h2><h3>Quiz</h3><ul><li><b>Random / By region:</b> name the highlighted prefecture.</li><li><b>Type it:</b> type the prefecture's name.</li><li><b>Silhouette / Flags:</b> guess the prefecture from its shape or flag. A green lock means 5 questions per mode each day in the trial. It turns yellow at the limit.</li></ul><h3>Capitals</h3><ul><li>Practice capitals in Random or A–Z order. Review and Find require the full version.</li></ul><h3>Learn</h3><ul><li><b>A–Z:</b> go through the prefectures one by one (full version).</li><li><b>Review:</b> practice only the ones you missed (full version).</li><li><b>Auto tour:</b> watch the map and learn topic by topic.</li></ul><h3>Find</h3><ul><li>See a prefecture's name and find it on the map. Lv.1–4 (Lv.2–4 in the full version).</li></ul><h3>Buttons at the top</h3><ul><li>🔊 sound on/off · 🌓 light/dark · 📖 fact book · 🔄 restart this mode · 🗑️ erase progress</li></ul><p>Your progress is saved in this browser on this device.</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
 <template id="plainAbout">
 <h2>About this resource</h2>
 <p>Learn the names of <strong>Japan’s 47 prefectures</strong> and where to find them on the map.</p>
@@ -4344,6 +4372,6 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 window.PLAIN_TITLE.about = "About this resource";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=8"></script>
+<script src="../common/plain-title.js?v=9"></script>
 </body>
 </html>
