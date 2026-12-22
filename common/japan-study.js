@@ -9,7 +9,7 @@
     try { return JSON.parse(localStorage.getItem(prefix+key+'_v1')) || {}; } catch { return {}; }
   };
   const state = read('study');
-  for (const key of ['places','capitals','missed','blank']) state[key] ||= {};
+  for (const key of ['places','capitals','missed','blank','blankCapitals','blankBest']) state[key] ||= {};
   const count = map => codes.filter(c=>map[c]).length;
   let root, dlg, bars;
   function save() {
@@ -103,6 +103,15 @@
     .blank-main .atlas{overflow:auto;border-radius:12px;background:#e4f4f8;container-type:size;min-height:0;display:grid;grid-template:100% / 100%;place-items:safe center}
     .blank-main .atlas svg{width:min(100cqw,100cqh,600px);max-width:none;touch-action:manipulation}
     .blank-main .blank-pick{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+    .blank-controls .subjects,.blank-controls .race-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+    .blank-controls .subjects button{flex:1;padding:6px 2px;min-height:36px}
+    .blank-controls .subjects [aria-pressed=true]{background:#143c64;color:white;border-color:#143c64}
+    .blank-controls .race-row{justify-content:space-between;font-size:.88em;font-variant-numeric:tabular-nums}
+    .blank-controls .race-row button{background:#fff2cd;color:#714716;border-color:#cc9f45;padding:6px 8px;min-height:34px}
+    .blank-controls .race-clock{font:700 1.6em/1.4 system-ui;font-variant-numeric:tabular-nums;color:#116d71;text-align:center}
+    .blank-controls .blank-pick select:disabled{opacity:1;color:#133554;-webkit-text-fill-color:#133554;appearance:none}
+    .blank-screen .blank-controls [role=status]{font-size:.9em;line-height:1.4;min-height:1.4em}
+    .blank-controls [role=status]:not([data-miss]){color:#135d60}
     .blank-pick b{margin-left:auto}
     .blank-pick select{flex:1;text-align:left;padding-inline:12px}
     .blank-pick .zoom{min-width:44px}
@@ -131,6 +140,8 @@
       .blank-screen footer{grid-area:1/2;border:0;padding:0}
       .blank-screen .back-title{width:auto;min-height:36px;padding:4px 10px}
       .blank-main .blank-controls{padding:0}
+      .blank-controls .subjects button,.blank-controls .race-row button{min-height:30px;padding-block:3px}
+      .blank-controls .subjects,.blank-controls .race-row{margin-bottom:2px}
       .blank-screen .blank-pick>*{padding-block:6px}
       .blank-screen .orders{gap:3px;margin-top:2px}
       .blank-screen .orders button{min-height:32px}
@@ -147,7 +158,7 @@
     stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button type="button"></button><button class="study-blank" type="button">${t('白地図で腕試し','Blank map')} ›</button></div>`);
     bars=stage.querySelector('.study-tools button');
     bars.onclick=progress;
-    stage.querySelector('.study-blank').onclick=blank;
+    stage.querySelector('.study-blank').onclick=()=>blank();
     dlg=document.createElement('dialog');
     dlg.className='study-dialog';
     document.body.append(dlg);
@@ -173,38 +184,92 @@
       <small>${remaining.map(k=>pref(k.slice(1)).name+(k[0]==='C'?t('（県庁）',' (capital)'):'')).join(' · ')}</small>`);
     annotate(dlg);
   }
-  function blank() {
+  function clockText(ms) {
+    const tenths=Math.floor(ms/100);
+    return Math.floor(tenths/600)+':'+String(Math.floor(tenths/10)%60).padStart(2,'0')+'.'+tenths%10;
+  }
+  function blank(trial=false) {
+    const capital=state.blankSubject==='capitals';
+    const subject=capital?'capitals':'places';
+    // Keep existing prefecture saves intact. Timed runs have their own temporary map.
+    const mapKey=capital?'blankCapitals':'blank';
+    const orderKey=capital?'capitalBlankOrder':'blankOrder';
+    const modeKey=capital?'capitalBlankMode':'blankMode';
+    const filled=trial?{}:state[mapKey];
+    const prompt=c=>capital?pref(c).capital:pref(c).name;
+    const pair=c=>capital?prompt(c)+' → '+pref(c).name:prompt(c);
+    const instruction=capital?t('この都市がある都道府県をタップ','Tap the prefecture of this capital'):t('選んだ都道府県をタップ','Tap the selected prefecture');
     const modes = {
       north:t('北から','North first'), south:t('南から','South first'),
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
     };
-    const todo=(state.blankOrder || codes).filter(c=>!state.blank[c]);
+    const todo=(trial?shuffle(codes):state[orderKey] || codes).filter(c=>!filled[c]);
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
-      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${state.blank[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
+      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <div class="blank-controls">
-      <p>${t('名前を選び、地図の場所をタップ。正解すると色がつきます。','Pick a name, then tap its location to fill it in.')}</p>
-      <p class="blank-pick"><select aria-label="${t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
-      <p role="status"></p>
-      <details><summary>${t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
-      <small style="margin-top:10px">${t('出題順を選んでやり直す','Start over in this order')}</small>
+      <div class="subjects">
+        <button data-subject="places" aria-pressed="${!capital}" ${trial?'disabled':''}>${t('都道府県','Prefectures')}</button>
+        <button data-subject="capitals" aria-pressed="${capital}" ${trial?'disabled':''}>${t('県庁所在地','Capitals')}</button>
+      </div>
+      <div class="race-row">
+        <button class="race">${trial?t('計測をやめる','Stop trial'):t('タイムトライアル','Time trial')}</button>
+        <span>${t('ベスト','Best')} <span class="best"></span></span>
+      </div>
+      <p class="blank-pick"><select ${trial?'disabled':''} aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <p role="status">${instruction}</p>
+      ${trial?'<div class="race-clock" role="timer"></div><small style="text-align:center">'+t('全47問・ランダム出題','47 questions in random order')+'</small>':''}
+      <details><summary>${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</summary><small class="filled"></small></details>
+      <div ${trial?'hidden':''}><small>${t('出題順を選んでやり直す','Start over in this order')}</small>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
-        `<button data-order="${key}" aria-pressed="${key===(state.blankMode || 'north')}">${label}</button>`).join('')}</div>
+        `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
       </div></div>
       <footer><button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
-    for(const c of todo) select.add(new Option(pref(c).name,c));
+    for(const c of todo) select.add(new Option(prompt(c),c));
+    const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
+    const best=dlg.querySelector('.best');
+    best.textContent=state.blankBest[subject]?clockText(state.blankBest[subject]):'—';
+    dlg.querySelectorAll('[data-subject]').forEach(button=>{
+      button.onclick=()=>{
+        if (trial || subject===button.dataset.subject) return;
+        state.blankSubject=button.dataset.subject;
+        save();
+        blank();
+      };
+    });
+    race.onclick=()=>blank(!trial);
+    const start=performance.now();
+    let frame;
+    function tick() {
+      if (!dlg.open || !clock.isConnected) return;
+      clock.textContent=clockText(performance.now()-start);
+      frame=requestAnimationFrame(tick);
+    }
+    if (trial) tick();
+    function finish() {
+      cancelAnimationFrame(frame);
+      const elapsed=Math.max(100,Math.round(performance.now()-start));
+      clock.textContent=clockText(elapsed);
+      if (!state.blankBest[subject] || elapsed<state.blankBest[subject]) {
+        state.blankBest[subject]=elapsed;
+        best.textContent=clockText(elapsed);
+        save();
+      }
+      race.textContent=t('練習に戻る','Back to practice');
+    }
     function update() {
-      dlg.querySelector('.filled').textContent=codes.filter(c=>state.blank[c]).map(c=>pref(c).name).join(' · ') || '—';
-      dlg.querySelector('b').textContent=count(state.blank)+'/47';
+      dlg.querySelector('.filled').textContent=codes.filter(c=>filled[c]).map(pair).join(' · ') || '—';
+      dlg.querySelector('b').textContent=count(filled)+'/47';
       if (!select.options.length) {
         select.hidden=true;
-        msg.textContent=t('47都道府県すべて正解です。','All 47 filled in.');
+        if (trial) finish();
+        msg.textContent=t('全47問正解です。','All 47 filled in.');
       }
     }
     update();
-    select.onchange=()=>{msg.textContent='';};
+    select.onchange=()=>{delete msg.dataset.miss;msg.textContent=instruction;};
     dlg.querySelector('.zoom').onclick=e=>{
       const large=svg.style.width==='240%';
       svg.style.width=large?'':'240%';
@@ -213,13 +278,13 @@
     dlg.querySelectorAll('[data-order]').forEach(button=>{
       button.onclick=()=>{
         const mode=button.dataset.order;
-        if (count(state.blank) && !confirm(t(
+        if (count(filled) && !confirm(t(
           '「'+modes[mode]+'」で白地図をやり直しますか？ 学習記録は残ります。',
           'Restart the blank map ('+modes[mode]+')? Your progress will be kept.'
         ))) return;
-        state.blank={};
-        state.blankMode=mode;
-        state.blankOrder=blankOrder(mode);
+        state[mapKey]={};
+        state[modeKey]=mode;
+        state[orderKey]=blankOrder(mode);
         save();
         blank();
       };
@@ -227,17 +292,19 @@
     function guess(path) {
       const c=path.dataset.code, target=select.value;
       if (!c || !target) return;
-      if (state.blank[c]) {msg.textContent=pref(c).name;return;}
+      delete msg.dataset.miss;
+      if (filled[c]) {msg.textContent=pair(c);return;}
       if (c!==target) {
-        record(target,false);
+        record(target,false,capital);
+        msg.dataset.miss=true;
         msg.textContent=t('もう一度、場所を探そう。','Try another spot.');
         path.animate([{fill:'#fb9884'},{fill:'#fff'}],450);
         return;
       }
-      state.blank[c]=true;
-      record(c,true);
+      filled[c]=true;
+      record(c,true,capital);
       path.setAttribute('fill','#51bba0');
-      msg.textContent='✓ '+pref(c).name;
+      msg.textContent='✓ '+pair(c);
       const index=select.selectedIndex;
       select.remove(index);
       if(select.options.length) select.selectedIndex=index%select.options.length;
