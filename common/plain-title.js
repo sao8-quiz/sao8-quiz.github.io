@@ -144,6 +144,10 @@
     #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
     #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
     #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
+    #plainTitle .pt-menu .pt-start{background:linear-gradient(#ee6a45,#d0452c);border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566;font-size:115%;animation:ptStartPulse 2s ease-in-out infinite}
+    #plainTitle .pt-menu .pt-start small{color:#fff3e8}
+    @keyframes ptStartPulse{0%,100%{transform:scale(1);box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566}50%{transform:scale(1.04);box-shadow:0 4px 0 #84271a,0 0 0 2.2cqw #ee6a4500}}
+    @media (prefers-reduced-motion:reduce){#plainTitle .pt-menu .pt-start{animation:none}}
     #plainTitle .pt-menu .pt-buy{-webkit-tap-highlight-color:transparent;background:#ffd267;color:#423116}
     #plainTitle .pt-menu .pt-b:active{transform:translateY(2px);box-shadow:none}
     #plainTitle .pt-menu .pt-b:focus-visible{outline:3px solid #db4b37;outline-offset:2px}
