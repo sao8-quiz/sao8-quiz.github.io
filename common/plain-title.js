@@ -116,6 +116,10 @@
       box-shadow:inset 0 0 0 1px #ad3529,inset 0 0 0 2px #ffda8a,0 .5cqw 0 #81322724}
     #plainTitle .pt-trial i{color:#ffe597;font-style:normal}
     #plainTitle .pt-spark path{fill:#eca51e;stroke:#fffbde;stroke-width:1;transform-origin:0 0}
+    /* Match the pivot (28,47) of the 390 × 260 atlas centered at 35%. */
+    #plainTitle .pt-compass{position:absolute;left:7.179%;top:calc(35% - 21.282cqw);transform:translate(-50%,-50%);
+      width:max(44px,14cqw);aspect-ratio:1;cursor:pointer;touch-action:manipulation;background:transparent;border:0;padding:0;border-radius:50%}
+    #plainTitle .pt-compass:focus-visible{outline:2px solid #12686e;outline-offset:2px}
     #plainTitle .pt-needle{transform-origin:0 0}
     @media (prefers-reduced-motion:no-preference){
       #plainTitle .pt-spark path{animation:atlasTwinkle 5.6s ease-in-out infinite;animation-delay:var(--delay)}
@@ -381,6 +385,7 @@
   }
   var el = document.createElement("div"); el.id = "plainTitle"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", C.title);
   el.innerHTML = '<div class="pt-stage">' + bg +
+    '<button type="button" class="pt-compass" aria-label="' + (english ? 'Swing the compass needle' : '方位磁石の針を揺らす') + '"></button>' +
     '<svg class="pt-map" aria-hidden="true"></svg>' +
     (full ? '<span class="pt-badge">' + C.fullBadge + '</span>' :
       '<span class="pt-badge pt-trial"><i aria-hidden="true">★</i>' + (english ? 'Trial' : '体験版') + '</span>') +
@@ -564,6 +569,24 @@
       });
     }
     window.JapanStudy?.mount(el);
+    const needle = el.querySelector(".pt-needle");
+    let swing;
+    el.querySelector(".pt-compass").addEventListener("click", () => {
+      const current = getComputedStyle(needle).transform;
+      swing?.cancel();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        swing = needle.animate([{opacity:0.45},{opacity:1}], 250);
+        return;
+      }
+      // Advance the idle animation to its still interval before taking over.
+      const idle = needle.getAnimations().find(a => a.animationName === "northSettle");
+      if (idle) idle.currentTime = 2000;
+      const angles = [62,-40,24,-13,6,-2,0];
+      swing = needle.animate([
+        {transform:current, easing:"ease-out"},
+        ...angles.map(angle => ({transform:"rotate("+angle+"deg)", easing:"ease-in-out"}))
+      ], 1540);
+    });
     el.querySelector(".pt-start").addEventListener("click", hide);
     el.querySelector(".pt-fresh").addEventListener("click", function () {
       if (!confirm(C.freshConfirm)) return;
