@@ -43,7 +43,8 @@
     importRecords();
     const style=document.createElement('style');
     style.textContent=`
-    #plainTitle .pt-map{left:31%;width:min(50cqw,27dvh)}
+    #plainTitle .pt-map{left:37%;top:36.5%;width:min(65cqw,34dvh)}
+    #plainTitle .pt-menu{--menu-top:55dvh}
     #plainTitle .pt-map-instruction>span{flex:1}
     #plainTitle .pt-manual summary:has(ruby){display:block}
     #plainTitle .pt-manual summary:has(ruby)::after{float:right}
@@ -51,7 +52,7 @@
     #plainTitle .pt-reading:has(ruby){line-height:1.95}
     #plainTitle .pt-reading:has(ruby) h2{line-height:1.8}
     #plainTitle .pt-reading:has(ruby) strong{white-space:normal}
-    #plainTitle .study-tools{position:absolute;right:5%;top:35%;transform:translateY(-50%);width:38%}
+    #plainTitle .study-tools{position:absolute;right:4%;top:47%;transform:translateY(-50%);width:38%}
     #plainTitle .study-tools button{width:100%;font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
     #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:9cqw}
     #plainTitle .study-kana{position:absolute;top:2.4%;left:41%;z-index:2;padding:1.3cqw 2cqw;background:#fffef7;color:#18436b;border:1px solid #629291;font:bold 3.3cqw system-ui;border-radius:5cqw;cursor:pointer}
