@@ -53,6 +53,7 @@
     #plainTitle .pt-reading:has(ruby) h2{line-height:1.8}
     #plainTitle .pt-reading:has(ruby) strong{white-space:normal}
     #plainTitle .study-tools{position:absolute;right:2.5%;top:48%;transform:translateY(-50%);width:22%}
+    #plainTitle .study-caption{position:absolute;bottom:calc(100% + .8cqw);width:100%;text-align:center;white-space:nowrap;color:#115960;font:750 min(3.2cqw,18px)/1.35 system-ui,sans-serif}
     #plainTitle .study-tools button{width:100%;font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
     #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:14cqw;padding-inline:1cqw;font-size:min(4cqw,22px);white-space:nowrap}
     #plainTitle .study-kana{position:absolute;top:2.4%;left:41%;z-index:2;padding:1.3cqw 2cqw;background:#fffef7;color:#18436b;border:1px solid #629291;font:bold 3.3cqw system-ui;border-radius:5cqw;cursor:pointer}
@@ -186,13 +187,46 @@
 
     .study-dialog .atlas path{cursor:pointer}
     .study-dialog .atlas path:focus-visible{fill:#eeb447}
+    .blank-controls .map-tools{display:flex;align-items:center;gap:4px;font-size:13px;margin:4px 0;white-space:nowrap}
+    .map-tools button{padding:5px 7px;min-height:32px;font-weight:700;background:#f3faf9}
+    .map-tools .scope{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:1;color:#124568}
+    .map-tools .misses{font-weight:700;color:#98461f}
+    .map-tools .hint{background:#fff4ce;color:#774310;border-color:#dfaf48}
+    .map-tools button:disabled{opacity:.5}
+    .blank-screen .atlas path.hinted{fill:#ffdc75;filter:drop-shadow(0 0 5px #ffbe48)}
+    .map-sheet{box-sizing:border-box;width:min(94vw,410px);max-height:91dvh;overflow:auto;border:1px solid #a4bfbd;border-radius:18px;background:#fffdf6;color:#153754;padding:18px;font:600 15px/1.55 system-ui,sans-serif}
+    .map-sheet::backdrop{background:#102d5066}
+    .map-sheet header,.map-sheet .scoreline{display:flex;justify-content:space-between;align-items:center;gap:6px}
+    .map-sheet header{font-size:20px;margin-bottom:12px}
+    .map-sheet button{font:inherit;background:white;color:#105e63;padding:8px;border:1px solid #91b9b7;border-radius:10px;cursor:pointer}
+    .map-sheet header button{padding:0;width:36px;height:36px}
+    .map-sheet .pairs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+    .map-sheet .primary,.map-sheet [aria-pressed=true]{color:white;background:#116d71}
+    .map-sheet .wide{width:100%;margin-top:8px}
+    .map-sheet .scoreline{border-bottom:1px solid #c7dcda;padding:6px 0}
+    .map-sheet .record{color:#985000;background:#fff1c4;text-align:center;border-radius:10px;padding:8px}
+    .map-sheet small{display:block;margin-top:10px;color:#486275}
+    @media(max-height:420px) and (min-width:480px){
+      .blank-controls .map-tools{margin:1px 0;font-size:12px}
+      .map-tools button{min-height:26px;padding:2px 4px}
+      .blank-controls .answer-track{height:34px}
+      .blank-controls .race-info{font-size:11px}
+    }
+    @media(max-height:360px) and (min-width:480px){
+      .blank-screen .blank-controls .orders button{min-height:27px;padding-block:2px}
+      .blank-screen .blank-pick select{min-height:34px;padding-block:0}
+      .blank-screen .blank-controls .reset-best{min-height:24px;padding:1px 5px}
+      .blank-screen .blank-controls .race-info small{display:inline;margin-left:5px}
+      .blank-screen .race-clock{display:inline}
+      .blank-screen .answer-history [role=status]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    }
     .study-dialog select{max-width:70%}
     .study-dialog small{display:block;font-size:.82em}
     .study-dialog [role=status]{color:#a33d21;min-height:1.6em}
     `;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
-    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button class="study-blank" type="button">${t('白地図で<br>腕試し','Blank<br>map')} ›</button></div>`);
+    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><div class="study-caption">${t('シンプル機能','Simple mode')}</div><button class="study-blank" type="button">${t('白地図で<br>腕試し','Blank<br>map')} ›</button></div>`);
     stage.querySelector('.study-blank').onclick=()=>blank();
     dlg=document.createElement('dialog');
     dlg.className='study-dialog';
@@ -211,7 +245,95 @@
     const tenths=Math.floor(ms/100);
     return Math.floor(tenths/600)+':'+String(Math.floor(tenths/10)%60).padStart(2,'0')+'.'+tenths%10;
   }
-  function startBlankRound(subject,mode,enabled) {
+  const areas=[t('全国','Japan'),t('北海道・東北','Hokkaido & Tohoku'),t('関東','Kanto'),t('中部','Chubu'),
+    t('近畿','Kinki'),t('中国','Chugoku'),t('四国','Shikoku'),t('九州・沖縄','Kyushu & Okinawa'),t('復習','Review')];
+  const areaOf=c=>1+[7,14,23,30,35,39,47].findIndex(end=>+c<=end);
+  const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let audio;
+  function chime(notes) {
+    if (!state.blankSound) return;
+    try {
+      audio ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state==='suspended') audio.resume();
+      notes.forEach((hz,i)=>{
+        const osc=audio.createOscillator(), gain=audio.createGain(), at=audio.currentTime+i*.095;
+        osc.frequency.value=hz;
+        gain.gain.setValueAtTime(0,at);
+        gain.gain.linearRampToValueAtTime(.055,at+.012);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+.22);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(at);osc.stop(at+.23);
+      });
+    } catch { /* Sound is optional on devices without Web Audio. */ }
+  }
+  function sheet(title,content) {
+    const panel=document.createElement('dialog');
+    panel.className='map-sheet';
+    panel.setAttribute('aria-label',title);
+    panel.innerHTML=`<header><strong>${title}</strong><button aria-label="${t('閉じる','Close')}">×</button></header>${content}`;
+    document.body.append(panel);
+    panel.querySelector('button').onclick=()=>panel.close();
+    panel.onclose=()=>panel.remove();
+    panel.showModal();
+    return panel;
+  }
+  // Find the closest free label slot, keeping the pin visible in dense areas.
+  function mapLabels(svg,list,name,numbered=false) {
+    svg.querySelector('.map-labels')?.remove();
+    if (!list.length) return;
+    const points=list.map(c=>window.__jpqCapitalPair(c)[2]);
+    const reserved=numbered?points:codes.map(c=>window.__jpqCapitalPair(c)[2]);
+    const boxes=[], lines=[], tags=[];
+    list.forEach((c,i)=>{
+      const [x,y]=points[i], text=name(c);
+      const w=numbered?32:Math.ceil(text.length*(en?14:22))+12, h=30;
+      let slot;
+      for(let r=0;!slot && r<1500;r+=10) {
+        for(let a=0;a<24;a++) {
+          const angle=a*Math.PI/12;
+          const u=x+r*Math.cos(angle), v=y+r*Math.sin(angle);
+          if(u<w/2+2 || u>998-w/2 || v<17 || v>983) continue;
+          if(boxes.some(b=>Math.abs(b.u-u)<(b.w+w)/2+3 && Math.abs(b.v-v)<h+3)) continue;
+          if(reserved.some(([px,py])=>Math.abs(px-u)<w/2+8 && Math.abs(py-v)<h/2+8)) continue;
+          slot={u,v,w};break;
+        }
+      }
+      if(!slot) return;
+      boxes.push(slot);
+      const {u,v}=slot;
+      lines.push(`<path d="M${x} ${y}L${u} ${v}" stroke="#23455d" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#ff7900" stroke="white"/>`);
+      tags.push(`<rect x="${u-w/2}" y="${v-h/2}" width="${w}" height="${h}" rx="7" fill="white" stroke="#296b73"/><text x="${u}" y="${v+7}" text-anchor="middle" font-size="21" font-weight="700" fill="#113454">${text}</text>`);
+    });
+    svg.insertAdjacentHTML('beforeend',`<g class="map-labels" pointer-events="none" aria-hidden="true">${lines.join('')}${tags.join('')}</g>`);
+  }
+  function printMap(list,capital,answers) {
+    const title=(capital?t('県庁所在地','Capitals'):t('都道府県','Prefectures'))+' ・ '+(answers?t('解答','Answers'):t('白地図','Worksheet'));
+    const frame=document.createElement('iframe');
+    frame.style.cssText='position:fixed;left:-200vw;top:0;width:800px;height:1120px;border:none';
+    frame.title=title;
+    document.querySelector('#map-print')?.remove();
+    frame.id='map-print';
+    document.body.append(frame);
+    const doc=frame.contentDocument;
+    doc.open();
+    doc.write(`<!doctype html><meta charset="UTF-8"><title>${title}</title><style>
+      @page{size:A4 portrait;margin:10mm}body{margin:0;color:#153754;font:10pt sans-serif}
+      header{display:flex;align-items:center;justify-content:space-between}strong{font-size:16pt}
+      svg{display:block;margin:auto;width:158mm;height:158mm}
+      section{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4mm}
+      div{border-bottom:1px solid #8399a8;line-height:8mm}b{display:inline-block;width:7mm}
+      footer{font-size:8pt;margin-top:2mm}</style>
+      <header><strong>${title}</strong>${t('名前','Name')} ____________________</header>
+      <svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" fill="white" stroke="${list.includes(c)?'#334b60':'#bcc9d3'}" stroke-width="1.6"/>`).join('')}</svg>
+      <section>${list.map((c,i)=>`<div><b>${i+1}</b>${answers?(capital?pref(c).capital:pref(c).name):''}</div>`).join('')}</section>
+      <footer>${t('地図','Map')} · Geolonia / Wikipedia (GFDL) · https://sao8-quiz.github.io/japan/</footer>`);
+    doc.close();
+    mapLabels(doc.querySelector('svg'),list,c=>list.indexOf(c)+1,true);
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+  }
+  function startBlankRound(subject,mode,enabled,area=0,review=[]) {
+    state.mapRound={area,review,wrong:{}};
     const capital=subject==='capitals';
     state.blankSubject=subject;
     state.blankTimers[subject]={enabled};
@@ -229,16 +351,19 @@
     const mapKey=capital?'blankCapitals':'blank';
     const orderKey=capital?'capitalBlankOrder':'blankOrder';
     const modeKey=capital?'capitalBlankMode':'blankMode';
+    const round=state.mapRound ||= {area:0,wrong:{}};
+    const missCount=()=>Object.values(round.wrong).reduce((sum,n)=>sum+n,0);
     const filled=state[mapKey];
     const prompt=c=>capital?pref(c).capital:pref(c).name;
     const modes = {
       north:t('北から','North first'), south:t('南から','South first'),
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
     };
-    const todo=(state[orderKey] || codes).filter(c=>!filled[c]);
+    const list=(state[orderKey] || codes).filter(c=>round.area===8?round.review.includes(c):!round.area || areaOf(c)===round.area);
+    const todo=list.filter(c=>!filled[c]);
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
-      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':'white'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
+      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <div class="blank-controls">
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
@@ -251,6 +376,12 @@
         </div>
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <div class="map-tools">
+        <button class="scope" aria-label="${t('出題地域','Area')} ${areas[round.area]}">${areas[round.area]} ▾</button>
+        <button class="hint">${t('ヒント','Hint')}</button>
+        <span class="misses"></span>
+        <button class="options">${t('メニュー','Menu')}</button>
+      </div>
       <section class="answer-history">
         <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
         <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
@@ -263,6 +394,86 @@
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
     for(const c of todo) select.add(new Option(prompt(c),c));
+    const find=s=>dlg.querySelector(s);
+    const names=[t('非表示','Off'),t('都道府県','Prefectures'),t('県庁所在地','Capitals')];
+    const history=(state.blankHistory ||= {})[subject] ||= [];
+    const hint=find('.hint'), scope=find('.scope');
+    const refreshLabels=()=>mapLabels(svg,state.labelMode?list.filter(c=>filled[c]):[],
+      c=>state.labelMode===2?pref(c).capital:pref(c).name);
+    refreshLabels();
+    function restart(mode=state[modeKey] || 'north',area=round.area,review=round.review) {
+      startBlankRound(subject,mode,timer.enabled,area,review);
+    }
+    function retry(panel) {
+      panel.close();
+      restart('north',8,Object.keys(round.wrong));
+    }
+    function summary() {
+      const misses=missCount(), pct=Math.round(100*list.length/(list.length+misses));
+      const line=(a,b)=>`<div class="scoreline"><span>${a}</span><strong>${b}</strong></div>`;
+      const panel=sheet(t(`${list.length}問クリア！`,`${list.length} completed!`),`
+        ${areas[round.area]} · ${names[capital?2:1]}
+        ${timer.elapsed?line(timer.partial?t('参考タイム','Practice time'):t('タイム','Time'),clockText(timer.elapsed)):''}
+        ${line(t('ミス','Mistakes'),misses)}
+        ${line(t('正答率','Accuracy'),pct+'%')}
+        ${round.record && state.blankBest[subject]===timer.elapsed?'<p class="record">★ '+t('自己ベスト更新！','New personal best!')+'</p>':''}
+        ${misses?`<button class="wide primary retry">${t('間違えた問題だけ復習','Retry missed questions')} (${Object.keys(round.wrong).length})</button>`:''}
+        <button class="wide view">${t('地図を見る','View map')}</button>
+        <button class="wide again">${t('もう一度','Play again')}</button>`);
+      panel.querySelector('.view').onclick=()=>panel.close();
+      panel.querySelector('.again').onclick=()=>{panel.close();restart();};
+      if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);
+    }
+    scope.onclick=()=>{
+      const panel=sheet(t('地域を選んでスタート','Start a new round'),`
+        <div class="pairs">${areas.slice(0,8).map((a,i)=>`<button data-area="${i}" aria-pressed="${i===round.area}">${a}</button>`).join('')}</div>
+        <small>${t('選ぶと最初から始まります。地域別のタイムは参考記録です。','Choosing an area starts a new round. Regional times are for practice.')}</small>`);
+      panel.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{panel.close();restart(undefined,+b.dataset.area,[]);});
+    };
+    find('.options').onclick=()=>{
+      const panel=sheet(t('白地図メニュー','Map menu'),`
+        <button class="wide sound"></button>
+        <button class="wide labels"></button>
+        <div class="pairs"><button data-print="0">${t('白地図を印刷','Print worksheet')}</button><button data-print="1">${t('解答を印刷','Print answers')}</button></div>
+        <small>${t('印刷範囲','Print area')} · ${areas[round.area]} / ${names[capital?2:1]}</small>
+        <h3>${t('直近のタイム','Recent times')} · ${names[capital?2:1]}</h3>
+        ${history.map(h=>`<div class="scoreline"><span>${areas[h.area]} ${h.partial?t('（参考）','(practice)'):''}</span><span>${t('ミス','Misses')} ${h.misses}</span><strong>${clockText(h.time)}</strong></div>`).join('') || t('まだ記録はありません','No times yet')}
+        <small>${t('ヒント使用・地域別・復習・途中からの計測は参考記録です。','Hints, regional rounds, reviews and late starts count as practice.')}</small>
+        <button class="wide primary done">${t('地図に戻る','Return to map')}</button>`);
+      const sound=panel.querySelector('.sound'), labels=panel.querySelector('.labels');
+      function sync() {
+        sound.textContent=t('効果音','Sound')+'　'+(state.blankSound?'ON':'OFF');
+        sound.setAttribute('aria-pressed',!!state.blankSound);
+        labels.textContent=t('正解した場所の表示','Solved labels')+'　'+names[state.labelMode||0];
+      }
+      sync();
+      sound.onclick=()=>{state.blankSound=!state.blankSound;save();sync();chime([660,880]);};
+      labels.onclick=()=>{state.labelMode=((state.labelMode||0)+1)%3;refreshLabels();save();sync();};
+      panel.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printMap(codes.filter(c=>list.includes(c)),capital,b.dataset.print==='1'));
+      panel.querySelector('.done').onclick=()=>panel.close();
+    };
+    let hintTimeout;
+    function clearHint() {
+      clearTimeout(hintTimeout);
+      svg.querySelectorAll('.hinted').forEach(p=>p.classList.remove('hinted'));
+    }
+    hint.onclick=()=>{
+      const target=select.value;
+      if (!target) return;
+      round.hinted=true;
+      timer.partial=true;
+      save();
+      clearHint();
+      cancelAnimationFrame(frame);
+      showTimer();
+      const area=areaOf(target);
+      svg.querySelectorAll('[data-code]').forEach(p=>{
+        if(areaOf(p.dataset.code)===area && !filled[p.dataset.code]) p.classList.add('hinted');
+      });
+      delete msg.dataset.miss;
+      msg.textContent=areas[area];
+      hintTimeout=setTimeout(clearHint,3000);
+    };
     const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
     const best=dlg.querySelector('.best');
     const resetBest=dlg.querySelector('.reset-best');
@@ -284,7 +495,7 @@
         const nextMode=state[next==='capitals'?'capitalBlankMode':'blankMode'] || 'north';
         timers[subject]={enabled:timer.enabled};
         state[mapKey]={};
-        startBlankRound(next,nextMode,timer.enabled);
+        startBlankRound(next,nextMode,timer.enabled,round.area===8?0:round.area);
       };
     });
     let frame;
@@ -298,7 +509,7 @@
       race.querySelector('span').textContent=timer.enabled?'ON':'OFF';
       clock.parentElement.hidden=!timer.enabled;
       if (!timer.enabled) return;
-      const partial=timer.partial || (!timer.start && !timer.elapsed && count(filled)>0);
+      const partial=round.area!==0 || round.hinted || timer.partial || (!timer.start && !timer.elapsed && count(filled)>0);
       resetBest.hidden=!!partial;
       resetBest.disabled=!state.blankBest[subject];
       best.previousElementSibling.textContent=partial?t('参考','Partial'):t('ベスト','Best');
@@ -322,7 +533,10 @@
       delete timer.start;
       if (!timer.partial && (!state.blankBest[subject] || elapsed<state.blankBest[subject])) {
         state.blankBest[subject]=elapsed;
+        round.record=true;
       }
+      history.unshift({area:round.area,partial:timer.partial,time:elapsed,misses:missCount()});
+      history.splice(5);
       showTimer();
     }
     function markCapital(code) {
@@ -365,23 +579,26 @@
     const rank=c=>filled[c]===true?0:filled[c];
     (state[orderKey] || codes).filter(c=>filled[c]).sort((a,b)=>rank(a)-rank(b)).forEach(c=>addAnswer(c));
     function update() {
-      dlg.querySelector('b').textContent=count(filled)+'/47';
+      dlg.querySelector('.blank-pick b').textContent=count(filled)+'/'+list.length;
+      find('.misses').textContent=t('ミス ','Misses ')+missCount();
       if (!select.options.length) {
         select.hidden=true;
-        msg.textContent=t('全47問正解です。','All 47 filled in.');
+        hint.textContent=t('結果','Results');
+        hint.onclick=summary;
+        msg.textContent=t('クリア！','Complete!');
       }
     }
     update();
-    select.onchange=()=>{delete msg.dataset.miss;msg.textContent='';};
+    select.onchange=()=>{clearHint();delete msg.dataset.miss;msg.textContent='';};
     dlg.querySelector('.zoom').onclick=e=>{
       const large=svg.style.width==='240%';
       svg.style.width=large?'':'240%';
       e.currentTarget.textContent=large?'＋':'−';
     };
     const reset=dlg.querySelector('.blank-reset');
-    if (reset) reset.onclick=()=>startBlankRound(subject,state[modeKey] || 'north',timer.enabled);
+    if (reset) reset.onclick=()=>restart();
     dlg.querySelectorAll('[data-order]').forEach(button=>{
-      button.onclick=()=>startBlankRound(subject,button.dataset.order,timer.enabled);
+      button.onclick=()=>restart(button.dataset.order);
     });
     function guess(event) {
       // Compare input timestamps across reloads, excluding rendering and storage work.
@@ -392,20 +609,30 @@
       delete msg.dataset.miss;
       if (filled[c]) {msg.textContent=prompt(c);return;}
       if (timer.enabled && !timer.start) {
-        timer.partial=count(filled)>0;
+        timer.partial=!!(round.area || round.hinted || count(filled)>0);
         timer.start=at;
         tick();
       }
       if (c!==target) {
+        round.wrong[target]=(round.wrong[target]||0)+1;
+        update();
+        chime([330,247]);
         record(target,false,capital);
         msg.dataset.miss=true;
         msg.textContent=t('もう一度！','Try another spot.');
-        path.animate([{fill:'#fb9884'},{fill:'#fff'}],450);
+        if(motion()) path.animate([{fill:'#fb9884'},{fill:path.getAttribute('fill')}],450);
         return;
       }
       if (timer.start && select.options.length===1) finish(at);
       filled[c]=count(filled)+1;
-      if (capital) markCapital(c);
+      clearHint();
+      if (capital) {
+        markCapital(c);
+        if(motion()) svg.lastElementChild.animate([{r:'0px'},{r:'12px'},{r:'7px'}],400);
+      }
+      refreshLabels();
+      if(motion()) path.animate([{fill:'#fff4ae'},{fill:'#ffe692'},{fill:'#51bba0'}],480);
+      chime(select.options.length===1?[523,659,784,1047]:[659,880]);
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
       msg.textContent='';
@@ -414,6 +641,7 @@
       select.remove(index);
       if(select.options.length) select.selectedIndex=index%select.options.length;
       update();
+      if(!select.options.length) summary();
     }
     svg.onclick=guess;
     svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e);}};
