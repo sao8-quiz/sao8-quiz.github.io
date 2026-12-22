@@ -247,7 +247,7 @@
     let frame;
     function tick() {
       if (!dlg.open || !clock.isConnected || !timer.start) return;
-      clock.textContent=clockText(Math.max(0,Date.now()-timer.start));
+      clock.textContent=clockText(Math.max(0,performance.timeOrigin+performance.now()-timer.start));
       frame=requestAnimationFrame(tick);
     }
     function showTimer() {
@@ -270,15 +270,14 @@
       save();
       showTimer();
     };
-    function finish() {
+    function finish(at) {
       cancelAnimationFrame(frame);
-      const elapsed=Math.max(100,Date.now()-timer.start);
+      const elapsed=Math.max(1,at-timer.start);
       timer.elapsed=elapsed;
       delete timer.start;
       if (!timer.partial && (!state.blankBest[subject] || elapsed<state.blankBest[subject])) {
         state.blankBest[subject]=elapsed;
       }
-      save();
       showTimer();
     }
     function markCapital(code) {
@@ -300,7 +299,6 @@
       dlg.querySelector('b').textContent=count(filled)+'/47';
       if (!select.options.length) {
         select.hidden=true;
-        if (timer.start) finish();
         msg.textContent=t('全47問正解です。','All 47 filled in.');
       }
     }
@@ -326,14 +324,17 @@
         blank();
       };
     });
-    function guess(path) {
+    function guess(event) {
+      // Compare input timestamps across reloads, excluding rendering and storage work.
+      const at=performance.timeOrigin+event.timeStamp;
+      const path=event.target;
       const c=path.dataset.code, target=select.value;
       if (!c || !target) return;
       delete msg.dataset.miss;
       if (filled[c]) {msg.textContent=pair(c);return;}
       if (timer.enabled && !timer.start) {
         timer.partial=count(filled)>0;
-        timer.start=Date.now();
+        timer.start=at;
         tick();
       }
       if (c!==target) {
@@ -343,6 +344,7 @@
         path.animate([{fill:'#fb9884'},{fill:'#fff'}],450);
         return;
       }
+      if (timer.start && select.options.length===1) finish(at);
       filled[c]=true;
       if (capital) markCapital(c);
       record(c,true,capital);
@@ -353,8 +355,8 @@
       if(select.options.length) select.selectedIndex=index%select.options.length;
       update();
     }
-    svg.onclick=e=>guess(e.target);
-    svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e.target);}};
+    svg.onclick=guess;
+    svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e);}};
   }
   function shuffle(items) {
     const a=items.slice();
