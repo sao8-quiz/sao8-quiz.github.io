@@ -554,14 +554,14 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <style>
 /* Portrait blank map: keep the question directly below the map and the return button over the sea. */
 @media (max-width: 767px) and (orientation: portrait) {
-  .study-dialog.blank-screen[open] {
+  dialog.study-dialog.blank-screen[open] {
     grid-template-columns:minmax(0,1fr) 40px;
-    grid-template-rows:minmax(230px,1fr) auto;
+    grid-template-rows:minmax(0,1fr) auto;
     gap:4px 6px;
-    overflow-y:auto;
+    overflow:hidden;
   }
   .study-dialog.blank-screen h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .study-dialog.blank-screen .exit {grid-area:2/2;margin:0;min-height:42px}
+  dialog.study-dialog.blank-screen .exit {grid-area:2/2;margin:0;min-height:42px}
   .blank-screen .blank-main,.blank-screen .blank-controls {display:contents}
   .blank-screen .blank-controls>* {grid-column:1/-1;margin:0}
   .blank-screen .blank-main .blank-pick {grid-area:2/1;margin:0;gap:6px;min-width:0;font-size:16px}
