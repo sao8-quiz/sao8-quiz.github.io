@@ -43,7 +43,7 @@
     importRecords();
     const style=document.createElement('style');
     style.textContent=`
-    #plainTitle .pt-map{left:37%;top:36.5%;width:min(65cqw,34dvh)}
+    #plainTitle .pt-map{left:50%;top:36.5%;width:min(65cqw,34dvh)}
     #plainTitle .pt-menu{--menu-top:55dvh}
     #plainTitle .pt-map-instruction>span{flex:1}
     #plainTitle .pt-manual summary:has(ruby){display:block}
@@ -52,9 +52,9 @@
     #plainTitle .pt-reading:has(ruby){line-height:1.95}
     #plainTitle .pt-reading:has(ruby) h2{line-height:1.8}
     #plainTitle .pt-reading:has(ruby) strong{white-space:normal}
-    #plainTitle .study-tools{position:absolute;right:4%;top:47%;transform:translateY(-50%);width:38%}
+    #plainTitle .study-tools{position:absolute;right:2.5%;top:48%;transform:translateY(-50%);width:22%}
     #plainTitle .study-tools button{width:100%;font:750 min(3.2cqw,19px)/1.25 system-ui;color:#123853;cursor:pointer;background:#fffef7;border:1px solid #73a5ac;border-radius:2cqw;padding:1.6cqw 2cqw}
-    #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:9cqw}
+    #plainTitle .study-tools .study-blank{background:#12686e;color:white;min-height:14cqw;padding-inline:1cqw;font-size:min(4cqw,22px);white-space:nowrap}
     #plainTitle .study-kana{position:absolute;top:2.4%;left:41%;z-index:2;padding:1.3cqw 2cqw;background:#fffef7;color:#18436b;border:1px solid #629291;font:bold 3.3cqw system-ui;border-radius:5cqw;cursor:pointer}
     #plainTitle .study-kana[aria-pressed=true]{background:#12686e;color:white}
     #plainTitle rt,.study-dialog rt{font-size:.58em}
@@ -153,7 +153,7 @@
     `;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
-    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button class="study-blank" type="button">${t('白地図で腕試し','Blank map')} ›</button></div>`);
+    stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><button class="study-blank" type="button">${t('白地図で<br>腕試し','Blank<br>map')} ›</button></div>`);
     stage.querySelector('.study-blank').onclick=()=>blank();
     dlg=document.createElement('dialog');
     dlg.className='study-dialog';
