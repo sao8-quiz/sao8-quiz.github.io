@@ -68,6 +68,21 @@
     #plainTitle .pt-mask,#plainTitle .pt-practice,#plainTitle .pt-answer summary{display:block;cursor:pointer;padding:1.4cqw 3cqw;background:#17496c;border:1px solid #83c5c4;color:white;font:inherit;border-radius:1.6cqw;margin-top:2cqw;text-align:center}
     #plainTitle .pt-practice{background:#ffdb83;color:#102d50;font-weight:bold;width:100%}
     #plainTitle .pt-answer[open] summary{color:#ffdb83}
+    #plainTitle .pt-panel.pt-help-open{overflow:hidden;padding-bottom:3cqw}
+    #plainTitle .pt-help-open .pt-close{position:absolute;top:5cqw;right:5cqw}
+    #plainTitle .pt-manual .pt-sections{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #plainTitle .pt-manual h2{padding-right:9cqw}
+    #plainTitle .pt-manual{height:100%;display:flex;flex-direction:column;font-size:clamp(13px,3.9cqw,21px);line-height:1.55}
+    #plainTitle .pt-manual details{border-top:1px solid #a2c6d54d}
+    #plainTitle .pt-manual summary{display:flex;align-items:center;justify-content:space-between;gap:1em;cursor:pointer;font-weight:750;padding:.85em 0;list-style:none;color:#ffdc8a}
+    #plainTitle .pt-manual summary::-webkit-details-marker{display:none}
+    #plainTitle .pt-manual summary::after{content:"+";font-size:1.3em;line-height:1}
+    #plainTitle .pt-manual details[open] summary::after{content:"−"}
+    #plainTitle .pt-manual dl{margin:0 0 1.2em}
+    #plainTitle .pt-manual dl div{position:relative;padding-left:3.6em;margin:0 0 1em}
+    #plainTitle .pt-manual dt{color:#abede1;font-weight:750}
+    #plainTitle .pt-manual dt span{position:absolute;left:0;top:0;width:3.8em;line-height:2.3em;text-align:center;border-radius:.6em;color:white;background:#254673;font-size:.82em;white-space:nowrap}
+    #plainTitle .pt-manual dd{margin:.15em 0 0}
     #plainTitle .pt-grid{position:absolute;inset:0;background-image:linear-gradient(#33828416 1px,transparent 1px),linear-gradient(90deg,#33828416 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(transparent,#000 25%,#000 52%,transparent 86%)}
     #plainTitle .pt-atlas,#plainTitle .pt-land{position:absolute;left:0;width:100%;pointer-events:none}
     #plainTitle .pt-atlas{top:35%;transform:translateY(-50%)}
@@ -194,6 +209,8 @@
   function panel(html) {
     var p = el.querySelector(".pt-stage > .pt-panel");
     p.innerHTML = '<button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' + html;
+    p.classList.remove("pt-help-open");
+    p.onkeydown = null;
     p.hidden = false; p.scrollTop = 0;
     p.querySelector(".pt-close").addEventListener("click", function () { p.hidden = true; });
   }
@@ -291,7 +308,29 @@
       try { if (typeof window[C.freshFn] === "function") window[C.freshFn](); } catch (e) {}
       hide();
     });
-    el.querySelector(".pt-help").addEventListener("click", function () { panel(C.helpHtml); });
+    el.querySelector(".pt-help").addEventListener("click", function () {
+      panel(C.helpHtml);
+      const manual = el.querySelector(".pt-manual");
+      const container = manual.parentElement;
+      container.classList.add("pt-help-open");
+      const sections = manual.querySelector(".pt-sections");
+      const close = container.querySelector(".pt-close");
+      close.focus({preventScroll:true});
+      container.onkeydown = event => {
+        if (event.key === "Escape") {
+          close.click();
+          el.querySelector(".pt-help").focus();
+        }
+      };
+      manual.addEventListener("click", event => {
+        const summary = event.target.closest("summary");
+        if (!summary || summary.parentElement.open) return;
+        manual.querySelectorAll("details[open]").forEach(item => { item.open = false; });
+        requestAnimationFrame(() => {
+          sections.scrollTop += summary.getBoundingClientRect().top - sections.getBoundingClientRect().top;
+        });
+      });
+    });
     el.querySelector(".pt-inst").addEventListener("click", function () {
       panel('<h2>' + C.installTitle + '</h2>' + C.installHtml);
       window.setupPlainInstall(el.querySelector(".pt-stage > .pt-panel"));

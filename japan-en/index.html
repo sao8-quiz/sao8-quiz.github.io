@@ -4386,7 +4386,76 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 })();
 </script>
 <script src="../common/trial-boost.js?v=9"></script>
-<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "Japan Map Quiz", "sub": "Learn all 47 prefectures on the map", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300 · one-time", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "helpHtml": "<h2>How to use</h2><h3>Quiz</h3><ul><li><b>Random / By region:</b> name the highlighted prefecture.</li><li><b>Type it:</b> type the prefecture's name.</li><li><b>Silhouette / Flags:</b> guess the prefecture from its shape or flag. A green lock means 5 questions per mode each day in the trial. It turns yellow at the limit.</li></ul><h3>Capitals</h3><ul><li>Practice capitals in Random or A–Z order. Review and Find require the full version.</li></ul><h3>Learn</h3><ul><li><b>A–Z:</b> go through the prefectures one by one (full version).</li><li><b>Review:</b> practice only the ones you missed (full version).</li><li><b>Auto tour:</b> watch the map and learn topic by topic.</li></ul><h3>Find</h3><ul><li>See a prefecture's name and find it on the map. Lv.1–4 (Lv.2–4 in the full version).</li></ul><h3>Buttons at the top</h3><ul><li>🔊 sound on/off · 🌓 light/dark · 📖 fact book · 🔄 restart this mode · 🗑️ erase progress</li></ul><p>Your progress is saved in this browser on this device.</p>", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
+<script>window.PLAIN_TITLE={"highlight": "pref-20", "title": "Japan Map Quiz", "sub": "Learn all 47 prefectures on the map", "start": "Start", "startSub": "Begin or continue", "buy": "Full version", "price": "¥300 · one-time", "buyUrl": "https://sao8.booth.pm/items/9471454", "langLabel": "日本語", "langUrl": "../japan/", "langCode": "ja", "fullBadge": "✓ Full version", "unlockKeys": [["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"], ["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"]], "fresh": "Start over", "freshSub": "Keep records, restart", "freshConfirm": "Keep your records and restart the Random quiz from the beginning?", "help": "How to use", "install": "How to install", "close": "Close", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 Add to Home Screen</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>Open the desktop install page</a><p>On your phone, open the game in Safari or Chrome. If you’re in another app, copy the URL and paste it into your browser.</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 Copy game URL</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone (Safari)</h3><ol><li>Open the Share menu.</li><li>Choose “Add to Home Screen”.</li><li>Turn on “Open as Web App” if shown, then tap “Add”.</li></ol><h3>Android (Chrome)</h3><ol><li>Open the ⋮ menu at the top right.</li><li>Choose “Install app” or “Add to Home screen”.</li></ol><h3>PC (Chrome / Edge)</h3><ol><li>Click the install icon in the address bar, or choose “Install app” from the menu.</li></ol><p>* Use Safari or Chrome, not an in-app browser. To remove it, press and hold the icon and delete it. Keep your unlock code somewhere safe.</p>", "freshFn": "__jpqStartFresh", "installTitle": "How to install"};</script>
+<template id="plainHelp">
+<div class="pt-manual">
+<h2>How to use</h2>
+<div class="pt-sections">
+<details open><summary>Your first question</summary>
+<dl>
+<div><dt><span aria-hidden="true">1</span>Start</dt><dd>Tap Start to begin or continue. On your first visit, choose the name of the highlighted prefecture from the answers below the map.</dd></div>
+<div><dt><span aria-hidden="true">2</span>Check your answer</dt><dd>Read the answer and the fact about the prefecture, then tap Next. Missed questions come back later.</dd></div>
+<div><dt><span aria-hidden="true">3</span>Track progress</dt><dd>The counters show correct answers, your current streak and how many prefectures you have completed in this mode.</dd></div>
+</dl></details>
+<details><summary>Quiz modes</summary>
+<dl>
+<div><dt><span aria-hidden="true">Map</span>Random / By region</dt><dd>Choose Random for a mix from across Japan. Choose By region to learn nearby prefectures together.</dd></div>
+<div><dt><span aria-hidden="true">ABC</span>Type it</dt><dd>Type the name of the highlighted prefecture instead of choosing from a list.</dd></div>
+<div><dt><span aria-hidden="true">◩</span>Silhouette</dt><dd>Identify a prefecture by its outline. Look for distinctive bays and peninsulas.</dd></div>
+<div><dt><span aria-hidden="true">⚑</span>Flags</dt><dd>Choose the prefecture that uses the flag. Check its location on the map after answering.</dd></div>
+</dl></details>
+<details><summary>Capitals and review</summary>
+<dl>
+<div><dt><span aria-hidden="true">City</span>Random / A–Z</dt><dd>Pick the capital of the highlighted prefecture. In Study tips, hide answers in a capital list, then use the practice button to try all 47.</dd></div>
+<div><dt><span aria-hidden="true">🔒</span>Find under Capitals</dt><dd>Read the capital and tap its prefecture. For Sendai, tap Miyagi.</dd></div>
+<div><dt><span aria-hidden="true">🔒</span>Review</dt><dd>Missed prefectures and capitals have separate lists. Choose Review in the corresponding row. In the full version, an empty list is disabled.</dd></div>
+<div><dt><span aria-hidden="true">🔒</span>A–Z under Learn</dt><dd>Practice the prefectures in alphabetical order.</dd></div>
+</dl></details>
+<details><summary>Find levels and regions</summary>
+<dl>
+<div><dt><span aria-hidden="true">Lv.1</span>Follow the highlight</dt><dd>Read the name, then tap the prefecture highlighted in red.</dd></div>
+<div><dt><span aria-hidden="true">Lv.2</span>Choose from neighbors</dt><dd>Choose from three or four nearby prefectures.</dd></div>
+<div><dt><span aria-hidden="true">Lv.3</span>Find it without hints</dt><dd>Locate the prefecture yourself. Levels 1–3 let you retry until you get it right.</dd></div>
+<div><dt><span aria-hidden="true">Lv.4</span>One try</dt><dd>No hints. You get one tap per question.</dd></div>
+<div><dt><span aria-hidden="true">Area</span>Region</dt><dd>Use the region menu to focus on one part of Japan. Levels 2–4 require the full version. Changing the region resets progress in all four Find levels.</dd></div>
+</dl></details>
+<details><summary>Screen and map buttons</summary>
+<dl>
+<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Turn sound effects on or off.</dd></div>
+<div><dt><span aria-hidden="true">🌓</span>Theme</dt><dd>Cycle through automatic, light and dark. Automatic follows your device settings.</dd></div>
+<div><dt><span aria-hidden="true">📊</span>Mastery map</dt><dd>See strengths and weaknesses by color in the full version.</dd></div>
+<div><dt><span aria-hidden="true">📖</span>Fact book</dt><dd>Revisit facts about prefectures you answered correctly. The trial previews up to three discovered facts.</dd></div>
+<div><dt><span aria-hidden="true">🔍</span>Zoom</dt><dd>Enlarge the map to tap small areas more easily. Tap again to zoom out.</dd></div>
+<div><dt><span aria-hidden="true">？</span>Hint</dt><dd>When the Hint button appears, tap it to reveal the capital.</dd></div>
+<div><dt><span aria-hidden="true">日本語</span>Language</dt><dd>Tap 日本語 to open the Japanese version. Each language saves learning progress separately.</dd></div>
+</dl></details>
+<details><summary>Tour controls</summary>
+<dl>
+<div><dt><span aria-hidden="true">🎬</span>Tour</dt><dd>Select Tour under Learn to explore the map one topic at a time.</dd></div>
+<div><dt><span aria-hidden="true">☰</span>Topics</dt><dd>Jump to a topic of interest.</dd></div>
+<div><dt><span aria-hidden="true">⏸</span>Pause and play</dt><dd>Pause to read at your own pace. Tap ▶ to resume.</dd></div>
+<div><dt><span aria-hidden="true">⏮ ⏭</span>Previous / Next</dt><dd>Move back or forward by one topic.</dd></div>
+<div><dt><span aria-hidden="true">⏱</span>Speed</dt><dd>Cycle through Normal (9 seconds), Fast (5 seconds) and Slow (13 seconds).</dd></div>
+</dl></details>
+<details><summary>Returning and resetting</summary>
+<dl>
+<div><dt><span aria-hidden="true">↩</span>Title</dt><dd>Return to the cover from the Learn row. Tap Start to resume. A running tour pauses while the cover is open.</dd></div>
+<div><dt><span aria-hidden="true">▶</span>Start over</dt><dd>Restart Random from the cover. Progress in other modes stays intact.</dd></div>
+<div><dt><span aria-hidden="true">🔄</span>Restart this mode</dt><dd>Confirm to restart only the current mode.</dd></div>
+<div><dt><span aria-hidden="true">🗑️</span>Clear progress</dt><dd>After confirmation, reset progress across modes. Review lists, the fact book, sound, theme and purchase status stay intact.</dd></div>
+<div><dt><span aria-hidden="true">Save</span>Storage</dt><dd>Progress is saved in this browser on this device. Clearing site data may remove records and unlock status.</dd></div>
+</dl></details>
+<details><summary>Locks and unlocking</summary>
+<dl>
+<div><dt><span aria-hidden="true">🟢</span>Green lock</dt><dd>The trial includes five Silhouette questions and five Flags questions each day, shared across both languages.</dd></div>
+<div><dt><span aria-hidden="true">🟡</span>Green lock turns yellow</dt><dd>You have reached today’s limit. Try again tomorrow or use the full version for unlimited practice.</dd></div>
+<div><dt><span aria-hidden="true">🔒</span>Full version</dt><dd>A lock before the name marks a full-version feature. All Study tips and About pages are free.</dd></div>
+<div><dt><span aria-hidden="true">🔑</span>Already purchased?</dt><dd>On the cover, choose Full version, then Unlock. Enter the six-digit code from your BOOTH PDF.</dd></div>
+</dl></details>
+</div>
+</div>
+</template>
+
 <template id="plainAbout">
 <div class="pt-reading" tabindex="0" aria-live="polite">
 <article>
@@ -4553,11 +4622,12 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 </div>
 </template>
 <script>
+window.PLAIN_TITLE.helpHtml = document.getElementById("plainHelp").innerHTML;
 window.PLAIN_TITLE.tips = "Study tips";
 window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "About this quiz";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=13"></script>
+<script src="../common/plain-title.js?v=14"></script>
 </body>
 </html>
