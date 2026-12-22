@@ -259,6 +259,20 @@
       }
       race.textContent=t('練習に戻る','Back to practice');
     }
+    function markCapital(code) {
+      const [x,y]=window.__jpqCapitalPair(code)[2];
+      const dot=document.createElementNS(svg.namespaceURI,'circle');
+      dot.setAttribute('cx',x);
+      dot.setAttribute('cy',y);
+      dot.setAttribute('r','7');
+      dot.setAttribute('fill','#111');
+      dot.setAttribute('stroke','white');
+      dot.setAttribute('stroke-width','2.5');
+      dot.setAttribute('pointer-events','none');
+      dot.setAttribute('aria-hidden','true');
+      svg.append(dot);
+    }
+    if (capital) codes.filter(c=>filled[c]).forEach(markCapital);
     function update() {
       dlg.querySelector('.filled').textContent=codes.filter(c=>filled[c]).map(pair).join(' · ') || '—';
       dlg.querySelector('b').textContent=count(filled)+'/47';
@@ -302,6 +316,7 @@
         return;
       }
       filled[c]=true;
+      if (capital) markCapital(c);
       record(c,true,capital);
       path.setAttribute('fill','#51bba0');
       msg.textContent='✓ '+pair(c);
