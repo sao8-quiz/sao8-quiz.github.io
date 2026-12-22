@@ -147,7 +147,7 @@
     #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
     #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
     #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
-    #plainTitle .pt-menu .pt-start{background:linear-gradient(#ee6a45,#d0452c);border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566;font-size:115%;animation:ptStartPulse 2.2s ease-in-out infinite}
+    #plainTitle .pt-menu .pt-start{background:linear-gradient(#ee6a45,#d0452c);border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 0 0 #ee6a4566;font-size:calc(min(5.6cqw,30px)*1.12);min-height:calc(min(15.8cqw,110px)*1.12);animation:ptStartPulse 2.2s ease-in-out infinite}
     #plainTitle .pt-menu .pt-start small{color:#fff3e8}
     @keyframes ptStartPulse{0%,100%{box-shadow:0 4px 0 #84271a,0 0 0 0 rgba(235,60,40,0)}50%{box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}}
     @media (prefers-reduced-motion:reduce){#plainTitle .pt-menu .pt-start{animation:none}}
