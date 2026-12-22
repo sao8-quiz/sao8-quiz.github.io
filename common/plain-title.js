@@ -432,7 +432,40 @@
     var hl = C.highlight ? g.querySelector("#" + C.highlight) : null;
     g.querySelectorAll("*").forEach(function (n) { n.removeAttribute("id"); n.removeAttribute("class"); n.removeAttribute("style"); n.removeAttribute("filter"); });
     if (hl) { hl.setAttribute("class", "pt-hl"); if (hl.tagName.toLowerCase() === "g") hl.querySelectorAll("*").forEach(function (n) { n.setAttribute("class", "pt-hl"); }); }
-    dst.appendChild(g); return true;
+    dst.appendChild(g);
+    if (full && C.islandReset) setupIslandReset(dst);
+    return true;
+  }
+  function setupIslandReset(map) {
+    // Follow the islands in the title SVG's 1000-unit coordinate system.
+    const zone = document.createElementNS(map.namespaceURI, "polyline");
+    zone.setAttribute("points", "400,145 552,0 710,0 710,85 552,265 463,276 442,225 400,200 400,145");
+    zone.style.cssText = "fill:transparent;stroke:none;pointer-events:all;touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+    map.append(zone);
+    let taps = [];
+    const reset = () => { taps = []; };
+    document.addEventListener("pointerdown", event => {
+      if (event.target !== zone || !event.isPrimary || event.button !== 0) reset();
+    }, true);
+    zone.addEventListener("pointercancel", reset);
+    document.addEventListener("visibilitychange", reset);
+    document.addEventListener("plain-title-close", reset);
+    zone.addEventListener("click", event => {
+      if (event.button !== 0) return;
+      const now = performance.now();
+      taps = taps.filter(time => now - time <= 2000);
+      taps.push(now);
+      if (taps.length < 4) return;
+      reset();
+      // The Japanese and English editions accept each other's purchase.
+      try {
+        for (const [key] of C.unlockKeys) localStorage.removeItem(key);
+      } catch {
+        alert(english ? "Could not return to trial mode." : "体験版に戻せませんでした。");
+        return;
+      }
+      location.reload();
+    });
   }
   function mount() {
     if (back) back.addEventListener("click", showTitle);
