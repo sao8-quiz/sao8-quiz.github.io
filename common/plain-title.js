@@ -1,27 +1,28 @@
-/* キャラなし版の地図クイズ用タイトル画面（夜の日本・ボタンはディープちゃん版と同じ形）。
+/* キャラなし版の地図クイズ用タイトル画面。
    ページ側で window.PLAIN_TITLE = {...} を決めてから読み込む。
    ?play=1 で来たときはタイトルを出さない（言語切り替えでプレイ画面に戻る用）。 */
 (function () {
   var C = window.PLAIN_TITLE; if (!C) return;
+  let skipTitle = false;
   try {
     if (/[?&]play=1(&|$)/.test(location.search)) {
       history.replaceState(null, "", location.pathname + location.search.replace(/([?&])play=1(&|$)/, "$1").replace(/[?&]$/, "") + location.hash);
-      return;
+      skipTitle = true;
     }
   } catch (e) {}
   var full = false;
   try { (C.unlockKeys || []).forEach(function (k) { if (localStorage.getItem(k[0]) === k[1]) full = true; }); } catch (e) {}
 
-  var css = "#plainTitle{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;background:#0b1236;font-family:system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;overflow:hidden}" +
-    "#plainTitle .pt-stage{position:relative;width:min(100vw,56dvh);height:100%;max-height:100dvh;container-type:inline-size;overflow:hidden;background:linear-gradient(#0f1a4a,#24246a 50%,#8f3f6e 82%,#f08a5d)}" +
+  var css = "#plainTitle{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;background:#183753;font-family:system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;overflow:hidden}" +
+    "#plainTitle .pt-stage{position:relative;width:min(100vw,56dvh);height:100%;max-height:100dvh;container-type:inline-size;overflow:hidden;background:linear-gradient(#fffbed 6%,#e5f5f3 36%,#fff9e6 77%)}" +
     "#plainTitle svg.pt-bg{position:absolute;inset:0;width:100%;height:100%}" +
-    "#plainTitle .pt-map{position:absolute;left:21%;top:20.5%;width:58%;height:auto;opacity:.92;pointer-events:none}" +
-    "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#7fd0a8!important;stroke:#0f1a4a!important;stroke-width:.8!important;opacity:1!important}" +
-    "#plainTitle .pt-map .pt-hl{fill:#e0453a!important}" +
+    "#plainTitle .pt-map{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);width: min(61cqw,30dvh);aspect-ratio:1;filter:drop-shadow(0 .55cqw 0 #176c7e);pointer-events:none}" +
+    "#plainTitle .pt-map path,#plainTitle .pt-map polygon{fill:#28b2a0!important;stroke:#fafcf2!important;stroke-width:2.1!important;opacity:1!important}" +
+    "#plainTitle .pt-map .pt-hl{fill:#ef5141!important}" +
     "#plainTitle .pt-map text,#plainTitle .pt-map image,#plainTitle .pt-map circle{display:none}" +
-    "#plainTitle .pt-t1{position:absolute;top:8.5%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:11.5cqw;letter-spacing:.03em;text-shadow:0 .6cqw 0 #0007;line-height:1.1}" +
-    "#plainTitle .pt-t2{position:absolute;top:16%;left:0;right:0;text-align:center;color:#ffd36e;font-weight:800;font-size:4.4cqw}" +
-    "#plainTitle .pt-menu{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(84%,360px);top:53%;display:grid;grid-template-columns:1fr 1fr;gap:min(1.6cqw,10px)}" +
+    "#plainTitle .pt-t1{position:absolute;top:8%;left:0;right:0;text-align:center;color:#102f55;font-weight:950;font-size:10.9cqw;letter-spacing:.01em;text-shadow:0 .5cqw 0 #fff,0 .85cqw 0 #c4ddd7;line-height:1.1}" +
+    "#plainTitle .pt-t2{position:absolute;top:15.4%;left:0;right:0;text-align:center;color:#12686e;font-weight:800;font-size:4cqw}" +
+    "#plainTitle .pt-menu{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(74%,360px);top:51.5%;display:grid;grid-template-columns:1fr 1fr;gap:min(1.6cqw,10px)}" +
     "#plainTitle .pt-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;box-sizing:border-box;min-height:12cqw;padding:2cqw 1cqw;border-radius:2.4cqw;border:1px solid #d9b25f;background:linear-gradient(#21386f,#0f2d5c 55%,#0b2350);color:#fff3dc;font:800 4.3cqw/1.15 system-ui,'Hiragino Sans','Noto Sans JP',sans-serif;text-decoration:none;text-align:center;cursor:pointer;box-shadow:inset 0 .3cqw 0 #ffffff26,0 .8cqw 1.8cqw #0006}" +
     "#plainTitle .pt-b small{font-size:3.4cqw;font-weight:700;opacity:.95}" +
     "#plainTitle .pt-wide{grid-column:1/-1}" +
@@ -31,7 +32,7 @@
     "#plainTitle .pt-menu small{font-size:min(3.2cqw,17px)}" +
     "#plainTitle .pt-buy{background:linear-gradient(#e8c67a,#c99a3e 55%,#a87a28);color:#3a2400;border-color:#ffe3a0}" +
     "#plainTitle .pt-buy small{color:#3a2400}" +
-    "#plainTitle .pt-lang{position:absolute;top:2.4%;right:3.5%;z-index:2;padding:min(1.4cqw,5px) min(3.4cqw,14px);border-radius:999px;background:#ffffff22;color:#fff;border:1px solid #ffd36e;font-weight:800;font-size:min(3.6cqw,17px);text-decoration:none}" +
+    "#plainTitle .pt-lang{position:absolute;top:2.4%;right:3.5%;z-index:2;padding:min(1.4cqw,5px) min(3.4cqw,14px);border-radius:999px;background:#fffcf4;color:#173b5f;border:1px solid #81acae;font-weight:800;font-size:min(3.6cqw,17px);text-decoration:none}" +
     "#plainTitle .pt-badge{position:absolute;top:2.4%;left:3.5%;z-index:2;padding:min(1.4cqw,5px) min(3.4cqw,14px);border-radius:999px;background:#2e7d5b;color:#fff;font-weight:800;font-size:3.4cqw}" +
     "#plainTitle .pt-panel{position:absolute;left:5%;right:5%;top:6%;bottom:6%;z-index:5;overflow:auto;padding:5cqw 5cqw 6cqw;border-radius:3cqw;border:1px solid #d9b25f;background:#0d1b46;color:#fff3dc;font-size:3.7cqw;line-height:1.6;box-shadow:0 2cqw 6cqw #000a}" +
     "#plainTitle .pt-about summary{list-style:none}#plainTitle .pt-about summary::-webkit-details-marker{display:none}" +
@@ -54,16 +55,65 @@
     "#plainTitle .pt-feedback,#plainTitle .pt-msg{margin:1cqw 0;color:#9fe0c0;font-weight:700}" +
     "#plainTitle .pt-close{position:sticky;top:0;float:right;margin:-2cqw -2cqw 0 0;width:8cqw;height:8cqw;border-radius:50%;border:1px solid #d9b25f;background:#21386f;color:#fff;font-size:4.6cqw;cursor:pointer}" +
     "#plainTitle.pt-hide{opacity:0;pointer-events:none;transition:opacity .35s}";
+  css += `
+    #plainTitle .pt-grid{position:absolute;inset:0;background-image:linear-gradient(#33828416 1px,transparent 1px),linear-gradient(90deg,#33828416 1px,transparent 1px);background-size:6cqw 6cqw;mask-image:linear-gradient(transparent,#000 25%,#000 52%,transparent 86%)}
+    #plainTitle .pt-atlas,#plainTitle .pt-land{position:absolute;left:0;width:100%;pointer-events:none}
+    #plainTitle .pt-atlas{top:35%;transform:translateY(-50%)}
+    #plainTitle .pt-land{bottom:0}
+    #plainTitle .pt-index{position:absolute;top:3.3%;left:6%;display:flex;align-items:center;gap:2cqw;color:#27526c;font:bold 2.6cqw system-ui;letter-spacing:.28cqw}
+    #plainTitle .pt-index i{width:4cqw;height:2.9cqw;background:radial-gradient(circle,#ed5344 26%,white 30%);border:1px solid #b6cdce}
+    #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
+    #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
+    #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
+    #plainTitle .pt-menu .pt-buy{background:#ffd267;color:#423116}
+    #plainTitle .pt-menu .pt-b:active{transform:translateY(2px);box-shadow:none}
+    #plainTitle .pt-menu .pt-b:focus-visible{outline:3px solid #db4b37;outline-offset:2px}
+    #plainTitle .pt-menu{gap:min(2.2cqw,12px)}
+    #plainTitle .pt-about .pt-panel{bottom:min(13.9cqw,78px)}
+    #plainTitle .pt-menu .pt-b span span{display:inline-block;font-size:0;border: min(1.1cqw,5px) solid transparent;border-left: min(1.7cqw,8px) solid #137d77;border-right:0;vertical-align:middle}
+    @media (min-aspect-ratio:1/2) and (max-height:1050px){
+      #plainTitle .pt-menu .pt-b{min-height:10.6cqw;padding:1cqw .6cqw}
+      #plainTitle .pt-menu .pt-big{min-height:14.5cqw}
+      #plainTitle .pt-menu{gap:1.85cqw}
+      #plainTitle .pt-menu .pt-buy small{font-size:2.95cqw}
+      #plainTitle .pt-about .pt-panel{max-height:calc(46dvh + 49cqw)}
+    }
+    #plainTitle .pt-buy small{color:inherit}
+  `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var bg = '<svg class="pt-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-    '<g fill="#fff"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="34" r="1.2"/><circle cx="300" cy="150" r="1.5"/><circle cx="358" cy="300" r="1.2"/><circle cx="40" cy="250" r="1.3"/><circle cx="210" cy="24" r="1"/><circle cx="24" cy="160" r="1"/><circle cx="60" cy="380" r="1"/></g>' +
-    '<path d="M356 196a20 20 0 1 0 17 31a15 15 0 1 1-17-31z" fill="#ffe9a8"/>' +
-    '<path d="M40 844L140 690L240 844Z" fill="#3b3b7a"/><path d="M116 727L140 690L164 727L152 720L140 732L128 720Z" fill="#fff"/>' +
-    '<g fill="#191a40"><rect x="292" y="740" width="66" height="104"/><rect x="284" y="730" width="82" height="12"/><rect x="298" y="700" width="54" height="30"/><rect x="290" y="692" width="70" height="10"/><rect x="304" y="664" width="42" height="28"/><rect x="298" y="656" width="54" height="10"/><rect x="322" y="626" width="6" height="30"/></g>' +
-    '<g fill="#d2333a"><rect x="16" y="762" width="86" height="9"/><rect x="10" y="752" width="98" height="10" rx="4"/><rect x="27" y="771" width="9" height="73"/><rect x="82" y="771" width="9" height="73"/></g>' +
-    '</svg>';
-  var A = ' <span aria-hidden="true">▶</span>';
+  var bg = `
+    <div class="pt-grid" aria-hidden="true"></div>
+    <svg class="pt-atlas" viewBox="0 0 390 260" aria-hidden="true">
+      <g transform="translate(49 59)" stroke="#245273" fill="none">
+        <circle r="26"/><circle r="22" stroke-dasharray="1 3"/>
+        <path d="M-34 0H34M0 -32V32" opacity=".5"/>
+        <path fill="#f3684d" stroke="none" d="M0 -32L7 0 0 6 -7 0Z"/>
+        <path fill="#193c60" stroke="none" d="M0 32L7 0 0 -6 -7 0Z"/>
+        <circle r="3" fill="#fffaf0"/>
+        <text y="-36" fill="#193c60" stroke="none" text-anchor="middle" font-size="11" font-weight="800">N</text>
+      </g>
+      <g fill="none" stroke="#448c9b" stroke-width="1.6" stroke-linecap="round">
+        <path stroke-dasharray="3 5" d="M398 216Q310 238 292 194C280 164 328 185 299 199Q262 218 251 192"/>
+        <path d="M43 137q6 -5 12 0t12 0t12 0M53 143q6 -5 12 0t12 0M311 134q6 -5 12 0t12 0t12 0M323 140q6 -5 12 0t12 0"/>
+      </g>
+      <path d="M239 176l32 10-13 5-6 13z" fill="#ed6548"/><path d="M239 176l19 15-6 13z" fill="#b94136"/>
+      <g fill="#e9aa29"><path id="pt-star" d="M0 -9Q1 0 8 0Q1 1 0 9Q-1 1 -8 0Q-1 0 0 -9" transform="translate(153 46)"/><use href="#pt-star" x="184" y="12"/><use href="#pt-star" x="-120" y="148"/></g>
+    </svg>
+    <svg class="pt-land" viewBox="0 0 390 190" aria-hidden="true">
+      <circle cx="353" cy="90" r="35" fill="#ffb642"/>
+      <g transform="translate(-36 0)"><path fill="#75b0c7" d="M-50 161Q23 117 62 52H86Q134 125 214 153Z"/>
+      <path fill="#fff" d="M40 84L62 52H86L109 84 88 75 84 88 69 73 57 90 56 77Z"/>
+      <path fill="#4681ab" d="M-35 163Q27 123 56 77L57 90 69 73 27 154Z"/></g>
+      <path fill="#74c4ac" d="M-5 122Q49 98 123 130T274 123T400 85V190H-5Z"/>
+      <path fill="#219787" d="M-5 103Q35 111 92 143T239 144T400 115V190H-5Z"/>
+      <path fill="#196277" d="M-5 138Q100 126 188 164Q309 137 395 132V190H-5Z"/>
+      <g fill="#143f5e"><path id="pt-pine" d="M0 0l-11 21h5l-10 17h13v9h6v-9h13L6 21h5z" transform="translate(24 104)"/>
+      <use href="#pt-pine" x="24" y="12"/><use href="#pt-pine" x="341" y="-7"/><use href="#pt-pine" x="315" y="9"/>
+      <path d="M-5 145Q115 177 210 161T400 148V190H-5Z"/></g>
+    </svg>
+    <div class="pt-index" aria-hidden="true"><i></i> JAPAN　/　47 PREFECTURES</div>`;
+  var A = ' <span aria-hidden="true">▶︎</span>';
   var el = document.createElement("div"); el.id = "plainTitle"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", C.title);
   el.innerHTML = '<div class="pt-stage">' + bg +
     '<svg class="pt-map" aria-hidden="true"></svg>' +
@@ -83,7 +133,26 @@
     '<section class="pt-panel" hidden></section>' +
     '</div>';
 
-  function hide() { el.classList.add("pt-hide"); setTimeout(function () { el.remove(); }, 400); }
+  const back = document.getElementById("plainTitleBack");
+  const game = document.querySelector(".wrap");
+  let fade;
+  function showTitle() {
+    clearTimeout(fade);
+    el.classList.remove("pt-hide");
+    el.inert = false;
+    document.body.appendChild(el);
+    const focusStart = document.activeElement === back;
+    game.inert = true;
+    document.dispatchEvent(new Event("plain-title-open"));
+    if (focusStart) el.querySelector(".pt-start").focus({preventScroll:true});
+  }
+  function hide() {
+    el.inert = true;
+    game.inert = false;
+    document.dispatchEvent(new Event("plain-title-close"));
+    el.classList.add("pt-hide");
+    fade = setTimeout(() => el.remove(), 400);
+  }
   function panel(html) {
     var p = el.querySelector(".pt-stage > .pt-panel");
     p.innerHTML = '<button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' + html;
@@ -101,7 +170,8 @@
     dst.appendChild(g); return true;
   }
   function mount() {
-    document.body.appendChild(el);
+    if (back) back.addEventListener("click", showTitle);
+    if (!skipTitle) showTitle();
     const about = el.querySelector(".pt-about");
     if (about) {
       const closeAbout = () => {

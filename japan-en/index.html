@@ -114,6 +114,13 @@ h1,h2,h3{margin:0}
 .mode-row-label.study-label{ color:var(--study-accent); }
 .mode-row-label.hard-label{ color:var(--hard-accent); }
 .mode-row-label.capital-label{ color:var(--capital-accent); }
+#plainTitleBack{flex:1;min-width:0;border-radius:999px;cursor:pointer;touch-action:manipulation;
+  background:#1c3266;color:white;border:1px solid #1c3266;font:800 .74rem/1.2 system-ui;padding:3px 5px;white-space:nowrap}
+@media(max-width:480px){
+  .mode-toggle .mode-row .mode-btn.study,#plainTitleBack{font-size:clamp(10px,2.85vw,13px);padding-inline:1px;letter-spacing:-.03em}
+  .mode-toggle .mode-row #autoTourBtn{flex:1.15}
+}
+@media(max-width:360px){#autoTourBtn span{display:none} .mode-toggle .mode-row #weakModeBtn{flex:1.14}}
 .mode-btn{
   flex:1; min-width:0; padding:4px 5px; border-radius:999px;
   border:1px solid var(--choice-border); background:var(--choice-bg);
@@ -568,7 +575,8 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
       <span class="mode-row-label study-label">Learn</span>
       <button class="mode-btn study" type="button" data-mode="kana">A–Z</button>
       <button class="mode-btn study" type="button" data-mode="weak" id="weakModeBtn">Review</button>
-      <button class="mode-btn study" type="button" data-mode="autoTour" id="autoTourBtn">🎬 Auto tour</button>
+      <button class="mode-btn study" type="button" data-mode="autoTour" id="autoTourBtn"><span aria-hidden="true">🎬 </span>Tour</button>
+      <button type="button" id="plainTitleBack" aria-label="Back to the title screen">Title</button>
     </div>
     <div class="mode-row">
       <span class="mode-row-label hard-label">Find</span>
@@ -4351,6 +4359,24 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     var startupMode = allStates.mode || "random";
     if (isLockedMode(startupMode) || (window.TB && TB.semiBlocked(startupMode))) startupMode = "random";
     startMode(startupMode);
+    let resumeTour = false;
+    function pauseForTitle() {
+      resumeTour = autoTourState.active && !autoTourState.paused;
+      if (resumeTour) {
+        autoTourState.paused = true;
+        clearTimeout(autoTourState.timer);
+        autoTourState.timer = null;
+      }
+    }
+    document.addEventListener("plain-title-open", pauseForTitle);
+    document.addEventListener("plain-title-close", function () {
+      if (resumeTour && autoTourState.active) {
+        autoTourState.paused = false;
+        renderTourSlide();
+      }
+      resumeTour = false;
+    });
+    if (document.getElementById("plainTitle")) pauseForTitle();
   }
 
   document.addEventListener("DOMContentLoaded", init);
@@ -4397,6 +4423,6 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 window.PLAIN_TITLE.about = "About this resource";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/plain-title.js?v=10"></script>
+<script src="../common/plain-title.js?v=11"></script>
 </body>
 </html>
