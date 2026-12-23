@@ -382,7 +382,7 @@
     const home = document.createElement("button");
     home.type = "button";
     home.className = "pt-return";
-    home.textContent = english ? "Back to title" : "タイトルに戻る";
+    home.textContent = english ? "Back to title" : (C.returnLabel || "タイトルに戻る");
     home.onclick = onReturn;
     return home;
   }
