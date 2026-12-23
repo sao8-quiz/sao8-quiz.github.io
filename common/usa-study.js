@@ -140,14 +140,36 @@
     if(k==='tips') html=tips.map(([a,b,list])=>`<h3>${a}</h3><div class="tip-map" data-list="${list}"></div><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>天気予報に出てくるフロリダ、映画の舞台になったニューヨーク。名前を知っている州を地図で探すところから始めてみましょう。</p><p>まず三択で形と名前を結びつけ、次に白地図で位置を思い出します。州都の問題では、都市と州の関係も確かめられます。</p><p>アラスカとハワイは左下に移して表示しています。位置や縮尺は実際とは異なります。地域区分は米国国勢調査局の4地域です。</p>','<p>Start with a state you know from a film, a trip or the news. Find its outline, then try locating it from memory on the blank map.</p><p>The capital challenge connects cities to states. Alaska and Hawaii appear as insets. Their position and scale differ from reality. The four regions follow the US Census Bureau.</p>');
     if(k==='series') html=`<h3>${t('学習版シリーズ','Study series')}</h3><a href="../${en?'japan-en':'japan'}/">${t('日本全国47都道府県 地図クイズ','Japan 47 Prefectures Map Quiz')} ›</a><h3>${t('旅する★世界シリーズ','Travel ★ World')}</h3>${['usa-muse','japan-sana','europe-rock','asia-deep'].map((d,i)=>`<a href="../${d}/${en&&i<2?'en.html':''}">${t(['ミューちゃんと全米50州','サナちゃんと日本全国','ロックちゃんとヨーロッパ','ディープちゃんとアジア'],['USA','Japan','Europe (日本語)','Asia (日本語)'])[i]} ›</a>`).join('')}`;
-    if(k==='install') html=`<button class="pt-ib">${t('インストール','Install')}</button><p class="pt-msg"></p>
-    <p>iPhone · Safari<br>${t('共有 → ホーム画面に追加 → 追加','Share → Add to Home Screen → Add')}</p>
-    <p>Android · Chrome<br>${t('右上のメニュー → ホーム画面に追加','Menu → Add to Home screen')}</p>
-    <p class="pt-fallback">PC · Chrome / Edge<br>${t('アドレスバーのインストールアイコンを選びます。','Select the install icon in the address bar.')}</p>
-    <button class="pt-cb">${t('ゲームのURLをコピー','Copy game URL')}</button><input class="pt-url" readonly hidden><p class="pt-feedback" role="status"></p>`;
+    if(k==='install') html=`
+      <button class="pt-ib">📱 ${t('ホーム画面に追加','Add to Home Screen')}</button>
+      <div class="pt-msg" role="status"></div>
+      <p>${t('ホーム画面やパソコンに地図のアイコンを追加すると、次回からそのアイコンでクイズを開けます。','Add the map icon to your home screen or computer to open the quiz directly next time.')}</p>
+      <p>${t('LINEなどのアプリから開いた場合は、下のボタンでURLをコピーしてください。iPhoneではSafari、AndroidではChromeを開き、アドレス欄に貼り付けてこのページを開きます。','If you opened the quiz inside another app, copy the link below. Open Safari on iPhone or Chrome on Android, paste the link into the address bar and open the page.')}</p>
+      <button class="pt-cb">📋 ${t('ゲームのURLをコピー','Copy game URL')}</button>
+      <div class="pt-feedback" role="status"></div>
+      <input class="pt-url" aria-label="${t('ゲームのURL','Game URL')}" readonly hidden>
+      <h3>iPhone (Safari)</h3>
+      <ol>
+        <li>${t('Safariの「共有」（四角から上矢印が出たマーク）をタップします。見つからないときは「…」を開きます。','Tap Share (the square with an upward arrow) in Safari. If you don’t see it, tap More (…).')}</li>
+        <li>${t('メニューを下にスクロールして「ホーム画面に追加」を選びます。','Scroll down and choose “Add to Home Screen”.')}</li>
+        <li>${t('「Webアプリとして開く」が表示されたらオンにして、「追加」をタップします。','Turn on “Open as Web App” if shown, then tap “Add”.')}</li>
+      </ol>
+      <h3>Android (Chrome)</h3>
+      <ol>
+        <li>${t('Chromeの右上にある「⋮」をタップします。','Tap the ⋮ menu at the top right of Chrome.')}</li>
+        <li>${t('「ホーム画面に追加」または「アプリをインストール」を選びます。','Choose “Add to Home screen” or “Install app”.')}</li>
+        <li>${t('確認画面で「インストール」または「追加」をタップします。','Tap “Install” or “Add” to confirm.')}</li>
+      </ol>
+      <h3>${t('パソコン（Chrome・Edge）','Computer (Chrome or Edge)')}</h3>
+      <ol>
+        <li>${t('ChromeかEdgeでこのページを開き、アドレス欄の右側にあるインストールのアイコンをクリックします。','Open this page in Chrome or Edge and click the install icon on the right of the address bar.')}</li>
+        <li>${t('アイコンが見つからない場合は、右上のメニューでChromeなら「キャスト、保存、共有」、Edgeなら「アプリ」を開き、このページをアプリとしてインストールする項目を選びます。','If the icon is missing, open the top-right menu. In Chrome, choose “Cast, save, and share”. In Edge, choose “Apps”. Select the option to install this site as an app.')}</li>
+        <li>${t('「インストール」をクリックします。「デスクトップ ショートカットを作成」が表示されたら、チェックを入れて「許可」を押します。','Click “Install”. If offered, check “Create Desktop shortcut” and click “Allow”.')}</li>
+      </ol>
+      <p>${t('スマホのアイコンを消すときは、アイコンを長押しして削除します。再インストールに備えて、購入コードは大切に保管してください。','To remove the icon on your phone, press and hold it and choose Remove or Delete. Keep your purchase code safe in case you reinstall the quiz.')}</p>`;
     if(k==='buy') html=`<p>${t('BOOTHで購入後、届いたコードを入力してください。全米50州の購入コード1つで日本語版と英語版の両方を遊べます。学習記録は言語ごとに保存されます。','Purchase on BOOTH and enter your code below. One US map quiz code unlocks both English and Japanese. Progress is saved separately for each language.')}</p>
     <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
-    panel.className='us-guide';
+    panel.className=k==='install'?'us-guide us-install':'us-guide';
     panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
     panel.querySelector('[data-close]').onclick=()=>panel.close();
     if(k==='buy') panel.querySelector('form').onsubmit=e=>{e.preventDefault();app.unlock(panel.querySelector('input').value,panel.querySelector('[role=status]'))};
@@ -197,9 +219,21 @@
     function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}}
     const options=(name,list)=>`<div class="us-group">${list.map((x,i)=>`<button data-${name}="${i}">${x}</button>`).join('')}</div>`;
     panel.className='us-blank';
-    panel.innerHTML=`<header><button data-close>${title}</button><b>${learn}</b><button id="usReset">${t('リセット','Reset')}</button></header>
-    <div class="us-board">${map()}<button class="us-lens" aria-label="${t('拡大・縮小','Zoom')}">＋</button></div>
-    <section><div class="us-q"><select aria-label="${t('出題','Question')}"></select><b id="usCount"></b></div>
+    const zoomLabel=t('拡大・縮小','Zoom');
+    panel.innerHTML=`<div class="us-board" role="group" aria-label="${learn}">
+      ${map()}
+      <button class="us-lens" aria-label="${zoomLabel}">＋</button>
+      <div class="us-actions">
+        <button id="usReset">${t('リセット','Reset')}</button>
+        <button data-close>${title}</button>
+      </div>
+    </div>
+    <section><div class="us-q">
+      <select aria-label="${t('出題','Question')}"></select>
+      <button class="us-zoom" aria-label="${zoomLabel}">＋</button>
+      <b id="usCount"></b>
+      <button data-close aria-label="${title}">×</button>
+    </div>
     <div id="usLog" role="status"></div>
     <div class="us-clock"><button id="usSound" aria-label="@{t('効果音','Sound')}"></button><button id="usTimer"></button><b id="usMiss"></b><output></output><button id="usBest"></button></div>
     ${options('subject',t(['州名','州都'],['States','Capitals']))}
@@ -213,7 +247,7 @@
     function update(z){
       zoom=z;
       layer.setAttribute('transform',`translate(${z.tx} ${z.ty}) scale(${z.scale})`);
-      lens.textContent=z.scale>1?'−':'＋';
+      lens.textContent=get('.us-zoom').textContent=z.scale>1?'−':'＋';
     }
     const controller=new AbortController();
     const stop=window.bindJapanMapGestures({signal:controller.signal,svg,layer,toggle:lens,read:()=>zoom,update,refresh(){}});
@@ -222,7 +256,7 @@
       const offset=(v,w)=>Math.min(0,Math.max(w*(1-scale),w/2-v*scale));
       update({scale,tx:offset(x,960),ty:offset(y,600)});
     }
-    lens.onclick=()=>zoom.scale>1?fit():fit(2.6,790,180);
+    lens.onclick=get('.us-zoom').onclick=()=>zoom.scale>1?fit():fit(2.6,790,180);
     let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
     const clock=n=>Math.floor(n/60000)+':'+((n%60000)/1000).toFixed(1).padStart(4,'0');
     const tick=()=>get('output').textContent=prefs.timed?clock(start===null?elapsed:performance.now()-start):'';
@@ -276,7 +310,7 @@
       }
     };
     get('#usReset').onclick=reset;
-    get('[data-close]').onclick=()=>panel.close();
+    panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
     svg.onclick=e=>{
       const c=e.target.dataset.us;
       if(!c||!pick.length||paths[c].classList.contains('done'))return;

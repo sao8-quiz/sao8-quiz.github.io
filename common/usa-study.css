@@ -70,13 +70,20 @@
 .tip-map path{fill:#b9d8d4}
 .tip-map .spot{fill:#e65338}
 #usaPanel.us-blank{width:min(100vw,1060px);height:100dvh;border-radius:0;padding:8px;font-size:clamp(12px,3.45vw,17px)}
-.us-board{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:12px;background:#e1f4f8}
+.us-board{flex:1;min-height:0;container-type:size;--controls:88px;position:relative;overflow:hidden;border-radius:12px;background:#e1f4f8}
 .us-board path{stroke:#517a98;stroke-width:1;fill:white;cursor:pointer}
 .us-board path.done{fill:#4bb59f}
 .us-board circle{stroke:white;stroke-width:2;fill:#fa8129;pointer-events:none}
-#usaPanel .us-lens{position:absolute;bottom:6px;right:6px;font-size:20px;border-radius:50%;width:40px;height:40px;padding:0}
+/* Keep Alaska and Florida clear of the corner buttons on short screens. */
+.us-board svg{height:calc(100% - var(--controls));position:relative;top:clamp(0px,50cqh - 31.25cqw - var(--controls),calc(var(--controls)/2))}
+.us-actions{position:absolute;bottom:6px;right:6px;display:grid;gap:8px}
+#usaPanel .us-actions button{font-size:14px;font-weight:750;line-height:1.2;min-width:72px;height:34px;padding:2px 6px;background:#ffdf88;border-color:#dfae47}
+#usaPanel #usReset{background:#fffdf6;color:#943e2b;border-color:#c77961}
+#usaPanel .us-lens{position:absolute;bottom:6px;left:6px;font-size:20px;border-radius:50%;width:40px;height:40px;padding:0}
 .us-blank section{display:grid;gap:6px;min-width:0}
-#usaPanel .us-q select{flex:1;min-width:0;font-size:1.32em;font-weight:800;background:#fff6d6;border:2px solid #de982b;padding:.3em;text-align-last:center}
+#usCount{margin-left:auto;white-space:nowrap}
+#usaPanel section .us-q button{min-width:40px}
+#usaPanel .us-q select{flex:1;max-width:max(50%,min(250px,100% - 142px));min-width:0;font-size:clamp(16px,3.8vw,22px);font-weight:800;background:#fff6d6;border:2px solid #de982b;padding:.3em;text-align-last:center}
 #usLog{display:flex;align-items:center;gap:6px;border-radius:9px;min-height:3em;white-space:nowrap;overflow:hidden;background:#e5f3f1;color:#116b71;padding:4px 6px;mask-image:linear-gradient(90deg,black 85%,transparent)}
 #usLog b{background:white;border-radius:7px;padding:.28em .58em}
 #usLog b:first-child,#usaPanel button[aria-pressed=true]{background:#106e71;color:white}
@@ -86,8 +93,8 @@
 .us-clock{font-variant-numeric:tabular-nums}
 :lang(en) .us-group:last-child{font-size:.81em}
 @media(min-aspect-ratio:1.35) and (min-width:650px){
- #usaPanel.us-blank[open]{display:grid;grid-template-columns:1fr min(40vw,390px);grid-template-rows:auto 1fr;font-size:clamp(12px,1.6vw,16px)}
- .us-blank header{grid-column:1/-1}.us-blank section{align-self:center}
+ #usaPanel.us-blank[open]{display:grid;grid-template-columns:1fr min(40vw,390px);grid-template-rows:minmax(0,1fr);font-size:clamp(12px,1.6vw,16px)}
+ .us-blank section{align-self:center}
 }
 @media(max-height:550px){#usaPanel.us-blank{font-size:12px;gap:4px}.us-blank section{gap:3px}#usaPanel section button{min-height:27px;padding-block:1px}#usLog{min-height:2em}}
 .title-sub .us-return{padding:1px 7px;font-size:11px}
@@ -141,3 +148,12 @@
 .tip-label line{stroke:#103b60;stroke-width:4;stroke-linecap:round}
 .tip-label circle{stroke:white;stroke-width:3}
 .tip-label text{font:bold 38px system-ui,sans-serif;paint-order:stroke;stroke:#fffef8;stroke-width:9;stroke-linejoin:round}
+#usaPanel.us-install{background:#0e1c46;color:#fff;border:1px solid #e9c56d;padding:clamp(12px,3vw,24px);font-size:clamp(16px,3.8vw,20px)}
+#usaPanel.us-install header{color:#ffda77;font-size:1.25em;padding:0 6px}
+#usaPanel.us-install article{font-weight:400;line-height:1.65;overflow-wrap:anywhere}
+#usaPanel.us-install h3{color:#ffda77;font-size:1.12em;margin-top:1.25em}
+#usaPanel.us-install ol{padding-left:1.6em;margin:.35em 0}
+#usaPanel.us-install li+li{margin-top:.4em}
+#usaPanel.us-install [role=status]{font-weight:700;color:#85e4cf}
+#usaPanel.us-install article button{background:linear-gradient(#203b71,#0b244a);border-color:#edc45c;padding:.75em}
+#usaPanel.us-install .pt-url{color:#123853;box-sizing:border-box}
