@@ -411,7 +411,7 @@
     save();
     blank();
   }
-  function setupBlankZoom(svg,button) {
+  function setupBlankZoom(svg,button,regionCodes) {
     const atlas=svg.parentElement;
     const lenses=atlas.parentElement.querySelectorAll('.atlas-lens');
     let scale=1, pinch=null, pan=null, safari=null;
@@ -420,6 +420,9 @@
       return {scale,x:(x-box.left)/box.width,y:(y-box.top)/box.height};
     }
     function zoom(next,x,y,anchor) {
+      atlas.style.removeProperty('grid-template');
+      svg.style.removeProperty('margin');
+      svg.style.removeProperty('place-self');
       scale=Math.min(4,Math.max(1,next));
       svg.style.setProperty('--blank-scale',scale);
       atlas.classList.toggle('magnified',scale>1);
@@ -434,6 +437,7 @@
         atlas.scrollTo(0,0);
         return;
       }
+      if(!anchor)return;
       const after=svg.getBoundingClientRect();
       atlas.scrollBy(after.left+anchor.x*after.width-x,after.top+anchor.y*after.height-y);
     }
@@ -442,7 +446,53 @@
       const x=view.left+view.width/2,y=view.top+view.height/2;
       zoom(next,x,y,anchorAt(x,y));
     }
-    const toggleZoom=()=>centered(scale>1?1:2.4);
+    let following=!!regionCodes;
+    // Fit all selected prefectures, including remote islands. Leave room for floating controls.
+    function fitRegion() {
+      if(!following || !atlas.clientWidth || !atlas.clientHeight) return;
+      const rect=atlas.getBoundingClientRect(), w=atlas.clientWidth,h=atlas.clientHeight;
+      const side=Math.min(w,h,600);
+      const boxes=regionCodes.map(code=>svg.querySelector('[data-code="'+code+'"]').getBBox());
+      const left=Math.min(...boxes.map(b=>b.x)), top=Math.min(...boxes.map(b=>b.y));
+      const width=Math.max(...boxes.map(b=>b.x+b.width))-left;
+      const height=Math.max(...boxes.map(b=>b.y+b.height))-top;
+      const avoid=[...lenses,...dlg.querySelectorAll('footer button')].map(el=>{
+        const r=el.getBoundingClientRect();
+        return {x:r.left-rect.left-5,y:r.top-rect.top-5,right:r.right-rect.left+5,bottom:r.bottom-rect.top+5};
+      }).filter(b=>b.right>0 && b.bottom>0 && b.x<w && b.y<h);
+      // Search from the largest fit down, preferring a centered position.
+      function positions(space) {
+        const steps=Math.ceil(space/16), points=[space/2];
+        for(let i=1;i<=steps;i++) points.push(space/2*(1-i/steps),space/2*(1+i/steps));
+        return points;
+      }
+      function layout(){
+        const max=Math.min(4*side/1000,(w-14)/width,(h-14)/height);
+        for(let k=max;k>=side/1000;k*=.97){
+          const xs=positions(Math.max(0,w-14-width*k)),ys=positions(Math.max(0,h-14-height*k));
+          for(const dy of ys) for(const dx of xs){
+            const x=7+dx-left*k, y=7+dy-top*k;
+            if(!boxes.some(b=>avoid.some(a=>x+b.x*k<a.right && x+(b.x+b.width)*k>a.x &&
+                y+b.y*k<a.bottom && y+(b.y+b.height)*k>a.y))) return {x,y,k};
+          }
+        }
+        return {x:(w-width*max)/2-left*max,y:(h-height*max)/2-top*max,k:max};
+      }
+      const {x,y,k}=layout();
+      zoom(k*1000/side);
+      // Supply extra sea at the edges when centering a region on the edge of the SVG.
+      svg.style.placeSelf='start';
+      atlas.style.gridTemplate= Math.ceil(Math.max(h,h-y,1000*k+Math.max(0,y)))+'px / '+Math.ceil(Math.max(w,w-x,1000*k+Math.max(0,x)))+'px';
+      svg.style.margin=[y,w-x-1000*k,h-y-1000*k,x].map(n=>Math.max(0,n)+'px').join(' ');
+      atlas.scrollTo(Math.max(0,-x),Math.max(0,-y));
+    }
+    const toggleZoom=()=>{
+      following=false;
+      if(scale>1) zoom(1);
+      else if(regionCodes){following=true;fitRegion()}
+      else centered(2.4);
+    };
+
     button.onclick=toggleZoom;
     for (const lens of lenses) lens.onclick=toggleZoom;
     zoom(1);
@@ -457,9 +507,11 @@
       upper.style.marginRight=Math.max(6,margin)+'px';
     }
     placeUpperLens();
+    fitRegion();
     const observer=new ResizeObserver(()=>{
       if (!atlas.isConnected) {observer.disconnect();return}
       placeUpperLens();
+      fitRegion();
     });
     observer.observe(atlas);
 
@@ -476,11 +528,13 @@
       if (!b) {
         pinch=null;
         if (pan && event.type==='touchmove' && scale>1) {
+          if(Math.hypot(pan.x-a.clientX,pan.y-a.clientY)>1) following=false;
           atlas.scrollBy(pan.x-a.clientX,pan.y-a.clientY);
         }
         pan={x:a.clientX,y:a.clientY};
         return;
       }
+      following=false;
       pan=null;
       const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
       const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
@@ -499,6 +553,7 @@
         event.preventDefault();
         if(type==='gestureend'){safari=null;return}
         if(pinch) return;
+        following=false;
         const view=atlas.getBoundingClientRect();
         const x=event.clientX || view.left+view.width/2, y=event.clientY || view.top+view.height/2;
         if(type==='gesturestart' || !safari) safari=anchorAt(x,y);
@@ -818,7 +873,7 @@
     }
     update();
     select.onchange=()=>{clearHint();delete msg.dataset.miss;msg.textContent='';};
-    setupBlankZoom(svg,find('.zoom'));
+    setupBlankZoom(svg,find('.zoom'),round.area>=1 && round.area<=7 ? list : null);
     const reset=dlg.querySelector('.blank-reset');
     if (reset) reset.onclick=()=>restart();
     dlg.querySelectorAll('[data-order]').forEach(button=>{
