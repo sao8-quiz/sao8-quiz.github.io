@@ -8,19 +8,35 @@
     'asia-deep': {name:'ディープちゃん', game:'アジア地図クイズ', dark:'#10244e', light:'#286a80', gold:'#ffe095', arts:['deep-wink-512.png'], unit:'の国・地域'}
   };
   const path = location.pathname.split('/')[1], ed = editions[path];
+  const en = document.documentElement.lang === 'en';
+  if (en && ed) {
+    const [name, game, unit, tag] = {
+      'usa-muse':['Mu','USA 50 States Map Quiz','states','USA'],
+      'japan-sana':['Sana','Japan Map Quiz','prefectures','Japan'],
+      'europe-rock':['Rock','Europe Map Quiz','countries','Europe'],
+      'asia-deep':['Deep','Asia Map Quiz','countries and regions','Asia']
+    }[path];
+    Object.assign(ed, {name,game,unit,tag});
+  }
   const card = document.getElementById('completeCard');
-  if (!ed || !card || document.documentElement.lang === 'en' || card.querySelector('[data-clear-share]')) return;
-  const canonical = 'https://sao8-quiz.github.io/' + path + '/';
+  if (!ed || !card || card.querySelector('[data-clear-share]')) return;
+  const canonical = 'https://sao8-quiz.github.io/' + path + (en ? '/en.html' : '/');
   const get = id => document.getElementById(id);
   const txt = id => (get(id)?.textContent || '').trim();
-  const labels = {random:'ランダム',regional:'地域順',regionOrder:'地域順',typing:'漢字入力',silhouette:'シルエット',flag:path==='usa-muse'?'州旗':path==='japan-sana'?'県旗':'国旗',reverseEasy:'逆引き Lv.1',reverseBlock:'逆引き Lv.2',reverseMid:'逆引き Lv.3',reverse:'逆引き Lv.4',alpha:'ABC順',kana:'50音順',weak:'苦手復習',capitalRandom:'県庁所在地・ランダム',capitalKana:'県庁所在地・50音順',capitalWeak:'苦手県庁所在地',capitalReverse:'県庁所在地・逆引き',capital:'州都'};
+  const labels = en ? {
+    random:'Random',regional:'By region',regionOrder:'By region',typing:'Typing',silhouette:'Silhouettes',
+    flag:path==='usa-muse'?'State flags':path==='japan-sana'?'Prefectural flags':'Flags',
+    reverseEasy:'Reverse Quiz Lv.1',reverseBlock:'Reverse Quiz Lv.2',reverseMid:'Reverse Quiz Lv.3',reverse:'Reverse Quiz Lv.4',
+    alpha:'A–Z',kana:path==='usa-muse'?'A–Z (JP)':'A–Z',weak:'Review',capitalRandom:'Prefectural capitals',
+    capitalKana:'Capitals A–Z',capitalWeak:'Capitals review',capitalReverse:'Find the capital',capital:'State capitals'
+  } : {random:'ランダム',regional:'地域順',regionOrder:'地域順',typing:'漢字入力',silhouette:'シルエット',flag:path==='usa-muse'?'州旗':path==='japan-sana'?'県旗':'国旗',reverseEasy:'逆引き Lv.1',reverseBlock:'逆引き Lv.2',reverseMid:'逆引き Lv.3',reverse:'逆引き Lv.4',alpha:'ABC順',kana:'50音順',weak:'苦手復習',capitalRandom:'県庁所在地・ランダム',capitalKana:'県庁所在地・50音順',capitalWeak:'苦手県庁所在地',capitalReverse:'県庁所在地・逆引き',capital:'州都'};
   function readSana(mode) {
     try { return JSON.parse(localStorage.getItem('jpq_state_v1') || '{}').states?.[mode]; } catch (_) { return null; }
   }
   function result() {
     const active = document.querySelector('.mode-btn[data-mode].active, [data-mode].active');
     const key = active?.dataset.mode || '';
-    const label = labels[key] || active?.textContent.trim() || txt('completeTitle').replace(/終了[！!]?$/, '') || '地図クイズ';
+    const label = labels[key] || active?.textContent.trim() || (en && 'Map Quiz') || txt('completeTitle').replace(/終了[！!]?$/, '') || '地図クイズ';
     const study = ['alpha','kana','capitalKana'].includes(key);
     const score = (txt('finalScore') || txt('completeScore')).match(/(\d+)\s*\/\s*(\d+)/);
     if (!score || Number(score[2]) < 1) return null;
@@ -28,19 +44,27 @@
     const reg = get('reverseRegionSelect');
     const region = /^reverse/.test(key) && reg?.value && reg.value !== 'all' && !reg.disabled
       ? reg.options[reg.selectedIndex]?.textContent.trim() || '' : '';
-    const mode = label + (region ? '（'+region+'）' : '');
+    const mode = label + (region ? (en ? ' ('+region+')' : '（'+region+'）') : '');
     let miss = null, time = '';
     if (!study) {
-      const mm = (detail + ' ' + accuracy).match(/(?:ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
+      const mm = (detail + ' ' + accuracy).match(en ? /(?:mistakes|misses)\s*:?\s*(\d+)/i : /(?:ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
       if (mm) miss = Number(mm[1]);
-      else if (/一度も間違えませんでした/.test(accuracy)) miss = 0;
+      else if (en ? /no mistakes/i.test(accuracy) : /一度も間違えませんでした/.test(accuracy)) miss = 0;
       else if (path === 'japan-sana') {
         const saved = readSana(key);
         if (Number.isInteger(saved?.wrong) && saved.wrong >= 0) miss = saved.wrong;
         else if (get('sanaPerfect') && !get('sanaPerfect').hidden) miss = 0;
       }
-      const tm = detail.match(/タイム\s*(\d+分\s*\d+秒)/);
-      if (tm && !/^0分\s*0秒$/.test(tm[1])) time = tm[1];
+      const tm = detail.match(en ? /Time\s+(\d+:\d{2})/i : /タイム\s*(\d+分\s*\d+秒)/);
+      if (tm && tm[1]!=='0:00' && !/^0分\s*0秒$/.test(tm[1])) time = tm[1];
+    }
+    if (en) {
+      const best = !study && miss===0 && /personal best!/i.test(detail);
+      const count = score[2]+' '+(key.startsWith('capital') ? 'questions' : ed.unit);
+      const metrics = [time && 'Time: '+time, miss!==null && (miss===0?'No mistakes!':'Mistakes: '+miss), best && 'Personal best!'].filter(Boolean);
+      const title = (study?'I finished studying the ':'I completed the ')+ed.game+' with '+ed.name+'!';
+      const message = [title,'Mode: '+mode,count,...metrics,study?'Try it for free!':'Can you beat my score?', '#MapQuiz #Geography #'+ed.tag+' #'+ed.name+'Chan'].join('\n');
+      return {mode,count,metrics,message,study,miss,best,key,regionValue:region ? reg.value : ''};
     }
     const best = !study && miss===0 && /自己ベスト(?:更新|記録)/.test(detail);
     const count = score[2] + (key.startsWith('capital') ? '問' : ed.unit);
@@ -68,12 +92,21 @@
   document.head.append(style);
   const wrap = document.createElement('section');
   wrap.dataset.clearShare = '1';
-  wrap.setAttribute('aria-label','クリア結果の共有');
+  wrap.setAttribute('aria-label',en?'Share your results':'クリア結果の共有');
   wrap.innerHTML = '<div class="cs-row"><a class="cs-button cs-x" target="_blank" rel="noopener noreferrer">𝕏 画像付きでシェア</a><button type="button" class="cs-photo" aria-expanded="false">📷 クリア記念画像</button></div><p class="cs-status" role="status" aria-live="polite"></p><div class="cs-fallback" hidden><a class="cs-button cs-direct" target="_blank" rel="noopener noreferrer">Xを開く</a><button class="cs-download" type="button">画像を保存してXを開く</button></div><div class="cs-panel" hidden><img alt="キャラクター入りクリア記念画像" hidden><div class="cs-row"><a class="cs-button cs-save" download hidden>画像を保存</a><button type="button" class="cs-native" hidden>画像を共有</button></div></div>';
   const x = wrap.querySelector('.cs-x'), photo = wrap.querySelector('.cs-photo'), panel = wrap.querySelector('.cs-panel'), preview = panel.querySelector('img'), save = wrap.querySelector('.cs-save'), native = wrap.querySelector('.cs-native'), status = wrap.querySelector('.cs-status');
   const fallback=wrap.querySelector('.cs-fallback'), direct=wrap.querySelector('.cs-direct'), download=wrap.querySelector('.cs-download');
+  if (en) {
+    x.textContent='𝕏 Share with image';
+    photo.textContent='📷 Result card';
+    direct.textContent='Open X';
+    download.textContent='Save image and open X';
+    preview.alt=ed.game+' result card';
+    save.textContent='Save image';
+    native.textContent='Share image';
+  }
   const old = get('xShareBtn');
-  // The old score-only X button is replaced only in the four Japanese character editions.
+  // The old score-only X button is replaced only in the four character editions.
   if (old) { old.before(wrap); old.hidden = true; old.style.display='none'; }
   else { const support = card.querySelector('.support-link'); if (support) support.before(wrap); else card.append(wrap); }
   let file = null, imageURL = '', signature = '', generation = 0, preparing = null, failed = false, artChoice = null, shareBusy = false;
@@ -88,10 +121,10 @@
   function canNative(r) { try { return !!(file && navigator.share && navigator.canShare?.(payload(r))); } catch (_) { return false; } }
   function canCopy() { return !!(navigator.clipboard?.write && typeof ClipboardItem === 'function' && (!ClipboardItem.supports || ClipboardItem.supports('image/png'))); }
   function guidance(r) {
-    if (mobile && canNative(r)) return '共有先でXを選ぶと画像付きで投稿できます。\nXが見つからない場合は、共有先を左にスワイプして『その他』から選択してください。';
-    if (canCopy()) return '画像をコピーしてXを開きます。投稿欄でCtrl+V（Macは⌘+V）を押してください。';
-    if (canNative(r)) return '共有先でXを選択してください。';
-    return '画像を保存してXを開きます。投稿欄で保存した画像を添付してください。';
+    if (mobile && canNative(r)) return (en?'Choose X to share your result and image.\nOn iPhone, swipe left through the apps and tap “More” if X is missing.':'共有先でXを選ぶと画像付きで投稿できます。\nXが見つからない場合は、共有先を左にスワイプして『その他』から選択してください。');
+    if (canCopy()) return (en?'The image will be copied. Paste it into X with Ctrl+V (⌘+V on Mac).':'画像をコピーしてXを開きます。投稿欄でCtrl+V（Macは⌘+V）を押してください。');
+    if (canNative(r)) return (en?'Choose X to share your image.':'共有先でXを選択してください。');
+    return (en?'Save the image and attach it to your post on X.':'画像を保存してXを開きます。投稿欄で保存した画像を添付してください。');
   }
   function openX(r) {
     direct.href=href(r); fallback.hidden=false;direct.hidden=false;
@@ -99,12 +132,12 @@
       const tab=window.open('about:blank','_blank');
       if(tab){tab.opener=null;tab.location.replace(direct.href);return true;}
     } catch (_) {}
-    status.textContent+=' Xが開かなければ「Xを開く」を押してください。';
+    status.textContent+=(en?' If X does not open, tap “Open X”.':' Xが開かなければ「Xを開く」を押してください。');
     return false;
   }
   function saveAndOpen(r) {
-    if (file) { panel.hidden=false;photo.setAttribute('aria-expanded','true');save.click();status.textContent='保存した画像をXの投稿欄に添付してください。'; }
-    else status.textContent='画像の準備ができていません。今回は文章のみ共有します。';
+    if (file) { panel.hidden=false;photo.setAttribute('aria-expanded','true');save.click();status.textContent=(en?'Attach the saved image to your post on X.':'保存した画像をXの投稿欄に添付してください。'); }
+    else status.textContent=(en?'Image unavailable. Sharing text only.':'画像の準備ができていません。今回は文章のみ共有します。');
     fallback.hidden=false;direct.hidden=false;download.hidden=!file;
     openX(r);
   }
@@ -112,20 +145,20 @@
     shareBusy=true;
     try {
       Promise.resolve(navigator.share(payload(r))).then(()=>{
-        shareBusy=false;status.textContent='共有先でXを選び、画像と投稿文を確認してください。';
+        shareBusy=false;status.textContent=(en?'Check your image and post text in X.':'共有先でXを選び、画像と投稿文を確認してください。');
       },e=>{
         shareBusy=false;
         if(e?.name==='AbortError'){status.textContent=guidance(r);return;}
         fallback.hidden=false;direct.hidden=true;download.hidden=false;
-        status.textContent='画像付き共有が利用できませんでした。画像を保存してXを開けます。';
+        status.textContent=(en?'Image sharing is unavailable. Save the image and open X.':'画像付き共有が利用できませんでした。画像を保存してXを開けます。');
       });
-    } catch (_) { shareBusy=false;fallback.hidden=false;direct.hidden=true;download.hidden=false;status.textContent='画像を保存してXを開いてください。'; }
+    } catch (_) { shareBusy=false;fallback.hidden=false;direct.hidden=true;download.hidden=false;status.textContent=(en?'Save the image and open X.':'画像を保存してXを開いてください。'); }
   }
   x.addEventListener('click', e => {
     e.preventDefault();
     const r = syncLink(); if (!r || shareBusy) return;
     if (!file || signature!==JSON.stringify(r)) {
-      if (failed && signature===JSON.stringify(r)) { status.textContent='画像の準備に失敗しました。記念画像から再試行するか、文章のみ共有できます。';fallback.hidden=false;direct.hidden=false;download.hidden=true;return; }
+      if (failed && signature===JSON.stringify(r)) { status.textContent=(en?'Image unavailable. Tap “Result card” to retry or open X to share text only.':'画像の準備に失敗しました。記念画像から再試行するか、文章のみ共有できます。');fallback.hidden=false;direct.hidden=false;download.hidden=true;return; }
       prepare(r);return;
     }
     try { window.gtag?.('event','share',{method:'x',content_type:'quiz_result',item_id:path}); } catch (_) {}
@@ -137,11 +170,11 @@
       try { write=navigator.clipboard.write([new ClipboardItem({'image/png':file})]); }
       catch (_) { shareBusy=false;saveAndOpen(r);return; }
       Promise.resolve(write).then(()=>{
-        shareBusy=false;status.textContent='画像をコピーしました。Xの投稿欄でCtrl+V（Macは⌘+V）を押してください。';
+        shareBusy=false;status.textContent=(en?'Image copied! Paste it into X with Ctrl+V (⌘+V on Mac).':'画像をコピーしました。Xの投稿欄でCtrl+V（Macは⌘+V）を押してください。');
         download.hidden=false;openX(r);
       },()=>{
         shareBusy=false;fallback.hidden=false;direct.hidden=true;download.hidden=false;
-        status.textContent='画像のコピーが許可されませんでした。画像を保存してXを開けます。';
+        status.textContent=(en?'Could not copy the image. Save it and open X instead.':'画像のコピーが許可されませんでした。画像を保存してXを開けます。');
       });
     } else if (canNative(r)) shareNative(r);
     else saveAndOpen(r);
@@ -172,14 +205,14 @@
     const grad=c.createLinearGradient(0,0,1200,675);grad.addColorStop(0,ed.dark);grad.addColorStop(1,ed.light);c.fillStyle=grad;c.fillRect(0,0,1200,675);
     c.fillStyle='#ffffff08';for(let i=0;i<12;i++){c.beginPath();c.arc(30+i*111,25+(i%4)*184,48+(i%3)*28,0,Math.PI*2);c.fill();}
     c.strokeStyle=ed.gold;c.lineWidth=4;rounded(c,20,20,1160,635,26);c.stroke();c.lineWidth=1;rounded(c,30,30,1140,615,20);c.stroke();
-    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,ed.name+'と行く！',72,82,34,720);fit(c,ed.game,72,132,45,1040);
+    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,en?'Play with '+ed.name:ed.name+'と行く！',72,82,34,720);fit(c,ed.game,72,132,45,1040);
     c.save();rounded(c,72,188,386,386,40);c.clip();c.drawImage(img,72,188,386,386);c.restore();
     c.strokeStyle=ed.gold;c.lineWidth=5;rounded(c,72,188,386,386,40);c.stroke();
-    c.fillStyle=ed.gold;fit(c,r.study?'学習完了！':'クリア達成！',505,226,58,620);
-    c.fillStyle='#fff';fit(c,r.mode,505,301,34,620);fit(c,'対象：'+r.count,505,358,34,620);
-    const items=r.metrics.length?r.metrics:['おめでとう！'];
+    c.fillStyle=ed.gold;fit(c,en?(r.study?'Study complete!':'Quiz complete!'):r.study?'学習完了！':'クリア達成！',505,226,58,620);
+    c.fillStyle='#fff';fit(c,r.mode,505,301,34,620);fit(c,en?r.count:'対象：'+r.count,505,358,34,620);
+    const items=r.metrics.length?r.metrics:[en?'Well done!':'おめでとう！'];
     items.forEach((m,i)=>{c.fillStyle=i===0&&r.miss===0?ed.gold:'#fff';fit(c,m,505,421+i*49,35,620);});
-    c.fillStyle='#fff';fit(c,'sao8-quiz.github.io/'+path+'/',72,621,25,1050,false);
+    c.fillStyle='#fff';fit(c,canonical.slice(8),72,621,25,1050,false);
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('blob')),'image/png'));
   }
   function prepare(r, retry=false) {
@@ -191,7 +224,7 @@
     if(imageURL)URL.revokeObjectURL(imageURL);
     imageURL='';preview.hidden=true;save.hidden=true;native.hidden=true;fallback.hidden=true;
     artChoice=ed.arts[Math.floor(Math.random()*ed.arts.length)];
-    x.setAttribute('aria-busy','true');status.textContent='クリア記念画像を準備中…';
+    x.setAttribute('aria-busy','true');status.textContent=en?'Preparing your result card…':'クリア記念画像を準備中…';
     preparing=(async()=>{
       try {
         const blob=await make(r);if(token!==generation)return;
@@ -200,7 +233,7 @@
         native.hidden=!canNative(r);status.textContent=guidance(r);
       } catch (_) {
         if(token!==generation)return;
-        failed=true;status.textContent='画像を準備できませんでした。「クリア記念画像」で再試行できます。';
+        failed=true;status.textContent=en?'Could not create the image. Tap “Result card” to retry.':'画像を準備できませんでした。「クリア記念画像」で再試行できます。';
       } finally { if(token===generation){preparing=null;x.removeAttribute('aria-busy');} }
     })();
     return preparing;
