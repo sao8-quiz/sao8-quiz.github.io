@@ -135,12 +135,13 @@
     .blank-controls .race-clock{font-weight:800;color:#116d71}
     .blank-controls .blank-pick select:disabled{opacity:1;color:#133554;-webkit-text-fill-color:#133554;appearance:none}
     .blank-main .blank-controls,.blank-controls .answer-history{min-width:0}
-    .answer-history header{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.4;margin:3px 0}
-    .answer-history strong{font-size:.94em;white-space:nowrap}
+    .answer-history header{flex:none;display:grid;justify-items:end;align-content:center;max-width:50%;padding:0 9px 0 4px;line-height:1.25;text-align:right}
+    .answer-history strong{font-size:clamp(11px,3.2vw,13px);white-space:nowrap;color:#365f68}
+    .blank-screen .answer-history header [role=status]{max-width:100%;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .blank-screen .answer-history [role=status]{font-size:.8em;min-height:0;text-align:right;color:#12686e}
     .blank-screen .answer-history [data-miss]{color:#a33d21}
-    .answer-window{overflow:hidden;background:#edf7f6;border:1px solid #9ec8c5;border-radius:11px}
-    .answer-mask{overflow:hidden;mask-image:linear-gradient(to right,black 72%,transparent);-webkit-mask-image:linear-gradient(to right,black 72%,transparent)}
+    .answer-window{display:flex;align-items:center;overflow:hidden;background:#edf7f6;border:1px solid #9ec8c5;border-radius:11px}
+    .answer-mask{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(to right,black 72%,transparent);-webkit-mask-image:linear-gradient(to right,black 72%,transparent)}
     .answer-track{display:flex;align-items:center;gap:8px;padding:0 8px;height:clamp(48px,7dvh,80px);white-space:nowrap}
     .answer-track span{flex:none;padding:.45em .7em;border-radius:8px;font-size:1.08em;font-weight:700;line-height:1.15;background:white;color:#15465c;border:1px solid #c8e2de}
     .answer-track span:first-child{background:#116d71;color:white;border-color:#116d71}
@@ -148,7 +149,6 @@
     @media(max-height:490px) and (min-width:480px){
       .answer-track{height:38px}
       .answer-track span{font-size:1em;padding:.18em .5em}
-      .answer-history header{margin:1px 0}
     }
     @media(max-width:359px){.blank-main .blank-streak[role=status]{padding-inline:.48em}}
     .blank-pick > b{margin-left:auto}
@@ -276,7 +276,6 @@
       @media(max-height:740px){
         .blank-screen .answer-track{height:40px}
         .blank-screen .answer-track span{padding-block:.28em}
-        .blank-screen .answer-history header{margin-block:1px}
       }
     }
     .study-dialog select{max-width:70%}
@@ -626,8 +625,9 @@
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select><button class="round-results" hidden>${t('結果','Results')}</button> <button class="zoom">＋</button> <b></b></p>
       <section class="answer-history">
-        <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
-        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
+        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div>
+          <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
+        </div>
       </section>
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
