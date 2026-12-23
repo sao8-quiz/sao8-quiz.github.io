@@ -1,5 +1,5 @@
 // Main quiz only. Keep the map controls and the rest of the page stationary.
-window.bindJapanMapGestures = function ({svg, layer, toggle, read, update, refresh, surface, accept, onTap}) {
+window.bindJapanMapGestures = function ({svg, layer, toggle, read, update, refresh, surface, accept, onTap, signal}) {
   const stage = surface || svg.parentElement;
   const active = {passive:false};
   const pointers = new Map();
@@ -118,7 +118,7 @@ window.bindJapanMapGestures = function ({svg, layer, toggle, read, update, refre
       e.stopImmediatePropagation();
     }
   },true);
-  window.addEventListener('blur',finish);
+  window.addEventListener('blur',finish,{signal});
   return finish;
 };
 

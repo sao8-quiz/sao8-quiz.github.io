@@ -7,14 +7,14 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>US States Map Quiz | Learn All 50 States (Free)</title>
+<title>50 U.S. States Map Quiz | English &amp; Japanese</title>
 <meta name="description" content="Free map quiz to learn the 50 US states: locations, capitals, state flags and 500+ fun facts. Plays in your browser on phone or PC, no sign-up.">
 <link rel="canonical" href="https://sao8-quiz.github.io/usa-en/">
 <link rel="alternate" hreflang="ja" href="https://sao8-quiz.github.io/usa/">
 <link rel="alternate" hreflang="en" href="https://sao8-quiz.github.io/usa-en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sao8 Map Quiz">
-<meta property="og:title" content="US States Map Quiz | Learn All 50 States (Free)">
+<meta property="og:title" content="50 U.S. States Map Quiz | English &amp; Japanese">
 <meta property="og:description" content="Free map quiz to learn the 50 US states: locations, capitals, state flags and 500+ fun facts. Plays in your browser on phone or PC, no sign-up.">
 <meta property="og:url" content="https://sao8-quiz.github.io/usa-en/">
 <meta property="og:image" content="https://sao8-quiz.github.io/img/usa-en-og.jpg">
@@ -23,6 +23,15 @@
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style id="site-share-css">.x-share-btn{display:inline-block;margin:10px auto 4px;padding:9px 20px;border-radius:999px;background:#000;color:#fff!important;font-weight:700;text-decoration:none;font-size:.95rem}.x-share-btn:hover{opacity:.85}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x-share-btn{background:#fff;color:#000!important}}</style>
 <style id="site-next-css">.site-next{margin:14px auto 6px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}.site-next-t{flex-basis:100%;font-size:.85rem;font-weight:700;opacity:.75}.site-next a{font-size:.85rem;font-weight:700;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.45);border-radius:999px;padding:6px 12px}.site-next a:hover{border-color:currentColor}</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="../common/usa-192.png">
+<link rel="icon" href="../common/usa-192.png">
+<meta name="theme-color" content="#153856">
+<link rel="stylesheet" href="../common/usa-study.css?v=4">
+<script src="../common/plain-install.js?v=1"></script>
+<script src="../common/japan-map-gestures.js?v=2"></script>
+<script src="../common/quiz-correct.js?v=4"></script>
+<script src="../common/quiz-miss.js?v=1"></script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1597,7 +1606,7 @@ svg.usmap.zoomed{ overflow:hidden; }
 
 <div class="restart-confirm-overlay" id="trialLockOverlay">
   <div class="restart-confirm-panel">
-    <div class="restart-confirm-text">🔒 This mode is available in the full version<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">(Enter the code you get after buying to unlock everything on this page.)</span></div>
+    <div class="restart-confirm-text">🔒 This mode is available in the full version<br><span style="font-weight:500;font-size:0.82rem;color:var(--ink-dim);">One US map quiz code unlocks both English and Japanese.</span></div>
     <div style="margin:10px 0 4px;font-size:0.85rem;">Already bought? Enter your unlock code</div>
     <div style="display:flex;gap:6px;justify-content:center;"><input id="unlockInput" type="text" autocomplete="off" inputmode="numeric" maxlength="7" placeholder="6-digit code" style="width:60%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;"><button id="unlockBtn" type="button" style="font-size:15px;padding:6px 12px;border-radius:8px;border:0;background:#2E6BC6;color:#fff;">Unlock</button></div>
     <div id="unlockMsg" role="status" style="min-height:1.2em;font-size:0.8rem;color:#c0392b;margin-bottom:6px;"></div>
@@ -1614,14 +1623,20 @@ svg.usmap.zoomed{ overflow:hidden; }
   // ---------- 体験版/購入版ビルド分岐 ----------
   var TRIAL_BUILD = true;
 var UNLOCK_KEY = "sao8_usaen_unlock", UNLOCK_HASH = "25fc2b51b3103bef9177a35b81688ad64403e068b0f6e91dc48c42b1317c6409";
-try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
+  var ALT_UNLOCK_KEY = "sao8_usa_unlock", ALT_UNLOCK_HASH = "57906e41e66330377737bd326dbc52d951001630e87495d2777c24ee72a8bae6";
+try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH ||
+            localStorage.getItem(ALT_UNLOCK_KEY) === ALT_UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
 function tryUnlock(code, msgEl){
   code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
   if (!code) return;
   if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "This browser cannot check the code"; return; }
   crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
     var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
-    if (hh === UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, hh); } catch(e) {} location.reload(); }
+    if (hh === UNLOCK_HASH || hh === ALT_UNLOCK_HASH) {
+        try { localStorage.setItem(hh === UNLOCK_HASH ? UNLOCK_KEY : ALT_UNLOCK_KEY, hh); }
+        catch(e) { if (msgEl) msgEl.textContent = "Allow browser storage to save your purchase."; return; }
+        location.reload();
+      }
     else if (msgEl) msgEl.textContent = "That code is not correct. Please check it again.";
   });
 }
@@ -1806,12 +1821,13 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     osc.start(startTime);
     osc.stop(startTime + duration + 0.02);
   }
-  function playCorrectSound(){
+  function playCorrectSound(streak){
     if (!soundOn) return;
     var ctx = getAudioCtx();
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
     var now = ctx.currentTime;
+    if (window.quizCorrect?.play(ctx,playTone,streak)) return;
     playTone(523.25, now, 0.14, 'sine');
     playTone(659.25, now + 0.09, 0.14, 'sine');
     playTone(783.99, now + 0.18, 0.22, 'sine');
@@ -1822,7 +1838,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
     var now = ctx.currentTime;
-    playTone(220, now, 0.22, 'sawtooth', 0.09);
+    window.playQuizMiss(ctx);
   }
 
   // --- weak-state tracking: persists ACROSS playthroughs (its own storage
@@ -1993,7 +2009,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   function syncSoundToggle(){
     if (!els.soundToggle) return;
-    els.soundToggle.textContent = soundOn ? '🔊' : '🔇';
+    window.quizCorrect.render(els.soundToggle, soundOn);
     els.soundToggle.classList.toggle('muted', !soundOn);
   }
   syncSoundToggle();
@@ -2010,7 +2026,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   syncWeakModeButton();
   if (els.soundToggle){
     els.soundToggle.addEventListener('click', function(){
-      soundOn = !soundOn;
+      soundOn = window.quizCorrect.next(soundOn);
       try{ localStorage.setItem('usqen_sound_v1', soundOn ? '1' : '0'); }catch(e){}
       syncSoundToggle();
       if (soundOn) playCorrectSound();
@@ -2405,7 +2421,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.zoomToggle.setAttribute('aria-label', isMapZoomed ? 'Show the whole map' : 'Zoom in on the Northeast');
     els.zoomToggle.classList.toggle('active', isMapZoomed);
   }
+  var endMapGesture;
   function setMapZoom(zoomed, clusterAbbrs){
+    if (endMapGesture) endMapGesture();
     if (!els.zoomLayer) return;
     if (!zoomed){
       isMapZoomed = false;
@@ -3326,7 +3344,8 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     }
 
     if (isCorrect){
-      playCorrectSound();
+      playCorrectSound(game.streak+1);
+      window.quizCorrect?.ripple(els.zoomLayer,CAPITAL_XY[currentAbbr]);
       game.correct++;
       game.streak++;
       // weak mode: only actually mark this state "done" for the round once
@@ -4130,6 +4149,28 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     showGeoLabels();
   }
 
+  endMapGesture = window.bindJapanMapGestures({
+    svg:els.svg, layer:els.zoomLayer, toggle:els.zoomToggle,
+    read:()=>currentZoomTransform,
+    update(z){
+      hideMapTooltip(); hideGeoLabels();
+      currentZoomTransform=z;
+      isMapZoomed=z.scale>1;
+      els.svg.classList.toggle('zoomed',isMapZoomed);
+      els.zoomLayer.setAttribute('transform','translate('+z.tx+','+z.ty+') scale('+z.scale+')');
+      syncZoomToggle();
+    },
+    refresh:refreshCapitalMarker
+  });
+  window.usStudy = {
+    data:DATA, capitals:CAPITAL_XY, regions:CENSUS4_GROUPS, west:WEST_EAST_GROUPS,
+    trial:TRIAL_BUILD, buy:BOOTH_URL, unlock:tryUnlock,
+    correct:playCorrectSound, miss:playWrongSound,
+    sound:()=>soundOn, changeSound:()=>els.soundToggle.click(),
+    home(){ if(autoTourActive){stopAutoTour();renderRound();} hideMapTooltip(); },
+    fresh(){resetGame(game.mode);}
+  };
+
   if (window.claude && window.claude.hot && window.claude.hot.snapshot){
     window.claude.hot.snapshot(function(){ return { game: game }; });
   }
@@ -4237,5 +4278,6 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 <script id="site-share-js">(function(){var b=document.getElementById("xShareBtn");if(!b)return;var sel=document.getElementById("reverseRegionSelect");var RM=["reverseEasy","reverseBlock","reverseMid","reverse"];b.addEventListener("click",function(){var s=document.getElementById("finalScore");var t=s?s.textContent:"";var m=t.match(/(\d+)\s*\/\s*(\d+)/);var c=document.querySelector("link[rel=canonical]");var url=c?c.href:location.href.split("?")[0];var r=null;var a=document.querySelector("[data-mode].active");if(sel&&sel.value&&sel.value!=="all"&&a&&RM.indexOf(a.dataset.mode)!==-1){var o=sel.options[sel.selectedIndex];r={v:sel.value,t:(o?o.textContent:sel.value).trim()};}var name="US States Map Quiz"+(r?" ("+r.t+")":"");if(r)url+="?region="+encodeURIComponent(r.v);var msg=m?"I got "+m[1]+"/"+m[2]+" on "+name+(m[1]===m[2]?" - perfect score! 🎉":"!"):"I played "+name+"!";msg+="\nFree in your browser, no sign-up\n#MapQuiz #Geography";b.href="https://x.com/intent/tweet?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(url)+"&via=sao830ih";try{gtag("event","share",{method:"x",content_type:"quiz_result",item_id:"usa-en"+(r?"_"+r.v:"")});}catch(e){}});})();</script>
 <script id="site-next-js">(function(){var n=document.getElementById("siteNext");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;try{gtag("event","next_quiz",{from:"usa-en",to:a.getAttribute("href")});}catch(e){}});})();</script>
+<script src="../common/usa-study.js?v=3"></script>
 </body>
 </html>

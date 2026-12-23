@@ -1,0 +1,296 @@
+(() => {
+  const app = window.usStudy;
+  const en = document.documentElement.lang === 'en';
+  const t = (ja,us) => en ? us : ja;
+  const $ = s => document.querySelector(s);
+  const codes = Object.keys(app.data).sort();
+  const state = c => app.data[c].nameJa + t('州','');
+  const capital = c => app.data[c].capital;
+  const link = en ? '../usa/' : '../usa-en/';
+  const lang = t('English','日本語');
+  const regionNames = t(['全米','北東部','中西部','南部','西部'],['All','Northeast','Midwest','South','West']);
+  const areas = [codes,...app.regions];
+  function map() {
+    return `<svg viewBox="0 0 960 600" aria-label="${t('アメリカ合衆国50州','50 US states')}"><g>${codes.map(c=>
+      `<path data-us="${c}" d="${$('#st-'+c).getAttribute('d')}"><title>${state(c)}</title></path>`).join('')}</g></svg>`;
+  }
+  const home = document.createElement('div');
+  home.id='usaHome';
+  const title = t('タイトルへ','Title');
+  const learn = t('白地図で腕試し','Blank map');
+  const items = {
+    buy:t('購入版','Full version'),series:t('他シリーズ','More quizzes'),
+    help:t('使い方','How to play'),install:t('インストール方法','Install'),
+    tips:t('覚え方のコツ','Study tips'),about:t('この教材について','About')
+  };
+  if(!app.trial) delete items.buy;
+  home.innerHTML=`<main>
+    <div class="us-top"><span>${app.trial?t('体験版','Trial'):t('✓ 購入版','✓ Full version')}</span>
+    <b>★ ${t('日英ハイブリッド','JA / EN')} ★</b><a href="${link}">◎ ${lang}</a></div>
+    <h1>${t('全米50州','50 U.S. STATES')}<strong>${t('地図クイズ','MAP QUIZ')}</strong></h1>
+    <button class="us-compass" aria-label="${t('方位磁石を回す','Spin compass')}">
+      <svg viewBox="0 0 100 114" aria-hidden="true">
+        <defs>
+          <linearGradient id="usBrass" x2=".68" y2="1">
+            <stop stop-color="#fff3b0"/><stop offset=".4" stop-color="#edb44e"/>
+            <stop offset=".74" stop-color="#ba792b"/><stop offset="1" stop-color="#f5c764"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#4a3016" stroke-width="3.5">
+          <circle cx="50" cy="10" r="8" fill="none"/>
+          <rect x="44" y="15" width="12" height="9" rx="4" fill="#d49836"/>
+          <circle cx="50" cy="65" r="47" fill="url(#usBrass)"/>
+          <circle cx="50" cy="65" r="40" fill="#fff8e6" stroke-width="2.5"/>
+        </g>
+        <path d="M50 42L54 61 73 65 54 69 50 88 46 69 27 65 46 61Z" fill="#ddcba9"/>
+        <g fill="#432b13" font-family="Arial,sans-serif" font-weight="900" font-size="14" text-anchor="middle">
+          <text x="50" y="40">N</text><text x="80" y="70">E</text>
+          <text x="50" y="101">S</text><text x="20" y="70">W</text>
+        </g>
+        <g class="us-needle" stroke="#442b14" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M75 40L56 71 44 59Z" fill="#d64939"/>
+          <path d="M25 90L44 59 56 71Z" fill="#acb4bf"/>
+          <circle cx="50" cy="65" r="5" fill="#ffda85"/>
+        </g>
+      </svg>
+    </button>
+    <div class="us-sky" aria-hidden="true"><i>✦</i><i>★</i><i>✦</i><i>★</i><i>✦</i></div>
+    <div class="us-atlas">${map()}</div>
+    <button class="us-challenge" data-go="blank"><small>${t('シンプル機能','QUICK PLAY')}</small>${learn} ›</button>
+    <nav>
+      <button data-go="start">${t('はじめる','Start')}<small>${t('初回・続きから','New or continue')}</small></button>
+      <button data-go="fresh">${t('もう一度最初から','Restart')}<small>${t('記録を残してやり直す','Keep learning records')}</small></button>
+      ${Object.entries(items).map(([k,v])=>`<button data-go="${k}">${v} <i>▸</i>${k==='buy'?'<small>'+t('300円','¥300')+'</small>':''}</button>`).join('')}
+    </nav>
+    <svg class="us-land" aria-hidden="true" viewBox="0 0 480 165" preserveAspectRatio="none">
+      <circle cx="425" cy="74" r="40" fill="#ffbf54"/>
+      <path fill="#eda469" d="M0 56L28 69 71 42 175 103 318 95 380 63 426 92 480 55V165H0"/>
+      <path fill="#ce6241" d="M0 25H32L36 57 42 60 49 85 124 110 378 116 406 99 414 68 421 65 423 39H432L434 62 441 64 443 77 480 88V165H0"/>
+      <path fill="#993d32" d="M0 77L32 93 94 119 303 140 380 118 453 100 459 59 480 58V165H0"/>
+      <path fill="#224b60" d="M0 94Q64 104 102 127L263 144 390 137 480 104V165H0"/>
+      <path fill="#132f49" d="M0 120Q87 128 168 148T480 122V165H0"/>
+      <path fill="none" stroke="#132f49" stroke-width="8" stroke-linecap="round" d="M36 142V56M36 101Q17 101 17 87V75M36 87Q53 87 53 76V66M454 149V96M454 124Q441 124 441 111"/>
+      <path fill="#f8cf88" d="M182 165L267 134 228 165M263 165L274 134 328 165"/>
+    </svg></main>`;
+  const compass=home.querySelector('.us-compass');
+  compass.onclick=()=>{
+    const needle=compass.querySelector('.us-needle');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for(const motion of needle.getAnimations()) if(motion.id==="spin") motion.cancel();
+    needle.animate([0,380,348,366,357,360].map((angle,i)=>({
+      transform:'rotate('+angle+'deg)',offset:[0,.54,.7,.82,.92,1][i],easing:'ease-out'
+    })),{duration:1250,id:"spin"});
+  };
+  const panel=document.createElement('dialog');
+  panel.id='usaPanel';
+  document.body.append(home,panel);
+  const wrap=$('.wrap');
+  function show(on){
+    if(on) app.home();
+    home.hidden=!on;
+    wrap.inert=on;
+    if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
+  }
+  for(const parent of [$('.title-sub'),$('.map-stage')]){
+    const btn=document.createElement('button');
+    btn.className='us-return';
+    btn.textContent=title;
+    btn.onclick=()=>show(true);
+    parent.append(btn);
+  }
+  $('.map-card').insertAdjacentHTML('beforeend',`<a class="us-switch" href="${link}?play=1">${t('EN','日本語')}</a>`);
+  const params=new URLSearchParams(location.search);
+  show(!['play','mode','region'].some(k=>params.has(k)));
+  if(params.has('play')) history.replaceState(null,'',location.pathname);
+  const help=t([
+    ['日本語と英語を切り替える','表紙の「English」で英語版へ、英語版の「日本語」で戻れます。購入状態は同じブラウザで共通です。進み具合と白地図のベストは言語ごとに残ります。'],
+    ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
+    ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
+    ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。地域や出題順を選ぶと最初から始まります。'],
+    ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。州名と州都、地域ごとにベストを記録します。'],
+    ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
+  ],[
+    ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
+    ['Read the map','Choose the highlighted state from three options. Correct states turn green. Tap a state to check its name.'],
+    ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
+    ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. Changing the region or order restarts the round.'],
+    ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Each region and subject has its own best time.'],
+    ['Review','Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.']
+  ]);
+  const tips=t([
+    ['西海岸を北からたどる','ワシントン、オレゴン、カリフォルニアの順です。ワシントン州は北西の端。首都ワシントンD.C.は東部にあります。','WA OR CA'],
+    ['四つの州が出会う場所','左上がユタ、右上がコロラド、左下がアリゾナ、右下がニューメキシコ。4州の境が一点で接するフォー・コーナーズです。','UT CO AZ NM'],
+    ['有名な都市と州都を区別しよう','ニューヨーク州の州都はオールバニ、カリフォルニア州はサクラメント、テキサス州はオースティンです。','NY CA TX'],
+    ['五大湖を目印に','ミシガン州は二つの半島に分かれています。ミシガン湖をはさんで西側にあるのがウィスコンシン州です。','MI WI']
+  ],[
+    ['Follow the Pacific coast','From north to south, find Washington, Oregon and California. Washington State is in the Northwest. Washington, D.C. is in the East.','WA OR CA'],
+    ['Four Corners','Utah is northwest, Colorado northeast, Arizona southwest and New Mexico southeast. Their borders meet at one point.','UT CO AZ NM'],
+    ['Big city or capital?','Remember Albany for New York, Sacramento for California and Austin for Texas.','NY CA TX'],
+    ['Use the Great Lakes','Michigan has two peninsulas. Look across Lake Michigan to the west to find Wisconsin.','MI WI']
+  ]);
+  function info(k){
+    let html='';
+    if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
+    if(k==='tips') html=tips.map(([a,b,list])=>`<h3>${a}</h3><div class="tip-map" data-list="${list}"></div><p>${b}</p>`).join('');
+    if(k==='about') html=t('<p>天気予報に出てくるフロリダ、映画の舞台になったニューヨーク。名前を知っている州を地図で探すところから始めてみましょう。</p><p>まず三択で形と名前を結びつけ、次に白地図で位置を思い出します。州都の問題では、都市と州の関係も確かめられます。</p><p>アラスカとハワイは左下に移して表示しています。位置や縮尺は実際とは異なります。地域区分は米国国勢調査局の4地域です。</p>','<p>Start with a state you know from a film, a trip or the news. Find its outline, then try locating it from memory on the blank map.</p><p>The capital challenge connects cities to states. Alaska and Hawaii appear as insets. Their position and scale differ from reality. The four regions follow the US Census Bureau.</p>');
+    if(k==='series') html=`<h3>${t('学習版シリーズ','Study series')}</h3><a href="../${en?'japan-en':'japan'}/">${t('日本全国47都道府県 地図クイズ','Japan 47 Prefectures Map Quiz')} ›</a><h3>${t('旅する★世界シリーズ','Travel ★ World')}</h3>${['usa-muse','japan-sana','europe-rock','asia-deep'].map((d,i)=>`<a href="../${d}/${en&&i<2?'en.html':''}">${t(['ミューちゃんと全米50州','サナちゃんと日本全国','ロックちゃんとヨーロッパ','ディープちゃんとアジア'],['USA','Japan','Europe (日本語)','Asia (日本語)'])[i]} ›</a>`).join('')}`;
+    if(k==='install') html=`<button class="pt-ib">${t('インストール','Install')}</button><p class="pt-msg"></p>
+    <p>iPhone · Safari<br>${t('共有 → ホーム画面に追加 → 追加','Share → Add to Home Screen → Add')}</p>
+    <p>Android · Chrome<br>${t('右上のメニュー → ホーム画面に追加','Menu → Add to Home screen')}</p>
+    <p class="pt-fallback">PC · Chrome / Edge<br>${t('アドレスバーのインストールアイコンを選びます。','Select the install icon in the address bar.')}</p>
+    <button class="pt-cb">${t('ゲームのURLをコピー','Copy game URL')}</button><input class="pt-url" readonly hidden><p class="pt-feedback" role="status"></p>`;
+    if(k==='buy') html=`<p>${t('BOOTHで購入後、届いたコードを入力してください。全米50州の購入コード1つで日本語版と英語版の両方を遊べます。学習記録は言語ごとに保存されます。','Purchase on BOOTH and enter your code below. One US map quiz code unlocks both English and Japanese. Progress is saved separately for each language.')}</p>
+    <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
+    panel.className='us-guide';
+    panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
+    panel.querySelector('[data-close]').onclick=()=>panel.close();
+    if(k==='buy') panel.querySelector('form').onsubmit=e=>{e.preventDefault();app.unlock(panel.querySelector('input').value,panel.querySelector('[role=status]'))};
+    if(k==='install') window.setupPlainInstall(panel);
+    for(const box of panel.querySelectorAll('.tip-map')){
+      box.innerHTML=map();
+      for(const c of box.dataset.list.split(' ')){
+        box.querySelector('[data-us='+c+']').classList.add('spot');
+        const b=document.createElement('button');
+        b.textContent=state(c);
+        b.onclick=()=>box.querySelector('[data-us='+c+']').classList.toggle('spot');
+        box.append(b);
+      }
+    }
+    panel.showModal();
+  }
+  home.onclick=e=>{
+    const k=e.target.closest('[data-go]')?.dataset.go;
+    if(!k)return;
+    if(k==='start') show(false);
+    else if(k==='fresh'){
+      if(confirm(t('学習記録を残して現在のモードをやり直しますか？','Restart this mode and keep learning records?'))){app.fresh();show(false)}
+    } else if(k==='blank') blank();
+    else info(k);
+  };
+  function blank(){
+    const key=en?'usqen_blank_v1':'usq_blank_v1';
+    let prefs={};
+    try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    prefs.best ||= {};
+    function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}}
+    const options=(name,list)=>`<div class="us-group">${list.map((x,i)=>`<button data-${name}="${i}">${x}</button>`).join('')}</div>`;
+    panel.className='us-blank';
+    panel.innerHTML=`<header><button data-close>${title}</button><b>${learn}</b><button id="usReset">${t('リセット','Reset')}</button></header>
+    <div class="us-board">${map()}<button class="us-lens" aria-label="${t('拡大・縮小','Zoom')}">＋</button></div>
+    <section><div class="us-q"><select aria-label="${t('出題','Question')}"></select><b id="usCount"></b></div>
+    <div id="usLog" role="status"></div>
+    <div class="us-clock"><button id="usSound" aria-label="@{t('効果音','Sound')}"></button><button id="usTimer"></button><b id="usMiss"></b><output></output><button id="usBest"></button></div>
+    ${options('subject',t(['州名','州都'],['States','Capitals']))}
+    ${options('order',t(['西から','東から','ABC順','ランダム'],['West first','East first','A–Z','Shuffle']))}
+    ${options('area',regionNames)}</section>`;
+    const get=s=>panel.querySelector(s);
+    const svg=get('svg'),layer=get('g'),lens=get('.us-lens'),pick=get('select'),log=get('#usLog');
+    const paths=Object.fromEntries([...layer.children].map(p=>[p.dataset.us,p]));
+    for(const p of Object.values(paths))p.replaceChildren();
+    let zoom;
+    function update(z){
+      zoom=z;
+      layer.setAttribute('transform',`translate(${z.tx} ${z.ty}) scale(${z.scale})`);
+      lens.textContent=z.scale>1?'−':'＋';
+    }
+    const controller=new AbortController();
+    const stop=window.bindJapanMapGestures({signal:controller.signal,svg,layer,toggle:lens,read:()=>zoom,update,refresh(){}});
+    function fit(scale=1,x=480,y=300){
+      stop();
+      const offset=(v,w)=>Math.min(0,Math.max(w*(1-scale),w/2-v*scale));
+      update({scale,tx:offset(x,960),ty:offset(y,600)});
+    }
+    lens.onclick=()=>zoom.scale>1?fit():fit(2.6,790,180);
+    let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
+    const clock=n=>Math.floor(n/60000)+':'+((n%60000)/1000).toFixed(1).padStart(4,'0');
+    const tick=()=>get('output').textContent=prefs.timed?clock(start===null?elapsed:performance.now()-start):'';
+    function stats(){
+      get('#usCount').textContent=(total-pick.length)+' / '+total;
+      get('#usMiss').textContent=t('ミス ','Misses ')+miss;
+      get('#usTimer').textContent=t('計測 ','Timer ')+(prefs.timed?'ON':'OFF');
+      get('#usTimer').setAttribute('aria-pressed',!!prefs.timed);
+      get('#usBest').textContent=t('ベスト ','Best ')+(prefs.best[run]?clock(prefs.best[run]):'—');
+      get('#usBest').disabled=!prefs.best[run];
+      get('#usBest').title=t('ベストをリセット','Reset best');
+      tick();
+    }
+    function reset(){
+      fit(); start=null;elapsed=miss=streak=0;
+      run=subject+'-'+area;
+      let list=areas[area].slice();
+      if(order<2){
+        const west=app.west.flat().filter(c=>list.includes(c));
+        list=order===0?west:west.reverse();
+      }
+      if(order===2) list.sort((a,b)=>app.data[a].name.localeCompare(app.data[b].name));
+      if(order===3) for(let i=list.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
+      }
+      total=list.length;
+      pick.replaceChildren(...list.map(c=>new Option(subject?capital(c):state(c),c)));
+      pick.hidden=false;
+      log.textContent=subject?t('この州都がある州をタップ','Tap the state containing this capital'):t('地図で州をタップ','Tap the state on the map');
+      for(const p of Object.values(paths))p.removeAttribute('class');
+      layer.querySelectorAll('circle').forEach(c=>c.remove());
+      for(const [name,index] of Object.entries({subject,order,area}))
+        panel.querySelectorAll('[data-'+name+']').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[name]===index));
+      stats();
+    }
+    for(const b of panel.querySelectorAll('.us-group button'))b.onclick=()=>{
+      const d=b.dataset;
+      if('area' in d)area=+d.area;
+      if('subject' in d)subject=+d.subject;
+      if('order' in d)order=+d.order;
+      reset();
+    };
+    const sound=get('#usSound');
+    const sync=()=>sound.textContent=app.sound()?'🔊':'🔇';
+    sync();
+    sound.onclick=()=>{app.changeSound();sync()};
+    get('#usTimer').onclick=()=>{prefs.timed=!prefs.timed;save();reset()};
+    get('#usBest').onclick=()=>{
+      if(confirm(t('この地域・科目のベストを消しますか？','Clear the best time for this region and subject?'))){
+        delete prefs.best[run];save();stats();
+      }
+    };
+    get('#usReset').onclick=reset;
+    get('[data-close]').onclick=()=>panel.close();
+    svg.onclick=e=>{
+      const c=e.target.dataset.us;
+      if(!c||!pick.length||paths[c].classList.contains('done'))return;
+      const now=performance.now();
+      if(prefs.timed&&start===null)start=now;
+      if(c!==pick.value){
+        miss++;streak=0;app.miss();stats();
+        paths[c].animate([{fill:'#eb6850'},{fill:'white'}],350);return;
+      }
+      app.correct(++streak);
+      paths[c].classList.add('done');
+      const [x,y]=app.capitals[c];
+      layer.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="6"/>`);
+      const dot=layer.lastElementChild;
+      dot.animate([{r:'6px',opacity:1},{r:'28px',opacity:.25},{r:'6px',opacity:1}],480);
+      const item=document.createElement('b');
+      item.textContent=subject?capital(c)+' · '+state(c):state(c);
+      if(!log.children.length)log.replaceChildren();
+      log.prepend(item);
+      item.animate([{transform:'translateX(-10px)',opacity:.3},{transform:'none',opacity:1}],250);
+      pick.remove(pick.selectedIndex);
+      if(pick.length)pick.selectedIndex=0;
+      else{
+        if(start!==null){
+          elapsed=now-start;start=null;
+          prefs.best[run]=Math.min(prefs.best[run]||Infinity,elapsed);save();
+        }
+        pick.hidden=true;
+        log.textContent=t('全問正解！ おつかれさま！','All states complete!');
+      }
+      if(zoom.scale>1)fit();
+      stats();
+    };
+    reset();
+    const interval=setInterval(tick,100);
+    panel.onclose=()=>{clearInterval(interval);controller.abort();stop();panel.replaceChildren();panel.onclose=null};
+    panel.showModal();
+  }
+})();
