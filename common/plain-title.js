@@ -389,8 +389,8 @@
   function seriesMenu() {
     const title = english ? "More quizzes" : "他シリーズ";
     const items = english
-      ? [["usa-en","50 U.S. States"], ["europe-en","Europe"], ["asia","Asia (Japanese)"]]
-      : [["usa","全米50州地図クイズ"], ["europe","ヨーロッパ地図クイズ"], ["asia","アジア地図クイズ"]];
+      ? [["usa-en","50 U.S. States · JA/EN"], ["europe-en","Europe"], ["asia","Asia (Japanese)"]]
+      : [["usa","全米50州地図クイズ（日英）"], ["europe","ヨーロッパ地図クイズ"], ["asia","アジア地図クイズ"]];
     const study = english ? "Study series" : "学習版シリーズ";
     const journey = english ? "World Tour Series" : "旅する★世界シリーズ";
     const guides = [

@@ -7,7 +7,8 @@
   const template = panel.querySelector('a');
   const en = document.documentElement.lang === 'en';
   const lessons = [
-    {ja:['japan','日本全国47都道府県','地図クイズ'], en:['japan-en','JAPAN 47 PREFECTURES','MAP QUIZ']}
+    {ja:['japan','日本全国47都道府県','地図クイズ'], en:['japan-en','JAPAN 47 PREFECTURES','MAP QUIZ']},
+    {ja:['usa','全米50州','地図クイズ'], en:['usa-en','50 U.S. STATES','MAP QUIZ'], icon:'../common/usa-192.png'}
   ];
   const cards = lessons.map(item => {
     const [path,title,subtitle] = en ? item.en : item.ja;
@@ -18,7 +19,7 @@
     card.querySelector('span').textContent = '';
     card.querySelector('strong').textContent = title;
     card.querySelector('small').textContent = subtitle;
-    card.querySelector('img').src = '../'+path+'/icon-192.png';
+    card.querySelector('img').src = item.icon || '../'+path+'/icon-192.png';
     return card;
   });
   const label = en?'World Tour Series':'旅する★世界シリーズ';
@@ -29,7 +30,7 @@
     nav[data-study] a>span:first-child{display:none!important}
     nav[data-study] a>span:nth-child(2){flex:1;min-width:0}
     nav.series-catalogue{height:26%!important;grid-template-rows:6cqw repeat(3,minmax(0,1fr))!important}
-    nav.series-catalogue[data-study]{height:12.5%!important;grid-template-rows:6cqw minmax(0,1fr)!important}
+    nav.series-catalogue[data-study]{height:19%!important;grid-template-rows:6cqw repeat(2,minmax(0,1fr))!important}
     nav.series-catalogue[data-study]::before{top:50%!important}
     nav.series-catalogue .series-heading{display:grid;place-items:center;color:#ffdf8a;font:800 3.6cqw system-ui}
     nav[data-study] a strong{font-size:${en?'2.45':'2.9'}cqw!important;white-space:nowrap}
