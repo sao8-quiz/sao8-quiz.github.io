@@ -105,12 +105,17 @@ window.quizCorrect = (function create(suffix = '') {
     try { localStorage.setItem(key + '_streak', String(choice)); } catch {}
     return mode !== 0;
   }
-  function play(ctx,tone,streak = 1) {
+  function play(ctx,tone,streak) {
     if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume().catch(()=>{});
     if (choice === 4) return false;
     const start = ctx.currentTime;
     if (choice === 1) {
       const scale = [523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
+      // Sound selectors omit the streak. Real answers always supply a count.
+      if (streak === undefined) {
+        for (let i=0; i<4; i++) tone(scale[i],start+i*.16,i === 3 ? .32 : .21,'sine',.075);
+        return true;
+      }
       const index = (Math.max(1,streak)-1) % scale.length;
       tone(scale[index],start,.36,'sine',.075);
     } else if (choice === 2) {
