@@ -30,3 +30,14 @@
   if (document.readyState === "complete") run(); else window.addEventListener("load", run);
   var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(grow, 200); });
 })();
+
+/* The character editions all include this entry point after the map. */
+(function () {
+  const source = document.currentScript;
+  if (!source || !document.querySelector('#sanaStart,#museStart,#rockStart,#deepStart') ||
+      !document.getElementById('mapZoomLayer')) return;
+  const script = document.createElement('script');
+  script.src = new URL('japan-map-gestures.js?v=character1',source.src).href;
+  script.dataset.characterMap = '1';
+  document.head.appendChild(script);
+})();
