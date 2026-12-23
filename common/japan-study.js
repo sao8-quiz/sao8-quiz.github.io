@@ -227,13 +227,19 @@
 
     .study-dialog .atlas path{cursor:pointer}
     .study-dialog .atlas path:focus-visible{fill:#eeb447}
-    .blank-controls .map-tools{display:flex;align-items:center;gap:4px;font-size:13px;margin:4px 0;white-space:nowrap}
-    .map-tools button{padding:5px 7px;min-height:32px;font-weight:700;background:#f3faf9}
-    .map-tools .scope{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:1;color:#124568}
-    .map-tools .misses{font-weight:700;color:#98461f}
-    .map-tools .hint{background:#fff4ce;color:#774310;border-color:#dfaf48}
-    .map-tools button:disabled{opacity:.5}
-    .blank-screen .atlas path.hinted{fill:#ffdc75;filter:drop-shadow(0 0 5px #ffbe48)}
+    .blank-controls .area-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:5px;container-type:inline-size}
+    .blank-screen .area-grid button{min-width:0;min-height:clamp(32px,4.8dvh,43px);padding:3px 1px;line-height:1.15;font-size:clamp(12px,3.6cqi,16px);word-break:keep-all;background:#f3faf9;color:#124568}
+    .blank-screen .area-grid button[aria-pressed=true]{background:#ffde88;color:#163758;border-color:#ce9124;box-shadow:inset 0 0 0 1px #ce9124}
+    .blank-screen .blank-pick .round-results{background:#fff4ce;color:#774310;border-color:#dfaf48;flex:1}
+    @media(max-height:600px){.blank-controls .area-grid{gap:2px;margin-top:3px}.blank-screen .area-grid button{min-height:27px;padding-block:1px;font-size:11px}}
+    .race-row .round-tools{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+    .blank-controls .race-row .options{justify-content:center;font-weight:700;background:#f3faf9;color:#124568}
+    @container(max-width:520px){
+      .race-row .round-tools{flex-direction:column;gap:2px;font-size:12px;line-height:1.2}
+      .blank-controls .race-row .options{padding:3px;min-height:29px;min-width:52px;font-size:12px}
+      .blank-controls .race-row .race{flex-direction:column;gap:2px;font-size:12px}
+    }
+    .race-row .misses{font-weight:700;color:#98461f}
     .map-sheet{box-sizing:border-box;width:min(94vw,410px);max-height:91dvh;overflow:auto;border:1px solid #a4bfbd;border-radius:18px;background:#fffdf6;color:#153754;padding:18px;font:600 15px/1.55 system-ui,sans-serif}
     .map-sheet::backdrop{background:#102d5066}
     .map-sheet header,.map-sheet .scoreline{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -247,8 +253,6 @@
     .map-sheet .record{color:#985000;background:#fff1c4;text-align:center;border-radius:10px;padding:8px}
     .map-sheet small{display:block;margin-top:10px;color:#486275}
     @media(max-height:420px) and (min-width:480px){
-      .blank-controls .map-tools{margin:1px 0;font-size:12px}
-      .map-tools button{min-height:26px;padding:2px 4px}
       .blank-controls .answer-track{height:34px}
       .blank-controls .race-info{font-size:11px}
     }
@@ -494,21 +498,19 @@
       <div class="blank-controls">
       <div class="race-row">
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
+        <div class="round-tools">
+        <span class="misses"></span>
+        <button class="options">${t('メニュー','Menu')}</button>
+        </div>
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small>
           <button type="button" class="reset-best">${t('ベストをリセット','Reset best')}</button>
         </div>
       </div>
-      <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select><button class="round-results" hidden>${t('結果','Results')}</button> <button class="zoom">＋</button> <b></b></p>
       <section class="answer-history">
         <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
         <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
       </section>
-      <div class="map-tools">
-        <button class="scope" aria-label="${t('出題地域','Area')} ${areas[round.area]}">${areas[round.area]} ▾</button>
-        <button class="hint">${t('ヒント','Hint')}</button>
-        <span class="misses"></span>
-        <button class="options">${t('メニュー','Menu')}</button>
-      </div>
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
         <button data-subject="capitals" aria-pressed="${capital}">${t('県庁所在地','Capitals')}</button>
@@ -516,6 +518,9 @@
       <div>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
         `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
+      <div class="area-grid" role="group" aria-label="${t('地域を選んでスタート','Start a new round')}">
+        ${areas.slice(0,8).map((name,i)=>`<button type="button" data-area="${i}" aria-pressed="${i===round.area}">${name.replace('・','・<wbr>').replace(' & ',' &<wbr> ')}</button>`).join('')}
+      </div>
       </div></div>
       <footer>${en?'':'<button type="button" class="blank-reset">リセット</button>'}<button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
@@ -524,7 +529,6 @@
     const find=s=>dlg.querySelector(s);
     const names=[t('非表示','Off'),t('都道府県','Prefectures'),t('県庁所在地','Capitals')];
     const history=(state.blankHistory ||= {})[subject] ||= [];
-    const hint=find('.hint'), scope=find('.scope');
     const refreshLabels=()=>mapLabels(svg,state.labelMode?list.filter(c=>filled[c]):[],
       c=>state.labelMode===2?pref(c).capital:pref(c).name);
     refreshLabels();
@@ -581,12 +585,9 @@
       if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);
       return panel;
     }
-    scope.onclick=()=>{
-      const panel=sheet(t('地域を選んでスタート','Start a new round'),`
-        <div class="pairs">${areas.slice(0,8).map((a,i)=>`<button data-area="${i}" aria-pressed="${i===round.area}">${a}</button>`).join('')}</div>
-        <small>${t('選ぶと最初から始まります。地域別のタイムは参考記録です。','Choosing an area starts a new round. Regional times are for practice.')}</small>`);
-      panel.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{panel.close();restart(undefined,+b.dataset.area,[]);});
-    };
+    dlg.querySelectorAll('[data-area]').forEach(button=>{
+      button.onclick=()=>restart(undefined,Number(button.dataset.area),[]);
+    });
     find('.options').onclick=()=>{
       const panel=sheet(t('白地図メニュー','Map menu'),`
         <button class="wide sound"></button>
@@ -595,7 +596,7 @@
         <small>${t('印刷範囲','Print area')} · ${areas[round.area]} / ${names[capital?2:1]}</small>
         <h3>${t('直近のタイム','Recent times')} · ${names[capital?2:1]}</h3>
         ${history.map(h=>`<div class="scoreline"><span>${areas[h.area]} ${h.partial?t('（参考）','(practice)'):''}</span><span>${t('ミス','Misses')} ${h.misses}</span><strong>${clockText(h.time)}</strong></div>`).join('') || t('まだ記録はありません','No times yet')}
-        <small>${t('ヒント使用・地域別・復習・途中からの計測は参考記録です。','Hints, regional rounds, reviews and late starts count as practice.')}</small>
+        <small>${t('地域別・復習・途中からの計測は参考記録です。','Regional rounds, reviews and late starts count as practice.')}</small>
         <button class="wide primary done">${t('地図に戻る','Return to map')}</button>`);
       const sound=panel.querySelector('.sound'), labels=panel.querySelector('.labels');
       if (blankMelody?.control) sound.after(blankMelody.control());
@@ -615,28 +616,6 @@
       labels.onclick=()=>{state.labelMode=((state.labelMode||0)+1)%3;refreshLabels();save();sync();};
       panel.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printMap(codes.filter(c=>list.includes(c)),capital,b.dataset.print==='1'));
       panel.querySelector('.done').onclick=()=>panel.close();
-    };
-    let hintTimeout;
-    function clearHint() {
-      clearTimeout(hintTimeout);
-      svg.querySelectorAll('.hinted').forEach(p=>p.classList.remove('hinted'));
-    }
-    hint.onclick=()=>{
-      const target=select.value;
-      if (!target) return;
-      round.hinted=true;
-      timer.partial=true;
-      save();
-      clearHint();
-      cancelAnimationFrame(frame);
-      showTimer();
-      const area=areaOf(target);
-      svg.querySelectorAll('[data-code]').forEach(p=>{
-        if(areaOf(p.dataset.code)===area && !filled[p.dataset.code]) p.classList.add('hinted');
-      });
-      delete msg.dataset.miss;
-      msg.textContent=areas[area];
-      hintTimeout=setTimeout(clearHint,3000);
     };
     const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
     const best=dlg.querySelector('.best');
@@ -747,13 +726,14 @@
       find('.misses').textContent=t('ミス ','Misses ')+missCount();
       if (!select.options.length) {
         select.hidden=true;
-        hint.textContent=t('結果','Results');
-        hint.onclick=summary;
+        const results=find('.round-results');
+        results.hidden=false;
+        results.onclick=summary;
         msg.textContent=t('クリア！','Complete!');
       }
     }
     update();
-    select.onchange=()=>{clearHint();delete msg.dataset.miss;msg.textContent='';};
+    select.onchange=()=>{delete msg.dataset.miss;msg.textContent='';};
     setupBlankZoom(svg,find('.zoom'));
     const reset=dlg.querySelector('.blank-reset');
     if (reset) reset.onclick=()=>restart();
@@ -787,7 +767,6 @@
       }
       if (timer.start && select.options.length===1) finish(at);
       filled[c]=count(filled)+1;
-      clearHint();
       if (capital) {
         markCapital(c);
         if(motion()) svg.lastElementChild.animate([{r:'0px'},{r:'12px'},{r:'7px'}],400);
