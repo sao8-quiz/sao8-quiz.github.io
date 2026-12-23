@@ -452,7 +452,11 @@
       if(!following || !atlas.clientWidth || !atlas.clientHeight) return;
       const rect=atlas.getBoundingClientRect(), w=atlas.clientWidth,h=atlas.clientHeight;
       const side=Math.min(w,h,600);
-      const boxes=regionCodes.map(code=>svg.querySelector('[data-code="'+code+'"]').getBBox());
+      // Tokyo's mainland lies within the other six prefectures' combined bounds.
+      // Omit its offshore islands from the fit, keeping them available by panning.
+      const kanto=regionCodes.includes('13') && regionCodes.includes('08');
+      const boxes=regionCodes.filter(code=>!kanto || code!=='13')
+        .map(code=>svg.querySelector('[data-code="'+code+'"]').getBBox());
       const left=Math.min(...boxes.map(b=>b.x)), top=Math.min(...boxes.map(b=>b.y));
       const width=Math.max(...boxes.map(b=>b.x+b.width))-left;
       const height=Math.max(...boxes.map(b=>b.y+b.height))-top;
@@ -468,6 +472,16 @@
       }
       function layout(){
         const max=Math.min(4*side/1000,(w-14)/width,(h-14)/height);
+        if(kanto){
+          // Leave the upper lens and the lower-right buttons clear.
+          const above=Math.max(0,...avoid.filter(a=>a.y<h/2).map(a=>a.bottom));
+          const below=Math.min(h,...avoid.filter(a=>a.y>=h/2).map(a=>a.y));
+          const centeredHeight=2*Math.min(h/2-above,below-h/2);
+          const available=Math.min(below-above,Math.max(centeredHeight,h*.53));
+          const k=Math.min(max,Math.max(side/1000,available/height));
+          const center=Math.min(below-height*k/2,Math.max(above+height*k/2,h/2));
+          return {x:w/2-(left+width/2)*k,y:center-(top+height/2)*k,k};
+        }
         for(let k=max;k>=side/1000;k*=.97){
           const xs=positions(Math.max(0,w-14-width*k)),ys=positions(Math.max(0,h-14-height*k));
           for(const dy of ys) for(const dx of xs){
