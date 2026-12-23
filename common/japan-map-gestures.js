@@ -184,14 +184,63 @@ if (document.currentScript?.dataset.characterMap === '1') (function () {
     clear();
     if (toggle.classList.contains('active')) toggle.click();
   }
+  // Map taps are graded by the original quiz, with its own level and region rules.
+  // A miss over water should never be graded as a distant country's centroid.
+  const shape = 'path.state[data-abbr],path.pref[data-code],path.country[data-code]';
+  const forwarded = new WeakSet();
+  function landAt(x,y) {
+    const hit = document.elementFromPoint(x,y);
+    return hit && layer.contains(hit) && hit.matches(shape) ? hit : null;
+  }
+  function insideLocator(x,y) {
+    const ctm = layer.getScreenCTM();
+    if (!ctm) return false;
+    const pt = svg.createSVGPoint();
+    pt.x = x; pt.y = y;
+    const p = pt.matrixTransform(ctm.inverse());
+    for (const ring of layer.querySelectorAll('circle.tiny-locator')) {
+      if (Math.hypot(p.x-ring.cx.baseVal.value,p.y-ring.cy.baseVal.value) < ring.r.baseVal.value) return true;
+    }
+    return false;
+  }
+  function mapTap(e) {
+    if (forwarded.has(e) || e.detail === 0 || toggle.hidden) return false;
+    const x = e.clientX, y = e.clientY;
+    if (e.target.matches(shape) || insideLocator(x,y)) return false;
+    // A small amount of finger drift can change a click's target to the common ancestor.
+    let hit = landAt(x,y), px = x, py = y;
+    if (!hit) {
+      const choices = new Map();
+      // Screen pixels, independent of the map scale. Never use the answer as a hint.
+      for (const r of [2,4,6,8]) {
+        for (let i=0;i<16;i++) {
+          const a = i*Math.PI/8;
+          const sx = x+r*Math.cos(a), sy = y+r*Math.sin(a);
+          const path = landAt(sx,sy);
+          if (!path) continue;
+          const key = path.dataset.abbr || path.dataset.code;
+          if (!choices.has(key)) choices.set(key,{hit:path,px:sx,py:sy});
+          if (choices.size>1) return true;
+        }
+      }
+      if (!choices.size) return true;
+      ({hit,px,py}=choices.values().next().value);
+    }
+    const click = new MouseEvent('click',{bubbles:true,cancelable:true,view:window,
+      clientX:px,clientY:py,detail:e.detail});
+    forwarded.add(click);
+    hit.dispatchEvent(click);
+    return true;
+  }
+  const feedback = document.getElementById('feedback');
+  if (feedback) new MutationObserver(()=>{
+    if (feedback.classList.contains('show') && feedback.classList.contains('is-correct') &&
+        (manual || toggle.classList.contains('active')) && !toggle.hidden) reset();
+  }).observe(feedback,{attributes:true,attributeFilter:['class']});
   const finish = window.bindJapanMapGestures({
     svg, layer, toggle, read, update, surface:svg, accept,
     refresh(){ if (manual && manual.scale <= 1.001) reset(); },
-    onTap(e) {
-      if (!manual || !accept(e.target)) return false;
-      reset();
-      return true;
-    }
+    onTap:mapTap
   });
   toggle.addEventListener('click',e=>{
     if (!manual) return;
