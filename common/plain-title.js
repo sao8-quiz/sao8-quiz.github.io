@@ -536,6 +536,7 @@
     const bird = el.querySelector('.pt-crane');
     const near = bird.querySelector('.near'), far = bird.querySelector('.far');
     let timer, frame;
+    let nextLandscape = Math.random() < .5;
     function schedule(first) {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
@@ -546,6 +547,11 @@
     function fly() {
       const start = performance.now(), duration = 9000+Math.random()*2000;
       const reverse = Math.random()<.35, altitude = Math.random()*5;
+      const landscape = nextLandscape;
+      nextLandscape = !landscape;
+      // The landscape is anchored to the bottom and scales with the stage width.
+      bird.style.top = landscape ? '100%' : '35%';
+      bird.style.width = landscape ? '16cqw' : '25cqw';
       bird.style.display = 'block';
       function move(now) {
         const u = Math.max(0,(now-start)/duration);
@@ -554,8 +560,14 @@
         const beat = Math.min(1,Math.max(0,(Math.abs(u-.52)-.09)*13));
         const lift = .4 + beat*(.85*Math.cos(phase)-.28);
         const x = (reverse?1-u:u)*130-15;
-        const y = 9-altitude-18*u-4*Math.sin(2*Math.PI*u)+.55*lift;
-        const tilt = -6-9*Math.cos(2*Math.PI*u);
+        let y = 9-altitude-18*u-4*Math.sin(2*Math.PI*u)+.55*lift;
+        let tilt = -6-9*Math.cos(2*Math.PI*u);
+        if (landscape) {
+          // Cross Fuji and the sun, dipping behind the menu into the valley.
+          const arc = Math.PI*(x-7)/86;
+          y = -31 + 2*x/100 + 24*Math.sin(arc)**2 + .55*lift;
+          tilt = (reverse ? -1 : 1)*24*Math.sin(2*arc);
+        }
         bird.style.transform = `translate(calc(${x}cqw - 50%),calc(${y}cqw - 50%)) scaleX(${reverse?-1:1}) rotate(${tilt}deg)`;
         near.setAttribute('transform',`matrix(1 0 ${.13*beat*Math.sin(phase)} ${lift} 0 0)`);
         far.setAttribute('transform',`matrix(.85 0 -.55 ${.64*lift+.27} 2 -4)`);
