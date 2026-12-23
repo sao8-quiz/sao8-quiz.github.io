@@ -234,11 +234,6 @@
     @media(max-height:600px){.blank-controls .area-grid{gap:2px;margin-top:3px}.blank-screen .area-grid button{min-height:27px;padding-block:1px;font-size:11px}}
     .race-row .round-tools{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
     .blank-controls .race-row .options{justify-content:center;font-weight:700;background:#f3faf9;color:#124568}
-    @container(max-width:520px){
-      .race-row .round-tools{flex-direction:column;gap:2px;font-size:12px;line-height:1.2}
-      .blank-controls .race-row .options{padding:3px;min-height:29px;min-width:52px;font-size:12px}
-      .blank-controls .race-row .race{flex-direction:column;gap:2px;font-size:12px}
-    }
     .race-row .misses{font-weight:700;color:#98461f}
     .map-sheet{box-sizing:border-box;width:min(94vw,410px);max-height:91dvh;overflow:auto;border:1px solid #a4bfbd;border-radius:18px;background:#fffdf6;color:#153754;padding:18px;font:600 15px/1.55 system-ui,sans-serif}
     .map-sheet::backdrop{background:#102d5066}
@@ -267,6 +262,34 @@
     .study-dialog select{max-width:70%}
     .study-dialog small{display:block;font-size:.82em}
     .study-dialog [role=status]{color:#a33d21;min-height:1.6em}
+    .blank-screen .blank-controls .race-row{gap:3px;white-space:nowrap}
+    .blank-screen .blank-controls .race-row .round-tools{flex-direction:row;gap:4px}
+    html .blank-screen .blank-controls .race-row button:is(.race,.quick-audio,.options){
+      flex-direction:row;white-space:nowrap;max-width:none;min-width:0;gap:2px;
+      padding:2px 4px;min-height:36px;justify-content:center;font-size:12px
+    }
+    .blank-screen .race svg{width:20px;height:20px;flex:none}
+    .blank-screen .blank-controls .race-row .race-info:not([hidden]){display:flex;align-items:center;gap:6px}
+    .blank-screen .blank-controls .race-row button.reset-best{margin:0}
+    @container(max-width:540px){
+      .blank-screen .blank-controls .race-row .race-info :is(small,.reset-best){display:none}
+      .blank-screen .blank-controls .race-row .race-clock{font:700 13px/1.1 system-ui;font-variant-numeric:tabular-nums}
+      .blank-screen .blank-controls .race-row .round-tools{font-size:12px}
+      .blank-screen .blank-controls .race-row .race span{min-width:3.6em;padding:3px;gap:2px}
+      .blank-screen .blank-controls .race-row .quick-tone{min-width:34px}
+    }
+    @container(max-width:300px){
+      html .study-dialog.blank-screen .blank-controls .race-row button.quick-switch{font-size:0;gap:0;min-width:30px}
+      html .study-dialog.blank-screen .blank-controls .race-row button.options{font-size:0;gap:0;min-width:30px}
+      .blank-screen .race-row button.options::before{content:"☰";font-size:17px}
+    }
+    @container(max-width:345px){
+      html .blank-screen .blank-controls .race-row button:is(.race,.quick-audio,.options){padding-inline:2px;font-size:11px}
+      .blank-screen .blank-controls .race-row .race span{min-width:3em;justify-content:center}
+      .blank-screen .blank-controls .race-row .race span::before{display:none}
+      .blank-screen .blank-controls .race-row .round-tools{gap:2px;font-size:11px}
+      .blank-screen .blank-controls .race-row .race-clock{font-size:11px}
+    }
     `;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
@@ -497,10 +520,10 @@
       <button type="button" class="atlas-lens atlas-bottom-left" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <div class="blank-controls">
       <div class="race-row">
-        <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
+        <button type="button" class="race" role="switch" aria-checked="${timer.enabled}" aria-label="${t('タイムトライアル','Time trial')}" title="${t('タイムトライアル','Time trial')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></svg><span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
         <div class="round-tools">
         <span class="misses"></span>
-        <button class="options">${t('メニュー','Menu')}</button>
+        <button class="options" aria-label="${t('メニュー','Menu')}">${t('メニュー','Menu')}</button>
         </div>
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small>
           <button type="button" class="reset-best">${t('ベストをリセット','Reset best')}</button>
@@ -599,6 +622,19 @@
         <small>${t('地域別・復習・途中からの計測は参考記録です。','Regional rounds, reviews and late starts count as practice.')}</small>
         <button class="wide primary done">${t('地図に戻る','Return to map')}</button>`);
       const sound=panel.querySelector('.sound'), labels=panel.querySelector('.labels');
+      if (timer.enabled && !best.parentElement.getClientRects().length) {
+        const record=best.parentElement.cloneNode(true);
+        sound.before(record);
+        if (!resetBest.hidden && !resetBest.disabled) {
+          const clear=resetBest.cloneNode(true);
+          clear.className='wide';
+          clear.onclick=()=>{
+            resetBest.click();
+            if (resetBest.disabled) { record.querySelector('.best').textContent='—'; clear.remove(); }
+          };
+          record.after(clear);
+        }
+      }
       if (blankMelody?.control) sound.after(blankMelody.control());
       function sync() {
         const label=blankMelody?.label(state.blankSound) ?? (state.blankSound?'ON':'OFF');
