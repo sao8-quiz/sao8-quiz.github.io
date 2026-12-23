@@ -37,7 +37,7 @@
   if (!source || !document.querySelector('#sanaStart,#museStart,#rockStart,#deepStart') ||
       !document.getElementById('mapZoomLayer')) return;
   const script = document.createElement('script');
-  script.src = new URL('japan-map-gestures.js?v=character1',source.src).href;
+  script.src = new URL('japan-map-gestures.js?v=character2',source.src).href;
   script.dataset.characterMap = '1';
   document.head.appendChild(script);
 })();
