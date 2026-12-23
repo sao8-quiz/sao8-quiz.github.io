@@ -115,6 +115,7 @@ window.quizCorrect = (function create(suffix = '') {
       const scale = [523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
       if (streak === undefined) {
         lastStreak=0;
+        if (suffix === '_blank') for (let i=0; i<4; i++) tone(scale[i],start+i*.16,i === 3 ? .32 : .21,'sine',.075);
         return true;
       }
       scaleIndex=lastStreak>0 && streak===lastStreak+1 ? (scaleIndex+1)%scale.length : 0;

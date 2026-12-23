@@ -596,7 +596,6 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
     gap:4px 6px;
     overflow:hidden;
   }
-  .study-dialog.blank-screen h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   dialog.study-dialog.blank-screen .exit {grid-area:2/2;margin:0;min-height:36px;padding-block:2px}
   .blank-screen .blank-main,.blank-screen .blank-controls {display:contents}
   .blank-screen .blank-controls>* {grid-column:1/-1;margin:0}
@@ -607,15 +606,11 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .blank-screen .blank-pick b {font-size:14px;white-space:nowrap}
   .blank-screen .blank-main .atlas {grid-area:1/1/2/-1;align-self:stretch}
   .blank-screen .blank-main .atlas svg {justify-self:safe start;margin-inline:auto}
-  .study-dialog.blank-screen footer {
-    grid-area:1/1/2/-1;place-self:end;position:relative;margin:0 5px 5px;border:0;padding:0;
-  }
-  .study-dialog.blank-screen .back-title {font-size:clamp(12px,3.5vw,15px);padding:3px 6px;min-height:34px;line-height:1.2;white-space:nowrap}
-  .blank-screen .blank-main .atlas.magnified svg {margin-bottom:50px}
+  .study-dialog.blank-screen footer {grid-column:1/-1}
   .blank-screen .blank-controls .orders {margin-top:3px}
 }
 </style>
-<script src="./sound-presets.js?v=2"></script>
+<script src="./sound-presets.js?v=3"></script>
 <style>html:lang(ja) #plainTitle .study-tools{right:5.5%}
 @media(max-width:767px) and (orientation:portrait){
 html:lang(ja) dialog.blank-screen .blank-main .blank-pick select{
@@ -5561,7 +5556,7 @@ window.showJapanStreakShare = function(mode) {
 </script>
 <script src="../common/blank-share.js?v=1"></script>
 <script src="../common/japan-results.js?v=1"></script>
-<script src="./study-sound.js?v=19"></script>
+<script src="./study-sound.js?v=20"></script>
 <script src="../common/plain-title.js?v=39"></script>
 </body>
 </html>

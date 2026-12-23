@@ -82,12 +82,11 @@
     .study-dialog.blank-screen[open]{
       position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;
       padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
-      border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;
+      border:0;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
       gap:8px;overflow:hidden;align-items:center
     }
-    .blank-screen h2{grid-area:1/1;margin:0}
-    .blank-screen .exit{grid-area:1/2;min-height:38px}
-    .blank-main{grid-area:2/1/3/-1;align-self:stretch;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative}
+    .blank-screen .exit{grid-area:1/1;place-self:start end;position:relative;z-index:2;margin:6px;min-height:38px}
+    .blank-main{grid-area:1/1;align-self:stretch;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative}
     .blank-main .blank-streak[role=status],.map-sheet .blank-streak[role=status]{
       position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
       display:flex;align-items:center;gap:.32em;padding:.42em .85em;
@@ -192,33 +191,23 @@
       .blank-screen .blank-pick select:enabled{animation:blankPromptBlink 1.8s ease-in-out infinite}
     }
     .blank-pick .zoom{min-width:44px}
-    .blank-screen .blank-reset{display:none}
-    @media (max-width:767px) and (orientation:portrait) {
-      .blank-screen footer:has(.blank-reset){display:grid;gap:10px;pointer-events:none}
-      .blank-screen footer button{pointer-events:auto}
-      .blank-screen footer .blank-reset{display:block;min-height:40px;padding:5px 6px;background:#fffdf6;color:#943e2b;border-color:#c77961;font-size:clamp(12px,3.5vw,15px);line-height:1.2;font-weight:750}
-      .study-dialog.blank-screen .blank-main .atlas.magnified svg{margin-bottom:100px}
-    }
-    .blank-screen footer{grid-area:3/1/4/-1;border-top:1px solid #ccd8d7;padding-top:8px}
-    .blank-screen .back-title{background:#ffdb83;color:#102d50;border-color:#d9b25f;min-height:44px;padding-inline:18px;font-weight:750}
+    .blank-screen footer{grid-area:1/1;place-self:end;position:relative;z-index:2;display:grid;gap:8px;margin:6px;pointer-events:none}
+    .blank-screen footer button{pointer-events:auto;font-size:14px;font-weight:750;line-height:1.2;min-width:72px;min-height:34px;padding:2px 6px;white-space:nowrap}
+    .blank-screen footer .back-title{background:#ffdf88;color:#102d50;border-color:#dfae47}
+    .blank-screen footer .blank-reset{background:#fffdf6;color:#943e2b;border-color:#c77961}
+    .study-dialog.blank-screen .blank-main .atlas.magnified svg{margin-bottom:88px}
     .blank-screen .orders button{padding-block:5px}
     @media(max-height:740px){
       .study-dialog.blank-screen[open]{font-size:14px;line-height:1.3;gap:4px}
       .blank-screen .blank-pick{margin:2px 0}
       .blank-screen .orders button{min-height:36px}
-      .blank-screen footer{padding-top:4px}
     }
     @media(min-aspect-ratio:1/1) and (min-width:480px){
       .blank-main{grid-template-columns:minmax(0,1fr) clamp(250px,30vw,420px);grid-template-rows:minmax(0,1fr);gap:16px}
       .blank-main .blank-controls{grid-area:1/2;padding:2px 4px 8px}
-      .blank-screen footer{text-align:right}
-      .blank-screen .back-title{width:clamp(250px,30vw,420px)}
     }
     @media(max-height:490px) and (min-width:480px){
-      .study-dialog.blank-screen[open]{grid-template-columns:1fr auto auto;grid-template-rows:auto minmax(0,1fr);font-size:13px}
-      .blank-screen .exit{grid-area:1/3}
-      .blank-screen footer{grid-area:1/2;border:0;padding:0}
-      .blank-screen .back-title{width:auto;min-height:36px;padding:4px 10px}
+      .study-dialog.blank-screen[open]{font-size:13px}
       .blank-main .blank-controls{padding:0}
       .blank-controls .subjects button,.blank-controls .race-row button{min-height:30px;padding-block:3px}
       .blank-controls .subjects,.blank-controls .race-row{margin-bottom:2px}
@@ -318,7 +307,8 @@
   }
   function open(title,html,blankScreen=false) {
     dlg.classList.toggle('blank-screen',blankScreen);
-    dlg.innerHTML=`<button class="exit" aria-label="${t('閉じる','Close')}">×</button><h2>${title}</h2>${html}`;
+    dlg.innerHTML=`<button class="exit" aria-label="${t('閉じる','Close')}">×</button>${blankScreen?'':`<h2>${title}</h2>`}${html}`;
+    if (blankScreen) dlg.querySelector('.blank-main').prepend(dlg.querySelector('.exit'));
     dlg.querySelector('.exit').onclick=()=>dlg.close();
     dlg.setAttribute('aria-label',title);
     if (!dlg.open) dlg.showModal();
@@ -564,8 +554,9 @@
       <div class="area-grid" role="group" aria-label="${t('地域を選んでスタート','Start a new round')}">
         ${areas.slice(0,8).map((name,i)=>`<button type="button" data-area="${i}" aria-pressed="${i===round.area}">${name.replace('・','・<wbr>').replace(' & ',' &<wbr> ')}</button>`).join('')}
       </div>
-      </div></div>
-      <footer>${en?'':'<button type="button" class="blank-reset">リセット</button>'}<button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
+      </div>
+      <footer><button type="button" class="blank-reset">${t('リセット','Reset')}</button><button class="back-title">${t('タイトルへ','Back to title')}</button></footer>
+      </div>`,true);
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
     const select=dlg.querySelector('select'), svg=dlg.querySelector('svg'), msg=dlg.querySelector('[role=status]');
     for(const c of todo) select.add(new Option(prompt(c),c));
@@ -800,8 +791,7 @@
     update();
     select.onchange=()=>{delete msg.dataset.miss;msg.textContent='';};
     setupBlankZoom(svg,find('.zoom'));
-    const reset=dlg.querySelector('.blank-reset');
-    if (reset) reset.onclick=()=>restart();
+    dlg.querySelector('.blank-reset').onclick=()=>restart();
     dlg.querySelectorAll('[data-order]').forEach(button=>{
       button.onclick=()=>restart(button.dataset.order);
     });

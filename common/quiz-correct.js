@@ -115,8 +115,8 @@ window.quizCorrect = (function create(suffix = '') {
       const scale = [523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
       if (streak === undefined) {
         lastStreak=0;
-        // Character editions still audition the scale on selection.
-        if (!answerScale) for (let i=0; i<4; i++) tone(scale[i],start+i*.16,i === 3 ? .32 : .21,'sine',.075);
+        // Preview the scale in character editions and blank maps.
+        if (!answerScale || suffix === '_blank') for (let i=0; i<4; i++) tone(scale[i],start+i*.16,i === 3 ? .32 : .21,'sine',.075);
         return true;
       }
       if (!answerScale) {

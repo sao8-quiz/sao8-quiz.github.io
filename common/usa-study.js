@@ -608,6 +608,25 @@
       return list;
     }
     const results=get('.round-results');
+    get('[data-area]').parentElement.classList.add('area-grid');
+    function showFeedback(sheet){
+      const badge=document.createElement('span');
+      badge.className='us-feedback';
+      badge.setAttribute('role','status');
+      if(streak<2){
+        badge.classList.toggle('incorrect',streak===0);
+        badge.textContent=streak?t('正解！','Correct!'):t('不正解','Incorrect');
+      }else{
+        const count=document.createElement('b');
+        count.textContent=streak;
+        badge.append(count,t('連続正解！','in a row!'));
+      }
+      if(sheet)sheet.querySelector('h2').after(badge);
+      else {
+        get('.us-board').append(badge);
+        setTimeout(()=>badge.remove(),1250);
+      }
+    }
     function summary(){
       const accuracy=Math.round(100*total/(total+miss));
       const time=elapsed?clock(elapsed):'';
@@ -629,11 +648,17 @@
       view.onclick=()=>sheet.close();
       sheet.querySelector('.again').onclick=()=>{sheet.close();reset()};
       sheet.onclose=()=>sheet.remove();
-      document.body.append(sheet);
-      sheet.showModal();
+      showFeedback(sheet);
+      if(window.showBlankResults){
+        window.showBlankResults(panel,sheet,':scope > .us-board, :scope > section > :not(.area-grid)');
+      }else{
+        document.body.append(sheet);
+        sheet.showModal();
+      }
     }
     results.onclick=summary;
     function reset(){
+      get('.us-board .us-feedback')?.remove();
       results.hidden=true;
       fit(); start=null;elapsed=miss=streak=0;
       partial=area!==0;
@@ -678,8 +703,9 @@
       if(!c||pick.disabled||!pick.length||paths[c].classList.contains('done'))return;
       const now=performance.now();
       if(prefs.timed&&start===null)start=now;
+      get('.us-board .us-feedback')?.remove();
       if(c!==pick.value){
-        miss++;streak=0;if(prefs.sound)window.playQuizMiss(app.getAudioCtx());stats();
+        miss++;streak=0;showFeedback();if(prefs.sound)window.playQuizMiss(app.getAudioCtx());stats();
         paths[c].animate([{fill:'#eb6850'},{fill:'white'}],350);return;
       }
       streak++;
@@ -691,7 +717,7 @@
       refreshLabels();
       addAnswer(c);
       pick.remove(pick.selectedIndex);
-      if(pick.length){pick.selectedIndex=0;fitPrompt()}
+      if(pick.length){pick.selectedIndex=0;fitPrompt();showFeedback()}
       else{
         if(start!==null){
           elapsed=Math.max(1,now-start);start=null;

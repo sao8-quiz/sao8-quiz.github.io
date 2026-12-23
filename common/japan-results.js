@@ -1,8 +1,8 @@
 // The blank map is already a modal dialog. Keep the region picker interactive
 // inside it while the score is open, without enabling other map controls.
-window.showBlankResults = function (map, panel) {
+window.showBlankResults = function (map, panel, blockedControls) {
   const grid = map.querySelector('.area-grid');
-  const blocked = map.querySelectorAll(
+  const blocked = map.querySelectorAll(blockedControls ||
     ':scope > .exit, :scope > footer, .blank-main > :not(.blank-controls), .blank-controls > :not(.area-grid)'
   );
   blocked.forEach(node => node.inert = true);
@@ -13,8 +13,9 @@ window.showBlankResults = function (map, panel) {
   function fit() {
     const rect = grid.getBoundingClientRect();
     // On wide screens the map and the region controls sit side by side.
-    const side = rect.left >= 350 && rect.left > map.clientWidth / 2;
-    panel.style.inset = side ? '0 ' + (map.clientWidth - rect.left + 8) + 'px 0 0'
+    const width = document.documentElement.clientWidth;
+    const side = rect.left >= 350 && rect.left > width / 2;
+    panel.style.inset = side ? '0 ' + (width - rect.left + 8) + 'px 0 0'
                              : '0 0 ' + (map.clientHeight - rect.top + 6) + 'px';
     panel.style.maxHeight = (side ? map.clientHeight - 16 : rect.top - 16) + 'px';
     panel.style.maxWidth = (side ? rect.left - 16 : map.clientWidth - 16) + 'px';
