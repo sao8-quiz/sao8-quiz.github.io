@@ -4334,6 +4334,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
       els.metaText.textContent = "";
       els.factText.textContent = "";
     }
+    if (isCorrect && !isStudyAnswer && game.streak === 47) {
+      window.showJapanStreakShare?.(isCapitalAnswer ? "県庁所在地" : isReverseMode(game.mode) ? "逆引き" : "");
+    }
     els.nextBtn.textContent = isLastAnswer ? "終了 →" : "つぎへ →";
     els.nextBtn.classList.add("show");
   }
@@ -5608,7 +5611,37 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="./study-sound.js?v=13"></script>
+<style>
+#jpStreakShare{box-sizing:border-box;width:min(90vw,360px);max-height:88dvh;overflow:auto;border:2px solid #e3b859;border-radius:20px;background:#fffdf5;color:#133554;text-align:center;padding:22px 18px;box-shadow:0 12px 42px #09274344;font:16px/1.5 system-ui}
+#jpStreakShare::backdrop{background:#051b33a8}
+#jpStreakShare h2{margin:0 0 12px;font-size:23px;color:#12686e}
+#jpStreakShare p{font-size:14px;white-space:pre-line;text-align:left;margin:12px 0;padding:12px;background:#edf7f6;border-radius:10px}
+#jpStreakShare :is(a,button){box-sizing:border-box;display:block;width:100%;padding:11px 4px;font:700 16px/1.4 system-ui;border-radius:12px;text-decoration:none;cursor:pointer}
+#jpStreakShare a{background:#111;color:white}
+#jpStreakShare button{margin-top:8px;background:white;color:#133554;border:1px solid #91adbd}
+</style>
+<dialog id="jpStreakShare" aria-labelledby="jpStreakHeading">
+  <h2 id="jpStreakHeading">🏆 47問連続正解！</h2>
+  この記録をXでシェアしますか？
+  <p></p>
+  <a target="_blank" rel="noopener noreferrer">𝕏 に投稿する</a>
+  <button type="button" autofocus>今はしない</button>
+</dialog>
+<script>
+window.showJapanStreakShare = function(mode) {
+  const box = document.getElementById('jpStreakShare');
+  if (box.open || !box.showModal) return;
+  const msg = '日本全国47都道府県地図クイズ'+(mode ? '（'+mode+'）' : '')+'で47問連続正解しました！🎉\n#地図クイズ #地理';
+  const url = 'https://sao8-quiz.github.io/japan/';
+  const link = box.querySelector('a');
+  box.querySelector('p').textContent = msg+'\n'+url;
+  link.href = 'https://x.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(url);
+  link.onclick = () => box.close();
+  box.querySelector('button').onclick = () => box.close();
+  box.showModal();
+};
+</script>
+<script src="./study-sound.js?v=14"></script>
 <script src="../common/plain-title.js?v=34"></script>
 </body>
 </html>
