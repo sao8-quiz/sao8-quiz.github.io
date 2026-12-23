@@ -101,19 +101,88 @@
   $('.map-card').insertAdjacentHTML('beforeend',`<a class="us-switch" href="${link}?play=1">${t('EN','日本語')}</a>`);
   const params=new URLSearchParams(location.search);
   show(!['play','mode','region'].some(k=>params.has(k)));
+  // A single bald eagle seen from above, with independently banking wings.
+  function setupEagle(){
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const wing=`
+      <path fill="#33231f" d="M18 0Q22 -16 19 -37Q19 -55 12 -67L8 -86Q4 -86 5 -69L-2 -91Q-6 -92 -4 -71L-14 -91Q-18 -90 -12 -70L-26 -87Q-30 -85 -19 -66L-36 -79Q-39 -76 -25 -60L-40 -69Q-42 -64 -27 -53L-36 -55Q-35 -51 -26 -46Q-31 -42 -25 -39Q-29 -35 -24 -32Q-28 -28 -23 -25Q-27 -20 -21 -18Q-25 -14 -19 -11L-15 0Z"/>
+      <path fill="#65412b" d="M15 -1Q25 -44 7 -69L7 -57L0 -68L0 -56L-10 -65L-7 -53L-18 -59L-12 -49L-21 -52L-13 -43L-23 -43L-15 -37L-22 -36L-14 -30L-21 -29L-13 -23L-20 -22L-11 -16L-16 -14L-5 -3Z"/>
+      <path fill="#96643d" d="M15 0Q24 -39 10 -60Q15 -40 3 -31L-6 -28L2 -25L-9 -20L0 -18L-9 -12L3 -6Z"/>
+      <path fill="#c18c54" d="M15 -7Q23 -39 11 -57Q18 -34 10 -23Z"/>`;
+    home.querySelector('.us-atlas').insertAdjacentHTML('afterend',`
+      <svg aria-hidden="true" class="us-flight" viewBox="0 0 960 600" style="display:none">
+        <g stroke-linejoin="round">
+          <path fill="#fff9e8" stroke="#503c32" stroke-width="1.4" d="M-20 0L-53 -16L-55 -7L-52 -6L-56 -5V5L-52 6L-55 7L-53 16Z"/>
+          <g class="far-wing">${wing}</g>
+          <g class="near-wing">${wing}</g>
+          <path fill="#39261e" d="M-34 -7Q-8 -17 22 -10L31 0L22 10Q-8 17 -34 7L-31 0Z"/>
+          <path fill="#815338" d="M-25 0Q-8 -12 20 -8L13 6Q-4 11 -25 0"/>
+          <path fill="#fffdf3" stroke="#493224" stroke-width="1.4" d="M13 -10Q33 -19 42 -5V5Q33 19 13 10L17 6L9 4L14 0L9 -4L17 -6Z"/>
+          <path fill="#ffb527" stroke="#7d4213" stroke-width="1.5" d="M37 -5Q55 -4 51 6L47 3L37 5Z"/>
+          <path fill="#231911" d="M29 -8L37 -6Q31 -2 29 -8M29 8L37 6Q31 2 29 8"/>
+        </g>
+      </svg>`);
+    const sky=home.querySelector('.us-flight');
+    const bird=sky.firstElementChild;
+    const far=sky.querySelector('.far-wing'),near=sky.querySelector('.near-wing');
+    const range=(a,b)=>a+Math.random()*(b-a);
+    let timer,frame;
+    function schedule(){
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      sky.style.display='none';
+      if(!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches)
+        timer=setTimeout(fly,range(7000,15000));
+    }
+    function fly(){
+      if(home.hidden||panel.open||document.hidden||reduced.matches) return;
+      const direction=Math.random()<.5?1:-1;
+      const duration=range(8500,11500),altitude=range(240,350);
+      const arc=range(60,125),phase=range(0,2*Math.PI);
+      const start=performance.now();
+      sky.style.display='block';
+      function glide(now){
+        const u=Math.max(0,(now-start)/duration);
+        if(u>=1){
+          sky.style.display='none';
+          timer=setTimeout(fly,range(40000,85000));
+          return;
+        }
+        const angle=u*2*Math.PI+phase;
+        const x=480+direction*1200*(u-.5),y=altitude+arc*Math.sin(angle);
+        const heading=Math.atan(arc*2*Math.PI*Math.cos(angle)/1200)*180/Math.PI;
+        const size=.82+.28*Math.sin(Math.PI*u);
+        bird.setAttribute('transform',`translate(${x} ${y}) scale(${direction*size} ${size}) rotate(${heading})`);
+        // A pair of slow wingbeats between long stretches of gliding.
+        const beat=Math.max(0,1-Math.abs(u-.39)/.15)*Math.sin(14*Math.PI*(u-.39));
+        const bank=.42*Math.sin(angle);
+        far.setAttribute('transform',`scale(1 ${Math.cos(.38+bank+.57*beat)})`);
+        near.setAttribute('transform',`scale(1 ${-Math.cos(.38-bank-.57*beat)})`);
+        frame=requestAnimationFrame(glide);
+      }
+      frame=requestAnimationFrame(glide);
+    }
+    const observer=new MutationObserver(schedule);
+    observer.observe(home,{attributes:true,attributeFilter:['hidden']});
+    observer.observe(panel,{attributes:true,attributeFilter:['open']});
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change',schedule);
+    schedule();
+  }
+  setupEagle();
   if(params.has('play')) history.replaceState(null,'',location.pathname);
   const help=t([
     ['日本語と英語を切り替える','表紙の「English」で英語版へ、英語版の「日本語」で戻れます。購入状態は同じブラウザで共通です。進み具合と白地図のベストは言語ごとに残ります。'],
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
     ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
-    ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。地域や出題順を選ぶと最初から始まります。'],
+    ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
     ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。州名と州都、地域ごとにベストを記録します。'],
     ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
   ],[
     ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
     ['Read the map','Choose the highlighted state from three options. Correct states turn green. Tap a state to check its name.'],
     ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
-    ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. Changing the region or order restarts the round.'],
+    ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
     ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Each region and subject has its own best time.'],
     ['Review','Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.']
   ]);
@@ -234,13 +303,47 @@
       <b id="usCount"></b>
       <button data-close aria-label="${title}">×</button>
     </div>
-    <div id="usLog" role="status"></div>
+    <div class="us-history">
+      <div class="us-mask"><div id="usLog" role="log" aria-labelledby="usHeading"></div></div>
+      <strong id="usHeading"></strong>
+    </div>
     <div class="us-clock"><button id="usSound" aria-label="@{t('効果音','Sound')}"></button><button id="usTimer"></button><b id="usMiss"></b><output></output><button id="usBest"></button></div>
     ${options('subject',t(['州名','州都'],['States','Capitals']))}
-    ${options('order',t(['西から','東から','ABC順','ランダム'],['West first','East first','A–Z','Shuffle']))}
+    ${options('order',t(['西から','東から','ABC順','地域ランダム','ランダム'],['West first','East first','A–Z','By region','Shuffle']))}
     ${options('area',regionNames)}</section>`;
     const get=s=>panel.querySelector(s);
     const svg=get('svg'),layer=get('g'),lens=get('.us-lens'),pick=get('select'),log=get('#usLog');
+    const heading=get('#usHeading');
+    const measure=document.createElement('canvas').getContext('2d');
+    function fitPrompt(){
+      if(pick.clientWidth<=30)return;
+      const style=getComputedStyle(pick);
+      measure.font='800 27px '+style.fontFamily;
+      const width=measure.measureText(pick.selectedOptions[0]?.text || '').width;
+      pick.style.fontSize=Math.min(27,Math.floor(27*(pick.clientWidth-30)/Math.max(1,width)))+'px';
+    }
+    const sizing=new ResizeObserver(fitPrompt);
+    sizing.observe(pick);
+    pick.onchange=fitPrompt;
+    let slide;
+    function addAnswer(c){
+      const chip=document.createElement('b');
+      chip.textContent=subject?capital(c):state(c);
+      if(subject){
+        const place=document.createElement('small');
+        place.textContent=state(c);
+        chip.append(place);
+      }
+      const previous=log.firstElementChild;
+      const left=previous?.getBoundingClientRect().left;
+      slide?.cancel();
+      log.prepend(chip);
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const dx=previous?left-previous.getBoundingClientRect().left:-chip.offsetWidth;
+        slide=log.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],
+          {duration:420,easing:'cubic-bezier(.2,.75,.3,1)'});
+      }
+    }
     const paths=Object.fromEntries([...layer.children].map(p=>[p.dataset.us,p]));
     for(const p of Object.values(paths))p.replaceChildren();
     let zoom;
@@ -261,7 +364,7 @@
     const clock=n=>Math.floor(n/60000)+':'+((n%60000)/1000).toFixed(1).padStart(4,'0');
     const tick=()=>get('output').textContent=prefs.timed?clock(start===null?elapsed:performance.now()-start):'';
     function stats(){
-      get('#usCount').textContent=(total-pick.length)+' / '+total;
+      get('#usCount').textContent=(total-(pick.disabled?0:pick.length))+'/'+total;
       get('#usMiss').textContent=t('ミス ','Misses ')+miss;
       get('#usTimer').textContent=t('計測 ','Timer ')+(prefs.timed?'ON':'OFF');
       get('#usTimer').setAttribute('aria-pressed',!!prefs.timed);
@@ -269,6 +372,14 @@
       get('#usBest').disabled=!prefs.best[run];
       get('#usBest').title=t('ベストをリセット','Reset best');
       tick();
+    }
+    function shuffled(items){
+      const list=items.slice();
+      for(let i=list.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [list[i],list[j]]=[list[j],list[i]];
+      }
+      return list;
     }
     function reset(){
       fit(); start=null;elapsed=miss=streak=0;
@@ -279,13 +390,16 @@
         list=order===0?west:west.reverse();
       }
       if(order===2) list.sort((a,b)=>app.data[a].name.localeCompare(app.data[b].name));
-      if(order===3) for(let i=list.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
-      }
+      if(order===3) list=shuffled(area?[areas[area]]:app.regions).flatMap(shuffled);
+      if(order===4) list=shuffled(list);
       total=list.length;
       pick.replaceChildren(...list.map(c=>new Option(subject?capital(c):state(c),c)));
       pick.hidden=false;
-      log.textContent=subject?t('この州都がある州をタップ','Tap the state containing this capital'):t('地図で州をタップ','Tap the state on the map');
+      pick.disabled=false;
+      fitPrompt();
+      slide?.cancel();
+      log.replaceChildren();
+      heading.textContent=subject?t('正解した州都','Correct capitals'):t('正解した州','Correct states');
       for(const p of Object.values(paths))p.removeAttribute('class');
       layer.querySelectorAll('circle').forEach(c=>c.remove());
       for(const [name,index] of Object.entries({subject,order,area}))
@@ -313,7 +427,7 @@
     panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
     svg.onclick=e=>{
       const c=e.target.dataset.us;
-      if(!c||!pick.length||paths[c].classList.contains('done'))return;
+      if(!c||pick.disabled||!pick.length||paths[c].classList.contains('done'))return;
       const now=performance.now();
       if(prefs.timed&&start===null)start=now;
       if(c!==pick.value){
@@ -326,27 +440,24 @@
       layer.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="6"/>`);
       const dot=layer.lastElementChild;
       dot.animate([{r:'6px',opacity:1},{r:'28px',opacity:.25},{r:'6px',opacity:1}],480);
-      const item=document.createElement('b');
-      item.textContent=subject?capital(c)+' · '+state(c):state(c);
-      if(!log.children.length)log.replaceChildren();
-      log.prepend(item);
-      item.animate([{transform:'translateX(-10px)',opacity:.3},{transform:'none',opacity:1}],250);
+      addAnswer(c);
       pick.remove(pick.selectedIndex);
-      if(pick.length)pick.selectedIndex=0;
+      if(pick.length){pick.selectedIndex=0;fitPrompt()}
       else{
         if(start!==null){
           elapsed=now-start;start=null;
           prefs.best[run]=Math.min(prefs.best[run]||Infinity,elapsed);save();
         }
-        pick.hidden=true;
-        log.textContent=t('全問正解！ おつかれさま！','All states complete!');
+        pick.replaceChildren(new Option(t('全問正解！','Complete!'),''));
+        pick.disabled=true;
+        fitPrompt();
       }
       if(zoom.scale>1)fit();
       stats();
     };
     reset();
     const interval=setInterval(tick,100);
-    panel.onclose=()=>{clearInterval(interval);controller.abort();stop();panel.replaceChildren();panel.onclose=null};
+    panel.onclose=()=>{sizing.disconnect();clearInterval(interval);controller.abort();stop();panel.replaceChildren();panel.onclose=null};
     panel.showModal();
   }
 })();

@@ -3823,6 +3823,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 
   window.__jpqUnlock = tryUnlock;
   window.__jpqMapPref = code => DATA[code];
+  window.__jpqCapitalKana = code => CAPITAL_KANA[DATA[code].capital];
   window.__jpqCapitalPair = code => [fullName(code), DATA[code].capital, CAPITAL_XY[code]];
   window.__jpqPracticeCapitals = () => startMode("capitalRandom");
   window.__jpqStartFresh = function () { startMode("random", true); };
@@ -5313,7 +5314,7 @@ b.addEventListener('click',function(){
 </dl></details>
 <details><summary>白地図の地域・出題順</summary><dl>
 <div><dt><span aria-hidden="true">1</span>地域をしぼる</dt><dd>画面下の8枚の札から「全国」または遊びたい地域を選ぶと、その範囲で最初から始まります。まずは四国の4県から挑戦してみましょう。</dd></div>
-<div><dt><span aria-hidden="true">2</span>順番を変える</dt><dd>「北から」は都道府県コード順、「南から」はその逆です。「完全ランダム」は全問を混ぜ、「地域ランダム」は地方ごとにまとめて出題します。</dd></div>
+<div><dt><span aria-hidden="true">2</span>順番を変える</dt><dd>「北から」は都道府県コード順、「南から」はその逆です。「50音順」は都道府県名または県庁所在地名の読みで並べます。「完全ランダム」は全問を混ぜ、「地域ランダム」は地方ごとにまとめて出題します。</dd></div>
 <div><dt><span aria-hidden="true">3</span>やり直すとき</dt><dd>地域や出題順を選び直すと最初から始まります。「都道府県」と「県庁所在地」を切り替えても地図とタイマーはリセットされます。出題順とベストはモード別に残ります。</dd></div>
 </dl></details>
 <details><summary>白地図のタイム・結果・復習</summary><dl>
@@ -5592,7 +5593,7 @@ window.showJapanStreakShare = function(mode) {
   box.showModal();
 };
 </script>
-<script src="./study-sound.js?v=15"></script>
+<script src="./study-sound.js?v=16"></script>
 <script src="../common/plain-title.js?v=36"></script>
 </body>
 </html>

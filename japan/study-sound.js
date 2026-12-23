@@ -256,18 +256,18 @@
       .blank-screen .race-clock{display:inline}
       .blank-screen .answer-history [role=status]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     }
-    /* Keep the four order choices in a single row. */
+    /* Keep the five order choices in a single row. */
     html:lang(ja) .blank-screen .orders{
-      grid-template-columns:1fr 1fr 1.6fr 1.6fr;gap:4px;container-type:inline-size
+      grid-template-columns:1fr 1fr 1.1fr 1.9fr 1.9fr;gap:4px;container-type:inline-size
     }
     html:lang(ja) .blank-screen .orders button{
-      min-width:0;padding-inline:1px;font-size:clamp(12px,3.95cqi,16px);
+      min-width:0;padding-inline:1px;font-size:clamp(12px,3.55cqi,16px);
       line-height:1.15;white-space:nowrap;font-weight:700
     }
-    @container (max-width:409px){
+    @container (max-width:510px){
       html:lang(ja) .blank-screen .orders [aria-pressed=true]::before{content:none}
     }
-    @container (max-width:269px){
+    @container (max-width:319px){
       html:lang(ja) .blank-screen .orders button{white-space:normal;word-break:keep-all}
     }
     @media(max-width:767px) and (orientation:portrait){
@@ -436,7 +436,7 @@
     state.blankTimers[subject]={enabled};
     state[capital?'blankCapitals':'blank']={};
     state[capital?'capitalBlankMode':'blankMode']=mode;
-    state[capital?'capitalBlankOrder':'blankOrder']=blankOrder(mode);
+    state[capital?'capitalBlankOrder':'blankOrder']=blankOrder(mode,capital);
     save();
     blank();
   }
@@ -606,7 +606,7 @@
     const filled=state[mapKey];
     const prompt=c=>capital?pref(c).capital:pref(c).name;
     const modes = {
-      north:t('北から','North first'), south:t('南から','South first'),
+      north:t('北から','North first'), south:t('南から','South first'), kana:'50音順',
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
     };
     const list=(state[orderKey] || codes).filter(c=>round.area===8?round.review.includes(c):!round.area || areaOf(c)===round.area);
@@ -958,7 +958,11 @@
     }
     return a;
   }
-  function blankOrder(mode) {
+  function blankOrder(mode,capital) {
+    if (mode==='kana') {
+      const reading=capital?window.__jpqCapitalKana:c=>pref(c).kana;
+      return codes.slice().sort((a,b)=>reading(a).localeCompare(reading(b),'ja'));
+    }
     if (mode==='south') return codes.slice().reverse();
     if (mode==='random') return shuffle(codes);
     if (mode==='region') {
