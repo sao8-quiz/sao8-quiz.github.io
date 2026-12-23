@@ -41,3 +41,13 @@
   script.dataset.characterMap = '1';
   document.head.appendChild(script);
 })();
+
+
+/* Result-share enhancements for the four Japanese character editions. */
+(function () {
+  const source = document.currentScript;
+  if (!source || document.documentElement.lang === "en" || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
+  const script = document.createElement("script");
+  script.src = new URL("character-clear-share.js?v=1", source.src).href;
+  document.head.appendChild(script);
+})();
