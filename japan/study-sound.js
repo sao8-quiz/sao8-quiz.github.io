@@ -118,7 +118,7 @@
     .blank-controls .subjects{margin:5px 0 0}
     .blank-controls .subjects button{flex:1;padding:6px 2px;min-height:36px}
     .blank-controls .subjects [aria-pressed=true]{background:#143c64;color:white;border-color:#143c64}
-    .blank-controls .race-row{justify-content:space-between;font-size:.88em;font-variant-numeric:tabular-nums}
+    .blank-controls .race-row{margin-top:5px;justify-content:space-between;font-size:.88em;font-variant-numeric:tabular-nums}
     .blank-controls .race-row button{display:flex;align-items:center;gap:6px;background:white;color:#143c64;border-color:#8097a6;padding:5px 7px;min-height:36px;white-space:nowrap}
     .blank-controls .race span{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:4em;padding:3px 5px;box-sizing:border-box;border-radius:20px;background:#536779;color:white;font:800 .9em/1.2 system-ui}
     .blank-controls .race span::before{content:"";width:1em;height:1em;background:white;border-radius:50%}
@@ -143,12 +143,12 @@
     .answer-window{display:flex;align-items:center;overflow:hidden;background:#edf7f6;border:1px solid #9ec8c5;border-radius:11px}
     .answer-mask{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(to right,black 72%,transparent);-webkit-mask-image:linear-gradient(to right,black 72%,transparent)}
     .answer-track{display:flex;align-items:center;gap:8px;padding:0 8px;height:clamp(48px,7dvh,80px);white-space:nowrap}
-    .answer-track span{flex:none;padding:.45em .7em;border-radius:8px;font-size:1.08em;font-weight:700;line-height:1.15;background:white;color:#15465c;border:1px solid #c8e2de}
+    .answer-track span{flex:none;padding:.45em .7em;border-radius:8px;font-size:.96em;font-weight:700;line-height:1.15;background:white;color:#15465c;border:1px solid #c8e2de}
     .answer-track span:first-child{background:#116d71;color:white;border-color:#116d71}
     .answer-track small{font-size:.74em;font-weight:500;margin-top:2px}
     @media(max-height:490px) and (min-width:480px){
       .answer-track{height:38px}
-      .answer-track span{font-size:1em;padding:.18em .5em}
+      .answer-track span{font-size:.9em;padding:.18em .5em}
     }
     @media(max-width:359px){.blank-main .blank-streak[role=status]{padding-inline:.48em}}
     .blank-pick > b{margin-left:auto}
@@ -616,6 +616,12 @@
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <button type="button" class="atlas-lens atlas-bottom-left" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <div class="blank-controls">
+      <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select><button class="round-results" hidden>${t('結果','Results')}</button> <button class="zoom">＋</button> <b></b></p>
+      <section class="answer-history">
+        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div>
+          <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
+        </div>
+      </section>
       <div class="race-row">
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}" aria-label="${t('タイムトライアル','Time trial')}" title="${t('タイムトライアル','Time trial')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></svg><span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
         ${en?'':'<button class="quick-audio quick-switch" type="button" role="switch" aria-label="効果音"></button><button class="quick-audio quick-tone" type="button" aria-live="polite"></button>'}
@@ -627,12 +633,6 @@
           <button type="button" class="reset-best">${t('ベストをリセット','Reset best')}</button>
         </div>
       </div>
-      <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select><button class="round-results" hidden>${t('結果','Results')}</button> <button class="zoom">＋</button> <b></b></p>
-      <section class="answer-history">
-        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div>
-          <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
-        </div>
-      </section>
       <div class="subjects">
         <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
         <button data-subject="capitals" aria-pressed="${capital}">${t('県庁所在地','Capitals')}</button>
