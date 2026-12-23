@@ -442,7 +442,7 @@
     '<section class="pt-panel" hidden></section>' +
     '</div>';
 
-  const back = document.getElementById("plainTitleBack");
+  const backButtons = document.querySelectorAll("#plainTitleBack, #mapTitleBack");
   const game = document.querySelector(".wrap");
   let fade;
   function showTitle() {
@@ -450,7 +450,7 @@
     el.classList.remove("pt-hide");
     el.inert = false;
     document.body.appendChild(el);
-    const focusStart = document.activeElement === back;
+    const focusStart = [...backButtons].includes(document.activeElement);
     game.inert = true;
     document.dispatchEvent(new Event("plain-title-open"));
     if (focusStart) el.querySelector(".pt-start").focus({preventScroll:true});
@@ -514,7 +514,7 @@
     });
   }
   function mount() {
-    if (back) back.addEventListener("click", showTitle);
+    for (const back of backButtons) back.addEventListener("click", showTitle);
     if (!skipTitle) showTitle();
     for (const about of el.querySelectorAll(".pt-about")) {
       const closeAbout = () => {

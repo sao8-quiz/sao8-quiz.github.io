@@ -187,6 +187,12 @@ h1,h2,h3{margin:0}
   font-size:0.9rem; background:var(--surface);
 }
 .zoom-toggle.active{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+#mapTitleBack{
+  position:absolute;right:6px;bottom:4px;z-index:6;min-height:34px;padding:4px 10px;
+  background:#ffdf88;color:#143c64;border:1px solid #d8a54b;border-radius:10px;
+  font:750 clamp(13px,3.4vw,15px)/1.2 system-ui;cursor:pointer;touch-action:manipulation;
+}
+#mapTitleBack:active{background:#ffce54}
 .zoom-toggle[hidden]{ display:none; }
 .map-credit{
   position:absolute; left:4px; bottom:2px; max-width:62%;
@@ -436,7 +442,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .streak-badge{ display:none !important; }
 /* 自動解説の件数（地図の中の右下に小さく重ねる） */
 .tour-count{
-  position:absolute; right:6px; bottom:4px; z-index:2;
+  position:absolute; right:6px; bottom:44px; z-index:2;
   padding:2px 11px; border-radius:999px; font-size:1.02rem; font-weight:700;
   color:var(--hard-accent); background:color-mix(in srgb, var(--surface) 85%, transparent);
   border:1px solid color-mix(in srgb, var(--hard-accent) 40%, var(--choice-border));
@@ -466,7 +472,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .tour-legend .lg-a{ background:var(--map-tour-highlight); }
 .tour-legend .lg-n{ background:#f0a040; }
 .map-verdict{
-  position:absolute; right:6px; bottom:4px; z-index:5; max-width:70%;
+  position:absolute; right:6px; bottom:44px; z-index:5; max-width:70%;
   font-weight:800; font-size:0.86rem; padding:3px 12px; border-radius:999px;
   background:color-mix(in srgb, var(--surface) 92%, transparent);
   box-shadow:0 2px 6px rgba(0,0,0,.25); pointer-events:none;
@@ -735,6 +741,7 @@ html:lang(ja) .race-row .quick-audio[aria-checked=true]{background:#116d71;color
       <svg class="jpmap" id="jpmap" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
         <g id="mapZoomLayer"></g>
       </svg>
+      <button id="mapTitleBack" type="button">タイトルへ</button>
       <button class="icon-btn zoom-toggle" id="zoomToggle" type="button" aria-label="拡大表示切替">🔍</button>
       <a class="icon-btn map-lang" id="mapLangSwitch" href="../japan-en/?play=1" hreflang="en" lang="en" aria-label="English version">EN</a>
       <div class="tour-count" id="tourCount" hidden></div>
@@ -5586,6 +5593,6 @@ window.showJapanStreakShare = function(mode) {
 };
 </script>
 <script src="./study-sound.js?v=15"></script>
-<script src="../common/plain-title.js?v=34"></script>
+<script src="../common/plain-title.js?v=35"></script>
 </body>
 </html>
