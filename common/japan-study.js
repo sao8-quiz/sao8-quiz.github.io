@@ -95,6 +95,8 @@
       border:2px solid #ffcf67;border-radius:2em;box-shadow:0 3px 8px #12385d33;
       font:800 clamp(14px,3.8vw,20px)/1.15 system-ui,sans-serif;
     }
+    .blank-streak.single[role=status]{font-size:clamp(18px,5vw,25px)}
+    .blank-main .blank-streak.incorrect[role=status]{background:#ffe1eb;border-color:#eea1b8;color:#922745}
     .blank-streak[role=status] > b{font-size:clamp(39px,10.75vw,54px);font-weight:900;color:#ffdc80;line-height:.84}
     .map-sheet .blank-streak[role=status]{position:static;width:fit-content;margin:8px auto}
     .blank-main p{margin:0 0 6px}
@@ -236,6 +238,16 @@
     .blank-controls .race-row .options{justify-content:center;font-weight:700;background:#f3faf9;color:#124568}
     .race-row .misses{font-weight:700;color:#98461f}
     .map-sheet{box-sizing:border-box;width:min(94vw,410px);max-height:91dvh;overflow:auto;border:1px solid #a4bfbd;border-radius:18px;background:#fffdf6;color:#153754;padding:18px;font:600 15px/1.55 system-ui,sans-serif}
+    .blank-screen > .quiz-ripple{z-index:5!important}
+    .blank-screen .round-summary{position:fixed;z-index:6;margin:auto;box-shadow:0 0 0 150vmax #102d5066}
+    .blank-screen .area-grid.choose-next{position:relative;z-index:7;background:#fffdf6;box-shadow:0 0 0 4px #fffdf6;border-radius:8px}
+    @media(max-height:490px){
+      .blank-screen .round-summary{padding:8px 12px;font-size:14px;line-height:1.25}
+      .round-summary header{margin-bottom:2px;font-size:17px}
+      .round-summary .scoreline{padding:2px 0}
+      .round-summary .wide,.round-summary .record{padding:5px;margin:4px 0 0}
+      .round-summary .blank-streak[role=status]{margin:3px auto;padding:2px 10px}
+    }
     .map-sheet::backdrop{background:#102d5066}
     .map-sheet header,.map-sheet .scoreline{display:flex;justify-content:space-between;align-items:center;gap:6px}
     .map-sheet header{font-size:20px;margin-bottom:12px}
@@ -344,15 +356,18 @@
       });
     } catch { /* Sound is optional on devices without Web Audio. */ }
   }
-  function sheet(title,content) {
+  function sheet(title,content,results=false) {
     const panel=document.createElement('dialog');
     panel.className='map-sheet';
     panel.setAttribute('aria-label',title);
     panel.innerHTML=`<header><strong>${title}</strong><button aria-label="${t('閉じる','Close')}">×</button></header>${content}`;
-    document.body.append(panel);
     panel.querySelector('button').onclick=()=>panel.close();
     panel.onclose=()=>panel.remove();
-    panel.showModal();
+    if (results && window.showBlankResults) window.showBlankResults(dlg,panel);
+    else {
+      document.body.append(panel);
+      panel.showModal();
+    }
     return panel;
   }
   // Find the closest free label slot, keeping the pin visible in dense areas.
@@ -567,14 +582,19 @@
       panel.close();
       restart('north',8,Object.keys(round.wrong));
     }
-    function showStreak(panel) {
-      if (round.streak < 2) return;
+    function showFeedback(panel) {
       const badge=document.createElement('span');
       badge.className='blank-streak';
       badge.setAttribute('role','status');
-      const number=document.createElement('b');
-      number.textContent=round.streak;
-      badge.append(number,t('連続正解！','in a row!'));
+      if (round.streak < 2) {
+        badge.classList.add('single');
+        badge.classList.toggle('incorrect',round.streak===0);
+        badge.textContent=round.streak ? t('正解！','Correct!') : t('不正解','Incorrect');
+      } else {
+        const number=document.createElement('b');
+        number.textContent=round.streak;
+        badge.append(number,t('連続正解！','in a row!'));
+      }
       if (panel) {
         // The completion dialog covers the map on the last answer.
         panel.querySelector('header').after(badge);
@@ -607,7 +627,7 @@
         ${round.record && state.blankBest[subject]===timer.elapsed?'<p class="record">★ '+t('自己ベスト更新！','New personal best!')+'</p>':''}
         ${misses?`<button class="wide primary retry">${t('間違えた問題だけ復習','Retry missed questions')} (${Object.keys(round.wrong).length})</button>`:''}
         <button class="wide view">${t('地図を見る','View map')}</button>
-        <button class="wide again">${t('もう一度','Play again')}</button>`);
+        <button class="wide again">${t('もう一度','Play again')}</button>`,true);
       if (window.blankShareLink) panel.querySelector('.view').before(window.blankShareLink({
         game:'japan',area:areas[round.area],subject:names[capital?2:1],
         total:list.length,misses,accuracy:pct,time:timer.elapsed?clockText(timer.elapsed):'',practice:timer.partial
@@ -801,6 +821,7 @@
       find('.blank-streak')?.remove();
       if (c!==target) {
         round.streak=0;
+        showFeedback();
         round.wrong[target]=(round.wrong[target]||0)+1;
         update();
         chime(missNotes);
@@ -829,7 +850,7 @@
       select.remove(index);
       if(select.options.length) select.selectedIndex=index%select.options.length;
       update();
-      showStreak(select.options.length ? null : summary());
+      showFeedback(select.options.length ? null : summary());
     }
     svg.onclick=guess;
     svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e);}};
