@@ -513,7 +513,65 @@
       location.reload();
     });
   }
+  // A red-crowned crane crosses the title map, with a glide between wing beats.
+  function setupCrane() {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const wing = `
+      <path fill="#192938" d="M-17 3Q-39 -9 -40 -24L-32 -21L-37 -29L-28 -25L-31 -33L-21 -30L-23 -36L-10 -30L5 -6Z"/>
+      <path fill="#fffefa" stroke="#567788" stroke-width="1.3" d="M-17 2Q-17 -10 -32 -32L-57 -55Q-53 -57 -40 -50L-52 -62Q-48 -64 -34 -54L-43 -67Q-39 -68 -26 -56L-31 -67Q-25 -67 -17 -56Q1 -43 10 -5"/>
+      <path fill="#c6dee6" d="M-17 2Q-18 -15 -32 -32L-45 -46L-24 -31L-31 -42L-17 -29L-20 -39Q-4 -25 -3 -5Z"/>`;
+    el.querySelector('.pt-map').insertAdjacentHTML('afterend',`
+      <svg class="pt-crane" aria-hidden="true" viewBox="-88 -78 184 156"
+        style="display:none;position:absolute;pointer-events:none;width:25cqw;left:0;top:35%;filter:drop-shadow(0 2px 2px #16496938)">
+        <g class="far" style="filter:brightness(.88)">${wing}</g>
+        <path stroke="#182937" fill="none" stroke-width="2.7" stroke-linecap="round" d="M-15 3L-75 6L-82 4M-16 5L-72 12L-81 12"/>
+        <path fill="#fffefa" stroke="#567788" stroke-width="1.5" d="M-44 -3L-29 -5Q-12 -17 13 -9Q24 -6 54 -12L61 -6Q28 -3 14 5Q-5 17 -31 3L-45 2L-38 0Z"/>
+        <path fill="#182937" d="M18 3Q23 -2 26 -7L54 -12Q61 -20 70 -12L69 -7Q64 -4 55 -6Z"/>
+        <path fill="white" d="M29 -7L56 -13L65 -13Q61 -11 56 -10Z"/>
+        <path fill="#ef332b" d="M55 -13Q59 -22 69 -14L68 -12Z"/>
+        <circle cx="65" cy="-10" r="1.5" fill="#ffd45a"/>
+        <path fill="#d5a14c" stroke="#73542d" d="M69 -12L92 -10L69 -7Z"/>
+        <g class="near">${wing}</g>
+      </svg>`);
+    const bird = el.querySelector('.pt-crane');
+    const near = bird.querySelector('.near'), far = bird.querySelector('.far');
+    let timer, frame;
+    function schedule(first) {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      bird.style.display = 'none';
+      if (el.inert || !el.isConnected || reduced.matches || document.hidden) return;
+      timer = setTimeout(fly, first ? 3500+Math.random()*5000 : 30000+Math.random()*35000);
+    }
+    function fly() {
+      const start = performance.now(), duration = 9000+Math.random()*2000;
+      const reverse = Math.random()<.35, altitude = Math.random()*5;
+      bird.style.display = 'block';
+      function move(now) {
+        const u = Math.max(0,(now-start)/duration);
+        if (u>=1) return schedule(false);
+        const phase = u*14*Math.PI;
+        const beat = Math.min(1,Math.max(0,(Math.abs(u-.52)-.09)*13));
+        const lift = .4 + beat*(.85*Math.cos(phase)-.28);
+        const x = (reverse?1-u:u)*130-15;
+        const y = 9-altitude-18*u-4*Math.sin(2*Math.PI*u)+.55*lift;
+        const tilt = -6-9*Math.cos(2*Math.PI*u);
+        bird.style.transform = `translate(calc(${x}cqw - 50%),calc(${y}cqw - 50%)) scaleX(${reverse?-1:1}) rotate(${tilt}deg)`;
+        near.setAttribute('transform',`matrix(1 0 ${.13*beat*Math.sin(phase)} ${lift} 0 0)`);
+        far.setAttribute('transform',`matrix(.85 0 -.55 ${.64*lift+.27} 2 -4)`);
+        frame = requestAnimationFrame(move);
+      }
+      frame = requestAnimationFrame(move);
+    }
+    const restart = () => schedule(true);
+    document.addEventListener('plain-title-open',restart);
+    document.addEventListener('plain-title-close',restart);
+    document.addEventListener('visibilitychange',restart);
+    reduced.addEventListener('change',restart);
+  }
+
   function mount() {
+    setupCrane();
     for (const back of backButtons) back.addEventListener("click", showTitle);
     if (!skipTitle) showTitle();
     for (const about of el.querySelectorAll(".pt-about")) {
