@@ -62,7 +62,7 @@
     [data-clear-share] .cs-panel{display:grid;gap:8px}
     [data-clear-share] .cs-panel[hidden],[data-clear-share] [hidden]{display:none!important}
     [data-clear-share] img{width:100%;height:auto;max-width:100%;display:block;border-radius:8px}
-    [data-clear-share] .cs-status{font:12px/1.5 system-ui,sans-serif;color:inherit;margin:0;text-align:center}
+    [data-clear-share] .cs-status{white-space:pre-line;font:12px/1.5 system-ui,sans-serif;color:inherit;margin:0;text-align:center}
     [data-clear-share] .cs-panel .cs-row{grid-template-columns:1fr 1fr}
   `;
   document.head.append(style);
@@ -88,7 +88,7 @@
   function canNative(r) { try { return !!(file && navigator.share && navigator.canShare?.(payload(r))); } catch (_) { return false; } }
   function canCopy() { return !!(navigator.clipboard?.write && typeof ClipboardItem === 'function' && (!ClipboardItem.supports || ClipboardItem.supports('image/png'))); }
   function guidance(r) {
-    if (mobile && canNative(r)) return '共有先でXを選ぶと画像付きで投稿できます。';
+    if (mobile && canNative(r)) return '共有先でXを選ぶと画像付きで投稿できます。\nXが見つからない場合は、共有先を左にスワイプして『その他』から選択してください。';
     if (canCopy()) return '画像をコピーしてXを開きます。投稿欄でCtrl+V（Macは⌘+V）を押してください。';
     if (canNative(r)) return '共有先でXを選択してください。';
     return '画像を保存してXを開きます。投稿欄で保存した画像を添付してください。';
