@@ -111,7 +111,7 @@ h1,h2,h3{margin:0}
 .mode-row-label.study-label{ color:var(--study-accent); }
 .mode-row-label.hard-label{ color:var(--hard-accent); }
 .mode-row-label.capital-label{ color:var(--capital-accent); }
-#plainTitleBack{flex:1;min-width:0;border-radius:999px;cursor:pointer;touch-action:manipulation;
+#plainTitleBack{flex:1.16;min-width:0;border-radius:999px;cursor:pointer;touch-action:manipulation;
   background:#1c3266;color:white;border:1px solid #1c3266;font:800 .74rem/1.2 system-ui;padding:3px 5px;white-space:nowrap}
 @media(max-width:480px){
   .mode-toggle .mode-row .mode-btn.study,#plainTitleBack{font-size:clamp(10px,2.85vw,13px);padding-inline:1px;letter-spacing:-.03em}
@@ -664,7 +664,7 @@ html:lang(ja) .race-row .quick-audio[aria-checked=true]{background:#116d71;color
       <button class="mode-btn study" type="button" data-mode="kana">50音順</button>
       <button class="mode-btn study" type="button" data-mode="weak" id="weakModeBtn">苦手県</button>
       <button class="mode-btn study" type="button" data-mode="autoTour" id="autoTourBtn"><span aria-hidden="true">🎬 </span>自動解説</button>
-      <button type="button" id="plainTitleBack" aria-label="タイトル画面に戻る">タイトル</button>
+      <button type="button" id="plainTitleBack" aria-label="タイトルへ">タイトルへ</button>
     </div>
     <div class="mode-row">
       <span class="mode-row-label hard-label">逆引き</span>
@@ -5229,7 +5229,7 @@ b.addEventListener('click',function(){
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 <script src="../common/trial-boost.js?v=9"></script>
-<script>window.PLAIN_TITLE={"islandReset":true,"highlight": "pref-20", "title": "日本全国47都道府県地図クイズ", "heading": "日本全国47都道府県", "subject": "地図クイズ", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "もう一度最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
+<script>window.PLAIN_TITLE={"returnLabel":"タイトルへ","islandReset":true,"highlight": "pref-20", "title": "日本全国47都道府県地図クイズ", "heading": "日本全国47都道府県", "subject": "地図クイズ", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "もう一度最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
 <template id="plainHelp">
 <div class="pt-manual">
 <h2>使い方</h2>
@@ -5308,7 +5308,7 @@ b.addEventListener('click',function(){
 </dl></details>
 <details><summary>タイトルに戻る・記録の扱い</summary>
 <dl>
-<div><dt><span aria-hidden="true">↩</span>タイトル</dt><dd>「学習」の右端から表紙に戻れます。「はじめる」で続きを開きます。再生中の自動解説は表紙を開いている間だけ止まります。</dd></div>
+<div><dt><span aria-hidden="true">↩</span>タイトルへ</dt><dd>「学習」の右端から表紙に戻れます。「はじめる」で続きを開きます。再生中の自動解説は表紙を開いている間だけ止まります。</dd></div>
 <div><dt><span aria-hidden="true">▶</span>最初から</dt><dd>表紙で選ぶと、ランダムの問題を最初から始めます。他のモードの進み具合は残ります。</dd></div>
 <div><dt><span aria-hidden="true">🔄</span>今のモードをやり直す</dt><dd>確認してから、選択中のモードだけを最初から始めます。</dd></div>
 <div><dt><span aria-hidden="true">🗑️</span>全モードの進み具合を消す</dt><dd>確認後、各モードの途中経過を消します。苦手な問題、図鑑、音や表示の設定、購入状態は残ります。</dd></div>
@@ -5498,6 +5498,6 @@ window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
 <script src="./study-sound.js?v=13"></script>
-<script src="../common/plain-title.js?v=33"></script>
+<script src="../common/plain-title.js?v=34"></script>
 </body>
 </html>
