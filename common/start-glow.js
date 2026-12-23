@@ -43,11 +43,11 @@
 })();
 
 
-/* Result-share enhancements for the four Japanese character editions. */
+/* Result-share enhancements for the four character editions in Japanese and English. */
 (function () {
   const source = document.currentScript;
-  if (!source || document.documentElement.lang === "en" || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
+  if (!source || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
   const script = document.createElement("script");
-  script.src = new URL("character-clear-share.js?v=3", source.src).href;
+  script.src = new URL("character-clear-share.js?v=4", source.src).href;
   document.head.appendChild(script);
 })();
