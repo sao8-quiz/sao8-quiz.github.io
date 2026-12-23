@@ -257,6 +257,30 @@
       .blank-screen .race-clock{display:inline}
       .blank-screen .answer-history [role=status]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     }
+    /* Keep the four order choices in a single row. */
+    html:lang(ja) .blank-screen .orders{
+      grid-template-columns:1fr 1fr 1.6fr 1.6fr;gap:4px;container-type:inline-size
+    }
+    html:lang(ja) .blank-screen .orders button{
+      min-width:0;padding-inline:1px;font-size:clamp(12px,3.95cqi,16px);
+      line-height:1.15;white-space:nowrap;font-weight:700
+    }
+    @container (max-width:409px){
+      html:lang(ja) .blank-screen .orders [aria-pressed=true]::before{content:none}
+    }
+    @container (max-width:269px){
+      html:lang(ja) .blank-screen .orders button{white-space:normal;word-break:keep-all}
+    }
+    @media(max-width:767px) and (orientation:portrait){
+      .blank-screen .race-row button.reset-best:disabled{display:none}
+      .blank-screen .blank-controls .subjects,.blank-screen .blank-controls .race-row,
+      .blank-screen .blank-controls .map-tools{margin-block:0}
+      @media(max-height:740px){
+        .blank-screen .answer-track{height:40px}
+        .blank-screen .answer-track span{padding-block:.28em}
+        .blank-screen .answer-history header{margin-block:1px}
+      }
+    }
     .study-dialog select{max-width:70%}
     .study-dialog small{display:block;font-size:.82em}
     .study-dialog [role=status]{color:#a33d21;min-height:1.6em}
@@ -530,7 +554,7 @@
       </section>
       <div>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
-        `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
+        `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label.replace('ランダム','<wbr>ランダム')}</button>`).join('')}</div></div>
       </div></div>
       <footer>${en?'':'<button type="button" class="blank-reset">リセット</button>'}<button class="back-title">${t('タイトルに戻る','Back to title')}</button></footer>`,true);
     dlg.querySelector('.back-title').onclick=()=>dlg.close();
