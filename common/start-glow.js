@@ -48,6 +48,6 @@
   const source = document.currentScript;
   if (!source || document.documentElement.lang === "en" || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
   const script = document.createElement("script");
-  script.src = new URL("character-clear-share.js?v=1", source.src).href;
+  script.src = new URL("character-clear-share.js?v=2", source.src).href;
   document.head.appendChild(script);
 })();

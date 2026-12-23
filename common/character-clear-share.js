@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const editions = {
-    'usa-muse': {name:'ミューちゃん', game:'全米50州地図クイズ', dark:'#102b68', light:'#285bb0', gold:'#ffda80', icon:'icon-512.png', unit:'州'},
-    'japan-sana': {name:'サナちゃん', game:'日本全国47都道府県地図クイズ', dark:'#702744', light:'#c35d7e', gold:'#ffdfb4', icon:'icon-512.png', unit:'都道府県'},
-    'europe-rock': {name:'ロックちゃん', game:'ヨーロッパ地図クイズ', dark:'#311347', light:'#7742a5', gold:'#ffd879', icon:'icon-512.png', unit:'か国'},
-    'asia-deep': {name:'ディープちゃん', game:'アジア地図クイズ', dark:'#10244e', light:'#286a80', gold:'#ffe095', icon:'deep-wink-512.png', unit:'の国・地域'}
+    'usa-muse': {name:'ミューちゃん', game:'全米50州地図クイズ', dark:'#102b68', light:'#285bb0', gold:'#ffda80', arts:['icon-512.png'], unit:'州'},
+    'japan-sana': {name:'サナちゃん', game:'日本全国47都道府県地図クイズ', dark:'#702744', light:'#c35d7e', gold:'#ffdfb4', arts:['icon-512.png'], unit:'都道府県'},
+    'europe-rock': {name:'ロックちゃん', game:'ヨーロッパ地図クイズ', dark:'#311347', light:'#7742a5', gold:'#ffd879', arts:['icon-512.png'], unit:'か国'},
+    'asia-deep': {name:'ディープちゃん', game:'アジア地図クイズ', dark:'#10244e', light:'#286a80', gold:'#ffe095', arts:['deep-wink-512.png'], unit:'の国・地域'}
   };
   const path = location.pathname.split('/')[1], ed = editions[path];
   const card = document.getElementById('completeCard');
@@ -55,6 +55,9 @@
     [data-clear-share] .cs-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
     [data-clear-share] button,[data-clear-share] a.cs-button{font:700 13px/1.35 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:8px 6px;border-radius:8px;border:1px solid #b88f44;cursor:pointer;text-align:center;text-decoration:none;color:#fff;background:${ed.dark};margin:0;max-width:none;width:100%}
     [data-clear-share] a.cs-x{background:#151515;border-color:#555}
+    [data-clear-share] a.cs-x[aria-busy=true]{opacity:.65}
+    [data-clear-share] .cs-fallback{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+    [data-clear-share] .cs-fallback a,[data-clear-share] .cs-fallback button{width:auto;flex:1;min-width:120px}
     [data-clear-share] button:disabled{opacity:.6;cursor:default}
     [data-clear-share] .cs-panel{display:grid;gap:8px}
     [data-clear-share] .cs-panel[hidden],[data-clear-share] [hidden]{display:none!important}
@@ -66,28 +69,89 @@
   const wrap = document.createElement('section');
   wrap.dataset.clearShare = '1';
   wrap.setAttribute('aria-label','クリア結果の共有');
-  wrap.innerHTML = '<div class="cs-row"><a class="cs-button cs-x" target="_blank" rel="noopener noreferrer">𝕏 結果をシェア</a><button type="button" class="cs-photo" aria-expanded="false">📷 クリア記念画像</button></div><div class="cs-panel" hidden><img alt="キャラクター入りクリア記念画像" hidden><div class="cs-row"><a class="cs-button cs-save" download hidden>画像を保存</a><button type="button" class="cs-native" hidden>画像を共有</button></div><p class="cs-status" role="status"></p></div>';
+  wrap.innerHTML = '<div class="cs-row"><a class="cs-button cs-x" target="_blank" rel="noopener noreferrer">𝕏 画像付きでシェア</a><button type="button" class="cs-photo" aria-expanded="false">📷 クリア記念画像</button></div><p class="cs-status" role="status" aria-live="polite"></p><div class="cs-fallback" hidden><a class="cs-button cs-direct" target="_blank" rel="noopener noreferrer">Xを開く</a><button class="cs-download" type="button">画像を保存してXを開く</button></div><div class="cs-panel" hidden><img alt="キャラクター入りクリア記念画像" hidden><div class="cs-row"><a class="cs-button cs-save" download hidden>画像を保存</a><button type="button" class="cs-native" hidden>画像を共有</button></div></div>';
   const x = wrap.querySelector('.cs-x'), photo = wrap.querySelector('.cs-photo'), panel = wrap.querySelector('.cs-panel'), preview = panel.querySelector('img'), save = wrap.querySelector('.cs-save'), native = wrap.querySelector('.cs-native'), status = wrap.querySelector('.cs-status');
+  const fallback=wrap.querySelector('.cs-fallback'), direct=wrap.querySelector('.cs-direct'), download=wrap.querySelector('.cs-download');
   const old = get('xShareBtn');
   // The old score-only X button is replaced only in the four Japanese character editions.
   if (old) { old.before(wrap); old.hidden = true; old.style.display='none'; }
   else { const support = card.querySelector('.support-link'); if (support) support.before(wrap); else card.append(wrap); }
-  let file = null, imageURL = '', signature = '', generation = 0;
+  let file = null, imageURL = '', signature = '', generation = 0, preparing = null, failed = false, artChoice = null, shareBusy = false;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || '')) || !!window.matchMedia?.('(pointer: coarse)').matches;
   function publicURL(r) { const url=new URL(canonical); url.searchParams.set('utm_source','x');url.searchParams.set('utm_medium','share');url.searchParams.set('utm_campaign','clear'); if(path!=='japan-sana'&&r.regionValue)url.searchParams.set('region',r.regionValue); return url.href; }
   function href(r) { return 'https://x.com/intent/tweet?text='+encodeURIComponent(r.message)+'&url='+encodeURIComponent(publicURL(r)); }
   function syncLink() {
-    const r = result(); if (r) x.href=href(r); else x.removeAttribute('href');
+    const r = result(); if (r) { x.href=href(r); direct.href=x.href; } else { x.removeAttribute('href'); direct.removeAttribute('href'); }
     return r;
   }
+  function payload(r) { return {files:[file],text:r.message+'\n'+publicURL(r)}; }
+  function canNative(r) { try { return !!(file && navigator.share && navigator.canShare?.(payload(r))); } catch (_) { return false; } }
+  function canCopy() { return !!(navigator.clipboard?.write && typeof ClipboardItem === 'function' && (!ClipboardItem.supports || ClipboardItem.supports('image/png'))); }
+  function guidance(r) {
+    if (mobile && canNative(r)) return '共有先でXを選ぶと画像付きで投稿できます。';
+    if (canCopy()) return '画像をコピーしてXを開きます。投稿欄でCtrl+V（Macは⌘+V）を押してください。';
+    if (canNative(r)) return '共有先でXを選択してください。';
+    return '画像を保存してXを開きます。投稿欄で保存した画像を添付してください。';
+  }
+  function openX(r) {
+    direct.href=href(r); fallback.hidden=false;direct.hidden=false;
+    try {
+      const tab=window.open('about:blank','_blank');
+      if(tab){tab.opener=null;tab.location.replace(direct.href);return true;}
+    } catch (_) {}
+    status.textContent+=' Xが開かなければ「Xを開く」を押してください。';
+    return false;
+  }
+  function saveAndOpen(r) {
+    if (file) { panel.hidden=false;photo.setAttribute('aria-expanded','true');save.click();status.textContent='保存した画像をXの投稿欄に添付してください。'; }
+    else status.textContent='画像の準備ができていません。今回は文章のみ共有します。';
+    fallback.hidden=false;direct.hidden=false;download.hidden=!file;
+    openX(r);
+  }
+  function shareNative(r) {
+    shareBusy=true;
+    try {
+      Promise.resolve(navigator.share(payload(r))).then(()=>{
+        shareBusy=false;status.textContent='共有先でXを選び、画像と投稿文を確認してください。';
+      },e=>{
+        shareBusy=false;
+        if(e?.name==='AbortError'){status.textContent=guidance(r);return;}
+        fallback.hidden=false;direct.hidden=true;download.hidden=false;
+        status.textContent='画像付き共有が利用できませんでした。画像を保存してXを開けます。';
+      });
+    } catch (_) { shareBusy=false;fallback.hidden=false;direct.hidden=true;download.hidden=false;status.textContent='画像を保存してXを開いてください。'; }
+  }
   x.addEventListener('click', e => {
-    const r = syncLink(); if (!r) {e.preventDefault();return;}
+    e.preventDefault();
+    const r = syncLink(); if (!r || shareBusy) return;
+    if (!file || signature!==JSON.stringify(r)) {
+      if (failed && signature===JSON.stringify(r)) { status.textContent='画像の準備に失敗しました。記念画像から再試行するか、文章のみ共有できます。';fallback.hidden=false;direct.hidden=false;download.hidden=true;return; }
+      prepare(r);return;
+    }
     try { window.gtag?.('event','share',{method:'x',content_type:'quiz_result',item_id:path}); } catch (_) {}
+    fallback.hidden=true;
+    if (mobile && canNative(r)) { shareNative(r);return; }
+    if (canCopy()) {
+      shareBusy=true;
+      let write;
+      try { write=navigator.clipboard.write([new ClipboardItem({'image/png':file})]); }
+      catch (_) { shareBusy=false;saveAndOpen(r);return; }
+      Promise.resolve(write).then(()=>{
+        shareBusy=false;status.textContent='画像をコピーしました。Xの投稿欄でCtrl+V（Macは⌘+V）を押してください。';
+        download.hidden=false;openX(r);
+      },()=>{
+        shareBusy=false;fallback.hidden=false;direct.hidden=true;download.hidden=false;
+        status.textContent='画像のコピーが許可されませんでした。画像を保存してXを開けます。';
+      });
+    } else if (canNative(r)) shareNative(r);
+    else saveAndOpen(r);
   });
+  download.addEventListener('click',()=>{const r=syncLink();if(r)saveAndOpen(r);});
   function reset() {
-    generation++; file=null; signature='';
+    generation++; file=null; signature='';preparing=null;failed=false;artChoice=null;shareBusy=false;
     if (imageURL) URL.revokeObjectURL(imageURL);
     imageURL=''; preview.removeAttribute('src');preview.hidden=true;save.hidden=true;save.removeAttribute('href');native.hidden=true;status.textContent='';
-    panel.hidden=true;photo.setAttribute('aria-expanded','false');
+    fallback.hidden=true;panel.hidden=true;photo.setAttribute('aria-expanded','false');x.removeAttribute('aria-busy');
   }
   function rounded(ctx,x,y,w,h,r) {
     ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
@@ -99,7 +163,7 @@
   function loadArt() {
     return new Promise((resolve,reject)=>{
       const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('image'));
-      img.src=new URL(ed.icon,canonical).href;
+      img.src=new URL(artChoice || ed.arts[0],canonical).href;
     });
   }
   async function make(r) {
@@ -118,37 +182,44 @@
     c.fillStyle='#fff';fit(c,'sao8-quiz.github.io/'+path+'/',72,621,25,1050,false);
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('blob')),'image/png'));
   }
-  photo.addEventListener('click', async () => {
-    if(!panel.hidden){panel.hidden=true;photo.setAttribute('aria-expanded','false');return;}
-    const r=syncLink(); if(!r)return;
-    panel.hidden=false;photo.setAttribute('aria-expanded','true');
+  function prepare(r, retry=false) {
+    if(!r)return;
     const sig=JSON.stringify(r);
-    if (sig===signature && file) return;
+    if(sig===signature && (file||preparing||(!retry&&failed)))return preparing;
     const token=++generation;
-    if(imageURL) URL.revokeObjectURL(imageURL);
-    file=null;imageURL='';preview.hidden=true;save.hidden=true;native.hidden=true;
-    status.textContent='記念画像を作成中…';
-    try {
-      const blob=await make(r);if(token!==generation)return;
-      imageURL=URL.createObjectURL(blob);file=new File([blob],path+'-clear.png',{type:'image/png'});signature=sig;
-      preview.src=imageURL;preview.hidden=false;save.href=imageURL;save.download=file.name;save.hidden=false;
-      try{native.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));}catch(_){native.hidden=true;}
-      status.textContent='画像を保存してXの投稿に添付できます。'+(!native.hidden?'「画像を共有」から共有先を選ぶこともできます。':'');
-    } catch (_) { if(token===generation)status.textContent='画像の作成に失敗しました。通信を確認して、閉じてからもう一度お試しください。'; }
+    signature=sig;failed=false;file=null;
+    if(imageURL)URL.revokeObjectURL(imageURL);
+    imageURL='';preview.hidden=true;save.hidden=true;native.hidden=true;fallback.hidden=true;
+    artChoice=ed.arts[Math.floor(Math.random()*ed.arts.length)];
+    x.setAttribute('aria-busy','true');status.textContent='クリア記念画像を準備中…';
+    preparing=(async()=>{
+      try {
+        const blob=await make(r);if(token!==generation)return;
+        imageURL=URL.createObjectURL(blob);file=new File([blob],path+'-clear.png',{type:'image/png'});
+        preview.src=imageURL;preview.hidden=false;save.href=imageURL;save.download=file.name;save.hidden=false;
+        native.hidden=!canNative(r);status.textContent=guidance(r);
+      } catch (_) {
+        if(token!==generation)return;
+        failed=true;status.textContent='画像を準備できませんでした。「クリア記念画像」で再試行できます。';
+      } finally { if(token===generation){preparing=null;x.removeAttribute('aria-busy');} }
+    })();
+    return preparing;
+  }
+  photo.addEventListener('click', () => {
+    if(!panel.hidden){panel.hidden=true;photo.setAttribute('aria-expanded','false');return;}
+    const r=syncLink();if(!r)return;
+    panel.hidden=false;photo.setAttribute('aria-expanded','true');prepare(r,true);
   });
-  native.addEventListener('click',()=>{
-    const r=result();if(!file||!r)return;
-    navigator.share({files:[file],text:r.message+'\n'+publicURL(r)}).catch(e=>{if(e.name!=='AbortError')status.textContent='共有できませんでした。「画像を保存」からXに添付してください。';});
-  });
+  native.addEventListener('click',()=>{const r=result();if(r&&canNative(r)&&!shareBusy)shareNative(r);});
   let wasShown=card.classList.contains('show');
   const observer=new MutationObserver(()=>{
     const shown=card.classList.contains('show');
     if(!shown&&wasShown)reset();
-    if(shown){const r=syncLink();if(signature&&r&&JSON.stringify(r)!==signature)reset();}
+    if(shown){const r=syncLink();if(signature&&r&&JSON.stringify(r)!==signature)reset();prepare(r);}
     wasShown=shown;
   });
   observer.observe(card,{attributes:true,attributeFilter:['class']});
   for(const id of ['completeScore','finalScore','completeTitle','finalAccuracy','completeDetail']) { const field=get(id); if(field) observer.observe(field,{childList:true,characterData:true,subtree:true}); }
   // The result fields can be filled immediately after the show class is set.
-  syncLink();
+  if(wasShown)prepare(syncLink());
 })();
