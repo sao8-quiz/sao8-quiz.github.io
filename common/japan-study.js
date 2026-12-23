@@ -259,6 +259,10 @@
       .blank-screen .race-clock{display:inline}
       .blank-screen .answer-history [role=status]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     }
+    .study-dialog.blank-screen .blank-controls :is(.subjects,.orders){margin-block:3px 0}
+    .study-dialog.blank-screen .blank-controls :is(.subjects,.orders) button{
+      min-height:28px;padding-block:1px;line-height:1.1;border-radius:7px
+    }
     .study-dialog select{max-width:70%}
     .study-dialog small{display:block;font-size:.82em}
     .study-dialog [role=status]{color:#a33d21;min-height:1.6em}
