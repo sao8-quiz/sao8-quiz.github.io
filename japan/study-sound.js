@@ -945,6 +945,7 @@
       if(select.options.length) select.selectedIndex=index%select.options.length;
       update();
       showStreak(select.options.length ? null : summary());
+      if (!en && round.streak === 47) window.showJapanStreakShare?.(capital ? '白地図・県庁所在地' : '白地図・都道府県');
     }
     svg.onclick=guess;
     svg.onkeydown=e=>{if (['Enter',' '].includes(e.key)){e.preventDefault();guess(e);}};
