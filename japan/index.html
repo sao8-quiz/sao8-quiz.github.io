@@ -615,7 +615,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .blank-screen .blank-controls .orders {margin-top:3px}
 }
 </style>
-<script src="./sound-presets.js?v=1"></script>
+<script src="./sound-presets.js?v=2"></script>
 <style>html:lang(ja) #plainTitle .study-tools{right:5.5%}
 @media(max-width:767px) and (orientation:portrait){
 html:lang(ja) dialog.blank-screen .blank-main .blank-pick select{
@@ -3571,30 +3571,10 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function playCorrectSound(streak) {
     if (soundOn) playMelody(window.quizCorrect, streak);
   }
-  var scalePreview = [];
-  function stopScalePreview() {
-    for (const osc of scalePreview) {
-      try { osc.stop(); } catch {}
-    }
-    scalePreview = [];
-  }
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('#soundToggle,.quick-switch,.quick-tone,.map-sheet .sound')) stopScalePreview();
-  }, true);
   window.__jpqPlayMelody = playMelody;
   function playMelody(preset, streak) {
     var ctx = getCtx();
     if (!ctx) return;
-    stopScalePreview();
-    // Only sound controls omit the streak. Quiz answers keep their single note.
-    if (streak === undefined && preset?.current?.() === 1) {
-      if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume().catch(()=>{});
-      const start = ctx.currentTime;
-      scalePreview = [523.25, 587.33, 659.25, 698.46].map((hz,i) =>
-        playTone(hz, start + i * 0.16, i === 3 ? 0.32 : 0.21, 'sine', 0.075)
-      ).filter(Boolean);
-      return;
-    }
     if (preset?.play(ctx, playTone, streak)) return;
     if (!preset && ctx.state === "suspended") ctx.resume();
     var now = ctx.currentTime;
@@ -5325,7 +5305,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">5</span>間違えた問題だけ復習</dt><dd>ミスがあったら、クリア画面で「間違えた問題だけ復習」を選びましょう。同じ問題は何度間違えても復習では1問です。「地図を見る」で戻った後は「結果」で開き直せます。</dd></div>
 </dl></details>
 <details><summary>白地図のメニュー・印刷</summary><dl>
-<div><dt><span aria-hidden="true">1</span>効果音を切り替える</dt><dd>「メニュー」の「効果音」を押すと、正解音4種類と消音を順に選べます。音を選ぶと試聴できます。本編と白地図の設定は別々に保存されます。</dd></div>
+<div><dt><span aria-hidden="true">1</span>効果音を切り替える</dt><dd>「メニュー」の「効果音」を押すと、正解音4種類と消音を順に選べます。♪1は最初の正解でドが鳴り、正解を重ねるとレ、ミ、ファと上がります。間違えると次の正解はドに戻ります。♪2〜4は選んだときに試聴できます。本編と白地図の設定は別々に保存されます。</dd></div>
 <div><dt><span aria-hidden="true">2</span>地図に名前を表示する</dt><dd>「正解した場所の表示」を押すたびに、非表示 → 都道府県 → 県庁所在地と切り替わります。「地図に戻る」を押して、県名と街の位置を見比べましょう。</dd></div>
 <div><dt><span aria-hidden="true">3</span>紙に書いて練習する</dt><dd>「白地図を印刷」で、今の出題範囲の番号付き地図と解答欄を印刷できます。番号に合わせて名前を書き、「解答を印刷」で答え合わせをしましょう。</dd></div>
 </dl></details>
@@ -5356,7 +5336,7 @@ b.addEventListener('click',function(){
 </dl></details>
 <details><summary>画面上部と地図のボタン</summary>
 <dl>
-<div><dt><span aria-hidden="true">🔊</span>効果音</dt><dd>スピーカーを押すと、①連続正解で音階アップ（1問につき1音） → ②やわらかい2音 → ③きらめく4音 → ④ド・ミ・ソ → 消音の順に切り替わります。選んだ正解音がその場で鳴り、次回も設定が残ります。不正解音は1種類です。スピーカーを押すと正解時の波紋の濃さも調整できます。「なし・薄め・標準・濃い」から選べます。波紋は県庁所在地から広がります。</dd></div>
+<div><dt><span aria-hidden="true">🔊</span>効果音</dt><dd>スピーカーを押すと、①連続正解で音階アップ（1問につき1音） → ②やわらかい2音 → ③きらめく4音 → ④ド・ミ・ソ → 消音の順に切り替わります。①は最初の正解がドで、間違えた後もドから始まります。②〜④は選ぶと試聴できます。設定は次回も残ります。不正解音は1種類です。スピーカーを押すと正解時の波紋の濃さも調整できます。「なし・薄め・標準・濃い」から選べます。波紋は県庁所在地から広がります。</dd></div>
 <div><dt><span aria-hidden="true">🌓</span>表示テーマ</dt><dd>自動・昼・夜の順に切り替えます。自動では端末の設定に合わせます。</dd></div>
 <div><dt><span aria-hidden="true">📊</span>習得マップ</dt><dd>都道府県ごとの得意・苦手を色で確認できます（購入版）。</dd></div>
 <div><dt><span aria-hidden="true">📖</span>豆知識図鑑</dt><dd>正解した都道府県の豆知識を読み返せます。体験版では見つけた豆知識のうち3件まで読めます。</dd></div>
@@ -5593,7 +5573,7 @@ window.showJapanStreakShare = function(mode) {
   box.showModal();
 };
 </script>
-<script src="./study-sound.js?v=16"></script>
+<script src="./study-sound.js?v=17"></script>
 <script src="../common/plain-title.js?v=36"></script>
 </body>
 </html>

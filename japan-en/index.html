@@ -548,7 +548,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan 47 Prefectures Map Quiz"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/japan-map-gestures.js?v=1"></script>
 <script src="../common/plain-install.js?v=1"></script>
-<script src="../common/quiz-correct.js?v=4"></script>
+<script src="../common/quiz-correct.js?v=5"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2835,7 +2835,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function playMelody(preset, streak) {
     var ctx = getCtx();
     if (!ctx) return;
-    if (preset?.play(ctx, playTone, streak)) return;
+    if (preset?.play(ctx, playTone, streak, true)) return;
     if (!preset && ctx.state === "suspended") ctx.resume();
     var now = ctx.currentTime;
     // ド(C5)→ミ(E5)→ソ(G5) の3音アルペジオ
@@ -4456,7 +4456,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <div><dt><span aria-hidden="true">5</span>Retry missed questions</dt><dd>After a round with mistakes, tap Retry missed questions. Each missed question appears once. After View map, tap Results to reopen the summary.</dd></div>
 </dl></details>
 <details><summary>Blank map · Menu and printing</summary><dl>
-<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to preview four melodies or mute effects. The blank map and main quiz save their settings separately.</dd></div>
+<div><dt><span aria-hidden="true">1</span>Sound</dt><dd>Open Menu and tap Sound to choose a melody or mute effects. Streak scale starts on C with your first correct answer and restarts after a miss. The blank map and main quiz save their settings separately.</dd></div>
 <div><dt><span aria-hidden="true">2</span>Solved labels</dt><dd>Tap Solved labels to cycle through Off, Prefectures and Capitals. Tap Return to map to check the names of places you solved.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Print and practice</dt><dd>Choose Print worksheet for a numbered map and answer spaces for your current selection. Write each name beside its number. Use Print answers to check your work.</dd></div>
 </dl></details>
@@ -4487,7 +4487,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 </dl></details>
 <details><summary>Screen and map buttons</summary>
 <dl>
-<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Tap the speaker to cycle through Streak scale (one note per correct answer), Soft duo, Sparkle, Classic and Mute. Each melody plays as you select it. Your choice is saved. The wrong-answer sound stays the same. Ripples start at the prefectural capital. Choose Off, Light, Medium or Strong.</dd></div>
+<div><dt><span aria-hidden="true">🔊</span>Sound</dt><dd>Tap the speaker to cycle through Streak scale (one note per correct answer), Soft duo, Sparkle, Classic and Mute. Streak scale starts on C with your first correct answer and returns to C after a miss. The other sounds play when selected. Your choice is saved. The wrong-answer sound stays the same. Ripples start at the prefectural capital. Choose Off, Light, Medium or Strong.</dd></div>
 <div><dt><span aria-hidden="true">🌓</span>Theme</dt><dd>Cycle through automatic, light and dark. Automatic follows your device settings.</dd></div>
 <div><dt><span aria-hidden="true">📊</span>Mastery map</dt><dd>See strengths and weaknesses by color in the full version.</dd></div>
 <div><dt><span aria-hidden="true">📖</span>Fact book</dt><dd>Revisit facts about prefectures you answered correctly. The trial previews up to three discovered facts.</dd></div>

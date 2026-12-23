@@ -26,10 +26,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../common/usa-180.png">
 <link rel="icon" type="image/png" href="../common/usa-192.png?v=2">
 <meta name="theme-color" content="#1c2766">
-<link rel="stylesheet" href="../common/usa-study.css?v=7">
+<link rel="stylesheet" href="../common/usa-study.css?v=8">
 <script src="../common/plain-install.js?v=1"></script>
 <script src="../common/japan-map-gestures.js?v=2"></script>
-<script src="../common/quiz-correct.js?v=4"></script>
+<script src="../common/quiz-correct.js?v=5"></script>
 <script src="../common/quiz-miss.js?v=1"></script>
 </head>
 <body>
@@ -1826,7 +1826,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
     var now = ctx.currentTime;
-    if (window.quizCorrect?.play(ctx,playTone,streak)) return;
+    if (window.quizCorrect?.play(ctx,playTone,streak,true)) return;
     playTone(523.25, now, 0.14, 'sine');
     playTone(659.25, now + 0.09, 0.14, 'sine');
     playTone(783.99, now + 0.18, 0.22, 'sine');
@@ -4277,6 +4277,6 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
 <script id="site-share-js">(function(){var b=document.getElementById("xShareBtn");if(!b)return;var sel=document.getElementById("reverseRegionSelect");var RM=["reverseEasy","reverseBlock","reverseMid","reverse"];b.addEventListener("click",function(){var s=document.getElementById("finalScore");var t=s?s.textContent:"";var m=t.match(/(\d+)\s*\/\s*(\d+)/);var c=document.querySelector("link[rel=canonical]");var url=c?c.href:location.href.split("?")[0];var r=null;var a=document.querySelector("[data-mode].active");if(sel&&sel.value&&sel.value!=="all"&&a&&RM.indexOf(a.dataset.mode)!==-1){var o=sel.options[sel.selectedIndex];r={v:sel.value,t:(o?o.textContent:sel.value).trim()};}var name="US States Map Quiz"+(r?" ("+r.t+")":"");if(r)url+="?region="+encodeURIComponent(r.v);var msg=m?"I got "+m[1]+"/"+m[2]+" on "+name+(m[1]===m[2]?" - perfect score! 🎉":"!"):"I played "+name+"!";msg+="\nFree in your browser, no sign-up\n#MapQuiz #Geography";b.href="https://x.com/intent/tweet?text="+encodeURIComponent(msg)+"&url="+encodeURIComponent(url)+"&via=sao830ih";try{gtag("event","share",{method:"x",content_type:"quiz_result",item_id:"usa-en"+(r?"_"+r.v:"")});}catch(e){}});})();</script>
 <script id="site-next-js">(function(){var n=document.getElementById("siteNext");if(!n)return;n.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;try{gtag("event","next_quiz",{from:"usa-en",to:a.getAttribute("href")});}catch(e){}});})();</script>
-<script src="../common/usa-study.js?v=6"></script>
+<script src="../common/usa-study.js?v=7"></script>
 </body>
 </html>

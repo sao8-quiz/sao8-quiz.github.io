@@ -105,14 +105,21 @@ window.quizCorrect = (function create(suffix = '') {
     try { localStorage.setItem(key + '_streak', String(choice)); } catch {}
     return mode !== 0;
   }
-  function play(ctx,tone,streak = 1) {
+  // Start a fresh audible run when sound is enabled mid-game or a saved game resumes.
+  let lastStreak=0, scaleIndex=0;
+  function play(ctx,tone,streak) {
     if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume().catch(()=>{});
     if (choice === 4) return false;
     const start = ctx.currentTime;
     if (choice === 1) {
       const scale = [523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
-      const index = (Math.max(1,streak)-1) % scale.length;
-      tone(scale[index],start,.36,'sine',.075);
+      if (streak === undefined) {
+        lastStreak=0;
+        return true;
+      }
+      scaleIndex=lastStreak>0 && streak===lastStreak+1 ? (scaleIndex+1)%scale.length : 0;
+      lastStreak=streak;
+      tone(scale[scaleIndex],start,.36,'sine',.075);
     } else if (choice === 2) {
       tone(659.25,start,.22,'sine',.065);
       tone(880,start+.105,.31,'sine',.06);

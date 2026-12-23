@@ -718,7 +718,7 @@
       toggle.innerHTML='<i aria-hidden="true">'+(on?'🔊':'🔇')+'</i>'+(on?'ON':'OFF');
       const current=blankMelody.label(true);
       tone.innerHTML='<i aria-hidden="true">♪</i> '+blankMelody.current();
-      tone.title='正解音 '+current+'（タップで次の音を試聴）';
+      tone.title='正解音 '+current+'（タップで正解音を変更）';
       tone.setAttribute('aria-label',tone.title);
     }
     if(!en){
@@ -730,7 +730,7 @@
       find('.quick-tone').onclick=()=>{
         blankMelody.selectTone(blankMelody.current()%blankMelody.tones.length+1);
         syncQuick();
-        // An explicit audition is independent of the answer sound switch.
+        // Preset 1 waits for an answer. Other presets play a preview.
         window.__jpqPlayMelody(blankMelody);
       };
     }

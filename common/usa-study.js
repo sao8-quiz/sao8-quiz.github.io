@@ -109,8 +109,8 @@
       <path fill="#65412b" d="M15 -1Q25 -44 7 -69L7 -57L0 -68L0 -56L-10 -65L-7 -53L-18 -59L-12 -49L-21 -52L-13 -43L-23 -43L-15 -37L-22 -36L-14 -30L-21 -29L-13 -23L-20 -22L-11 -16L-16 -14L-5 -3Z"/>
       <path fill="#96643d" d="M15 0Q24 -39 10 -60Q15 -40 3 -31L-6 -28L2 -25L-9 -20L0 -18L-9 -12L3 -6Z"/>
       <path fill="#c18c54" d="M15 -7Q23 -39 11 -57Q18 -34 10 -23Z"/>`;
-    home.querySelector('.us-atlas').insertAdjacentHTML('afterend',`
-      <svg aria-hidden="true" class="us-flight" viewBox="0 0 960 600" style="display:none">
+    home.querySelector('main').insertAdjacentHTML('beforeend',`
+      <svg aria-hidden="true" class="us-flight" style="display:none">
         <g stroke-linejoin="round">
           <path fill="#fff9e8" stroke="#503c32" stroke-width="1.4" d="M-20 0L-53 -16L-55 -7L-52 -6L-56 -5V5L-52 6L-55 7L-53 16Z"/>
           <g class="far-wing">${wing}</g>
@@ -120,6 +120,24 @@
           <path fill="#fffdf3" stroke="#493224" stroke-width="1.4" d="M13 -10Q33 -19 42 -5V5Q33 19 13 10L17 6L9 4L14 0L9 -4L17 -6Z"/>
           <path fill="#ffb527" stroke="#7d4213" stroke-width="1.5" d="M37 -5Q55 -4 51 6L47 3L37 5Z"/>
           <path fill="#231911" d="M29 -8L37 -6Q31 -2 29 -8M29 8L37 6Q31 2 29 8"/>
+        </g>
+        <g class="perched" stroke-linejoin="round">
+          <path fill="#fff8e4" stroke="#432924" d="M-11 -25L-26 2L-20 5L-18 3L-18 6L-12 7L-2 -19Z"/>
+          <g fill="none" stroke="#e7991f" stroke-width="3" stroke-linecap="round">
+            <path d="M-5 -12L-3 -2Q-6 -3 -6 0M3 -10L2 -2Q6 -4 6 0M1 -2L0 0"/>
+          </g>
+          <path fill="#44291f" d="M-11 -27Q-10 -42 5 -39Q18 -34 11 -16L6 -7L1 -9L-4 -7L-11 -12Z"/>
+          <path fill="#815235" d="M4 -34Q17 -32 9 -18L7 -22L4 -16L1 -20Z"/>
+          <path fill="#302122" d="M-18 -4Q-18 -43 -2 -36Q8 -32 -2 -15L-7 -10L-7 -14L-13 -6L-12 -10Z"/>
+          <path fill="#76482c" d="M-14 -16Q-13 -40 -2 -35Q5 -32 -3 -22L-4 -26L-9 -18L-8 -24Z"/>
+          <path fill="#b17b46" d="M-11 -24Q-9 -37 -2 -34L-7 -30L-5 -30Z"/>
+          <g class="eagle-head">
+            <path fill="#fffcf1" stroke="#4e3325" d="M-11 -31Q-7 -38 -7 -44Q-5 -55 10 -51Q17 -49 15 -39L12 -37L11 -30L7 -33L5 -28L1 -33L-4 -30L-4 -34Z"/>
+            <path fill="#ffbc29" stroke="#9c501c" d="M13 -44Q24 -43 21 -36L18 -39L11 -39Z"/>
+            <circle cx="9" cy="-44" r="2.25" fill="#2a1a15"/>
+            <path stroke="#422716" stroke-width="1.5" d="M5 -47L13 -45"/>
+          </g>
+          <g class="brake-wing">${wing}</g>
         </g>
       </svg>`);
     const sky=home.querySelector('.us-flight');
@@ -134,30 +152,80 @@
       if(!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches)
         timer=setTimeout(fly,range(7000,15000));
     }
+    // Use the same 480-unit width as the desert illustration, even in tall windows.
+    const main=home.querySelector('main');
+    const perched=sky.querySelector('.perched'),head=sky.querySelector('.eagle-head');
+    const brake=sky.querySelector('.brake-wing');
+    let height;
+    function resize(){
+      if(!main.clientWidth)return;
+      height=480*main.clientHeight/main.clientWidth;
+      sky.setAttribute('viewBox',`0 0 480 ${height}`);
+    }
+    new ResizeObserver(resize).observe(main);
+    const clamp=v=>Math.max(0,Math.min(1,v));
+    const smooth=v=>clamp(v)**2*(3-2*clamp(v));
+    const curve=(a,b,c,d,u)=>a*(1-u)**3+3*b*u*(1-u)**2+3*c*u*u*(1-u)+d*u**3;
     function fly(){
       if(home.hidden||panel.open||document.hidden||reduced.matches) return;
-      const direction=Math.random()<.5?1:-1;
-      const duration=range(8500,11500),altitude=range(240,350);
-      const arc=range(60,125),phase=range(0,2*Math.PI);
-      const start=performance.now();
+      resize();
+      const start=performance.now(),pace=range(.94,1.08);
+      const radius=range(130,159),center=range(229,256),rest=range(4,7);
+      const turn=2*Math.PI;
       sky.style.display='block';
+      function route(t){
+        const y=height*.345,ry=Math.min(89,height*.079),left=center-radius;
+        // Approach and leave the ellipse on its downward tangent.
+        if(t<4){
+          return [curve(540,410,left,left,t/4),curve(y-ry*.5,y-ry*1.36,y-ry,y,t/4)];
+        }
+        if(t<12){
+          const a=(t-4)*turn/8;
+          return [center-radius*Math.cos(a),y+ry*Math.sin(a)];
+        }
+        const u=clamp((t-12)/5);
+        return [curve(left,left,28,36,u),curve(y,y+ry*1.3,landing-height*.045,landing,u)];
+      }
+      // The left cactus stem ends at (36,56) with a four-unit round cap.
+      let landing;
       function glide(now){
-        const u=Math.max(0,(now-start)/duration);
-        if(u>=1){
+        const t=Math.max(0,(now-start)*.001*pace);
+        const launch=t-17-rest;
+        if(launch>=1.9){
           sky.style.display='none';
           timer=setTimeout(fly,range(40000,85000));
           return;
         }
-        const angle=u*2*Math.PI+phase;
-        const x=480+direction*1200*(u-.5),y=altitude+arc*Math.sin(angle);
-        const heading=Math.atan(arc*2*Math.PI*Math.cos(angle)/1200)*180/Math.PI;
-        const size=.82+.28*Math.sin(Math.PI*u);
-        bird.setAttribute('transform',`translate(${x} ${y}) scale(${direction*size} ${size}) rotate(${heading})`);
-        // A pair of slow wingbeats between long stretches of gliding.
-        const beat=Math.max(0,1-Math.abs(u-.39)/.15)*Math.sin(14*Math.PI*(u-.39));
-        const bank=.42*Math.sin(angle);
-        far.setAttribute('transform',`scale(1 ${Math.cos(.38+bank+.57*beat)})`);
-        near.setAttribute('transform',`scale(1 ${-Math.cos(.38-bank-.57*beat)})`);
+        landing=height*(.77+.23*52/165);
+        const [x,y]=route(t);
+        const settle=smooth((t-16.15)/.68);
+        bird.style.opacity=1-settle;
+        if(settle<1){
+          const [nx,ny]=route(t+.01);
+          const heading=Math.atan2(ny-y,nx-x)*180/Math.PI;
+          const bank=.55*smooth((t-3)/1.6)*smooth((13-t)/1.6);
+          const flap=(at,beats)=>Math.sin((t-at)*turn/.86)*smooth((t-at)/.3)*smooth((at+beats*.86-t)/.3);
+          const stroke=flap(.4,3)+flap(11.7,2)+flap(14.1,3);
+          const size=.43+.06*Math.sin((t-4)*turn/8)-.085*smooth((t-12)/2)+.1*settle;
+          bird.setAttribute('transform',`translate(${x} ${y-21*settle}) rotate(${heading-85*settle}) scale(${size})`);
+          // Foreshorten the inside wing and sweep the primaries back on the upstroke.
+          for(const [side,w] of [[1,far],[-1,near]]){
+            const angle=.32+side*bank+stroke*1.06;
+            w.setAttribute('transform',`scale(1 ${side*Math.cos(angle)}) skewX(${12*Math.max(0,stroke)})`);
+          }
+        }
+        perched.style.opacity=settle;
+        if(settle>0){
+          const lift=Math.max(0,launch);
+          const bounce=1-.13*Math.sin(Math.PI*clamp((t-17)/.42))-.1*Math.sin(Math.PI*clamp((launch+.28)/.28));
+          const turnHead=smooth((launch+1.3)/.18);
+          const look=7*Math.sin((t-17)*2.3)+10*Math.sin(Math.PI*turnHead);
+          head.setAttribute('transform',`translate(3 -37) scale(${turnHead<.5?1:-1} 1) rotate(${look}) translate(-3 37)`);
+          perched.setAttribute('transform',`translate(${x-53*lift*lift} ${y-56*lift-39*lift*lift}) rotate(${-50*smooth(lift/.55)}) scale(1 ${bounce})`);
+          const spread=1-smooth((t-16.99)/.52)+smooth((launch+.22)/.38);
+          const sweep=launch<-.3 ? -52+29*Math.cos((t-16.15)*turn/.78) : 38+72*Math.sin(launch*turn/.84);
+          brake.setAttribute('transform',`translate(-4 -29) rotate(${sweep}) scale(${spread*.69} ${spread*.76})`);
+        }
         frame=requestAnimationFrame(glide);
       }
       frame=requestAnimationFrame(glide);
@@ -175,14 +243,14 @@
     ['日本語と英語を切り替える','表紙の「English」で英語版へ、英語版の「日本語」で戻れます。購入状態は同じブラウザで共通です。進み具合と白地図のベストは言語ごとに残ります。'],
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
     ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
-    ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
+    ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。全米の「西から」はアラスカ州、ハワイ州、ワシントン州の順に始まり、「東から」はメイン州から逆にたどります。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
     ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。州名と州都、地域ごとにベストを記録します。'],
     ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
   ],[
     ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
     ['Read the map','Choose the highlighted state from three options. Correct states turn green. Tap a state to check its name.'],
     ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
-    ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
+    ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. For all 50 states, “West first” starts with Alaska, Hawaii and Washington. “East first” reverses the order, starting with Maine. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
     ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Each region and subject has its own best time.'],
     ['Review','Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.']
   ]);
@@ -386,7 +454,9 @@
       run=subject+'-'+area;
       let list=areas[area].slice();
       if(order<2){
-        const west=app.west.flat().filter(c=>list.includes(c));
+        // Put the Pacific insets before the contiguous states on the westward edge.
+        const mainland=app.west.flat().filter(c=>c!=='AK'&&c!=='HI');
+        const west=['AK','HI',...mainland].filter(c=>list.includes(c));
         list=order===0?west:west.reverse();
       }
       if(order===2) list.sort((a,b)=>app.data[a].name.localeCompare(app.data[b].name));
