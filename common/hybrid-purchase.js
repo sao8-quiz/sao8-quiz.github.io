@@ -31,7 +31,7 @@
     }
     location.reload();
   }
-  const booth = {japan: 'https://sao8.booth.pm/items/9101123', usa: 'https://sao8.booth.pm/items/9101160'}[game];
+  const booth = {japan: 'https://sao8.booth.pm/items/9101123', usa: 'https://sao8.booth.pm/items/9489192'}[game];
   function prepareLink(link) {
     if (booth) { link.href = booth; return; }
     link.removeAttribute('href');
