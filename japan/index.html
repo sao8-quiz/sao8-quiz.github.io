@@ -586,8 +586,41 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
   .blank-screen .blank-controls .orders {margin-top:3px}
 }
 </style>
-<script src="../common/quiz-correct.js?v=4"></script>
-</head>
+<script src="./sound-presets.js?v=1"></script>
+<style>html:lang(ja) #plainTitle .study-tools{right:5.5%}
+@media(max-width:767px) and (orientation:portrait){
+html:lang(ja) dialog.blank-screen .blank-main .blank-pick select{
+box-sizing:border-box;flex:0 0 calc(50vw - max(10px,env(safe-area-inset-left)));max-width:none;
+padding-inline:4px 19px;font-size:min(27px,6.7vw);text-align-last:center}
+html:lang(ja) dialog.blank-screen .blank-pick select:disabled{padding-inline:4px}
+html:lang(ja) dialog.blank-screen .blank-pick b{font-size:min(14px,3.9vw)}
+}
+html:lang(ja) .blank-controls .race-row{justify-content:flex-start;gap:5px}
+html:lang(ja) .race-row .race-info{margin-left:auto;font-size:13px}
+html:lang(ja) .race-row button.quick-audio{justify-content:center;gap:3px;min-height:36px;min-width:43px;font:bold 12px system-ui;padding:3px 5px;border-radius:10px;color:#125865;border-color:#4a8287}
+html:lang(ja) .race-row .quick-audio[aria-checked=true]{background:#116d71;color:white}
+.quick-audio i{font:800 17px system-ui;font-style:normal}
+.map-sheet button.tone-item{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px}
+.map-sheet button.tone-item[aria-pressed=true]{background:#116d71;color:white}
+.map-sheet .tone-item b{margin-left:auto}
+@container (max-width:460px){
+ html:lang(ja) .race-row button.race{font-size:12px;padding:3px 4px;gap:3px}
+ html:lang(ja) .race-row .race span{min-width:3.8em;padding:3px;gap:2px}
+ html:lang(ja) .race-row .race-info{font-size:12px}
+ html:lang(ja) .race-row small{font-size:10px}
+ html:lang(ja) .race-row button.reset-best{font-size:10px;padding:2px 3px}
+}
+@container (max-width:354px){
+ html:lang(ja) .race-row button.race{flex-direction:column;gap:2px;font-size:11px}
+ html:lang(ja) .race-row button.quick-audio{padding:3px;min-width:40px}
+}
+@container (max-width:285px){
+ html:lang(ja) .race-row button.race{white-space:normal;max-width:79px;line-height:1.15}
+ html:lang(ja) .race-row button.quick-audio{flex-direction:column;gap:0;font-size:11px;min-width:34px}
+ html:lang(ja) .race-row .race-info small{display:block;margin:0}
+ html:lang(ja) .race-row .reset-best{max-width:68px;white-space:normal}
+}
+</style></head>
 <body>
 <div class="wrap">
   <div class="header">
@@ -5441,7 +5474,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="../common/japan-study.js?v=37"></script>
+<script src="./study-sound.js?v=1"></script>
 <script src="../common/plain-title.js?v=31"></script>
 </body>
 </html>
