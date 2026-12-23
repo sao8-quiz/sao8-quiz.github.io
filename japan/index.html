@@ -180,6 +180,7 @@ h1,h2,h3{margin:0}
   cursor:pointer; text-decoration:underline; text-underline-offset:2px;
 }
 .map-stage{ position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+#jpmap{ touch-action:none; user-select:none; -webkit-user-select:none; }
 #mapZoomLayer{ transition:transform .35s ease; }
 .zoom-toggle{
   position:absolute; top:4px; right:4px; width:30px; height:30px;
@@ -4353,10 +4354,10 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   // ---------- map click (used by reverse modes) ----------
-  function svgPointFromEvent(svg, evt) {
+  function svgPointFromEvent(svg, evt, target) {
     var pt = svg.createSVGPoint();
     pt.x = evt.clientX; pt.y = evt.clientY;
-    var ctm = svg.getScreenCTM();
+    var ctm = (target || svg).getScreenCTM();
     if (!ctm) return null;
     return pt.matrixTransform(ctm.inverse());
   }
@@ -4374,7 +4375,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function onMapClick(e) {
     if (!isReverseMode(game.mode) || answeredThisRound) return;
     var path = e.target.closest("path[data-code]");
-    var clicked = path ? path.dataset.code : nearestCode(svgPointFromEvent(els.svg, e));
+    var clicked = path ? path.dataset.code : nearestCode(svgPointFromEvent(els.svg, e, els.zoomLayer));
     if (!clicked) return;
     handleAnswer(clicked, null);
   }
@@ -4489,7 +4490,82 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     capMarkerCode = null;
   }
 
+  var stopMapGesture;
+  function setupMainMapTouch() {
+    const svg = els.svg, layer = els.zoomLayer, points = new Map();
+    let start, moved = false, dirty = false, blockUntil = 0;
+    function measure() {
+      const [a,b=a] = points.values();
+      const mid = svgPointFromEvent(svg, {
+        clientX:(a.x+b.x)/2, clientY:(a.y+b.y)/2
+      });
+      return mid && {x:mid.x,y:mid.y,dist:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))};
+    }
+    function rebase() {
+      const mid = measure();
+      start = mid && {...mid, first:points.values().next().value, zoom:currentZoom};
+    }
+    function finish() {
+      points.clear();
+      if (moved) blockUntil = performance.now()+500;
+      moved = false;
+      if (!dirty) return;
+      dirty = false;
+      layer.style.removeProperty("transition");
+      redrawFlagPins();
+      if (capMarkerCode) showCapitalMarker(capMarkerCode,capMarkerOpts);
+    }
+    svg.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "touch" || els.zoomToggle.hidden) return;
+      if (!points.size) blockUntil = 0;
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      // Capture on the path itself so a tap retains its prefecture.
+      e.target.setPointerCapture?.(e.pointerId);
+      if (points.size > 1) moved = true;
+      rebase();
+    });
+    svg.addEventListener("pointermove", e => {
+      if (!points.has(e.pointerId) || !start) return;
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if (!moved && Math.hypot(e.clientX-start.first.x,e.clientY-start.first.y)<7) return;
+      moved = true;
+      const z = start.zoom;
+      if (points.size>2 || (points.size===1 && z.scale<=1)) return;
+      const p = measure();
+      if (!p) return;
+      const scale = Math.max(1,Math.min(4,z.scale*p.dist/start.dist));
+      const tx = Math.min(0,Math.max(MAP_W*(1-scale),p.x-(start.x-z.tx)*scale/z.scale));
+      const ty = Math.min(0,Math.max(MAP_H*(1-scale),p.y-(start.y-z.ty)*scale/z.scale));
+      if (!dirty) {
+        layer.style.transition = "none";
+        hideGeoLabels();
+        dirty = true;
+      }
+      currentZoom = {tx,ty,scale};
+      layer.setAttribute("transform","translate("+tx+","+ty+") scale("+scale+")");
+      if (isMapZoomed !== (scale>1)) {
+        isMapZoomed = scale>1;
+        syncZoomToggle();
+      }
+    });
+    function release(e) {
+      if (!points.delete(e.pointerId)) return;
+      if (e.type!=="pointerup") moved = true;
+      if (points.size) rebase();
+      else finish();
+    }
+    for (const name of ["pointerup","pointercancel","lostpointercapture"]) svg.addEventListener(name,release);
+    svg.addEventListener("click", e => {
+      if (moved || performance.now()<blockUntil) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },true);
+    window.addEventListener("blur",finish);
+    return finish;
+  }
   function setMapZoom(zoomed, list, opts) {
+    if (stopMapGesture) stopMapGesture();
     if (!zoomed) {
       isMapZoomed = false;
       currentZoom = { tx: 0, ty: 0, scale: 1 };
@@ -5020,6 +5096,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.prefLabel.setAttribute("class", "pref-label");
     els.prefLabel.setAttribute("text-anchor", "middle");
     els.zoomLayer.appendChild(els.prefLabel);
+    stopMapGesture = setupMainMapTouch();
     els.svg.addEventListener("click", onMapClick);
 
     document.querySelectorAll(".mode-btn").forEach(function (b) {
@@ -5328,7 +5405,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">🌓</span>表示テーマ</dt><dd>自動・昼・夜の順に切り替えます。自動では端末の設定に合わせます。</dd></div>
 <div><dt><span aria-hidden="true">📊</span>習得マップ</dt><dd>都道府県ごとの得意・苦手を色で確認できます（購入版）。</dd></div>
 <div><dt><span aria-hidden="true">📖</span>豆知識図鑑</dt><dd>正解した都道府県の豆知識を読み返せます。体験版では見つけた豆知識のうち3件まで読めます。</dd></div>
-<div><dt><span aria-hidden="true">🔍</span>地図の拡大・縮小</dt><dd>小さな県を押しづらいときに地図を拡大します。もう一度押すと元の大きさに戻ります。</dd></div>
+<div><dt><span aria-hidden="true">🔍</span>地図の拡大・縮小</dt><dd>地図上で2本指を広げると最大4倍まで拡大し、閉じると縮小します。拡大中は1本指で移動できます。虫眼鏡でも拡大でき、地図マークを押すと全体に戻ります。</dd></div>
 <div><dt><span aria-hidden="true">？</span>ヒント</dt><dd>「ヒント」が表示されたら、押すと県庁所在地がわかります。</dd></div>
 <div><dt><span aria-hidden="true">EN</span>言語切替</dt><dd>英語版を開きます。日英の学習記録は別々に保存されます。</dd></div>
 </dl></details>
