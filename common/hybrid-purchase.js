@@ -31,7 +31,7 @@
     }
     location.reload();
   }
-  const booth = {japan: '', usa: ''}[game];
+  const booth = {japan: 'https://sao8.booth.pm/items/9101123', usa: ''}[game];
   function prepareLink(link) {
     if (booth) { link.href = booth; return; }
     link.removeAttribute('href');
