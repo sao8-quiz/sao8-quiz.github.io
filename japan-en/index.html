@@ -182,7 +182,8 @@ h1,h2,h3{margin:0}
   font-size:0.68rem; color:var(--accent); background:none; border:none; padding:0;
   cursor:pointer; text-decoration:underline; text-underline-offset:2px;
 }
-.map-stage{ position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+.map-stage{ touch-action:none; position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+#jpmap{ touch-action:none; user-select:none; -webkit-user-select:none; }
 #mapZoomLayer{ transition:transform .35s ease; }
 .zoom-toggle{
   position:absolute; top:4px; right:4px; width:30px; height:30px;
@@ -538,6 +539,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 </style>
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Japan 47 Prefectures Map Quiz"><meta name="mobile-web-app-capable" content="yes">
+<script src="../common/japan-map-gestures.js?v=1"></script>
 <script src="../common/plain-install.js?v=1"></script>
 <script src="../common/quiz-correct.js?v=4"></script>
 </head>
@@ -3594,10 +3596,10 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   }
 
   // ---------- map click (used by reverse modes) ----------
-  function svgPointFromEvent(svg, evt) {
+  function svgPointFromEvent(svg, evt, target) {
     var pt = svg.createSVGPoint();
     pt.x = evt.clientX; pt.y = evt.clientY;
-    var ctm = svg.getScreenCTM();
+    var ctm = (target || svg).getScreenCTM();
     if (!ctm) return null;
     return pt.matrixTransform(ctm.inverse());
   }
@@ -3615,7 +3617,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   function onMapClick(e) {
     if (!isReverseMode(game.mode) || answeredThisRound) return;
     var path = e.target.closest("path[data-code]");
-    var clicked = path ? path.dataset.code : nearestCode(svgPointFromEvent(els.svg, e));
+    var clicked = path ? path.dataset.code : nearestCode(svgPointFromEvent(els.svg, e, els.zoomLayer));
     if (!clicked) return;
     handleAnswer(clicked, null);
   }
@@ -3730,7 +3732,9 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     capMarkerCode = null;
   }
 
+  var stopMapGesture;
   function setMapZoom(zoomed, list, opts) {
+    if (stopMapGesture) stopMapGesture();
     if (!zoomed) {
       isMapZoomed = false;
       currentZoom = { tx: 0, ty: 0, scale: 1 };
@@ -4207,6 +4211,23 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.prefLabel.setAttribute("class", "pref-label");
     els.prefLabel.setAttribute("text-anchor", "middle");
     els.zoomLayer.appendChild(els.prefLabel);
+    stopMapGesture = window.bindJapanMapGestures?.({
+      svg:els.svg, layer:els.zoomLayer, toggle:els.zoomToggle,
+      read:() => currentZoom,
+      update(z) {
+        hideGeoLabels();
+        currentZoom = z;
+        els.zoomLayer.setAttribute("transform", "translate("+z.tx+","+z.ty+") scale("+z.scale+")");
+        if (isMapZoomed !== (z.scale>1)) {
+          isMapZoomed = z.scale>1;
+          syncZoomToggle();
+        }
+      },
+      refresh() {
+        redrawFlagPins();
+        if (capMarkerCode) showCapitalMarker(capMarkerCode,capMarkerOpts);
+      }
+    });
     els.svg.addEventListener("click", onMapClick);
 
     document.querySelectorAll(".mode-btn").forEach(function (b) {
