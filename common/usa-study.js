@@ -48,8 +48,8 @@
           <text x="50" y="101">S</text><text x="20" y="70">W</text>
         </g>
         <g class="us-needle" stroke="#442b14" stroke-width="2.5" stroke-linejoin="round">
-          <path d="M75 40L56 71 44 59Z" fill="#d64939"/>
-          <path d="M25 90L44 59 56 71Z" fill="#acb4bf"/>
+          <path d="M50 44L58 65 42 65Z" fill="#d64939"/>
+          <path d="M50 86L42 65 58 65Z" fill="#acb4bf"/>
           <circle cx="50" cy="65" r="5" fill="#ffda85"/>
         </g>
       </svg>
@@ -128,6 +128,12 @@
     ['Big city or capital?','Remember Albany for New York, Sacramento for California and Austin for Texas.','NY CA TX'],
     ['Use the Great Lakes','Michigan has two peninsulas. Look across Lake Michigan to the west to find Wisconsin.','MI WI']
   ]);
+  // Label endpoints in the map viewBox. Leave the highlighted states visible.
+  const tipLabels={
+    WA:[243,51],OR:[217,142],CA:[189,241],
+    UT:[165,182],CO:[460,239],AZ:[232,483],NM:[441,407],
+    NY:[727,65],TX:[586,513],WI:[494,125],MI:[721,257]
+  };
   function info(k){
     let html='';
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
@@ -149,10 +155,26 @@
     for(const box of panel.querySelectorAll('.tip-map')){
       box.innerHTML=map();
       for(const c of box.dataset.list.split(' ')){
-        box.querySelector('[data-us='+c+']').classList.add('spot');
+        const path=box.querySelector('[data-us='+c+']');
+        const {cx,cy}=app.data[c];
+        const [x,y]=tipLabels[c];
+        const side=c==="AZ"||x<cx?-1:1;
+        const svg=box.querySelector('svg');
+        svg.insertAdjacentHTML('beforeend',`<g class="tip-label">
+          <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>
+          <circle cx="${cx}" cy="${cy}" r="8"/>
+          <text x="${x+side*10}" y="${y}" text-anchor="${side>0?'start':'end'}" dy=".35em">${state(c)}</text>
+        </g>`);
+        const label=svg.lastElementChild;
         const b=document.createElement('button');
         b.textContent=state(c);
-        b.onclick=()=>box.querySelector('[data-us='+c+']').classList.toggle('spot');
+        function show(active){
+          path.classList.toggle('spot',active);
+          label.style.display=active?'':'none';
+          b.setAttribute('aria-pressed',String(active));
+        }
+        show(true);
+        b.onclick=()=>show(!path.classList.contains('spot'));
         box.append(b);
       }
     }

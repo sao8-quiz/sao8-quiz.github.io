@@ -18,10 +18,10 @@
 .us-atlas{position:absolute;top:21.8%;height:25.4%;width:92%;left:4%;filter:drop-shadow(0 3px #16426438)}
 .us-atlas svg,.us-board svg{display:block;width:100%;height:100%}
 .us-atlas path,.tip-map path{fill:#21988f;stroke:#fffef5;stroke-width:2}
-.us-atlas path[data-us=KS]{fill:#e65338}
-@media(prefers-reduced-motion:no-preference){.us-atlas path[data-us=KS]{animation:usPulse 3.4s infinite}}
+.us-atlas path[data-us=KY]{fill:#e65338}
+@media(prefers-reduced-motion:no-preference){.us-atlas path[data-us=KY]{animation:usPulse 3.4s infinite}}
 @keyframes usPulse{0%,100%{fill:#21988f}50%{fill:#e65338}}
-#usaHome .us-challenge{position:absolute;top:47.5%;right:4%;padding:.3em .8em;font-size:min(3.6cqw,2dvh);line-height:1.25;border:none;background:#116b71;color:white;box-shadow:0 3px #0e4856;font-weight:800}
+#usaHome .us-challenge{position:absolute;top:47.5%;right:4%;padding:.3em .8em;font-size:min(3.6cqw,2dvh);line-height:1.25;border:1px solid #73a5ac;background:#12686e;color:white;box-shadow:0 3px #0e4856;font-weight:800}
 #usaHome small{display:block;font-size:.65em;opacity:.94;font-weight:600}
 #usaHome .us-challenge small{font-size:.77em}
 #usaHome nav{position:absolute;top:54.5%;height:42%;width:66%;left:17%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.9fr 1.24fr repeat(3,1fr);gap:1.8cqw 2cqw}
@@ -29,6 +29,30 @@
 #usaHome nav button:nth-child(-n+2){grid-column:1/-1;font-size:4.3cqw;line-height:1.25}
 #usaHome nav button small{font-size:2.85cqw}
 #usaHome nav button:first-child{font-size:5.8cqw;color:white;background:#184b73}
+/* The blank map lights up with every third Start pulse. */
+@media (prefers-reduced-motion:no-preference){
+  #usaHome nav button[data-go=start]{position:relative;isolation:isolate;animation:usStartPulse 3s ease-in-out infinite}
+  #usaHome .us-challenge{isolation:isolate;animation:usBlankGlow 9s ease-in-out infinite}
+  #usaHome :is(button[data-go=start],.us-challenge)::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+    border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);
+    opacity:0;animation:usStartTint 3s ease-in-out infinite;
+  }
+  #usaHome button.us-challenge::before{animation:usBlankTint 9s ease-in-out infinite}
+}
+@keyframes usStartTint{0%,14%,86%,100%{opacity:0}44%,56%{opacity:1}}
+@keyframes usStartPulse{
+  0%,14%,86%,100%{border-color:#143c60;box-shadow:0 3px 0 #082e54,0 0 0 0 rgba(235,60,40,0)}
+  44%,56%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+}
+@keyframes usBlankTint {
+  0%,71.333333%,95.333333%,100%{opacity:0}
+  81.333333%,85.333333%{opacity:1}
+}
+@keyframes usBlankGlow {
+  0%,71.333333%,95.333333%,100%{border-color:#73a5ac;box-shadow:0 0 0 #84271a,0 0 0 0 rgba(235,60,40,0)}
+  81.333333%,85.333333%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+}
 #usaHome nav button[data-go=buy]{background:#ffd267;color:#49330f}
 #usaHome nav i{color:#127972;font-style:normal}
 .us-land{position:absolute;bottom:0;width:100%;height:23%;left:0;z-index:-1}
@@ -109,8 +133,11 @@
 .us-sky i:nth-child(5){left:43%;top:49%;animation-delay:-1.6s}
 @media(prefers-reduced-motion:no-preference){
  .us-sky i{animation:usTwinkle 3s ease-in-out infinite}
- .us-needle{animation:usNorth 7s ease-in-out infinite}
 }
 @keyframes usTwinkle{0%,100%{opacity:.3;transform:scale(.65)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes usNorth{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(19deg)}81%{transform:rotate(-12deg)}87%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}}
 @media(max-height:539px){#usaHome .us-challenge{font-size:11px}}
+.tip-map svg{display:block;width:100%;height:auto;overflow:visible}
+.tip-label{pointer-events:none;fill:#103b60}
+.tip-label line{stroke:#103b60;stroke-width:4;stroke-linecap:round}
+.tip-label circle{stroke:white;stroke-width:3}
+.tip-label text{font:bold 38px system-ui,sans-serif;paint-order:stroke;stroke:#fffef8;stroke-width:9;stroke-linejoin:round}
