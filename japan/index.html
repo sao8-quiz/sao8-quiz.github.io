@@ -617,7 +617,13 @@ html:lang(ja) .race-row .quick-audio[aria-checked=true]{background:#116d71;color
  html:lang(ja) .race-row .race-info small{display:block;margin:0}
  html:lang(ja) .race-row .reset-best{max-width:68px;white-space:normal}
 }
-</style></head>
+</style><style>
+    @media(min-height:601px){
+      html:lang(ja) .blank-controls .area-grid{margin-top:3px;row-gap:3px}
+      html:lang(ja) .blank-screen .area-grid button{min-height:28px;padding-block:1px;line-height:1.1;border-radius:7px}
+    }
+</style>
+</head>
 <body>
 <div class="wrap">
   <div class="header">
