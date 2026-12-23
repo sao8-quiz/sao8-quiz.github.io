@@ -75,6 +75,9 @@
     .study-dialog .orders{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
     .study-dialog .orders button{min-height:42px;font-size:.94em}
     .study-dialog .orders [aria-pressed=true]{background:#12686e;color:white}
+    html:lang(en) .blank-screen .orders{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+    html:lang(en) .blank-screen .orders button{font-size:12px;padding-inline:1px;line-height:1.1}
+    html:lang(en) .blank-screen .orders [aria-pressed=true]::before{content:none}
     .study-dialog .orders [aria-pressed=true]::before{content:"✓ "}
     .study-dialog.blank-screen[open]{
       position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;
@@ -106,7 +109,6 @@
     .blank-main .atlas-lens::before{content:attr(data-sign);font:800 17px/18px system-ui;border:2px solid currentColor;
       border-radius:50%;width:19px;height:19px;text-align:center;transform:translate(-2px,-2px)}
     .blank-main .atlas-lens::after{content:"";position:absolute;width:11px;height:4px;border-radius:4px;background:currentColor;transform:translate(9px,9px) rotate(45deg)}
-    .blank-main .atlas-top-right{place-self:start end}
     .blank-main .atlas-bottom-left{place-self:end start}
     @media(max-width:767px) and (orientation:portrait){
       html:lang(ja) .blank-screen .blank-main .atlas-lens{grid-column:1/-1}
@@ -116,6 +118,7 @@
     }
     .blank-main .blank-pick{display:flex;gap:8px;align-items:center;margin:8px 0 0}
     .blank-controls .subjects,.blank-controls .race-row{display:flex;gap:6px;align-items:center;margin-bottom:5px}
+    .blank-controls .subjects{margin:5px 0 0}
     .blank-controls .subjects button{flex:1;padding:6px 2px;min-height:36px}
     .blank-controls .subjects [aria-pressed=true]{background:#143c64;color:white;border-color:#143c64}
     .blank-controls .race-row{justify-content:space-between;font-size:.88em;font-variant-numeric:tabular-nums}
@@ -487,13 +490,8 @@
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
       <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
-      <button type="button" class="atlas-lens atlas-top-right" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <button type="button" class="atlas-lens atlas-bottom-left" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <div class="blank-controls">
-      <div class="subjects">
-        <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
-        <button data-subject="capitals" aria-pressed="${capital}">${t('県庁所在地','Capitals')}</button>
-      </div>
       <div class="race-row">
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small>
@@ -501,16 +499,20 @@
         </div>
       </div>
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select> <button class="zoom">＋</button> <b></b></p>
+      <section class="answer-history">
+        <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
+        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
+      </section>
       <div class="map-tools">
         <button class="scope" aria-label="${t('出題地域','Area')} ${areas[round.area]}">${areas[round.area]} ▾</button>
         <button class="hint">${t('ヒント','Hint')}</button>
         <span class="misses"></span>
         <button class="options">${t('メニュー','Menu')}</button>
       </div>
-      <section class="answer-history">
-        <header><strong id="answer-heading">${capital?t('正解した県庁所在地','Capitals filled in'):t('正解した都道府県','Places filled in')}</strong><span role="status"></span></header>
-        <div class="answer-window"><div class="answer-mask"><div class="answer-track" role="log" aria-labelledby="answer-heading"></div></div></div>
-      </section>
+      <div class="subjects">
+        <button data-subject="places" aria-pressed="${!capital}">${t('都道府県','Prefectures')}</button>
+        <button data-subject="capitals" aria-pressed="${capital}">${t('県庁所在地','Capitals')}</button>
+      </div>
       <div>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
         `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label}</button>`).join('')}</div></div>
