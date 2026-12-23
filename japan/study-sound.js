@@ -496,7 +496,7 @@
       </div>
       <div class="race-row">
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}">${t('タイムトライアル','Time trial')}<span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
-        ${en?'':'<button class="quick-audio quick-switch" type="button" role="switch" aria-label="効果音"></button><button class="quick-audio quick-tone" type="button" aria-haspopup="dialog"></button>'}
+        ${en?'':'<button class="quick-audio quick-switch" type="button" role="switch" aria-label="効果音"></button><button class="quick-audio quick-tone" type="button" aria-live="polite"></button>'}
         <div class="race-info"><div class="race-clock" role="timer"></div><small><span></span> <span class="best"></span></small>
           <button type="button" class="reset-best">${t('ベストをリセット','Reset best')}</button>
         </div>
@@ -593,8 +593,8 @@
       toggle.setAttribute('aria-checked',String(on));
       toggle.innerHTML='<i aria-hidden="true">'+(on?'🔊':'🔇')+'</i>'+(on?'ON':'OFF');
       const current=blankMelody.label(true);
-      tone.innerHTML='<i>♪</i> '+current[0]+' ▾';
-      tone.title='正解音を選択　'+current;
+      tone.innerHTML='<i aria-hidden="true">♪</i> '+blankMelody.current();
+      tone.title='正解音 '+current+'（タップで次の音へ）';
       tone.setAttribute('aria-label',tone.title);
     }
     if(!en){
@@ -604,20 +604,9 @@
         save();syncQuick();playBlankCorrect();
       };
       find('.quick-tone').onclick=()=>{
-        const panel=sheet('正解音を選択','<small>タップで選択します。効果音がONのときは試聴できます。</small>');
-        for(const [i,name] of blankMelody.tones.entries()){
-          const button=document.createElement('button');
-          button.type='button';button.className='wide tone-item';
-          const selected=blankMelody.current()===i+1;
-          button.setAttribute('aria-pressed',String(selected));
-          button.textContent='♪ '+(i+1)+'　'+name;
-          if(selected)button.insertAdjacentHTML('beforeend','<b>✓</b>');
-          button.onclick=()=>{
-            blankMelody.selectTone(i+1);
-            syncQuick();panel.close();playBlankCorrect();
-          };
-          panel.append(button);
-        }
+        blankMelody.selectTone(blankMelody.current()%blankMelody.tones.length+1);
+        syncQuick();
+        playBlankCorrect();
       };
     }
     find('.options').onclick=()=>{
