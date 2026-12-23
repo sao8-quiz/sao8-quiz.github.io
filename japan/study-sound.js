@@ -423,6 +423,22 @@
     for (const lens of lenses) lens.onclick=toggleZoom;
     zoom(1);
 
+    // Anchor the upper lens in the water between Hokkaido and Aomori.
+    // Measure the unzoomed map so the control stays put during pinching.
+    const upper=atlas.parentElement.querySelector('.atlas-top-right');
+    function placeUpperLens(){
+      const width=atlas.clientWidth, side=Math.min(width,atlas.clientHeight,600);
+      const inset=(width-side)/2;
+      const margin=inset>=48 ? 6 : inset+side*.26-upper.offsetWidth/2;
+      upper.style.marginRight=Math.max(6,margin)+'px';
+    }
+    placeUpperLens();
+    const observer=new ResizeObserver(()=>{
+      if (!atlas.isConnected) {observer.disconnect();return}
+      placeUpperLens();
+    });
+    observer.observe(atlas);
+
     // Own both gestures within the atlas, including a second finger joining a drag.
     function gesture(event) {
       const [a,b]=event.touches;
