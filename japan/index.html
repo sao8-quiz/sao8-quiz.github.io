@@ -3497,7 +3497,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
   try { var ss = localStorage.getItem("jpq_sound_v1"); if (ss !== null) soundOn = ss === "1"; } catch (e) {}
   var audioCtx = null;
   function getCtx() {
-    if (!audioCtx) {
+    if (!audioCtx || audioCtx.state === "closed") {
       try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } catch (e) { audioCtx = null; }
     }
     return audioCtx;
@@ -5492,7 +5492,7 @@ window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
 window.PLAIN_TITLE.about = "この教材について";
 window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 </script>
-<script src="./study-sound.js?v=2"></script>
+<script src="./study-sound.js?v=3"></script>
 <script src="../common/plain-title.js?v=31"></script>
 </body>
 </html>

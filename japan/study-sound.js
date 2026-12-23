@@ -297,8 +297,8 @@
   const missNotes=[330,247];
   function playChime(notes) {
     try {
-      audio ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state==='suspended') audio.resume();
+      if (!audio || audio.state==='closed') audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state==='suspended'||audio.state==='interrupted') audio.resume().catch(()=>{});
       notes.forEach((hz,i)=>{
         const osc=audio.createOscillator(), gain=audio.createGain(), at=audio.currentTime+i*.095;
         osc.frequency.value=hz;
@@ -610,7 +610,7 @@
       toggle.innerHTML='<i aria-hidden="true">'+(on?'🔊':'🔇')+'</i>'+(on?'ON':'OFF');
       const current=blankMelody.label(true);
       tone.innerHTML='<i aria-hidden="true">♪</i> '+blankMelody.current();
-      tone.title='正解音 '+current+'（タップで次の音へ）';
+      tone.title='正解音 '+current+'（タップで次の音を試聴）';
       tone.setAttribute('aria-label',tone.title);
     }
     if(!en){
@@ -622,7 +622,8 @@
       find('.quick-tone').onclick=()=>{
         blankMelody.selectTone(blankMelody.current()%blankMelody.tones.length+1);
         syncQuick();
-        playBlankCorrect();
+        // An explicit audition is independent of the answer sound switch.
+        window.__jpqPlayMelody(blankMelody);
       };
     }
     find('.options').onclick=()=>{
