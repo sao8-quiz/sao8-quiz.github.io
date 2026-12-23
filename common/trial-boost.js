@@ -168,7 +168,9 @@
     });
     var banner = document.createElement("div"); banner.className = "tb-ency-banner";
     banner.innerHTML = EN ? '<p>🔒 The free trial shows only 3 of the facts you have found.<br>The full version (¥300, one-time purchase) lets you read them all.</p><a class="tb-btn" target="_blank" rel="noopener">Get the full version</a>' : '<p>🔒 体験版で読めるのは、見つけた豆知識のうち3件までです。<br>購入版（300円・買い切り）なら、見つけた豆知識をすべて読めます。</p><a class="tb-btn" target="_blank" rel="noopener">購入版を見る</a>';
-    var a = banner.querySelector("a"); a.href = C.booth;
+    var a = banner.querySelector("a");
+    if (window.hybridPurchase) window.hybridPurchase.prepareLink(a);
+    else a.href = C.booth;
     a.addEventListener("click", function(){ TB.track("trial_buy_click", "ency_preview"); });
     list.insertBefore(banner, list.firstChild);
     var firstOpen = list.querySelector("details"); if (firstOpen) firstOpen.open = true;

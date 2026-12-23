@@ -753,8 +753,8 @@
       <button class="pt-x" type="button" aria-label="${C.close}">×</button>
       <div class="pt-guide">
         <h2 id="pt-guide-heading">${C.buy} ${t("300円", "¥300")}</h2>
-        <p class="pt-cost">${t("買い切り・追加料金なし", "One-time purchase · No extra fees")}</p>
-        <ol>
+        <p class="pt-cost">${t("日英ハイブリッド版の専用コードで、日本語と英語の両方を遊べます。", "One hybrid edition code unlocks both Japanese and English.")}</p>
+        <ol ${C.buyUrl ? "" : "hidden"}>
           <li>${t("下の「BOOTHで購入する」から購入します。", "Select “Buy on BOOTH” to make your purchase.")}</li>
           <li>${t("購入後にPDFを開き、6桁の解除コードを確認します。", "Open the PDF and find your 6-digit code.")}</li>
           <li>${t("この画面に戻り、「アンロック」でコードを入力します。", "Return here, select “Unlock” and enter the code.")}</li>
@@ -766,7 +766,7 @@
       </div>
       <form hidden>
         <h2 id="pt-code-heading">${t("購入版をアンロック","Unlock the full version")}</h2>
-        <label>${t("購入したPDFの6桁の解除コードを入力してください。","Enter the 6-digit code from your PDF.")}
+        <label>${t("日英ハイブリッド版のPDFにある6桁の専用コードを入力してください。","Enter the 6-digit code from your hybrid edition PDF.")}
           <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" required aria-describedby="pt-code-msg">
         </label>
         <div role="status" id="pt-code-msg"></div>
@@ -786,6 +786,7 @@
     }
     buy.onclick = () => { view(false); dialog.showModal(); };
     dialog.querySelector(".pt-x").onclick = () => dialog.close();
+    window.hybridPurchase.prepareLink(guide.querySelector("a"));
     guide.querySelector("a").onclick = () => {
       try { if (window.gtag) gtag("event", "trial_title_buy"); } catch (e) {}
     };

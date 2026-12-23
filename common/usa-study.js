@@ -306,11 +306,12 @@
         <li>${t('「インストール」をクリックします。「デスクトップ ショートカットを作成」が表示されたら、チェックを入れて「許可」を押します。','Click “Install”. If offered, check “Create Desktop shortcut” and click “Allow”.')}</li>
       </ol>
       <p>${t('スマホのアイコンを消すときは、アイコンを長押しして削除します。再インストールに備えて、購入コードは大切に保管してください。','To remove the icon on your phone, press and hold it and choose Remove or Delete. Keep your purchase code safe in case you reinstall the quiz.')}</p>`;
-    if(k==='buy') html=`<p>${t('BOOTHで購入後、届いたコードを入力してください。全米50州の購入コード1つで日本語版と英語版の両方を遊べます。学習記録は言語ごとに保存されます。','Purchase on BOOTH and enter your code below. One US map quiz code unlocks both English and Japanese. Progress is saved separately for each language.')}</p>
+    if(k==='buy') html=`<p>${t('全米50州の日英ハイブリッド版専用コード（6桁）1つで日本語版と英語版の両方を遊べます。学習記録は言語ごとに保存されます。','One 6-digit US hybrid edition code unlocks both English and Japanese. Progress is saved separately for each language.')}</p>
     <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
     panel.className=k==='install'?'us-guide us-install':'us-guide';
     panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
     panel.querySelector('[data-close]').onclick=()=>panel.close();
+    if(k==='buy') window.hybridPurchase.prepareLink(panel.querySelector('a'));
     if(k==='buy') panel.querySelector('form').onsubmit=e=>{e.preventDefault();app.unlock(panel.querySelector('input').value,panel.querySelector('[role=status]'))};
     if(k==='install') window.setupPlainInstall(panel);
     for(const box of panel.querySelectorAll('.tip-map')){

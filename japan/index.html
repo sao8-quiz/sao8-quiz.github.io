@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
+<script src="../common/hybrid-purchase.js?v=1" data-game="japan"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
@@ -3235,28 +3235,14 @@ var TRIVIA_DATA = {
   // ビルド時にこの1行だけを true(体験版)/false(購入版フル機能) に書き換えて
   // 2種類のHTMLを生成する。true: クイズ（ランダム/地域順/シルエット）のみ無料で、
   // 県庁・学習・逆引き・豆知識図鑑はロックして購入版へ誘導する。
-  var TRIAL_BUILD = true;
-var UNLOCK_KEY = "sao8_japan_unlock", UNLOCK_HASH = "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a";
-try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
-var ALT_UNLOCK_KEY = "sao8_japanen_unlock", ALT_UNLOCK_HASH = "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794";
-try { if (localStorage.getItem(ALT_UNLOCK_KEY) === ALT_UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
-function tryUnlock(code, msgEl){
-  code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
-  if (!code) return;
-  if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
-  crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
-    var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
-    if (hh === UNLOCK_HASH || hh === ALT_UNLOCK_HASH) { try { localStorage.setItem(UNLOCK_KEY, UNLOCK_HASH); } catch(e) {} location.reload(); }
-    else if (msgEl) msgEl.textContent = "コードが違います。もう一度お確かめください";
-  });
-}
-try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionStorage.removeItem("sao8_pending_code"); if (TRIAL_BUILD) tryUnlock(pc, null); } } catch(e) {}
+  var TRIAL_BUILD = !window.hybridPurchase.full;
+  var tryUnlock = window.hybridPurchase.unlock;
 (function(){ function bind(){ var ub = document.getElementById("unlockBtn"), ui = document.getElementById("unlockInput"), um = document.getElementById("unlockMsg");
   if (ub) ub.addEventListener("click", function(e){ e.stopPropagation(); tryUnlock(ui.value, um); });
   if (ui) ui.addEventListener("keydown", function(e){ if (e.key === "Enter") tryUnlock(ui.value, um); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind(); })();
 
-  var BOOTH_URL = "https://sao8.booth.pm/items/9101123";
+  var BOOTH_URL = window.hybridPurchase.booth;
   window.SAO8_LANG = document.documentElement.lang;
   window.TB_CONFIG = {
     site: "japan", isTrial: TRIAL_BUILD, booth: BOOTH_URL,
@@ -5048,7 +5034,7 @@ try { var pc = sessionStorage.getItem("sao8_pending_code"); if (pc) { sessionSto
     els.trialLockOverlay = qs("#trialLockOverlay");
     els.trialLockClose = qs("#trialLockClose");
     els.trialLockBuy = qs("#trialLockBuy");
-    if (els.trialLockBuy) els.trialLockBuy.href = BOOTH_URL;
+    if (els.trialLockBuy) window.hybridPurchase.prepareLink(els.trialLockBuy);
     if (els.trialLockClose) {
       els.trialLockClose.addEventListener("click", function () { els.trialLockOverlay.classList.remove("show"); });
     }
@@ -5274,8 +5260,8 @@ b.addEventListener('click',function(){
 });
 })();</script>
 <script id="site-mode-link">(function(){try{var m=new URLSearchParams(location.search).get("mode");if(!m||!/^[a-zA-Z]+$/.test(m))return;setTimeout(function(){var b=document.querySelector('[data-mode="'+m+'"]');if(b&&!b.classList.contains("active"))b.click();try{gtag("event","mode_link",{mode:m});}catch(e){}},350);}catch(e){}})();</script>
-<script src="../common/trial-boost.js?v=9"></script>
-<script>window.PLAIN_TITLE={"returnLabel":"タイトルへ","islandReset":true,"highlight": "pref-20", "title": "日本全国47都道府県地図クイズ", "heading": "日本全国47都道府県", "subject": "地図クイズ", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": "https://sao8.booth.pm/items/9101123", "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": [["sao8_japan_unlock", "608bea81e0efea48cb1cc318f45601ab339bd8462982f9aa3c31cd9da6e3973a"], ["sao8_japanen_unlock", "01b8c98f29804c88947b4f2966012978e0704dac6ce2a13dd2deccb6a0909794"]], "fresh": "もう一度最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
+<script src="../common/trial-boost.js?v=10"></script>
+<script>window.PLAIN_TITLE={"returnLabel":"タイトルへ","islandReset":true,"highlight": "pref-20", "title": "日本全国47都道府県地図クイズ", "heading": "日本全国47都道府県", "subject": "地図クイズ", "start": "はじめる", "startSub": "初回・続きから", "buy": "購入版", "price": "300円", "buyUrl": window.hybridPurchase.booth, "langLabel": "English", "langUrl": "../japan-en/", "langCode": "en", "fullBadge": "✓ 購入版", "unlockKeys": window.hybridPurchase.keys, "fresh": "もう一度最初から", "freshSub": "記録を残してやり直す", "freshConfirm": "記録を残して、ランダムのクイズを最初から始めますか？", "help": "使い方", "install": "インストール方法", "close": "閉じる", "installHtml": "<button type=\"button\" class=\"pt-b pt-ib\">📱 ホーム画面に追加する</button>\n<div class=\"pt-msg\" role=\"status\"></div>\n<a class=\"pt-fallback\" href=\"./install.html\" hidden>PC用インストールページを開く</a><p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>\n<button type=\"button\" class=\"pt-b pt-cb\">📋 ゲームのURLをコピー</button>\n<div class=\"pt-feedback\" role=\"status\"></div>\n<input class=\"pt-url\" aria-label=\"URL\" readonly hidden><h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>", "freshFn": "__jpqStartFresh", "installTitle": "インストール方法"};</script>
 <template id="plainHelp">
 <div class="pt-manual">
 <h2>使い方</h2>
@@ -5365,7 +5351,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">🟢</span>緑の鍵</dt><dd>体験版ではシルエットと県旗をそれぞれ1日5問まで練習できます。日本語版と英語版で回数は共通です。</dd></div>
 <div><dt><span aria-hidden="true">🟡</span>黄色に変わった鍵</dt><dd>今日の分を終えた印です。翌日にまた練習できます。購入版には回数制限がありません。</dd></div>
 <div><dt><span aria-hidden="true">🔒</span>購入版限定</dt><dd>鍵が名前の前にある機能は購入版で使えます。表紙の「覚え方のコツ」と「この教材について」は全ページ無料です。</dd></div>
-<div><dt><span aria-hidden="true">🔑</span>購入済みの方へ</dt><dd>表紙の「購入版」から「アンロック」を押し、BOOTHで購入したPDFにある6桁のコードを入力してください。</dd></div>
+<div><dt><span aria-hidden="true">🔑</span>購入済みの方へ</dt><dd>表紙の「購入版」から「アンロック」を押し、日英ハイブリッド版のPDFにある6桁の専用コードを入力してください。</dd></div>
 </dl></details>
 </div>
 </div>
@@ -5575,6 +5561,6 @@ window.showJapanStreakShare = function(mode) {
 </script>
 <script src="../common/blank-share.js?v=1"></script>
 <script src="./study-sound.js?v=18"></script>
-<script src="../common/plain-title.js?v=37"></script>
+<script src="../common/plain-title.js?v=38"></script>
 </body>
 </html>
