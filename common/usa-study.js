@@ -244,14 +244,16 @@
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
     ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
     ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。全米の「西から」はアラスカ州、ハワイ州、ワシントン州の順に始まり、「東から」はメイン州から逆にたどります。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
-    ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。州名と州都、地域ごとにベストを記録します。'],
+    ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。全米を最初から計測すると、州名と州都別にベストを記録します。地域別や途中からの計測は参考記録です。'],
+    ['白地図の音とメニュー','スピーカーで効果音をオン・オフ、♪で正解音を選べます。本編とは別に保存されます。メニューでは波紋の濃さ、正解した州や州都の表示、白地図と解答の印刷、直近5回のタイムを確認できます。'],
     ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
   ],[
     ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
     ['Read the map','Choose the highlighted state from three options. Correct states turn green. Tap a state to check its name.'],
     ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
     ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. For all 50 states, “West first” starts with Alaska, Hawaii and Washington. “East first” reverses the order, starting with Maine. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
-    ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Each region and subject has its own best time.'],
+    ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Full rounds keep separate best times for states and capitals. Regional rounds and late starts count as practice.'],
+    ['Blank map controls','Use the speaker to mute or enable effects and ♪ to change the correct sound. These settings are separate from the main quiz. Open Menu to adjust ripples, show solved labels, print worksheets and answers, or see your last five times.'],
     ['Review','Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.']
   ]);
   const tips=t([
@@ -348,6 +350,57 @@
     } else if(k==='blank') blank();
     else info(k);
   };
+  // Place labels near their state, keeping callouts clear of other capitals.
+  function drawLabels(layer,list,name,numbered=false){
+    const boxes=[],lines=[],tags=[];
+    const points=list.map(c=>app.capitals[c]);
+    const ctx=document.createElement('canvas').getContext('2d');
+    ctx.font='bold 16px system-ui';
+    list.forEach((c,i)=>{
+      const [x,y]=points[i],text=name(c,i);
+      const w=numbered?27:Math.ceil(ctx.measureText(text).width)+12;
+      let u=x,v=y;
+      search:for(let r=numbered?0:22;r<1000;r+=12){
+        for(let k=0;k<32;k++){
+          const angle=k*Math.PI/16;
+          u=x+r*Math.cos(angle);v=y+r*Math.sin(angle);
+          if(u<w/2+1||u>959-w/2||v<13||v>587)continue;
+          if(boxes.some(b=>Math.abs(b.u-u)<(b.w+w)/2+2&&Math.abs(b.v-v)<25))continue;
+          if(points.some(([a,b],j)=>(!numbered||i!==j)&&Math.abs(u-a)<w/2+5&&Math.abs(v-b)<17))continue;
+          break search;
+        }
+      }
+      boxes.push({u,v,w});
+      lines.push(`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="#163850" stroke-width="1.6"/>`);
+      tags.push(`<rect x="${u-w/2}" y="${v-11}" width="${w}" height="22" rx="6" fill="white" stroke="#215472"/><text x="${u}" y="${v+6}" text-anchor="middle" font-weight="bold" font-size="16" fill="#103b60">${text}</text>`);
+    });
+    layer.insertAdjacentHTML('beforeend',`<g class="us-labels" pointer-events="none" aria-hidden="true">${lines.join('')}${tags.join('')}</g>`);
+  }
+  function printMap(list,subject,answers){
+    const frame=document.createElement('iframe');
+    frame.title=t('白地図の印刷','Print map');
+    frame.style.cssText='position:fixed;left:-200vw;top:0;width:800px;height:1120px;border:0';
+    document.querySelector('#usPrint')?.remove();
+    frame.id='usPrint';
+    document.body.append(frame);
+    const doc=frame.contentDocument;
+    const title=(subject?t('州都','Capitals'):t('州名','States'))+' · '+(answers?t('解答','Answers'):t('白地図','Worksheet'));
+    doc.open();
+    doc.write(`<!doctype html><meta charset="utf-8"><title>${title}</title><style>
+      @page{size:A4 portrait;margin:10mm}body{margin:0;font:10pt system-ui;color:#143957}
+      svg{width:100%;display:block}section{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3mm}
+      div{line-height:7mm;border-bottom:1px solid #9badbc}b{display:inline-block;width:7mm}
+      </style><h2>${title}　 ${t('名前','Name')} ______________</h2>
+      ${map()}<section>${list.map((c,i)=>`<div><b>${i+1}</b>${answers?(subject?capital(c):state(c)):''}</div>`).join('')}</section>`);
+    doc.close();
+    for(const path of doc.querySelectorAll('path')){
+      path.setAttribute('stroke',list.includes(path.dataset.us)?'#294b62':'#ccd6db');
+      path.setAttribute('fill','white');
+    }
+    drawLabels(doc.querySelector('g'),list,(_,i)=>i+1,true);
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+  }
   function blank(){
     const key=en?'usqen_blank_v1':'usq_blank_v1';
     let prefs={};
@@ -367,6 +420,7 @@
     </div>
     <section><div class="us-q">
       <select aria-label="${t('出題','Question')}"></select>
+      <button class="round-results" hidden>${t('結果','Results')}</button>
       <button class="us-zoom" aria-label="${zoomLabel}">＋</button>
       <b id="usCount"></b>
       <button data-close aria-label="${title}">×</button>
@@ -375,7 +429,17 @@
       <div class="us-mask"><div id="usLog" role="log" aria-labelledby="usHeading"></div></div>
       <strong id="usHeading"></strong>
     </div>
-    <div class="us-clock"><button id="usSound" aria-label="@{t('効果音','Sound')}"></button><button id="usTimer"></button><b id="usMiss"></b><output></output><button id="usBest"></button></div>
+    <div class="us-clock">
+      <button id="usTimer" role="switch" aria-label="${t('タイムトライアル','Time trial')}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></svg><span></span>
+      </button>
+      <button id="usSound" role="switch" aria-label="${t('効果音','Sound')}"></button>
+      <button id="usTone" aria-live="polite"></button>
+      <b id="usMiss"></b><button id="usMenu">${t('メニュー','Menu')}</button>
+      <div class="us-time"><output role="timer"></output><small></small>
+        <button id="usBest">${t('ベストをリセット','Reset best')}</button>
+      </div>
+    </div>
     ${options('subject',t(['州名','州都'],['States','Capitals']))}
     ${options('order',t(['西から','東から','ABC順','地域ランダム','ランダム'],['West first','East first','A–Z','By region','Shuffle']))}
     ${options('area',regionNames)}</section>`;
@@ -429,18 +493,111 @@
     }
     lens.onclick=get('.us-zoom').onclick=()=>zoom.scale>1?fit():fit(2.6,790,180);
     let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
-    const clock=n=>Math.floor(n/60000)+':'+((n%60000)/1000).toFixed(1).padStart(4,'0');
-    const tick=()=>get('output').textContent=prefs.timed?clock(start===null?elapsed:performance.now()-start):'';
+    const melody=window.quizCorrect.create('_blank');
+    prefs.sound ??= app.sound();
+    prefs.history ||= [[],[]];
+    prefs.labels ||= 0;
+    const subjects=t(['州名','州都'],['States','Capitals']);
+    const labels=[t('非表示','Off'),...subjects];
+    const resetBest=t('ベストをリセット','Reset best');
+    let partial=false;
+    function play(streak){
+      const ctx=app.getAudioCtx();
+      if(!ctx || melody.play(ctx,app.playTone,streak,true))return;
+      const now=ctx.currentTime;
+      [523.25,659.25,783.99].forEach((hz,i)=>app.playTone(hz,now+i*.09,i===2 ? .22 : .14,'sine'));
+    }
+    function syncSound(){
+      const btn=get('#usSound'),tone=get('#usTone');
+      btn.setAttribute('aria-checked',prefs.sound);
+      btn.textContent=prefs.sound?'🔊 ON':'🔇 OFF';
+      tone.textContent='♪ '+melody.current();
+      tone.title=t('正解音を変更','Change correct sound')+' · '+melody.label(true);
+      tone.setAttribute('aria-label',tone.title);
+    }
+    function changeSound(preview=false){
+      save();
+      syncSound();
+      if(prefs.sound||preview)play();
+    }
+    get('#usSound').onclick=()=>{prefs.sound=!prefs.sound;changeSound()};
+    get('#usTone').onclick=()=>{melody.selectTone(melody.current()%melody.tones.length+1);changeSound(true)};
+    syncSound();
+    function clock(ms){
+      const n=Math.floor(ms/100);
+      return Math.floor(n/600)+':'+String(Math.floor(n/10)%60).padStart(2,'0')+'.'+n%10;
+    }
+    function tick(){
+      if(prefs.timed)get('output').textContent=pick.disabled&&!elapsed?'—':clock(start===null?elapsed:performance.now()-start);
+    }
     function stats(){
       get('#usCount').textContent=(total-(pick.disabled?0:pick.length))+'/'+total;
       get('#usMiss').textContent=t('ミス ','Misses ')+miss;
-      get('#usTimer').textContent=t('計測 ','Timer ')+(prefs.timed?'ON':'OFF');
-      get('#usTimer').setAttribute('aria-pressed',!!prefs.timed);
-      get('#usBest').textContent=t('ベスト ','Best ')+(prefs.best[run]?clock(prefs.best[run]):'—');
-      get('#usBest').disabled=!prefs.best[run];
-      get('#usBest').title=t('ベストをリセット','Reset best');
+      get('#usTimer span').textContent=prefs.timed?'ON':'OFF';
+      get('#usTimer').setAttribute('aria-checked',!!prefs.timed);
+      get('.us-time').hidden=!prefs.timed;
+      get('.us-time small').textContent=partial?t('参考','Practice'):t('ベスト ','Best ')+(prefs.best[run]?clock(prefs.best[run]):'—');
+      get('#usBest').hidden=partial||!prefs.best[run];
       tick();
     }
+    get('#usTimer').onclick=()=>{
+      prefs.timed=!prefs.timed;
+      if(!elapsed){
+        start=null;
+        partial=!!area||pick.length<total||miss>0;
+      }
+      save();stats();
+    };
+    function clearBest(){
+      const time=prefs.best[run];
+      if(!time||!confirm(t(`「${subjects[subject]}」のベスト記録（${clock(time)}）を本当に消しますか？`,
+        `Delete the best time for ${subjects[subject]} (${clock(time)})?`)))return;
+      delete prefs.best[run];save();stats();
+    }
+    get('#usBest').onclick=clearBest;
+    function refreshLabels(){
+      layer.querySelector('.us-labels')?.remove();
+      if(prefs.labels)drawLabels(layer,codes.filter(c=>paths[c].classList.contains('done')),prefs.labels===1?state:capital);
+    }
+    get('#usMenu').onclick=()=>{
+      const menu=document.createElement('dialog');
+      menu.className='us-sheet';
+      const history=prefs.history[subject];
+      menu.innerHTML=`<h2>${t('白地図メニュー','Map menu')}</h2>
+        <div class="us-record"><span></span><button class="clear">${resetBest}</button></div>
+        <button class="sound"></button>
+        <button class="labels"></button>
+        <div class="us-print"><button>${t('白地図を印刷','Print worksheet')}</button><button>${t('解答を印刷','Print answers')}</button></div>
+        <small>${t('印刷範囲','Print area')} · ${regionNames[area]} / ${subjects[subject]}</small>
+        <h3>${t('直近のタイム','Recent times')} · ${subjects[subject]}</h3>
+        <div class="times"></div>
+        <small>${t('地域別・途中からの計測は参考記録です。','Regional rounds and late starts count as practice.')}</small>
+        <button class="done">${t('地図に戻る','Return to map')}</button>`;
+      document.body.append(menu);
+      const find=s=>menu.querySelector(s);
+      find('.sound').after(melody.control());
+      function sync(){
+        find('.sound').textContent=t('効果音　','Sound · ')+melody.label(prefs.sound);
+        find('.sound').setAttribute('aria-pressed',prefs.sound);
+        find('.labels').textContent=t('正解した場所の表示　','Solved labels · ')+labels[prefs.labels];
+        find('.us-record span').textContent=(area?t('以前の地域ベスト ','Previous regional best '):t('ベスト ','Best '))+(prefs.best[run]?clock(prefs.best[run]):'—');
+        find('.clear').hidden=!prefs.best[run];
+      }
+      sync();
+      find('.sound').onclick=()=>{prefs.sound=melody.next(prefs.sound);changeSound();sync()};
+      find('.labels').onclick=()=>{prefs.labels=(prefs.labels+1)%3;refreshLabels();save();sync()};
+      find('.clear').onclick=()=>{clearBest();sync()};
+      menu.querySelectorAll('.us-print button').forEach((btn,i)=>btn.onclick=()=>printMap(areas[area],subject,!!i));
+      if(!history.length)find('.times').textContent=t('まだ記録はありません','No times yet');
+      for(const h of history){
+        const row=document.createElement('div');
+        row.textContent=[regionNames[h.area]+(h.partial?t('（参考）',' (practice)'):''),t('ミス ','Misses ')+h.miss,clock(h.time)].join('　');
+        find('.times').append(row);
+      }
+      find('.done').onclick=()=>menu.close();
+      menu.onclose=()=>menu.remove();
+      menu.showModal();
+    };
     function shuffled(items){
       const list=items.slice();
       for(let i=list.length-1;i>0;i--){
@@ -449,8 +606,37 @@
       }
       return list;
     }
+    const results=get('.round-results');
+    function summary(){
+      const accuracy=Math.round(100*total/(total+miss));
+      const time=elapsed?clock(elapsed):'';
+      const sheet=document.createElement('dialog');
+      sheet.className='us-sheet';
+      sheet.setAttribute('aria-labelledby','usResultTitle');
+      const line=(label,value)=>`<div class="us-record"><span>${label}</span><strong>${value}</strong></div>`;
+      sheet.innerHTML=`<h2 id="usResultTitle">${t(total+'問クリア！',total+' completed!')}</h2>
+        <p>${regionNames[area]} · ${subjects[subject]}</p>
+        ${time?line(partial?t('参考タイム','Practice time'):t('タイム','Time'),time):''}
+        ${line(t('ミス','Mistakes'),miss)}
+        ${line(t('正答率','Accuracy'),accuracy+'%')}
+        <button class="done" autofocus>${t('地図を見る','View map')}</button>
+        <button class="again">${t('もう一度','Play again')}</button>`;
+      const view=sheet.querySelector('.done');
+      if(window.blankShareLink)view.before(window.blankShareLink({
+        game:'usa',area:regionNames[area],subject:subjects[subject],total,misses:miss,accuracy,time,practice:partial
+      }));
+      view.onclick=()=>sheet.close();
+      sheet.querySelector('.again').onclick=()=>{sheet.close();reset()};
+      sheet.onclose=()=>sheet.remove();
+      document.body.append(sheet);
+      sheet.showModal();
+    }
+    results.onclick=summary;
     function reset(){
+      results.hidden=true;
       fit(); start=null;elapsed=miss=streak=0;
+      partial=area!==0;
+      layer.querySelector('.us-labels')?.remove();
       run=subject+'-'+area;
       let list=areas[area].slice();
       if(order<2){
@@ -479,19 +665,10 @@
     for(const b of panel.querySelectorAll('.us-group button'))b.onclick=()=>{
       const d=b.dataset;
       if('area' in d)area=+d.area;
+      if('subject' in d && subject===+d.subject)return;
       if('subject' in d)subject=+d.subject;
       if('order' in d)order=+d.order;
       reset();
-    };
-    const sound=get('#usSound');
-    const sync=()=>sound.textContent=app.sound()?'🔊':'🔇';
-    sync();
-    sound.onclick=()=>{app.changeSound();sync()};
-    get('#usTimer').onclick=()=>{prefs.timed=!prefs.timed;save();reset()};
-    get('#usBest').onclick=()=>{
-      if(confirm(t('この地域・科目のベストを消しますか？','Clear the best time for this region and subject?'))){
-        delete prefs.best[run];save();stats();
-      }
     };
     get('#usReset').onclick=reset;
     panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
@@ -501,26 +678,31 @@
       const now=performance.now();
       if(prefs.timed&&start===null)start=now;
       if(c!==pick.value){
-        miss++;streak=0;app.miss();stats();
+        miss++;streak=0;if(prefs.sound)window.playQuizMiss(app.getAudioCtx());stats();
         paths[c].animate([{fill:'#eb6850'},{fill:'white'}],350);return;
       }
-      app.correct(++streak);
+      streak++;
+      if(prefs.sound)play(streak);
       paths[c].classList.add('done');
       const [x,y]=app.capitals[c];
       layer.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="6"/>`);
-      const dot=layer.lastElementChild;
-      dot.animate([{r:'6px',opacity:1},{r:'28px',opacity:.25},{r:'6px',opacity:1}],480);
+      melody.ripple(layer,[x,y]);
+      refreshLabels();
       addAnswer(c);
       pick.remove(pick.selectedIndex);
       if(pick.length){pick.selectedIndex=0;fitPrompt()}
       else{
         if(start!==null){
-          elapsed=now-start;start=null;
-          prefs.best[run]=Math.min(prefs.best[run]||Infinity,elapsed);save();
+          elapsed=Math.max(1,now-start);start=null;
+          if(!partial)prefs.best[run]=Math.min(prefs.best[run]||Infinity,elapsed);
+          prefs.history[subject].unshift({area,partial,miss,time:elapsed});
+          prefs.history[subject].splice(5);
+          save();
         }
-        pick.replaceChildren(new Option(t('全問正解！','Complete!'),''));
         pick.disabled=true;
-        fitPrompt();
+        pick.hidden=true;
+        results.hidden=false;
+        summary();
       }
       if(zoom.scale>1)fit();
       stats();

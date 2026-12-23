@@ -177,3 +177,50 @@
 #usaPanel.us-install [role=status]{font-weight:700;color:#85e4cf}
 #usaPanel.us-install article button{background:linear-gradient(#203b71,#0b244a);border-color:#edc45c;padding:.75em}
 #usaPanel.us-install .pt-url{color:#123853;box-sizing:border-box}
+
+/* Blank map stopwatch and sound controls */
+#usaPanel .us-clock{justify-content:flex-start;container-type:inline-size;font:700 14px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;gap:5px}
+#usaPanel .us-clock button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;font:bold 12px system-ui;color:#143c64;background:white;border-radius:7px;padding:2px 5px}
+#usaPanel .us-clock [hidden]{display:none}
+#usTimer svg{width:18px;height:18px}
+#usTimer span{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;border-radius:20px;background:#52677a;color:white;padding:2px 4px}
+#usTimer span::before{content:"";width:11px;height:11px;background:white;border-radius:50%}
+#usaPanel #usTimer[aria-checked=true]{background:#e2f6f1;border-color:#116d71}
+#usTimer[aria-checked=true] span,#usaPanel #usSound[aria-checked=true]{background:#116d71;color:white;flex-direction:row-reverse}
+#usaPanel #usTone{font-size:14px;min-width:35px}
+#usMiss{margin-left:auto;color:#98461f}
+#usaPanel #usMenu{background:#f3faf9;color:#124568}
+.us-time{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px}
+#usaPanel #usBest{background:#fffdf6;color:#943e2b;border-color:#cf917a;font-size:11px}
+@container(max-width:550px){
+  #usaPanel .us-clock button{padding:2px 3px;font-size:11px}
+  #usMiss{font-size:12px}
+  .us-time{display:grid;gap:0;text-align:right;font-size:12px;line-height:1.1}
+  #usaPanel #usBest{display:none}
+}
+@container(max-width:375px){
+  #usaPanel #usTimer{gap:1px;padding:2px}
+  #usTimer span{font-size:10px;padding:2px}
+  #usTimer svg{width:15px}
+  #usaPanel #usTone{min-width:28px;font-size:12px}
+  #usMiss{font-size:11px}
+  .us-time small{display:none}
+}
+@container(max-width:315px){
+  #usTimer svg{width:14px}
+  #usaPanel .us-clock button{padding-inline:2px}
+}
+.us-sheet{width:min(94vw,410px);max-height:91dvh;overflow:auto;box-sizing:border-box;border:1px solid #a4bfbd;border-radius:18px;background:#fffdf6;color:#153754;padding:18px;font:600 15px/1.55 system-ui}
+.us-sheet::backdrop{background:#102e4988}
+.us-sheet h2,.us-sheet h3{font-size:1.15em;margin:0 0 8px}
+.us-sheet h3{margin-top:14px}
+.us-sheet button{font:inherit;background:white;color:#105e63;padding:8px;border:1px solid #91b9b7;border-radius:10px;cursor:pointer}
+.us-sheet>button{width:100%;margin:6px 0}
+.us-sheet .done,.us-sheet [aria-pressed=true]{background:#116d71;color:white}
+.us-sheet .clear{font-size:12px;color:#943e2b;border-color:#cf917a}
+.us-sheet .us-record{display:flex;align-items:center;justify-content:space-between}
+.us-sheet .us-print{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.us-sheet .times div{border-bottom:1px solid #c7dcda;padding:4px 0}
+.us-sheet small{color:#426471;display:block;margin:5px 0}
+.us-sheet input[type=range]{min-width:0}
+#usaPanel .us-q .round-results{flex:1;background:#fff4ce;color:#774310;border-color:#dfaf48}

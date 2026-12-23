@@ -96,7 +96,7 @@
       font:800 clamp(14px,3.8vw,20px)/1.15 system-ui,sans-serif;
     }
     .blank-streak[role=status] > b{font-size:clamp(39px,10.75vw,54px);font-weight:900;color:#ffdc80;line-height:.84}
-    .map-sheet .blank-streak{position:static;width:fit-content;margin:8px auto}
+    .map-sheet .blank-streak[role=status]{position:static;width:fit-content;margin:8px auto}
     .blank-main p{margin:0 0 6px}
     .blank-controls{padding-top:6px}
     .blank-main .atlas{grid-area:1/1;overflow:auto;overscroll-behavior:contain;touch-action:none;border-radius:12px;background:#e4f4f8;container-type:size;min-height:0;display:grid;grid-template:100% / 100%;place-items:safe center}
@@ -608,6 +608,10 @@
         ${misses?`<button class="wide primary retry">${t('間違えた問題だけ復習','Retry missed questions')} (${Object.keys(round.wrong).length})</button>`:''}
         <button class="wide view">${t('地図を見る','View map')}</button>
         <button class="wide again">${t('もう一度','Play again')}</button>`);
+      if (window.blankShareLink) panel.querySelector('.view').before(window.blankShareLink({
+        game:'japan',area:areas[round.area],subject:names[capital?2:1],
+        total:list.length,misses,accuracy:pct,time:timer.elapsed?clockText(timer.elapsed):'',practice:timer.partial
+      }));
       panel.querySelector('.view').onclick=()=>panel.close();
       panel.querySelector('.again').onclick=()=>{panel.close();restart();};
       if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);

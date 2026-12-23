@@ -138,5 +138,10 @@ window.quizCorrect = (function create(suffix = '') {
   function label(enabled) {
     return enabled ? choice + ' · ' + names[choice] : names[0];
   }
-  return {render,next,play,label,create,ripple,control};
+  function selectTone(n) {
+    if (!Number.isInteger(n) || n<1 || n>=names.length) return;
+    choice=n;
+    try {localStorage.setItem(key + '_streak',String(choice))} catch {}
+  }
+  return {render,next,play,label,create,ripple,control,tones:names.slice(1),current:()=>choice,selectTone};
 })();
