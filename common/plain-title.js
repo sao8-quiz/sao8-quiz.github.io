@@ -68,6 +68,12 @@
     "#plainTitle .pt-close{position:sticky;top:0;float:right;margin:-2cqw -2cqw 0 0;width:8cqw;height:8cqw;border-radius:50%;border:1px solid #d9b25f;background:#21386f;color:#fff;font-size:4.6cqw;cursor:pointer}" +
     "#plainTitle.pt-hide{opacity:0;pointer-events:none;transition:opacity .35s}";
   css += `
+    #plainTitle .pt-panel.pt-install-open:not([hidden]){display:flex;flex-direction:column;overflow:hidden;gap:2cqw;padding-bottom:3cqw}
+    #plainTitle .pt-install-head{display:flex;align-items:center;justify-content:space-between;gap:2cqw;flex:none}
+    #plainTitle .pt-install-head h2{font-size:4.7cqw;margin:0;text-align:right;line-height:1.2}
+    #plainTitle .pt-install-head .pt-close{position:static;float:none;margin:0;width:auto;height:auto;min-height:44px;padding:5px 10px;border-radius:10px;background:#ffdf88;color:#153856;font-size:clamp(14px,3.6vw,16px);font-weight:800;white-space:nowrap;flex-shrink:0}
+    #plainTitle .pt-install-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:1cqw;padding-bottom:2cqw}
+
     #plainTitle .pt-menu .pt-about>.pt-b{font-size:min(3.65cqw,18px);padding-inline:0}
     #plainTitle .pt-region{display:block;width:100%;height:auto;margin:2cqw auto 3cqw;background:linear-gradient(#eaf9ff,#cde9f4);border-radius:2cqw;overflow:hidden}
     #plainTitle .pt-tips-guide select{margin:3cqw 14cqw 0 5cqw;padding:1.4cqw;border:1px solid #70bdbe;background:#163c60;color:white;font:inherit;border-radius:1.5cqw}
@@ -468,9 +474,15 @@
     el.classList.add("pt-hide");
     fade = setTimeout(() => el.remove(), 400);
   }
-  function panel(html) {
+  function panel(html, install = false) {
     var p = el.querySelector(".pt-stage > .pt-panel");
-    p.innerHTML = '<button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' + html;
+    if (install) {
+      const back = english ? "Title" : "タイトルへ";
+      p.innerHTML = '<header class="pt-install-head"><button type="button" class="pt-close">' + back + '</button><h2>' + C.installTitle + '</h2></header><div class="pt-install-body">' + html + '</div>';
+    } else {
+      p.innerHTML = '<button type="button" class="pt-close" aria-label="' + C.close + '">×</button>' + html;
+    }
+    p.classList.toggle("pt-install-open", install);
     p.classList.remove("pt-help-open");
     p.onkeydown = null;
     p.hidden = false; p.scrollTop = 0;
@@ -756,7 +768,7 @@
       });
     });
     el.querySelector(".pt-inst").addEventListener("click", function () {
-      panel('<h2>' + C.installTitle + '</h2>' + C.installHtml);
+      panel(C.installHtml, true);
       window.setupPlainInstall(el.querySelector(".pt-stage > .pt-panel"));
     });
     var n = 0; (function tryCopy() { if (!copyMap() && n++ < 30) setTimeout(tryCopy, 150); })();
