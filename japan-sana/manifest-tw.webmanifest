@@ -1,0 +1,25 @@
+{
+  "id": "/japan-sana/?lang=zh-TW",
+  "name": "跟著紗奈玩日本47都道府縣地圖測驗",
+  "short_name": "日本地圖測驗",
+  "start_url": "./?lang=zh-TW",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff0f2",
+  "theme_color": "#b84b67",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "zh-TW"
+}
