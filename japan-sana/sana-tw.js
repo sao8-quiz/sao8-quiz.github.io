@@ -3,18 +3,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const title=$('sanaTitle'),link=$('langSwitch'),map=$('mapLangSwitch');
-if(!title||!link||$('sanaLanguages'))return;
+if(!title||!link||link.dataset.sanaCycle)return;
 const root=document.documentElement;
 const english=root.lang.startsWith('en');
 const tw=!english&&new URLSearchParams(location.search).get('lang')==='zh-TW';
 const current=tw?2:english?1:0;
 const style=document.createElement('style');
 style.textContent=`
-#sanaLanguages{background:#fff9ef;color:#481327;border:2px solid #ca9144;border-radius:18px;padding:14px;width:min(78vw,285px);box-shadow:0 8px 36px #20041c55}
-#sanaLanguages::backdrop{background:#18071888}
-#sanaLanguages a{display:block;text-align:center;padding:12px;margin:6px;border:1px solid #cfa974;border-radius:11px;background:white;color:#631937;font:bold 17px system-ui;text-decoration:none}
-#sanaLanguages a[aria-current]{color:#fff7db;background:#781e41}
-#sanaLanguages button{display:block;margin:0 0 0 auto;background:none;color:#611436;border:none;font-size:24px;line-height:1.25;cursor:pointer}
 #sanaTWLogo{position:absolute;z-index:3;pointer-events:none;left:11%;width:78%;top:9.65%;height:19.3%;display:grid;place-content:center;text-align:center;color:#fff2bb;background:radial-gradient(ellipse,#a82449 0%,#720f38 60%,#430b27);border:double .85cqw #ffcb72;box-shadow:0 0 0 .35cqw #671534,0 1cqw 1.8cqw #34001888,inset 0 0 1.8cqw #30031b;border-radius:48% 48% 30% 30%/35% 35% 24% 24%;font:900 7.4cqw/1.07 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;text-shadow:0 .5cqw #450723,0 .7cqw .7cqw #350424;box-sizing:border-box}
 #sanaTWLogo small{font-size:4.1cqw;letter-spacing:.16em;color:#fff5de}
 #sanaTWLogo strong{font-size:11.6cqw;letter-spacing:.06em;color:#ffda79}
@@ -24,30 +19,21 @@ html[lang="zh-TW"] .map-help-panel p{font-size:15px;line-height:1.65;margin:.6em
 html[lang="zh-TW"] #mapLangSwitch{padding:0 4px}
 `;
 document.head.append(style);
-const dialog=document.createElement('dialog');dialog.id='sanaLanguages';
-const label=['言語を選択','Choose language','選擇語言'][current];
-dialog.setAttribute('aria-label',label);
-dialog.innerHTML='<button type="button">×</button><a lang="ja">日本語</a><a lang="en">English</a><a lang="zh-TW">繁體中文</a>';
-document.body.append(dialog);
-const close=dialog.querySelector('button');
-close.setAttribute('aria-label',['閉じる','Close','關閉'][current]);close.onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+// Cycle directly to the next language. Keep in-game links in play mode.
+link.dataset.sanaCycle='1';
+const next=(current+1)%3;
+const language=['ja','en','zh-TW'][next];
+const name=['日本語','English','繁體中文'][next];
 for(const anchor of [link,map]){
  if(!anchor)continue;
- anchor.setAttribute('aria-label',label);anchor.setAttribute('aria-haspopup','dialog');anchor.title=label;
- anchor.removeAttribute('hreflang');anchor.lang=['ja','en','zh-TW'][current];
- anchor.textContent=anchor===map?'🌐':['🌐 言語','🌐 Language','🌐 語言'][current];
- if(english&&anchor===link)anchor.style.setProperty('font-size','min(2.42cqw,16px)','important');
- anchor.addEventListener('click',e=>{
-  e.preventDefault();e.stopPropagation();
-  dialog.querySelectorAll('a').forEach((a,i)=>{
-   const url=new URL(['./','en.html','./?lang=zh-TW'][i],location.href);
-   if(anchor===map)url.searchParams.set('play','1');
-   a.href=url.href;
-   if(i===current){a.setAttribute('aria-current','page');a.onclick=ev=>{ev.preventDefault();dialog.close()}}
-  });
-  dialog.showModal();
- },true);
+ const url=new URL(['./','en.html','./?lang=zh-TW'][next],location.href);
+ if(anchor===map)url.searchParams.set('play','1');
+ anchor.href=url.href;
+ anchor.hreflang=language;
+ anchor.lang=language;
+ anchor.title=name;
+ anchor.setAttribute('aria-label',name);
+ anchor.textContent=anchor===map?['日','EN','繁中'][next]:'🌐 '+name;
 }
 if(!tw)return;
 root.lang='zh-TW';
@@ -125,10 +111,10 @@ function translate(value){
 const attrs=['title','placeholder','alt','aria-label'];
 function localize(n){
  if(n.nodeType===3){
-  if(!n.parentElement||n.parentElement.closest('span[lang=ja],style,script,noscript,textarea,#sanaLanguages,#sanaTWLogo'))return;
+  if(!n.parentElement||n.parentElement.closest('span[lang=ja],style,script,noscript,textarea,#langSwitch,#mapLangSwitch,#sanaTWLogo'))return;
   const v=translate(n.data);if(v!==n.data)n.data=v;
  }else if(n.nodeType===1){
-  if(n.matches('style,script,noscript,textarea,#sanaLanguages,#sanaTWLogo'))return;
+  if(n.matches('style,script,noscript,textarea,#langSwitch,#mapLangSwitch,#sanaTWLogo'))return;
   for(const a of attrs)if(n.hasAttribute(a)){const v=n.getAttribute(a),w=translate(v);if(v!==w)n.setAttribute(a,w)}
   for(const child of n.childNodes)localize(child);
  }
@@ -144,7 +130,7 @@ function guides(){
  const help=$('mapQuizTitleHelpPanel'),install=$('mapQuizTitleInstallPanel');
  if(help&&!help.dataset.tw){
   help.dataset.tw='1';
-  help.innerHTML='<h2 class="map-help-title">遊戲說明</h2><p>點選「開始遊戲」即可從上次進度繼續。「重新開始」會保留學習紀錄。</p><h3>認識日本 47 都道府縣</h3><p>觀察地圖標示的位置，從選項中選出正確的地名。遇到小島時，可以用兩指放大地圖。</p><p>「輸入漢字」支援繁體字與日文漢字，例如「廣島縣」或「<span lang="ja">広島県</span>」。也可以試試看輪廓和旗幟猜地名。</p><h3>找位置</h3><p>看地名，在地圖上點選答案。Lv.1 會標示目標，答錯可以重試。也能選擇單一地區練習。</p><h3>首府與學習</h3><p>首府指都道府縣政府所在地。使用學習地圖查看答題紀錄，點選書本圖示複習已收集的小知識。</p><p>點選衣架幫紗奈換裝。首頁的月亮可切換夜間模式，地球圖示可切換語言。部分進階功能需購買完整版。</p>';
+  help.innerHTML='<h2 class="map-help-title">遊戲說明</h2><p>點選「開始遊戲」即可從上次進度繼續。「重新開始」會保留學習紀錄。</p><h3>認識日本 47 都道府縣</h3><p>觀察地圖標示的位置，從選項中選出正確的地名。遇到小島時，可以用兩指放大地圖。</p><p>「輸入漢字」支援繁體字與日文漢字，例如「廣島縣」或「<span lang="ja">広島県</span>」。也可以試試看輪廓和旗幟猜地名。</p><h3>找位置</h3><p>看地名，在地圖上點選答案。Lv.1 會標示目標，答錯可以重試。也能選擇單一地區練習。</p><h3>首府與學習</h3><p>首府指都道府縣政府所在地。使用學習地圖查看答題紀錄，點選書本圖示複習已收集的小知識。</p><p>點選衣架幫紗奈換裝。首頁的月亮可切換夜間模式，點選語言按鈕即可切換到下一種語言。部分進階功能需購買完整版。</p>';
  }
  if(install&&!install.dataset.tw){
   install.dataset.tw='1';
