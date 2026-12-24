@@ -288,3 +288,10 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   script.src=new URL('character-tw.js?v=2',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
+
+/* Shared two-row title preferences */
+(()=>{
+ const script=document.createElement('script');
+ script.src='../common/title-preferences.js?v=1';
+ document.head.appendChild(script);
+})();
