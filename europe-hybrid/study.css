@@ -170,6 +170,7 @@
 .tip-label text{font:bold 38px system-ui,sans-serif;paint-order:stroke;stroke:#fffef8;stroke-width:9;stroke-linejoin:round}
 #usaPanel.us-install{background:#0e1c46;color:#fff;border:1px solid #e9c56d;padding:clamp(12px,3vw,24px);font-size:clamp(16px,3.8vw,20px)}
 #usaPanel.us-install header{color:#ffda77;font-size:1.25em;padding:0 6px}
+#usaPanel.us-install header button[data-close]{color:#153856;background:#ffdf88;font-size:clamp(14px,3.6vw,16px);font-weight:800;min-height:44px;white-space:nowrap;flex-shrink:0}
 #usaPanel.us-install article{font-weight:400;line-height:1.65;overflow-wrap:anywhere}
 #usaPanel.us-install h3{color:#ffda77;font-size:1.12em;margin-top:1.25em}
 #usaPanel.us-install ol{padding-left:1.6em;margin:.35em 0}
