@@ -70,7 +70,7 @@
           <stop stop-color="#b5d2d6"/><stop offset="1" stop-color="#6696ac"/>
         </linearGradient>
       </defs>
-      <circle cx="431" cy="77" r="34" fill="#e9bd72" opacity=".75"/>
+      <circle class="hybrid-sun" cx="431" cy="77" r="34" fill="#e9bd72" opacity=".75"/>
       <!-- Soft distant hills, then the river valley. -->
       <path d="M0 121Q50 92 104 106T209 128Q268 104 321 111T480 93V300H0Z" fill="#c6d9cc"/>
       <path d="M0 145Q86 114 151 142T278 141Q367 113 480 133V300H0Z" fill="#9fbbb7"/>
@@ -120,6 +120,7 @@
   const panel=document.createElement('dialog');
   panel.id='usaPanel';
   document.body.append(home,panel);
+  window.hybridNight?.mount(home);
   const wrap=$('.wrap');
   function show(on){
     if(on) app.home(); else app.resume();
@@ -163,7 +164,7 @@
     const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.swan-near'),far=bird.querySelector('.swan-far');
     let timer,frame,first=true;
     const range=(a,b)=>a+Math.random()*(b-a);
-    const allowed=()=>!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
+    const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
     function schedule(){
       clearTimeout(timer);cancelAnimationFrame(frame);bird.style.display='none';
       if(allowed())timer=setTimeout(fly,first?range(3500,6500):range(24000,42000));
@@ -191,6 +192,7 @@
     const observer=new MutationObserver(schedule);
     observer.observe(home,{attributes:true,attributeFilter:['hidden']});
     observer.observe(panel,{attributes:true,attributeFilter:['open']});
+    document.addEventListener('hybrid-theme-change',schedule);
     document.addEventListener('visibilitychange',schedule);
     reduced.addEventListener('change',schedule);
     schedule();
@@ -423,6 +425,7 @@
     let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
     function fitRegion(){if(!area)return fit();const boxes=areas[area].map(c=>app.data[c].bbox);const x0=Math.min(...boxes.map(b=>b[0])),y0=Math.min(...boxes.map(b=>b[1])),x1=Math.max(...boxes.map(b=>b[2])),y1=Math.max(...boxes.map(b=>b[3]));fit(Math.max(1,Math.min(4,1003/(x1-x0+100),980/(y1-y0+100))),(x0+x1)/2,(y0+y1)/2);}
     const melody=window.quizCorrect.create(en?'_en_blank':'_blank');
+    if(window.hybridNight) prefs.night=window.hybridNight.active;
     const night=get('#usNight');
     function syncNight(){
       const active=!!prefs.night;
@@ -430,7 +433,7 @@
       night.setAttribute('aria-checked',String(active));
       night.querySelector('span').textContent=active?'ON':'OFF';
     }
-    night.onclick=()=>{prefs.night=!prefs.night;syncNight();save()};
+    night.onclick=()=>{prefs.night=!prefs.night;window.hybridNight?.set(prefs.night);syncNight();save()};
     syncNight();
     prefs.sound ??= app.sound();
     prefs.history ||= [[],[]];
