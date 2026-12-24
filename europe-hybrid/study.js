@@ -91,6 +91,65 @@
   $('.map-card').insertAdjacentHTML('beforeend',`<a class="us-switch" href="${link}?play=1">${t('EN','日本語')}</a>`);
   const params=new URLSearchParams(location.search);
   show(!['play','mode','region'].some(k=>params.has(k)));
+
+  // A white swan glides across the title map, with a few slow wing beats.
+  function setupSwan(){
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const main=home.querySelector('main');
+    const wing=`
+      <path fill="#fffefa" stroke="#77919f" stroke-width="1.35" d="M-4 4C-12-9-29-23-40-39L-59-66Q-61-71-56-68L-39-50L-47-72Q-44-77-39-68L-25-47L-30-72Q-26-75-22-65L-12-42L-10-61Q-5-64-2-52L5-28Q13-9 9 5Z"/>
+      <path fill="#cbdde4" d="M-4 5Q-10-14-26-32L-39-50L-26-42L-13-31L-20-49L-9-31L0-31Q8-14 6 2Z"/>
+      <path fill="none" stroke="#92acb7" stroke-width="1" stroke-linecap="round" d="M-13-18Q-29-31-39-50M-8-20L-25-47M-3-20L-12-42"/>
+    `;
+    main.insertAdjacentHTML('beforeend',`
+      <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none">
+        <g stroke-linejoin="round">
+          <g class="swan-far">${wing}</g>
+          <path fill="#f9faf7" stroke="#78939f" stroke-width="1.4" d="M-48-4L-67-12L-58-1L-68 5L-45 7Q-27 16 5 12Q20 10 29 1Q40-3 56-5L73-7Q80-8 80-14Q73-23 64-16L58-12Q39-13 23-10Q11-17-15-14Q-38-13-48-4Z"/>
+          <path fill="#d5e4e9" d="M-50 3Q-26 12 6 10Q18 8 29 1L55-5Q34 0 24-1Q16 1 8 4Q-17 6-36 0Z"/>
+          <path fill="#24343d" d="M76-15L80-14L82-9L77-7L72-9Z"/>
+          <path fill="#f3a247" stroke="#78513c" stroke-width="1" d="M80-14L95-10L82-8Z"/>
+          <circle cx="73" cy="-14.3" r="1.7" fill="#172b37"/>
+          <path fill="none" stroke="#647d89" stroke-width="2" stroke-linecap="round" d="M-41 4L-54 9L-63 7M-38 5L-52 12L-60 11"/>
+          <g class="swan-near">${wing}</g>
+        </g>
+      </svg>`);
+    const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.swan-near'),far=bird.querySelector('.swan-far');
+    let timer,frame,first=true;
+    const range=(a,b)=>a+Math.random()*(b-a);
+    const allowed=()=>!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
+    function schedule(){
+      clearTimeout(timer);cancelAnimationFrame(frame);bird.style.display='none';
+      if(allowed())timer=setTimeout(fly,first?range(3500,6500):range(24000,42000));
+    }
+    function fly(){
+      if(!allowed())return schedule();
+      first=false;bird.style.display='block';
+      const start=performance.now(),duration=range(8500,11000),reverse=Math.random()<.5,altitude=range(.30,.38);
+      function move(now){
+        if(!allowed())return schedule();
+        const u=Math.max(0,(now-start)/duration);
+        if(u>=1)return schedule();
+        const w=main.clientWidth,h=main.clientHeight,bw=bird.clientWidth;
+        const x=(reverse?1-u:u)*(w+2*bw)-bw;
+        const y=h*(altitude+.035*Math.sin(u*2*Math.PI)-.025*u);
+        const beat=(.5+.5*Math.cos(u*2*Math.PI*7))*(.7+.3*Math.cos(u*2*Math.PI));
+        const lift=.30+.65*beat;
+        bird.style.transform=`translate3d(${x}px,${y}px,0) scaleX(${reverse?-1:1}) rotate(${-4+5*Math.sin(u*2*Math.PI)}deg)`;
+        near.setAttribute('transform',`scale(1 ${lift}) skewX(${6*(1-lift)})`);
+        far.setAttribute('transform',`translate(1 -3) scale(.85 ${-.55-.35*beat})`);
+        frame=requestAnimationFrame(move);
+      }
+      frame=requestAnimationFrame(move);
+    }
+    const observer=new MutationObserver(schedule);
+    observer.observe(home,{attributes:true,attributeFilter:['hidden']});
+    observer.observe(panel,{attributes:true,attributeFilter:['open']});
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change',schedule);
+    schedule();
+  }
+  setupSwan();
   if(params.has('play')) history.replaceState(null,'',location.pathname);
   const help=t([
     ['日本語・英語切替','表紙のEnglishボタンで切り替えられます。購入状態は共通で、学習記録と白地図のベストは言語別です。'],
