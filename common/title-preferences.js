@@ -70,7 +70,7 @@
   const box=document.createElement('label');
   box.className='quizLanguageBox';
   box.title=label;
-  const visible=document.createElement('span');
+  const visible=document.createElement('bdi');
   visible.setAttribute('aria-hidden','true');
   visible.textContent='🌐 '+names[current];
   const select=document.createElement('select');
