@@ -63,7 +63,7 @@
       ${Object.entries(items).map(([k,v])=>`<button data-go="${k}">${v} <i>▸</i>${k==='buy'?'<small>'+t('300円','¥300')+'</small>':''}</button>`).join('')}
     </nav>
     <svg class="us-land" aria-hidden="true" viewBox="0 0 480 165" preserveAspectRatio="none">
-      <circle cx="425" cy="74" r="40" fill="#ffbf54"/>
+      <circle class="hybrid-sun" cx="425" cy="74" r="40" fill="#ffbf54"/>
       <path fill="#eda469" d="M0 56L28 69 71 42 175 103 318 95 380 63 426 92 480 55V165H0"/>
       <path fill="#ce6241" d="M0 25H32L36 57 42 60 49 85 124 110 378 116 406 99 414 68 421 65 423 39H432L434 62 441 64 443 77 480 88V165H0"/>
       <path fill="#993d32" d="M0 77L32 93 94 119 303 140 380 118 453 100 459 59 480 58V165H0"/>
@@ -84,6 +84,7 @@
   const panel=document.createElement('dialog');
   panel.id='usaPanel';
   document.body.append(home,panel);
+  window.hybridNight?.mount(home);
   const wrap=$('.wrap');
   function show(on){
     if(on) app.home();
@@ -149,7 +150,7 @@
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       sky.style.display='none';
-      if(!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches)
+      if(!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches)
         timer=setTimeout(fly,range(7000,15000));
     }
     // Use the same 480-unit width as the desert illustration, even in tall windows.
@@ -167,7 +168,7 @@
     const smooth=v=>clamp(v)**2*(3-2*clamp(v));
     const curve=(a,b,c,d,u)=>a*(1-u)**3+3*b*u*(1-u)**2+3*c*u*u*(1-u)+d*u**3;
     function fly(){
-      if(home.hidden||panel.open||document.hidden||reduced.matches) return;
+      if(window.hybridNight?.active||home.hidden||panel.open||document.hidden||reduced.matches) return;
       resize();
       const start=performance.now(),pace=range(.94,1.08);
       const radius=range(130,159),center=range(229,256),rest=range(4,7);
@@ -233,6 +234,7 @@
     const observer=new MutationObserver(schedule);
     observer.observe(home,{attributes:true,attributeFilter:['hidden']});
     observer.observe(panel,{attributes:true,attributeFilter:['open']});
+    document.addEventListener('hybrid-theme-change',schedule);
     document.addEventListener('visibilitychange',schedule);
     reduced.addEventListener('change',schedule);
     schedule();
@@ -498,6 +500,7 @@
     lens.onclick=get('.us-zoom').onclick=()=>zoom.scale>1?fit():fit(2.6,790,180);
     let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
     const melody=window.quizCorrect.create('_blank');
+    if(window.hybridNight) prefs.night=window.hybridNight.active;
     const night=get('#usNight');
     function syncNight(){
       const active=!!prefs.night;
@@ -505,7 +508,7 @@
       night.setAttribute('aria-checked',String(active));
       night.querySelector('span').textContent=active?'ON':'OFF';
     }
-    night.onclick=()=>{prefs.night=!prefs.night;syncNight();save()};
+    night.onclick=()=>{prefs.night=!prefs.night;window.hybridNight?.set(prefs.night);syncNight();save()};
     syncNight();
     prefs.sound ??= app.sound();
     prefs.history ||= [[],[]];
