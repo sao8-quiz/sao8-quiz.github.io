@@ -28,7 +28,7 @@
     }
     location.reload();
   }
-  const booth = '';
+  const booth = 'https://sao8.booth.pm/items/9496860';
   function prepareLink(link) {
     if (booth) { link.href = booth; return; }
     link.removeAttribute('href');

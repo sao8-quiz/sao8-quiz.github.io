@@ -232,9 +232,9 @@
       <div class="pt-msg" role="status"></div>
       <p>${t('ホーム画面やパソコンに地図のアイコンを追加すると、次回からそのアイコンでクイズを開けます。','Add the map icon to your home screen or computer to open the quiz directly next time.')}</p>
       <p>${t('LINEなどのアプリから開いた場合は、下のボタンでURLをコピーしてください。iPhoneではSafari、AndroidではChromeを開き、アドレス欄に貼り付けてこのページを開きます。','If you opened the quiz inside another app, copy the link below. Open Safari on iPhone or Chrome on Android, paste the link into the address bar and open the page.')}</p>
-      <button class="pt-cb">📋 ${t('ゲームのURLをコピー','Copy game URL')}</button>
+      <button class="pt-cb">📋 ${t('このページのURLをコピー','Copy page URL')}</button>
       <div class="pt-feedback" role="status"></div>
-      <input class="pt-url" aria-label="${t('ゲームのURL','Game URL')}" readonly hidden>
+      <input class="pt-url" aria-label="${t('このページのURL','Page URL')}" readonly hidden>
       <h3>iPhone (Safari)</h3>
       <ol>
         <li>${t('Safariの「共有」（四角から上矢印が出たマーク）をタップします。見つからないときは「…」を開きます。','Tap Share (the square with an upward arrow) in Safari. If you don’t see it, tap More (…).')}</li>
