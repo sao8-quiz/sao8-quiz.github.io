@@ -353,6 +353,9 @@
       <strong id="usHeading"></strong>
     </div>
     <div class="us-clock">
+      <button type="button" id="usNight" role="switch" aria-label="${t('ナイトモード','Night mode')}" title="${t('ナイトモード','Night mode')}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.8 14.2A9.5 9.5 0 0 1 9.8 3.1A9.6 9.6 0 1 0 20.8 14.2Z"/></svg><span></span>
+      </button>
       <button id="usTimer" role="switch" aria-label="${t('タイムトライアル','Time trial')}">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></svg><span></span>
       </button>
@@ -420,6 +423,15 @@
     let subject=0,order=0,area=0,total,run,start,elapsed,miss,streak;
     function fitRegion(){if(!area)return fit();const boxes=areas[area].map(c=>app.data[c].bbox);const x0=Math.min(...boxes.map(b=>b[0])),y0=Math.min(...boxes.map(b=>b[1])),x1=Math.max(...boxes.map(b=>b[2])),y1=Math.max(...boxes.map(b=>b[3]));fit(Math.max(1,Math.min(4,1003/(x1-x0+100),980/(y1-y0+100))),(x0+x1)/2,(y0+y1)/2);}
     const melody=window.quizCorrect.create(en?'_en_blank':'_blank');
+    const night=get('#usNight');
+    function syncNight(){
+      const active=!!prefs.night;
+      panel.classList.toggle('us-night',active);
+      night.setAttribute('aria-checked',String(active));
+      night.querySelector('span').textContent=active?'ON':'OFF';
+    }
+    night.onclick=()=>{prefs.night=!prefs.night;syncNight();save()};
+    syncNight();
     prefs.sound ??= app.sound();
     prefs.history ||= [[],[]];
     prefs.labels ||= 0;
@@ -487,7 +499,7 @@
     }
     get('#usMenu').onclick=()=>{
       const menu=document.createElement('dialog');
-      menu.className='us-sheet';
+      menu.className=prefs.night?'us-sheet us-night':'us-sheet';
       const history=prefs.history[subject];
       menu.innerHTML=`<h2>${t('白地図メニュー','Map menu')}</h2>
         <div class="us-record"><span></span><button class="clear">${resetBest}</button></div>
@@ -556,7 +568,7 @@
       const accuracy=Math.round(100*total/(total+miss));
       const time=elapsed?clock(elapsed):'';
       const sheet=document.createElement('dialog');
-      sheet.className='us-sheet';
+      sheet.className=prefs.night?'us-sheet us-night':'us-sheet';
       sheet.setAttribute('aria-labelledby','usResultTitle');
       const line=(label,value)=>`<div class="us-record"><span>${label}</span><strong>${value}</strong></div>`;
       sheet.innerHTML=`<h2 id="usResultTitle">${t(total+'問クリア！',total+' completed!')}</h2>
@@ -633,7 +645,7 @@
       get('.us-board .us-feedback')?.remove();
       if(c!==pick.value){
         miss++;streak=0;showFeedback();if(prefs.sound)window.playQuizMiss(app.getAudioCtx());stats();
-        paths[c].animate([{fill:'#eb6850'},{fill:'white'}],350);return;
+        paths[c].animate([{fill:'#eb6850'},{fill:getComputedStyle(paths[c]).fill}],350);return;
       }
       streak++;
       if(prefs.sound)play(streak);
