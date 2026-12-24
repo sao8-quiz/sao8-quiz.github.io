@@ -250,3 +250,16 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   localeScript.src = new URL('../japan-sana/sana-tw.js?v=2', document.currentScript.src).href;
   document.head.appendChild(localeScript);
 }
+
+/* Rock's two title pages use one dialog for both restart and full reset.
+   Send only the keep-records action directly through the standard launcher. */
+(function () {
+  if (!document.getElementById('rockFresh') ||
+      typeof window.requestRockReset !== 'function' ||
+      typeof window.enterRockGame !== 'function') return;
+  const original = window.requestRockReset;
+  window.requestRockReset = function (kind) {
+    if (kind === 'fresh') return window.enterRockGame('fresh');
+    return original.call(this, kind);
+  };
+})();
