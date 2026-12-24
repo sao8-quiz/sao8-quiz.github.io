@@ -831,6 +831,7 @@
       panel.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printMap(codes.filter(c=>list.includes(c)),capital,b.dataset.print==='1'));
       panel.querySelector('.done').onclick=()=>panel.close();
     };
+    if(window.hybridNight) state.blankNight=window.hybridNight.active;
     const night=dlg.querySelector('.blank-night');
     function syncNight(){
       const active=!!state.blankNight;
@@ -838,7 +839,7 @@
       night.setAttribute('aria-checked',String(active));
       night.querySelector('span').textContent=active?'ON':'OFF';
     }
-    night.onclick=()=>{state.blankNight=!state.blankNight;syncNight();save()};
+    night.onclick=()=>{state.blankNight=!state.blankNight;window.hybridNight?.set(state.blankNight);syncNight();save()};
     syncNight();
     const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
     const best=dlg.querySelector('.best');
