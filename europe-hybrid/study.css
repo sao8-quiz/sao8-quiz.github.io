@@ -281,3 +281,16 @@
 @media(max-width:380px){#usaPanel .us-group:has([data-order]) button{font-size:10px;padding:3px 0}.mode-btn[data-mode=capital]{font-size:.68rem}}
 
 .hybrid-tone{font-size:11px!important;letter-spacing:-.08em;min-width:24px}
+
+/* Keep the entire Europe map above a single row of controls on portrait phones. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #usaPanel.us-blank[open] { padding: 6px; gap: 4px; }
+  .us-blank .us-board { --controls: 48px; }
+  .us-blank .us-actions { grid-auto-flow: column; gap: 8px; bottom: 7px; }
+  #usaPanel.us-blank .us-lens { bottom: 4px; }
+  .us-blank .us-board .us-feedback { left: 50%; bottom: 52px; }
+  .us-blank section { gap: 3px; }
+}
+@media (max-width: 600px) and (orientation: portrait) and (min-height: 551px) {
+  #usaPanel.us-blank .us-group:not(.eu-area-grid) button { min-height: 32px; }
+}
