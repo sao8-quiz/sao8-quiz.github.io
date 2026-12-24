@@ -259,3 +259,43 @@
   .round-summary p,.round-summary .us-feedback{margin:4px auto}
   #usaPanel .round-summary button{padding:5px;margin:3px 0}
 }
+
+/* USA blank map only. Leave the map and its gesture surface at full size. */
+#usaPanel.us-blank .us-clock{gap:clamp(2px,1vw - 1.7px,5px)}
+#usaPanel #usNight{gap:2px;padding-inline:4px;font-size:11px}
+#usaPanel #usNight svg{flex:none}
+@container(max-width:410px){
+  #usaPanel #usNight{padding-inline:2px;font-size:10px}
+  #usNight svg{width:14px}
+  #usaPanel #usTimer{padding-inline:2px;gap:1px}
+  #usTimer span::before{display:none}
+  #usTimer span{padding:2px;font-size:10px}
+  .us-time small{display:none}
+  #usaPanel #usMenu,#usaPanel #usSound{padding-inline:2px}
+  #usMiss,.us-time{font-size:11px}
+}
+@container(max-width:343px){
+  #usaPanel #usMenu,#usaPanel #usSound,#usMiss,.us-time{font-size:10px}
+  #usaPanel #usTone{min-width:24px;padding-inline:1px}
+  #usTimer svg{width:14px}
+}
+#usaPanel.us-blank.us-night,.us-sheet.us-night{color-scheme:dark;background:#101a2b;color:#e6f0fa}
+#usaPanel.us-night .us-board{background:#081527}
+#usaPanel.us-night .us-board path{fill:#344e69;stroke:#a2c7df;stroke-width:1.5}
+#usaPanel.us-night .us-board path.done{fill:#38bba5;stroke:#133b4c}
+#usaPanel.us-night .us-board circle{fill:#ffad54;stroke:#182c42}
+#usaPanel.us-night .us-board rect{fill:#14273e;stroke:#a1c6db}
+#usaPanel.us-night .us-board text{fill:#f0f8ff}
+#usaPanel.us-night button,#usaPanel.us-night .us-clock button,#usaPanel.us-night :is(#usMenu,#usTimer,#usNight,#usTone),.us-sheet.us-night button,
+#usaPanel.us-night #usLog b{background:#20354b;color:#edf5fc;border-color:#57748b}
+#usaPanel.us-night button[aria-pressed=true],#usaPanel.us-night #usLog b:first-child,
+#usaPanel.us-night :is(#usNight,#usTimer,#usSound)[aria-checked=true],.us-sheet.us-night :is(.done,[aria-pressed=true]){background:#10686b;border-color:#5dcebc;color:#fff}
+#usaPanel.us-night #usNight svg{color:#ffdd83}
+#usaPanel.us-night .us-history{background:#16283b;border-color:#3c5c72}
+#usaPanel.us-night #usHeading,.us-sheet.us-night small{color:#bcd7ea}
+#usaPanel.us-night .us-q select,#usaPanel.us-night .us-q option{animation:none;color:#ffe3a2;background-color:#302d29;border-color:#e5ad56}
+#usaPanel.us-night .us-q select:enabled{appearance:auto;-webkit-appearance:auto;background-image:none;padding-inline:3px}
+#usaPanel.us-night :is(#usReset,#usBest,#usMiss),.us-sheet.us-night .clear{color:#ffb792;border-color:#bc775e}
+#usaPanel.us-night .us-actions [data-close],#usaPanel.us-night .us-q .round-results{color:#ffe3a2;background:#443725;border-color:#c9994c}
+.us-night .us-feedback.incorrect{background:#4e2537;color:#ffd5df;border-color:#da8298}
+#usaPanel.us-night .choose-next{background:#101a2b;box-shadow:0 0 0 4px #101a2b}
