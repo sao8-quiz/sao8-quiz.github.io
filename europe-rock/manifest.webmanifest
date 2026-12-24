@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "ロックちゃんと行く！ヨーロッパ地図クイズ",
-  "short_name": "欧州地図クイズ",
+  "name": "ロックちゃん 欧州地図クイズ",
+  "short_name": "ロックちゃん 欧州地図クイズ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
