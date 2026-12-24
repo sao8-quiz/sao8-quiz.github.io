@@ -36,6 +36,7 @@
   // USA and Japan originally tracked mistakes but not elapsed time. Track new
   // quiz runs only, without altering the game's saved progress or other apps.
   const timedEdition=path==='usa-muse'||path==='japan-sana';
+  const specialEdition=path==='europe-rock'||path==='asia-deep'||timedEdition;
   const museTimingKey=path==='japan-sana'?'sana_clear_timing_v1':'muse_clear_timing_v1';
   let museTiming={runs:{},bests:{}}, museRunning=null, museClock=0, museLastSave='';
   if(timedEdition) {
@@ -271,11 +272,11 @@
   const specialArt = {normal:'clear-normal.webp',perfect:'clear-perfect.webp',best:'clear-best.webp',secret:'clear-secret.webp',christmas:'clear-christmas.webp'};
   function specialVariant(r) {
     const key=r.key+':'+r.regionValue;
-    const storage=path==='japan-sana'?'sana_clear_card_choices_v1':path==='usa-muse'?'muse_clear_card_choices_v1':'rock_clear_card_choices_v1';
+    const storage=path==='asia-deep'?'deep_clear_card_choices_v1':path==='japan-sana'?'sana_clear_card_choices_v1':path==='usa-muse'?'muse_clear_card_choices_v1':'rock_clear_card_choices_v1';
     let memo={}, fingerprint='';
     try {
       const muse=timedEdition;
-      const state=muse?museState(r.key):JSON.parse(localStorage.getItem('rock_wq_state_v1')||'{}')[r.key];
+      const state=muse?museState(r.key):JSON.parse(localStorage.getItem(path==='asia-deep'?'deep_saq_state_v1':'rock_wq_state_v1')||'{}')[r.key];
       if(muse&&state&&Array.isArray(state.queue)&&(state.idx>=state.queue.length||Object.keys(state.answered||{}).length>=Number(state.total||50))) {
         const run=museOutcome(r.key,r.regionValue);
         fingerprint=JSON.stringify([museFingerprint(state),run?.id||'legacy']);
@@ -299,7 +300,7 @@
     const c=canvas.getContext('2d');if(!c)throw Error('canvas');
     const w=1160,h=w*img.height/img.width,x=20,y=(584-h)/2+5;
     const backdrop=c.createLinearGradient(0,0,1200,630);
-    backdrop.addColorStop(0,path==='japan-sana'?'#410419':path==='usa-muse'?'#061744':'#180d29');backdrop.addColorStop(1,path==='japan-sana'?'#8e294e':path==='usa-muse'?'#153e8d':'#3b1e53');c.fillStyle=backdrop;c.fillRect(0,0,1200,630);
+    backdrop.addColorStop(0,path==='asia-deep'?'#061535':path==='japan-sana'?'#410419':path==='usa-muse'?'#061744':'#180d29');backdrop.addColorStop(1,path==='asia-deep'?'#155566':path==='japan-sana'?'#8e294e':path==='usa-muse'?'#153e8d':'#3b1e53');c.fillStyle=backdrop;c.fillRect(0,0,1200,630);
     c.strokeStyle='#e8c46a';c.lineWidth=2;rounded(c,8,8,1184,614,12);c.stroke();
     c.drawImage(img,x,y,w,h);
     c.textBaseline='middle';
@@ -307,20 +308,27 @@
       // Replace only the Japanese heading area; preserve the character illustration.
       const left=x+11, top=y+11, width=w*.54-11, hh=h-22;
       const mask=c.createLinearGradient(left,0,left+width,0);
-      const maskColor=path==='japan-sana'?'#4b081f':path==='usa-muse'?'#071e61':'#28152e';mask.addColorStop(0,maskColor);mask.addColorStop(.88,maskColor);mask.addColorStop(1,maskColor+'00');
+      const maskColor=path==='asia-deep'?'#071939':path==='japan-sana'?'#4b081f':path==='usa-muse'?'#071e61':'#28152e';mask.addColorStop(0,maskColor);mask.addColorStop(.88,maskColor);mask.addColorStop(1,maskColor+'00');
       c.fillStyle=mask;c.fillRect(left,top,width,hh);
       c.fillStyle='#ffe39a';
-      fit(c,path==='japan-sana'?'Travel with Sana!':path==='usa-muse'?'Travel with Mu!':'Travel with Rock!',x+w*.075,y+h*.11,32,w*.36);
-      fit(c,path==='japan-sana'?'Japan 47 Prefectures Map Quiz':path==='usa-muse'?'USA 50 States Map Quiz':'Europe Map Quiz',x+w*.075,y+h*.20,31,w*.36);
+      fit(c,path==='asia-deep'?'Travel with Deep!':path==='japan-sana'?'Travel with Sana!':path==='usa-muse'?'Travel with Mu!':'Travel with Rock!',x+w*.075,y+h*.11,32,w*.36);
+      fit(c,path==='asia-deep'?'Asia Map Quiz':path==='japan-sana'?'Japan 47 Prefectures Map Quiz':path==='usa-muse'?'USA 50 States Map Quiz':'Europe Map Quiz',x+w*.075,y+h*.20,31,w*.36);
       const headings={normal:r.study?'STUDY COMPLETE!':'QUIZ COMPLETE!',perfect:'NO MISTAKES!',best:'NEW PERSONAL BEST!',secret:'SECRET',christmas:'CHRISTMAS SPECIAL'};
       fit(c,headings[variant],x+w*.065,y+h*.34,44,w*.38);
       c.strokeStyle='#e8c46a';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.065,y+h*.47);c.lineTo(x+w*.39,y+h*.47);c.stroke();
     }
     // The approved layout intentionally leaves the lower-left dark panel free.
     const lines=[(en?'Mode: ':'モード：')+r.mode,en?r.count:'対象：'+r.count,...r.metrics];
-    const start=y+h*.555,step=h*(timedEdition?.069:.078);
+    const compact=timedEdition||path==='asia-deep';
+    const deepCard=path==='asia-deep';
+    const start=y+h*.555,step=h*(deepCard?.057:compact?.069:.078);
+    if(deepCard&&!en){
+      const left=x+w*.095, width=w*.38, fade=c.createLinearGradient(left,0,left+width,0);
+      fade.addColorStop(0,'#061535c9');fade.addColorStop(.72,'#061535b0');fade.addColorStop(1,'#06153500');
+      c.fillStyle=fade;c.fillRect(left,start-step*.52,width,step*Math.min(5,lines.length));
+    }
     c.shadowColor='#160b25';c.shadowBlur=3;
-    lines.slice(0,5).forEach((line,i)=>{c.fillStyle=i===0?'#ffe6ac':'#fff';fit(c,line,x+w*(timedEdition?.07:.05),start+i*step,Math.min(30,step*(timedEdition?.86:.82)),w*.335);});
+    lines.slice(0,5).forEach((line,i)=>{c.fillStyle=i===0?'#ffe6ac':'#fff';fit(c,line,x+w*(deepCard?.105:compact?.07:.05),start+i*step,Math.min(30,step*(deepCard?.92:compact?.86:.82)),w*.335);});
     c.shadowBlur=0;c.fillStyle='#ffe5a6';
     c.textAlign='center';fit(c,canonical.slice(8),600,599,25,1110,false);
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('blob')),'image/png'));
@@ -328,7 +336,7 @@
   async function make(r) {
     let img;
     const selected=artChoice;
-    if((path==='europe-rock'||timedEdition) && selected && Object.values(specialArt).includes(selected)) {
+    if(specialEdition && selected && Object.values(specialArt).includes(selected)) {
       try { img=await loadArt(selected);const variant=Object.keys(specialArt).find(k=>specialArt[k]===selected);return await makeSpecialCard(r,img,variant); }
       catch (_) { img=await loadArt(ed.arts[0]); }
     } else img=await loadArt();
@@ -356,7 +364,7 @@
     signature=sig;failed=false;file=null;
     if(imageURL)URL.revokeObjectURL(imageURL);
     imageURL='';preview.hidden=true;save.hidden=true;native.hidden=true;fallback.hidden=true;
-    artChoice=(path==='europe-rock'||timedEdition) ? (artChoice&&sameResult&&retry?artChoice:specialArt[specialVariant(r)]) : ed.arts[Math.floor(Math.random()*ed.arts.length)];
+    artChoice=specialEdition ? (artChoice&&sameResult&&retry?artChoice:specialArt[specialVariant(r)]) : ed.arts[Math.floor(Math.random()*ed.arts.length)];
     x.setAttribute('aria-busy','true');status.textContent=en?'Preparing your result card…':'クリア記念画像を準備中…';
     preparing=(async()=>{
       try {
