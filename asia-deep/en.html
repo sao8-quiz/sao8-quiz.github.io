@@ -3334,7 +3334,7 @@ window.addEventListener('pagehide',stopVoice);
 syncVoice();
 function showTitle(){closePop();window.deepPause?.();title.hidden=false;document.body.classList.add('deep-title-open');panel.hidden=true;}
 function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh);stopVoice()}
-$('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>{if(confirm('Save your record and restart the Random quiz from the beginning?'))start(true)};$('deepBack').onclick=showTitle;
+$('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>start(true);$('deepBack').onclick=showTitle;
 voiceButton.onclick=()=>{
   voice=!voice;
   set('deep_title_voice',voice?'on':'off');
