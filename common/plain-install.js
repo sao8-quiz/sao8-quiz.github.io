@@ -154,11 +154,20 @@
     </g>
     <g class="owl-head">
       <path fill="#ae6940" stroke="#382738" stroke-width="2" d="M-26-55Q-30-62-29-74L-15-67Q0-73 15-67L29-74Q30-62 26-55C36-18-36-18-26-55Z"/>
+      <clipPath id="owlMask"><ellipse cx="0" cy="-49" rx="26.5" ry="19.5"/></clipPath>
+      <g clip-path="url(#owlMask)">
+        <g class="owl-nape" opacity="0">
+          <path fill="#8c4d38" d="M-27-48Q-14-36 0-44Q14-36 27-48V-27H-27Z"/>
+          <path fill="none" stroke="#e9af71" stroke-width="2.5" stroke-linecap="round" d="M-18-56l4 3 4-3M-4-52l4 3 4-3M10-56l4 3 4-3M-12-45l4 3 4-3M4-45l4 3 4-3M-3-38l3 2 3-2"/>
+        </g>
+        <g class="owl-face">
       <path fill="#fff0cf" d="M0-53C-17-75-37-48-17-35Q-9-30 0-30Q9-30 17-35C37-48 17-75 0-53Z"/>
       <path stroke="#754236" stroke-width="2.5" stroke-linecap="round" d="M-6-65l2 3M0-66v3M6-65l-2 3"/>
       <g class="owl-eyes"><use href="#owlEye" x="-12" y="-48"/><use href="#owlEye" x="12" y="-48"/></g>
       <path fill="#ffad37" stroke="#793b23" stroke-width="1.2" d="M-4-42Q0-46 4-42L0-35Z"/>
       <path stroke="#ee9a72" stroke-linecap="round" stroke-width="3" d="M-19-38h5M14-38h5"/>
+        </g>
+      </g>
     </g>
     <g class="owl-feet" fill="none" stroke="#ffbc56" stroke-width="4" stroke-linecap="round">
       <path d="M-13 0q1-9 4-2q3-6 4 2M5 0q1-9 4-2q3-6 4 2"/>
@@ -172,7 +181,9 @@
     const clamp=x=>Math.max(0,Math.min(x,1));
     const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
     const move=(node,t)=>node.setAttribute('transform',t);
-    let frame,timer,epoch;
+    const face=owl.querySelector('.owl-face'),nape=owl.querySelector('.owl-nape');
+    const duration=()=>30+30*Math.random();
+    let frame,timer,epoch,stay,turnAt,direction,blinks;
     function visible(){
       return window.hybridNight.active && title.isConnected && !title.hidden && !title.inert &&
         !document.hidden && !document.querySelector('#usaPanel[open],.study-dialog[open]') &&
@@ -184,13 +195,14 @@
     function draw(now){
       if(!visible())return cancel();
       const t=reduced.matches?5:(now-epoch)/1000;
-      if(t>=11.5){
+      const launch=3.6+stay;
+      if(t>=launch+3.1){
         cancel();timer=setTimeout(begin,18000+Math.random()*12000);return;
       }
       const box=stage.getBoundingClientRect(), card=start.getBoundingClientRect();
-      const w=box.width,h=box.height,unit=Math.min(w*.0023,1.57);
+      const w=box.width,h=box.height,unit=.8*Math.min(w*.0023,1.57);
       const px=card.right-box.left-24*unit, py=card.top-box.top;
-      let x=px,y=py,spread=0,beat=0,roll=0,tilt=0,squash=0;
+      let x=px,y=py,spread=0,beat=0,roll=0,tilt=0,squash=0,turn=0;
       if(t<3.6){
         // Long glide, then flare and settle on the upper edge.
         const u=t/3.6, progress=1-Math.pow(1-u,1.48);
@@ -200,14 +212,17 @@
         spread=1-ease((t-3.18)/.42);
         beat=Math.sin(2*Math.PI*(2.05*t+.20*t*t));
         roll=9*(1-u);tilt=-7*(1-u);
-      }else if(t<8.4){
-        const a=t-3.6;
-        squash=.14*Math.sin(Math.PI*clamp(a/.32))+.014*Math.sin(a*4)+.15*ease((a-4.48)/.32);
-        tilt=15*(ease((a-.6)/.36)-ease((a-1.9)/.5))-10*(ease((a-2.65)/.4)-ease((a-3.8)/.4));
-        spread=ease((a-4.52)/.28);beat=-spread;
+      }else if(t<launch){
+        const a=t-3.6,remaining=stay-a;
+        // Turn the head over one shoulder, pause, then look forward again.
+        turn=ease((a-turnAt)/.58)-ease((a-turnAt-2.1)/.65);
+        const glance=a%12;
+        squash=.14*Math.sin(Math.PI*clamp(a/.32))+.014*Math.sin(a*4)+.15*ease(1-remaining/.32);
+        tilt=(1-turn)*(15*(ease((glance-.6)/.36)-ease((glance-1.9)/.5))-10*(ease((glance-2.65)/.4)-ease((glance-3.8)/.4)))*ease(remaining);
+        spread=ease(1-remaining/.28);beat=-spread;
       }else{
         // Push off, climb and bank back across the sky.
-        const u=(t-8.4)/3.1;
+        const u=(t-launch)/3.1;
         x=px+unit*13*Math.sin(Math.PI*u)-(px+130*unit)*Math.pow(u,1.36);
         y=py-h*(.18*(1-Math.pow(1-u,5))+.09*u+.052*Math.sin(Math.PI*u));
         squash=.14*(1-ease(u*18));spread=1;beat=-Math.cos(2*Math.PI*(4.6*u*3.1-3.1*u*u));
@@ -217,9 +232,14 @@
       owl.style.width=(224*unit)+'px';
       owl.style.transform='translate3d('+(x-112*unit)+'px,'+(y-112*unit)+'px,0)';
       move(body,'rotate('+roll+') scale(1 '+(1-squash)+')');
-      const blink=[4.14,6.3,6.58,7.85].reduce((v,b)=>Math.max(v,1-Math.abs(t-b)/.095),0);
+      const blink=blinks.reduce((v,b)=>Math.max(v,1-ease((Math.abs(t-b)-.035)/.09)),0);
+      const angle=Math.PI*turn,side=direction*Math.sin(angle);
+      move(face,'translate('+(side*24)+' 0) scale('+(1-.48*turn)+' 1)');
+      face.setAttribute('opacity',1-ease((turn-.42)/.2));
+      move(nape,'translate('+(-side*24)+' 0)');
+      nape.setAttribute('opacity',ease((turn-.28)/.35));
       move(eyes,'translate(0 -48) scale(1 '+(1-.94*blink)+') translate(0 48)');
-      move(head,'rotate('+tilt+' 0 -46)');
+      move(head,'translate('+(side*2)+' '+(side*side*2)+') rotate('+(tilt+side*6)+' 0 -46)');
       move(feet,'translate(0 '+(-5*spread)+')');
       for(const side of [-1,1]){
         const angle=(1-spread)*88+spread*(beat*43+4);
@@ -227,14 +247,28 @@
       }
       owl.style.display='block';
       if(!reduced.matches){
-        if(t>3.65&&t<8.05)timer=setTimeout(()=>{frame=requestAnimationFrame(draw)},30);
+        if(t>3.65&&t<launch-.35)timer=setTimeout(()=>{frame=requestAnimationFrame(draw)},30);
         else frame=requestAnimationFrame(draw);
       }
     }
-    function begin(){epoch=performance.now();draw(epoch)}
+    function begin(){
+      stay=duration();
+      turnAt=stay*(.32+.3*Math.random());
+      direction=Math.random()<.5?-1:1;
+      blinks=[];
+      for(let a=1.9;a<stay-.45;a+=3+Math.random()*3){
+        blinks.push(3.6+a);
+        if(Math.random()<.25)blinks.push(3.6+a+.32);
+      }
+      epoch=performance.now();
+      draw(epoch);
+      if(reduced.matches&&visible())timer=setTimeout(()=>{
+        cancel();timer=setTimeout(begin,18000+Math.random()*12000);
+      },stay*1000);
+    }
     function restart(){
       cancel();
-      if(visible())timer=setTimeout(begin,reduced.matches?0:900);
+      if(visible())timer=setTimeout(begin,duration()*1000);
     }
     const obs=new MutationObserver(restart);
     obs.observe(title,{attributes:true,attributeFilter:['hidden','inert']});
@@ -243,7 +277,7 @@
     for(const ev of ['visibilitychange','hybrid-theme-change','plain-title-open','plain-title-close'])
       document.addEventListener(ev,restart);
     reduced.addEventListener('change',restart);
-    window.addEventListener('resize',()=>{if(reduced.matches)restart()});
+    window.addEventListener('resize',()=>{if(reduced.matches&&owl.style.display==='block')draw(performance.now())});
     restart();
   }
   window.hybridNight={
