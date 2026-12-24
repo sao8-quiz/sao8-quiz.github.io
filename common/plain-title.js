@@ -160,15 +160,28 @@
     #plainTitle .pt-stage:has(.pt-badge) .pt-index{display:none}
     #plainTitle .pt-menu .pt-b{background:#fffef7;color:#193c60;border:1.5px solid #2c5577;box-shadow:0 3px 0 #234d6e;border-radius:min(3cqw,14px)}
     #plainTitle .pt-menu .pt-start{background:#194875;color:white;border-color:#143c60;box-shadow:0 3px 0 #082e54}
-    #plainTitle .pt-menu .pt-start{position:relative;isolation:isolate;font-size:calc(min(5.6cqw,30px)*1.12);min-height:calc(min(15.8cqw,110px)*1.35);animation:ptStartPulse 3s ease-in-out infinite}
+    #plainTitle .pt-menu .pt-start{position:relative;isolation:isolate;font-size:calc(min(5.6cqw,30px)*1.12);min-height:calc(min(15.8cqw,110px)*1.35);animation:ptStartPulse 6s ease-in-out infinite}
     #plainTitle .pt-menu .pt-start small{color:#fff3e8}
     #plainTitle .pt-menu .pt-fresh{font-size:calc(min(5.6cqw,30px)*.78);min-height:calc(min(15.8cqw,110px)*.85)}
     #plainTitle .pt-menu .pt-fresh small{font-size:min(2.9cqw,15px)}
-    #plainTitle .pt-menu .pt-start::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);animation:ptStartTint 3s ease-in-out infinite}
-    @keyframes ptStartTint{0%,14%,86%,100%{opacity:0}44%,56%{opacity:1}}
+    #plainTitle .pt-menu .pt-start::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);animation:ptStartTint 6s ease-in-out infinite}
+    @keyframes ptStartTint{0%,7%,43%,50%,100%{opacity:0}22%,28%{opacity:1}}
     @keyframes ptStartPulse{
-      0%,14%,86%,100%{border-color:#143c60;box-shadow:0 3px 0 #082e54,0 0 0 0 rgba(235,60,40,0)}
-      44%,56%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+      0%,7%,43%,50%,100%{border-color:#143c60;box-shadow:0 3px 0 #082e54,0 0 0 0 rgba(235,60,40,0)}
+      22%,28%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+    }
+    /* Match the Europe/USA alternating six-second cycle for both Japan languages. */
+    @media (prefers-reduced-motion:no-preference){
+      #plainTitle .pt-stage .study-tools button.study-blank{position:relative;isolation:isolate;animation:ptBlankGlow 6s ease-in-out infinite}
+      #plainTitle .pt-stage .study-tools button.study-blank::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);opacity:0;animation:ptBlankTint 6s ease-in-out infinite}
+    }
+    @keyframes ptBlankTint{
+      0%,50%,57%,93%,100%{opacity:0}
+      72%,78%{opacity:1}
+    }
+    @keyframes ptBlankGlow{
+      0%,50%,57%,93%,100%{border-color:#73a5ac;box-shadow:0 0 0 #84271a,0 0 0 0 rgba(235,60,40,0)}
+      72%,78%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
     }
     @media (prefers-reduced-motion:reduce){
       #plainTitle .pt-menu .pt-start,#plainTitle .pt-menu .pt-start::before{animation:none}
