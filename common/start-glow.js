@@ -51,3 +51,123 @@
   script.src = new URL(document.getElementById("deepStart") ? "character-clear-share.js?v=8" : document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
   document.head.appendChild(script);
 })();
+
+/* Character title night scenes. Reuse each game's existing theme and storage. */
+(function () {
+  const id=['muse','sana','rock'].find(key=>document.getElementById(key+'Title'));
+  if (!id || document.getElementById('cqNight')) return;
+  const title=document.getElementById(id+'Title');
+  const language=title.querySelector('#langSwitch');
+  const main=document.getElementById(id==='rock'?'themeBtn':'themeToggle');
+  if (!language || !main) return;
+  const stage=language.parentElement;
+  const root=document.documentElement;
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  const scenes={
+    muse:{
+      sky:'#102976',accent:'#87dfff',moon:[213,36,18],
+      skyline:'M10 94L9 56 45 46 51 32 61 36 61 55 78 70 99 59 105 77 108 109 137 100 150 79 209 63 270 57 300 56 385 60 449 79 470 103 533 53 550 48 570 59 591 98 592 54 539 23 491 6 378 6 336 10 337 21 328 44 333 56 321 51 308 50 296 55 279 49 266 42 261 26 266 8 175 10 126 7 80 15 48 31Z',
+      stars:[[118,48],[163,26],[181,54],[242,23],[253,45],[350,27],[391,43],[423,25],[130,74],[26,85]],
+      lamps:[[54,41,14],[49,165,9],[537,67,8],[558,66,8],[553,137,8],[527,140,6],[507,143,6],[579,134,6]],
+      glints:[[122,65],[366,43],[43,295],[338,303],[566,404],[38,823],[296,955]]
+    },
+    sana:{
+      sky:'#3a1759',accent:'#ffaacb',moon:[208,46,20],
+      skyline:'M20 65L53 40 100 27 153 16 190 12 230 16 254 8 295 27 315 24 345 13 387 11 447 15 485 25 488 54 455 72 463 84 434 87 435 113 356 102 264 99 212 81 150 49 119 56 76 76Z',
+      stars:[[100,40],[153,36],[173,25],[246,36],[218,73],[279,56],[315,35],[388,65],[416,36],[443,56]],
+      lamps:[[481,78,8],[509,76,8],[488,99,8],[515,98,8],[484,118,10],[513,117,10],[499,20,7],[562,132,9]],
+      glints:[[135,39],[263,60],[407,46],[37,312],[537,332],[363,490],[78,879],[390,937]]
+    },
+    rock:{
+      sky:'#241053',accent:'#cdb7ff',moon:[190,42,21],
+      skyline:'M16 80L76 31 112 25 168 16 209 8 276 1 245 36 221 63 198 101 164 77 143 45 105 42 55 57 33 107Z M374 7L416 12 473 29 478 54 457 99 418 78Z',
+      stars:[[91,41],[158,26],[142,36],[214,20],[228,48],[183,82],[202,68],[413,42],[440,64],[460,37]],
+      lamps:[[57,104,7],[77,94,7],[98,85,7],[128,80,8],[64,128,8],[92,116,8],[113,110,8],[145,106,8],[490,31,9],[483,88,8],[493,89,8],[509,113,7]],
+      glints:[[144,38],[217,61],[438,44],[55,314],[327,345],[564,485],[315,885],[121,971]]
+    }
+  };
+  function nightSky(scene){
+    const {sky,accent,moon:[x,y,r],skyline,stars,glints,lamps}=scene;
+    return `<svg xmlns="http://www.w3.org/2000/svg" class="cq-evening" aria-hidden="true" focusable="false" viewBox="0 0 600 1066" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="cqSky" x2="0" y2="1"><stop stop-color="#030622"/><stop offset=".56" stop-color="${sky}"/><stop offset="1" stop-color="${sky}" stop-opacity=".28"/></linearGradient>
+        <linearGradient id="cqDusk" x2="0" y2="1"><stop stop-color="#03092b" stop-opacity=".51"/><stop offset=".64" stop-color="#090d35" stop-opacity=".22"/><stop offset="1" stop-color="#060927" stop-opacity="0"/></linearGradient>
+        <radialGradient id="cqShade" cx=".78" cy=".45" r=".78"><stop stop-color="#050831" stop-opacity="0"/><stop offset=".32" stop-color="#050831" stop-opacity=".09"/><stop offset=".82" stop-color="#030522" stop-opacity=".48"/><stop offset="1" stop-color="#030522" stop-opacity=".6"/></radialGradient>
+        <linearGradient id="cqFade" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".37" stop-color="white"/></linearGradient>
+        <mask id="cqFadeMask"><rect width="600" height="1066" fill="url(#cqFade)"/></mask>
+        <radialGradient id="cqMoonlight"><stop stop-color="#fff4cb" stop-opacity=".79"/><stop offset=".56" stop-color="${accent}" stop-opacity=".25"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cqLamp"><stop stop-color="#fffedd"/><stop offset=".24" stop-color="#ffdf8a" stop-opacity=".92"/><stop offset="1" stop-color="#ffaf47" stop-opacity="0"/></radialGradient>
+        <filter id="cqSoft" x="-10%" y="-35%" width="120%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+        <path id="cqStar" d="M0-8L1.4-1.5 7 0 1.4 1.5 0 8-1.4 1.5-7 0-1.4-1.5Z" fill="#fff7d7"/>
+      </defs>
+      <rect width="600" height="1066" fill="url(#cqShade)" mask="url(#cqFadeMask)"/>
+      <rect width="600" height="204" fill="url(#cqDusk)"/>
+      <path d="${skyline}" fill="url(#cqSky)" opacity=".93" filter="url(#cqSoft)"/>
+      <g transform="translate(${x} ${y}) scale(${r/20})">
+        <circle r="46" fill="url(#cqMoonlight)"/>
+        <path d="M8-18.33A20 20 0 1 0 19 6.24A17.5 17.5 0 0 1 8-18.33Z" fill="#ffedbd"/>
+      </g>
+      ${stars.map(([u,v],i)=>`<circle cx="${u}" cy="${v}" r="${1+i%3*.42}" fill="#e2f9ff"/>`).join('')}
+      <g class="cq-stars">${glints.map(([u,v])=>`<use href="#cqStar" x="${u}" y="${v}"/>`).join('')}</g>
+      <g class="cq-lights" fill="url(#cqLamp)">${lamps.map(([u,v,r])=>`<circle cx="${u}" cy="${v}" r="${r}"/>`).join('')}</g>
+    </svg>`;
+  }
+  const style=document.createElement('style');
+  style.textContent=`
+    .cq-stage{container-type:inline-size}
+    :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches{
+      position:absolute;right:3%;top:1%;z-index:8;width:18cqw;
+      display:grid;grid-template-columns:minmax(0,1fr);gap:.72cqw
+    }
+    :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > :is(#langSwitch,#cqNight){
+      position:static;display:flex;align-items:center;justify-content:center;
+      box-sizing:border-box;width:100%;min-width:0;max-width:none;margin:0;height:6.3cqw;padding:0;white-space:nowrap;
+      border:1px solid #e7c06a;border-radius:999px;cursor:pointer;touch-action:manipulation;
+      font:800 min(3cqw,17px)/1.15 system-ui,sans-serif;box-shadow:0 2px 7px #02081f99;
+      color:#fff4db;background:linear-gradient(#234372,#071a42)
+    }
+    :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #langSwitch{font-size:min(2.75cqw,17px);text-decoration:none}
+    :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #cqNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
+    #cqNight:focus-visible{outline:3px solid white;outline-offset:2px}
+    .cq-stage > svg.cq-evening{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+    .cq-night .cq-stage > svg.cq-evening{display:block}
+    :is(#sanaTitle,#museTitle,#rockTitle).cq-night{background:#030822!important}
+    .cq-night .cq-stage{box-shadow:0 0 30px #182552}
+    @media(prefers-reduced-motion:no-preference){
+      .cq-evening .cq-lights{animation:cqShine 2.8s ease-in-out infinite alternate}
+      .cq-evening .cq-stars{animation:cqShine 1.9s ease-in-out infinite alternate-reverse}
+      @keyframes cqShine{from{opacity:.46}to{opacity:1}}
+    }`;
+  document.head.appendChild(style);
+  stage.classList.add('cq-stage');
+  stage.insertAdjacentHTML('beforeend',nightSky(scenes[id]));
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.id='cqNight';
+  toggle.setAttribute('role','switch');
+  toggle.title=root.lang.startsWith('en')?'Night mode':'ナイトモード';
+  toggle.setAttribute('aria-label',toggle.title);
+  const switches=document.createElement('div');
+  switches.className='cq-switches';
+  language.before(switches);
+  switches.append(language,toggle);
+  function active(){
+    const mode=root.dataset.theme;
+    return mode==='dark'||((!mode||mode==='auto')&&system.matches);
+  }
+  function sync(){
+    const on=active();
+    title.classList.toggle('cq-night',on);
+    toggle.textContent=on?'🌙 ON':'🌙 OFF';
+    toggle.setAttribute('aria-checked',String(on));
+  }
+  toggle.onclick=()=>{
+    const target=active()?'light':'dark';
+    // Advance the native three-state control so the game persists its own preference.
+    for(let i=0;i<3 && root.dataset.theme!==target;i++) main.click();
+    sync();
+  };
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  system.addEventListener('change',sync);
+  sync();
+})();
