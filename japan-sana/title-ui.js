@@ -212,7 +212,6 @@
   });
   function request(mode){
     if(mode==='full'&&!window.confirm(document.documentElement.lang==='zh-TW'?'確定清除所有學習紀錄及設定嗎？已購買的解鎖狀態將會保留。':'本当に良いですか？ すべての学習記録・設定がリセットされます。購入解除は保持します。'))return;
-    if(mode==='fresh'&&!window.confirm(document.documentElement.lang==='zh-TW'?'要保留學習紀錄，並重新開始所有測驗嗎？':'学習記録は残したまま、すべてのクイズの進捗を最初からやり直しますか？'))return;
     if(!app){pending=mode;status.hidden=false;status.textContent='準備中です…';start.setAttribute('aria-busy','true');return;}
     pending=null;status.hidden=true;start.removeAttribute('aria-busy');stopWink();stopVoice();series.open=false;
     app.launch(mode);
