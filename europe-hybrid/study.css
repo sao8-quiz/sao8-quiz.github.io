@@ -30,29 +30,29 @@
 #usaHome nav button:nth-child(-n+2){grid-column:1/-1;font-size:4.3cqw;line-height:1.25}
 #usaHome nav button small{font-size:2.85cqw}
 #usaHome nav button:first-child{font-size:5.8cqw;color:white;background:#184b73}
-/* The blank map lights up with every third Start pulse. */
+/* Start and blank-map buttons glow alternately, one pulse every three seconds. */
 @media (prefers-reduced-motion:no-preference){
-  #usaHome nav button[data-go=start]{position:relative;isolation:isolate;animation:usStartPulse 3s ease-in-out infinite}
-  #usaHome .us-challenge{isolation:isolate;animation:usBlankGlow 9s ease-in-out infinite}
+  #usaHome nav button[data-go=start]{position:relative;isolation:isolate;animation:usStartPulse 6s ease-in-out infinite}
+  #usaHome .us-challenge{isolation:isolate;animation:usBlankGlow 6s ease-in-out infinite}
   #usaHome :is(button[data-go=start],.us-challenge)::before{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
     border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);
-    opacity:0;animation:usStartTint 3s ease-in-out infinite;
+    opacity:0;animation:usStartTint 6s ease-in-out infinite;
   }
-  #usaHome button.us-challenge::before{animation:usBlankTint 9s ease-in-out infinite}
+  #usaHome button.us-challenge::before{animation:usBlankTint 6s ease-in-out infinite}
 }
-@keyframes usStartTint{0%,14%,86%,100%{opacity:0}44%,56%{opacity:1}}
+@keyframes usStartTint{0%,7%,43%,50%,100%{opacity:0}22%,28%{opacity:1}}
 @keyframes usStartPulse{
-  0%,14%,86%,100%{border-color:#143c60;box-shadow:0 3px 0 #082e54,0 0 0 0 rgba(235,60,40,0)}
-  44%,56%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+  0%,7%,43%,50%,100%{border-color:#143c60;box-shadow:0 3px 0 #082e54,0 0 0 0 rgba(235,60,40,0)}
+  22%,28%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
 }
 @keyframes usBlankTint {
-  0%,71.333333%,95.333333%,100%{opacity:0}
-  81.333333%,85.333333%{opacity:1}
+  0%,50%,57%,93%,100%{opacity:0}
+  72%,78%{opacity:1}
 }
 @keyframes usBlankGlow {
-  0%,71.333333%,95.333333%,100%{border-color:#73a5ac;box-shadow:0 0 0 #84271a,0 0 0 0 rgba(235,60,40,0)}
-  81.333333%,85.333333%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
+  0%,50%,57%,93%,100%{border-color:#73a5ac;box-shadow:0 0 0 #84271a,0 0 0 0 rgba(235,60,40,0)}
+  72%,78%{border-color:#a8341f;box-shadow:0 4px 0 #84271a,0 0 18px 7px rgba(235,60,40,.7)}
 }
 #usaHome nav button[data-go=buy]{background:#ffd267;color:#49330f}
 #usaHome nav i{color:#127972;font-style:normal}
