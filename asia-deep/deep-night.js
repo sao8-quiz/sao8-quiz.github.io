@@ -13,7 +13,7 @@
       font:800 min(3cqw,17px)/1.15 system-ui,sans-serif;box-shadow:0 2px 7px #02081f99
     }
     #deepTitle .lang-switch{top:1%}
-    #deepTitle #deepNight{top:4.95%;color:#fff4db;background:linear-gradient(#234372,#071a42)}
+    #deepTitle #deepNight{top:4.95%;width:18cqw;color:#fff4db;background:linear-gradient(#234372,#071a42)}
     #deepTitle #deepNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
     #deepNight:focus-visible{outline:3px solid white;outline-offset:2px}
     #deepTitle .deep-evening{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
