@@ -391,6 +391,12 @@
     const items = english
       ? [["usa-en","50 U.S. States · JA/EN"], ["europe-en","Europe"], ["asia","Asia (Japanese)"]]
       : [["usa","全米50州地図クイズ（日英）"], ["europe","ヨーロッパ地図クイズ"], ["asia","アジア地図クイズ"]];
+    // Keep the legacy Europe edition and add the independent hybrid edition.
+    if (/^\/(japan|japan-en)\//.test(location.pathname)) {
+      items.splice(1, 0, english
+        ? ["europe-hybrid/en.html", "Europe Map Quiz · JA/EN"]
+        : ["europe-hybrid", "ヨーロッパ地図クイズ（日英ハイブリッド版）"]);
+    }
     const study = english ? "Study series" : "学習版シリーズ";
     const journey = english ? "World Tour Series" : "旅する★世界シリーズ";
     const guides = [
@@ -402,7 +408,7 @@
     return `<details class="pt-series${full ? ' pt-wide' : ''}">
       <summary class="pt-b"><span>${title}${A}</span></summary>
       <nav class="pt-study-list" aria-label="${study}"><strong>${study}</strong>${items.map(([path,label]) =>
-        `<a href="../${path}/" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`).join('')}</nav>
+        `<a href="../${path}${path.endsWith(".html") ? "" : "/"}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`).join('')}</nav>
       <nav class="pt-journey-list" aria-label="${journey}"><strong>${journey}</strong>
         ${guides.map(([path,name,area,enName,enArea]) =>
           `<a href="../${path}/${english ? 'en.html' : ''}" target="_blank" rel="noopener noreferrer">
