@@ -1,7 +1,7 @@
 {
   "id": "/europe-hybrid/",
-  "name": "ヨーロッパ地図クイズ 日英ハイブリッド版",
-  "short_name": "ヨーロッパ地図クイズ 日英ハイブリッド版",
+  "name": "ヨーロッパ地図クイズ マルチリンガル版",
+  "short_name": "ヨーロッパ地図クイズ マルチリンガル版",
   "lang": "ja",
   "start_url": "/europe-hybrid/",
   "scope": "/europe-hybrid/",
