@@ -285,6 +285,6 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(!tw)return;
   const script=document.createElement('script');
-  script.src=new URL('character-tw.js?v=1',document.currentScript.src).href;
+  script.src=new URL('character-tw.js?v=2',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
