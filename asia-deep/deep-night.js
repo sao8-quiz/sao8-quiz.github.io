@@ -25,7 +25,15 @@
     #deepTitle.deep-night .deep-evening{display:block}
     #deepTitle.deep-night .deep-menu button:not(.start){background:linear-gradient(#142e57,#060f33);border-color:#937b56;color:#ffedca}
     #deepTitle.deep-night .deep-menu .start{border-color:#ffe4a4;box-shadow:inset 0 1px #ffda7e,0 0 2.8cqw #ffcd6040}
+    @media(prefers-reduced-motion:reduce){.mq-lanterns{display:none}}
     @media(prefers-reduced-motion:no-preference){
+      @keyframes mqRise{
+        0%{opacity:0;transform:translate(0,0) scale(.72)}
+        7%{opacity:1}
+        25%{transform:translate(-18px,-50px) rotate(-6deg)}
+        45%{opacity:1;transform:translate(13px,-94px) rotate(5deg) scale(.82)}
+        62%,100%{opacity:0;transform:translate(18px,-160px) scale(.52)}
+      }
       #deepTitle .deep-sparkle{animation:deepStarlight 4.7s ease-in-out infinite alternate}
       #deepTitle .deep-glimmer{animation:deepStarlight 2.9s ease-in-out -1.3s infinite alternate}
       @keyframes deepStarlight{from{opacity:.48}to{opacity:1}}
@@ -59,6 +67,39 @@
 <g fill="url(#deepGold)" class="deep-glimmer">
 <circle cx="208" cy="24" r="17"/><circle cx="137" cy="91" r="10"/><circle cx="291" cy="100" r="8"/><circle cx="77" cy="169" r="20"/><circle cx="218" cy="163" r="18"/><circle cx="243" cy="153" r="14"/><circle cx="337" cy="171" r="13"/><circle cx="608" cy="170" r="10"/><circle cx="736" cy="182" r="15"/><circle cx="51" cy="180" r="12"/>
 <ellipse cx="143" cy="207" rx="5" ry="18"/><ellipse cx="116" cy="214" rx="4" ry="22"/><ellipse cx="192" cy="205" rx="4" ry="13"/><ellipse cx="731" cy="212" rx="4" ry="13"/>
+</g>
+<defs><linearGradient id="mqPaper" x2="0" y2="1"><stop stop-color="#eb5024"/><stop offset=".66" stop-color="#ffb436"/><stop offset="1" stop-color="#ffed99"/></linearGradient></defs>
+<g class="mq-lanterns">
+  <g transform="translate(270 147) scale(1)"><g style="animation:mqRise 17s -0s ease-in-out infinite;opacity:0">
+    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
+    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
+    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
+    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
+  </g></g>
+  <g transform="translate(377 161) scale(0.73)"><g style="animation:mqRise 17s -3s ease-in-out infinite;opacity:0">
+    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
+    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
+    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
+    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
+  </g></g>
+  <g transform="translate(191 128) scale(0.6)"><g style="animation:mqRise 17s -6.5s ease-in-out infinite;opacity:0">
+    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
+    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
+    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
+    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
+  </g></g>
+  <g transform="translate(433 141) scale(0.9)"><g style="animation:mqRise 17s -9.6s ease-in-out infinite;opacity:0">
+    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
+    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
+    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
+    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
+  </g></g>
+  <g transform="translate(311 146) scale(0.55)"><g style="animation:mqRise 17s -13s ease-in-out infinite;opacity:0">
+    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
+    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
+    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
+    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
+  </g></g>
 </g>
 </svg>`);
   const toggle=document.createElement('button');
