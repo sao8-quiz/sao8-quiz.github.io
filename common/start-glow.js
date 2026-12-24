@@ -48,6 +48,6 @@
   const source = document.currentScript;
   if (!source || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
   const script = document.createElement("script");
-  script.src = new URL(document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
+  script.src = new URL(document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
   document.head.appendChild(script);
 })();
