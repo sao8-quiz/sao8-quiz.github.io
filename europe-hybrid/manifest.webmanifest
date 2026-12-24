@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/europe-hybrid/",
   "name": "ヨーロッパ地図クイズ 日英ハイブリッド",
   "short_name": "ヨーロッパ地図クイズ",
   "lang": "ja",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/europe-hybrid/",
+  "scope": "/europe-hybrid/",
   "display": "standalone",
   "background_color": "#1c2766",
   "theme_color": "#1c2766",
