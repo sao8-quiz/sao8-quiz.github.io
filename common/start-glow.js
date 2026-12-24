@@ -99,7 +99,8 @@
 <g transform="translate(307 389)"><g style="animation:mqFloat 5s -6.8s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -2.8s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
 <g transform="translate(93 836)"><g style="animation:mqFloat 6s -8.5s ease-in-out infinite alternate"><g style="animation:mqPulse 3.5s -3.5s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
 <g transform="translate(215 924)"><g style="animation:mqFloat 7s -10.2s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -4.199999999999999s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
-<g transform="translate(539 790)"><g style="animation:mqFloat 8s -11.9s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -4.8999999999999995s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g><g transform="translate(16 65)"><g style="animation:mqPetal 8s -0s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(539 790)"><g style="animation:mqFloat 8s -11.9s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -4.8999999999999995s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>`,
+    sanaDay:`<g transform="translate(16 65)"><g style="animation:mqPetal 8s -0s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
 <g transform="translate(92 43)"><g style="animation:mqPetal 10s -1.7s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
 <g transform="translate(420 25)"><g style="animation:mqPetal 8.8s -3.4s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
 <g transform="translate(510 79)"><g style="animation:mqPetal 12s -5.1s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
@@ -161,8 +162,11 @@
     :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #cqNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
     #cqNight:focus-visible{outline:3px solid white;outline-offset:2px}
     @media(prefers-reduced-motion:reduce){.mq-night-fx{display:none}}
-    .cq-stage > svg.cq-evening{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+    .cq-stage > svg:is(.cq-evening,.cq-petals){display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
     .cq-night .cq-stage > svg.cq-evening{display:block}
+    @media(prefers-reduced-motion:no-preference){
+      #sanaTitle:not(.cq-night) .cq-stage > svg.cq-petals{display:block}
+    }
     :is(#sanaTitle,#museTitle,#rockTitle).cq-night{background:#030822!important}
     .cq-night .cq-stage{box-shadow:0 0 30px #182552}
     @media(prefers-reduced-motion:no-preference){
@@ -181,6 +185,9 @@
   document.head.appendChild(style);
   stage.classList.add('cq-stage');
   stage.insertAdjacentHTML('beforeend',nightSky(scenes[id]));
+  if(id==='sana'){
+    stage.insertAdjacentHTML('beforeend',`<svg class="cq-petals" aria-hidden="true" focusable="false" viewBox="0 0 600 1066" preserveAspectRatio="none">${effects.sanaDay}</svg>`);
+  }
   const toggle=document.createElement('button');
   toggle.type='button';
   toggle.id='cqNight';
