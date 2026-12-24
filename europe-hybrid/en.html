@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" type="image/png" href="./icon-192.png"><meta name="theme-color" content="#173d60">
-<link rel="stylesheet" href="./study.css?v=1"><script src="../common/plain-install.js?v=1"></script><script src="../common/japan-map-gestures.js?v=2"></script><script src="../common/quiz-correct.js?v=7"></script><script src="../common/quiz-miss.js?v=1"></script>
+<link rel="stylesheet" href="./study.css?v=2"><script src="../common/plain-install.js?v=1"></script><script src="../common/japan-map-gestures.js?v=2"></script><script src="../common/quiz-correct.js?v=7"></script><script src="../common/quiz-miss.js?v=1"></script>
 </head><body>
 <!doctype html>
 <html lang="en" translate="no">
@@ -464,7 +464,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
   <div class="header">
     <div class="title">
       <span>Europe Map Quiz</span>
-      <span class="title-ver">Ver1.0</span>
+      <span class="title-ver">Ver2.0</span>
       <span class="title-streak" id="titleStreak"></span>
     </div>
     <div class="stats">
@@ -838,7 +838,11 @@ applyTheme();
 function applySound(){ els.soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
 els.soundBtn.addEventListener("click", function(){ soundOn = !soundOn; save("eu_hybrid_en_sound_v1", soundOn); applySound(); });
 applySound();
-if(window.quizCorrect){const tone=window.quizCorrect.control();tone.classList.add("icon-btn");els.soundBtn.after(tone);}
+if(window.quizCorrect){
+ const sound=window.quizCorrect,tone=document.createElement("button");tone.type="button";tone.className="icon-btn hybrid-tone";tone.id="hybridTone";
+ const refresh=()=>{tone.textContent="♪"+sound.current();tone.title=(document.documentElement.lang==="en"?"Correct sound":"正解音")+" · "+sound.label(true);tone.setAttribute("aria-label",tone.title);};
+ tone.onclick=()=>{sound.selectTone(sound.current()%sound.tones.length+1);refresh();const ctx=getCtx();if(ctx&&!sound.play(ctx,playTone,undefined,false)){const at=ctx.currentTime;playTone(523.25,at,.16,"sine");playTone(659.25,at+.07,.16,"sine");playTone(783.99,at+.14,.22,"sine");}};refresh();els.soundBtn.after(tone);
+}
 
 // ---------- sound ----------
 var audioCtx = null;
@@ -2199,6 +2203,6 @@ window.euStudy={
 })();
 </script>
 
-<script src="../common/japan-map-gestures.js?v=2" data-character-map="1"></script><script src="./blank-share.js?v=1"></script><script src="../common/japan-results.js?v=2"></script><script src="./study.js?v=1"></script>
+<script src="../common/japan-map-gestures.js?v=2" data-character-map="1"></script><script src="./blank-share.js?v=1"></script><script src="../common/japan-results.js?v=2"></script><script src="./study.js?v=2"></script>
 <script>(()=>{const b=document.getElementById('xShareBtn');if(!b)return;b.addEventListener('click',()=>{let score=document.getElementById('completeScore').textContent,mode=document.getElementById('completeTitle').textContent,detail=document.getElementById('completeDetail').textContent;const url=new URL('https://x.com/intent/tweet');url.searchParams.set('text',"I completed Europe Map Quiz!"+'\n'+mode+' '+score+'\n'+detail+'\n'+"#MapQuiz #Geography");url.searchParams.set('url',"https://sao8-quiz.github.io/europe-hybrid/en.html");b.href=url.href;});})();</script>
 </body></html>

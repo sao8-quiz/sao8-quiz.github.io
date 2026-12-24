@@ -273,3 +273,5 @@
 .mode-btn[data-mode=capital]{flex:.85}
 #completeCard .x-share-btn{display:block;margin:7px auto;max-width:240px;background:#161a22;color:white;padding:9px;border-radius:9px;text-decoration:none;text-align:center}
 @media(max-width:380px){#usaPanel .us-group:has([data-order]) button{font-size:10px;padding:3px 0}.mode-btn[data-mode=capital]{font-size:.68rem}}
+
+.hybrid-tone{font-size:11px!important;letter-spacing:-.08em;min-width:24px}

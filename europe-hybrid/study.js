@@ -324,7 +324,7 @@
     let partial=false;
     function play(streak){
       const ctx=app.getAudioCtx();
-      if(!ctx || melody.play(ctx,app.playTone,streak,true))return;
+      if(!ctx || melody.play(ctx,app.playTone,streak,streak!==undefined))return;
       const now=ctx.currentTime;
       [523.25,659.25,783.99].forEach((hz,i)=>app.playTone(hz,now+i*.09,i===2 ? .22 : .14,'sine'));
     }
