@@ -1,7 +1,7 @@
 {
   "id": "/japan-sana/",
-  "name": "サナちゃんと行く！日本全国47都道府県地図クイズ",
-  "short_name": "日本地図クイズ",
+  "name": "サナちゃん 日本地図クイズ",
+  "short_name": "サナちゃん 日本地図クイズ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
