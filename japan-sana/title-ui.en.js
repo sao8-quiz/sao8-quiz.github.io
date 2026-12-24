@@ -212,7 +212,6 @@
   });
   function request(mode){
     if(mode==='full'&&!window.confirm('Are you sure? All learning records and settings will be reset. Your unlock is kept.'))return;
-    if(mode==='fresh'&&!window.confirm('Restart every quiz from the beginning while keeping your learning records?'))return;
     if(!app){pending=mode;status.hidden=false;status.textContent='Getting ready…';start.setAttribute('aria-busy','true');return;}
     pending=null;status.hidden=true;start.removeAttribute('aria-busy');stopWink();stopVoice();series.open=false;
     app.launch(mode);
