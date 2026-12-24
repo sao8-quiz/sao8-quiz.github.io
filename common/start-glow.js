@@ -101,14 +101,16 @@
 <g transform="translate(215 924)"><g style="animation:mqFloat 7s -10.2s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -4.199999999999999s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
 <g transform="translate(539 790)"><g style="animation:mqFloat 8s -11.9s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -4.8999999999999995s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>`,
     // Keep about six petals airborne while earlier petals rest along the bottom.
-    sanaDay:id==='sana'?Array.from({length:24},(_,i)=>{
-      const x=47+(i*211)%506;
-      const ground=1034+(i*7)%19;
-      const drift=(i%2?1:-1)*(22+i%5*4);
-      const delay=(i-5)*80/24;
-      return `<g transform="translate(${x} 0)">
-        <g style="--ground:${ground}px;--drift:${drift}px;animation:mqPetal 80s ${delay}s linear infinite backwards">
-          <path transform="rotate(${i*47%180}) scale(1.25)" d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/>
+    sanaDay:id==='sana'?Array.from({length:17},(_,i)=>{
+      const x=103+(i*163)%394;
+      const ground=933+(i*13)%37;
+      const drift=(i%2?1:-1)*(58+i%5*7);
+      const delay=(i-5)*100/17;
+      return `<g transform="translate(${x} 0)" style="--ground:${ground}px;--drift:${drift}px;--delay:${delay}s">
+        <g style="animation:mqPetal 100s var(--delay) linear infinite backwards">
+          <g style="animation:mqSway 100s var(--delay) ease-in-out infinite backwards">
+            <path transform="rotate(${i*47%180}) scale(1.25)" d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/>
+          </g>
         </g>
       </g>`;
     }).join(''):'',
@@ -181,20 +183,23 @@
       @keyframes mqFlame{from{transform:scale(.88,.8) skewX(-9deg)}to{transform:scale(1.07,1.13) skewX(5deg)}}
       @keyframes mqPulse{0%,100%{opacity:.1}45%{opacity:1}}
       @keyframes mqFloat{0%{transform:translate(-15px,12px)}35%{transform:translate(19px,0)}65%{transform:translate(6px,-18px)}100%{transform:translate(32px,-26px)}}
-      /* 80 s cycle: 19 s descent, 60 s at rest, then 1 s fade. */
+      /* Independent vertical motion keeps the descent smooth at each turn.
+         36 seconds falling, 60 seconds still, then fade in place. */
       @keyframes mqPetal{
-        0%{transform:translate(0,-16px);opacity:0}
-        1%{opacity:.96}
-        3%{transform:translate(var(--drift),115px) rotate(115deg) scaleX(.5)}
-        6%{transform:translate(0,250px) rotate(205deg)}
-        9%{transform:translate(calc(-1 * var(--drift)),380px) rotate(288deg) scaleX(.52)}
-        12%{transform:translate(0,518px) rotate(373deg)}
-        15%{transform:translate(var(--drift),650px) rotate(465deg) scaleX(.46)}
-        18%{transform:translate(0,790px) rotate(550deg)}
-        21%{transform:translate(calc(-1 * var(--drift)),920px) rotate(640deg) scaleX(.6)}
-        23.75%,98.75%,100%{transform:translate(0,var(--ground)) rotate(720deg) scaleY(.55)}
-        23.75%,98.75%{opacity:.96}
+        0%{transform:translateY(-16px);opacity:0}
+        2%{opacity:.96}
+        32%{transform:translateY(calc(var(--ground) - 72px));animation-timing-function:ease-out}
+        36%,96%,100%{transform:translateY(var(--ground))}
+        36%,96%{opacity:.96}
         100%{opacity:0}
+      }
+      @keyframes mqSway{
+        0%{transform:translateX(0) rotate(0deg) scale(1)}
+        6%{transform:translateX(var(--drift)) rotate(84deg) scale(.64,1)}
+        15%{transform:translateX(calc(-1 * var(--drift))) rotate(186deg) scale(1)}
+        24%{transform:translateX(var(--drift)) rotate(267deg) scale(.68,1)}
+        32%{transform:translateX(calc(-.6 * var(--drift))) rotate(340deg) scale(1)}
+        36%,100%{transform:translateX(0) rotate(360deg) scale(1,.55)}
       }
       @keyframes mqBeat{from{transform:scaleY(-.65)}to{transform:scaleY(1.25)}}
       @keyframes mqBat{0%{opacity:0;transform:translate(54px,54px)}3%{opacity:1}8%{transform:translate(182px,39px) rotate(6deg)}14%{transform:translate(276px,56px) rotate(-12deg)}21%{transform:translate(393px,24px) rotate(9deg);opacity:1}25%,100%{opacity:0;transform:translate(470px,61px)}}
