@@ -263,3 +263,28 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
     return original.call(this, kind);
   };
 })();
+
+/* Cycle directly between the three languages without replacing native play links. */
+(()=>{
+  const id=['muse','rock','deep'].find(k=>document.getElementById(k+'Title'));
+  if(!id)return;
+  const en=document.documentElement.lang.startsWith('en');
+  const tw=!en&&new URLSearchParams(location.search).get('lang')==='zh-TW';
+  const label=tw?'日本語':en?'繁體中文':'English';
+  for(const key of ['langSwitch','mapLangSwitch']){
+    const a=document.getElementById(key);
+    if(!a)continue;
+    const map=key==='mapLangSwitch';
+    const url=new URL(tw?'./':en?'./?lang=zh-TW':'en.html',location.href);
+    if(map&&id!=='muse')url.searchParams.set('play','1');
+    a.href=url.href;
+    a.lang=a.hreflang=tw?'ja':en?'zh-TW':'en';
+    a.title=label;
+    a.setAttribute('aria-label',label);
+    a.textContent=map?(tw?'日':en?'繁中':'EN'):'🌐 '+label;
+  }
+  if(!tw)return;
+  const script=document.createElement('script');
+  script.src=new URL('character-tw.js?v=1',document.currentScript.src).href;
+  document.head.appendChild(script);
+})();
