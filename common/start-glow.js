@@ -243,3 +243,10 @@
   system.addEventListener('change',sync);
   sync();
 })();
+
+/* The Japanese and English Sana pages share a language picker. */
+if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')) {
+  const localeScript = document.createElement('script');
+  localeScript.src = new URL('../japan-sana/sana-tw.js?v=1', document.currentScript.src).href;
+  document.head.appendChild(localeScript);
+}
