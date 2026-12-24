@@ -6,14 +6,18 @@
   const system=matchMedia('(prefers-color-scheme: dark)');
   const style=document.createElement('style');
   style.textContent=`
-    #deepTitle .lang-switch,#deepTitle #deepNight{
-      position:absolute;right:3%;z-index:8;display:flex;align-items:center;justify-content:center;
-      box-sizing:border-box;width:18cqw;height:6.3cqw;padding:0;white-space:nowrap;
+    #deepTitle .deep-switches{
+      position:absolute;right:3%;top:1%;z-index:8;width:18cqw;
+      display:grid;grid-template-columns:minmax(0,1fr);gap:.72cqw;
+    }
+    #deepTitle .deep-switches > :is(#langSwitch,#deepNight){
+      position:static;display:flex;align-items:center;justify-content:center;
+      box-sizing:border-box;width:100%;min-width:0;margin:0;height:6.3cqw;padding:0;white-space:nowrap;
       border:1px solid #e7c06a;border-radius:999px;cursor:pointer;touch-action:manipulation;
       font:800 min(3cqw,17px)/1.15 system-ui,sans-serif;box-shadow:0 2px 7px #02081f99
     }
-    #deepTitle .lang-switch{top:1%;font-size:min(2.75cqw,17px)}
-    #deepTitle #deepNight{top:4.95%;color:#fff4db;background:linear-gradient(#234372,#071a42)}
+    #deepTitle .deep-switches > #langSwitch{font-size:min(2.75cqw,17px)}
+    #deepTitle #deepNight{color:#fff4db;background:linear-gradient(#234372,#071a42)}
     #deepTitle #deepNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
     #deepNight:focus-visible{outline:3px solid white;outline-offset:2px}
     #deepTitle .deep-evening{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -62,7 +66,10 @@
   toggle.setAttribute('role','switch');
   toggle.title=document.documentElement.lang==='en'?'Night mode':'ナイトモード';
   toggle.setAttribute('aria-label',toggle.title);
-  language.after(toggle);
+  const switches=document.createElement('div');
+  switches.className='deep-switches';
+  language.before(switches);
+  switches.append(language,toggle);
   function sync(){
     const mode=document.documentElement.dataset.theme;
     const on=mode==='dark'||(!mode&&system.matches);
