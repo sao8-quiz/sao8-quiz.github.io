@@ -315,6 +315,42 @@
       .blank-screen .blank-controls .race-row .race-clock{font-size:11px}
     }
     `;
+    style.textContent+=`
+    /* Keep the night switch beside the stopwatch inside the existing row. */
+    .study-dialog.blank-screen .race-row button.blank-night{justify-content:center;gap:2px;padding:2px 4px;min-height:36px;font:700 11px system-ui}
+    .study-dialog .blank-night svg{width:16px;height:16px;background:none;flex:none}
+    @container(max-width:420px){
+      .study-dialog.blank-screen .blank-controls .race-row button:is(.race,.blank-night,.quick-audio,.options){padding-inline:2px;font-size:11px}
+      .study-dialog.blank-screen .race-row .race span{min-width:0;padding:3px}
+      .study-dialog.blank-screen .race-row .race span::before{display:none}
+      .study-dialog.blank-screen .race-row .race svg{width:16px}
+      .study-dialog.blank-screen .race-row .quick-tone{min-width:27px}
+    }
+    @container(max-width:365px){
+      html .study-dialog.blank-screen .blank-controls .race-row button.options{font-size:0;min-width:28px}
+      .blank-screen .race-row button.options::before{content:"☰";font-size:17px}
+      .study-dialog.blank-screen .race-row .race-info .race-clock{font-size:11px}
+    }
+    .study-dialog.blank-screen.blank-dark,.map-sheet.blank-dark{background:#101a2b;color:#e6f0fa;color-scheme:dark}
+    .blank-screen.blank-dark .atlas,.blank-screen.blank-dark .atlas svg{background:#081527}
+    .blank-dark .atlas path[data-code]{fill:#344e69;stroke:#a2c7df}
+    .blank-dark .atlas path[fill="#51bba0"]{fill:#38bba5;stroke:#133b4c}
+    .blank-dark .atlas path[fill="#cbdce2"]{fill:#1b3046;stroke:#465c72}
+    .blank-dark .atlas rect{fill:#14273e;stroke:#a1c6db}
+    .blank-dark .atlas text{fill:#f0f8ff}
+    .blank-dark .atlas line{stroke:#a1c6db}
+    .study-dialog.blank-screen.blank-dark button,.map-sheet.blank-dark button,.blank-dark .answer-track span{background:#20354b;color:#edf5fc;border-color:#57748b}
+    .study-dialog.blank-screen.blank-dark button:is([aria-pressed=true],[aria-checked=true]),.map-sheet.blank-dark :is(.primary,[aria-pressed=true]),.blank-dark .answer-track span:first-child{background:#10686b;color:white;border-color:#5dcebc;box-shadow:none}
+    .blank-dark .blank-night svg{color:#ffdd83}
+    .blank-dark .answer-window{background:#16283b;border-color:#3c5c72}
+    .blank-dark .answer-history strong,.blank-dark .answer-history header [role=status],.map-sheet.blank-dark small{color:#bcd7ea}
+    .blank-screen.blank-dark .blank-pick select,.blank-screen.blank-dark .blank-pick option{animation:none;background:#302d29;color:#ffe3a2;-webkit-text-fill-color:#ffe3a2;border-color:#e5ad56}
+    .blank-screen.blank-dark .blank-pick select:enabled{appearance:auto;-webkit-appearance:auto;padding-inline:4px}
+    .blank-dark .race-row .race-clock{color:#8ee5d7}
+    .study-dialog.blank-dark.blank-screen :is(.blank-reset,.reset-best,.misses),.blank-dark .answer-history header [data-miss]{color:#ffb792;border-color:#bc775e}
+    .study-dialog.blank-dark.blank-screen :is(.back-title,.round-results),.map-sheet.blank-dark .record{color:#ffe3a2;background:#443725;border-color:#c9994c}
+    .blank-screen.blank-dark .area-grid.choose-next{background:#101a2b;box-shadow:0 0 0 4px #101a2b}
+`;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
     stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><div class="study-caption">${t('シンプル機能','Simple mode')}</div><button class="study-blank" type="button">${t('白地図で<br>腕試し','Blank<br>map')} ›</button></div>`);
@@ -326,6 +362,7 @@
   }
   function open(title,html,blankScreen=false) {
     dlg.classList.toggle('blank-screen',blankScreen);
+    dlg.classList.toggle('blank-dark',blankScreen && !!state.blankNight);
     dlg.innerHTML=`<button class="exit" aria-label="${t('閉じる','Close')}">×</button>${blankScreen?'':`<h2>${title}</h2>`}${html}`;
     if (blankScreen) dlg.querySelector('.blank-main').prepend(dlg.querySelector('.exit'));
     dlg.querySelector('.exit').onclick=()=>dlg.close();
@@ -367,7 +404,7 @@
   }
   function sheet(title,content,results=false) {
     const panel=document.createElement('dialog');
-    panel.className='map-sheet';
+    panel.className=dlg.classList.contains('blank-dark')?'map-sheet blank-dark':'map-sheet';
     panel.setAttribute('aria-label',title);
     panel.innerHTML=`<header><strong>${title}</strong><button aria-label="${t('閉じる','Close')}">×</button></header>${content}`;
     panel.querySelector('button').onclick=()=>panel.close();
@@ -628,6 +665,9 @@
         </div>
       </section>
       <div class="race-row">
+      <button type="button" class="blank-night" role="switch" aria-label="${t('ナイトモード','Night mode')}" title="${t('ナイトモード','Night mode')}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.8 14.2A9.5 9.5 0 0 1 9.8 3.1A9.6 9.6 0 1 0 20.8 14.2Z"/></svg><span></span>
+      </button>
         <button type="button" class="race" role="switch" aria-checked="${timer.enabled}" aria-label="${t('タイムトライアル','Time trial')}" title="${t('タイムトライアル','Time trial')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></svg><span aria-hidden="true">${timer.enabled?'ON':'OFF'}</span></button>
         ${en?'':'<button class="quick-audio quick-switch" type="button" role="switch" aria-label="効果音"></button><button class="quick-audio quick-tone" type="button" aria-live="polite"></button>'}
         <div class="round-tools">
@@ -791,6 +831,15 @@
       panel.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>printMap(codes.filter(c=>list.includes(c)),capital,b.dataset.print==='1'));
       panel.querySelector('.done').onclick=()=>panel.close();
     };
+    const night=dlg.querySelector('.blank-night');
+    function syncNight(){
+      const active=!!state.blankNight;
+      dlg.classList.toggle('blank-dark',active);
+      night.setAttribute('aria-checked',String(active));
+      night.querySelector('span').textContent=active?'ON':'OFF';
+    }
+    night.onclick=()=>{state.blankNight=!state.blankNight;syncNight();save()};
+    syncNight();
     const race=dlg.querySelector('.race'), clock=dlg.querySelector('.race-clock');
     const best=dlg.querySelector('.best');
     const resetBest=dlg.querySelector('.reset-best');
@@ -936,7 +985,7 @@
         record(target,false,capital);
         msg.dataset.miss=true;
         msg.textContent=t('もう一度！','Try another spot.');
-        if(motion()) path.animate([{fill:'#fb9884'},{fill:path.getAttribute('fill')}],450);
+        if(motion()) path.animate([{fill:'#fb9884'},{fill:getComputedStyle(path).fill}],450);
         return;
       }
       if (timer.start && select.options.length===1) finish(at);
