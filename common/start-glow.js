@@ -274,6 +274,77 @@
   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
   system.addEventListener('change',sync);
   sync();
+  if(id==='rock')installVioletVisitor();
+  function installVioletVisitor(){
+    // Anchor the feet to the current ribbon, rose or lace headpiece.
+    const poses=[
+      ['MaidSecret',408,360],['Lookback',483,338],['Secret',496,334],
+      ['Premium',496,334],['Peace',496,334],['MaidTitle',452,328],
+      ['Standard',500,337]
+    ].map(([name,x,y])=>[document.getElementById('rock'+name+'Art'),x,y]);
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const wing=`<path fill="url(#rockIris)" stroke="#401455" stroke-width="3.6" d="M0 0C-5-15-23-28-34-26Q-35-6-19-2Q-31 4-19 13L-19 19L-14 14Q-3 17 0 0Z"/>
+      <path fill="none" stroke="#ffdb84" stroke-width="1.6" d="M0 0C-5-15-23-28-34-26Q-35-6-19-2Q-31 4-19 13L-19 19L-14 14Q-3 17 0 0Z"/>
+      <path stroke="#501881" fill="none" d="M0 0Q-12-14-29-20M0 0L-21-5M0 0L-15 11"/>
+      <g fill="#fff4c0"><circle cx="-29" cy="-21" r="2"/><circle cx="-24" cy="-20" r="1.3"/><circle cx="-28" cy="-15" r="1.1"/><circle cx="-17" cy="8" r="2.5" stroke="#4b1661"/></g>`;
+    const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    layer.setAttribute('viewBox','0 0 600 1066');
+    layer.setAttribute('aria-hidden','true');
+    layer.setAttribute('focusable','false');
+    layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none';
+    layer.innerHTML=`<defs><linearGradient id="rockIris" x1="0" y1="1" x2=".45" y2="0">
+      <stop stop-color="#491080"/><stop offset=".39" stop-color="#9336ed"/><stop offset=".7" stop-color="#ebbdff"/><stop offset="1" stop-color="#6c189f"/>
+    </linearGradient></defs>
+    <g><g>${wing}</g><g>${wing}</g>
+      <path d="M0-4Q-3-13-9-14M0-4Q3-13 9-14" stroke="#ffdf90" stroke-width="1.3" fill="none"/>
+      <ellipse cy="3" rx="2.4" ry="9" fill="#271339" stroke="#ffe29a"/>
+      <circle cy="-5" r="3" fill="#351648" stroke="#ffe29a"/>
+    </g>`;
+    stage.appendChild(layer);
+    const body=layer.lastElementChild, [left,right]=body.children;
+    let frame,timer,start,x,y;
+    const smooth=u=>u*u*(3-2*u);
+    function anchor(){
+      const pose=poses.find(([img])=>img&&!img.hidden);
+      x=pose?pose[1]:496;
+      y=pose?pose[2]:334;
+    }
+    function fly(now){
+      if(start==null)start=now;
+      const t=(now-start)/1000;
+      if(t>=31){schedule(18000);return;}
+      const u=Math.min(1,t/9),v=Math.max(0,(t-24)/7);
+      const approach=1-smooth(u),depart=smooth(v);
+      const px=x-(x+48)*approach+(650-x)*depart+32*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u)-42*Math.sin(Math.PI*v);
+      const py=y-10+(296-y)*approach+(33*Math.sin(2*Math.PI*u)+18*Math.sin(6*Math.PI*u))*Math.sin(Math.PI*u)-96*Math.sin(Math.PI*v)-62*depart;
+      const air=smooth(Math.min(1,Math.max(9-t,t-24,0)));
+      const tilt=-14+air*(24+19*Math.sin(2*t));
+      const spread=.72+(.2-.16*air)*Math.sin(2.3*t)+.23*air*Math.sin(t*22);
+      body.setAttribute('transform',`translate(${px} ${py}) rotate(${tilt}) scale(${.94-.22*approach-.34*depart})`);
+      left.setAttribute('transform',`scale(${spread} 1)`);
+      right.setAttribute('transform',`scale(${-spread} 1)`);
+      frame=requestAnimationFrame(fly);
+    }
+    function schedule(delay){
+      layer.style.display='none';
+      start=null;
+      timer=setTimeout(()=>{layer.style.display='block';frame=requestAnimationFrame(fly);},delay);
+    }
+    function refresh(){
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      layer.style.display='none';
+      if(!title.hidden&&!title.classList.contains('cq-night')&&!document.hidden&&!motion.matches)schedule(1500);
+    }
+    const changes=new MutationObserver(anchor);
+    for(const [img] of poses)if(img)changes.observe(img,{attributes:true,attributeFilter:['hidden']});
+    new MutationObserver(refresh).observe(title,{attributes:true,attributeFilter:['hidden','class']});
+    document.addEventListener('visibilitychange',refresh);
+    motion.addEventListener('change',refresh);
+    anchor();
+    refresh();
+  }
+
 })();
 
 /* The Japanese and English Sana pages share direct language links. */
