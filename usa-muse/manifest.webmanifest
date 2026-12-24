@@ -1,7 +1,7 @@
 {
   "id": "/usa-muse/",
-  "name": "ミューちゃんと行く！全米50州地図クイズ",
-  "short_name": "全米50州地図クイズ",
+  "name": "ミューちゃん 全米地図クイズ",
+  "short_name": "ミューちゃん 全米地図クイズ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
