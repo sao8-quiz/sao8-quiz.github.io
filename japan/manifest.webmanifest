@@ -1,7 +1,7 @@
 {
   "id": "/japan/",
-  "name": "日本地図クイズ",
-  "short_name": "日本地図クイズ",
+  "name": "日本地図クイズ 日英ハイブリッド版",
+  "short_name": "日本地図クイズ 日英ハイブリッド版",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
