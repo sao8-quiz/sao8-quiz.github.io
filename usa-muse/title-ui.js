@@ -72,6 +72,66 @@
   window.addEventListener('pagehide',stopVoice);
   const labels={lookback:'通常衣装・見返り',normal:'通常衣装・正面',cheer:'購入特典・チア衣装',jump:'購入特典・チアジャンプ',ice:'トリプルアイス',pompoms:'チア・ポンポンを抱えてひと休み'};
   function showStatus(msg){status.textContent=msg;status.hidden=!msg;}
+  // The six illustrations fill the same stage. Coordinates are on a 600 x 1066 canvas.
+  function installBlueButterfly(){
+    const hats={lookback:[470,302],normal:[446,292],cheer:[466,302],
+                jump:[418,332],ice:[448,292],pompoms:[414,350]};
+    const wing=`<path fill="url(#museAzure)" stroke="#092350" stroke-width="2.5" d="M0 0 C-8-19-38-37-35-20 Q-34-5-17-2 C-35 0-23 23-11 14 Q-4 12 0 0Z"/>
+      <path fill="none" stroke="#0d4598" stroke-width=".9" d="M0 0Q-13-10-31-21M0 0L-24-8M0 0L-19 10M0 0L-11 13"/>
+      <path fill="#072350" d="M-34-15Q-41-41-13-16Q-32-25-34-15"/>
+      <g fill="#edffff"><circle cx="-31" cy="-24" r="1.8"/><circle cx="-26" cy="-23" r="1.3"/><circle cx="-21" cy="-20" r="1"/><circle cx="-18" cy="10" r="1.6"/></g>`;
+    const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    layer.setAttribute('viewBox','0 0 600 1066');
+    layer.setAttribute('preserveAspectRatio','none');
+    layer.setAttribute('aria-hidden','true');
+    layer.setAttribute('focusable','false');
+    layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none';
+    layer.innerHTML=`<defs><linearGradient id="museAzure" x1="0" y1="1" x2=".4" y2="0">
+      <stop stop-color="#1837ac"/><stop offset=".5" stop-color="#028aff"/><stop offset=".78" stop-color="#5af7ff"/><stop offset="1" stop-color="#d4ffff"/>
+    </linearGradient></defs>
+    <g stroke="#dcfbff" stroke-width="1.6" paint-order="stroke">
+      <g>${wing}</g><g>${wing}</g>
+      <path d="M-2-4Q-4-12-10-14M2-4Q4-12 10-14" fill="none" stroke="#092350" stroke-width="1.4"/>
+      <ellipse cy="3" rx="2.4" ry="9" fill="#061942"/><circle cy="-5" r="3" fill="#0a2350"/>
+    </g>`;
+    art.parentElement.appendChild(layer);
+    const body=layer.lastElementChild, left=body.children[0], right=body.children[1];
+    let frame, timer, start;
+    const smooth=t=>t*t*(3-2*t);
+    function fly(now){
+      if(start==null)start=now;
+      const t=(now-start)/1000;
+      if(t>=31){schedule(18000);return;}
+      const [x,y]=hats[art.dataset.pose]||hats.lookback;
+      // Glide in for 9 s, rest for 15 s and leave over the right edge in 7 s.
+      const u=Math.min(1,t/9), v=Math.max(0,(t-24)/7);
+      const approach=1-smooth(u), depart=smooth(v);
+      const px=x-(x+65)*approach+(670-x)*depart+44*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u)-88*Math.sin(Math.PI*v);
+      const py=y-9+(31*Math.sin(2*Math.PI*u)+21*Math.sin(6*Math.PI*u))*Math.sin(Math.PI*u)+(277-y)*approach-104*Math.sin(Math.PI*v)-98*depart+22*Math.sin(4*Math.PI*v);
+      const air=smooth(Math.min(1,Math.max(9-t,t-24,0)));
+      const tilt=-12+air*(22*Math.sin(t*2.1)+21);
+      const spread=.65+(.22-.17*air)*Math.sin(t*2.6)+.34*air*Math.sin(t*23);
+      body.setAttribute('transform',`translate(${px} ${py}) rotate(${tilt}) scale(${.91-.25*approach-.34*depart})`);
+      left.setAttribute('transform',`scale(${spread} 1)`);
+      right.setAttribute('transform',`scale(${-spread} 1)`);
+      frame=requestAnimationFrame(fly);
+    }
+    function schedule(delay){
+      layer.style.display='none';
+      start=null;
+      timer=setTimeout(()=>{layer.style.display='block';frame=requestAnimationFrame(fly);},delay);
+    }
+    function sync(){
+      clearTimeout(timer);cancelAnimationFrame(frame);
+      layer.style.display='none';
+      if(!screen.hidden&&!screen.classList.contains('cq-night')&&!document.hidden&&!reducedMotion.matches)schedule(1500);
+    }
+    new MutationObserver(sync).observe(screen,{attributes:true,attributeFilter:['hidden','class']});
+    document.addEventListener('visibilitychange',sync);
+    reducedMotion.addEventListener('change',sync);
+    sync();
+  }
+  installBlueButterfly();
   function setPose(next){
     if(!Object.prototype.hasOwnProperty.call(paths,next))return;
     if(!paid&&next!=='normal'&&next!=='lookback')next='lookback';
