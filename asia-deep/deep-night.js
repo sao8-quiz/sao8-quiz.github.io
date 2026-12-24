@@ -154,15 +154,15 @@
   bubbles.setAttribute('aria-hidden','true');
   art.after(bubbles);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const lanes=[64,88,39,75,55,24,84,60];
+  const lanes=[60,88,32,74];
   function spawn(lane,initial=false){
     const b=document.createElement('span');
-    const duration=14+Math.random()*9;
+    const duration=20+Math.random()*10;
     const delay=initial?-duration*lane/lanes.length:Math.random()*1.8;
     const size=6+Math.random()*6;
     b.className='deep-bubble';
     b.style.cssText=`width:${size}%;left:${lanes[lane]-size/2+Math.random()*4-2}%;
-      --time:${duration}s;--delay:${delay}s;--sway:${2+Math.random()*2}s;
+      --time:${duration}s;--delay:${delay}s;--sway:${3+Math.random()*2}s;
       --rise:-${Math.random()<.3?78+Math.random()*74:194}cqw`;
     function replace(){
       if(b.parentNode!==bubbles)return;
