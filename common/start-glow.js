@@ -100,12 +100,18 @@
 <g transform="translate(93 836)"><g style="animation:mqFloat 6s -8.5s ease-in-out infinite alternate"><g style="animation:mqPulse 3.5s -3.5s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
 <g transform="translate(215 924)"><g style="animation:mqFloat 7s -10.2s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -4.199999999999999s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
 <g transform="translate(539 790)"><g style="animation:mqFloat 8s -11.9s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -4.8999999999999995s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>`,
-    sanaDay:`<g transform="translate(16 65)"><g style="animation:mqPetal 8s -0s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
-<g transform="translate(92 43)"><g style="animation:mqPetal 10s -1.7s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
-<g transform="translate(420 25)"><g style="animation:mqPetal 8.8s -3.4s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
-<g transform="translate(510 79)"><g style="animation:mqPetal 12s -5.1s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
-<g transform="translate(6 294)"><g style="animation:mqPetal 11s -6.8s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
-<g transform="translate(533 310)"><g style="animation:mqPetal 9s -8.5s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>`,
+    // Keep about six petals airborne while earlier petals rest along the bottom.
+    sanaDay:id==='sana'?Array.from({length:24},(_,i)=>{
+      const x=47+(i*211)%506;
+      const ground=1034+(i*7)%19;
+      const drift=(i%2?1:-1)*(22+i%5*4);
+      const delay=(i-5)*80/24;
+      return `<g transform="translate(${x} 0)">
+        <g style="--ground:${ground}px;--drift:${drift}px;animation:mqPetal 80s ${delay}s linear infinite backwards">
+          <path transform="rotate(${i*47%180}) scale(1.25)" d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/>
+        </g>
+      </g>`;
+    }).join(''):'',
     rock:`<defs><path id="mqWing" d="M2 0Q11-16 28-9Q21-6 24 2Q16-2 14 6Q9 2 4 8Z"/></defs><g transform="translate(0 0)"><g style="opacity:0;animation:mqBat 14s 0s infinite linear"><g transform="scale(1)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .17s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g>
 <g transform="translate(0 10)"><g style="opacity:0;animation:mqBat 14s 0.56s infinite linear"><g transform="scale(0.69)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .18s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g>
 <g transform="translate(0 20)"><g style="opacity:0;animation:mqBat 14s 1.4s infinite linear"><g transform="scale(0.81)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .19s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g><g transform="translate(57 104)" style="animation:mqPulse 4s -0s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
@@ -175,7 +181,21 @@
       @keyframes mqFlame{from{transform:scale(.88,.8) skewX(-9deg)}to{transform:scale(1.07,1.13) skewX(5deg)}}
       @keyframes mqPulse{0%,100%{opacity:.1}45%{opacity:1}}
       @keyframes mqFloat{0%{transform:translate(-15px,12px)}35%{transform:translate(19px,0)}65%{transform:translate(6px,-18px)}100%{transform:translate(32px,-26px)}}
-      @keyframes mqPetal{0%{transform:translate(0,0);opacity:0}15%,74%{opacity:.92}35%{transform:translate(33px,36px) rotate(137deg) scaleX(.44)}65%{transform:translate(14px,68px) rotate(238deg)}100%{transform:translate(56px,104px) rotate(400deg) scaleX(.55);opacity:0}}
+      /* 80 s cycle: 19 s descent, 60 s at rest, then 1 s fade. */
+      @keyframes mqPetal{
+        0%{transform:translate(0,-16px);opacity:0}
+        1%{opacity:.96}
+        3%{transform:translate(var(--drift),115px) rotate(115deg) scaleX(.5)}
+        6%{transform:translate(0,250px) rotate(205deg)}
+        9%{transform:translate(calc(-1 * var(--drift)),380px) rotate(288deg) scaleX(.52)}
+        12%{transform:translate(0,518px) rotate(373deg)}
+        15%{transform:translate(var(--drift),650px) rotate(465deg) scaleX(.46)}
+        18%{transform:translate(0,790px) rotate(550deg)}
+        21%{transform:translate(calc(-1 * var(--drift)),920px) rotate(640deg) scaleX(.6)}
+        23.75%,98.75%,100%{transform:translate(0,var(--ground)) rotate(720deg) scaleY(.55)}
+        23.75%,98.75%{opacity:.96}
+        100%{opacity:0}
+      }
       @keyframes mqBeat{from{transform:scaleY(-.65)}to{transform:scaleY(1.25)}}
       @keyframes mqBat{0%{opacity:0;transform:translate(54px,54px)}3%{opacity:1}8%{transform:translate(182px,39px) rotate(6deg)}14%{transform:translate(276px,56px) rotate(-12deg)}21%{transform:translate(393px,24px) rotate(9deg);opacity:1}25%,100%{opacity:0;transform:translate(470px,61px)}}
       .cq-evening .cq-lights{animation:cqShine 2.8s ease-in-out infinite alternate}
