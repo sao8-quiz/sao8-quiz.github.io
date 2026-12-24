@@ -161,10 +161,42 @@
     toggle.textContent=on?'🌙 ON':'🌙 OFF';
     toggle.setAttribute('aria-checked',String(on));
   }
+  // Sana and Rock bind the game switch only on first launch.
+  const key={sana:'jpq_theme_v1',rock:'rock_wq_theme_v1'}[id];
+  let pending=null, storageUnavailable=false;
+  function selectInGame(target){
+    for(let i=0;i<3 && root.dataset.theme!==target;i++){
+      const previous=root.dataset.theme;
+      main.click();
+      if(root.dataset.theme===previous)break;
+    }
+  }
+  if(key){
+    try{
+      const raw=localStorage.getItem(key);
+      const saved=id==='rock'?JSON.parse(raw):raw;
+      if(saved==='dark'||saved==='light')root.dataset.theme=saved;
+    }catch(e){}
+    // Both games render their theme icon after binding its click handler.
+    // Sana reads the initial preference earlier, before the title appears.
+    const ready=new MutationObserver(()=>{
+      ready.disconnect();
+      if(pending && (id==='sana'||storageUnavailable))selectInGame(pending);
+      pending=null;
+      sync();
+    });
+    ready.observe(main,{childList:true});
+  }
   toggle.onclick=()=>{
     const target=active()?'light':'dark';
-    // Advance the native three-state control so the game persists its own preference.
-    for(let i=0;i<3 && root.dataset.theme!==target;i++) main.click();
+    selectInGame(target);
+    if(key && root.dataset.theme!==target){
+      pending=target;
+      root.dataset.theme=target;
+      try{
+        localStorage.setItem(key,id==='rock'?JSON.stringify(target):target);
+      }catch(e){storageUnavailable=true;}
+    }
     sync();
   };
   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
