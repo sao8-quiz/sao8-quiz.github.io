@@ -8,13 +8,14 @@
   const en = document.documentElement.lang === 'en';
   const lessons = [
     {ja:['japan','日本全国47都道府県','地図クイズ'], en:['japan-en','JAPAN 47 PREFECTURES','MAP QUIZ']},
-    {ja:['usa','全米50州','地図クイズ'], en:['usa-en','50 U.S. STATES','MAP QUIZ'], icon:'../common/usa-192.png'}
+    {ja:['usa','全米50州','地図クイズ'], en:['usa-en','50 U.S. STATES','MAP QUIZ'], icon:'../common/usa-192.png'},
+    {ja:['europe-hybrid','ヨーロッパ','地図クイズ'], en:['europe-hybrid/en.html','EUROPE','MAP QUIZ'], icon:'../europe-hybrid/icon-192.png?v=2'}
   ];
   const cards = lessons.map(item => {
     const [path,title,subtitle] = en ? item.en : item.ja;
     const card = template.cloneNode(true);
     card.removeAttribute('data-game');
-    card.href = '../'+path+'/';
+    card.href = '../'+path+(path.endsWith('.html')?'':'/');
     card.setAttribute('aria-label',title+' '+subtitle);
     card.querySelector('span').textContent = '';
     card.querySelector('strong').textContent = title;
@@ -30,7 +31,7 @@
     nav[data-study] a>span:first-child{display:none!important}
     nav[data-study] a>span:nth-child(2){flex:1;min-width:0}
     nav.series-catalogue{height:26%!important;grid-template-rows:6cqw repeat(3,minmax(0,1fr))!important}
-    nav.series-catalogue[data-study]{height:19%!important;grid-template-rows:6cqw repeat(2,minmax(0,1fr))!important}
+    nav.series-catalogue[data-study]{height:26%!important;grid-template-rows:6cqw repeat(3,minmax(0,1fr))!important}
     nav.series-catalogue[data-study]::before{top:50%!important}
     nav.series-catalogue .series-heading{display:grid;place-items:center;color:#ffdf8a;font:800 3.6cqw system-ui}
     nav[data-study] a strong{font-size:${en?'2.45':'2.9'}cqw!important;white-space:nowrap}
