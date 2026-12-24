@@ -86,6 +86,36 @@
       glints:[[144,38],[217,61],[438,44],[55,314],[327,345],[564,485],[315,885],[121,971]]
     }
   };
+  const effects={
+    muse:`<defs><linearGradient id="mqTrail"><stop stop-color="white"/><stop offset="1" stop-color="#8de5ff" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(435 14) scale(1)"><g style="animation:mqMeteor 15s 0s infinite ease-in;opacity:0"><path d="M0 0L92-22 1 3Z" fill="url(#mqTrail)"/><circle r="9" fill="url(#cqMoonlight)"/><circle r="2.5" fill="white"/></g></g>
+<g transform="translate(205 13) scale(0.76)"><g style="animation:mqMeteor 15s 5.4s infinite ease-in;opacity:0"><path d="M0 0L92-22 1 3Z" fill="url(#mqTrail)"/><circle r="9" fill="url(#cqMoonlight)"/><circle r="2.5" fill="white"/></g></g>
+<g transform="translate(370 23) scale(0.68)"><g style="animation:mqMeteor 15s 10s infinite ease-in;opacity:0"><path d="M0 0L92-22 1 3Z" fill="url(#mqTrail)"/><circle r="9" fill="url(#cqMoonlight)"/><circle r="2.5" fill="white"/></g></g>
+<g transform="translate(54 42)"><g style="animation:mqFlame .85s ease-in-out infinite alternate"><circle r="23" fill="url(#cqLamp)" opacity=".65"/><path d="M0 3Q-10 0 -3-10L-2-5Q3-8 2-17Q12-2 0 3" fill="#ffab31"/><path d="M0 3Q-5 0 2-8Q5 1 0 3" fill="#fffbc3"/></g></g>`,
+    sana:`<defs><radialGradient id="mqGlow"><stop stop-color="#feffae"/><stop offset=".24" stop-color="#d8ff69" stop-opacity=".7"/><stop offset="1" stop-color="#a6ff52" stop-opacity="0"/></radialGradient></defs><g transform="translate(49 352)"><g style="animation:mqFloat 5s -0s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -0s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(215 332)"><g style="animation:mqFloat 6s -1.7s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -0.7s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(355 80)"><g style="animation:mqFloat 7s -3.4s ease-in-out infinite alternate"><g style="animation:mqPulse 3.5s -1.4s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(71 101)"><g style="animation:mqFloat 8s -5.1s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -2.0999999999999996s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(307 389)"><g style="animation:mqFloat 5s -6.8s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -2.8s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(93 836)"><g style="animation:mqFloat 6s -8.5s ease-in-out infinite alternate"><g style="animation:mqPulse 3.5s -3.5s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(215 924)"><g style="animation:mqFloat 7s -10.2s ease-in-out infinite alternate"><g style="animation:mqPulse 2.2s -4.199999999999999s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g>
+<g transform="translate(539 790)"><g style="animation:mqFloat 8s -11.9s ease-in-out infinite alternate"><g style="animation:mqPulse 2.85s -4.8999999999999995s ease-in-out infinite"><circle r="16" fill="url(#mqGlow)"/><circle r="2.7" fill="#ffffd9"/></g></g></g><g transform="translate(16 65)"><g style="animation:mqPetal 8s -0s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(92 43)"><g style="animation:mqPetal 10s -1.7s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(420 25)"><g style="animation:mqPetal 8.8s -3.4s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(510 79)"><g style="animation:mqPetal 12s -5.1s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(6 294)"><g style="animation:mqPetal 11s -6.8s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>
+<g transform="translate(533 310)"><g style="animation:mqPetal 9s -8.5s linear infinite"><path d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/></g></g>`,
+    rock:`<defs><path id="mqWing" d="M2 0Q11-16 28-9Q21-6 24 2Q16-2 14 6Q9 2 4 8Z"/></defs><g transform="translate(0 0)"><g style="opacity:0;animation:mqBat 14s 0s infinite linear"><g transform="scale(1)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .17s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g>
+<g transform="translate(0 10)"><g style="opacity:0;animation:mqBat 14s 0.56s infinite linear"><g transform="scale(0.69)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .18s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g>
+<g transform="translate(0 20)"><g style="opacity:0;animation:mqBat 14s 1.4s infinite linear"><g transform="scale(0.81)" fill="#100c29" stroke="#dbafff" stroke-width=".75"><g style="animation:mqBeat .19s ease-in-out infinite alternate"><use href="#mqWing"/><use href="#mqWing" transform="scale(-1 1)"/></g><path d="M-5-7L-1-4H1L5-7Q5 7 0 10Q-5 7-5-7"/></g></g></g><g transform="translate(57 104)" style="animation:mqPulse 4s -0s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(77 94)" style="animation:mqPulse 5s -1s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(98 85)" style="animation:mqPulse 6s -2s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(128 80)" style="animation:mqPulse 4s -3s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(64 128)" style="animation:mqPulse 5s -4s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(92 116)" style="animation:mqPulse 6s -5s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(113 110)" style="animation:mqPulse 4s -6s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>
+<g transform="translate(145 106)" style="animation:mqPulse 5s -7s ease-in-out infinite"><circle r="13" fill="url(#cqLamp)"/><rect x="-2" y="-4" width="4" height="8" rx="2" fill="#ffedab"/></g>`
+  };
   function nightSky(scene){
     const {sky,accent,moon:[x,y,r],skyline,stars,glints,lamps}=scene;
     return `<svg xmlns="http://www.w3.org/2000/svg" class="cq-evening" aria-hidden="true" focusable="false" viewBox="0 0 600 1066" preserveAspectRatio="none">
@@ -110,6 +140,7 @@
       ${stars.map(([u,v],i)=>`<circle cx="${u}" cy="${v}" r="${1+i%3*.42}" fill="#e2f9ff"/>`).join('')}
       <g class="cq-stars">${glints.map(([u,v])=>`<use href="#cqStar" x="${u}" y="${v}"/>`).join('')}</g>
       <g class="cq-lights" fill="url(#cqLamp)">${lamps.map(([u,v,r])=>`<circle cx="${u}" cy="${v}" r="${r}"/>`).join('')}</g>
+      <g class="mq-night-fx">${effects[id]}</g>
     </svg>`;
   }
   const style=document.createElement('style');
@@ -129,11 +160,20 @@
     :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #langSwitch{font-size:min(2.75cqw,17px);text-decoration:none}
     :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #cqNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
     #cqNight:focus-visible{outline:3px solid white;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){.mq-night-fx{display:none}}
     .cq-stage > svg.cq-evening{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
     .cq-night .cq-stage > svg.cq-evening{display:block}
     :is(#sanaTitle,#museTitle,#rockTitle).cq-night{background:#030822!important}
     .cq-night .cq-stage{box-shadow:0 0 30px #182552}
     @media(prefers-reduced-motion:no-preference){
+
+      @keyframes mqMeteor{0%{transform:translate(0,0);opacity:0}1.5%{opacity:1}6%,100%{transform:translate(-161px,40px);opacity:0}}
+      @keyframes mqFlame{from{transform:scale(.88,.8) skewX(-9deg)}to{transform:scale(1.07,1.13) skewX(5deg)}}
+      @keyframes mqPulse{0%,100%{opacity:.1}45%{opacity:1}}
+      @keyframes mqFloat{0%{transform:translate(-15px,12px)}35%{transform:translate(19px,0)}65%{transform:translate(6px,-18px)}100%{transform:translate(32px,-26px)}}
+      @keyframes mqPetal{0%{transform:translate(0,0);opacity:0}15%,74%{opacity:.92}35%{transform:translate(33px,36px) rotate(137deg) scaleX(.44)}65%{transform:translate(14px,68px) rotate(238deg)}100%{transform:translate(56px,104px) rotate(400deg) scaleX(.55);opacity:0}}
+      @keyframes mqBeat{from{transform:scaleY(-.65)}to{transform:scaleY(1.25)}}
+      @keyframes mqBat{0%{opacity:0;transform:translate(54px,54px)}3%{opacity:1}8%{transform:translate(182px,39px) rotate(6deg)}14%{transform:translate(276px,56px) rotate(-12deg)}21%{transform:translate(393px,24px) rotate(9deg);opacity:1}25%,100%{opacity:0;transform:translate(470px,61px)}}
       .cq-evening .cq-lights{animation:cqShine 2.8s ease-in-out infinite alternate}
       .cq-evening .cq-stars{animation:cqShine 1.9s ease-in-out infinite alternate-reverse}
       @keyframes cqShine{from{opacity:.46}to{opacity:1}}
