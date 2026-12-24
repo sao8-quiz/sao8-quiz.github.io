@@ -164,6 +164,10 @@
     #plainTitle .pt-menu .pt-start small{color:#fff3e8}
     #plainTitle .pt-menu .pt-fresh{font-size:calc(min(5.6cqw,30px)*.78);min-height:calc(min(15.8cqw,110px)*.85)}
     #plainTitle .pt-menu .pt-fresh small{font-size:min(2.9cqw,15px)}
+    #plainTitle .pt-menu :is(.pt-row-fresh,.pt-row-blank){min-height:calc(min(15.8cqw,110px)*.85);min-width:0;padding:.25em .25em;font-size:min(3.55cqw,20px);line-height:1.15;overflow-wrap:anywhere}
+    #plainTitle .pt-menu :is(.pt-row-fresh,.pt-row-blank) small{font-size:min(2.6cqw,14px);line-height:1.2}
+    #plainTitle .pt-menu .pt-row-blank{position:relative;background:#12686e;color:white;border-color:#73a5ac;box-shadow:0 3px #0e4856}
+
     #plainTitle .pt-menu .pt-start::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);animation:ptStartTint 6s ease-in-out infinite}
     @keyframes ptStartTint{0%,7%,43%,50%,100%{opacity:0}22%,28%{opacity:1}}
     @keyframes ptStartPulse{
@@ -172,8 +176,8 @@
     }
     /* Match the Europe/USA alternating six-second cycle for both Japan languages. */
     @media (prefers-reduced-motion:no-preference){
-      #plainTitle .pt-stage .study-tools button.study-blank{position:relative;isolation:isolate;animation:ptBlankGlow 6s ease-in-out infinite}
-      #plainTitle .pt-stage .study-tools button.study-blank::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);opacity:0;animation:ptBlankTint 6s ease-in-out infinite}
+      #plainTitle .pt-menu button.pt-row-blank{position:relative;isolation:isolate;animation:ptBlankGlow 6s ease-in-out infinite}
+      #plainTitle .pt-menu button.pt-row-blank::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background:linear-gradient(#ee6a45,#d0452c);opacity:0;animation:ptBlankTint 6s ease-in-out infinite}
     }
     @keyframes ptBlankTint{
       0%,50%,57%,93%,100%{opacity:0}
@@ -708,6 +712,21 @@
       });
     }
     window.JapanStudy?.mount(el);
+    // Keep the existing blank-map click handler, but put it beside Restart.
+    const studyTools = el.querySelector(".study-tools");
+    const blank = studyTools?.querySelector(".study-blank");
+    if (blank) {
+      const fresh = el.querySelector(".pt-fresh");
+      fresh.classList.remove("pt-wide");
+      fresh.classList.add("pt-row-fresh");
+      blank.classList.add("pt-b", "pt-row-blank");
+      blank.innerHTML = english
+        ? '<small>QUICK PLAY</small><span>Blank map ›</span>'
+        : '<small>シンプル機能</small><span>白地図で腕試し ›</span>';
+      fresh.after(blank);
+      studyTools.remove();
+    }
+
     const needle = el.querySelector(".pt-needle");
     let swing;
     el.querySelector(".pt-compass").addEventListener("click", () => {

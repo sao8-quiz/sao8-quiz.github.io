@@ -22,14 +22,18 @@
 .us-atlas path[data-us=KY]{fill:#e65338}
 @media(prefers-reduced-motion:no-preference){.us-atlas path[data-us=KY]{animation:usPulse 3.4s infinite}}
 @keyframes usPulse{0%,100%{fill:#21988f}50%{fill:#e65338}}
-#usaHome .us-challenge{position:absolute;top:47.5%;right:4%;padding:.3em .8em;font-size:min(3.6cqw,2dvh);line-height:1.25;border:1px solid #73a5ac;background:#12686e;color:white;box-shadow:0 3px #0e4856;font-weight:800}
+
 #usaHome small{display:block;font-size:.65em;opacity:.94;font-weight:600}
-#usaHome .us-challenge small{font-size:.77em}
+
 #usaHome nav{position:absolute;top:54.5%;height:42%;width:66%;left:17%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.9fr 1.24fr repeat(3,1fr);gap:1.8cqw 2cqw}
 #usaHome nav button{box-shadow:0 3px #163b59;padding:0;font-size:3.25cqw;font-weight:780;border-color:#254f6b;border-radius:2.6cqw}
-#usaHome nav button:nth-child(-n+2){grid-column:1/-1;font-size:4.3cqw;line-height:1.25}
+#usaHome nav button[data-go=start]{grid-column:1/-1;line-height:1.25}
 #usaHome nav button small{font-size:2.85cqw}
 #usaHome nav button:first-child{font-size:5.8cqw;color:white;background:#184b73}
+#usaHome nav button:is([data-go=fresh],.us-challenge){min-width:0;padding:.25em .25em;font-size:min(3.55cqw,20px);line-height:1.15;overflow-wrap:anywhere}
+#usaHome nav button:is([data-go=fresh],.us-challenge) small{font-size:min(2.6cqw,14px);line-height:1.2}
+#usaHome nav button.us-challenge{position:relative;background:#12686e;color:white;border-color:#73a5ac;box-shadow:0 3px #0e4856}
+
 /* Start and blank-map buttons glow alternately, one pulse every three seconds. */
 @media (prefers-reduced-motion:no-preference){
   #usaHome nav button[data-go=start]{position:relative;isolation:isolate;animation:usStartPulse 6s ease-in-out infinite}
@@ -146,7 +150,7 @@
  .title-main{font-size:10px}
 }
 
-#usaHome nav button[data-go=series]:nth-child(3){grid-column:1/-1}
+#usaHome nav button[data-go=series]:nth-child(4){grid-column:1/-1}
 #usaHome nav button:first-child small{font-size:3.1cqw}
 #usaHome .us-compass{position:absolute;top:9.3%;left:2%;width:16%;min-width:44px;min-height:44px;background:none;border:0;padding:0;z-index:1}
 .us-compass svg{display:block;width:100%}
@@ -162,7 +166,7 @@
  .us-sky i{animation:usTwinkle 3s ease-in-out infinite}
 }
 @keyframes usTwinkle{0%,100%{opacity:.3;transform:scale(.65)}50%{opacity:1;transform:scale(1.12)}}
-@media(max-height:539px){#usaHome .us-challenge{font-size:11px}}
+
 .tip-map svg{display:block;width:100%;height:auto;overflow:visible}
 .tip-label{pointer-events:none;fill:#103b60}
 .tip-label line{stroke:#103b60;stroke-width:4;stroke-linecap:round}
