@@ -9,6 +9,8 @@
   };
   const path = location.pathname.split('/')[1], ed = editions[path];
   const en = document.documentElement.lang === 'en';
+  const tw = path==='japan-sana' && !en && new URLSearchParams(location.search).get('lang')==='zh-TW';
+  if(tw)Object.assign(ed,{name:'紗奈',game:'日本47都道府縣地圖測驗',unit:'個都道府縣'});
   if (en && ed) {
     const [name, game, unit, tag] = {
       'usa-muse':['Mu','USA 50 States Map Quiz','states','USA'],
@@ -20,10 +22,10 @@
   }
   const card = document.getElementById('completeCard');
   if (!ed || !card || card.querySelector('[data-clear-share]')) return;
-  const canonical = 'https://sao8-quiz.github.io/' + path + (en ? '/en.html' : '/');
+  const canonical = 'https://sao8-quiz.github.io/' + path + (en ? '/en.html' : tw ? '/?lang=zh-TW' : '/');
   const get = id => document.getElementById(id);
   const txt = id => (get(id)?.textContent || '').trim();
-  const labels = en ? {
+  const labels = tw ? {random:'隨機',regional:'依地區',typing:'輸入漢字',silhouette:'看輪廓',flag:'旗幟',reverseEasy:'找位置 Lv.1',reverseBlock:'找位置 Lv.2',reverseMid:'找位置 Lv.3',reverse:'找位置 Lv.4',kana:'五十音',weak:'易錯題',capitalRandom:'首府隨機',capitalKana:'首府五十音',capitalWeak:'易錯首府',capitalReverse:'首府找位置'} : en ? {
     random:'Random',regional:'By region',regionOrder:'By region',typing:'Typing',silhouette:'Silhouettes',
     flag:path==='usa-muse'?'State flags':path==='japan-sana'?'Prefectural flags':'Flags',
     reverseEasy:'Reverse Quiz Lv.1',reverseBlock:'Reverse Quiz Lv.2',reverseMid:'Reverse Quiz Lv.3',reverse:'Reverse Quiz Lv.4',
@@ -135,6 +137,12 @@
       return {mode,count,metrics,message,study,miss,best,key,regionValue:region ? reg.value : ''};
     }
     const best = !study && miss===0 && (/自己ベスト(?:更新|記録)/.test(detail)||!!museRun?.best);
+    if(tw){
+      const count=score[2]+(key.startsWith('capital')?'題':ed.unit);
+      const metrics=[time&&'用時 '+time,miss!==null&&(miss===0?'全部答對！':'答錯 '+miss+' 次'),best&&'個人最佳紀錄！'].filter(Boolean);
+      const message=['我和紗奈一起完成了「'+ed.game+'」！','模式：'+mode,'範圍：'+count,...metrics,'#地圖測驗 #日本旅遊 #紗奈'].join('\n');
+      return {mode,count,metrics,message,study,miss,best,key,regionValue:region?reg.value:''};
+    }
     const count = score[2] + (key.startsWith('capital') ? '問' : ed.unit);
     const metrics = [time && 'タイム '+time, miss!==null && (miss===0?'ノーミス達成！':'ミス '+miss+'回'), best && '自己ベスト！'].filter(Boolean);
     const title = ed.name+'と「'+ed.game+'」を'+(study?'学習完了！':'クリア！');
@@ -318,7 +326,7 @@
       c.strokeStyle='#e8c46a';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.065,y+h*.47);c.lineTo(x+w*.39,y+h*.47);c.stroke();
     }
     // The approved layout intentionally leaves the lower-left dark panel free.
-    const lines=[(en?'Mode: ':'モード：')+r.mode,en?r.count:'対象：'+r.count,...r.metrics];
+    const lines=[(tw?'模式：':en?'Mode: ':'モード：')+r.mode,(en||tw)?r.count:'対象：'+r.count,...r.metrics];
     const compact=timedEdition||path==='asia-deep';
     const deepCard=path==='asia-deep';
     const start=y+h*.555,step=h*(deepCard?.057:compact?.069:.078);
@@ -345,10 +353,10 @@
     const grad=c.createLinearGradient(0,0,1200,675);grad.addColorStop(0,ed.dark);grad.addColorStop(1,ed.light);c.fillStyle=grad;c.fillRect(0,0,1200,675);
     c.fillStyle='#ffffff08';for(let i=0;i<12;i++){c.beginPath();c.arc(30+i*111,25+(i%4)*184,48+(i%3)*28,0,Math.PI*2);c.fill();}
     c.strokeStyle=ed.gold;c.lineWidth=4;rounded(c,20,20,1160,635,26);c.stroke();c.lineWidth=1;rounded(c,30,30,1140,615,20);c.stroke();
-    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,en?'Play with '+ed.name:ed.name+'と行く！',72,82,34,720);fit(c,ed.game,72,132,45,1040);
+    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,tw?'跟著紗奈遊日本':en?'Play with '+ed.name:ed.name+'と行く！',72,82,34,720);fit(c,ed.game,72,132,45,1040);
     c.save();rounded(c,72,188,386,386,40);c.clip();c.drawImage(img,72,188,386,386);c.restore();
     c.strokeStyle=ed.gold;c.lineWidth=5;rounded(c,72,188,386,386,40);c.stroke();
-    c.fillStyle=ed.gold;fit(c,en?(r.study?'Study complete!':'Quiz complete!'):r.study?'学習完了！':'クリア達成！',505,226,58,620);
+    c.fillStyle=ed.gold;fit(c,tw?(r.study?'學習完成！':'挑戰成功！'):en?(r.study?'Study complete!':'Quiz complete!'):r.study?'学習完了！':'クリア達成！',505,226,58,620);
     c.fillStyle='#fff';fit(c,r.mode,505,301,34,620);fit(c,en?r.count:'対象：'+r.count,505,358,34,620);
     const items=r.metrics.length?r.metrics:[en?'Well done!':'おめでとう！'];
     items.forEach((m,i)=>{c.fillStyle=i===0&&r.miss===0?ed.gold:'#fff';fit(c,m,505,421+i*49,35,620);});
