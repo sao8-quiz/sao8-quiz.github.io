@@ -6,7 +6,7 @@
   const codes = Object.keys(app.data).sort();
   const state = c => app.data[c].nameJa + t('州','');
   const capital = c => app.data[c].capital;
-  const link = en ? '../usa/' : '../usa-en/';
+  const link = en ? '../usa/' : './en.html';
   const lang = t('English','日本語');
   const regionNames = t(['全米','北東部','中西部','南部','西部'],['All','Northeast','Midwest','South','West']);
   const areas = [codes,...app.regions];
