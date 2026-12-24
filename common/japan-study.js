@@ -43,7 +43,7 @@
     importRecords();
     const style=document.createElement('style');
     style.textContent=`
-    #plainTitle .pt-map{left:50%;top:36.5%;width:min(65cqw,34dvh)}
+    #plainTitle .pt-map{left:50%;top:36.5%;width:min(71cqw,36.5dvh)}
     #plainTitle .pt-menu{--menu-top:55dvh}
     #plainTitle .pt-map-instruction>span{flex:1}
     #plainTitle .pt-manual summary:has(ruby){display:block}

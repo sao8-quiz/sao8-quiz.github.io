@@ -15,7 +15,7 @@
 .us-top a{background:#fffdf5;color:#153856;border:1px solid #68929b}
 #usaHome h1{position:absolute;top:9%;width:100%;margin:0;text-align:center;color:#b8422a;font-size:min(7.8cqw,4.3dvh);letter-spacing:.08em;font-weight:900;line-height:1.18}
 #usaHome strong{display:block;font-size:min(11cqw,6.1dvh);color:#143957;text-shadow:0 .55cqw white,0 1cqw #afceca;letter-spacing:.04em}
-.us-atlas{position:absolute;top:21.8%;height:25.4%;width:92%;left:4%;filter:drop-shadow(0 3px #16426438)}
+.us-atlas{position:absolute;top:21.8%;height:31%;width:92%;left:4%;filter:drop-shadow(0 3px #16426438)}
 .us-flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 3px 2px #17334440)}
 .us-atlas svg,.us-board svg{display:block;width:100%;height:100%}
 .us-atlas path,.tip-map path{fill:#21988f;stroke:#fffef5;stroke-width:2}

@@ -263,7 +263,7 @@
 /* Europe uses a nearly square projection instead of the US's wide map. */
 #usaHome main{background-color:#e6efed}
 #usaHome h1{font-size:min(7.6cqw,4.2dvh)}
-#usaHome .us-atlas{height:28%;top:19.5%;width:94%;left:3%}
+#usaHome .us-atlas{height:33%;top:19.5%;width:94%;left:3%}
 
 #usaHome nav{top:55%;height:41.5%;width:74%;left:13%}
 .eu-land{position:absolute;inset:auto 0 0;height:25%;z-index:-1;background:linear-gradient(155deg,transparent 28%,#90b5b9 28%,#90b5b9 46%,#577f91 46%,#577f91 73%,#183e60 73%)}
