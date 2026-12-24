@@ -1317,6 +1317,12 @@ function applyTheme(){
   else { document.documentElement.removeAttribute("data-theme"); }
   els.themeBtn.textContent = theme === "light" ? "☀️" : theme === "dark" ? "🌙" : "🌓";
 }
+document.addEventListener("deep-title-theme",function(event){
+  if(event.detail!=="dark" && event.detail!=="light")return;
+  theme=event.detail;
+  save("deep_saq_theme_v1",theme);
+  applyTheme();
+});
 els.themeBtn.addEventListener("click", function(){
   theme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto";
   save("deep_saq_theme_v1", theme);
@@ -2918,6 +2924,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
 var go=function(){setTimeout(function(){var b=document.getElementById("deepStart");if(b)b.click();},700);};
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
+<script src="./deep-night.js?v=1"></script>
 <script src="../common/series-shortcut.js?v=9"></script>
 <script src="../common/start-glow.js?v=9"></script>
 </body></html>
