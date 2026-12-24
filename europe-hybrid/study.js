@@ -231,7 +231,7 @@
     schedule();
   }
   setupSwan();
-  if(params.has('play')) history.replaceState(null,'',location.pathname);
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(params.get('lang')==='zh-TW'?'?lang=zh-TW':''));
   const help=t([
     ['日本語・英語切替','表紙のEnglishボタンで切り替えられます。購入状態は共通で、学習記録と白地図のベストは言語別です。'],
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],
@@ -304,7 +304,7 @@
     if(!k)return;
     if(k==='start') show(false);
     else if(k==='fresh'){
-      if(confirm(t('学習記録を残して現在のモードをやり直しますか？','Restart this mode and keep learning records?'))){app.fresh();show(false)}
+      if(confirm(document.documentElement.lang==='zh-TW'?'要保留學習紀錄並重新開始目前的模式嗎？':t('学習記録を残して現在のモードをやり直しますか？','Restart this mode and keep learning records?'))){app.fresh();show(false)}
     } else if(k==='blank') blank();
     else info(k);
   };
@@ -714,4 +714,38 @@
     panel.onclose=()=>{sizing.disconnect();clearInterval(interval);controller.abort();stop();panel.replaceChildren();panel.onclose=null};
     panel.showModal();
   }
+})();
+
+/* Language links use the same routes as the quiz, including the installed app. */
+(()=>{
+ const dir=location.pathname.split('/')[1].replace(/-en$/,'');
+ if(!['japan','usa','europe-hybrid','asia','europe'].includes(dir))return;
+ const en=document.documentElement.lang.startsWith('en');
+ const tw=!en&&new URLSearchParams(location.search).get('lang')==='zh-TW';
+ const single=dir==='asia'||dir==='europe';
+ const next=tw?'ja':en||single?'zh-TW':'en';
+ const name={ja:'日本語',en:'English','zh-TW':'繁體中文'}[next];
+ if(single){
+   const a=document.createElement('a');
+   a.id='plainLocale';
+   a.style.cssText='color:inherit;font:700 13px system-ui;text-decoration:underline;white-space:nowrap;display:inline-block;padding:3px 0';
+   document.querySelector('.header .title')?.append(a);
+ }
+ for(const a of document.querySelectorAll('.us-top a,.pt-lang,.us-switch,#mapLangSwitch,#plainLocale')){
+   const map=a.matches('.us-switch,#mapLangSwitch');
+   const dest=new URL('/'+dir+'/'+(next==='en'?'en.html':''),location.href);
+   if(next==='zh-TW')dest.searchParams.set('lang','zh-TW');
+   if(map)dest.searchParams.set('play','1');
+   a.href=dest.href;
+   a.lang=a.hreflang=next;
+   a.title=name;
+   a.setAttribute('aria-label',name);
+   a.textContent=map?{ja:'日',en:'EN','zh-TW':'繁中'}[next]:(a.matches('.us-top a')?'◎ ':'🌐 ')+name;
+ }
+ const badge=document.querySelector('.us-top b');
+ if(badge)badge.textContent='★ JA / EN / 繁中 ★';
+ if(!tw)return;
+ const script=document.createElement('script');
+ script.src='../common/plain-tw.js?v=1';
+ document.head.append(script);
 })();
