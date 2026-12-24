@@ -633,7 +633,7 @@
       if('order' in d)order=+d.order;
       reset();
     };
-    get('#usReset').onclick=()=>{if(confirm(t('この白地図を最初からやり直しますか？','Restart this blank map?')))reset()};
+    get('#usReset').onclick=()=>reset();
     panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
     svg.onclick=e=>{
       let c=e.target.dataset.us;
