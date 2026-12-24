@@ -190,17 +190,78 @@
     ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
   }
   function fit(ctx,s,x,y,size,max,bold=true) {
-    do {ctx.font=(bold?'bold ':'')+size+'px "Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif';size-=2;} while(ctx.measureText(s).width>max && size>16);
+    do {ctx.font=(bold?'bold ':'')+size+'px "Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif';size-=2;} while(ctx.measureText(s).width>max && size>16);
     ctx.fillText(s,x,y);
   }
-  function loadArt() {
+  function loadArt(selected = artChoice || ed.arts[0]) {
     return new Promise((resolve,reject)=>{
       const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('image'));
-      img.src=new URL(artChoice || ed.arts[0],canonical).href;
+      img.src=new URL(selected,canonical).href;
     });
   }
+  // Rock's special clear cards. Store the selection for the completed run so
+  // reopening the result or retrying a failed image fetch does not reroll it.
+  const rockArt = {normal:'clear-normal.webp',perfect:'clear-perfect.webp',best:'clear-best.webp',secret:'clear-secret.webp',christmas:'clear-christmas.webp'};
+  function rockVariant(r) {
+    const key=r.key+':'+r.regionValue;
+    const storage='rock_clear_card_choices_v1';
+    let memo={}, fingerprint='';
+    try {
+      const state=JSON.parse(localStorage.getItem('rock_wq_state_v1')||'{}')[r.key];
+      if(state && Array.isArray(state.queue) && state.idx>=state.queue.length)
+        fingerprint=JSON.stringify([state.queue,state.idx,state.timeMs,state.miss,state.total]);
+      memo=JSON.parse(localStorage.getItem(storage)||'{}')||{};
+      if(fingerprint && memo[key]?.fingerprint===fingerprint && Object.prototype.hasOwnProperty.call(rockArt,memo[key].variant))return memo[key].variant;
+    } catch (_) {}
+    const now=new Date(), roll=Math.random();
+    const christmas=now.getMonth()===11 && now.getDate()>=20 && now.getDate()<=25;
+    const updated=r.best && (en?/new personal best!/i:/自己ベスト更新！/).test(txt('completeDetail'));
+    const variant=r.study?'normal':roll<.03?'secret':christmas&&roll<.23?'christmas':updated?'best':r.miss===0?'perfect':'normal';
+    if(fingerprint) {
+      try { memo[key]={fingerprint,variant};localStorage.setItem(storage,JSON.stringify(memo)); } catch (_) {}
+    }
+    return variant;
+  }
+  function makeRockCard(r,img,variant) {
+    // Preserve the approved art's aspect ratio and provide a 1.9:1 social card.
+    const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;
+    const c=canvas.getContext('2d');if(!c)throw Error('canvas');
+    const w=1160,h=w*img.height/img.width,x=20,y=(584-h)/2+5;
+    const backdrop=c.createLinearGradient(0,0,1200,630);
+    backdrop.addColorStop(0,'#180d29');backdrop.addColorStop(1,'#3b1e53');c.fillStyle=backdrop;c.fillRect(0,0,1200,630);
+    c.strokeStyle='#e8c46a';c.lineWidth=2;rounded(c,8,8,1184,614,12);c.stroke();
+    c.drawImage(img,x,y,w,h);
+    c.textBaseline='middle';
+    if(en) {
+      // Replace only the Japanese heading area; preserve the character illustration.
+      const left=x+11, top=y+11, width=w*.54-11, hh=h-22;
+      const mask=c.createLinearGradient(left,0,left+width,0);
+      mask.addColorStop(0,'#28152e');mask.addColorStop(.88,'#28152e');mask.addColorStop(1,'#28152e00');
+      c.fillStyle=mask;c.fillRect(left,top,width,hh);
+      c.fillStyle='#ffe39a';
+      fit(c,'Travel with Rock!',x+w*.075,y+h*.11,32,w*.36);
+      fit(c,'Europe Map Quiz',x+w*.075,y+h*.20,31,w*.36);
+      const headings={normal:r.study?'STUDY COMPLETE!':'QUIZ COMPLETE!',perfect:'NO MISTAKES!',best:'NEW PERSONAL BEST!',secret:'SECRET',christmas:'CHRISTMAS SPECIAL'};
+      fit(c,headings[variant],x+w*.065,y+h*.34,44,w*.38);
+      c.strokeStyle='#e8c46a';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.065,y+h*.47);c.lineTo(x+w*.39,y+h*.47);c.stroke();
+    }
+    // The approved layout intentionally leaves the lower-left dark panel free.
+    const lines=[(en?'Mode: ':'モード：')+r.mode,en?r.count:'対象：'+r.count,...r.metrics];
+    const start=y+h*.555,step=h*.078;
+    c.shadowColor='#160b25';c.shadowBlur=3;
+    lines.slice(0,5).forEach((line,i)=>{c.fillStyle=i===0?'#ffe6ac':'#fff';fit(c,line,x+w*.05,start+i*step,Math.min(30,step*.82),w*.335);});
+    c.shadowBlur=0;c.fillStyle='#ffe5a6';
+    c.textAlign='center';fit(c,canonical.slice(8),600,599,25,1110,false);
+    return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('blob')),'image/png'));
+  }
   async function make(r) {
-    const img=await loadArt(), canvas=document.createElement('canvas');canvas.width=1200;canvas.height=675;
+    let img;
+    const selected=artChoice;
+    if(path==='europe-rock' && selected && Object.values(rockArt).includes(selected)) {
+      try { img=await loadArt(selected);const variant=Object.keys(rockArt).find(k=>rockArt[k]===selected);return await makeRockCard(r,img,variant); }
+      catch (_) { img=await loadArt(ed.arts[0]); }
+    } else img=await loadArt();
+    const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=675;
     const c=canvas.getContext('2d'); if(!c)throw Error('canvas');
     const grad=c.createLinearGradient(0,0,1200,675);grad.addColorStop(0,ed.dark);grad.addColorStop(1,ed.light);c.fillStyle=grad;c.fillRect(0,0,1200,675);
     c.fillStyle='#ffffff08';for(let i=0;i<12;i++){c.beginPath();c.arc(30+i*111,25+(i%4)*184,48+(i%3)*28,0,Math.PI*2);c.fill();}
@@ -219,11 +280,12 @@
     if(!r)return;
     const sig=JSON.stringify(r);
     if(sig===signature && (file||preparing||(!retry&&failed)))return preparing;
+    const sameResult=signature===sig;
     const token=++generation;
     signature=sig;failed=false;file=null;
     if(imageURL)URL.revokeObjectURL(imageURL);
     imageURL='';preview.hidden=true;save.hidden=true;native.hidden=true;fallback.hidden=true;
-    artChoice=ed.arts[Math.floor(Math.random()*ed.arts.length)];
+    artChoice=path==='europe-rock' ? (artChoice&&sameResult&&retry?artChoice:rockArt[rockVariant(r)]) : ed.arts[Math.floor(Math.random()*ed.arts.length)];
     x.setAttribute('aria-busy','true');status.textContent=en?'Preparing your result card…':'クリア記念画像を準備中…';
     preparing=(async()=>{
       try {
