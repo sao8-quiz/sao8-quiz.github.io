@@ -245,7 +245,7 @@
         </g>`).join('')}
     </svg>
     <svg class="pt-land" viewBox="0 0 390 190" aria-hidden="true">
-      <circle cx="353" cy="90" r="35" fill="#ffb642"/>
+      <circle class="hybrid-sun" cx="353" cy="90" r="35" fill="#ffb642"/>
       <g transform="translate(-36 0)"><path fill="#75b0c7" d="M-50 161Q23 117 62 52H86Q134 125 214 153Z"/>
       <path fill="#fff" d="M40 84L62 52H86L109 84 88 75 84 88 69 73 57 90 56 77Z"/>
       <path fill="#4681ab" d="M-35 163Q27 123 56 77L57 90 69 73 27 154Z"/></g>
@@ -576,7 +576,7 @@
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       bird.style.display = 'none';
-      if (el.inert || !el.isConnected || reduced.matches || document.hidden) return;
+      if (window.hybridNight?.active || el.inert || !el.isConnected || reduced.matches || document.hidden) return;
       timer = setTimeout(fly, first ? 3500+Math.random()*5000 : 30000+Math.random()*35000);
     }
     function fly() {
@@ -611,6 +611,7 @@
       frame = requestAnimationFrame(move);
     }
     const restart = () => schedule(true);
+    document.addEventListener('hybrid-theme-change',restart);
     document.addEventListener('plain-title-open',restart);
     document.addEventListener('plain-title-close',restart);
     document.addEventListener('visibilitychange',restart);
@@ -618,6 +619,7 @@
   }
 
   function mount() {
+    window.hybridNight?.mount(el);
     setupCrane();
     for (const back of backButtons) back.addEventListener("click", showTitle);
     if (!skipTitle) showTitle();
