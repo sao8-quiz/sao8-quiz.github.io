@@ -6,6 +6,44 @@
   const system=matchMedia('(prefers-color-scheme: dark)');
   const style=document.createElement('style');
   style.textContent=`
+    /* Below the title menu, above the pose button. Only the circles take taps. */
+    .deep-bubbles{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+    .deep-night .deep-bubbles{display:none}
+    .deep-bubble{
+      position:absolute;top:102%;aspect-ratio:1;pointer-events:auto;cursor:pointer;
+      border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      animation:deepRise var(--time) linear var(--delay) both,deepDrift var(--sway) ease-in-out infinite alternate;
+    }
+    .deep-bubble::before,.deep-bubble::after{
+      content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    }
+    .deep-bubble::before{
+      background:
+        radial-gradient(ellipse 13% 6% at 32% 16%,white 12%,#ffffffae 65%,transparent 98%),
+        radial-gradient(circle at 20% 28%,white 2%,transparent 5%),
+        radial-gradient(circle at 73% 83%,#fff7c9 1%,transparent 6%),
+        radial-gradient(circle,transparent 46%,#93faff26 57%,#ffffffae 68%,transparent 71%),
+        conic-gradient(from 30deg,#77edff40,#afa0ff20,#ff8ed768,#ffef8e37,#6bffdf42,#91acff16,#77edff40);
+      box-shadow:inset 0 0 0 1px #ffffffe0,inset .45cqw .35cqw .85cqw #adffffb0,
+        inset -.4cqw -.3cqw .7cqw #ffa4ebcc,0 0 1cqw #bbffff50;
+      animation:deepPearl 4s ease-in-out infinite alternate;
+    }
+    .deep-bubble::after{inset:13%;border:1px solid transparent;border-top:2px solid #ffffffdd;transform:rotate(-32deg)}
+    @keyframes deepRise{from{transform:translateY(0)}to{transform:translateY(var(--rise))}}
+    @keyframes deepDrift{from{translate:-3cqw 0}to{translate:3cqw 0}}
+    @keyframes deepPearl{to{filter:hue-rotate(100deg);transform:rotate(26deg)}}
+    .deep-bubble:active,.deep-bubble.popped{animation-play-state:paused}
+    .deep-bubble.popped{pointer-events:none}
+    .deep-bubble.popped::before{animation:deepRing .32s ease-out forwards}
+    .deep-bubble.popped::after{display:none}
+    .deep-bubble i{position:absolute;left:46%;top:46%;width:8%;height:8%;border-radius:50%;
+      background:var(--tint);box-shadow:0 0 3px white;animation:deepDrop .48s ease-out forwards}
+    @keyframes deepRing{to{transform:scale(1.45);opacity:0}}
+    @keyframes deepDrop{
+      from{transform:rotate(var(--angle)) translateY(-450%)}
+      to{transform:translateY(200%) rotate(var(--angle)) translateY(-1020%) scale(.2);opacity:0}
+    }
+
     #deepTitle .deep-switches{
       position:absolute;right:3%;top:1%;z-index:8;width:18cqw;
       display:grid;grid-template-columns:minmax(0,1fr);gap:.72cqw;
@@ -111,10 +149,59 @@
   switches.className='deep-switches';
   language.before(switches);
   switches.append(language,toggle);
+  const bubbles=document.createElement('div');
+  bubbles.className='deep-bubbles';
+  bubbles.setAttribute('aria-hidden','true');
+  art.after(bubbles);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const lanes=[64,88,39,75,55,24,84,60];
+  function spawn(lane,initial=false){
+    const b=document.createElement('span');
+    const duration=14+Math.random()*9;
+    const delay=initial?-duration*lane/lanes.length:Math.random()*1.8;
+    const size=6+Math.random()*6;
+    b.className='deep-bubble';
+    b.style.cssText=`width:${size}%;left:${lanes[lane]-size/2+Math.random()*4-2}%;
+      --time:${duration}s;--delay:${delay}s;--sway:${2+Math.random()*2}s;
+      --rise:-${Math.random()<.3?78+Math.random()*74:194}cqw`;
+    function replace(){
+      if(b.parentNode!==bubbles)return;
+      b.remove();
+      spawn(lane);
+    }
+    function pop(){
+      if(b.classList.contains('popped'))return;
+      b.classList.add('popped');
+      for(let i=0;i<9;i++){
+        const drop=document.createElement('i');
+        drop.style.cssText=`--angle:${i*40}deg;--tint:${['#a7ffff','#fff6be','#ffc5ee'][i%3]}`;
+        b.append(drop);
+      }
+    }
+    b.addEventListener('click',event=>{event.stopPropagation();pop();});
+    b.addEventListener('animationend',event=>{
+      if(event.animationName==='deepRise'){
+        if(b.getBoundingClientRect().bottom>bubbles.getBoundingClientRect().top)pop();
+        else replace();
+      }else if(event.animationName==='deepDrop')replace();
+    });
+    bubbles.append(b);
+  }
+  function syncBubbles(){
+    if(title.hidden||document.hidden||reduced.matches||title.classList.contains('deep-night')){
+      bubbles.replaceChildren();
+    }else if(!bubbles.childElementCount){
+      lanes.forEach((_,index)=>spawn(index,true));
+    }
+  }
+  new MutationObserver(syncBubbles).observe(title,{attributes:true,attributeFilter:['hidden']});
+  reduced.addEventListener('change',syncBubbles);
+  document.addEventListener('visibilitychange',syncBubbles);
   function sync(){
     const mode=document.documentElement.dataset.theme;
     const on=mode==='dark'||(!mode&&system.matches);
     title.classList.toggle('deep-night',on);
+    syncBubbles();
     toggle.textContent=on?'🌙 ON':'🌙 OFF';
     toggle.setAttribute('aria-checked',String(on));
   }
