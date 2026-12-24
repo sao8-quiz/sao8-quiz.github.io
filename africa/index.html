@@ -707,14 +707,43 @@ function load(key, fallback){
 }
 function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
 
-var allStates = load("saq_state_v1", {});
-var weakness = load("saq_weak_v1", {});
+// アジア・中東・アフリカ・南米が同じ保存名を使い、別のクイズの続きを読んで止まっていたため、
+// 途中経過・苦手・図鑑・地域の保存名をクイズごとに分ける。以前の記録は、この地図の国の分だけ引き継ぐ。
+(function(){
+  try{
+    if(localStorage.getItem("saq_africa_migrated_v1")) return;
+    var mine = function(code){ return Object.prototype.hasOwnProperty.call(DATA, code); };
+    ["weak_v1","encyclopedia_v1"].forEach(function(name){
+      var old = load("saq_" + name, null), out = {};
+      if(!old || typeof old !== "object") return;
+      Object.keys(old).forEach(function(c){ if(mine(c)) out[c] = old[c]; });
+      if(Object.keys(out).length) save("saq_africa_" + name, out);
+    });
+    var st = load("saq_state_v1", null);
+    if(st && typeof st === "object"){
+      var keep = {}, all = true;
+      Object.keys(st).forEach(function(mode){
+        var codes = (JSON.stringify(st[mode]) || "").match(/"\d{3}"/g) || [];
+        var ok = codes.length > 0 && codes.every(function(c){ return mine(c.slice(1, -1)); });
+        if(ok) keep[mode] = st[mode]; else if(codes.length) all = false;
+      });
+      var region = load("saq_reverse_region_v1", "all");
+      if(all) save("saq_africa_reverse_region_v1", region);
+      else if(region !== "all") Object.keys(keep).forEach(function(m){ if(/^reverse/.test(m)) delete keep[m]; });
+      if(Object.keys(keep).length) save("saq_africa_state_v1", keep);
+    }
+    localStorage.setItem("saq_africa_migrated_v1", "1");
+  }catch(e){}
+})();
+
+var allStates = load("saq_africa_state_v1", {});
+var weakness = load("saq_africa_weak_v1", {});
 var soundOn = load("saq_sound_v1", true);
 var theme = load("saq_theme_v1", "auto");
-var reverseRegion = load("saq_reverse_region_v1", "all");
+var reverseRegion = load("saq_africa_reverse_region_v1", "all");
 
-function saveAllStates(){ save("saq_state_v1", allStates); }
-function saveWeakness(){ save("saq_weak_v1", weakness); }
+function saveAllStates(){ save("saq_africa_state_v1", allStates); }
+function saveWeakness(){ save("saq_africa_weak_v1", weakness); }
 
 // ---------- 連続プレイ日数ストリーク (2026-11-08追加) ----------
 // 全米50州版の🔥N日連続バッジと同じ仕組み。端末のローカル日付（YYYY-MM-DD）を基準に、
@@ -750,8 +779,8 @@ function updatePlayStreak(){
 
 // ---------- 豆知識図鑑 (encyclopedia) ----------
 // プレイ中に実際に表示された豆知識だけを記録していく。未プレイの国の豆知識は見せない。
-function loadEncyclopedia(){ return load("saq_encyclopedia_v1", {}); }
-function saveEncyclopedia(enc){ save("saq_encyclopedia_v1", enc); }
+function loadEncyclopedia(){ return load("saq_africa_encyclopedia_v1", {}); }
+function saveEncyclopedia(enc){ save("saq_africa_encyclopedia_v1", enc); }
 function recordEncyclopedia(code, fact){
   var enc = loadEncyclopedia();
   if(!enc[code]) enc[code] = { capital: false, facts: [] };
@@ -1081,7 +1110,7 @@ function populateRegionSelect(){
 populateRegionSelect();
 els.reverseRegionSelect.addEventListener("change", function(){
   reverseRegion = els.reverseRegionSelect.value;
-  save("saq_reverse_region_v1", reverseRegion);
+  save("saq_africa_reverse_region_v1", reverseRegion);
   clearRegionModeStates();
   syncReverseRegionSelectStyle();
   if(REGION_MODES.indexOf(game.mode) !== -1){
@@ -1633,7 +1662,7 @@ function stepReverseRegion(delta){
   if(idx === -1) idx = 0;
   idx = (idx + delta + list.length) % list.length;
   reverseRegion = list[idx];
-  save("saq_reverse_region_v1", reverseRegion);
+  save("saq_africa_reverse_region_v1", reverseRegion);
   els.reverseRegionSelect.value = reverseRegion;
   syncReverseRegionSelectStyle();
   clearRegionModeStates();
@@ -1649,7 +1678,7 @@ els.clearAllBtn.addEventListener("click", function(){ openOverlay(els.clearAllCo
 els.clearAllCancelBtn.addEventListener("click", function(){ closeOverlay(els.clearAllConfirmOverlay); });
 els.clearAllOkBtn.addEventListener("click", function(){
   closeOverlay(els.clearAllConfirmOverlay);
-  localStorage.removeItem("saq_state_v1");
+  localStorage.removeItem("saq_africa_state_v1");
   location.reload();
 });
 
