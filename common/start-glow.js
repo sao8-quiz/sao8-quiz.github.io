@@ -295,3 +295,20 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
  script.src='../common/title-preferences.js?v=1';
  document.head.appendChild(script);
 })();
+
+/* Keep Japanese home screen suggestions consistent with the character manifests. */
+(()=>{
+ if(document.documentElement.lang!=='ja'||new URLSearchParams(location.search).get('lang')==='zh-TW')return;
+ const name={
+  "japan-sana": "サナちゃん 日本地図クイズ",
+  "usa-muse": "ミューちゃん 全米地図クイズ",
+  "europe-rock": "ロックちゃん 欧州地図クイズ",
+  "asia-deep": "ディープちゃん アジア地図クイズ"
+}[location.pathname.split('/')[1]];
+ if(!name)return;
+ for(const key of ['apple-mobile-web-app-title','application-name']){
+  let meta=document.head.querySelector('meta[name="'+key+'"]');
+  if(!meta){meta=document.createElement('meta');meta.name=key;document.head.append(meta)}
+  meta.content=name;
+ }
+})();
