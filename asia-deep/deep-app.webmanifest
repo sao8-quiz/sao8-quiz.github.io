@@ -1,7 +1,7 @@
 {
   "id": "/asia-deep/wink",
-  "name": "ディープちゃんと行く！アジア地図クイズ",
-  "short_name": "ディープちゃん",
+  "name": "ディープちゃん アジア地図クイズ",
+  "short_name": "ディープちゃん アジア地図クイズ",
   "lang": "ja",
   "start_url": "/asia-deep/?app=wink",
   "scope": "/asia-deep/",
