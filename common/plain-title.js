@@ -874,3 +874,37 @@
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();
+
+/* Language links use the same routes as the quiz, including the installed app. */
+(()=>{
+ const dir=location.pathname.split('/')[1].replace(/-en$/,'');
+ if(!['japan','usa','europe-hybrid','asia','europe'].includes(dir))return;
+ const en=document.documentElement.lang.startsWith('en');
+ const tw=!en&&new URLSearchParams(location.search).get('lang')==='zh-TW';
+ const single=dir==='asia'||dir==='europe';
+ const next=tw?'ja':en||single?'zh-TW':'en';
+ const name={ja:'日本語',en:'English','zh-TW':'繁體中文'}[next];
+ if(single){
+   const a=document.createElement('a');
+   a.id='plainLocale';
+   a.style.cssText='color:inherit;font:700 13px system-ui;text-decoration:underline;white-space:nowrap;display:inline-block;padding:3px 0';
+   document.querySelector('.header .title')?.append(a);
+ }
+ for(const a of document.querySelectorAll('.us-top a,.pt-lang,.us-switch,#mapLangSwitch,#plainLocale')){
+   const map=a.matches('.us-switch,#mapLangSwitch');
+   const dest=new URL('/'+dir+'/'+(next==='en'?'en.html':''),location.href);
+   if(next==='zh-TW')dest.searchParams.set('lang','zh-TW');
+   if(map)dest.searchParams.set('play','1');
+   a.href=dest.href;
+   a.lang=a.hreflang=next;
+   a.title=name;
+   a.setAttribute('aria-label',name);
+   a.textContent=map?{ja:'日',en:'EN','zh-TW':'繁中'}[next]:(a.matches('.us-top a')?'◎ ':'🌐 ')+name;
+ }
+ const badge=document.querySelector('.us-top b');
+ if(badge)badge.textContent='★ JA / EN / 繁中 ★';
+ if(!tw)return;
+ const script=document.createElement('script');
+ script.src='../common/plain-tw.js?v=1';
+ document.head.append(script);
+})();
