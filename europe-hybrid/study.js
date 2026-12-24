@@ -70,6 +70,13 @@
           <stop stop-color="#b5d2d6"/><stop offset="1" stop-color="#6696ac"/>
         </linearGradient>
       </defs>
+      <style>
+        html[data-hybrid-night] #usaHome .eu-land{filter:none}
+        html[data-hybrid-night] .eu-land .eu-valley{filter:brightness(.55) saturate(.78) hue-rotate(12deg)}
+        .eu-land .abbey-lights{display:none}
+        html[data-hybrid-night] .eu-land .abbey-lights{display:inline}
+      </style>
+      <g class="eu-valley">
       <circle class="hybrid-sun" cx="431" cy="77" r="34" fill="#e9bd72" opacity=".75"/>
       <!-- Soft distant hills, then the river valley. -->
       <path d="M0 121Q50 92 104 106T209 128Q268 104 321 111T480 93V300H0Z" fill="#c6d9cc"/>
@@ -107,6 +114,32 @@
       <path d="M0 226Q67 206 137 233T273 263Q364 238 480 251V300H0Z" fill="#4c7d83"/>
       <path d="M0 260Q78 240 148 269T292 283Q389 260 480 274V300H0Z" fill="#315e70"/>
       <path d="M0 285Q67 274 141 290T310 294Q423 281 480 290V300H0Z" fill="#183e60"/>
+      </g>
+      <g class="abbey-lights" pointer-events="none">
+        <defs>
+          <radialGradient id="abbeyHalo">
+            <stop stop-color="#ffce63" stop-opacity=".88"/>
+            <stop offset="1" stop-color="#ffac39" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="abbeyGlass" x2="0" y2="1">
+            <stop stop-color="#fffad0"/><stop offset="1" stop-color="#ffa338"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#abbeyHalo)">
+          <ellipse cx="33" cy="114" rx="23" ry="24"/>
+          <circle cx="33" cy="139" r="14"/>
+          <ellipse cx="33" cy="170" rx="19" ry="22"/>
+          <ellipse cx="88" cy="132" rx="32" ry="19"/>
+          <ellipse cx="128" cy="166" rx="32" ry="14"/>
+        </g>
+        <g fill="url(#abbeyGlass)" stroke="#ffd789" stroke-width=".8">
+          <path d="M27 105Q33 94 39 105V124H27Z M26 176V160Q33 150 40 160V176Z"/>
+          <path d="M74 122Q78 116 82 122V142H74Z M90 122Q94 116 98 122V142H90Z"/>
+          <path d="M108 172V159Q112 154 116 159V172Z M140 172V159Q144 154 148 159V172Z"/>
+          <circle cx="33" cy="139" r="5.4"/>
+        </g>
+        <path stroke="#77452a" stroke-width="1.1" d="M33 99V125M26 113H40M33 156V176M33 133V145M27 139H39M74 130H82M90 130H98"/>
+      </g>
     </svg></main>`;
   const compass=home.querySelector('.us-compass');
   compass.onclick=()=>{
