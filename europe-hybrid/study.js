@@ -61,7 +61,53 @@
       <button class="us-challenge" data-go="blank"><small>${t('シンプル機能','QUICK PLAY')}</small>${learn} ›</button>
       ${Object.entries(items).map(([k,v])=>`<button data-go="${k}">${v} <i>▸</i>${k==='buy'?'<small>'+t('300円','¥300')+'</small>':''}</button>`).join('')}
     </nav>
-    <div class="eu-land" aria-hidden="true"></div></main>`;
+    <svg class="eu-land" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="euAbbeyStone" x1="0" y1="0" x2="1" y2=".6">
+          <stop stop-color="#f3e6cd"/><stop offset="1" stop-color="#c3b9a4"/>
+        </linearGradient>
+        <linearGradient id="euRiver" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#b5d2d6"/><stop offset="1" stop-color="#6696ac"/>
+        </linearGradient>
+      </defs>
+      <circle cx="431" cy="77" r="34" fill="#e9bd72" opacity=".75"/>
+      <!-- Soft distant hills, then the river valley. -->
+      <path d="M0 121Q50 92 104 106T209 128Q268 104 321 111T480 93V300H0Z" fill="#c6d9cc"/>
+      <path d="M0 145Q86 114 151 142T278 141Q367 113 480 133V300H0Z" fill="#9fbbb7"/>
+      <path d="M0 173Q80 146 175 169T480 150V300H0Z" fill="#7eaaa5"/>
+      <path d="M480 174Q387 168 337 195T285 236Q348 253 480 231V300H262Q210 273 239 246T333 201Q376 182 480 183Z" fill="url(#euRiver)"/>
+      <!-- A small, imagined medieval stone abbey on the left-hand hill. -->
+      <g stroke="#7e8d8b" stroke-width="1.05" stroke-linejoin="round">
+        <path fill="#b7ad99" d="M22 169V104L67 78L112 104V169Z"/>
+        <path fill="#f0e0c4" d="M66 169V110L93 94L126 113V169Z"/>
+        <path fill="#4f6e7d" d="M17 105L65 68L117 104L108 109L67 82L25 111Z"/>
+        <path fill="#587887" d="M63 109L92 86L130 112L125 116L92 98L70 115Z"/>
+        <path fill="#d1c5ac" d="M102 150H154V174H102Z"/>
+        <path fill="#6c8790" d="M99 150L107 139H149L158 150Z"/>
+        <path fill="#f5e5c8" d="M13 177V86H53V177Z"/>
+        <path fill="#d6c7ae" d="M53 86L65 94V177H53Z"/>
+        <path fill="#537181" d="M10 88L33 17L56 88Z"/>
+        <path fill="#3c596c" d="M33 17L56 88H44Z"/>
+        <path fill="none" stroke="#526b76" stroke-width="1.6" d="M33 18V8M29 12H37"/>
+        <path fill="#acaa9e" d="M12 88H54V94H12Z"/>
+        <path fill="#839da0" d="M26 105Q33 93 40 105V125H26Z"/>
+        <path fill="#536e79" d="M26 105Q33 93 40 105V110H26Z"/>
+        <path fill="none" stroke="#e7ddc9" d="M33 100V125M26 113H40"/>
+        <circle cx="33" cy="139" r="7.7" fill="#7798a3"/><circle cx="33" cy="139" r="5.2" fill="#c5d3c9"/>
+        <path fill="none" stroke="#76929c" d="M28 139H38M33 134V144M29 135L37 143M37 135L29 143"/>
+        <path fill="#718b90" d="M25 177V160Q33 149 41 160V177Z"/>
+        <path fill="#e7d8bc" d="M9 178V134H14V178ZM52 178V136H57V178Z"/>
+        <path fill="#7b9398" d="M73 122Q78 115 83 122V143H73ZM89 122Q94 115 99 122V143H89ZM105 124Q110 117 115 124V144H105Z"/>
+        <path fill="#92a4a1" d="M107 173V159Q112 153 117 159V173ZM123 173V159Q128 153 133 159V173ZM139 173V159Q144 153 149 159V173Z"/>
+        <path fill="none" stroke="#b3ac9b" stroke-width=".7" d="M14 98H53M14 129H53M14 152H53M67 147H123M17 170H24M42 170H52"/>
+      </g>
+      <path d="M0 181Q39 170 89 177T196 194Q154 218 81 217T0 228Z" fill="#6e9a8e"/>
+      <!-- Tall evergreens frame the abbey and the far riverbank. -->
+      <g fill="#507f78"><path d="M2 204L11 139L21 204Z"/><path d="M67 203L79 149L91 203Z"/><path d="M443 211L453 158L463 211Z"/><path d="M461 224L473 143L484 224Z"/></g>
+      <path d="M0 226Q67 206 137 233T273 263Q364 238 480 251V300H0Z" fill="#4c7d83"/>
+      <path d="M0 260Q78 240 148 269T292 283Q389 260 480 274V300H0Z" fill="#315e70"/>
+      <path d="M0 285Q67 274 141 290T310 294Q423 281 480 290V300H0Z" fill="#183e60"/>
+    </svg></main>`;
   const compass=home.querySelector('.us-compass');
   compass.onclick=()=>{
     const needle=compass.querySelector('.us-needle');
