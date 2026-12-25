@@ -323,7 +323,7 @@
     }
     function restart(){
       cancel();
-      if(visible())timer=setTimeout(begin,duration()*1000);
+      if(visible())timer=setTimeout(begin,20000+20000*Math.random());
       else if(daytime())timer=setTimeout(rareSky,20000+20000*Math.random());
     }
     const obs=new MutationObserver(restart);
