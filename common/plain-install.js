@@ -122,7 +122,7 @@
     remember();
   }
 
-  function mountOwl(title){
+  function mountSky(title){
     const stage=title.querySelector(jp?'.pt-stage':'main');
     const start=stage?.querySelector(jp?'.pt-start':'[data-go="start"]');
     if(!start)return;
@@ -184,12 +184,67 @@
     const face=owl.querySelector('.owl-face'),nape=owl.querySelector('.owl-nape');
     const duration=()=>30+30*Math.random();
     let frame,timer,epoch,stay,turnAt,direction,blinks;
-    function visible(){
-      return window.hybridNight.active && title.isConnected && !title.hidden && !title.inert &&
+    function titleVisible(){
+      return title.isConnected && !title.hidden && !title.inert &&
         !document.hidden && !document.querySelector('#usaPanel[open],.study-dialog[open]') &&
         !title.querySelector('.pt-stage > .pt-panel:not([hidden]),details[open]');
     }
+    const visible=()=>window.hybridNight.active&&titleVisible();
+    const daytime=()=>!window.hybridNight.active&&!reduced.matches&&titleVisible();
+    let visitor;
+    function clearVisitor(){
+      visitor?.getAnimations().forEach(animation=>animation.cancel());
+      visitor?.remove();
+      visitor=null;
+    }
+    function rareSky(){
+      if(!daytime())return;
+      timer=setTimeout(rareSky,60000+30000*Math.random());
+      const roll=Math.random();
+      if(roll>=.2||visitor)return;
+      const rainbow=roll<.1;
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('focusable','false');
+      svg.setAttribute('class','hybrid-visitor');
+      svg.style.cssText='position:absolute;pointer-events:none;opacity:0';
+      if(rainbow){
+        svg.setAttribute('viewBox','0 0 500 270');
+        svg.style.cssText+=';left:-3%;width:106%;top:21%;mask-image:linear-gradient(black 60%,transparent 98%)';
+        svg.innerHTML=['#ff7969','#ffac4c','#f9df55','#59cd93','#58c6ed','#728ce4','#ba82df'].map((color,i)=>{
+          const r=257-i*5;
+          return `<path d="M${250-r} 264a${r} ${r} 0 0 1 ${2*r} 0" fill="none" stroke="${color}" stroke-width="5.4"/>`;
+        }).join('');
+      }else{
+        svg.setAttribute('viewBox','0 0 84 112');
+        svg.style.cssText+=';width:10%;right:4%;top:0';
+        svg.innerHTML=`<g stroke-linejoin="round">
+          <path d="M30 76L36 97H48L54 76M42 79V98" stroke="#754520" stroke-width="2" fill="none"/>
+          <path d="M42 3C-9 3-5 50 24 74L32 82H52L60 74C89 50 93 3 42 3" fill="#df5834" stroke="#a74327" stroke-width="1.6"/>
+          <path d="M42 3C8 4 9 51 34 80H50C75 51 76 4 42 3" fill="#ffdc82"/>
+          <path d="M42 3C29 5 28 44 39 80H45C56 44 55 5 42 3" fill="#148380"/>
+          <path d="M5 45Q42 60 79 45L76 53Q42 67 8 53Z" fill="#fffbdf" opacity=".86"/>
+          <ellipse cx="22" cy="22" rx="6" ry="13" transform="rotate(35 22 22)" fill="white" opacity=".29"/>
+          <path d="M31 78H53L51 84H33Z" fill="#954228"/>
+          <path d="M34 96H50L48 108H36Z" fill="#ce8639" stroke="#78401f" stroke-width="2"/>
+          <path d="M35 99H49" stroke="#ffe692" stroke-width="2"/>
+        </g>`;
+      }
+      // Behind the map and controls, above the Japanese background artwork.
+      if(jp)stage.querySelector('.pt-map').before(svg);
+      else stage.prepend(svg);
+      visitor=svg;
+      const flight=rainbow?svg.animate([
+        {opacity:0},{opacity:.54,offset:.25},{opacity:.54,offset:.68},{opacity:0}
+      ],{duration:16000,easing:'ease-in-out'}):svg.animate([
+        {top:'76%',right:'3%',opacity:0},{top:'64%',right:'6%',opacity:1,offset:.18},
+        {top:'48%',right:'2%',opacity:1,offset:.48},{top:'32%',right:'7%',opacity:1,offset:.78},
+        {top:'17%',right:'4%',opacity:0}
+      ],{duration:29000,easing:'ease-in-out'});
+      flight.onfinish=()=>{if(visitor===svg)clearVisitor()};
+    }
     function cancel(){
+      clearVisitor();
       clearTimeout(timer);cancelAnimationFrame(frame);owl.style.display='none';
     }
     function draw(now){
@@ -269,6 +324,7 @@
     function restart(){
       cancel();
       if(visible())timer=setTimeout(begin,duration()*1000);
+      else if(daytime())timer=setTimeout(rareSky,20000+20000*Math.random());
     }
     const obs=new MutationObserver(restart);
     obs.observe(title,{attributes:true,attributeFilter:['hidden','inert']});
@@ -296,7 +352,7 @@
       button.setAttribute('aria-label',button.title);
       link.before(stack);
       stack.append(link,button);
-      mountOwl(title);
+      mountSky(title);
       paint();
       const init=()=>{
         main=document.querySelector('#themeToggle,#themeBtn');
