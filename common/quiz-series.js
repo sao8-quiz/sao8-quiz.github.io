@@ -1,6 +1,6 @@
 // Shared title picker. Each press advances study → characters → Japan → closed.
-window.mountQuizSeries = function(button) {
-  const stage = button.closest('.pt-stage,main');
+window.mountQuizSeries = function(button, details = null) {
+  const stage = button.closest(details ? '.muse-splash' : '.pt-stage,main');
   const current = location.pathname.split('/')[1].replace(/-en$/, '');
   const lang = document.documentElement.lang.startsWith('en') ? 1 :
     new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
@@ -47,7 +47,17 @@ window.mountQuizSeries = function(button) {
   document.head.append(style);
   const box=document.createElement('div');
   box.id='quizSeriesBox';box.hidden=true;box.setAttribute('role','navigation');
-  stage.append(box);
+  if(details){
+    details.querySelector('nav').replaceWith(box);
+    details.addEventListener('toggle',()=>{if(!details.open&&page)show(0)});
+    button.style.touchAction='manipulation';
+    style.textContent+=`
+      #museSeries #quizSeriesBox{z-index:60;pointer-events:auto}
+      #museSeries [data-series-page="1"] .muse-series-caret{transform:rotate(90deg)}
+      #museSeries [data-series-page="2"] .muse-series-caret{transform:rotate(-90deg)}
+      #museSeries [data-series-page="3"] .muse-series-caret{transform:rotate(180deg)}
+    `;
+  }else stage.append(box);
   button.setAttribute('aria-controls',box.id);
   button.setAttribute('aria-expanded','false');
   let page=0;
@@ -80,7 +90,7 @@ window.mountQuizSeries = function(button) {
     if(scale<1)labels.forEach(n=>n.style.fontSize=scale+'em');
   }
   function show(next){
-    page=next;button.dataset.seriesPage=String(page);
+    page=next;if(details)details.open=!!page;button.dataset.seriesPage=String(page);
     button.setAttribute('aria-expanded',String(!!page));
     box.hidden=!page;
     if(!page)return;
@@ -94,7 +104,7 @@ window.mountQuizSeries = function(button) {
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
       }
-    }else if(page===2) journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
+    }else if(page===2) journey.forEach((g,i)=>g[0]!==current&&row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
     else {
       row('tokyo',tr('東京都地図クイズ（62市区町村）','Tokyo Map Quiz (Japanese)','東京都地圖測驗（日文）'),null,'');
       row('saitama',tr('埼玉県地図クイズ（63市町村）','Saitama Map Quiz (Japanese)','埼玉縣地圖測驗（日文）'),null,'');
@@ -104,7 +114,7 @@ window.mountQuizSeries = function(button) {
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  button.addEventListener('click',e=>{e.stopPropagation();show((page+1)%4)});
+  button.addEventListener('click',e=>{if(details)e.preventDefault();e.stopPropagation();show((page+1)%4)});
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
   document.addEventListener('keydown',e=>{
     if(!page)return;
