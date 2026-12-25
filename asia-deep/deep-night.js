@@ -10,7 +10,7 @@
     .deep-bubbles{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
     .deep-night .deep-bubbles{display:none}
     .deep-bubble{
-      position:absolute;top:102%;aspect-ratio:1;pointer-events:auto;cursor:pointer;
+      position:absolute;top:100%;aspect-ratio:1;pointer-events:auto;cursor:pointer;
       border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
       animation:deepRise var(--time) linear var(--delay) both,deepDrift var(--sway) ease-in-out infinite alternate;
     }
@@ -168,10 +168,9 @@
       popSound.play()?.catch(()=>{});
     }catch{}
   }
-  function spawn(lane,initial=false){
+  function spawn(lane,delay=4+Math.random()*4){
     const b=document.createElement('span');
     const duration=20+Math.random()*10;
-    const delay=initial?-duration*lane/lanes.length:4+Math.random()*4;
     const size=6+Math.random()*6;
     b.className='deep-bubble';
     b.style.cssText=`width:${size}%;left:${lanes[lane]-size/2+Math.random()*4-2}%;
@@ -205,7 +204,12 @@
     if(title.hidden||document.hidden||reduced.matches||title.classList.contains('deep-night')){
       bubbles.replaceChildren();
     }else if(!bubbles.childElementCount){
-      lanes.forEach((_,index)=>spawn(index,true));
+      // Removing the elements also cancels their pending CSS animations.
+      let delay=20+Math.random()*20;
+      lanes.forEach((_,index)=>{
+        spawn(index,delay);
+        delay+=4+Math.random()*4;
+      });
     }
   }
   new MutationObserver(syncBubbles).observe(title,{attributes:true,attributeFilter:['hidden']});
