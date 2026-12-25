@@ -151,7 +151,7 @@
       cancelAnimationFrame(frame);
       sky.style.display='none';
       if(!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches)
-        timer=setTimeout(fly,range(7000,15000));
+        timer=setTimeout(fly,range(20000,40000));
     }
     // Use the same 480-unit width as the desert illustration, even in tall windows.
     const main=home.querySelector('main');
