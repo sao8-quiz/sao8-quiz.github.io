@@ -215,14 +215,13 @@
     wrap.inert=on;
     if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
   }
-  for(const parent of [$('#autoTourBtn').parentElement,$('.map-stage')]){
+  {
     const btn=document.createElement('button');
     btn.type='button';
-    if(parent.matches('.mode-row')) btn.id='plainTitleBack';
-    else btn.className='us-return';
+    btn.id='plainTitleBack';
     btn.textContent=title;
     btn.onclick=()=>show(true);
-    parent.append(btn);
+    $('#autoTourBtn').parentElement.append(btn);
   }
   $('.map-card').insertAdjacentHTML('beforeend',`<a class="us-switch" href="${link}?play=1">${t('EN','日本語')}</a>`);
   const params=new URLSearchParams(location.search);
