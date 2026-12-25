@@ -59,6 +59,8 @@ window.mountQuizSeries = function(button, details = null) {
         font-size:clamp(12px,8.6cqw,18px);padding:6px 0;gap:2cqw}
       #museSeries #quizSeriesBox .qs-label{white-space:normal;overflow-wrap:anywhere;line-height:1.32;text-wrap:pretty}
       #museSeries #quizSeriesBox small{font-size:max(11px,.9em)}
+      #museSeries #quizSeriesBox .qs-sana small{white-space:nowrap;font-size:min(16px,7.55cqw)}
+      #museSeries #quizSeriesBox .qs-sana:lang(en) small{font-size:min(16px,6.1cqw)}
       #museSeries #quizSeriesBox img{width:20cqw;height:20cqw;flex:none}
       #museSeries #quizSeriesBox .qs-arrow{font-size:clamp(10px,6.5cqw,15px)}
       #museSeries #quizSeriesBox .qs-guide .qs-arrow{display:none}
@@ -90,7 +92,13 @@ window.mountQuizSeries = function(button, details = null) {
       const split=name.search(/[（(]/);
       if(split>0){area=name.slice(split);label.textContent=name.slice(0,split).trim()}
     }
-    if(area){const small=document.createElement('small');small.textContent=area;label.append(small)}
+    if(details&&dir==='japan-sana'&&area){
+      label.className+=' qs-sana';
+      const split=area.search(/[（(]/);
+      for(const line of [area.slice(0,split).trim(),area.slice(split)]){
+        const small=document.createElement('small');small.textContent=line;label.append(small);
+      }
+    }else if(area){const small=document.createElement('small');small.textContent=area;label.append(small)}
     const arrow=document.createElement('span');
     arrow.className='qs-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
     link.append(label,arrow);box.append(link);
