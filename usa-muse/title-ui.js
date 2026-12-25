@@ -124,7 +124,7 @@
     function sync(){
       clearTimeout(timer);cancelAnimationFrame(frame);
       layer.style.display='none';
-      if(!screen.hidden&&!screen.classList.contains('cq-night')&&!document.hidden&&!reducedMotion.matches)schedule(1500);
+      if(!screen.hidden&&!screen.classList.contains('cq-night')&&!document.hidden&&!reducedMotion.matches)schedule(20000+Math.random()*20000);
     }
     new MutationObserver(sync).observe(screen,{attributes:true,attributeFilter:['hidden','class']});
     document.addEventListener('visibilitychange',sync);
