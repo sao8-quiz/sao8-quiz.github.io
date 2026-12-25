@@ -4,13 +4,40 @@
  function mount(){
   const base=location.pathname.split('/')[1].replace(/-en$/,'');
   const legacy=['asia','europe'].includes(base);
+  const area={"usa-muse":"usa","japan-sana":"japan","europe-rock":"europe","usa":"usa","japan":"japan","europe-hybrid":"europe","asia-hybrid":"asia"}[base];
+  const locale=new URLSearchParams(location.search).get('lang');
+  const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
+  if(area){
+   function shortcut(){
+    if(!korean&&locale!=='zh-TW')return;
+    for(const a of document.querySelectorAll('.us-switch,#mapLangSwitch')){
+     const url=new URL(korean?'./':'en.html?lang=ko',location.href);
+     if(base!=='usa-muse')url.searchParams.set('play','1');
+     a.href=url.href;
+     a.lang=a.hreflang=korean?'ja':'ko';
+     a.title=korean?'日本語':'한국어';
+     a.setAttribute('aria-label',a.title);
+     a.textContent=korean?'日':'한';
+    }
+   }
+   shortcut();
+   if(document.readyState!=='complete')window.addEventListener('load',shortcut,{once:true});
+   if(korean){
+    for(const name of ['ko-'+area,'quiz-ko']){
+     const script=document.createElement('script');
+     script.async=false;
+     script.src='../common/'+name+'.js?v=1';
+     document.head.append(script);
+    }
+   }
+  }
   const link=document.querySelector('#langSwitch,.hybrid-switches .pt-lang,.hybrid-switches a,#plainLocale');
   if(!link||document.getElementById('quizLanguage'))return;
   const deep=base==='asia-deep';
-  const current=deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
+  const current=korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
    new URLSearchParams(location.search).get('lang')==='zh-TW'?'zh-TW':'ja';
   const names={ja:'日本語',en:'English','zh-TW':'繁體中文'};
-  if(deep)names.ko='한국어';
+  if(deep||area)names.ko='한국어';
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
   const flags={ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
   const label={ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
@@ -86,7 +113,8 @@
   select.onchange=()=>{
    const to=select.value;
    if(to===current||!choices.includes(to))return;
-   const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?'ko.html':''),location.href);
+   const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?(deep?'ko.html':'en.html'):''),location.href);
+   if(to==='ko'&&!deep)url.searchParams.set('lang','ko');
    if(to==='zh-TW')url.searchParams.set('lang','zh-TW');
    location.assign(url.href);
   };
