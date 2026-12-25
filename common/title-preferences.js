@@ -6,12 +6,14 @@
   const legacy=['asia','europe'].includes(base);
   const link=document.querySelector('#langSwitch,.hybrid-switches .pt-lang,.hybrid-switches a,#plainLocale');
   if(!link||document.getElementById('quizLanguage'))return;
-  const current=document.documentElement.lang.startsWith('en')?'en':
+  const deep=base==='asia-deep';
+  const current=deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
    new URLSearchParams(location.search).get('lang')==='zh-TW'?'zh-TW':'ja';
   const names={ja:'日本語',en:'English','zh-TW':'繁體中文'};
+  if(deep)names.ko='한국어';
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
-  const flags={ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
-  const label={ja:'言語',en:'Language','zh-TW':'語言'}[current];
+  const flags={ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
+  const label={ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
   let stack=link.parentElement;
   if(legacy){
    const head=document.querySelector('.header'), old=document.getElementById('themeBtn');
@@ -84,7 +86,7 @@
   select.onchange=()=>{
    const to=select.value;
    if(to===current||!choices.includes(to))return;
-   const url=new URL('/'+base+'/'+(to==='en'?'en.html':''),location.href);
+   const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?'ko.html':''),location.href);
    if(to==='zh-TW')url.searchParams.set('lang','zh-TW');
    location.assign(url.href);
   };

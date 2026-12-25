@@ -48,7 +48,7 @@
   const source = document.currentScript;
   if (!source || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
   const script = document.createElement("script");
-  script.src = new URL(document.getElementById("deepStart") ? "character-clear-share.js?v=8" : document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
+  script.src = new URL(document.getElementById("deepStart") && document.documentElement.lang==='ko' ? "../asia-deep/clear-share.ko.js?v=1" : document.getElementById("deepStart") ? "character-clear-share.js?v=8" : document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
   document.head.appendChild(script);
 })();
 
@@ -402,18 +402,20 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   if(!id)return;
   const en=document.documentElement.lang.startsWith('en');
   const tw=!en&&new URLSearchParams(location.search).get('lang')==='zh-TW';
-  const label=tw?'日本語':en?'繁體中文':'English';
+  const korean=id==='deep'&&document.documentElement.lang==='ko';
+  const label=korean?'日本語':tw?'日本語':en?'繁體中文':'English';
   for(const key of ['langSwitch','mapLangSwitch']){
     const a=document.getElementById(key);
     if(!a)continue;
     const map=key==='mapLangSwitch';
-    const url=new URL(tw?'./':en?'./?lang=zh-TW':'en.html',location.href);
+    const toKorean=map&&id==='deep'&&tw;
+    const url=new URL(toKorean?'ko.html':korean||tw?'./':en?'./?lang=zh-TW':'en.html',location.href);
     if(map&&id!=='muse')url.searchParams.set('play','1');
     a.href=url.href;
-    a.lang=a.hreflang=tw?'ja':en?'zh-TW':'en';
-    a.title=label;
-    a.setAttribute('aria-label',label);
-    a.textContent=map?(tw?'日':en?'繁中':'EN'):'🌐 '+label;
+    a.lang=a.hreflang=toKorean?'ko':korean||tw?'ja':en?'zh-TW':'en';
+    a.title=toKorean?'한국어':label;
+    a.setAttribute('aria-label',a.title);
+    a.textContent=map?(toKorean?'한':korean||tw?'日':en?'繁中':'EN'):'🌐 '+label;
   }
   if(!tw)return;
   const script=document.createElement('script');
@@ -424,7 +426,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=1';
+ script.src=document.getElementById('deepStart')?'../common/title-preferences.js?v=2':'../common/title-preferences.js?v=1';
  document.head.appendChild(script);
 })();
 
