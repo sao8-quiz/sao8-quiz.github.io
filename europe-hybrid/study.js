@@ -63,14 +63,15 @@
     </nav>
     <svg class="eu-land" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="euAbbeyStone" x1="0" y1="0" x2="1" y2=".6">
-          <stop stop-color="#f3e6cd"/><stop offset="1" stop-color="#c3b9a4"/>
-        </linearGradient>
         <linearGradient id="euRiver" x1="0" y1="0" x2="0" y2="1">
           <stop stop-color="#b5d2d6"/><stop offset="1" stop-color="#6696ac"/>
         </linearGradient>
       </defs>
       <style>
+        #usaHome main > nav{width:60%;left:20%;grid-template-columns:repeat(2,minmax(0,1fr))}
+        #usaHome main > nav button:is([data-go=fresh],.us-challenge){font-size:min(3.2cqw,20px);padding-inline:.1em}
+        #usaHome main > nav button:not(:first-child,[data-go=fresh],.us-challenge){font-size:min(3.02cqw,20px)}
+        #usaHome main > nav button[data-go=fresh] small{font-size:min(2.42cqw,14px)}
         html[data-hybrid-night] #usaHome .eu-land{filter:none}
         html[data-hybrid-night] .eu-land .eu-valley{filter:brightness(.55) saturate(.78) hue-rotate(12deg)}
         .eu-land .abbey-lights{display:none}
@@ -83,34 +84,89 @@
       <path d="M0 145Q86 114 151 142T278 141Q367 113 480 133V300H0Z" fill="#9fbbb7"/>
       <path d="M0 173Q80 146 175 169T480 150V300H0Z" fill="#7eaaa5"/>
       <path d="M480 174Q387 168 337 195T285 236Q348 253 480 231V300H262Q210 273 239 246T333 201Q376 182 480 183Z" fill="url(#euRiver)"/>
-      <!-- A small, imagined medieval stone abbey on the left-hand hill. -->
-      <g stroke="#7e8d8b" stroke-width="1.05" stroke-linejoin="round">
-        <path fill="#b7ad99" d="M22 169V104L67 78L112 104V169Z"/>
-        <path fill="#f0e0c4" d="M66 169V110L93 94L126 113V169Z"/>
-        <path fill="#4f6e7d" d="M17 105L65 68L117 104L108 109L67 82L25 111Z"/>
-        <path fill="#587887" d="M63 109L92 86L130 112L125 116L92 98L70 115Z"/>
-        <path fill="#d1c5ac" d="M102 150H154V174H102Z"/>
-        <path fill="#6c8790" d="M99 150L107 139H149L158 150Z"/>
-        <path fill="#f5e5c8" d="M13 177V86H53V177Z"/>
-        <path fill="#d6c7ae" d="M53 86L65 94V177H53Z"/>
-        <path fill="#537181" d="M10 88L33 17L56 88Z"/>
-        <path fill="#3c596c" d="M33 17L56 88H44Z"/>
-        <path fill="none" stroke="#526b76" stroke-width="1.6" d="M33 18V8M29 12H37"/>
-        <path fill="#acaa9e" d="M12 88H54V94H12Z"/>
-        <path fill="#839da0" d="M26 105Q33 93 40 105V125H26Z"/>
-        <path fill="#536e79" d="M26 105Q33 93 40 105V110H26Z"/>
-        <path fill="none" stroke="#e7ddc9" d="M33 100V125M26 113H40"/>
-        <circle cx="33" cy="139" r="7.7" fill="#7798a3"/><circle cx="33" cy="139" r="5.2" fill="#c5d3c9"/>
-        <path fill="none" stroke="#76929c" d="M28 139H38M33 134V144M29 135L37 143M37 135L29 143"/>
-        <path fill="#718b90" d="M25 177V160Q33 149 41 160V177Z"/>
-        <path fill="#e7d8bc" d="M9 178V134H14V178ZM52 178V136H57V178Z"/>
-        <path fill="#7b9398" d="M73 122Q78 115 83 122V143H73ZM89 122Q94 115 99 122V143H89ZM105 124Q110 117 115 124V144H105Z"/>
-        <path fill="#92a4a1" d="M107 173V159Q112 153 117 159V173ZM123 173V159Q128 153 133 159V173ZM139 173V159Q144 153 149 159V173Z"/>
-        <path fill="none" stroke="#b3ac9b" stroke-width=".7" d="M14 98H53M14 129H53M14 152H53M67 147H123M17 170H24M42 170H52"/>
+      <!-- The first 96 units remain visible beside the menu. -->
+      <g transform="scale(1.4 1)">
+      <defs>
+        <linearGradient id="euSlate" x2=".15" y2="1">
+          <stop stop-color="#38728a"/><stop offset="1" stop-color="#163952"/>
+        </linearGradient>
+        <linearGradient id="euLimestone" x2=".2" y2="1">
+          <stop stop-color="#ffebbc"/><stop offset="1" stop-color="#e3ac73"/>
+        </linearGradient>
+        <path id="euLancet" d="M-3 0V-9Q-3-12 0-14Q3-12 3-9V0Z"/>
+        <path id="euArc" d="M-3.8 0V-13a3.8 4.8 0 0 1 7.6 0V0Z"/>
+        <g id="euCypress">
+          <path fill="#184e4b" d="M0 0Q-9 2 0-37Q9 2 0 0"/>
+          <path fill="#0b373d" d="M0 0V-37Q9 2 0 0"/>
+        </g>
+        <g id="euPanes">
+          <use href="#euLancet" transform="translate(39 79) scale(1.2 1.48)"/>
+          <use href="#euLancet" x="39" y="101"/>
+          <use href="#euLancet" transform="translate(24 98) scale(.77 .7)"/>
+          <use href="#euLancet" x="11" y="122"/>
+          <use href="#euLancet" x="19" y="122"/>
+          <use href="#euLancet" x="34" y="135"/>
+          <use href="#euLancet" x="44" y="135"/>
+          <use href="#euLancet" x="54" y="135"/>
+          <use href="#euArc" x="34" y="169"/>
+          <use href="#euArc" x="46" y="170"/>
+          <use href="#euArc" x="58" y="172"/>
+        </g>
+        <path id="euTracery" stroke-width=".83" fill="none" d="M39 59V79M35 69H43M39 88V101M24 89V98M11 109V122M19 109V122M34 122V135M44 122V135M54 122V135M30 158H38M42 159H50M54 161H62"/>
+      </defs>
+      <g transform="translate(0 5)">
+        <!-- Pinnacles, choir and faceted bell tower -->
+        <path fill="#c99464" d="M46 124V87H59V126"/>
+        <path fill="#ffe4ac" d="M46 110V79H50V110M54 110V83H58V110"/>
+        <path fill="#183d55" d="M45 80L48 62L51 80ZM53 84L56 70L59 84Z"/>
+        <path fill="#906849" d="M9 109V89L19 75L28 89V109"/>
+        <path fill="url(#euLimestone)" d="M19 86H41V112H19Z"/>
+        <path fill="url(#euSlate)" d="M7 90L18 74H37L42 87H18L15 90Z"/>
+        <path fill="#112f49" d="M7 90L18 74L19 87L14 90Z"/>
+        <path fill="#25465b" d="M47 92V84Q48 81 49 84V92ZM55 95V88Q56 85 57 88V95Z"/>
+        <path fill="#ad7954" d="M29 110V53L34 45V110"/>
+        <path fill="url(#euLimestone)" d="M33 52H45V112H33Z"/>
+        <path fill="#ffe7ac" d="M32 54H46V57H32ZM32 80H46V83H32Z"/>
+        <path fill="#b57a50" d="M32 57H46V58H32ZM32 83H46V84H32Z"/>
+        <path fill="#113047" d="M27 57L38 8L46 56L40 51L34 55L31 52Z"/>
+        <path fill="#34647a" d="M38 8L40 51L34 55Z"/>
+        <path fill="#7195a1" d="M38 8L34 55L32 51Z"/>
+        <path stroke="#80562e" stroke-width="1" d="M38 2V12M35.7 5H40.3"/>
+        <circle cx="38" cy="10" r="1.35" fill="#dfa445"/>
+        <!-- Two sunlit terraces of the abbey -->
+        <path fill="#c18b60" d="M0 128V104L7 95L13 103V132Z"/>
+        <path fill="url(#euLimestone)" d="M6 103H30V132H6Z"/>
+        <path fill="url(#euSlate)" d="M-2 105L7 93H17L27 105Z"/>
+        <path fill="#173547" d="M-2 105L7 93L11 105Z"/>
+        <path fill="#bc8353" d="M6 105H30V107H6Z"/>
+        <path fill="#9d6a51" d="M23 139V116L28 105L32 115V140Z"/>
+        <path fill="url(#euLimestone)" d="M28 115H66V143H28Z"/>
+        <path fill="url(#euSlate)" d="M22 117L28 102H54L67 117Z"/>
+        <path fill="#122f45" d="M22 117L28 102L30 117Z"/>
+        <path fill="#b5764d" d="M28 117H66V119H28Z"/>
+        <path fill="#fff1cd" d="M28 136H65V138H28Z"/>
+        <path fill="#f8d7a0" d="M28 119H30V139H28ZM59 119H61V140H59Z"/>
+        <!-- Stepped rampart above the river -->
+        <path fill="#a67e62" d="M2 155L17 139H58L99 188H0Z"/>
+        <path fill="#dfb181" d="M18 179L25 144H62L84 187Z"/>
+        <path fill="#ffe2af" d="M25 144L63 145L64 148L24 147Z"/>
+        <path fill="#a28068" d="M15 166L25 144L22 175Z"/>
+        <use href="#euPanes" fill="#183e50" stroke="#bd8e61" stroke-width=".7"/>
+        <use href="#euTracery" stroke="#e6c38f"/>
+        <path fill="#739044" d="M0 148V125Q5 120 10 125Q16 122 19 130Q25 128 29 137Q33 134 39 138L69 140L77 150L30 144Z"/>
+        <use href="#euCypress" transform="translate(4 140) scale(.85 1.27)"/>
+        <use href="#euCypress" transform="translate(17 149) scale(.73 .86)"/>
+        <path fill="#376d4b" d="M0 171V132Q6 124 11 132Q18 130 20 138Q27 136 29 145Q19 147 20 157Z"/>
+        <path fill="#164f47" d="M0 185V145Q8 139 12 148Q21 145 23 154Q29 155 29 173L84 188Z"/>
       </g>
-      <path d="M0 181Q39 170 89 177T196 194Q154 218 81 217T0 228Z" fill="#6e9a8e"/>
-      <!-- Tall evergreens frame the abbey and the far riverbank. -->
-      <g fill="#507f78"><path d="M2 204L11 139L21 204Z"/><path d="M67 203L79 149L91 203Z"/><path d="M443 211L453 158L463 211Z"/><path d="M461 224L473 143L484 224Z"/></g>
+      <path fill="#719457" d="M0 187Q19 168 47 177L96 187L196 194Q154 218 81 217T0 228Z"/>
+      <path fill="#386d56" d="M0 179Q7 151 19 166Q27 162 34 178L104 197L0 222Z"/>
+      <use href="#euCypress" transform="translate(18 198) scale(1.1 1.25)"/>
+      <use href="#euCypress" transform="translate(8 200) scale(.9 .9)"/>
+      <path fill="#d7813f" d="M0 209V181Q6 173 12 180Q21 175 25 187Q33 183 37 194Z"/>
+      <path fill="#236158" d="M0 232V197Q10 188 18 195Q28 185 38 194Q47 192 51 200L135 221Z"/>
+      </g>
+      <path fill="#507f78" d="M443 211L453 158L463 211ZM461 224L473 143L484 224Z"/>
       <path d="M0 226Q67 206 137 233T273 263Q364 238 480 251V300H0Z" fill="#4c7d83"/>
       <path d="M0 260Q78 240 148 269T292 283Q389 260 480 274V300H0Z" fill="#315e70"/>
       <path d="M0 285Q67 274 141 290T310 294Q423 281 480 290V300H0Z" fill="#183e60"/>
@@ -125,20 +181,17 @@
             <stop stop-color="#fffad0"/><stop offset="1" stop-color="#ffa338"/>
           </linearGradient>
         </defs>
-        <g fill="url(#abbeyHalo)">
-          <ellipse cx="33" cy="114" rx="23" ry="24"/>
-          <circle cx="33" cy="139" r="14"/>
-          <ellipse cx="33" cy="170" rx="19" ry="22"/>
-          <ellipse cx="88" cy="132" rx="32" ry="19"/>
-          <ellipse cx="128" cy="166" rx="32" ry="14"/>
+        <g transform="scale(1.4 1) translate(0 5)">
+          <g fill="url(#abbeyHalo)" opacity=".72">
+            <ellipse cx="39" cy="70" rx="12" ry="20"/>
+            <ellipse cx="32" cy="96" rx="18" ry="14"/>
+            <ellipse cx="16" cy="116" rx="15" ry="14"/>
+            <ellipse cx="44" cy="129" rx="22" ry="14"/>
+            <ellipse cx="46" cy="161" rx="26" ry="15"/>
+          </g>
+          <use href="#euPanes" fill="url(#abbeyGlass)" stroke="#ffc15a" stroke-width=".6"/>
+          <use href="#euTracery" stroke="#96542d"/>
         </g>
-        <g fill="url(#abbeyGlass)" stroke="#ffd789" stroke-width=".8">
-          <path d="M27 105Q33 94 39 105V124H27Z M26 176V160Q33 150 40 160V176Z"/>
-          <path d="M74 122Q78 116 82 122V142H74Z M90 122Q94 116 98 122V142H90Z"/>
-          <path d="M108 172V159Q112 154 116 159V172Z M140 172V159Q144 154 148 159V172Z"/>
-          <circle cx="33" cy="139" r="5.4"/>
-        </g>
-        <path stroke="#77452a" stroke-width="1.1" d="M33 99V125M26 113H40M33 156V176M33 133V145M27 139H39M74 130H82M90 130H98"/>
       </g>
     </svg></main>`;
   const compass=home.querySelector('.us-compass');
