@@ -253,7 +253,7 @@
       const t=reduced.matches?5:(now-epoch)/1000;
       const launch=3.6+stay;
       if(t>=launch+3.1){
-        cancel();timer=setTimeout(begin,18000+Math.random()*12000);return;
+        cancel();timer=setTimeout(begin,duration()*1000);return;
       }
       const box=stage.getBoundingClientRect(), card=start.getBoundingClientRect();
       const w=box.width,h=box.height,unit=.8*Math.min(w*.0023,1.57);
@@ -319,7 +319,7 @@
       epoch=performance.now();
       draw(epoch);
       if(reduced.matches&&visible())timer=setTimeout(()=>{
-        cancel();timer=setTimeout(begin,18000+Math.random()*12000);
+        cancel();timer=setTimeout(begin,duration()*1000);
       },stay*1000);
     }
     function restart(){
