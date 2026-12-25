@@ -96,19 +96,39 @@
     </g>`;
     art.parentElement.appendChild(layer);
     const body=layer.lastElementChild, left=body.children[0], right=body.children[1];
-    let frame, timer, start;
+    const hit=document.createElement('button');
+    hit.type='button';
+    hit.setAttribute('aria-label',document.documentElement.lang.startsWith('en')?'Let the butterfly fly away':new URLSearchParams(location.search).get('lang')==='zh-TW'?'讓蝴蝶飛走':'蝶を飛ばす');
+    hit.style.cssText='position:absolute;z-index:5;transform:translate(-50%,-50%);width:max(44px,12%);height:max(44px,6.76%);border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation';
+    hit.hidden=true;
+    art.parentElement.appendChild(hit);
+    let frame, timer, start, escapeAt, origin;
+    hit.addEventListener('click',event=>{
+      event.stopPropagation();
+      if(hit.hidden||start==null)return;
+      escapeAt=performance.now();
+      origin=hats[art.dataset.pose]||hats.lookback;
+      hit.hidden=true;
+    });
     const smooth=t=>t*t*(3-2*t);
     function fly(now){
       if(start==null)start=now;
       const t=(now-start)/1000;
-      if(t>=31){schedule(18000);return;}
-      const [x,y]=hats[art.dataset.pose]||hats.lookback;
+      if(escapeAt==null&&t>=31){schedule(18000);return;}
+      const [x,y]=origin||hats[art.dataset.pose]||hats.lookback;
       // Glide in for 9 s, rest for 15 s and leave over the right edge in 7 s.
-      const u=Math.min(1,t/9), v=Math.max(0,(t-24)/7);
+      const u=Math.min(1,t/9), v=escapeAt==null?Math.max(0,(t-24)/7):Math.max(0,(now-escapeAt)/2300);
+      if(v>=1){schedule(18000);return;}
+      const resting=escapeAt==null&&t>=9&&t<24;
+      if(hit.hidden===resting)hit.hidden=!resting;
+      if(resting){
+        hit.style.left=x/6+'%';
+        hit.style.top=(y-9)*100/1066+'%';
+      }
       const approach=1-smooth(u), depart=smooth(v);
       const px=x-(x+65)*approach+(670-x)*depart+44*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u)-88*Math.sin(Math.PI*v);
       const py=y-9+(31*Math.sin(2*Math.PI*u)+21*Math.sin(6*Math.PI*u))*Math.sin(Math.PI*u)+(277-y)*approach-104*Math.sin(Math.PI*v)-98*depart+22*Math.sin(4*Math.PI*v);
-      const air=smooth(Math.min(1,Math.max(9-t,t-24,0)));
+      const air=smooth(Math.min(1,escapeAt==null?Math.max(9-t,t-24,0):v*14));
       const tilt=-12+air*(22*Math.sin(t*2.1)+21);
       const spread=.65+(.22-.17*air)*Math.sin(t*2.6)+.34*air*Math.sin(t*23);
       body.setAttribute('transform',`translate(${px} ${py}) rotate(${tilt}) scale(${.91-.25*approach-.34*depart})`);
@@ -117,13 +137,13 @@
       frame=requestAnimationFrame(fly);
     }
     function schedule(delay){
-      layer.style.display='none';
-      start=null;
+      hit.hidden=true;layer.style.display='none';
+      start=escapeAt=origin=null;
       timer=setTimeout(()=>{layer.style.display='block';frame=requestAnimationFrame(fly);},delay);
     }
     function sync(){
       clearTimeout(timer);cancelAnimationFrame(frame);
-      layer.style.display='none';
+      hit.hidden=true;layer.style.display='none';
       if(!screen.hidden&&!screen.classList.contains('cq-night')&&!document.hidden&&!reducedMotion.matches)schedule(20000+Math.random()*20000);
     }
     new MutationObserver(sync).observe(screen,{attributes:true,attributeFilter:['hidden','class']});
