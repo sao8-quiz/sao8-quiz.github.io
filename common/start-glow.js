@@ -105,8 +105,8 @@
       const x=103+(i*163)%394;
       const ground=933+(i*13)%37;
       const drift=(i%2?1:-1)*(58+i%5*7);
-      const delay=(i-5)*100/17;
-      return `<g transform="translate(${x} 0)" style="--ground:${ground}px;--drift:${drift}px;--delay:${delay}s">
+      const delay=i*100/17;
+      return `<g transform="translate(${x} 0)" style="--ground:${ground}px;--drift:${drift}px;--delay:calc(var(--sana-wait, 20s) + ${delay}s)">
         <g style="animation:mqPetal 100s var(--delay) linear infinite backwards">
           <g style="animation:mqSway 100s var(--delay) ease-in-out infinite backwards">
             <path transform="rotate(${i*47%180}) scale(1.25)" d="M0 9Q-12-1-4-8L0-5 3-9Q10-2 0 9" fill="#ffc0d9" stroke="#fff0f4" stroke-width=".9"/>
@@ -211,6 +211,15 @@
   stage.classList.add('cq-stage');
   stage.insertAdjacentHTML('beforeend',nightSky(scenes[id]));
   if(id==='sana'){
+    // Share one initial wait so the petals keep their original spacing.
+    let daytime=false;
+    function resetPetalDelay(){
+      const visible=!title.hidden&&!title.classList.contains('cq-night');
+      if(visible&&!daytime)stage.style.setProperty('--sana-wait',(20+Math.random()*20)+'s');
+      daytime=visible;
+    }
+    new MutationObserver(resetPetalDelay).observe(title,{attributes:true,attributeFilter:['hidden','class']});
+    resetPetalDelay();
     stage.insertAdjacentHTML('beforeend',`<svg class="cq-petals" aria-hidden="true" focusable="false" viewBox="0 0 600 1066" preserveAspectRatio="none">${effects.sanaDay}</svg>`);
   }
   const toggle=document.createElement('button');
