@@ -1,0 +1,25 @@
+{
+  "id": "/europe-rock/en.html?lang=ko",
+  "name": "록과 함께하는 유럽 지도 퀴즈",
+  "short_name": "록 지도 퀴즈",
+  "start_url": "./en.html?lang=ko",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6eafa",
+  "theme_color": "#7651a0",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ko"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/japan/en.html?lang=ko",
+  "name": "일본 47개 도도부현 지도 퀴즈",
+  "short_name": "일본 지도 퀴즈",
+  "lang": "ko",
+  "start_url": "./en.html?lang=ko",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c2766",
+  "theme_color": "#1c2766",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

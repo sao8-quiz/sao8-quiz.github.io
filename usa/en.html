@@ -33,7 +33,7 @@ window.TB_CONFIG={site:"usa",isTrial:!window.hybridPurchase.full,
 <link rel="icon" type="image/png" href="../common/usa-192.png?v=2">
 <meta name="theme-color" content="#1c2766">
 <link rel="stylesheet" href="../common/usa-study.css?v=11">
-<script src="../common/plain-install.js?v=2"></script>
+<script src="../common/plain-install.js?v=3"></script>
 <script src="../common/japan-map-gestures.js?v=2"></script>
 <script src="../common/quiz-correct.js?v=7"></script>
 <script src="../common/quiz-miss.js?v=1"></script>
@@ -48,7 +48,7 @@ window.TB_CONFIG={site:"usa",isTrial:!window.hybridPurchase.full,
 #soundBtn,#soundToggle{overflow:visible}
 @media(max-width:480px){.mode-toggle .tb-semi-host{padding-inline:1px;font-size:clamp(9px,2.75vw,13px)}#modeToggle .mode-row:has(#plainTitleBack) .study{font-size:clamp(9px,2.56vw,12px);padding-inline:0}#modeToggle .mode-row #autoTourBtn{flex:1.32}}
 </style>
-</head>
+<script>if(new URLSearchParams(location.search).get('lang')==='ko'){var km=document.querySelector('link[rel=manifest]');if(!km){km=document.createElement('link');km.rel='manifest';document.head.append(km)}km.href='./manifest-ko.webmanifest?v=1'}</script></head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>

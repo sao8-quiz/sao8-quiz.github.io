@@ -27,7 +27,7 @@ window.TB_CONFIG={site:"asia-hybrid",isTrial:!window.hybridPurchase.full,
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" href="./icon-192.png?v=3"><link rel="icon" type="image/png" href="./icon-192.png?v=3"><meta name="theme-color" content="#1c2766">
-<link rel="stylesheet" href="./study.css?v=2"><script src="../common/plain-install.js?v=3"></script><script src="../common/japan-map-gestures.js?v=2"></script><script src="../common/quiz-correct.js?v=7"></script><script src="../common/quiz-miss.js?v=1"></script>
+<link rel="stylesheet" href="./study.css?v=2"><script src="../common/plain-install.js?v=4"></script><script src="../common/japan-map-gestures.js?v=2"></script><script src="../common/quiz-correct.js?v=7"></script><script src="../common/quiz-miss.js?v=1"></script>
 <style>:root{
   --bg:#faf6ef;
   --surface:#ffffff;
@@ -462,7 +462,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 #modeToggle .tb-semi-lock{z-index:2}
 #soundBtn{overflow:visible}
 @media(max-width:450px){#modeToggle .mode-row:has(.asia-home) button{font-size:clamp(9px,2.73vw,12px);padding-inline:1px}}
-</style></head>
+</style><script>if(new URLSearchParams(location.search).get('lang')==='ko'){var km=document.querySelector('link[rel=manifest]');if(!km){km=document.createElement('link');km.rel='manifest';document.head.append(km)}km.href='./manifest-ko.webmanifest?v=1'}</script></head>
 <body>
 <div class="wrap" id="wrap">
   <div class="header">

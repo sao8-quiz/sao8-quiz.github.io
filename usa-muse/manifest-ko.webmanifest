@@ -1,0 +1,25 @@
+{
+  "id": "/usa-muse/en.html?lang=ko",
+  "name": "뮤와 함께하는 미국 지도 퀴즈",
+  "short_name": "뮤 지도 퀴즈",
+  "start_url": "./en.html?lang=ko",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9f0ff",
+  "theme_color": "#173f8e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ko"
+}

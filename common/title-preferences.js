@@ -26,7 +26,7 @@
     for(const name of ['ko-'+area,'quiz-ko']){
      const script=document.createElement('script');
      script.async=false;
-     script.src='../common/'+name+'.js?v=1';
+     script.src='../common/'+name+(name==='quiz-ko'?'.js?v=2':'.js?v=1');
      document.head.append(script);
     }
    }
