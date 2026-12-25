@@ -786,6 +786,6 @@
  if(badge)badge.textContent='★ JA / EN / 繁中 ★';
  if(!tw)return;
  const script=document.createElement('script');
- script.src='../common/plain-tw.js?v=1';
+ script.src='../common/plain-tw.js?v=2';
  document.head.append(script);
 })();

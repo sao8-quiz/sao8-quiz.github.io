@@ -904,7 +904,9 @@
  const badge=document.querySelector('.us-top b');
  if(badge)badge.textContent='★ JA / EN / 繁中 ★';
  if(!tw)return;
+ if(dir==='japan'){const tips=document.createElement('script');tips.src='../common/plain-tw-tips.js?v=1';tips.async=false;document.head.append(tips);}
  const script=document.createElement('script');
- script.src='../common/plain-tw.js?v=1';
+ script.async=false;
+ script.src='../common/plain-tw.js?v=2';
  document.head.append(script);
 })();

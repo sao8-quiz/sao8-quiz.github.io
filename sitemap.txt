@@ -1,4 +1,5 @@
 https://sao8-quiz.github.io/
+https://sao8-quiz.github.io/tw/
 https://sao8-quiz.github.io/japan/
 https://sao8-quiz.github.io/japan-en/
 https://sao8-quiz.github.io/tokyo/
