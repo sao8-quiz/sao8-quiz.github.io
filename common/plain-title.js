@@ -541,30 +541,19 @@
     const near=part('near'),far=part('far'),folded=part('rest-wing');
     const head=part('crane-head'),neck=part('neck'),nape=part('nape'),bill=part('mandible');
     const legs=[part('leg-a'),part('leg-b')];
-    const call=new Audio();
-    call.preload='none';call.src='../japan/crane-call.mp3';call.volume=.55;
     const allowed=()=>!window.hybridNight?.active&&!el.inert&&el.isConnected&&panel.hidden&&!reduced.matches&&!document.hidden;
     const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
     const mix=(a,b,t)=>a+(b-a)*t;
     let timer,frame;
     function schedule(first){
       clearTimeout(timer);cancelAnimationFrame(frame);
-      call.pause();bird.style.display='none';
+      bird.style.display='none';
       if(allowed())timer=setTimeout(fly,first?20000+Math.random()*20000:30000+Math.random()*35000);
-    }
-    function sing(){
-      if(document.getElementById('soundToggle')?.classList.contains('muted'))return;
-      try{
-        if(localStorage.getItem(english?'jpqen_sound_v1':'jpq_sound_v1')==='0')return;
-        call.currentTime=0;
-        call.play().catch(()=>{}); // Browsers may require a prior user gesture.
-      }catch{}
     }
     function fly(){
       if(!allowed())return schedule(true);
       bird.style.display='block';
       const start=performance.now();
-      let called=false;
       function move(now){
         if(!allowed())return schedule(true);
         const t=Math.max(0,(now-start)/1000);
@@ -599,7 +588,6 @@
         const curve='M13 -5Q'+mix(31,10-10*raise,standing)+' '+mix(-5,-20,standing)+' '+hx+' '+hy;
         neck.setAttribute('d',curve);nape.setAttribute('d',curve);nape.setAttribute('transform','translate(-2 -2)');
         head.setAttribute('transform','translate('+hx+' '+hy+') rotate('+(-61*raise+4*standing)+')');
-        if(!called&&t>=8.82){called=true;if(t<9.15)sing()}
         const open=ease((t-9.07)/.14)*(1-ease((t-10.12)/.16));
         bill.setAttribute('transform','rotate('+(open*(17+2*Math.sin(27*t)))+' 8 0)');
         const lift=(.32+.67*Math.cos(2*Math.PI*t/.74))*(1-tuck);
