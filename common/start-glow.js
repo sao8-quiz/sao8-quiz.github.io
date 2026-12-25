@@ -334,7 +334,7 @@
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       layer.style.display='none';
-      if(!title.hidden&&!title.classList.contains('cq-night')&&!document.hidden&&!motion.matches)schedule(1500);
+      if(!title.hidden&&!title.classList.contains('cq-night')&&!document.hidden&&!motion.matches)schedule(20000+Math.random()*20000);
     }
     const changes=new MutationObserver(anchor);
     for(const [img] of poses)if(img)changes.observe(img,{attributes:true,attributeFilter:['hidden']});
