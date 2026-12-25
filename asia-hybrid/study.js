@@ -154,13 +154,13 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
   }
   const studyRow=$('#autoTourBtn').parentElement;
-  for(const parent of [studyRow,$('.map-stage')]){
+  {
     const btn=document.createElement('button');
     btn.type='button';
-    btn.className=parent===studyRow?'mode-btn asia-home':'us-return';
+    btn.className='mode-btn asia-home';
     btn.textContent=title;
     btn.onclick=()=>show(true);
-    parent.append(btn);
+    studyRow.append(btn);
   }
   $('.map-card').insertAdjacentHTML('beforeend',`<a class="us-switch" href="${link}?play=1">${t('EN','日本語')}</a>`);
   const params=new URLSearchParams(location.search);
