@@ -63,6 +63,8 @@
     #deepTitle.deep-night .deep-evening{display:block}
     #deepTitle.deep-night .deep-menu button:not(.start){background:linear-gradient(#142e57,#060f33);border-color:#937b56;color:#ffedca}
     #deepTitle.deep-night .deep-menu .start{border-color:#ffe4a4;box-shadow:inset 0 1px #ffda7e,0 0 2.8cqw #ffcd6040}
+    .deep-evening:not(.fx-ready) .mq-lanterns{display:none}
+    #deepTitle .deep-evening:not(.fx-ready) :is(.deep-sparkle,.deep-glimmer){animation:none;opacity:.72}
     @media(prefers-reduced-motion:reduce){.mq-lanterns{display:none}}
     @media(prefers-reduced-motion:no-preference){
       @keyframes mqRise{
@@ -149,6 +151,23 @@
   switches.className='deep-switches';
   language.before(switches);
   switches.append(language,toggle);
+  // Night scenery is immediate. Start the moving effects once per title visit.
+  const sky=title.querySelector('svg.deep-evening');
+  let nightTimer=null;
+  function syncNightEffects(){
+    if(title.hidden||document.hidden||!title.classList.contains('deep-night')){
+      clearTimeout(nightTimer);
+      nightTimer=null;
+      sky.classList.remove('fx-ready');
+    }else if(nightTimer===null&&!sky.classList.contains('fx-ready')){
+      nightTimer=setTimeout(()=>{
+        nightTimer=null;
+        sky.classList.add('fx-ready');
+      },20000+Math.random()*20000);
+    }
+  }
+  new MutationObserver(syncNightEffects).observe(title,{attributes:true,attributeFilter:['hidden','class']});
+  document.addEventListener('visibilitychange',syncNightEffects);
   const bubbles=document.createElement('div');
   bubbles.className='deep-bubbles';
   bubbles.setAttribute('aria-hidden','true');
@@ -219,6 +238,7 @@
     const mode=document.documentElement.dataset.theme;
     const on=mode==='dark'||(!mode&&system.matches);
     title.classList.toggle('deep-night',on);
+    syncNightEffects();
     syncBubbles();
     toggle.textContent=on?'🌙 ON':'🌙 OFF';
     toggle.setAttribute('aria-checked',String(on));
