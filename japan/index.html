@@ -558,7 +558,7 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 <style id="map-lang-css">#mapLangSwitch{position:absolute;top:10px;left:8px;z-index:5;min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-decoration:none;color:var(--accent,#2E6BC6);box-sizing:border-box}</style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="theme-color" content="#1c2766"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日本地図クイズ"><meta name="application-name" content="日本地図クイズ"><meta name="mobile-web-app-capable" content="yes">
 <script src="../common/japan-map-gestures.js?v=1"></script>
-<script src="../common/plain-install.js?v=1"></script>
+<script src="../common/plain-install.js?v=2"></script>
 <style>
 @media (max-width: 767px) and (orientation: portrait) {
   #plainTitle .study-tools button.study-blank {
@@ -660,7 +660,7 @@ html:lang(ja) .race-row .quick-audio[aria-checked=true]{background:#116d71;color
   html:lang(ja) .blank-screen .answer-history header{line-height:1.15}
 }
 </style>
-</head>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh-TW'){document.querySelector('link[rel=manifest]').href='./manifest-tw.webmanifest?v=1';var at=document.querySelector('meta[name=apple-mobile-web-app-title]');if(!at){at=document.createElement('meta');at.name='apple-mobile-web-app-title';document.head.append(at)}at.content='日本地圖測驗'}</script></head>
 <body>
 <div class="wrap">
   <div class="header">

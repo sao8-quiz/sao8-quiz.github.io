@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<script src="../common/plain-install.js?v=1"></script>
+<script src="../common/plain-install.js?v=2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:16px;background:#0b1236;color:#fff3dc;font:500 16px/1.6 system-ui,sans-serif}
@@ -19,7 +19,7 @@ button{background:#173978;border:1px solid #d9b25f;color:white;font-weight:bold;
 .pt-ib{background:linear-gradient(#a47320,#694310)}[role=status]{color:#9fe0c0}
 ol{padding-left:1.5em}h3{margin-bottom:0}ol{margin-top:4px}
 </style>
-</head>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh-TW'){document.querySelector('link[rel=manifest]').href='./manifest-tw.webmanifest?v=1';var at=document.querySelector('meta[name=apple-mobile-web-app-title]');if(!at){at=document.createElement('meta');at.name='apple-mobile-web-app-title';document.head.append(at)}at.content='日本地圖測驗'}</script></head>
 <body><main>
 <header><img src="./apple-touch-icon.png" width="98" height="98" alt="">
 <h1>日本全国47都道府県地図クイズ</h1></header>

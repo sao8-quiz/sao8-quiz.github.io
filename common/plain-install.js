@@ -4,7 +4,8 @@
   const t = (ja, english) => en ? english : ja;
   const desktop = !(navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
     || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
-  const url = new URL(location.pathname.endsWith('/en.html') ? './en.html' : './', location.href).href;
+  const tw = !en && new URLSearchParams(location.search).get('lang') === 'zh-TW';
+  const url = new URL(location.pathname.endsWith('/en.html') ? './en.html' : tw ? './?lang=zh-TW' : './', location.href).href;
   let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let pending, refresh;
   if ('serviceWorker' in navigator) {

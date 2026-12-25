@@ -1,0 +1,23 @@
+{
+  "name": "美國50州地圖測驗",
+  "short_name": "美國地圖測驗",
+  "lang": "zh-TW",
+  "start_url": "./?lang=zh-TW",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c2766",
+  "theme_color": "#1c2766",
+  "icons": [
+    {
+      "src": "../common/usa-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../common/usa-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/usa/?lang=zh-TW"
+}
