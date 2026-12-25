@@ -176,6 +176,10 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     main.insertAdjacentHTML('beforeend',`
       <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none">
         <g stroke-linejoin="round">
+          <g class="hornbill-feet" fill="none" stroke="#583a26" stroke-width="4" stroke-linecap="round">
+            <path d="M-9 10L-10 23L-5 31H3M8 10L6 23L11 31H19M-6 30L-14 32M10 30L5 32"/>
+          </g>
+          <g class="hornbill-body">
           <g class="hornbill-far">${wing}</g>
           <path fill="#fff8dd" stroke="#142639" stroke-width="1.5" d="M-23-6L-78 3L-74 19L-22 11Z"/>
           <path fill="#172235" d="M-69 1L-55-1L-52 16L-66 18Z"/>
@@ -189,36 +193,77 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
           <path fill="#172637" d="M69-33L77-35L73-27L78-21L70-22L67-28Z"/>
           <circle cx="44" cy="-13" r="4.4" fill="#ed6b34"/><circle cx="44" cy="-13" r="2.5" fill="#0a1523"/><circle cx="45" cy="-14" r="1.1" fill="white"/>
           <g class="hornbill-near">${wing}</g>
+          <g class="hornbill-folded">
+            <path fill="#142036" d="M-53 7Q-24-20 5-13Q24-9 11 6Q-8 21-53 7Z"/>
+            <path fill="#fff3c8" d="M-42 0L-32-6Q-26 5-15 12L-29 11Z"/>
+            <path fill="#37465a" d="M-22-5Q1-18 10-6Q4 2-10 4Z"/>
+          </g></g>
         </g>
       </svg>`);
     const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.hornbill-near'),far=bird.querySelector('.hornbill-far');
-    let timer,frame;
+    const startButton=main.querySelector('[data-go="start"]');
+    const body=bird.querySelector('.hornbill-body'),feet=bird.querySelector('.hornbill-feet');
+    const folded=bird.querySelector('.hornbill-folded');
+    let timer,frame,resting=false;
     const range=(a,b)=>a+Math.random()*(b-a);
     const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
+    const smooth=t=>t*t*(3-2*t);
     function schedule(first=true){
-      clearTimeout(timer);cancelAnimationFrame(frame);bird.style.display='none';
+      clearTimeout(timer);cancelAnimationFrame(frame);resting=false;bird.style.display='none';
       if(allowed())timer=setTimeout(fly,first?range(20000,40000):range(24000,42000));
     }
+    // The toes are at (0,32) in the bird's coordinate system.
+    function geometry(){
+      const box=main.getBoundingClientRect(),btn=startButton.getBoundingClientRect();
+      const unit=bird.getBoundingClientRect().width/182;
+      return {w:box.width,h:box.height,unit,x:btn.left-box.left+btn.width*.085,y:btn.top-box.top-32*unit};
+    }
+    function pose(g,x,y,facing,angle,feetOut,beat){
+      bird.style.transform='translate3d('+(x-82*g.unit)+'px,'+(y-82*g.unit)+'px,0)';
+      body.setAttribute('transform','scale('+facing+' 1) rotate('+(angle-21*feetOut)+')');
+      feet.setAttribute('transform','translate(0 11) scale(1 '+feetOut+') translate(0 -11)');
+      near.style.display=far.style.display=resting?'none':'';
+      folded.style.display=resting?'':'none';
+      if(!resting){
+        near.setAttribute('transform','scale(1 '+(.34+.63*beat)+') skewX('+(5*(1-beat))+')');
+        far.setAttribute('transform','translate(1 -3) scale(.85 '+(-.60+1.32*beat)+')');
+      }
+    }
+    function perch(){
+      const g=geometry();
+      pose(g,g.x,g.y,1,0,1,0);
+    }
+    const resize=new ResizeObserver(()=>{if(resting)perch()});
+    resize.observe(main);resize.observe(startButton);
     function fly(){
       if(!allowed())return schedule();
       bird.style.display='block';
-      const start=performance.now(),duration=range(8500,11000),reverse=Math.random()<.5,altitude=range(.30,.38);
-      function move(now){
-        if(!allowed())return schedule();
-        const u=Math.max(0,(now-start)/duration);
-        if(u>=1)return schedule(false);
-        const w=main.clientWidth,h=main.clientHeight,bw=bird.clientWidth;
-        const x=(reverse?1-u:u)*(w+2*bw)-bw;
-        const y=h*(altitude+.035*Math.sin(u*2*Math.PI)-.025*u);
-        const phase=(now-start)/1000%3.6;
-        const beat=phase<2.1 ? .5-.5*Math.cos(phase*2*Math.PI/.7) : 0;
-        const lift=.36+.60*beat;
-        bird.style.transform=`translate3d(${x}px,${y}px,0) scaleX(${reverse?-1:1}) rotate(${-4+5*Math.sin(u*2*Math.PI)}deg)`;
-        near.setAttribute('transform',`scale(1 ${lift}) skewX(${6*(1-lift)})`);
-        far.setAttribute('transform',`translate(1 -3) scale(.85 ${-.60+1.32*beat})`);
+      const arrive=range(6500,8200),depart=range(4700,6100);
+      function flight(inbound){
+        const start=performance.now(),duration=inbound?arrive:depart;
+        function move(now){
+          if(!allowed())return schedule();
+          const u=Math.min(1,Math.max(0,(now-start)/duration));
+          if(u===1){
+            if(!inbound)return schedule(false);
+            resting=true;perch();
+            timer=setTimeout(()=>{resting=false;flight(false)},range(30000,60000));
+            return;
+          }
+          const g=geometry(),t=inbound?1-u:u;
+          const turn=smooth(Math.min(1,Math.max(0,(t-.13)/.10)));
+          const facing=inbound?(turn<.5?1:-1)*(1-.68*Math.sin(Math.PI*turn)):1;
+          const x=inbound?g.x+(g.w+105*g.unit-g.x)*t*t-.095*g.w*Math.sin(Math.PI*t):
+            g.x+(g.w+105*g.unit-g.x)*t*(1.45-.45*t);
+          const y=g.y-g.h*(.235*(1-Math.pow(1-t,3))+.017*Math.sin(3*Math.PI*t));
+          const feetOut=1-smooth(Math.min(1,t*8));
+          const beat=.5-.5*Math.cos(duration*2*Math.PI*(Math.min(t,.24)/490+Math.max(0,t-.24)/700));
+          pose(g,x,y,facing,(-12+5*Math.sin(t*8))*Math.min(1,t*7),feetOut,beat);
+          frame=requestAnimationFrame(move);
+        }
         frame=requestAnimationFrame(move);
       }
-      frame=requestAnimationFrame(move);
+      flight(true);
     }
     const observer=new MutationObserver(schedule);
     observer.observe(home,{attributes:true,attributeFilter:['hidden']});
