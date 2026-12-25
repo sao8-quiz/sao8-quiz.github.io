@@ -577,7 +577,7 @@
       cancelAnimationFrame(frame);
       bird.style.display = 'none';
       if (window.hybridNight?.active || el.inert || !el.isConnected || reduced.matches || document.hidden) return;
-      timer = setTimeout(fly, first ? 3500+Math.random()*5000 : 30000+Math.random()*35000);
+      timer = setTimeout(fly, first ? 20000+Math.random()*20000 : 30000+Math.random()*35000);
     }
     function fly() {
       const start = performance.now(), duration = 9000+Math.random()*2000;
