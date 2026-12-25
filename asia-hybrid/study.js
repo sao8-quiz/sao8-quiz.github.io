@@ -167,6 +167,11 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
 
   // Great hornbill: alternate a few powerful wing beats with gliding.
   function setupHornbill(){
+    const fan=`<path fill="#152438" d="M0-9Q43-24 86 5L112 29Q114 36 100 30Q103 38 89 33Q89 40 77 34Q74 42 64 34Q58 41 52 34Q42 38 36 26L10 11Z"/>
+      <path fill="#fff7d6" d="M23-3Q55 4 86 5L96 16Q59 16 26 7Z"/>
+      <path fill="#edc353" d="M61 4L86 5 96 16 65 14Z"/>
+      <path fill="#fff8df" d="M43 26Q87 33 106 22L112 29Q114 36 100 30Q103 38 89 33Q89 40 77 34Q74 42 64 34Q58 41 52 34Z"/>
+      <path fill="none" stroke="#43556a" stroke-width="1.6" d="M60 15L65 34M70 16L78 34M80 16L90 33M91 16L101 30"/>`;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const main=home.querySelector('main');
     const wing=`<path fill="#182437" stroke="#101e30" stroke-width="1.4" d="M-16 7Q-35-12-46-33L-67-58Q-69-63-63-60L-45-48L-58-69Q-58-74-52-70L-35-53L-39-74Q-36-80-31-72L-21-54L-20-73Q-16-78-12-70L-6-48L-1-62Q4-64 5-52L14-14Q16 6 5 9Z"/>
@@ -174,8 +179,9 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
       <path fill="#ffe7a2" d="M-32-25Q-13-39 8-36L11-25Q-10-29-25-17Z"/>
       <path fill="#32445a" d="M-18-12Q-10-24 9-20L12-11Q-3-17-18-12Z"/>`;
     main.insertAdjacentHTML('beforeend',`
-      <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none">
+      <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none;overflow:visible">
         <g stroke-linejoin="round">
+          <g class="hornbill-fan" style="display:none"><g transform="scale(-1 1)">${fan}</g>${fan}</g>
           <g class="hornbill-feet" fill="none" stroke="#583a26" stroke-width="4" stroke-linecap="round">
             <path d="M-9 10L-10 23L-5 31H3M8 10L6 23L11 31H19M-6 30L-14 32M10 30L5 32"/>
           </g>
@@ -184,15 +190,16 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
           <path fill="#fff8dd" stroke="#142639" stroke-width="1.5" d="M-23-6L-78 3L-74 19L-22 11Z"/>
           <path fill="#172235" d="M-69 1L-55-1L-52 16L-66 18Z"/>
           <path fill="#172438" d="M-48 5Q-15-23 23-15L41-5Q27 18-6 16Q-29 15-48 5Z"/>
-          <path fill="#ffdd88" d="M14-14Q26-32 45-26L51-6Q44 2 31 6L18 11Q25-2 14-14Z"/>
+          <g class="hornbill-head"><path fill="#ffdd88" d="M14-14Q26-32 45-26L51-6Q44 2 31 6L18 11Q25-2 14-14Z"/>
           <path fill="#131b25" d="M28-17Q41-32 56-19L54-5Q44 2 31-1L37-9Z"/>
-          <path fill="#efa328" stroke="#9d501d" stroke-width="1.2" d="M49-21Q84-27 96 4Q87-5 72-3L51-4Q55-13 49-21Z"/>
+          <path class="hornbill-bill" fill="#f2ba54" stroke="#793d21" stroke-width="1.4" d="M51-9Q77-12 93 0Q78-3 70-2L51-4Z"/>
+          <path fill="#efa328" stroke="#9d501d" stroke-width="1.2" d="M49-21Q84-27 96 4Q78-10 52-8Z"/>
           <path fill="#fff18b" d="M53-19Q76-24 89-8Q72-16 54-11Z"/>
           <path stroke="#6c3922" stroke-width="1.8" fill="none" d="M52-8Q78-13 93 0"/>
           <path fill="#ffbd19" stroke="#7c4925" stroke-width="1.5" d="M36-23Q43-37 54-34Q66-31 77-35L73-27L78-21Q62-25 49-19Z"/>
           <path fill="#172637" d="M69-33L77-35L73-27L78-21L70-22L67-28Z"/>
           <circle cx="44" cy="-13" r="4.4" fill="#ed6b34"/><circle cx="44" cy="-13" r="2.5" fill="#0a1523"/><circle cx="45" cy="-14" r="1.1" fill="white"/>
-          <g class="hornbill-near">${wing}</g>
+          </g><g class="hornbill-near">${wing}</g>
           <g class="hornbill-folded">
             <path fill="#142036" d="M-53 7Q-24-20 5-13Q24-9 11 6Q-8 21-53 7Z"/>
             <path fill="#fff3c8" d="M-42 0L-32-6Q-26 5-15 12L-29 11Z"/>
@@ -204,6 +211,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     const startButton=main.querySelector('[data-go="start"]');
     const body=bird.querySelector('.hornbill-body'),feet=bird.querySelector('.hornbill-feet');
     const folded=bird.querySelector('.hornbill-folded');
+    const spread=bird.querySelector('.hornbill-fan'),head=bird.querySelector('.hornbill-head'),bill=bird.querySelector('.hornbill-bill');
     let timer,frame,resting=false;
     const range=(a,b)=>a+Math.random()*(b-a);
     const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
@@ -229,6 +237,30 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
         far.setAttribute('transform','translate(1 -3) scale(.85 '+(-.60+1.32*beat)+')');
       }
     }
+    function displayPose(t){
+      const ramp=(a,b)=>smooth(Math.max(0,Math.min(1,(t-a)/(b-a))));
+      const wings=ramp(.55,1.45)-ramp(3.1,4.05);
+      const bow=ramp(4.25,5.18)-ramp(5.85,6.65);
+      const up=ramp(6.0,6.82)-ramp(8.4,9.25);
+      const gape=ramp(6.7,6.98)-ramp(8.07,8.4);
+      spread.style.display=wings>0?'':'none';
+      spread.setAttribute('transform','translate(0 -4) scale('+wings+' '+(.52+.48*wings)+')');
+      folded.style.opacity=1-wings;
+      body.setAttribute('transform','translate(0 '+(5*bow-3*up)+') rotate('+(-21+19*bow-6*up)+')');
+      head.setAttribute('transform','rotate('+(16*bow-68*up+11*wings)+' 19 -5)');
+      bill.setAttribute('transform','rotate('+(gape*32)+' 52 -8)');
+    }
+    function showOff(){
+      const start=performance.now();
+      function animate(now){
+        if(!resting)return;
+        if(!allowed())return schedule();
+        const t=(now-start)/1000;
+        displayPose(t);
+        if(t<9.3)frame=requestAnimationFrame(animate);
+      }
+      frame=requestAnimationFrame(animate);
+    }
     function perch(){
       const g=geometry();
       pose(g,g.x,g.y,1,0,1,0);
@@ -237,7 +269,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     resize.observe(main);resize.observe(startButton);
     function fly(){
       if(!allowed())return schedule();
-      bird.style.display='block';
+      displayPose(0);bird.style.display='block';
       const arrive=range(6500,8200),depart=range(4700,6100);
       function flight(inbound){
         const start=performance.now(),duration=inbound?arrive:depart;
@@ -246,7 +278,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
           const u=Math.min(1,Math.max(0,(now-start)/duration));
           if(u===1){
             if(!inbound)return schedule(false);
-            resting=true;perch();
+            resting=true;perch();showOff();
             timer=setTimeout(()=>{resting=false;flight(false)},range(30000,60000));
             return;
           }
