@@ -152,9 +152,11 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     wrap.inert=on;
     if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
   }
-  for(const parent of [$('.title'),$('.map-stage')]){
+  const studyRow=$('#autoTourBtn').parentElement;
+  for(const parent of [studyRow,$('.map-stage')]){
     const btn=document.createElement('button');
-    btn.className='us-return';
+    btn.type='button';
+    btn.className=parent===studyRow?'mode-btn asia-home':'us-return';
     btn.textContent=title;
     btn.onclick=()=>show(true);
     parent.append(btn);
@@ -234,14 +236,14 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     ['白地図で腕試し','国名または首都名を見て、その国の場所をタップします。小国の丸印もタップできます。地域別、東西順、ABC順、ランダムに対応します。'],
     ['拡大・縮小','虫眼鏡や2本指で地図を拡大し、1本指で移動します。正解後は元の範囲に戻ります。'],
     ['タイムトライアル','ONにすると最初の回答から最後の正解までを計測。全地域を最初から計測した場合は国名・首都別にベストを記録します。'],
-    ['音・印刷','スピーカーで効果音、♪で正解音を切替。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
+    ['音・印刷','本編はスピーカーを押すたびに正解音が①〜④、消音の順に切り替わります。白地図では♪で正解音を選べます。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
   ],[
     ['Choose a language','Select Japanese, English or Traditional Chinese at the top right. Japanese and Traditional Chinese share progress and best times. English saves them separately.'],
     ['Map quiz','Choose the highlighted country from three options. Flags, capitals, silhouettes and reverse quizzes are available.'],
     ['Blank map','Tap the country named or the country containing the capital. Small-country markers can also be tapped. Choose a region or question order.'],
     ['Zoom','Use the magnifier or pinch with two fingers, then drag with one finger. After a correct answer, the map returns to the original area.'],
     ['Time trial','Timing starts at the first answer and ends at the last correct answer. Complete all countries from the start to record a best time.'],
-    ['Sound and printing','Use the speaker and ♪ buttons. The menu includes solved labels, printable worksheets, answers and recent times.']
+    ['Sound and printing','Tap the speaker in the quiz to cycle through sounds 1–4 and mute. Use ♪ on the blank map. The menu includes solved labels, printable worksheets, answers and recent times.']
   ]);
   const tips=t([
     ['東アジア','日本から西へ、海を挟んだ国を探しましょう。'],
@@ -252,6 +254,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     ['Southeast Asia','Group the mainland and island countries separately.'],
     ['South and Central Asia','Start around India and trace the landlocked countries to the north.'],
   ]);
+  if(new URLSearchParams(location.search).get('lang')==='zh-TW') help[5][1]='在測驗中點選喇叭即可依序切換 ①～④ 和靜音。空白地圖可用 ♪ 選擇答對音效，並在選單內列印地圖和答案、查看最近的成績。';
   function info(k){
     let html='';
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');

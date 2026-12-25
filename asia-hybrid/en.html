@@ -2,6 +2,12 @@
 <html lang="en" translate="no">
 <head>
 <script src="./purchase.js?v=2"></script>
+<script>
+window.SAO8_LANG=document.documentElement.lang;
+window.TB_CONFIG={site:"asia-hybrid",isTrial:!window.hybridPurchase.full,
+  semiModes:["flag","silhouette"],semiPrefix:"sao8_semi_asia_hybrid_",semiLimit:5};
+</script>
+<script src="../common/trial-boost.js?v=10"></script>
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
@@ -449,7 +455,14 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 @media (max-width:420px){ .title span:first-child{white-space:normal; overflow:visible; max-width:64px; line-height:1.05} .mode-btn{font-size:0.68rem; letter-spacing:-0.01em} }
 .geo-label{letter-spacing:0.02em}
 </style>
-</head>
+<style>
+#modeToggle .mode-row .asia-home{flex:1;background:#1c3064;color:#fff;border:1px solid #1c3064;font-weight:700}
+#modeToggle .asia-home:focus-visible{outline:2px solid #dd971c}
+#modeToggle .mode-btn.tb-semi-host{padding-inline:1px}
+#modeToggle .tb-semi-lock{z-index:2}
+#soundBtn{overflow:visible}
+@media(max-width:450px){#modeToggle .mode-row:has(.asia-home) button{font-size:clamp(9px,2.73vw,12px);padding-inline:1px}}
+</style></head>
 <body>
 <div class="wrap" id="wrap">
   <div class="header">
@@ -1267,9 +1280,21 @@ var tryUnlock = window.hybridPurchase.unlock;
 var BOOTH_URL = window.hybridPurchase.booth;
 var LOCKED_MODES = ["alpha","weak","capital","reverseBlock","reverseMid","reverse"];
 function isLockedMode(mode){ return TRIAL_BUILD && LOCKED_MODES.indexOf(mode) !== -1; }
-function openTrialLock(){
+function semiBlocked(mode){return !!window.TB?.semiBlocked(mode);}
+function openTrialLock(mode){
   var ov = document.getElementById("trialLockOverlay");
-  if (ov) ov.classList.add("show");
+  if (!ov) return;
+  var note=ov.querySelector(".semi-notice");
+  if(!note){
+    note=document.createElement("p");note.className="semi-notice";
+    ov.querySelector(".overlay-card").prepend(note);
+  }
+  note.hidden=!semiBlocked(mode);
+  if(!note.hidden) note.textContent=document.documentElement.lang==="en"?
+    "You’ve used today’s 5 free questions in this mode. Come back tomorrow or unlock unlimited play.":
+    document.documentElement.lang==="zh-TW"?"今天此模式的 5 題免費體驗已用完。明天可以繼續，購買完整版即可不限次數遊玩。":
+    "このモードの本日分（5問）は終了です。明日また遊べます。購入版は回数制限がありません。";
+  ov.classList.add("show");
 }
 var DATA = COUNTRY_DATA;
 var ALL_CODES = Object.keys(DATA);
@@ -1482,14 +1507,17 @@ els.themeBtn.addEventListener("click", function(){
 });
 applyTheme();
 
-function applySound(){ els.soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
-els.soundBtn.addEventListener("click", function(){ soundOn = !soundOn; save("asia_hybrid_en_sound_v1", soundOn); applySound(); });
-applySound();
-if(window.quizCorrect){
- const sound=window.quizCorrect,tone=document.createElement("button");tone.type="button";tone.className="icon-btn hybrid-tone";tone.id="hybridTone";
- const refresh=()=>{tone.textContent="♪"+sound.current();tone.title=(document.documentElement.lang==="en"?"Correct sound":"正解音")+" · "+sound.label(true);tone.setAttribute("aria-label",tone.title);};
- tone.onclick=()=>{sound.selectTone(sound.current()%sound.tones.length+1);refresh();const ctx=getCtx();if(ctx&&!sound.play(ctx,playTone,undefined,false)){const at=ctx.currentTime;playTone(523.25,at,.16,"sine");playTone(659.25,at+.07,.16,"sine");playTone(783.99,at+.14,.22,"sine");}};refresh();els.soundBtn.after(tone);
+function applySound(){
+  if(window.quizCorrect) window.quizCorrect.render(els.soundBtn,soundOn);
+  else els.soundBtn.textContent=soundOn?"🔊":"🔇";
 }
+els.soundBtn.addEventListener("click",function(){
+  soundOn=window.quizCorrect?.next(soundOn) ?? !soundOn;
+  save("asia_hybrid_en_sound_v1",soundOn);
+  applySound();
+  if(soundOn) playCorrectSound(true);
+});
+applySound();
 
 // ---------- sound ----------
 var audioCtx = null;
@@ -1504,8 +1532,8 @@ function playTone(freq, startTime, duration, type, peakGain){
   osc.connect(gain); gain.connect(ctx.destination);
   osc.start(startTime); osc.stop(startTime + duration + 0.02);
 }
-function playCorrectSound(){
-  if(soundOn&&getCtx()&&window.quizCorrect?.play(getCtx(),playTone,game.streak,true))return;
+function playCorrectSound(preview){
+  if(soundOn&&getCtx()&&window.quizCorrect?.play(getCtx(),playTone,preview ? undefined : game.streak,true))return;
   if(!soundOn) return; var ctx = getCtx(); if(!ctx) return; var t = ctx.currentTime;
   playTone(523.25, t, 0.16, "sine"); playTone(659.25, t+0.07, 0.16, "sine"); playTone(783.99, t+0.14, 0.22, "sine");
 }
@@ -1767,6 +1795,7 @@ function renderChoices(correctCode){
   });
 }
 function onChoiceClick(picked, correctCode, btnEl){
+  if(semiBlocked(game.mode)){openTrialLock(game.mode);return;}
   Array.prototype.forEach.call(els.choices.querySelectorAll(".choice"), function(b){ b.disabled = true; });
   var isCorrect = picked === correctCode;
   if(isCorrect){
@@ -2151,6 +2180,10 @@ function handleAnswer(code, isCorrect){
     weakness[code] = (weakness[code]||0) + 1; saveWeakness();
   }
   afterAnswerUI(info, isCorrect, false);
+  if(window.TB?.isSemi(game.mode)){
+    window.TB.semiBump(game.mode);
+    persistCurrent();
+  }
 }
 
 function handleReverseTap(tappedCode){
@@ -2222,6 +2255,7 @@ function updateStatsUI(){
 }
 
 els.nextBtn.addEventListener("click", function(){
+  if(semiBlocked(game.mode) && game.idx+1<game.queue.length){openTrialLock(game.mode);return;}
   game.idx++;
   persistCurrent();
   renderRound();
@@ -2321,6 +2355,7 @@ function syncWeakModeButton(){
 
 // ---------- mode switching ----------
 function startMode(mode, forceFresh){
+  if(semiBlocked(mode)){openTrialLock(mode);return;}
   hideComplete();
   if(silZoomed && mode !== "silhouette"){ silZoomed = false; setMapZoom(false); }
   if(isReverseMode(mode)) lastRegionMode = mode;
@@ -2716,7 +2751,7 @@ els.modeBtns.forEach(function(btn){
   }
   btn.addEventListener("click", function(){
     var mode = btn.getAttribute("data-mode");
-    if (isLockedMode(mode)) { openTrialLock(); return; }
+    if (isLockedMode(mode) || semiBlocked(mode)) { openTrialLock(mode); return; }
     if(mode === "autoTour"){
       if(!autoTourActive) startAutoTour();
       return;
@@ -2861,6 +2896,6 @@ mo.observe(ft,{childList:true,characterData:true,subtree:true});
 if(vt)mo.observe(vt,{childList:true,characterData:true,subtree:true});
 mo.observe(fb,{attributes:true,attributeFilter:["class"]});
 sync();})();</script>
-<script src="./study.js?v=5"></script>
+<script src="./study.js?v=6"></script>
 <script>(()=>{const b=document.getElementById('xShareBtn');if(!b)return;b.addEventListener('click',()=>{let score=document.getElementById('completeScore').textContent,mode=document.getElementById('completeTitle').textContent,detail=document.getElementById('completeDetail').textContent;const url=new URL('https://x.com/intent/tweet');url.searchParams.set('text',"I completed Asia Map Quiz!"+'\n'+mode+' '+score+'\n'+detail+'\n'+"#MapQuiz #Geography");url.searchParams.set('url',"https://sao8-quiz.github.io/asia-hybrid/en.html");b.href=url.href;});})();</script>
 </body></html>
