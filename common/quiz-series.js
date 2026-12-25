@@ -1,4 +1,4 @@
-// Shared title picker. Each press advances study → characters → closed.
+// Shared title picker. Each press advances study → characters → Japan → closed.
 window.mountQuizSeries = function(button) {
   const stage = button.closest('.pt-stage,main');
   const current = location.pathname.split('/')[1].replace(/-en$/, '');
@@ -26,6 +26,7 @@ window.mountQuizSeries = function(button) {
     #quizSeriesBox[hidden]{display:none!important}
     #plainTitle .pt-menu .pt-series[data-series-page="1"] span span{transform:rotate(90deg)}
     #plainTitle .pt-menu .pt-series[data-series-page="2"] span span{transform:rotate(-90deg)}
+    #plainTitle .pt-menu .pt-series[data-series-page="3"] span span{transform:rotate(180deg)}
     #quizSeriesBox .qs-heading{font-size:clamp(14px,4.8cqw,19px);color:#ffda82;text-align:center;padding:2px 0 4px}
     #quizSeriesBox a{display:flex;align-items:center;justify-content:space-between;gap:2cqw;
       padding:0 1cqw;min-height:clamp(44px,13cqw,60px);color:#fff5e2;text-decoration:none;
@@ -41,6 +42,7 @@ window.mountQuizSeries = function(button) {
     #usaHome [data-go=series][aria-expanded=true],#plainTitle .pt-menu .pt-series[aria-expanded=true]{outline:2px solid #cf5835;outline-offset:2px}
     :is(#usaHome,#plainTitle) [data-series-page="1"] :is(i,span span){transform:rotate(90deg)}
     :is(#usaHome,#plainTitle) [data-series-page="2"] :is(i,span span){transform:rotate(-90deg)}
+    :is(#usaHome,#plainTitle) [data-series-page="3"] :is(i,span span){transform:rotate(180deg)}
   `;
   document.head.append(style);
   const box=document.createElement('div');
@@ -49,9 +51,9 @@ window.mountQuizSeries = function(button) {
   button.setAttribute('aria-controls',box.id);
   button.setAttribute('aria-expanded','false');
   let page=0;
-  function row(dir,name,area){
+  function row(dir,name,area,suffix=tr('','en.html','?lang=zh-TW')){
     const link=document.createElement('a');
-    link.href='../'+dir+'/'+tr('','en.html','?lang=zh-TW');
+    link.href='../'+dir+'/'+suffix;
     link.target='_blank'; link.rel='noopener noreferrer';
     if(area){
       link.className='qs-guide';
@@ -84,17 +86,25 @@ window.mountQuizSeries = function(button) {
     if(!page)return;
     const heading=document.createElement('div');
     heading.className='qs-heading';
-    heading.textContent=page===1?tr('学習版シリーズ','Study series','學習版系列'):tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列');
+    heading.textContent=page===1?tr('学習版シリーズ','Study series','學習版系列'):
+      page===2?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
+      tr('旅する★日本シリーズ','Japan Tour Series','環遊日本★系列');
     box.setAttribute('aria-label',heading.textContent);box.replaceChildren(heading);
     if(page===1){
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
       }
-    }else journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]));
+    }else if(page===2) journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]));
+    else {
+      row('tokyo',tr('東京都地図クイズ（62市区町村）','Tokyo Map Quiz (Japanese)','東京都地圖測驗（日文）'),null,'');
+      row('saitama',tr('埼玉県地図クイズ（63市町村）','Saitama Map Quiz (Japanese)','埼玉縣地圖測驗（日文）'),null,'');
+      row('aichi',tr('愛知県地図クイズ（54市町村）','Aichi Map Quiz (Japanese)','愛知縣地圖測驗（日文）'),null,'');
+      row('kanagawa',tr('神奈川県地図クイズ（33市町村）','Kanagawa Map Quiz (Japanese)','神奈川縣地圖測驗（日文）'),null,'');
+    }
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  button.addEventListener('click',e=>{e.stopPropagation();show((page+1)%3)});
+  button.addEventListener('click',e=>{e.stopPropagation();show((page+1)%4)});
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
   document.addEventListener('keydown',e=>{
     if(!page)return;
