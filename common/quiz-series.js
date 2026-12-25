@@ -52,7 +52,21 @@ window.mountQuizSeries = function(button, details = null) {
     details.addEventListener('toggle',()=>{if(!details.open&&page)show(0)});
     button.style.touchAction='manipulation';
     style.textContent+=`
-      #museSeries #quizSeriesBox{z-index:60;pointer-events:auto}
+      #museSeries #quizSeriesBox{z-index:60;pointer-events:auto;width:auto;right:1.4%;padding:5px 1.4cqw;
+        border-radius:12px;max-height:78%;overflow-x:hidden}
+      #museSeries #quizSeriesBox .qs-heading{font-size:clamp(12px,8.4cqw,19px);line-height:1.3}
+      #museSeries #quizSeriesBox a{white-space:normal;box-sizing:border-box;min-height:44px;
+        font-size:clamp(12px,8.6cqw,18px);padding:6px 0;gap:2cqw}
+      #museSeries #quizSeriesBox .qs-label{white-space:normal;overflow-wrap:anywhere;line-height:1.32;text-wrap:pretty}
+      #museSeries #quizSeriesBox small{font-size:max(11px,.9em)}
+      #museSeries #quizSeriesBox img{width:20cqw;height:20cqw;flex:none}
+      #museSeries #quizSeriesBox .qs-arrow{font-size:clamp(10px,6.5cqw,15px)}
+      #museSeries #quizSeriesBox .qs-guide .qs-arrow{display:none}
+      @container (max-width:185px){#museSeries #quizSeriesBox .qs-arrow{display:none}}
+      @media(prefers-reduced-motion:no-preference){
+        #museSeries #quizSeriesBox{animation:museSlideRight .18s ease-out}
+        @keyframes museSlideRight{from{opacity:0;transform:translateX(-8px)}}
+      }
       #museSeries [data-series-page="1"] .muse-series-caret{transform:rotate(90deg)}
       #museSeries [data-series-page="2"] .muse-series-caret{transform:rotate(-90deg)}
       #museSeries [data-series-page="3"] .muse-series-caret{transform:rotate(180deg)}
@@ -72,6 +86,10 @@ window.mountQuizSeries = function(button, details = null) {
     }
     const label=document.createElement('span');
     label.className='qs-label';label.textContent=name;
+    if(details&&!area){
+      const split=name.search(/[（(]/);
+      if(split>0){area=name.slice(split);label.textContent=name.slice(0,split).trim()}
+    }
     if(area){const small=document.createElement('small');small.textContent=area;label.append(small)}
     const arrow=document.createElement('span');
     arrow.className='qs-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
@@ -80,6 +98,13 @@ window.mountQuizSeries = function(button, details = null) {
   function place(){
     if(!page||!stage.isConnected)return;
     const b=button.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    if(details){
+      box.style.left=(b.right-s.left+Math.max(4,s.width*.014))+'px';
+      const mid=(b.top+b.bottom)/2-s.top;
+      const height=box.offsetHeight;
+      box.style.top=Math.max(4,Math.min(mid-height/2,s.height-height-4))+'px';
+      return;
+    }
     box.style.left=Math.max(0,(s.width-box.offsetWidth)/2)+'px';
     box.style.bottom=(s.bottom-b.top+8)+'px';
     box.style.maxHeight=Math.max(64,b.top-Math.max(0,s.top)-16)+'px';
