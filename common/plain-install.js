@@ -93,12 +93,12 @@
 /* Title, quiz and blank-map theme for the three bilingual editions. */
 (() => {
   const edition=location.pathname.split('/')[1].replace(/-en$/,'');
-  if(!['japan','usa','europe-hybrid'].includes(edition))return;
+  if(!['japan','usa','europe-hybrid','asia-hybrid'].includes(edition))return;
   const en=document.documentElement.lang==='en', jp=edition==='japan';
   const key='hybrid-theme-v1:'+edition;
   const root=document.documentElement, system=matchMedia('(prefers-color-scheme: dark)');
   const legacy=jp?(en?'jpqen_study_v1':'jpq_study_v1'):edition==='usa'?
-    (en?'usqen_blank_v1':'usq_blank_v1'):(en?'eu_hybrid_en_blank_v1':'eu_hybrid_ja_blank_v1');
+    (en?'usqen_blank_v1':'usq_blank_v1'):edition==='asia-hybrid'?(en?'asia_hybrid_en_blank_v1':'asia_hybrid_ja_blank_v1'):(en?'eu_hybrid_en_blank_v1':'eu_hybrid_ja_blank_v1');
   let main,button,updating=false;
   function paint(){
     const mode=root.dataset.theme||'auto';
