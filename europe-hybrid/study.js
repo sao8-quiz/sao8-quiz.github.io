@@ -248,21 +248,21 @@
         </g>
       </svg>`);
     const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.swan-near'),far=bird.querySelector('.swan-far');
-    let timer,frame,first=true;
+    let timer,frame;
     const range=(a,b)=>a+Math.random()*(b-a);
     const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
-    function schedule(){
+    function schedule(first=true){
       clearTimeout(timer);cancelAnimationFrame(frame);bird.style.display='none';
-      if(allowed())timer=setTimeout(fly,first?range(3500,6500):range(24000,42000));
+      if(allowed())timer=setTimeout(fly,first?range(20000,40000):range(24000,42000));
     }
     function fly(){
       if(!allowed())return schedule();
-      first=false;bird.style.display='block';
+      bird.style.display='block';
       const start=performance.now(),duration=range(8500,11000),reverse=Math.random()<.5,altitude=range(.30,.38);
       function move(now){
         if(!allowed())return schedule();
         const u=Math.max(0,(now-start)/duration);
-        if(u>=1)return schedule();
+        if(u>=1)return schedule(false);
         const w=main.clientWidth,h=main.clientHeight,bw=bird.clientWidth;
         const x=(reverse?1-u:u)*(w+2*bw)-bw;
         const y=h*(altitude+.035*Math.sin(u*2*Math.PI)-.025*u);
