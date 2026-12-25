@@ -788,7 +788,7 @@
       <button class="pt-x" type="button" aria-label="${C.close}">×</button>
       <div class="pt-guide">
         <h2 id="pt-guide-heading">${C.buy} ${t("300円", "¥300")}</h2>
-        <p class="pt-cost">${t("日英ハイブリッド版の専用コードで、日本語と英語の両方を遊べます。", "One hybrid edition code unlocks both Japanese and English.")}</p>
+        <p class="pt-cost">${t("マルチリンガル版の専用コードを入力すると、日本語・英語・繁体字中国語で遊べます。", "One Multilingual Edition code unlocks Japanese, English and Traditional Chinese.")}</p>
         <ol ${C.buyUrl ? "" : "hidden"}>
           <li>${t("下の「BOOTHで購入する」から購入します。", "Select “Buy on BOOTH” to make your purchase.")}</li>
           <li>${t("購入後にPDFを開き、6桁の解除コードを確認します。", "Open the PDF and find your 6-digit code.")}</li>
@@ -801,7 +801,7 @@
       </div>
       <form hidden>
         <h2 id="pt-code-heading">${t("購入版をアンロック","Unlock the full version")}</h2>
-        <label>${t("日英ハイブリッド版のPDFにある6桁の専用コードを入力してください。","Enter the 6-digit code from your hybrid edition PDF.")}
+        <label>${t("マルチリンガル版のPDFにある6桁の専用コードを入力してください。","Enter the 6-digit code from your Multilingual Edition PDF.")}
           <input type="text" inputmode="numeric" maxlength="6" autocomplete="off" required aria-describedby="pt-code-msg">
         </label>
         <div role="status" id="pt-code-msg"></div>
@@ -879,6 +879,6 @@
  if(dir==='japan'){const tips=document.createElement('script');tips.src='../common/plain-tw-tips.js?v=1';tips.async=false;document.head.append(tips);}
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=3';
+ script.src='../common/plain-tw.js?v=5';
  document.head.append(script);
 })();

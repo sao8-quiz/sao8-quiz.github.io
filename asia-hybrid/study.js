@@ -25,7 +25,7 @@
   if(!app.trial) delete items.buy;
   home.innerHTML=`<main>
     <div class="us-top"><span>${app.trial?t('体験版','Trial'):t('✓ 購入版','✓ Full version')}</span>
-    <b>★ ${t('日英ハイブリッド','JA / EN')} ★</b><a href="${link}">◎ ${lang}</a></div>
+    <b>★ ${t('マルチリンガル版','Multilingual Edition')} ★</b><a href="${link}">◎ ${lang}</a></div>
     <h1>${t('アジア','ASIA')}<strong>${t('地図クイズ','MAP QUIZ')}</strong></h1>
     <button class="us-compass" aria-label="${t('方位磁石を回す','Spin compass')}">
       <svg viewBox="0 0 100 114" aria-hidden="true">
@@ -864,6 +864,6 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
  const install=document.createElement('script');install.src='../common/plain-tw-install.js?v=1';install.async=false;document.head.append(install);
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=4';
+ script.src='../common/plain-tw.js?v=5';
  document.head.append(script);
 })();

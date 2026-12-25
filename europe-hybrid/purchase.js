@@ -1,4 +1,4 @@
-// Both languages of a hybrid edition use the same purchase record.
+// All languages of a multilingual edition use the same purchase record.
 (() => {
   const game = document.currentScript.dataset.game;
   const [key, expected] = ["sao8_europe_hybrid_unlock", "7475dadeccb0b4d253f5d75afbabf861e0b7b8f7775f6bcf8f2956ae06f0d687"];
@@ -10,8 +10,8 @@
     function error(ja, english) {
       if (status) status.textContent = en ? english : ja;
     }
-    const invalid = () => error('この作品のハイブリッド版専用コード（6桁）をご確認ください。',
-      'Check the 6-digit code for this quiz’s hybrid edition.');
+    const invalid = () => error('この作品のマルチリンガル版専用コード（6桁）をご確認ください。',
+      'Check the 6-digit code for this quiz’s Multilingual Edition.');
     if (!/^[0-9]{6}$/.test(code)) return invalid();
     let hash;
     try {

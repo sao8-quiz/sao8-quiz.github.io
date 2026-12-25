@@ -25,7 +25,7 @@
   if(!app.trial) delete items.buy;
   home.innerHTML=`<main>
     <div class="us-top"><span>${app.trial?t('体験版','Trial'):t('✓ 購入版','✓ Full version')}</span>
-    <b>★ ${t('日英ハイブリッド','JA / EN')} ★</b><a href="${link}">◎ ${lang}</a></div>
+    <b>★ ${t('マルチリンガル版','Multilingual Edition')} ★</b><a href="${link}">◎ ${lang}</a></div>
     <h1>${t('ヨーロッパ','EUROPE')}<strong>${t('地図クイズ','MAP QUIZ')}</strong></h1>
     <button class="us-compass" aria-label="${t('方位磁石を回す','Spin compass')}">
       <svg viewBox="0 0 100 114" aria-hidden="true">
@@ -345,7 +345,7 @@
         <li>${t('「インストール」をクリックします。「デスクトップ ショートカットを作成」が表示されたら、チェックを入れて「許可」を押します。','Click “Install”. If offered, check “Create Desktop shortcut” and click “Allow”.')}</li>
       </ol>
       <p>${t('スマホのアイコンを消すときは、アイコンを長押しして削除します。再インストールに備えて、購入コードは大切に保管してください。','To remove the icon on your phone, press and hold it and choose Remove or Delete. Keep your purchase code safe in case you reinstall the quiz.')}</p>`;
-    if(k==='buy') html=`<p>${t('ヨーロッパの日英ハイブリッド版専用コード（6桁）1つで日本語版と英語版の両方を遊べます。学習記録は言語ごとに保存されます。','One 6-digit Europe hybrid edition code unlocks both English and Japanese. Progress is saved separately for each language.')}</p>
+    if(k==='buy') html=`<p>${t('ヨーロッパのマルチリンガル版専用コード（6桁）を入力すると、日本語・英語・繁体字中国語で遊べます。日本語と繁体字中国語は学習記録を共有し、英語の記録は別に保存されます。','One 6-digit Europe Multilingual Edition code unlocks English, Japanese and Traditional Chinese. Japanese and Traditional Chinese share progress. English progress is saved separately.')}</p>
     <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
     panel.className=k==='install'?'us-guide us-install':'us-guide';
     panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
@@ -804,6 +804,6 @@
  const install=document.createElement('script');install.src='../common/plain-tw-install.js?v=1';install.async=false;document.head.append(install);
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=3';
+ script.src='../common/plain-tw.js?v=5';
  document.head.append(script);
 })();
