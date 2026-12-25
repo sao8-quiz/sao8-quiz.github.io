@@ -169,6 +169,8 @@
     :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #langSwitch{font-size:min(2.75cqw,17px);text-decoration:none}
     :is(#museTitle,#rockTitle,#sanaTitle) .cq-stage .cq-switches > #cqNight[aria-checked=true]{background:linear-gradient(#176477,#092c53);color:#fff5ba;border-color:#ffe5a3}
     #cqNight:focus-visible{outline:3px solid white;outline-offset:2px}
+    .cq-evening:not(.fx-ready) .mq-night-fx{display:none}
+    .cq-evening:not(.fx-ready) :is(.cq-stars,.cq-lights){animation:none;opacity:.72}
     @media(prefers-reduced-motion:reduce){.mq-night-fx{display:none}}
     .cq-stage > svg:is(.cq-evening,.cq-petals){display:none;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
     .cq-night .cq-stage > svg.cq-evening{display:block}
@@ -210,6 +212,23 @@
   document.head.appendChild(style);
   stage.classList.add('cq-stage');
   stage.insertAdjacentHTML('beforeend',nightSky(scenes[id]));
+  // Night scenery is immediate. Start the moving effects once per title visit.
+  const sky=title.querySelector('svg.cq-evening');
+  let nightTimer=null;
+  function syncNightEffects(){
+    if(title.hidden||document.hidden||!title.classList.contains('cq-night')){
+      clearTimeout(nightTimer);
+      nightTimer=null;
+      sky.classList.remove('fx-ready');
+    }else if(nightTimer===null&&!sky.classList.contains('fx-ready')){
+      nightTimer=setTimeout(()=>{
+        nightTimer=null;
+        sky.classList.add('fx-ready');
+      },20000+Math.random()*20000);
+    }
+  }
+  new MutationObserver(syncNightEffects).observe(title,{attributes:true,attributeFilter:['hidden','class']});
+  document.addEventListener('visibilitychange',syncNightEffects);
   if(id==='sana'){
     // Share one initial wait so the petals keep their original spacing.
     let daytime=false;
@@ -239,6 +258,7 @@
   function sync(){
     const on=active();
     title.classList.toggle('cq-night',on);
+    syncNightEffects();
     toggle.textContent=on?'🌙 ON':'🌙 OFF';
     toggle.setAttribute('aria-checked',String(on));
   }
