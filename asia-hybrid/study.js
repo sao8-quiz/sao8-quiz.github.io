@@ -144,6 +144,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
   const panel=document.createElement('dialog');
   panel.id='usaPanel';
   document.body.append(home,panel);
+  window.mountQuizSeries(home.querySelector('[data-go=series]'));
   window.hybridNight?.mount(home);
   const wrap=$('.wrap');
   function show(on){
@@ -377,7 +378,6 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='tips') html=tips.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>東アジア・東南アジア・南アジア・中央アジアの30の国と地域を収録。国名、首都、国旗、白地図で練習できます。</p>','<p>Explore 30 countries and regions in East, Southeast, South and Central Asia. Practice names, capitals and flags, or try the blank map.</p>');
-    if(k==='series') html=`<h3>${t('学習版シリーズ','Study series')}</h3><a href="../japan/${en?'en.html':''}">${t('日本全国47都道府県 地図クイズ','Japan 47 Prefectures Map Quiz')} ›</a><a href="../usa/${en?'en.html':''}">${t('全米50州地図クイズ','USA 50 States Map Quiz')} ›</a><a href="../europe-hybrid/${en?'en.html':''}">${t('ヨーロッパ地図クイズ','Europe Map Quiz')} ›</a><h3>${t('旅する★世界シリーズ','Travel ★ World')}</h3>${['usa-muse','japan-sana','europe-rock','asia-deep'].map((d,i)=>`<a href="../${d}/${en?'en.html':''}">${t(['ミューちゃんと全米50州','サナちゃんと日本全国','ロックちゃんとヨーロッパ','ディープちゃんとアジア'],['USA','Japan','Europe','Asia'])[i]} ›</a>`).join('')}`;
     if(k==='install') html=`
       <button class="pt-ib">📱 ${t('ホーム画面に追加','Add to Home Screen')}</button>
       <div class="pt-msg" role="status"></div>

@@ -1,0 +1,106 @@
+// Shared title picker. Each press advances study → characters → closed.
+window.mountQuizSeries = function(button) {
+  const stage = button.closest('.pt-stage,main');
+  const current = location.pathname.split('/')[1].replace(/-en$/, '');
+  const lang = document.documentElement.lang.startsWith('en') ? 1 :
+    new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
+  const tr = (ja,en,tw) => [ja,en,tw][lang];
+  const study = [
+    ['usa','全米50州','50 U.S. States','美國50州'],
+    ['japan','日本全国47都道府県','Japan · 47 Prefectures','日本47都道府縣'],
+    ['europe-hybrid','ヨーロッパ','Europe','歐洲'],
+    ['asia-hybrid','アジア','Asia','亞洲']
+  ];
+  const journey = [
+    ['usa-muse','ミューちゃん','Mu','繆'],
+    ['japan-sana','サナちゃん','Sana','紗奈'],
+    ['europe-rock','ロックちゃん','Rock','洛克'],
+    ['asia-deep','ディープちゃん','Deep','蒂普']
+  ];
+  const style = document.createElement('style');
+  style.textContent = `
+    #quizSeriesBox{position:absolute;z-index:40;width:min(94%,446px);box-sizing:border-box;
+      background:#0d1b46;color:#fff5e2;border:1px solid #d9b25f;border-radius:16px;
+      box-shadow:0 8px 24px #0005;padding:9px 12px;overflow:auto;overscroll-behavior:contain;
+      container-type:inline-size;text-align:left;font:700 16px/1.4 system-ui,sans-serif}
+    #quizSeriesBox[hidden]{display:none!important}
+    #plainTitle .pt-menu .pt-series[data-series-page="1"] span span{transform:rotate(90deg)}
+    #plainTitle .pt-menu .pt-series[data-series-page="2"] span span{transform:rotate(-90deg)}
+    #quizSeriesBox .qs-heading{font-size:clamp(14px,4.8cqw,19px);color:#ffda82;text-align:center;padding:2px 0 4px}
+    #quizSeriesBox a{display:flex;align-items:center;justify-content:space-between;gap:2cqw;
+      padding:0 1cqw;min-height:clamp(44px,13cqw,60px);color:#fff5e2;text-decoration:none;
+      font-weight:700;font-size:min(4.6cqw,18px);white-space:nowrap;border-radius:0}
+    #quizSeriesBox a+a{border-top:1px solid #ffffff40}
+    #quizSeriesBox a:hover,#quizSeriesBox a:focus-visible{background:#203973;outline:1px solid #ffda82}
+    #quizSeriesBox .qs-label{display:block;min-width:0;flex:1;white-space:nowrap;line-height:1.35}
+    #quizSeriesBox img{width:min(12cqw,48px);height:min(12cqw,48px);border-radius:50%;object-fit:cover}
+    #quizSeriesBox small{display:block;font:inherit;font-size:.9em;color:#c5e3ff}
+    #quizSeriesBox .qs-guide{padding-block:6px}
+    #quizSeriesBox .qs-arrow{flex:none;font:500 17px system-ui}
+    #usaHome [data-go=series] i{display:inline-block;font-style:normal}
+    #usaHome [data-go=series][aria-expanded=true],#plainTitle .pt-menu .pt-series[aria-expanded=true]{outline:2px solid #cf5835;outline-offset:2px}
+    :is(#usaHome,#plainTitle) [data-series-page="1"] :is(i,span span){transform:rotate(90deg)}
+    :is(#usaHome,#plainTitle) [data-series-page="2"] :is(i,span span){transform:rotate(-90deg)}
+  `;
+  document.head.append(style);
+  const box=document.createElement('div');
+  box.id='quizSeriesBox';box.hidden=true;box.setAttribute('role','navigation');
+  stage.append(box);
+  button.setAttribute('aria-controls',box.id);
+  button.setAttribute('aria-expanded','false');
+  let page=0;
+  function row(dir,name,area){
+    const link=document.createElement('a');
+    link.href='../'+dir+'/'+tr('','en.html','?lang=zh-TW');
+    link.target='_blank'; link.rel='noopener noreferrer';
+    if(area){
+      link.className='qs-guide';
+      const img=document.createElement('img');
+      img.alt='';img.src='../'+dir+'/icon-192.png';link.append(img);
+    }
+    const label=document.createElement('span');
+    label.className='qs-label';label.textContent=name;
+    if(area){const small=document.createElement('small');small.textContent=area;label.append(small)}
+    const arrow=document.createElement('span');
+    arrow.className='qs-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+    link.append(label,arrow);box.append(link);
+  }
+  function place(){
+    if(!page||!stage.isConnected)return;
+    const b=button.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    box.style.left=Math.max(0,(s.width-box.offsetWidth)/2)+'px';
+    box.style.bottom=(s.bottom-b.top+8)+'px';
+    box.style.maxHeight=Math.max(64,b.top-Math.max(0,s.top)-16)+'px';
+    const labels=[...box.querySelectorAll('.qs-label')];
+    labels.forEach(n=>n.style.fontSize='');
+    let scale=1;
+    for(const n of labels)if(n.scrollWidth>n.clientWidth)scale=Math.min(scale,(n.clientWidth-1)/n.scrollWidth);
+    if(scale<1)labels.forEach(n=>n.style.fontSize=scale+'em');
+  }
+  function show(next){
+    page=next;button.dataset.seriesPage=String(page);
+    button.setAttribute('aria-expanded',String(!!page));
+    box.hidden=!page;
+    if(!page)return;
+    const heading=document.createElement('div');
+    heading.className='qs-heading';
+    heading.textContent=page===1?tr('学習版シリーズ','Study series','學習版系列'):tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列');
+    box.setAttribute('aria-label',heading.textContent);box.replaceChildren(heading);
+    if(page===1){
+      for(const [dir,ja,en,tw] of study)if(dir!==current){
+        row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
+      }
+    }else journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]));
+    box.scrollTop=0;place();
+    if(document.fonts)document.fonts.ready.then(place);
+  }
+  button.addEventListener('click',e=>{e.stopPropagation();show((page+1)%3)});
+  document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
+  document.addEventListener('keydown',e=>{
+    if(!page)return;
+    if(e.key==='Escape'){show(0);button.focus()}
+    else if(e.target===button&&['Tab','ArrowDown'].includes(e.key)&&!e.shiftKey){e.preventDefault();box.querySelector('a').focus()}
+  });
+  window.addEventListener('resize',place);
+  if(window.ResizeObserver){const observer=new ResizeObserver(place);observer.observe(stage);observer.observe(button)}
+};

@@ -206,6 +206,7 @@
   const panel=document.createElement('dialog');
   panel.id='usaPanel';
   document.body.append(home,panel);
+  window.mountQuizSeries(home.querySelector('[data-go=series]'));
   window.hybridNight?.mount(home);
   const wrap=$('.wrap');
   function show(on){
@@ -317,7 +318,6 @@
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='tips') html=tips.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>既存のヨーロッパ地図クイズの49か国・地域を収録。国名、国旗、首都、白地図の練習を組み合わせられます。地域区分と収録範囲は従来版に準拠します。</p>','<p>Based on the 49 countries and regions in the original Europe Map Quiz. Learn country names, flags, capitals and locations. The areas follow the original edition.</p>');
-    if(k==='series') html=`<h3>${t('学習版シリーズ','Study series')}</h3><a href="../${en?'japan-en':'japan'}/">${t('日本全国47都道府県 地図クイズ','Japan 47 Prefectures Map Quiz')} ›</a><a href="../${en?'usa-en':'usa'}/">${t('全米50州地図クイズ（日英ハイブリッド版）','USA 50 States Map Quiz (JA / EN Hybrid)')} ›</a><h3>${t('旅する★世界シリーズ','Travel ★ World')}</h3>${['usa-muse','japan-sana','europe-rock','asia-deep'].map((d,i)=>`<a href="../${d}/${en&&i<2?'en.html':''}">${t(['ミューちゃんと全米50州','サナちゃんと日本全国','ロックちゃんとヨーロッパ','ディープちゃんとアジア'],['USA','Japan','Europe (日本語)','Asia (日本語)'])[i]} ›</a>`).join('')}`;
     if(k==='install') html=`
       <button class="pt-ib">📱 ${t('ホーム画面に追加','Add to Home Screen')}</button>
       <div class="pt-msg" role="status"></div>
