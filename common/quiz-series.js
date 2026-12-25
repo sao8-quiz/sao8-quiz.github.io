@@ -1,4 +1,4 @@
-// Shared title picker. Each press advances study → characters → Japan → closed.
+// Show other character titles first when browsing from a character game.
 window.mountQuizSeries = function(button, host = null) {
   const stage = button.closest(host ? '.muse-splash,.sana-splash,.rock-splash,.deep-art' : '.pt-stage,main');
   const pop = host && host.id==='deepSeriesPanel';
@@ -88,6 +88,9 @@ window.mountQuizSeries = function(button, host = null) {
   }else stage.append(box);
   button.setAttribute('aria-controls',box.id);
   button.setAttribute('aria-expanded','false');
+  const groups = journey.some(([dir]) => dir === current)
+    ? ['characters', 'study', 'japan']
+    : ['study', 'characters', 'japan'];
   let page=0;
   function row(dir,name,area,suffix=tr('','en.html','?lang=zh-TW')){
     const link=document.createElement('a');
@@ -143,17 +146,18 @@ window.mountQuizSeries = function(button, host = null) {
     button.setAttribute('aria-expanded',String(!!page));
     box.hidden=!page;
     if(!page)return;
+    const group = groups[page - 1];
     const heading=document.createElement('div');
     heading.className='qs-heading';
-    heading.textContent=page===1?tr('学習版シリーズ','Study series','學習版系列'):
-      page===2?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
+    heading.textContent=group==='study'?tr('学習版シリーズ','Study series','學習版系列'):
+      group==='characters'?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
       tr('旅する★日本シリーズ','Japan Tour Series','環遊日本★系列');
     box.setAttribute('aria-label',heading.textContent);box.replaceChildren(heading);
-    if(page===1){
+    if(group==='study'){
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
       }
-    }else if(page===2) journey.forEach((g,i)=>g[0]!==current&&row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
+    }else if(group==='characters') journey.forEach((g,i)=>g[0]!==current&&row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
     else {
       row('tokyo',tr('東京都地図クイズ（62市区町村）','Tokyo Map Quiz (Japanese)','東京都地圖測驗（日文）'),null,'');
       row('saitama',tr('埼玉県地図クイズ（63市町村）','Saitama Map Quiz (Japanese)','埼玉縣地圖測驗（日文）'),null,'');
@@ -163,7 +167,7 @@ window.mountQuizSeries = function(button, host = null) {
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  button.addEventListener('click',e=>{if(host)e.preventDefault();e.stopPropagation();show((page+1)%4)});
+  button.addEventListener('click',e=>{if(host)e.preventDefault();e.stopPropagation();show((page+1)%(groups.length+1))});
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
   document.addEventListener('keydown',e=>{
     if(!page)return;
