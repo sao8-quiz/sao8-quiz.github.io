@@ -405,7 +405,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
         <li>${t('「インストール」をクリックします。「デスクトップ ショートカットを作成」が表示されたら、チェックを入れて「許可」を押します。','Click “Install”. If offered, check “Create Desktop shortcut” and click “Allow”.')}</li>
       </ol>
       <p>${t('スマホのアイコンを消すときは、アイコンを長押しして削除します。再インストールに備えて、購入コードは大切に保管してください。','To remove the icon on your phone, press and hold it and choose Remove or Delete. Keep your purchase code safe in case you reinstall the quiz.')}</p>`;
-    if(k==='buy') html=`<p>${t('従来のアジア地図クイズの購入コード（6桁）で3言語とも遊べます。日本語と繁體中文は学習記録を共有し、英語は別に保存します。','Your original Asia Map Quiz purchase code unlocks all three languages. Japanese and Traditional Chinese share progress. English progress is saved separately.')}</p>
+    if(k==='buy') html=`<p>${t('マルチリンガル版専用の購入コード（6桁）で3言語とも遊べます。従来版のコードは使えません。日本語と繁體中文は学習記録を共有し、英語は別に保存します。','The 6-digit Multilingual Edition code unlocks all three languages. Codes from the previous edition are not valid. Japanese and Traditional Chinese share progress. English progress is saved separately.')}</p>
     <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
     panel.className=k==='install'?'us-guide us-install':'us-guide';
     panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
@@ -864,6 +864,6 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
  const install=document.createElement('script');install.src='../common/plain-tw-install.js?v=1';install.async=false;document.head.append(install);
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=5';
+ script.src='../common/plain-tw.js?v=6';
  document.head.append(script);
 })();

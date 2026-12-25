@@ -1,7 +1,7 @@
-// Both languages of a Asia Map Quiz use the same purchase record.
+// All three languages share the Multilingual Edition purchase record.
 (() => {
   const game = document.currentScript.dataset.game;
-  const [key, expected] = ["sao8_asia_unlock","0432e11f7cf0b1c45d2e74991b2514d08bf6cc5a38a031cdc60b545e0f74eb1c"];
+  const [key, expected] = ["sao8_asia_multilingual_unlock_v1","0c2ca495d89dbe13a5b00fd181b82b01aa15bd4a002380794e1665b129076691"];
   const en = document.documentElement.lang === 'en';
   let full = false;
   try { full = localStorage.getItem(key) === expected; } catch {}
@@ -28,7 +28,7 @@
     }
     location.reload();
   }
-  const booth = 'https://sao8.booth.pm/items/9133076';
+  const booth = '';
   function prepareLink(link) {
     if (booth) { link.href = booth; return; }
     link.removeAttribute('href');
