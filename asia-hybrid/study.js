@@ -182,6 +182,21 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
       <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none;overflow:visible">
         <g stroke-linejoin="round">
           <g class="hornbill-fan" style="display:none"><g transform="scale(-1 1)">${fan}</g>${fan}</g>
+          <g class="hornbill-portrait" style="display:none">
+            <g class="hornbill-tail">
+              <path fill="#fff9e8" stroke="#243048" stroke-width="1.8" d="M-10 17L-14 79Q-12 89-7 85Q0 91 7 85Q13 89 14 79L10 17Z"/>
+              <path fill="#182237" d="M-12 54H12L13 67H-13Z"/>
+              <path stroke="#929da7" stroke-width="1.2" d="M-4 35L-5 85M4 35L5 85"/>
+            </g>
+            <path fill="#182336" d="M-8-36Q-5-21-17-14Q-30-3-16 22Q0 33 16 22Q30-3 17-14Q6-21 9-36Z"/>
+            <path fill="#fff3cd" d="M-16 17Q0 21 16 17L12 26H-12Z"/>
+            <path class="hornbill-bib" fill="#ffdd88" d="M-11-33Q-10-21-16-16Q0-7 16-16Q10-23 11-33Z"/>
+            <g class="hornbill-back">
+              <path fill="#0e1828" d="M-13-43Q-14-55 0-56Q15-55 13-41L9-19H-9Z"/>
+              <path fill="#ffc446" d="M-11-50Q-32-54-40-34Q-28-43-10-42Z"/><path fill="#334359" stroke="#101d30" stroke-width="2" d="M0-12C-22-32-33-2 0 24C33-2 22-32 0-12Z"/>
+              <path fill="#203049" d="M-19-5Q-15 4 0 15Q15 4 19-5Q15 10 0 22Q-15 10-19-5Z"/>
+            </g>
+          </g>
           <g class="hornbill-feet" fill="none" stroke="#583a26" stroke-width="4" stroke-linecap="round">
             <path d="M-9 10L-10 23L-5 31H3M8 10L6 23L11 31H19M-6 30L-14 32M10 30L5 32"/>
           </g>
@@ -190,7 +205,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
           <path fill="#fff8dd" stroke="#142639" stroke-width="1.5" d="M-23-6L-78 3L-74 19L-22 11Z"/>
           <path fill="#172235" d="M-69 1L-55-1L-52 16L-66 18Z"/>
           <path fill="#172438" d="M-48 5Q-15-23 23-15L41-5Q27 18-6 16Q-29 15-48 5Z"/>
-          <g class="hornbill-head"><path fill="#ffdd88" d="M14-14Q26-32 45-26L51-6Q44 2 31 6L18 11Q25-2 14-14Z"/>
+          </g><g class="hornbill-head"><path fill="#ffdd88" d="M14-14Q26-32 45-26L51-6Q44 2 31 6L18 11Q25-2 14-14Z"/>
           <path fill="#131b25" d="M28-17Q41-32 56-19L54-5Q44 2 31-1L37-9Z"/>
           <path class="hornbill-bill" fill="#f2ba54" stroke="#793d21" stroke-width="1.4" d="M51-9Q77-12 93 0Q78-3 70-2L51-4Z"/>
           <path fill="#efa328" stroke="#9d501d" stroke-width="1.2" d="M49-21Q84-27 96 4Q78-10 52-8Z"/>
@@ -199,7 +214,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
           <path fill="#ffbd19" stroke="#7c4925" stroke-width="1.5" d="M36-23Q43-37 54-34Q66-31 77-35L73-27L78-21Q62-25 49-19Z"/>
           <path fill="#172637" d="M69-33L77-35L73-27L78-21L70-22L67-28Z"/>
           <circle cx="44" cy="-13" r="4.4" fill="#ed6b34"/><circle cx="44" cy="-13" r="2.5" fill="#0a1523"/><circle cx="45" cy="-14" r="1.1" fill="white"/>
-          </g><g class="hornbill-near">${wing}</g>
+          </g><g class="hornbill-sidewing"><g class="hornbill-near">${wing}</g>
           <g class="hornbill-folded">
             <path fill="#142036" d="M-53 7Q-24-20 5-13Q24-9 11 6Q-8 21-53 7Z"/>
             <path fill="#fff3c8" d="M-42 0L-32-6Q-26 5-15 12L-29 11Z"/>
@@ -212,7 +227,13 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     const body=bird.querySelector('.hornbill-body'),feet=bird.querySelector('.hornbill-feet');
     const folded=bird.querySelector('.hornbill-folded');
     const spread=bird.querySelector('.hornbill-fan'),head=bird.querySelector('.hornbill-head'),bill=bird.querySelector('.hornbill-bill');
+    const portrait=bird.querySelector('.hornbill-portrait'),back=bird.querySelector('.hornbill-back');
+    const tail=bird.querySelector('.hornbill-tail'),sideWing=bird.querySelector('.hornbill-sidewing');
     let timer,frame,resting=false;
+    function side(transform){
+      body.setAttribute('transform',transform);
+      sideWing.setAttribute('transform',transform);
+    }
     const range=(a,b)=>a+Math.random()*(b-a);
     const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
     const smooth=t=>t*t*(3-2*t);
@@ -228,7 +249,9 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     }
     function pose(g,x,y,facing,angle,feetOut,beat){
       bird.style.transform='translate3d('+(x-82*g.unit)+'px,'+(y-82*g.unit)+'px,0)';
-      body.setAttribute('transform','scale('+facing+' 1) rotate('+(angle-21*feetOut)+')');
+      const attitude='scale('+facing+' 1) rotate('+(angle-21*feetOut)+')';
+      side(attitude);
+      if(!resting)head.setAttribute('transform',attitude);
       feet.setAttribute('transform','translate(0 11) scale(1 '+feetOut+') translate(0 -11)');
       near.style.display=far.style.display=resting?'none':'';
       folded.style.display=resting?'':'none';
@@ -246,8 +269,24 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
       spread.style.display=wings>0?'':'none';
       spread.setAttribute('transform','translate(0 -4) scale('+wings+' '+(.52+.48*wings)+')');
       folded.style.opacity=1-wings;
-      body.setAttribute('transform','translate(0 '+(5*bow-3*up)+') rotate('+(-21+19*bow-6*up)+')');
-      head.setAttribute('transform','rotate('+(16*bow-68*up+11*wings)+' 19 -5)');
+      // Turn on the feet. The white tail hangs over the left margin of the button.
+      const front=ramp(10.7,11.6)-ramp(17.95,18.85);
+      const away=ramp(13.55,14.35)-ramp(16.9,17.75);
+      const face=Math.max(front,wings),standingFront=face>.5;
+      const width=1-.36*Math.sin(Math.PI*face);
+      const turn=1-.32*Math.sin(Math.PI*away);
+      const pose='translate(0 '+(5*bow-3*up)+') scale('+width+' 1) rotate('+(-21+19*bow-6*up)+')';
+      side(pose);
+      body.style.display=sideWing.style.display=standingFront?'none':'';
+      portrait.style.display=standingFront?'':'none';
+      portrait.setAttribute('transform','scale('+(width*turn)+' 1)');
+      tail.setAttribute('transform','rotate('+(2*Math.sin(3*t)+30*(1-face)+9*Math.sin(Math.PI*away))+' 0 18)');
+      back.style.display=away>.5?'':'none';
+      head.style.display=away>.5?'none':'';
+      if(standingFront){
+        const look=ramp(12.1,12.8)-ramp(17.15,17.8);
+        head.setAttribute('transform','translate(0 -44) scale('+(1-2*look)+' 1) rotate('+(-7-9*Math.sin(t*2))+') translate(-41 13)');
+      }else head.setAttribute('transform',pose+' rotate('+(16*bow-68*up+11*wings)+' 19 -5)');
       bill.setAttribute('transform','rotate('+(gape*32)+' 52 -8)');
     }
     function showOff(){
@@ -257,13 +296,14 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
         if(!allowed())return schedule();
         const t=(now-start)/1000;
         displayPose(t);
-        if(t<9.3)frame=requestAnimationFrame(animate);
+        if(t<18.95)frame=requestAnimationFrame(animate);
       }
       frame=requestAnimationFrame(animate);
     }
     function perch(){
       const g=geometry();
       pose(g,g.x,g.y,1,0,1,0);
+      displayPose(0);
     }
     const resize=new ResizeObserver(()=>{if(resting)perch()});
     resize.observe(main);resize.observe(startButton);
