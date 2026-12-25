@@ -379,7 +379,7 @@
 /* The Japanese and English Sana pages share direct language links. */
 if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')) {
   const localeScript = document.createElement('script');
-  localeScript.src = new URL('../japan-sana/sana-tw.js?v=2', document.currentScript.src).href;
+  localeScript.src = new URL('../japan-sana/sana-tw.js?v=3', document.currentScript.src).href;
   document.head.appendChild(localeScript);
 }
 
@@ -417,7 +417,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(!tw)return;
   const script=document.createElement('script');
-  script.src=new URL('character-tw.js?v=2',document.currentScript.src).href;
+  script.src=new URL('character-tw.js?v=3',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
 
