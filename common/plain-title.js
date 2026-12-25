@@ -548,7 +548,7 @@
       location.reload();
     });
   }
-  // A red-crowned crane crosses the title map, with a glide between wing beats.
+  // Land on the Start button, walk, call and depart.
   function setupCrane() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const wing = `
@@ -557,59 +557,104 @@
       <path fill="#c6dee6" d="M-17 2Q-18 -15 -32 -32L-45 -46L-24 -31L-31 -42L-17 -29L-20 -39Q-4 -25 -3 -5Z"/>`;
     el.querySelector('.pt-map').insertAdjacentHTML('afterend',`
       <svg class="pt-crane" aria-hidden="true" viewBox="-88 -78 184 156"
-        style="display:none;position:absolute;pointer-events:none;width:25cqw;left:0;top:35%;filter:drop-shadow(0 2px 2px #16496938)">
+        style="display:none;position:absolute;pointer-events:none;width:23cqw;left:0;top:0;z-index:4;overflow:visible;filter:drop-shadow(0 2px 2px #16496938)">
         <g class="far" style="filter:brightness(.88)">${wing}</g>
-        <path stroke="#182937" fill="none" stroke-width="2.7" stroke-linecap="round" d="M-15 3L-75 6L-82 4M-16 5L-72 12L-81 12"/>
-        <path fill="#fffefa" stroke="#567788" stroke-width="1.5" d="M-44 -3L-29 -5Q-12 -17 13 -9Q24 -6 54 -12L61 -6Q28 -3 14 5Q-5 17 -31 3L-45 2L-38 0Z"/>
-        <path fill="#182937" d="M18 3Q23 -2 26 -7L54 -12Q61 -20 70 -12L69 -7Q64 -4 55 -6Z"/>
-        <path fill="white" d="M29 -7L56 -13L65 -13Q61 -11 56 -10Z"/>
-        <path fill="#ef332b" d="M55 -13Q59 -22 69 -14L68 -12Z"/>
-        <circle cx="65" cy="-10" r="1.5" fill="#ffd45a"/>
-        <path fill="#d5a14c" stroke="#73542d" d="M69 -12L92 -10L69 -7Z"/>
+        <g fill="none" stroke="#182937" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+          <path class="leg-a"/><path class="leg-b"/>
+        </g>
+        <path class="neck" stroke="#182937" fill="none" stroke-width="9" stroke-linecap="round"/>
+        <path class="nape" stroke="white" fill="none" stroke-width="3"/>
+        <path fill="#fffefa" stroke="#567788" stroke-width="1.5" d="M-44 -3L-29 -5Q-12 -17 12 -10Q24 -7 18 1Q2 18 -31 3L-45 2L-38 0Z"/>
+        <g class="crane-head">
+          <ellipse fill="#182937" rx="10" ry="7"/>
+          <path fill="white" d="M-10-2Q0-9 9-4Q-1-4-9 2Z"/>
+          <path fill="#ef332b" d="M-8-4Q-2-13 8-5L7-3Q0-6-8-2Z"/>
+          <circle cx="3" cy="0" r="1.7" fill="#ffd45a"/>
+          <path fill="#e5ae55" stroke="#73542d" d="M8-3L33 0H8Z"/>
+          <path class="mandible" fill="#bf853e" stroke="#73542d" d="M8 0H32L8 3Z"/>
+        </g>
         <g class="near">${wing}</g>
+        <g class="rest-wing">
+          <path fill="#172939" d="M-42 2Q-14-17 7-6Q12 7-17 12L-14 8L-33 10L-29 6Z"/>
+          <path fill="#f9fdfc" stroke="#8ca7b6" d="M-32-1Q-7-17 8-6Q5 5-22 6L-17 2L-29 3Z"/>
+        </g>
       </svg>`);
-    const bird = el.querySelector('.pt-crane');
-    const near = bird.querySelector('.near'), far = bird.querySelector('.far');
-    let timer, frame;
-    let nextLandscape = Math.random() < .5;
-    function schedule(first) {
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
-      bird.style.display = 'none';
-      if (window.hybridNight?.active || el.inert || !el.isConnected || reduced.matches || document.hidden) return;
-      timer = setTimeout(fly, first ? 20000+Math.random()*20000 : 30000+Math.random()*35000);
+    const bird=el.querySelector('.pt-crane'), stage=el.querySelector('.pt-stage');
+    const button=el.querySelector('.pt-start'), panel=el.querySelector('.pt-stage > .pt-panel');
+    const part=name=>bird.querySelector('.'+name);
+    const near=part('near'),far=part('far'),folded=part('rest-wing');
+    const head=part('crane-head'),neck=part('neck'),nape=part('nape'),bill=part('mandible');
+    const legs=[part('leg-a'),part('leg-b')];
+    const call=new Audio();
+    call.preload='none';call.src='../japan/crane-call.mp3';call.volume=.55;
+    const allowed=()=>!window.hybridNight?.active&&!el.inert&&el.isConnected&&panel.hidden&&!reduced.matches&&!document.hidden;
+    const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    const mix=(a,b,t)=>a+(b-a)*t;
+    let timer,frame;
+    function schedule(first){
+      clearTimeout(timer);cancelAnimationFrame(frame);
+      call.pause();bird.style.display='none';
+      if(allowed())timer=setTimeout(fly,first?20000+Math.random()*20000:30000+Math.random()*35000);
     }
-    function fly() {
-      const start = performance.now(), duration = 9000+Math.random()*2000;
-      const reverse = Math.random()<.35, altitude = Math.random()*5;
-      const landscape = nextLandscape;
-      nextLandscape = !landscape;
-      // The landscape is anchored to the bottom and scales with the stage width.
-      bird.style.top = landscape ? '100%' : '35%';
-      bird.style.width = landscape ? '16cqw' : '25cqw';
-      bird.style.display = 'block';
-      function move(now) {
-        const u = Math.max(0,(now-start)/duration);
-        if (u>=1) return schedule(false);
-        const phase = u*14*Math.PI;
-        const beat = Math.min(1,Math.max(0,(Math.abs(u-.52)-.09)*13));
-        const lift = .4 + beat*(.85*Math.cos(phase)-.28);
-        const x = (reverse?1-u:u)*130-15;
-        let y = 9-altitude-18*u-4*Math.sin(2*Math.PI*u)+.55*lift;
-        let tilt = -6-9*Math.cos(2*Math.PI*u);
-        if (landscape) {
-          // Cross Fuji and the sun, dipping behind the menu into the valley.
-          const arc = Math.PI*(x-7)/86;
-          y = -31 + 2*x/100 + 24*Math.sin(arc)**2 + .55*lift;
-          tilt = (reverse ? -1 : 1)*24*Math.sin(2*arc);
-        }
-        bird.style.transform = `translate(calc(${x}cqw - 50%),calc(${y}cqw - 50%)) scaleX(${reverse?-1:1}) rotate(${tilt}deg)`;
-        near.setAttribute('transform',`matrix(1 0 ${.13*beat*Math.sin(phase)} ${lift} 0 0)`);
-        far.setAttribute('transform',`matrix(.85 0 -.55 ${.64*lift+.27} 2 -4)`);
-        frame = requestAnimationFrame(move);
+    function sing(){
+      if(document.getElementById('soundToggle')?.classList.contains('muted'))return;
+      try{
+        if(localStorage.getItem(english?'jpqen_sound_v1':'jpq_sound_v1')==='0')return;
+        call.currentTime=0;
+        call.play().catch(()=>{}); // Browsers may require a prior user gesture.
+      }catch{}
+    }
+    function fly(){
+      if(!allowed())return schedule(true);
+      bird.style.display='block';
+      const start=performance.now();
+      let called=false;
+      function move(now){
+        if(!allowed())return schedule(true);
+        const t=Math.max(0,(now-start)/1000);
+        if(t>=16)return schedule(false);
+        const box=stage.getBoundingClientRect(),b=button.getBoundingClientRect();
+        const unit=bird.getBoundingClientRect().width/184;
+        if(!unit)return schedule(true);
+        const approach=1-ease(t/4.8), exit=ease((t-11.3)/4.7);
+        const standing=ease((t-3.8)/1.0)*(1-ease((t-11.25)/.9));
+        const tuck=ease((t-4.7)/.48)*(1-ease((t-10.95)/.4));
+        const steps=Math.max(0,Math.min(6,(t-5.45)/.42));
+        const stride=b.width*.055/unit, bob=Math.sin(steps*Math.PI)**2;
+        const raise=ease((t-8.35)/.75)*(1-ease((t-10.38)/.65));
+        const crouch=5*Math.exp(-(((t-4.89)/.14)**2))+5*Math.exp(-(((t-11.23)/.17)**2));
+        const x=mix(mix(b.left-box.left+b.width*.145+stride*steps*unit,-105*unit,approach),box.width+105*unit,exit);
+        const y=b.top-box.top-(49+2*bob-crouch)*unit-box.height*(.19*approach+.26*Math.sqrt(exit));
+        bird.style.transform='translate3d('+(x-88*unit)+'px,'+(y-78*unit)+'px,0)';
+        // A planted foot stays fixed on the button while its partner swings forward.
+        legs.forEach((leg,i)=>{
+          let foot=i ? .5 : -.5,lift=0;
+          for(let n=i;n<6;n+=2){
+            const u=Math.max(0,Math.min(1,steps-n));
+            foot+=2*ease(u);
+            lift+=10*Math.sin(Math.PI*u);
+          }
+          const fx=mix(-74,(foot-steps)*stride,standing);
+          const fy=mix(i?10:5,49+2*bob-crouch-lift,standing);
+          const jointX=mix(-42,-8+i*6+fx*.36-lift*.65,standing);
+          leg.setAttribute('d','M'+(-10+6*i)+' 4L'+jointX+' '+(fy*.52)+'L'+fx+' '+fy+'l'+mix(-8,9,standing)+' 0');
+        });
+        const hx=mix(60,29+3*bob-12*raise,standing),hy=mix(-10,-38-19*raise,standing);
+        const curve='M13 -5Q'+mix(31,10-10*raise,standing)+' '+mix(-5,-20,standing)+' '+hx+' '+hy;
+        neck.setAttribute('d',curve);nape.setAttribute('d',curve);nape.setAttribute('transform','translate(-2 -2)');
+        head.setAttribute('transform','translate('+hx+' '+hy+') rotate('+(-61*raise+4*standing)+')');
+        if(!called&&t>=8.82){called=true;if(t<9.15)sing()}
+        const open=ease((t-9.07)/.14)*(1-ease((t-10.12)/.16));
+        bill.setAttribute('transform','rotate('+(open*(17+2*Math.sin(27*t)))+' 8 0)');
+        const lift=(.32+.67*Math.cos(2*Math.PI*t/.74))*(1-tuck);
+        near.setAttribute('transform','scale(1 '+lift+')');
+        far.setAttribute('transform','matrix(.85 0 -.43 '+(.7*lift+.22)+' 2 -4)');
+        near.style.opacity=far.style.opacity=1-tuck;folded.style.opacity=tuck;
+        frame=requestAnimationFrame(move);
       }
-      frame = requestAnimationFrame(move);
+      frame=requestAnimationFrame(move);
     }
+    new MutationObserver(()=>schedule(true)).observe(panel,{attributes:true,attributeFilter:['hidden']});
     const restart = () => schedule(true);
     document.addEventListener('hybrid-theme-change',restart);
     document.addEventListener('plain-title-open',restart);
