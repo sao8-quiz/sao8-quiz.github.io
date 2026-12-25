@@ -26,14 +26,34 @@ ol{padding-left:1.5em}h3{margin-bottom:0}ol{margin-top:4px}
 <button type="button" class="pt-b pt-ib">📱 ホーム画面に追加する</button>
 <div class="pt-msg" role="status"></div>
 <p>スマホではSafariやChromeで開きます。アプリ内で見ている場合は、URLをコピーしてブラウザに貼り付けてください。</p>
-<button type="button" class="pt-b pt-cb">📋 ゲームのURLをコピー</button>
+<button type="button" class="pt-b pt-cb">📋 このページのURLをコピー</button>
 <div class="pt-feedback" role="status"></div>
 <input class="pt-url" aria-label="URL" readonly hidden>
-<p><a href="./">ゲームを開く →</a></p>
+<p><a href="./">クイズを開く →</a></p>
 <h3>iPhone（Safari）</h3><ol><li>共有メニューを開く。</li><li>「ホーム画面に追加」を選ぶ。</li><li>「Webアプリとして開く」が表示されたらオンにして「追加」を押す。</li></ol><h3>Android（Chrome）</h3><ol><li>右上の「︙」メニューを開く。</li><li>「インストール」または「ホーム画面に追加」を選び、画面に従って追加する。</li></ol><h3>パソコン（Chrome・Edge）</h3><ol><li>アドレス欄のインストールのアイコン、またはメニューの「アプリをインストール」を選ぶ。</li></ol><p>※アプリの中のブラウザ（XやLINEなど）ではなく、SafariやChromeで開いてください。消すときは、ホーム画面のアイコンを長押しして削除します。購入版の解除コードは大切に保管してください。</p>
 </main>
 <script>
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('./');
-else setupPlainInstall(document.querySelector('main'));
+else {
+  setupPlainInstall(document.querySelector('main'));
+  if (new URLSearchParams(location.search).get('lang') === 'zh-TW') {
+    const add = document.createElement('script');
+    add.src = '../common/plain-tw-install.js?v=1';
+    add.onload = () => {
+      const words = window.PLAIN_TW_INSTALL, main = document.querySelector('main');
+      document.documentElement.lang = 'zh-TW';
+      document.title = '日本47都道府縣地圖測驗 – 安裝方式';
+      main.querySelector('h1').textContent = '日本47都道府縣地圖測驗';
+      main.querySelector('a[href="./"]').href = './?lang=zh-TW';
+      const swap = () => main.querySelectorAll('button,p,a,li,h3,[role=status]').forEach(el => {
+        const text = el.textContent.trim();
+        if (!el.children.length && Object.hasOwn(words, text)) el.textContent = words[text];
+      });
+      swap();
+      new MutationObserver(swap).observe(main, {subtree:true, childList:true, characterData:true});
+    };
+    document.head.append(add);
+  }
+}
 </script>
 </body></html>

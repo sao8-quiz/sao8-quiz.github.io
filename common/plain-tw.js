@@ -811,6 +811,7 @@ function translate(v){
  if(no&&has(tips,no[2]))return v.replace(t,no[1]+tips[no[2]]);
  if(/^🔥\d+日連続$/.test(t))return v.replace(/🔥(\d+)日連続/,'🔥連續$1天');
  if(has(words,t))return v.replace(t,words[t]);
+ if(has(tips,t))return v.replace(t,tips[t]);
  const core=t.replace(/^[^\p{L}\p{N}]+|[▶›→▲▽△\s]+$/gu,'').trim();
  if(core&&has(words,core))return v.replace(core,words[core]);
  if(!/[ぁ-ヿ一-龥]/.test(t))return v;
@@ -818,9 +819,9 @@ function translate(v){
 }
 const rendered=new WeakMap();
 // 長い文は語の置き換えではなく、文ごとの訳を使う（plain-tw-tips.js）
-const tips=k===3&&window.PLAIN_TW_TIPS||{};
+const tips=Object.assign({},window.PLAIN_TW_INSTALL,k===3?window.PLAIN_TW_TIPS:{});
 function tip(el){
- if(k!==3||!/^(H2|H3|P|BUTTON|SUMMARY|text)$/.test(el.tagName))return false;
+ if(!/^(H2|H3|P|LI|A|BUTTON|SUMMARY|text)$/.test(el.tagName))return false;
  let mask=null;
  if(el.tagName==='P'&&(mask=el.querySelector('.pt-mask'))){
   const first=el.firstChild,key=first?.nodeType===3&&first.data.trim();
@@ -891,6 +892,7 @@ document.querySelector('#jpStreakShare a')?.addEventListener('click',function(){
  shareLink(this,'日本47都道府縣地圖測驗，連續答對 47 題！🏆');
 });
 function linkForEdition(el){
+ if(el.tagName==='A'&&el.origin===location.origin&&el.pathname==='/japan/install.html'&&!el.search)el.search='?lang=zh-TW';
  if(el.tagName!=='A'||el.origin!==location.origin||el.lang==='ja'||el.matches('.us-top a,.pt-lang,.us-switch,#mapLangSwitch,#plainLocale'))return;
  if(/^\/(usa|japan|asia|europe-hybrid|europe|usa-muse|japan-sana|europe-rock|asia-deep)\/$/.test(el.pathname)&&!el.search&&!el.hash)el.href=el.pathname+'?lang=zh-TW';
 }
