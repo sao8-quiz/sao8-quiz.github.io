@@ -92,9 +92,11 @@
     wrap.inert=on;
     if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
   }
-  for(const parent of [$('.title-sub'),$('.map-stage')]){
+  for(const parent of [$('#autoTourBtn').parentElement,$('.map-stage')]){
     const btn=document.createElement('button');
-    btn.className='us-return';
+    btn.type='button';
+    if(parent.matches('.mode-row')) btn.id='plainTitleBack';
+    else btn.className='us-return';
     btn.textContent=title;
     btn.onclick=()=>show(true);
     parent.append(btn);

@@ -214,9 +214,11 @@
     wrap.inert=on;
     if(on) home.querySelector('[data-go=start]').focus({preventScroll:true});
   }
-  for(const parent of [$('.title'),$('.map-stage')]){
+  for(const parent of [$('#autoTourBtn').parentElement,$('.map-stage')]){
     const btn=document.createElement('button');
-    btn.className='us-return';
+    btn.type='button';
+    if(parent.matches('.mode-row')) btn.id='plainTitleBack';
+    else btn.className='us-return';
     btn.textContent=title;
     btn.onclick=()=>show(true);
     parent.append(btn);
@@ -291,14 +293,14 @@
     ['白地図で腕試し','国名または首都名を見て、その国の場所をタップします。小国の丸印もタップできます。地域別、東西順、ABC順、ランダムに対応します。'],
     ['拡大・縮小','虫眼鏡や2本指で地図を拡大し、1本指で移動します。正解後は元の範囲に戻ります。'],
     ['タイムトライアル','ONにすると最初の回答から最後の正解までを計測。全地域を最初から計測した場合は国名・首都別にベストを記録します。'],
-    ['音・印刷','スピーカーで効果音、♪で正解音を切替。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
+    ['音・印刷','本編のスピーカーで正解音①〜④と消音を順に切り替えます。白地図では♪で正解音を選べます。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
   ],[
     ['Choose a language','Switch between Japanese and English on the title. Purchase status is shared; progress and best times are separate.'],
     ['Map quiz','Choose the highlighted country from three options. Flags, capitals, silhouettes and reverse quizzes are available.'],
     ['Blank map','Tap the country named or the country containing the capital. Small-country markers can also be tapped. Choose a region or question order.'],
     ['Zoom','Use the magnifier or pinch with two fingers, then drag with one finger. After a correct answer, the map returns to the original area.'],
     ['Time trial','Timing starts at the first answer and ends at the last correct answer. Complete all countries from the start to record a best time.'],
-    ['Sound and printing','Use the speaker and ♪ buttons. The menu includes solved labels, printable worksheets, answers and recent times.']
+    ['Sound and printing','Tap the speaker to cycle through four sounds and mute. On the blank map, use ♪ to select a sound. The menu includes solved labels, printable worksheets, answers and recent times.']
   ]);
   const tips=t([
     ['北欧・バルト','北欧とバルト地域をまとめて覚えましょう。'],
@@ -309,6 +311,7 @@
     ['Western and Southern','Start with larger countries and connect nearby small countries.'],
     ['Eastern, Balkans and Caucasus','Practice one region at a time, then try the full map.']
   ]);
+  if(new URLSearchParams(location.search).get('lang')==='zh-TW') help[5][1]='點選喇叭即可依序切換四種答對音效和靜音。空白地圖可用 ♪ 選擇音效，並在選單內列印地圖和答案、查看最近的成績。';
   function info(k){
     let html='';
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
