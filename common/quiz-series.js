@@ -1,6 +1,8 @@
 // Shared title picker. Each press advances study → characters → Japan → closed.
-window.mountQuizSeries = function(button, details = null) {
-  const stage = button.closest(details ? '.muse-splash' : '.pt-stage,main');
+window.mountQuizSeries = function(button, host = null) {
+  const stage = button.closest(host ? '.muse-splash,.sana-splash,.rock-splash,.deep-art' : '.pt-stage,main');
+  const pop = host && host.id==='deepSeriesPanel';
+  const togglePop = pop ? button.onclick : null;
   const current = location.pathname.split('/')[1].replace(/-en$/, '');
   const lang = document.documentElement.lang.startsWith('en') ? 1 :
     new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
@@ -47,31 +49,41 @@ window.mountQuizSeries = function(button, details = null) {
   document.head.append(style);
   const box=document.createElement('div');
   box.id='quizSeriesBox';box.hidden=true;box.setAttribute('role','navigation');
-  if(details){
-    details.querySelector('nav').replaceWith(box);
-    details.addEventListener('toggle',()=>{if(!details.open&&page)show(0)});
+  if(host){
+    if(pop){
+      // Let Deep's existing guide controller manage dismissal and other panels.
+      button.onclick=null;
+      host.replaceChildren(box);
+      new MutationObserver(()=>{if(host.hidden&&page)show(0)})
+        .observe(host,{attributes:true,attributeFilter:['hidden']});
+    }else{
+      host.querySelector('nav').replaceWith(box);
+      host.addEventListener('toggle',()=>{if(!host.open&&page)show(0)});
+    }
     button.style.touchAction='manipulation';
     style.textContent+=`
-      #museSeries #quizSeriesBox{z-index:60;pointer-events:auto;width:auto;right:1.4%;padding:5px 1.4cqw;
+      #deepSeriesPanel:not([hidden]){display:contents!important}
+      #deepSeriesPanel::before,#deepSeriesPanel::after{display:none!important}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox{z-index:60;pointer-events:auto;width:auto;right:1.4%;padding:5px 1.4cqw;
         border-radius:12px;max-height:78%;overflow-x:hidden}
-      #museSeries #quizSeriesBox .qs-heading{font-size:clamp(12px,8.4cqw,19px);line-height:1.3}
-      #museSeries #quizSeriesBox a{white-space:normal;box-sizing:border-box;min-height:44px;
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-heading{font-size:clamp(12px,8.4cqw,19px);line-height:1.3}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox a{white-space:normal;box-sizing:border-box;min-height:44px;
         font-size:clamp(12px,8.6cqw,18px);padding:6px 0;gap:2cqw}
-      #museSeries #quizSeriesBox .qs-label{white-space:normal;overflow-wrap:anywhere;line-height:1.32;text-wrap:pretty}
-      #museSeries #quizSeriesBox small{font-size:max(11px,.9em)}
-      #museSeries #quizSeriesBox .qs-sana small{white-space:nowrap;font-size:min(16px,7.55cqw)}
-      #museSeries #quizSeriesBox .qs-sana:lang(en) small{font-size:min(16px,6.1cqw)}
-      #museSeries #quizSeriesBox img{width:20cqw;height:20cqw;flex:none}
-      #museSeries #quizSeriesBox .qs-arrow{font-size:clamp(10px,6.5cqw,15px)}
-      #museSeries #quizSeriesBox .qs-guide .qs-arrow{display:none}
-      @container (max-width:185px){#museSeries #quizSeriesBox .qs-arrow{display:none}}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-label{white-space:normal;overflow-wrap:anywhere;line-height:1.32;text-wrap:pretty}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox small{font-size:max(11px,.9em)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-sana small{white-space:nowrap;font-size:min(16px,7.55cqw)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-sana:lang(en) small{font-size:min(16px,6.1cqw)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox img{width:20cqw;height:20cqw;flex:none}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-arrow{font-size:clamp(10px,6.5cqw,15px)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-guide .qs-arrow{display:none}
+      @container (max-width:185px){:is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-arrow{display:none}}
       @media(prefers-reduced-motion:no-preference){
-        #museSeries #quizSeriesBox{animation:museSlideRight .18s ease-out}
+        :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox{animation:museSlideRight .18s ease-out}
         @keyframes museSlideRight{from{opacity:0;transform:translateX(-8px)}}
       }
-      #museSeries [data-series-page="1"] .muse-series-caret{transform:rotate(90deg)}
-      #museSeries [data-series-page="2"] .muse-series-caret{transform:rotate(-90deg)}
-      #museSeries [data-series-page="3"] .muse-series-caret{transform:rotate(180deg)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepTitle) [data-series-page="1"] :is(.muse-series-caret,.sana-series-caret,.rock-series-caret,.deep-caret){transform:rotate(90deg)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepTitle) [data-series-page="2"] :is(.muse-series-caret,.sana-series-caret,.rock-series-caret,.deep-caret){transform:rotate(-90deg)}
+      :is(#museSeries,#sanaSeries,#rockSeries,#deepTitle) [data-series-page="3"] :is(.muse-series-caret,.sana-series-caret,.rock-series-caret,.deep-caret){transform:rotate(180deg)}
     `;
   }else stage.append(box);
   button.setAttribute('aria-controls',box.id);
@@ -88,11 +100,11 @@ window.mountQuizSeries = function(button, details = null) {
     }
     const label=document.createElement('span');
     label.className='qs-label';label.textContent=name;
-    if(details&&!area){
+    if(host&&!area){
       const split=name.search(/[（(]/);
       if(split>0){area=name.slice(split);label.textContent=name.slice(0,split).trim()}
     }
-    if(details&&dir==='japan-sana'&&area){
+    if(host&&dir==='japan-sana'&&area){
       label.className+=' qs-sana';
       const split=area.search(/[（(]/);
       for(const line of [area.slice(0,split).trim(),area.slice(split)]){
@@ -106,7 +118,7 @@ window.mountQuizSeries = function(button, details = null) {
   function place(){
     if(!page||!stage.isConnected)return;
     const b=button.getBoundingClientRect(),s=stage.getBoundingClientRect();
-    if(details){
+    if(host){
       box.style.left=(b.right-s.left+Math.max(4,s.width*.014))+'px';
       const mid=(b.top+b.bottom)/2-s.top;
       const height=box.offsetHeight;
@@ -123,7 +135,11 @@ window.mountQuizSeries = function(button, details = null) {
     if(scale<1)labels.forEach(n=>n.style.fontSize=scale+'em');
   }
   function show(next){
-    page=next;if(details)details.open=!!page;button.dataset.seriesPage=String(page);
+    page=next;
+    if(pop){
+      if(host.hidden===!!page)togglePop.call(button);
+    }else if(host)host.open=!!page;
+    button.dataset.seriesPage=String(page);
     button.setAttribute('aria-expanded',String(!!page));
     box.hidden=!page;
     if(!page)return;
@@ -147,13 +163,14 @@ window.mountQuizSeries = function(button, details = null) {
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  button.addEventListener('click',e=>{if(details)e.preventDefault();e.stopPropagation();show((page+1)%4)});
+  button.addEventListener('click',e=>{if(host)e.preventDefault();e.stopPropagation();show((page+1)%4)});
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
   document.addEventListener('keydown',e=>{
     if(!page)return;
     if(e.key==='Escape'){show(0);button.focus()}
     else if(e.target===button&&['Tab','ArrowDown'].includes(e.key)&&!e.shiftKey){e.preventDefault();box.querySelector('a').focus()}
   });
+  if(host && (pop ? !host.hidden : host.open))show(1);
   window.addEventListener('resize',place);
   if(window.ResizeObserver){const observer=new ResizeObserver(place);observer.observe(stage);observer.observe(button)}
 };
