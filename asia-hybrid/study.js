@@ -61,24 +61,77 @@
       <button class="us-challenge" data-go="blank"><small>${t('シンプル機能','QUICK PLAY')}</small>${learn} ›</button>
       ${Object.entries(items).map(([k,v])=>`<button data-go="${k}">${v} <i>▸</i>${k==='buy'?'<small>'+t('300円','¥300')+'</small>':''}</button>`).join('')}
     </nav>
-<svg class="eu-land" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none">
+<svg class="eu-land" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+#usaHome .eu-land .asia-night{display:none}
+html[data-hybrid-night] #usaHome .eu-land .asia-night{display:inline}
+html[data-hybrid-night] #usaHome .eu-land .asia-day{display:none}
+html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
+</style>
 <defs>
- <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#8cc1be"/><stop offset="1" stop-color="#e4efdd"/></linearGradient>
- <g id="eave"><path fill="#bd5332" d="M-13 0H13V25H-13Z"/><path fill="#803c32" d="M0 0H13V25H0Z"/>
- <path class="lantern" fill="#ffe0a3" d="M-10 4h4v11h-4zM-2 4h4v11h-4zM6 4h4v11H6z"/>
- <path fill="#163f50" d="M0-18Q-10-4-30-8L-23 0Q0 5 23 0L30-8Q10-4 0-18"/><path d="M-30-8Q0 4 30-8" fill="none" stroke="#e6aa52" stroke-width="2"/></g>
- <path id="pine" fill="#125254" d="M-2 0v-12l-16 2 12-11-9 2 12-13-8 2L0-53 11-30 4-32 15-19 7-21 18-10 2-12V0Z"/>
+ <linearGradient id="asiaDusk" x2="0" y2="1"><stop stop-color="#ffc478" stop-opacity="0"/><stop offset=".64" stop-color="#ffbc7d"/><stop offset="1" stop-color="#ffe7a0"/></linearGradient>
+ <linearGradient id="asiaGold"><stop stop-color="#b45b23"/><stop offset=".38" stop-color="#ffc24c"/><stop offset=".55" stop-color="#fff196"/><stop offset="1" stop-color="#db8024"/></linearGradient>
+ <linearGradient id="asiaWater" x2="0" y2="1"><stop stop-color="#8ecac0"/><stop offset="1" stop-color="#166880"/></linearGradient>
+ <path id="asiaFrond" d="M0 0Q14-18 40-3L30-4 34-1 24-4 28 0 19-3 21 0 12-2 14 1 6 0 2 3Z"/>
+ <g id="asiaPalm">
+  <path d="M-3 0Q13 39 5 96H14Q17 36 0-2Z" fill="#333e35"/>
+  <g fill="#10584d">
+   <use xlink:href="#asiaFrond" transform="rotate(-40) scale(.80 1)"/>
+   <use xlink:href="#asiaFrond" transform="scale(-.87 1) rotate(-34)"/>
+   <use xlink:href="#asiaFrond" transform="rotate(10)"/>
+   <use xlink:href="#asiaFrond" transform="scale(-1 1) rotate(6)"/>
+  </g>
+  <g fill="#073f43"><use xlink:href="#asiaFrond" transform="rotate(42) scale(.86 1)"/>
+  <use xlink:href="#asiaFrond" transform="scale(-1 1) rotate(39)"/><use xlink:href="#asiaFrond" transform="scale(-.68 1) rotate(75)"/>
+  <circle r="4"/></g>
+ </g>
+ <g id="asiaChedi" class="asia-gold">
+  <path fill="url(#asiaGold)" d="M0 0L3 38H5V44H7V48C7 67 14 72 19 75V79H22V83H25V87H28V97H-28V87H-25V83H-22V79H-19V75C-14 72-7 67-7 48V44H-5V38H-3Z"/>
+  <path stroke="#ad6224" stroke-width="1.5" d="M-3 31H3M-4 35H4M-5 40H5M-7 46H7M-8 56H8M-19 75H19M-22 80H22M-25 84H25"/>
+  <path fill="#ffed98" d="M0 0Q-4 7 0 9Q4 7 0 0M-18 74H18V76H-18Z"/>
+ </g>
+ <g id="asiaHall">
+  <path fill="#ffe8ac" d="M-21 0H21V32H-21Z"/><path fill="#bb5936" d="M-21 0H-17V32H-21ZM17 0H21V32H17ZM-10 0H-7V32H-10ZM7 0H10V32H7Z"/>
+  <path fill="#412843" d="M-6 32V13L0 6 6 13V32ZM-16 24V12L-14 8-11 12V24ZM11 24V12L14 8 16 12V24Z"/>
+  <path class="lantern" fill="#995033" d="M-4 31V14L0 9 4 14V31ZM-15 22V13L-13.5 11-12 13V22ZM12 22V13L13.5 11 15 13V22Z"/>
+  <path fill="#a83426" stroke="#ffbe48" stroke-width="1.8" d="M0-42Q4-27 18-18L21-23Q20-12 10-13L0-19-10-13Q-20-12-21-23L-18-18Q-4-27 0-42Z"/>
+  <path fill="#09736a" stroke="#ffcb55" stroke-width="2" d="M0-30Q10-13 23-9L26-15Q26-6 20-3H-20Q-26-6-26-15L-23-9Q-10-13 0-30Z"/>
+  <path fill="#9b2923" stroke="#f7a434" stroke-width="2" d="M0-20Q18 3 29-4L26 3Q15 7 0-9Q-15 7-26 3L-29-4Q-18 3 0-20Z"/>
+  <path fill="#e49432" d="M-17 4L0-10 17 4Z"/><path fill="#fff2ac" d="M0-7L3-2 0 2-3-2Z"/>
+ </g>
 </defs>
-<circle class="hybrid-sun" cx="433" cy="81" r="34" fill="#ffbb52"/>
-<path fill="url(#mist)" d="M0 92L22 72 60 103 157 67 297 140 380 85 412 102 475 48 480 57V300H0Z"/>
-<path fill="#629d99" d="M0 147Q90 108 211 166T422 118Q457 77 480 107V300H0Z"/>
-<path d="M0 198Q93 128 223 193T480 138V300H0" fill="#327779"/>
-<g transform="translate(37 101)"><path stroke="#995531" stroke-width="2" d="M0-40V0"/><circle cy="-32" r="3" fill="#d69f3b"/>
-<use href="#eave" transform="scale(.74)"/><use href="#eave" transform="translate(0 18) scale(.82)"/><use href="#eave" transform="translate(0 38) scale(.9)"/><use href="#eave" y="60"/><use href="#eave" transform="translate(0 84) scale(1.12)"/></g>
-<path d="M0 216Q55 184 129 221T330 235L480 180V300H0" fill="#29645e"/>
-<use href="#pine" transform="translate(9 219) scale(.8 1.24)"/><use href="#pine" x="465" y="207"/><use href="#pine" transform="translate(443 211) scale(.75)"/>
-<path fill="#153f54" d="M0 238Q99 208 221 263T480 221V300H0Z"/><path fill="#142e48" d="M0 262Q207 315 480 257V300H0Z"/>
-    </svg></main>`;
+<g class="asia-day"><rect width="480" height="150" fill="url(#asiaDusk)"/>
+<circle class="hybrid-sun" cx="432" cy="83" r="28" fill="#fff4b2"/>
+<path fill="#fff6cf" opacity=".66" d="M374 80H462L428 83ZM399 92H480L438 95ZM0 67H95L47 70Z"/></g>
+<path fill="#93b7ac" d="M0 108Q32 83 65 107T180 96L349 85Q383 120 413 110T459 89L480 86V177H0Z"/>
+<path fill="#518f89" d="M0 123Q38 108 94 128L385 146Q417 136 424 115Q435 106 443 122Q460 131 468 104L480 96V176H0Z"/>
+<path fill="#206960" d="M0 142Q27 129 90 150L386 154Q407 136 425 147Q432 134 443 142Q463 124 480 138V175H0Z"/>
+<path fill="url(#asiaWater)" d="M0 163H480V300H0Z"/>
+<path class="asia-day" fill="#ffe6a0" d="M409 164H456L429 167 451 169 414 171 436 173 408 175 458 176 416 178 449 181 412 184 432 181 405 179 428 176 410 174 418 172 401 169 429 168ZM411 190H441L431 193ZM420 205H452L436 207Z"/>
+<path class="asia-night" fill="#c3eaff" opacity=".72" d="M408 165H454L425 168 446 170 409 173 436 174 416 177 448 178 424 181 400 180 422 178 409 175 429 173 414 170Z"/>
+<use xlink:href="#asiaChedi" transform="translate(8 82) scale(.56 .8)"/>
+<use xlink:href="#asiaChedi" transform="translate(35 31) scale(.9 1.05)"/>
+<use xlink:href="#asiaHall" transform="translate(34 134) scale(.94 1)"/>
+<g class="asia-night" transform="translate(34 134) scale(.94 1)"><path class="lantern" d="M-4 31V14L0 9 4 14V31ZM-15 22V13L-13.5 11-12 13V22ZM12 22V13L13.5 11 15 13V22Z"/></g>
+<path fill="#174c46" d="M0 148Q8 138 18 156L23 164H54Q59 149 69 154T103 169L104 174H0Z"/>
+<path fill="#d9944b" d="M19 160H51V163H19ZM16 164H54V167H16ZM12 168H57V171H12Z"/>
+<path class="lantern" fill="#ffda7b" opacity=".72" d="M8 176H63L27 180 50 182 14 184 40 187 18 188 54 190 23 193 32 197 11 194 39 191 8 189 25 186 5 183 32 181ZM14 202H47L27 205Z"/>
+<use xlink:href="#asiaPalm" transform="translate(454 67) scale(.88 .94)"/>
+<use xlink:href="#asiaPalm" transform="translate(478 113) scale(.51 .48)"/>
+<path fill="#0d514d" d="M480 146Q457 139 451 155Q442 149 439 163L480 168Z"/>
+<g transform="translate(438 204)">
+ <path fill="#14516a" d="M-31 2H26L-6 6Z"/>
+ <path stroke="#41353b" stroke-width="2" d="M-9-6V-19M14-6V-19M15-10L37-1"/>
+ <path fill="#ae472a" d="M-15-16L-10-21H12L19-16Z"/>
+ <path fill="#302c40" d="M-33-20Q-23-2 25-10L19-2Q-21 7-33-20"/>
+ <path fill="none" stroke="#ffbf53" d="M-29-13Q-23-2 24-9"/>
+ <path fill="#f05732" d="M-32-18L-26-15-32-8Z"/>
+</g>
+<path fill="#165e54" d="M0 215Q39 211 89 247L277 275Q399 229 438 241Q466 217 480 225V300H0Z"/>
+<use xlink:href="#asiaPalm" transform="translate(10 201) scale(.64 .48)"/>
+<path fill="#0b4146" d="M0 238Q27 223 43 252Q60 242 94 265T240 289Q387 255 420 260Q457 230 480 237V300H0Z"/>
+<path fill="#102f44" d="M0 260Q41 288 203 297Q422 292 480 254V300H0Z"/>
+</svg></main>`;
   const compass=home.querySelector('.us-compass');
   compass.onclick=()=>{
     const needle=compass.querySelector('.us-needle');
