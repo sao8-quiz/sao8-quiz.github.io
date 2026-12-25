@@ -163,29 +163,33 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
   const params=new URLSearchParams(location.search);
   show(!['play','mode','region'].some(k=>params.has(k)));
 
-  // A white swan glides across the title map, with a few slow wing beats.
-  function setupSwan(){
+  // Great hornbill: alternate a few powerful wing beats with gliding.
+  function setupHornbill(){
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const main=home.querySelector('main');
-    const wing=`
-      <path fill="#fffefa" stroke="#77919f" stroke-width="1.35" d="M-4 4C-12-9-29-23-40-39L-59-66Q-61-71-56-68L-39-50L-47-72Q-44-77-39-68L-25-47L-30-72Q-26-75-22-65L-12-42L-10-61Q-5-64-2-52L5-28Q13-9 9 5Z"/>
-      <path fill="#cbdde4" d="M-4 5Q-10-14-26-32L-39-50L-26-42L-13-31L-20-49L-9-31L0-31Q8-14 6 2Z"/>
-      <path fill="none" stroke="#92acb7" stroke-width="1" stroke-linecap="round" d="M-13-18Q-29-31-39-50M-8-20L-25-47M-3-20L-12-42"/>
-    `;
+    const wing=`<path fill="#182437" stroke="#101e30" stroke-width="1.4" d="M-16 7Q-35-12-46-33L-67-58Q-69-63-63-60L-45-48L-58-69Q-58-74-52-70L-35-53L-39-74Q-36-80-31-72L-21-54L-20-73Q-16-78-12-70L-6-48L-1-62Q4-64 5-52L14-14Q16 6 5 9Z"/>
+      <path fill="#fff8dd" d="M-16 7Q-35-12-46-33L-51-39Q-31-23-19-9L-6 5Z"/>
+      <path fill="#ffe7a2" d="M-32-25Q-13-39 8-36L11-25Q-10-29-25-17Z"/>
+      <path fill="#32445a" d="M-18-12Q-10-24 9-20L12-11Q-3-17-18-12Z"/>`;
     main.insertAdjacentHTML('beforeend',`
       <svg class="eu-swan" aria-hidden="true" viewBox="-82 -82 182 150" preserveAspectRatio="xMidYMid meet" style="display:none">
         <g stroke-linejoin="round">
-          <g class="swan-far">${wing}</g>
-          <path fill="#f9faf7" stroke="#78939f" stroke-width="1.4" d="M-48-4L-67-12L-58-1L-68 5L-45 7Q-27 16 5 12Q20 10 29 1Q40-3 56-5L73-7Q80-8 80-14Q73-23 64-16L58-12Q39-13 23-10Q11-17-15-14Q-38-13-48-4Z"/>
-          <path fill="#d5e4e9" d="M-50 3Q-26 12 6 10Q18 8 29 1L55-5Q34 0 24-1Q16 1 8 4Q-17 6-36 0Z"/>
-          <path fill="#24343d" d="M76-15L80-14L82-9L77-7L72-9Z"/>
-          <path fill="#f3a247" stroke="#78513c" stroke-width="1" d="M80-14L95-10L82-8Z"/>
-          <circle cx="73" cy="-14.3" r="1.7" fill="#172b37"/>
-          <path fill="none" stroke="#647d89" stroke-width="2" stroke-linecap="round" d="M-41 4L-54 9L-63 7M-38 5L-52 12L-60 11"/>
-          <g class="swan-near">${wing}</g>
+          <g class="hornbill-far">${wing}</g>
+          <path fill="#fff8dd" stroke="#142639" stroke-width="1.5" d="M-23-6L-78 3L-74 19L-22 11Z"/>
+          <path fill="#172235" d="M-69 1L-55-1L-52 16L-66 18Z"/>
+          <path fill="#172438" d="M-48 5Q-15-23 23-15L41-5Q27 18-6 16Q-29 15-48 5Z"/>
+          <path fill="#ffdd88" d="M14-14Q26-32 45-26L51-6Q44 2 31 6L18 11Q25-2 14-14Z"/>
+          <path fill="#131b25" d="M28-17Q41-32 56-19L54-5Q44 2 31-1L37-9Z"/>
+          <path fill="#efa328" stroke="#9d501d" stroke-width="1.2" d="M49-21Q84-27 96 4Q87-5 72-3L51-4Q55-13 49-21Z"/>
+          <path fill="#fff18b" d="M53-19Q76-24 89-8Q72-16 54-11Z"/>
+          <path stroke="#6c3922" stroke-width="1.8" fill="none" d="M52-8Q78-13 93 0"/>
+          <path fill="#ffbd19" stroke="#7c4925" stroke-width="1.5" d="M36-23Q43-37 54-34Q66-31 77-35L73-27L78-21Q62-25 49-19Z"/>
+          <path fill="#172637" d="M69-33L77-35L73-27L78-21L70-22L67-28Z"/>
+          <circle cx="44" cy="-13" r="4.4" fill="#ed6b34"/><circle cx="44" cy="-13" r="2.5" fill="#0a1523"/><circle cx="45" cy="-14" r="1.1" fill="white"/>
+          <g class="hornbill-near">${wing}</g>
         </g>
       </svg>`);
-    const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.swan-near'),far=bird.querySelector('.swan-far');
+    const bird=main.querySelector('.eu-swan'),near=bird.querySelector('.hornbill-near'),far=bird.querySelector('.hornbill-far');
     let timer,frame;
     const range=(a,b)=>a+Math.random()*(b-a);
     const allowed=()=>!window.hybridNight?.active&&!home.hidden&&!panel.open&&!document.hidden&&!reduced.matches;
@@ -204,11 +208,12 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
         const w=main.clientWidth,h=main.clientHeight,bw=bird.clientWidth;
         const x=(reverse?1-u:u)*(w+2*bw)-bw;
         const y=h*(altitude+.035*Math.sin(u*2*Math.PI)-.025*u);
-        const beat=(.5+.5*Math.cos(u*2*Math.PI*7))*(.7+.3*Math.cos(u*2*Math.PI));
-        const lift=.30+.65*beat;
+        const phase=(now-start)/1000%3.6;
+        const beat=phase<2.1 ? .5-.5*Math.cos(phase*2*Math.PI/.7) : 0;
+        const lift=.36+.60*beat;
         bird.style.transform=`translate3d(${x}px,${y}px,0) scaleX(${reverse?-1:1}) rotate(${-4+5*Math.sin(u*2*Math.PI)}deg)`;
         near.setAttribute('transform',`scale(1 ${lift}) skewX(${6*(1-lift)})`);
-        far.setAttribute('transform',`translate(1 -3) scale(.85 ${-.55-.35*beat})`);
+        far.setAttribute('transform',`translate(1 -3) scale(.85 ${-.60+1.32*beat})`);
         frame=requestAnimationFrame(move);
       }
       frame=requestAnimationFrame(move);
@@ -221,7 +226,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     reduced.addEventListener('change',schedule);
     schedule();
   }
-  setupSwan();
+  setupHornbill();
   if(params.has('play')) history.replaceState(null,'',location.pathname+(params.get('lang')==='zh-TW'?'?lang=zh-TW':''));
   const help=t([
     ['言語の切り替え','タイトル右上で日本語・English・繁體中文を選べます。日本語と繁體中文は学習記録と白地図のベストを共有し、英語は別に保存します。'],
