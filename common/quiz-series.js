@@ -94,7 +94,7 @@ window.mountQuizSeries = function(button) {
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
       }
-    }else if(page===2) journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]));
+    }else if(page===2) journey.forEach((g,i)=>row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
     else {
       row('tokyo',tr('東京都地図クイズ（62市区町村）','Tokyo Map Quiz (Japanese)','東京都地圖測驗（日文）'),null,'');
       row('saitama',tr('埼玉県地図クイズ（63市町村）','Saitama Map Quiz (Japanese)','埼玉縣地圖測驗（日文）'),null,'');
