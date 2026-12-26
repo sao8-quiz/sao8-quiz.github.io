@@ -1,5 +1,5 @@
 // Each game keeps its original sound switch and classic melody.
-window.quizCorrect = (function create(suffix = '') {
+window.quizCorrect = (function create(suffix = '', fixedRipple = document.currentScript?.hasAttribute('data-fixed-ripple')) {
   const en = document.documentElement.lang === 'en';
   const names = en ? ['Muted','Streak scale','Soft duo','Sparkle','Classic'] : ['消音','連続正解で音階アップ','やわらかい2音','きらめく4音','ド・ミ・ソ'];
   const key = 'quiz_correct_' + location.pathname.split('/')[1] + suffix + '_v1';
@@ -11,12 +11,14 @@ window.quizCorrect = (function create(suffix = '') {
     if (saved === 2 || saved === 3) choice = saved;
   } catch {}
   const waveKey = key + '_ripple';
-  let intensity = 75;
-  try {
-    const value = localStorage.getItem(waveKey);
-    if (value !== null && Number(value) >= 0 && Number(value) <= 100) intensity = Number(value);
-  } catch {}
-  intensity = intensity === 0 ? 0 : intensity < 55 ? 35 : intensity < 88 ? 70 : 100;
+  let intensity = 70;
+  if (!fixedRipple) {
+    try {
+      const value = localStorage.getItem(waveKey);
+      if (value !== null && Number(value) >= 0 && Number(value) <= 100) intensity = Number(value);
+    } catch {}
+    intensity = intensity === 0 ? 0 : intensity < 55 ? 35 : intensity < 88 ? 70 : 100;
+  }
   function ripple(target, xy) {
     if (!target || !intensity || !Element.prototype.animate) return;
     if (!xy || !target.getScreenCTM) return;
@@ -76,11 +78,11 @@ window.quizCorrect = (function create(suffix = '') {
     hide();
 
   }
-  if (!suffix) document.addEventListener('pointerdown',e=>{
+  if (!fixedRipple && !suffix) document.addEventListener('pointerdown',e=>{
     if(panel?.isConnected && !panel.contains(e.target))panel.remove();
   },true);
   function render(button, enabled) {
-    if (!button.dataset.rippleSettings) {
+    if (!fixedRipple && !button.dataset.rippleSettings) {
       button.dataset.rippleSettings = "1";
       button.addEventListener("click",()=>showSettings(button));
     }
@@ -143,5 +145,5 @@ window.quizCorrect = (function create(suffix = '') {
     choice=n;
     try {localStorage.setItem(key + '_streak',String(choice))} catch {}
   }
-  return {render,next,play,label,create,ripple,control,tones:names.slice(1),current:()=>choice,selectTone};
+  return {render,next,play,label,create: suffix => create(suffix, fixedRipple),ripple,control: fixedRipple ? undefined : control,tones:names.slice(1),current:()=>choice,selectTone};
 })();
