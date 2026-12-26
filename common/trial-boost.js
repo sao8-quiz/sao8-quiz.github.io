@@ -226,11 +226,11 @@
     #muGiftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
     #muGiftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
       gap:.7cqw;padding:1.5cqw .8cqw;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
-      font-family:inherit;font-size:clamp(11px,3.15cqw,18px);font-weight:750;background:linear-gradient(#f9e6ad24,#ffffff0b)}
+      font-family:inherit;font-size:clamp(11px,3.15cqw,18px);font-weight:750;background:transparent;border:0;box-shadow:none}
     #muGiftGrid .muPicture{display:block;width:13cqw;aspect-ratio:1}
     #muGiftGrid .muPlace{color:#ffdf91}
     #muGiftGrid .muProduct{color:#fff;font-size:clamp(10px,2.85cqw,16px);font-weight:550}
-    #muGiftGrid button[aria-pressed=true]{background:#3972a6;border-color:#ffde83;box-shadow:inset 0 0 0 1px #ffde83}
+    #muGiftGrid button[aria-pressed=true] .muPicture{filter:drop-shadow(0 0 1.1cqw #ffdf80);transform:scale(1.08)}
     #muGiftGrid button:focus-visible{outline:2px solid white;outline-offset:-3px}
     @media(prefers-reduced-motion:no-preference){
       #muGifts[open] #muGiftPanel{animation:muRise .23s ease-out}

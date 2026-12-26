@@ -5501,11 +5501,40 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       if(autoTourActive){stopAutoTour();setModeButtons(game.mode);paintAnsweredStates();renderRound();showGeoLabels();}
       window.museTitleController.show();
     });
+    // Keep the help text and the final confirmation in sync.
+    const resetMessages = {
+      "ja": [
+        "学習記録・設定と、集めたお土産をすべて消去します。元に戻せません。",
+        "完全リセットしますか？",
+        "購入版の解除状態は維持されます。"
+      ],
+      "zh-TW": [
+        "所有學習紀錄、設定和收集的伴手禮都會永久刪除，無法復原。",
+        "要完全重設嗎？",
+        "已解鎖的完整版會保持解鎖。"
+      ],
+      "zh-CN": [
+        "所有学习记录、设置和收集的伴手礼都会永久删除，无法恢复。",
+        "要完全重置吗？",
+        "已解锁的完整版将保持解锁。"
+      ]
+    };
+    const resetLang = new URLSearchParams(location.search).get('lang');
+    const [warning,question,unlockNote] = Array.isArray(resetMessages[resetLang]) ? resetMessages[resetLang] : resetMessages.ja;
+    const resetAction = document.getElementById('mapHelpFullReset');
+    if(resetAction && resetAction.previousElementSibling){
+      const note = resetAction.previousElementSibling;
+      note.id='museResetWarning';
+      note.textContent=warning;
+      resetAction.setAttribute('aria-describedby',note.id);
+    }
+    document.getElementById('museTitleConfirmText')?.replaceChildren(
+      question,document.createElement('br'),warning,document.createElement('br'),unlockNote);
     window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockMuse,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
-      var keys=['museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
+      var keys=['usa-muse.gifts.v1','museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
       try{keys.forEach(function(k){localStorage.removeItem(k);});sessionStorage.setItem('museTitleSkipOnce','1');}catch(e){}
       location.reload();
     }});
