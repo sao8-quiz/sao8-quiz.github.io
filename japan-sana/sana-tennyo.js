@@ -36,7 +36,7 @@ window.SanaTennyo=(()=>{
   if(b.disabled){icon.className='miko-mystery';const stamp=document.createElement('span');stamp.textContent='NOW PRINTING';icon.append(stamp)}
   else{icon.alt='';icon.src=src}
   const label=document.createElement('span'),hint=document.createElement('span');
-  label.textContent=text[0];hint.className='sana-check';
+  label.textContent=b.disabled?"？？？？？":text[0];hint.className='sana-check';
   if(b.disabled)hint.textContent='🔒 '+text[1];
   else SanaMiko.showAchievement(hint,'tennyo',selected);
   b.append(icon,label,hint);b.addEventListener('click',wear);list.append(b);

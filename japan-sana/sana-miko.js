@@ -4,12 +4,12 @@ window.SanaMiko=(()=>{
  const key='japan47_sana_miko_perfect';
  const locale=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const labels={
-  ja:["巫女サナ","購入版で逆引きLv.3の全国47都道府県をノーミスクリア",'巫女服','巫女服を解放！ ハンガーから着替えられます。','和風メイド服は購入版ですぐに着られます！ さらに秘密の衣装も！','選択中','着替える',"購入版で逆引きLv.3の全国47都道府県をノーミスクリア"],
-  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.3 without a mistake.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Wear the maid outfit right away in the full version! Plus a secret outfit!','Wearing','Wear',"Full version: clear all 47 prefectures in Find Lv.3 without a mistake."],
-  'zh-TW':["巫女紗奈","完整版找位置 Lv.3 全國 47 都道府縣零失誤通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','購買完整版即可穿上和風女僕裝！ 還有隱藏服裝！','使用中','換裝',"完整版找位置 Lv.3 全國 47 都道府縣零失誤通關"],
-  'zh-CN':["巫女纱奈","完整版找位置 Lv.3 全国 47 都道府县零失误通关",'巫女服','巫女服已解锁！点击衣架即可换装。','购买完整版即可穿上和风女仆装！ 还有隐藏服装！','使用中','换装',"完整版找位置 Lv.3 全国 47 都道府县零失误通关"],
-  ko:["무녀 사나","정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','정식판에서 메이드복을 바로 입을 수 있어요! 비밀 의상도 있어요!','착용 중','입기',"정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어"],
-  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡El traje de maid está disponible desde el inicio en la versión completa! ¡Otro traje secreto!','En uso','Usar',"Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos."]
+  ja:["巫女装束","購入版で逆引きLv.3の全国47都道府県をノーミスクリア",'巫女装束','巫女装束を解放！ ハンガーから着替えられます。','和風メイド服は購入版ですぐに着られます！ さらに秘密の衣装も！','選択中','着替える',"購入版で逆引きLv.3の全国47都道府県をノーミスクリア"],
+  en:["Shrine maiden","Full version: clear all 47 prefectures in Find Lv.3 without a mistake.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Wear the maid outfit right away in the full version! Plus a secret outfit!','Wearing','Wear',"Full version: clear all 47 prefectures in Find Lv.3 without a mistake."],
+  'zh-TW':["巫女服","完整版找位置 Lv.3 全國 47 都道府縣零失誤通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','購買完整版即可穿上和風女僕裝！ 還有隱藏服裝！','使用中','換裝',"完整版找位置 Lv.3 全國 47 都道府縣零失誤通關"],
+  'zh-CN':["巫女服","完整版找位置 Lv.3 全国 47 都道府县零失误通关",'巫女服','巫女服已解锁！点击衣架即可换装。','购买完整版即可穿上和风女仆装！ 还有隐藏服装！','使用中','换装',"完整版找位置 Lv.3 全国 47 都道府县零失误通关"],
+  ko:["무녀복","정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','정식판에서 메이드복을 바로 입을 수 있어요! 비밀 의상도 있어요!','착용 중','입기',"정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어"],
+  es:["Traje de miko","Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡El traje de maid está disponible desde el inicio en la versión completa! ¡Otro traje secreto!','En uso','Usar',"Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos."]
  };
  const text=labels[locale]||labels.ja;
  let earned=false,pending=false,lv3=false;
