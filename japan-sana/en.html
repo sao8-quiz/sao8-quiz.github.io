@@ -5445,5 +5445,23 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
 </script>
 <script src="../common/series-shortcut.js?v=9"></script>
 <script src="../common/start-glow.js?v=11"></script>
+<script>
+(function () {
+  const buy = document.querySelector('#purchaseGuidePanel a.purchase-guide-buy');
+  if (!buy) return;
+  function trackBoothClick(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (window['ga-disable-G-2HFKTQ0J86'] || typeof window.gtag !== 'function') return;
+    try {
+      if (localStorage.getItem('sao8_own_visit') === '1') return;
+      window.gtag('event', 'booth_buy_click', {
+        game_id: 'japan-sana', button_location: 'title_purchase_guide', link_url: buy.href
+      });
+    } catch (_) { /* Analytics must never interrupt navigation. */ }
+  }
+  buy.addEventListener('click', trackBoothClick);
+  buy.addEventListener('auxclick', trackBoothClick);
+})();
+</script>
 </body>
 </html>
