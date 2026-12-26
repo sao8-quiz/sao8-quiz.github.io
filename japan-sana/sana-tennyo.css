@@ -36,7 +36,7 @@
 #sanaTennyoNotice button{border:1px solid #b57a31;border-radius:24px;padding:10px 22px;background:linear-gradient(#fff0bd,#f6c06c);color:#61263a;font:inherit;font-weight:800;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
  #sanaTennyoNotice img{animation:sky-arrive 1.25s ease-out both,sanaFloat 4s ease-in-out 1.25s infinite}
- #sanaMap[data-tennyo].sana-reward-spin{animation:miko-turn .75s ease-in-out both}
+ #sanaMap[data-tennyo].sana-reward-spin{animation:sanaSilkTurn .75s ease-in-out both}
 }
 @keyframes sky-arrive{from{opacity:0;transform:translateY(-16%) scale(.88)}to{opacity:1;transform:none}}
 
@@ -44,3 +44,7 @@
 @media(prefers-reduced-motion:no-preference){
  #sanaTitleTennyo img{filter:url(#sanaFullSilk)}
  #sanaTitleTennyoMini img{filter:url(#sanaSilk) drop-shadow(0 0 8px #ffdf9855)}}
+
+/* Square poses use the full idle height. Keep the original drag coordinates. */
+#sanaMap[data-tennyo][href^="tennyo/"]{width:310px;x:var(--sana-pose-x,685.5px)}
+@keyframes sanaSilkTurn{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}

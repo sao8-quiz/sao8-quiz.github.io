@@ -14,7 +14,7 @@ window.SanaTennyo=(()=>{
  const src='tennyo.webp';
  const art={idle:src,idleMotion:src};
  for(const k of ['wave','correct','wrong','think','sleep','clear','cry','lookback','walk','held','presenter','nod'])art[k]='tennyo/'+k+'.webp';
- Object.assign(art,{heldStill:art.held,strollWalk:art.walk,peekBlink:art.nod,spin:art.lookback});
+ Object.assign(art,{heldStill:art.held,strollWalk:art.walk,peekBlink:art.nod,spin:'tennyo/spin.webp'});
  const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let warmed=false;
  function warm(){

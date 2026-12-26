@@ -949,9 +949,9 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<link rel="stylesheet" href="sana-tennyo.css?v=sky5">
+<link rel="stylesheet" href="sana-tennyo.css?v=sky6">
 <script src="sana-miko.js?v=outfits2"></script>
-<script src="sana-tennyo.js?v=sky2"></script>
+<script src="sana-tennyo.js?v=sky3"></script>
 <script src="title-ui.en.js?v=wardrobe3"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
@@ -3096,7 +3096,7 @@ var TRIVIA_DATA = {
   var SANA_HOME={x:760,y:670,w:235,h:310};
   var sanaReduced=matchMedia('(prefers-reduced-motion: reduce)');
   function sanaAsset(p){var img=document.getElementById('sanaMap');img.setAttribute('href',sanaImage(p));}
-  function sanaXY(x,y){var img=document.getElementById('sanaMap');img.setAttribute('x',x);img.setAttribute('y',y);
+  function sanaXY(x,y){var img=document.getElementById('sanaMap');img.style.setProperty('--sana-pose-x',(x-Math.max(0,Math.min(75,x*75/765)))+'px');img.setAttribute('x',x);img.setAttribute('y',y);
     if(tennyo)tennyo.trail(img,wearingTennyo()&&!sanaReduced.matches&&sanaJourney&&img.matches('.sana-walk,.sana-stroll'));
   }
   function sanaHome(){
