@@ -355,6 +355,8 @@
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
     #muGiftPanel p{flex:none;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqw,22px);font-weight:550}
     #muGiftPanel p strong{display:block;color:#ffdf91;font-weight:800;margin-bottom:.5cqw}
+    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:#152652;padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
+    #muGiftPanel #muCardOpen[hidden]{display:none!important}
     #muGiftGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.8cqw .6cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
     #muGiftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
       gap:.7cqw;padding:1cqw 0;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
@@ -383,6 +385,22 @@
       const name=document.createElement('span');name.innerHTML='ミューちゃん<br>について';
       about.firstChild.replaceWith(name);
     }
+    const cardButton=document.createElement('button');
+    cardButton.id='muCardOpen';cardButton.type='button';cardButton.hidden=true;
+    cardButton.textContent=['X に投稿','Post on X','Publicar en X','X에 게시','發佈到 X','发布到 X'][localeIndex];
+    cardButton.setAttribute('aria-haspopup','dialog');
+    find('output').after(cardButton);
+    let postcard=null;
+    cardButton.onclick=async()=>{
+      if(!postcard)return;
+      cardButton.disabled=true;
+      try{
+        const mod=await import('../usa-muse/postcard.js?v=1');
+        if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
+      }catch(error){
+        info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
+      }finally{cardButton.disabled=false;}
+    };
     profile.before(album);
     const key='usa-muse.gifts.v1';
     let ids=[],volatile=false;
@@ -397,6 +415,7 @@
         const src=catalog(k);
         if(src) for(const item of src.items)all.set(item[2],{src,item});
       }
+      postcard=null;cardButton.hidden=true;
       grid.replaceChildren();
       // Keep saved IDs newest-first for compatibility. Display oldest first.
       for(const id of ids.slice().reverse()){
@@ -419,6 +438,8 @@
           const heading=document.createElement('strong');
           heading.textContent=item[4].place+' · '+item[4].product;
           info.replaceChildren(heading,facts[id]?.[localeIndex] || item[3]);
+          postcard={id,...item[4],product:product.textContent,fact:facts[id]?.[localeIndex] || item[3]};
+          cardButton.hidden=false;
           const keepVisible=()=>{
             if(!album.open||button.getAttribute('aria-pressed')!=='true'||!grid.contains(button))return;
             const b=button.getBoundingClientRect(),g=grid.getBoundingClientRect();
@@ -438,14 +459,14 @@
       requestAnimationFrame(()=>{if(album.open)grid.scrollTop=grid.scrollHeight;});
     }
     function shut(){album.open=false;trigger.focus();}
-    find('header button').onclick=shut;
+    find('header button:not(#muCardOpen)').onclick=shut;
     album.addEventListener('toggle',()=>{
       if(!album.open)return;
       art.querySelectorAll('details[open]').forEach(d=>{if(d!==album&&!d.closest('section'))d.open=false;});
       read();draw();
     });
     document.addEventListener('click',e=>{if(album.open&&!album.contains(e.target))album.open=false;});
-    document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape')shut();});
+    document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape'&&!document.getElementById('muCardDialog')?.open)shut();});
     document.addEventListener('load',e=>{if(album.open&&e.target.tagName==='SCRIPT'&&e.target.src.includes('-gifts.js'))draw();},true);
     // Prefer a missing item on 4 of 5 draws. The rest use the whole
     // eligible pool, so the odds of a repeat stay low in a new album.
