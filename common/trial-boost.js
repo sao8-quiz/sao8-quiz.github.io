@@ -461,7 +461,7 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=deep ? await import('../asia-deep/postcard.js?v=1') : rock ? await import('../europe-rock/postcard.js?v=1') : sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
+        const mod=deep ? await import('../asia-deep/postcard.js?v=pcsave1') : rock ? await import('../europe-rock/postcard.js?v=pcsave1') : sana ? await import('../japan-sana/postcard.js?v=pcsave1') : await import('../usa-muse/postcard.js?v=pcsave1');
         if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];

@@ -238,12 +238,12 @@ async function render(d,lang,t){
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
 const desktopLabels={
- ja:['画像をコピーしてXを開く','Xの投稿欄で {key} を押すと画像が付きます。','画像をコピーできませんでした。'],
- en:['Copy image and open X','Press {key} in the X composer to paste the image.','Could not copy the image.'],
- es:['Copiar imagen y abrir X','Pulsa {key} en el cuadro de X para pegar la imagen.','No se pudo copiar la imagen.'],
- ko:['이미지 복사 후 X 열기','X 작성란에서 {key} 키로 이미지를 붙여 넣으세요.','이미지를 복사하지 못했어요.'],
- 'zh-TW':['複製圖片並開啟 X','在 X 發文欄按 {key} 貼上圖片。','無法複製圖片。'],
- 'zh-CN':['复制图片并打开 X','在 X 发帖框按 {key} 粘贴图片。','无法复制图片。']
+ ja:['Xの投稿画面を開く','③ Xの画像ボタンから、保存したポストカードを添付して投稿してください。'],
+ en:['Open X composer','③ Use the image button on X to attach the saved postcard, then post.'],
+ es:['Abrir el editor de X','③ Usa el botón de imagen de X para adjuntar la postal guardada y publica el mensaje.'],
+ ko:['X 작성 화면 열기','③ X의 이미지 버튼을 눌러 저장한 엽서를 첨부한 뒤 게시하세요.'],
+ 'zh-TW':['開啟 X 發文頁面','③ 點選 X 的圖片按鈕，附上已儲存的明信片後發文。'],
+ 'zh-CN':['打开 X 发帖页面','③ 点击 X 的图片按钮，附上已保存的明信片后发布。']
 };
 const manualLabels={
  ja:'ほかの方法（画像保存・手動添付）',en:'More options (save or attach manually)',
@@ -261,6 +261,11 @@ const css=`
 #muCardDialog button,#muCardDialog a{flex:1 1 28%;display:flex;box-sizing:border-box;align-items:center;justify-content:center;cursor:pointer;background:#153561;color:#ffedc6;border:1px solid #dcc68c99;border-radius:8px;min-height:42px;padding:6px;font:650 .95em/1.25 system-ui;text-align:center;text-decoration:none;touch-action:manipulation}
 #muCardDialog .muClose{min-width:36px;min-height:36px;flex:none;font-size:18px}
 #muCardDialog .muPrimary{color:#112753;background:#ffd98c;border-color:#ffebaa;width:100%;font-size:1.08em;font-weight:750;min-height:48px}
+#muCardDialog .muFile{padding-top:12px;border-top:1px solid #edd19e55;text-align:center}
+#muCardDialog .muFile .muActions a{min-height:48px;flex:1 1 190px;width:auto}
+#muCardDialog .muFile [download]{background:#ffda8e;color:#19223c;font-weight:750}
+#muCardDialog .muFile p{color:#fff3d3;margin:12px 0 4px;line-height:1.5;text-wrap:balance}
+#muCardDialog .muFile small{display:block;color:#ffdf91;overflow-wrap:anywhere;user-select:text}
 #muCardDialog .muPrimary:disabled{opacity:.65}
 #muCardDialog .muGuide{text-align:center;margin:.5em 0;color:#ffe4a1}
 #muCardDialog details{margin:0;padding:0;border:0;border-top:1px solid #edd19e55}
@@ -336,27 +341,17 @@ export async function openCard(d,lang,opener){
   // File sharing support alone does not mean X is available in the system share sheet.
   const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(!mobile && !copy.hidden){
-   const [label,paste,error]=desktopLabels[lang]||desktopLabels.ja;
-   const shortcut=/Mac/i.test(navigator.platform)?'⌘ + V':'Ctrl + V';
-   share.hidden=false;share.textContent=label;
-   guide.hidden=false;guide.textContent=paste.replace('{key}',shortcut);
-   manual.open=false;
-   share.onclick=async()=>{
-    share.disabled=true;
-    try{
-     await copyImage();
-     if(!dialog.open)return;
-     // Keep a direct link available if a browser blocks opening the tab.
-     manual.open=true;note.textContent=t[11];
-     intent.click();
-    }catch{
-     if(dialog.open){
-      manual.open=true;note.textContent=error+' '+t[10];save.focus();
-      manual.scrollIntoView({block:'nearest'});
-     }
-    }finally{share.disabled=false}
-   };
+  if(!mobile){
+   const [openX,attach]=desktopLabels[lang]||desktopLabels.ja;
+   save.textContent='① '+t[5];save.onclick=null;
+   intent.textContent='② '+openX;
+   const files=document.createElement('div');
+   files.className='muFile';
+   files.innerHTML='<div class="muActions"></div><p></p><small></small>';
+   files.firstChild.append(save,intent);
+   files.querySelector('p').textContent=attach;
+   files.lastChild.textContent=name;
+   manual.replaceWith(files);
   }
   if(mobile && navigator.share && navigator.canShare && typeof File==='function'){
    const payload={files:[new File([blob],name,{type:'image/png'})],text:message};
@@ -379,7 +374,7 @@ export async function openCard(d,lang,opener){
     };
    }
   }
-  if(share.hidden){
+  if(mobile && share.hidden){
    manual.replaceWith(...Array.from(manual.children).slice(1));
   }
   wait.hidden=true;q('section').hidden=false;
