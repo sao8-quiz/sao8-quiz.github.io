@@ -67,15 +67,15 @@
     #deepTitle .deep-evening:not(.fx-ready) :is(.deep-sparkle,.deep-glimmer){animation:none;opacity:.72}
     @media(prefers-reduced-motion:reduce){.mq-lanterns{display:none}}
     @media(prefers-reduced-motion:no-preference){
-      /* Coordinates use the title SVG's 800 x 1421 viewBox. Rise beside the face. */
-      .mq-lanterns .paper{opacity:0;animation:mqRise 25s linear var(--launch) infinite}
+      /* Coordinates use the title SVG's 800 x 1421 viewBox. Two paths drift behind the menu, the others pass beside the face. */
+      .mq-lanterns .paper{opacity:0;animation:mqRise 35s linear var(--launch) infinite}
       @keyframes mqRise{
         0%{opacity:0;transform:translate(var(--foot),1340px) scale(.88)}
         3%{opacity:1}
         9%{transform:translate(var(--hem),1240px) rotate(-5deg) scale(1.1)}
         23%{transform:translate(var(--lane),1000px) rotate(5deg)}
-        39%{transform:translate(448px,720px) rotate(-5deg)}
-        55%{transform:translate(var(--lane),445px) rotate(4deg) scale(.92)}
+        39%{transform:translate(var(--mid,448px),720px) rotate(-5deg)}
+        55%{transform:translate(var(--exit,var(--lane)),445px) rotate(4deg) scale(.92)}
         70%{transform:translate(var(--sky),195px) rotate(-6deg) scale(.8)}
         75%{opacity:1}
         82%,100%{opacity:0;transform:translate(var(--end),18px) rotate(4deg) scale(.52)}
@@ -116,17 +116,17 @@
 </g>
 <defs><linearGradient id="mqPaper" x2="0" y2="1"><stop stop-color="#eb5024"/><stop offset=".66" stop-color="#ffb436"/><stop offset="1" stop-color="#ffed99"/></linearGradient></defs>
 <g class="mq-lanterns">
-  <defs><g id="deepPaper">
+  <defs><g id="deepPaper" transform="scale(1.25)">
     <circle r="33" fill="url(#deepGold)" opacity=".6"/>
     <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
     <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
     <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
   </g></defs>
-  <g class="paper" style="--launch:0s;--foot:523px;--hem:473px;--lane:478px;--sky:267px;--end:285px"><use href="#deepPaper" transform="scale(1)"/></g>
-  <g class="paper" style="--launch:5s;--foot:669px;--hem:717px;--lane:500px;--sky:446px;--end:464px"><use href="#deepPaper" transform="scale(0.85)"/></g>
-  <g class="paper" style="--launch:10s;--foot:482px;--hem:430px;--lane:463px;--sky:181px;--end:199px"><use href="#deepPaper" transform="scale(0.78)"/></g>
-  <g class="paper" style="--launch:15s;--foot:634px;--hem:697px;--lane:490px;--sky:380px;--end:398px"><use href="#deepPaper" transform="scale(1)"/></g>
-  <g class="paper" style="--launch:20s;--foot:545px;--hem:487px;--lane:471px;--sky:315px;--end:333px"><use href="#deepPaper" transform="scale(0.72)"/></g>
+  <g class="paper" style="--launch:0s;--foot:523px;--hem:431px;--lane:336px;--mid:269px;--exit:299px;--sky:267px;--end:285px"><use href="#deepPaper" transform="scale(1)"/></g>
+  <g class="paper" style="--launch:7s;--foot:669px;--hem:717px;--lane:500px;--sky:446px;--end:464px"><use href="#deepPaper" transform="scale(0.85)"/></g>
+  <g class="paper" style="--launch:14s;--foot:482px;--hem:337px;--lane:192px;--mid:115px;--exit:157px;--sky:181px;--end:199px"><use href="#deepPaper" transform="scale(0.78)"/></g>
+  <g class="paper" style="--launch:21s;--foot:634px;--hem:697px;--lane:490px;--sky:380px;--end:398px"><use href="#deepPaper" transform="scale(1)"/></g>
+  <g class="paper" style="--launch:28s;--foot:545px;--hem:487px;--lane:471px;--sky:315px;--end:333px"><use href="#deepPaper" transform="scale(0.72)"/></g>
 </g>
 </svg>`);
   const toggle=document.createElement('button');
