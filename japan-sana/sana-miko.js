@@ -17,6 +17,7 @@ window.SanaMiko=(()=>{
  const asset=name=>'miko/'+name+'.webp';
  const art={};
  for(const name of ['idle','wave','correct','wrong','think','sleep','clear','cry','lookback','walk','held','presenter'])art[name]=asset(name);
+ art.walk+='?v=2';
  Object.assign(art,{idleMotion:art.idle,heldStill:art.held,strollWalk:art.walk,peekBlink:art.think,nod:art.sleep,spin:art.lookback});
  function award(run,paid,codes,modes){
   if(!paid||earned||!run||run.sanaTrialAnswers||!modes.includes(run.mode))return;
