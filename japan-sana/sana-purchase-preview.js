@@ -1,4 +1,4 @@
-// Reuse the closet and title illustrations. Previewing them never changes the player's pose or unlocks.
+// Reuse the closet artwork. Previewing them never changes the player's pose or unlocks.
 (()=>{
  const guide=document.getElementById('purchaseGuide');
  const panel=document.getElementById('purchaseGuidePanel');
@@ -9,12 +9,12 @@
  const trigger=document.getElementById('purchaseGuideToggle');
  const lang=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const translations={
-  ja:['購入版の特典','和風メイド服','見返りポーズ','さらに秘密のポーズも！','全モード・全ボイス付き','全国47都道府県クリアで\n和風メイド服を解放！','バッジでポーズ切替'],
-  en:['Full version extras','Maid outfit','Looking back','Plus secret poses!','All modes and voices','Clear all 47 prefectures to unlock the outfit.','Tap badge to pose.'],
-  'zh-TW':['完整版特典','和風女僕裝','回眸姿勢','還有隱藏姿勢！','所有模式與語音','通關全日本47都道府縣即可解鎖服裝！','點選完整版徽章切換姿勢'],
-  'zh-CN':['完整版特典','和风女仆装','回眸姿势','还有隐藏姿势！','所有模式和语音','通关全日本47都道府县即可解锁服装！','点击完整版徽章切换姿势'],
-  ko:['정식판 혜택','메이드복','뒤돌아보기','비밀 포즈도 있어요!','모든 모드와 음성','전국 47개 도도부현을 클리어하면 의상이 열려요!','배지로 포즈 전환'],
-  es:['Extras de Sana','Traje de maid','De espaldas','¡Y poses secretas!','Todos los modos y voces','Completa las 47 prefecturas para desbloquear el traje.','Cambia con la insignia.']
+  ja:['購入版の特典','和風メイド服','秘密のポーズ','バッジでまれに登場！','全モード・全ボイス付き','全国47都道府県クリアで\n和風メイド服を解放！','見返りポーズも楽しめます'],
+  en:['Full version extras','Maid outfit','Secret pose','A rare badge surprise!','All modes and voices','Clear all 47 prefectures to unlock the outfit.','Tap badge to pose.'],
+  'zh-TW':['完整版特典','和風女僕裝','隱藏姿勢','點徽章有機會出現！','所有模式與語音','通關全日本47都道府縣即可解鎖服裝！','點選完整版徽章切換姿勢'],
+  'zh-CN':['完整版特典','和风女仆装','隐藏姿势','点击徽章有机会出现！','所有模式和语音','通关全日本47都道府县即可解锁服装！','点击完整版徽章切换姿势'],
+  ko:['정식판 혜택','메이드복','비밀 포즈','배지를 누르면 가끔 등장!','모든 모드와 음성','전국 47개 도도부현을 클리어하면 의상이 열려요!','배지로 포즈 전환'],
+  es:['Extras de Sana','Traje de maid','Pose secreta','¡A veces al tocar la insignia!','Todos los modos y voces','Completa las 47 prefecturas para desbloquear el traje.','Cambia con la insignia.']
  };
  const copy=translations[lang]||translations.ja;
  if(!copy||!content||!steps||!order||!unlock||!trigger)return;
@@ -25,21 +25,23 @@
   return el;
  };
  const gallery=make('div','sana-extras');
- ['Maid','Lookback'].forEach((id,n)=>{
+ ['Maid','Secret'].forEach((id,n)=>{
   const card=make('figure','sana-'+id);
   const photo=make('div','sana-crop');
   const img=new Image();
   img.alt='';
-  img.src=document.getElementById('sanaTitle'+id).src;
-  if(id==='Maid'){
-   const useClosetArt=()=>{
-    const art=window.SANA_MAID_ASSETS?.idle;
-    if(!art)return;
-    photo.classList.add('sana-closet-art');
-    img.src=art;
-   };
-   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',useClosetArt,{once:true});
-   else useClosetArt();
+  img.draggable=false;
+  const useClosetArt=()=>{
+   const art=window.SANA_MAID_ASSETS?.idle;
+   if(!art)return;
+   img.src=art;
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',useClosetArt,{once:true});
+  else useClosetArt();
+  if(id==='Secret'){
+   const mark=make('span','sana-mystery','?');
+   mark.setAttribute('aria-hidden','true');
+   photo.append(mark);
   }
   photo.append(img);
   card.append(photo,make('figcaption','',copy[n+1]));
@@ -83,10 +85,15 @@
  #purchaseGuidePanel .sana-benefit-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c89a63 transparent}
  #purchaseGuidePanel .sana-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
  #purchaseGuidePanel figure{margin:0;min-width:0;overflow:hidden;background:#fff0cf;border:1px solid #ffda88;border-radius:1.45cqw}
- #purchaseGuidePanel .sana-crop{position:relative;overflow:hidden;height:30cqw;background:#64092e}
- #purchaseGuidePanel .sana-crop img{position:absolute;max-width:none;width:129%;height:auto;right:15%;bottom:-8%;display:block}
- #purchaseGuidePanel .sana-closet-art{background:radial-gradient(ellipse,#fff9ec,#fbe4de 75%,#f4c6be)}
- #purchaseGuidePanel .sana-closet-art img{width:100%;height:95%;bottom:2.5%;right:0;object-fit:contain}
+ #purchaseGuidePanel .sana-crop{position:relative;overflow:hidden;height:30cqw;background:radial-gradient(ellipse,#fff9ec,#fbe4de 75%,#f4c6be);pointer-events:none}
+ #purchaseGuidePanel .sana-crop img{position:absolute;max-width:none;height:auto;display:block}
+ #purchaseGuidePanel .sana-Maid img{width:149%;left:-24.5%;top:-5%}
+ #purchaseGuidePanel .sana-Maid .sana-crop:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 76%,#ffe8de 100%)}
+ #purchaseGuidePanel .sana-Secret .sana-crop{background:radial-gradient(ellipse,#ad5780,#4a133f 84%)}
+ #purchaseGuidePanel .sana-Secret img{width:100%;height:94%;left:0;top:3%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 1cqw #ffcc82);opacity:.78}
+ #purchaseGuidePanel .sana-mystery{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#ffe69e;font:900 12cqw/1 Georgia,serif;text-shadow:0 0 1.5cqw #b35039}
+ #purchaseGuidePanel .sana-mystery:before,#purchaseGuidePanel .sana-mystery:after{content:'✦';position:absolute;font-size:3cqw;top:9%;right:8%}
+ #purchaseGuidePanel .sana-mystery:after{top:74%;left:9%;right:auto;font-size:2.3cqw}
  #purchaseGuidePanel figcaption{padding:.7cqw 0;color:#68203b;font-size:2.85cqw;font-weight:850;text-align:center;line-height:1.25}
  #purchaseGuidePanel .sana-more{text-align:center;color:#ffe4a4;padding:1cqw 0 1.3cqw;margin-bottom:1cqw;border-bottom:1px solid #e8c17d77;font-size:3.05cqw}
  #purchaseGuidePanel .sana-conditions{margin:.75cqw 0;padding:.75cqw;background:#260b204d;border-radius:1cqw;line-height:1.29;text-align:center;white-space:pre-line}
