@@ -643,18 +643,24 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .rock-reward-controls{left:15%;width:28%;top:79.0%;height:4.6%;}
 .rock-reward-controls button{min-height:27px;font-size:clamp(8px,3.05cqw,16px)}
 #rockResetDialog,#rockRewardDialog,#rockWardrobeDialog{z-index:110}
-#rockWardrobeDialog{width:min(91vw,400px);max-height:90dvh;overflow:auto;border:1px solid #b99bc9;border-radius:17px;background:var(--surface);color:var(--ink);padding:15px;box-shadow:0 8px 42px #0007;box-sizing:border-box}
+#rockWardrobeDialog{--look-height:clamp(110px,min(19dvh,40vw),154px);width:min(94vw,460px);max-height:90dvh;overflow:auto;border:1px solid #b99bc9;border-radius:17px;background:var(--surface);color:var(--ink);padding:15px;box-shadow:0 8px 42px #0007;box-sizing:border-box}
 #rockWardrobeDialog::backdrop{background:#170e23ad}
 #rockWardrobeDialog h2{font-size:19px;text-align:center;margin:0 0 11px}
-.rock-wardrobe-row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:11px;padding:8px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);margin:7px 0}
-.rock-wardrobe-row img{width:76px;height:88px;object-fit:contain;display:block}
+.rock-wardrobe-row{display:grid;grid-template-columns:calc(var(--look-height) * .72) minmax(0,1fr);align-items:center;gap:11px;padding:8px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);margin:7px 0}
+.rock-wardrobe-row img{width:100%;height:var(--look-height);object-fit:cover;object-position:59% center;display:block}
 .rock-wardrobe-row strong{display:block;font-size:14px;line-height:1.4}
 .rock-wardrobe-status{font-size:12px;line-height:1.45;margin:4px 0;color:var(--ink-dim)}
 .rock-wardrobe-row button,#rockWardrobeClose{border:1px solid #926eb3;background:#7954a3;color:white;border-radius:8px;padding:6px 9px;font:700 12px system-ui;touch-action:manipulation;cursor:pointer;min-height:31px}
 .rock-wardrobe-row button[disabled]{background:var(--surface);color:var(--ink-dim);border-color:var(--line);cursor:default}
 #rockWardrobeClose{display:block;width:100%;margin-top:11px;background:var(--surface);color:var(--ink);border-color:var(--line);min-height:36px}
 #rockWardrobeRewardNotice{color:var(--hard-accent);font-weight:700;margin:8px 0;text-align:center;font-size:14px}
-@media(max-height:500px){.rock-wardrobe-row img{height:66px;width:64px}.rock-wardrobe-row{grid-template-columns:64px minmax(0,1fr);padding:5px}}
+@media(max-height:680px),(max-width:360px){
+ #rockWardrobeDialog{padding:9px}
+ .rock-wardrobe-row{padding:4px;gap:7px;margin:5px 0}
+ #rockWardrobeDialog h2{font-size:17px;margin-bottom:5px}
+ #rockWardrobeClose{margin-top:5px}
+}
+#rockWardrobeClose{position:sticky;bottom:0}
 
 #rockTitleBack{flex:1}
 #rockAvatar[hidden]{display:none!important}
