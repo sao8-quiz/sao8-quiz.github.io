@@ -1,4 +1,5 @@
 const entries={
+ "muse-KY-bourbon":[128, "Kentucky", "Bourbon"],
  "sana-1":[1, "Hokkaido", "Crab"],
  "sana-2":[2, "Aomori", "Apple"],
  "sana-3":[3, "Iwate", "Wanko soba"],
@@ -206,13 +207,14 @@ async function render(d,lang,t){
  const c=canvas.getContext('2d');c.imageSmoothingQuality='high';canvas.lang=lang;
  {
   const key=d.id.split('-')[0],cols={muse:10,sana:8,deep:5}[key];
-  const [base,pic]=await Promise.all([load('postcard.webp'),load((key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.art || (key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
   c.drawImage(base,0,0,1536,1024);
   {
    const tile=pic.width/cols;
    c.save();
    c.shadowColor='rgba(91,53,18,.28)';c.shadowBlur=22;c.shadowOffsetY=20;
-   c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
+   if(d.art)c.drawImage(pic,141,270,536,536);
+   else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
    c.restore()
   }
   cancelStamp(c,city,n);
@@ -226,7 +228,7 @@ async function render(d,lang,t){
   const origin=d.place.replace(/^(アメリカ|日本)・/,'');
   const sign=lang==='ja'?origin+'から、ロックより':t[1];
   label(c,sign,0,0,46,494,navy,500);label(c,'♡',68,-7,58,60,red);c.restore();
-  label(c,'No. '+n+' / 127',87,928,34,380);
+  label(c,'No. '+n+' / '+Object.keys(entries).length,87,928,34,380);
   c.textAlign='right';label(c,t[2],1449,928,32,945);
  }
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));

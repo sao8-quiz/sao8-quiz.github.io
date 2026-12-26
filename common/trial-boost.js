@@ -242,7 +242,6 @@
     const localeIndex = Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(lang));
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
     const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
-    const total=deep?146:rock?127:sana?129:126;
     const facts = {
       "muse-AK": ["海で育ち、卵を産むために川をさかのぼります。", "After growing at sea, these salmon swim upriver to spawn.", "Crece en el mar y remonta los ríos para desovar.", "바다에서 자라 알을 낳으러 강을 거슬러 올라요.", "在海裡長大，再逆流而上回到河裡產卵。", "在海里长大，再逆流而上回到河里产卵。"],
       "muse-AL": ["細長い殻の中には、バターのように濃厚な実が入っています。", "A long shell hides a rich, buttery nut.", "La cáscara alargada esconde una nuez de sabor mantecoso.", "길쭉한 껍데기 안에 버터처럼 고소한 알맹이가 있어요.", "長長的硬殼裡藏著奶油般香濃的果仁。", "长长的硬壳里藏着奶油般香浓的果仁。"],
@@ -260,6 +259,7 @@
       "muse-IL": ["深い型で焼くシカゴのピザ。チーズの上にトマトソースを重ねます。", "Chicago’s deep pan holds cheese under a layer of tomato sauce.", "En Chicago se hornea en molde hondo con la salsa sobre el queso.", "시카고에서는 깊은 틀에 치즈를 깔고 토마토소스를 올려요.", "芝加哥深盤披薩把番茄醬鋪在起司上面。", "芝加哥深盘披萨把番茄酱铺在起司上面。"],
       "muse-IN": ["砂糖とクリームで作る、なめらかな甘いフィリングが主役です。", "Sugar and cream make a silky pie filling.", "El azúcar y la nata forman un relleno sedoso.", "설탕과 크림으로 부드럽고 달콤한 속을 만들어요.", "糖與鮮奶油做成柔滑香甜的派餡。", "糖与鲜奶油做成柔滑香甜的派馅。"],
       "muse-KS": ["黄金色の穂から取れた粒をひくと、パンに使う小麦粉になります。", "Grains from golden wheat heads are milled into bread flour.", "Los granos de las espigas doradas se muelen para hacer harina.", "황금빛 이삭의 낟알을 갈아 빵을 만들 밀가루를 얻어요.", "金黃麥穗裡的麥粒磨成粉就能做麵包。", "金黄麦穗里的麦粒磨成粉就能做面包。"],
+      "muse-KY-bourbon": ["とうもろこしを主原料にしたウイスキー。内側を焦がした新しいオーク樽で熟成させます。", "This whiskey is made mostly from corn and aged in new oak barrels charred on the inside.", "Este whisky se elabora principalmente con maíz y se añeja en barricas nuevas de roble carbonizadas por dentro.", "옥수수를 주원료로 하는 위스키로, 안쪽을 불에 그을린 새 오크통에서 숙성해요.", "這種威士忌以玉米為主要原料，在內壁經過炭燒的全新橡木桶中熟成。", "这种威士忌以玉米为主要原料，在内壁经过炭烧的全新橡木桶中熟成。"],
       "muse-KY": ["香辛料を混ぜた小麦粉をまぶして、衣をカリッと揚げます。", "Seasoned flour crisps up as the chicken fries.", "La harina especiada se vuelve crujiente al freír el pollo.", "향신료를 섞은 밀가루를 입혀 바삭하게 튀겨요.", "裹上加了香料的麵粉，炸出酥脆外皮。", "裹上加了香料的面粉，炸出酥脆外皮。"],
       "muse-LA": ["肉や魚介を煮込んだ濃いスープで、ご飯にかけて食べます。", "This thick meat or seafood stew is often served over rice.", "Este guiso espeso de carne o marisco suele servirse sobre arroz.", "고기나 해산물을 진하게 끓여 밥에 얹어 먹어요.", "肉或海鮮燉成濃湯，常淋在飯上吃。", "肉或海鲜炖成浓汤，常淋在饭上吃。"],
       "muse-MA": ["水に浮く実です。畑に水を張り、浮かべて収穫する方法があります。", "The berries float, so growers can flood the bog to gather them.", "Como flotan, se puede inundar el cultivo para recogerlas.", "열매가 물에 떠서 밭에 물을 채워 수확하기도 해요.", "果實會浮起來，所以可以在田裡放水採收。", "果实会浮起来，所以可以在田里放水采收。"],
@@ -491,7 +491,7 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=deep ? await import('../asia-deep/postcard.js?v=pcsave1') : rock ? await import('../europe-rock/postcard.js?v=pcsave1') : sana ? await import('../japan-sana/postcard.js?v=pcsave1') : await import('../usa-muse/postcard.js?v=pcsave1');
+        const mod=deep ? await import('../asia-deep/postcard.js?v=ky1') : rock ? await import('../europe-rock/postcard.js?v=ky1') : sana ? await import('../japan-sana/postcard.js?v=ky1') : await import('../usa-muse/postcard.js?v=pcsave1');
         if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
@@ -564,7 +564,7 @@
         };
         grid.append(button);
       }
-      find('output').textContent=grid.childElementCount+' / '+(all.size===total?all.size:'…');
+      find('output').textContent=grid.childElementCount+' / '+(C.friendKeys.every(k=>catalog(k))?all.size:'…');
       find('small').textContent=volatile?temporary:'';
       info.setAttribute('aria-atomic','true');
       info.textContent=grid.childElementCount?tapHint:hint;

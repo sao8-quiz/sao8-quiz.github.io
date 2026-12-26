@@ -1,4 +1,4 @@
-// State abbreviations in the same order as the 10-column sprite sheet.
+// The first 50 IDs and sprite positions are stable. Additional gifts use separate artwork.
 (function(){
   const sheet=new URL('muse-gifts.webp',document.currentScript.src).href;
   const rows=[
@@ -51,8 +51,10 @@
     ["WA","ワシントン","りんご","Washington","Apple","Washington","Manzana","워싱턴","사과","華盛頓","蘋果","华盛顿","苹果"],
     ["WI","ウィスコンシン","チーズ","Wisconsin","Cheese","Wisconsin","Queso","위스콘신","치즈","威斯康辛","乳酪","威斯康星","奶酪"],
     ["WV","ウェストバージニア","ペパロニロール","West Virginia","Pepperoni roll","Virginia Occidental","Pan de pepperoni","웨스트버지니아","페퍼로니 롤","西維吉尼亞","義式辣腸麵包捲","西弗吉尼亚","意式辣肠面包卷"],
-    ["WY","ワイオミング","バイソンの置物","Wyoming","Bison figurine","Wyoming","Figura de bisonte","와이오밍","들소 장식품","懷俄明","野牛擺飾","怀俄明","野牛摆件"]
+    ["WY","ワイオミング","バイソンの置物","Wyoming","Bison figurine","Wyoming","Figura de bisonte","와이오밍","들소 장식품","懷俄明","野牛擺飾","怀俄明","野牛摆件"],
+    ["KY-bourbon","ケンタッキー","バーボン","Kentucky","Bourbon","Kentucky","Bourbon","켄터키","버번위스키","肯塔基","波本威士忌","肯塔基","波本威士忌"]
   ];
+  const bourbon=new URL("muse-bourbon.webp",document.currentScript.src).href;
   const locale=new URLSearchParams(location.search).get('lang') || (/en\.html$/.test(location.pathname)?'en':'ja');
   const items=rows.map(([id,jp,item,en,food,sp,es,ko,kItem,tw,tItem,cn,cItem],i)=>{
     const labels={
@@ -70,7 +72,7 @@
     };
     const [place,product]=names[locale] || names.ja;
     const [line,sub,title,close]=labels[locale] || labels.ja;
-    return [line,sub,'muse-'+id,title,{i,close,place,product}];
+    return [line,sub,'muse-'+id,title,{i,close,place,product,art:id==='KY-bourbon'?bourbon:null}];
   });
   function paint(el,gift){
     const {i}=gift[4];
@@ -80,6 +82,11 @@
     icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:1000% 500%;background-repeat:no-repeat';
     icon.style.backgroundImage='url("'+sheet+'")';
     icon.style.backgroundPosition=(i%10*100/9)+'% '+Math.floor(i/10)*25+'%';
+    if(gift[4].art){
+      icon.style.backgroundImage='url("'+gift[4].art+'")';
+      icon.style.backgroundSize='contain';
+      icon.style.backgroundPosition='center';
+    }
     el.appendChild(icon);
   }
   window.MuseGifts={items,paint};
