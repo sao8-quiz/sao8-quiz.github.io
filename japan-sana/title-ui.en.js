@@ -192,7 +192,7 @@ function sanaResetNotice(){
     maidWink.hidden=!showMaid;
     const unlocked=titleCycle();
     if(unlocked.includes('miko')&&!mikoTitle.hasAttribute('src'))mikoTitle.src='miko/title.webp';
-    if(unlocked.includes('tennyo')&&!celestial.hasAttribute('src'))celestial.src='tennyo.webp';
+    if(unlocked.includes('tennyo')&&!celestial.hasAttribute('src'))celestial.src='title-tennyo.webp';
     const art={normal,maid,miko:mikoTitle,tennyo:celestial,lookback:look,crouch,peace,seated,sparkler};
     showArt(art[pose]||normal);
     kyushu.hidden=!paid;
