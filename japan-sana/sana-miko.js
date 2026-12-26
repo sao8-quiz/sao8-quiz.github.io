@@ -4,12 +4,12 @@ window.SanaMiko=(()=>{
  const key='japan47_sana_miko_perfect';
  const locale=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const labels={
-  ja:["巫女サナ","購入版で逆引きLv.3の全国47都道府県をノーミスクリア",'巫女服','巫女服を解放！ ハンガーから着替えられます。','さらに秘密の衣装も！','選択中','着替える',"購入版で逆引きLv.3の全国47都道府県をノーミスクリア"],
-  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.3 without a mistake.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Plus a secret outfit!','Wearing','Wear',"Full version: clear all 47 prefectures in Find Lv.3 without a mistake."],
-  'zh-TW':["巫女紗奈","完整版找位置 Lv.3 全國 47 都道府縣零失誤通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','還有隱藏服裝！','使用中','換裝',"完整版找位置 Lv.3 全國 47 都道府縣零失誤通關"],
-  'zh-CN':["巫女纱奈","完整版找位置 Lv.3 全国 47 都道府县零失误通关",'巫女服','巫女服已解锁！点击衣架即可换装。','还有隐藏服装！','使用中','换装',"完整版找位置 Lv.3 全国 47 都道府县零失误通关"],
-  ko:["무녀 사나","정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','비밀 의상도 있어요!','착용 중','입기',"정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어"],
-  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡Otro traje secreto!','En uso','Usar',"Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos."]
+  ja:["巫女装束","購入版で逆引きLv.3の全国47都道府県をノーミスクリア",'巫女装束','巫女装束を解放！ ハンガーから着替えられます。','和風メイド服は購入版ですぐに着られます！ さらに秘密の衣装も！','選択中','着替える',"購入版で逆引きLv.3の全国47都道府県をノーミスクリア"],
+  en:["Shrine maiden","Full version: clear all 47 prefectures in Find Lv.3 without a mistake.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Wear the maid outfit right away in the full version! Plus a secret outfit!','Wearing','Wear',"Full version: clear all 47 prefectures in Find Lv.3 without a mistake."],
+  'zh-TW':["巫女服","完整版找位置 Lv.3 全國 47 都道府縣零失誤通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','購買完整版即可穿上和風女僕裝！ 還有隱藏服裝！','使用中','換裝',"完整版找位置 Lv.3 全國 47 都道府縣零失誤通關"],
+  'zh-CN':["巫女服","完整版找位置 Lv.3 全国 47 都道府县零失误通关",'巫女服','巫女服已解锁！点击衣架即可换装。','购买完整版即可穿上和风女仆装！ 还有隐藏服装！','使用中','换装',"完整版找位置 Lv.3 全国 47 都道府县零失误通关"],
+  ko:["무녀복","정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','정식판에서 메이드복을 바로 입을 수 있어요! 비밀 의상도 있어요!','착용 중','입기',"정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어"],
+  es:["Traje de miko","Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡El traje de maid está disponible desde el inicio en la versión completa! ¡Otro traje secreto!','En uso','Usar',"Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos."]
  };
  const text=labels[locale]||labels.ja;
  let earned=false,pending=false,lv3=false;
@@ -35,13 +35,14 @@ window.SanaMiko=(()=>{
   if(pending)el.textContent='🌸 '+text[3];
   pending=false;
  }
+ const maidHints={"ja": "購入版ですぐに解放", "en": "Included in the full version", "zh-TW": "購買完整版即可解鎖", "zh-CN": "购买完整版即可解锁", "ko": "정식판에서 즉시 해제", "es": "Incluido en la versión completa"};
  const goals={
-  ja:{blue:'逆引きLv.1\n全国クリア達成！',violet:'ランダム\n全国クリア達成！',maid:'全47都道府県クリア達成！',miko:'逆引きLv.3全国ノーミスクリア達成！',legacy:'旧条件で解放済み',tennyo:'逆引きLv.4全国ノーミスクリア達成！'},
-  en:{blue:'Find Lv.1: all 47 cleared!',violet:'Random: all 47 cleared!',maid:'All 47 prefectures cleared!',miko:'Find Lv.3: all 47 cleared without a mistake!',legacy:'Unlocked under the previous rules',tennyo:'Find Lv.4: all 47 cleared without a mistake!'},
-  'zh-TW':{blue:'找位置 Lv.1 全國通關！',violet:'隨機測驗全國通關！',maid:'全國 47 都道府縣通關！',miko:'找位置 Lv.3 全國零失誤通關！',legacy:'已按原條件解鎖',tennyo:'找位置 Lv.4 全國零失誤通關！'},
-  'zh-CN':{blue:'找位置 Lv.1 全国通关！',violet:'随机测验全国通关！',maid:'全国 47 都道府县通关！',miko:'找位置 Lv.3 全国零失误通关！',legacy:'已按原条件解锁',tennyo:'找位置 Lv.4 全国零失误通关！'},
-  ko:{blue:'지도 찾기 Lv.1 전국 클리어!',violet:'랜덤 퀴즈 전국 클리어!',maid:'전국 47개 도도부현 클리어!',miko:'지도 찾기 Lv.3 전국 무실수 클리어!',legacy:'이전 조건으로 해제 완료',tennyo:'지도 찾기 Lv.4 전국 무실수 클리어!'},
-  es:{blue:'Búsqueda N. 1: ¡47 de 47!',violet:'Aleatorio: ¡47 de 47!',maid:'¡47 prefecturas completadas!',miko:'Búsqueda N. 3: ¡47 de 47 sin fallos!',legacy:'Desbloqueado con las reglas anteriores',tennyo:'Búsqueda N. 4: ¡47 de 47 sin fallos!'}
+  ja:{blue:'逆引きLv.1\n全国クリア達成！',violet:'ランダム\n全国クリア達成！',maid:'購入特典・解放済み',miko:'逆引きLv.3全国ノーミスクリア達成！',legacy:'旧条件で解放済み',tennyo:'逆引きLv.4全国ノーミスクリア達成！'},
+  en:{blue:'Find Lv.1: all 47 cleared!',violet:'Random: all 47 cleared!',maid:'Full version bonus',miko:'Find Lv.3: all 47 cleared without a mistake!',legacy:'Unlocked under the previous rules',tennyo:'Find Lv.4: all 47 cleared without a mistake!'},
+  'zh-TW':{blue:'找位置 Lv.1 全國通關！',violet:'隨機測驗全國通關！',maid:'完整版特典已解鎖',miko:'找位置 Lv.3 全國零失誤通關！',legacy:'已按原條件解鎖',tennyo:'找位置 Lv.4 全國零失誤通關！'},
+  'zh-CN':{blue:'找位置 Lv.1 全国通关！',violet:'随机测验全国通关！',maid:'完整版特典已解锁',miko:'找位置 Lv.3 全国零失误通关！',legacy:'已按原条件解锁',tennyo:'找位置 Lv.4 全国零失误通关！'},
+  ko:{blue:'지도 찾기 Lv.1 전국 클리어!',violet:'랜덤 퀴즈 전국 클리어!',maid:'정식판 특전 해제 완료',miko:'지도 찾기 Lv.3 전국 무실수 클리어!',legacy:'이전 조건으로 해제 완료',tennyo:'지도 찾기 Lv.4 전국 무실수 클리어!'},
+  es:{blue:'Búsqueda N. 1: ¡47 de 47!',violet:'Aleatorio: ¡47 de 47!',maid:'Extra de la versión completa',miko:'Búsqueda N. 3: ¡47 de 47 sin fallos!',legacy:'Desbloqueado con las reglas anteriores',tennyo:'Búsqueda N. 4: ¡47 de 47 sin fallos!'}
  };
  function showAchievement(hint,outfit,selected){
   const goal=document.createElement('span');
@@ -65,5 +66,5 @@ window.SanaMiko=(()=>{
   b.addEventListener('click',()=>{if(!locked)wear()});
   list.append(b);
  }
- return {key,art,text,award,notify,add,showAchievement,canWear:paid=>paid&&earned};
+ return {key,art,text,maidHint:maidHints[locale]||maidHints.ja,award,notify,add,showAchievement,canWear:paid=>paid&&earned};
 })();
