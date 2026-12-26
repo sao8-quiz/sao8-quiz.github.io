@@ -9,7 +9,7 @@
  const trigger=document.getElementById('purchaseGuideToggle');
  const lang=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const translations={
-  ja:['購入版の特典','紫ゴシック','メイド服','紫ゴシックは購入後すぐ！','衣装の解放条件は\n本編のハンガーで確認！','全モード・全ボイス付き','バッジで限定ポーズも楽しめます'],
+  ja:['購入版の特典','紫ゴシック','シンプルメイド服','紫ゴシックは購入後すぐ！','衣装の解放条件は\n本編のハンガーで確認！','全モード・全ボイス付き','バッジで限定ポーズも楽しめます'],
   en:['Full version extras','Purple Gothic','Maid outfit','Wear Purple Gothic right away!','Check the hanger in the game for outfit unlocks.','All modes and voices','Tap the badge for exclusive poses.'],
   'zh-TW':['完整版特典','紫色哥德裝','女僕裝','購買後即可穿上紫色哥德裝！','點選遊戲中的衣架查看服裝解鎖條件。','所有模式與語音','點選徽章欣賞限定姿勢。'],
   'zh-CN':['完整版特典','紫色哥特装','女仆装','购买后即可穿上紫色哥特装！','点击游戏中的衣架查看服装解锁条件。','所有模式和语音','点击徽章欣赏限定姿势。'],
@@ -95,5 +95,6 @@
  #purchaseGuidePanel .rock-actions a.purchase-guide-buy{background:linear-gradient(#ffebac,#efb45b);color:#39144a;border-color:#ffecb8}
  #purchaseGuidePanel #rockUnlockOpen{background:#4b2469;color:#fff2cb}
  `;
+ if(copy===translations.ja)style.textContent+='#purchaseGuidePanel .rock-Secret figcaption{font-size:2.35cqw;letter-spacing:-.055em;white-space:nowrap}';
  document.head.append(style);
 })();
