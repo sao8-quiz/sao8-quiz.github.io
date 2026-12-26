@@ -223,13 +223,13 @@
     #muGiftPanel button{cursor:pointer;color:inherit;background:#ffffff0d;border:1px solid #e9c58288;border-radius:9px;padding:0;box-sizing:border-box;min-width:0;touch-action:manipulation}
     #muGiftPanel header button{width:max(30px,7.5cqw);aspect-ratio:1;font:700 1.4em system-ui}
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
-    #muGiftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+    #muGiftGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.8cqw .6cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
     #muGiftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-      gap:.7cqw;padding:1.5cqw .8cqw;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
-      font-family:inherit;font-size:clamp(11px,3.15cqw,18px);font-weight:750;background:transparent;border:0;box-shadow:none}
-    #muGiftGrid .muPicture{display:block;width:13cqw;aspect-ratio:1}
-    #muGiftGrid .muPlace{color:#ffdf91}
-    #muGiftGrid .muProduct{color:#fff;font-size:clamp(10px,2.85cqw,16px);font-weight:550}
+      gap:.7cqw;padding:1cqw 0;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+      font-family:inherit;font-size:clamp(10px,2.65cqw,16px);font-weight:750;background:transparent;border:0;box-shadow:none}
+    #muGiftGrid .muPicture{display:block;width:11cqw;aspect-ratio:1}
+    #muGiftGrid .muPlace{color:#ffdf91;text-wrap:pretty}
+    #muGiftGrid .muProduct{color:#fff;font-size:clamp(10px,2.5cqw,15px);font-weight:550}
     #muGiftGrid button[aria-pressed=true] .muPicture{filter:drop-shadow(0 0 1.1cqw #ffdf80);transform:scale(1.08)}
     #muGiftGrid button:focus-visible{outline:2px solid white;outline-offset:-3px}
     @media(prefers-reduced-motion:no-preference){
@@ -266,7 +266,8 @@
         if(src) for(const item of src.items)all.set(item[2],{src,item});
       }
       grid.replaceChildren();
-      for(const id of ids){
+      // Keep saved IDs newest-first for compatibility. Display oldest first.
+      for(const id of ids.slice().reverse()){
         if(!all.has(id))continue;
         const {src,item}=all.get(id),button=document.createElement('button');
         button.type='button';
@@ -274,6 +275,7 @@
         picture.className='muPicture';src.paint(picture,item);picture.removeAttribute('aria-label');
         picture.setAttribute('aria-hidden','true');
         place.className='muPlace';place.textContent=item[4].place;
+        if(place.textContent.startsWith('日本・'))place.replaceChildren('日本',document.createElement('br'),place.textContent.slice(3));
         product.className='muProduct';product.textContent=item[4].product;
         button.append(picture,place,product);
         button.setAttribute('aria-label',item[3]);
@@ -285,10 +287,11 @@
         };
         grid.append(button);
       }
-      grid.scrollTop=0;
       find('output').textContent=grid.childElementCount+' / '+(all.size===126?all.size:'…');
       find('small').textContent=volatile?temporary:'';
       info.textContent=hint;
+      grid.scrollTop=grid.scrollHeight;
+      requestAnimationFrame(()=>{if(album.open)grid.scrollTop=grid.scrollHeight;});
     }
     function shut(){album.open=false;trigger.focus();}
     find('header button').onclick=shut;
