@@ -63,8 +63,14 @@
       'zh-TW':['來自'+tw+'！',tItem,'繆的伴手禮：'+tw+'・'+tItem,'收起'],
       'zh-CN':['来自'+cn+'！',cItem,'缪的伴手礼：'+cn+'・'+cItem,'收起']
     };
+    const names={
+      ja:['アメリカ・'+jp+'州',item],
+      en:[en+', USA',food],es:[sp+', EE. UU.',es],ko:['미국 · '+ko+'주',kItem],
+      'zh-TW':['美國・'+tw+'州',tItem],'zh-CN':['美国・'+cn+'州',cItem]
+    };
+    const [place,product]=names[locale] || names.ja;
     const [line,sub,title,close]=labels[locale] || labels.ja;
-    return [line,sub,'muse-'+id,title,{i,close}];
+    return [line,sub,'muse-'+id,title,{i,close,place,product}];
   });
   function paint(el,gift){
     const {i}=gift[4];

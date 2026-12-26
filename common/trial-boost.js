@@ -223,8 +223,13 @@
     #muGiftPanel button{cursor:pointer;color:inherit;background:#ffffff0d;border:1px solid #e9c58288;border-radius:9px;padding:0;box-sizing:border-box;min-width:0;touch-action:manipulation}
     #muGiftPanel header button{width:max(30px,7.5cqw);aspect-ratio:1;font:700 1.4em system-ui}
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
-    #muGiftGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.35cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
-    #muGiftGrid button{aspect-ratio:1;padding:1cqw;background:linear-gradient(#f9e6ad24,#ffffff0b)}
+    #muGiftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+    #muGiftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      gap:.7cqw;padding:1.5cqw .8cqw;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;
+      font-family:inherit;font-size:clamp(11px,3.15cqw,18px);font-weight:750;background:linear-gradient(#f9e6ad24,#ffffff0b)}
+    #muGiftGrid .muPicture{display:block;width:13cqw;aspect-ratio:1}
+    #muGiftGrid .muPlace{color:#ffdf91}
+    #muGiftGrid .muProduct{color:#fff;font-size:clamp(10px,2.85cqw,16px);font-weight:550}
     #muGiftGrid button[aria-pressed=true]{background:#3972a6;border-color:#ffde83;box-shadow:inset 0 0 0 1px #ffde83}
     #muGiftGrid button:focus-visible{outline:2px solid white;outline-offset:-3px}
     @media(prefers-reduced-motion:no-preference){
@@ -264,7 +269,14 @@
       for(const id of ids){
         if(!all.has(id))continue;
         const {src,item}=all.get(id),button=document.createElement('button');
-        button.type='button';src.paint(button,item);
+        button.type='button';
+        const picture=document.createElement('span'),place=document.createElement('span'),product=document.createElement('span');
+        picture.className='muPicture';src.paint(picture,item);picture.removeAttribute('aria-label');
+        picture.setAttribute('aria-hidden','true');
+        place.className='muPlace';place.textContent=item[4].place;
+        product.className='muProduct';product.textContent=item[4].product;
+        button.append(picture,place,product);
+        button.setAttribute('aria-label',item[3]);
         button.style.animationDelay=Math.min(grid.childElementCount,14)*18+'ms';
         button.setAttribute('aria-pressed','false');
         button.onclick=()=>{
@@ -312,7 +324,8 @@
     ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js";
+      catalog.src="../common/"+key+"-gifts.js"+(C.site==='usa-muse'?'?v=geo1':'');
+
       document.head.appendChild(catalog);
     });
     var ref = document.querySelector(C.frameRefSel);

@@ -60,8 +60,21 @@
       'zh-TW':['來自'+tw+'！',tItem,'Sana 的伴手禮：'+tw+'・'+tItem,'收起'],
       'zh-CN':['来自'+cn+'！',cItem,'Sana 的伴手礼：'+cn+'・'+cItem,'收起']
     };
+    const suffix=jp==='北海道'?'':jp==='東京'?'都':jp==='京都'||jp==='大阪'?'府':'県';
+    const names={
+      ja:['日本・'+jp+suffix,item],
+      en:[en+', Japan',food], es:[en+', Japón',es],
+      ko:['일본 · '+ko+({'県':'현','府':'부','都':'도'}[suffix]||''),kItem],
+      'zh-TW':['日本・'+tw+suffix.replace('県','縣'),tItem],
+      'zh-CN':['日本・'+cn+suffix.replace('県','县'),cItem]
+    };
+    const [place,product]=names[locale] || names.ja;
     const [line,sub,title,close]=labels[locale] || labels.ja;
-    return [line,sub,'sana-'+(i+1),title,{i,close}];
+    const fullTitle=location.pathname.includes('/usa-muse/') ? ({
+      ja:'サナちゃんのおみやげ：',en:'Gift from Sana: ',es:'Regalo de Sana: ',ko:'사나의 선물: ',
+      'zh-TW':'Sana 的伴手禮：','zh-CN':'Sana 的伴手礼：'
+    }[locale]||'')+place+' · '+product : title;
+    return [line,sub,'sana-'+(i+1),fullTitle,{i,close,place,product}];
   });
   function paint(el,gift){
     const {i}=gift[4];

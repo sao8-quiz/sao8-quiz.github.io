@@ -62,8 +62,13 @@
       'zh-TW':['來自'+tw+'！',tItem,'洛克的伴手禮：'+tw+'・'+tItem,'收起'],
       'zh-CN':['来自'+cn+'！',cItem,'洛克的伴手礼：'+cn+'・'+cItem,'收起']
     };
+    const names={
+      ja:[jp,item],en:[en,food],es:[sp,es],ko:[ko,kItem],
+      'zh-TW':[tw,tItem],'zh-CN':[cn,cItem]
+    };
+    const [place,product]=names[locale] || names.ja;
     const [line,sub,title,close]=labels[locale] || labels.ja;
-    return [line,sub,'rock-'+id,title,{i,close}];
+    return [line,sub,'rock-'+id,title,{i,close,place,product}];
   });
   function paint(el,gift){
     const {i}=gift[4];
