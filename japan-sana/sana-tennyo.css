@@ -41,4 +41,6 @@
 @keyframes sky-arrive{from{opacity:0;transform:translateY(-16%) scale(.88)}to{opacity:1;transform:none}}
 
 #sanaTitle #sanaChangePose[data-shape=miniSky]{top:35%;bottom:24%;left:50%;right:1%;clip-path:none}
-@media(prefers-reduced-motion:no-preference){#sanaTitleTennyoMini img{filter:url(#sanaSilk) drop-shadow(0 0 8px #ffdf9855)}}
+@media(prefers-reduced-motion:no-preference){
+ #sanaTitleTennyo img{filter:url(#sanaFullSilk)}
+ #sanaTitleTennyoMini img{filter:url(#sanaSilk) drop-shadow(0 0 8px #ffdf9855)}}

@@ -50,7 +50,10 @@ function sanaResetNotice(){
   chibi.alt='';miniSky.append(chibi);
   normal.after(mikoTitle,sky,miniSky);
   // Soft displacement fields follow the ribbon, leaving the face and crown still.
-  function addSilkMotion(){
+  function addSilkMotion(layer){
+    if(layer.querySelector('svg'))return;
+    const full=layer===sky;
+    const [width,height]=full?[470,835]:[340,495];
     const ns='http://www.w3.org/2000/svg';
     function svg(parent,name,attrs){
       const el=document.createElementNS(ns,name);
@@ -58,14 +61,14 @@ function sanaResetNotice(){
       parent.append(el);
       return el;
     }
-    const defs=svg(miniSky,'svg',{width:0,height:0,'aria-hidden':'true'});
-    const filter=svg(defs,'filter',{id:'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
+    const defs=svg(layer,'svg',{width:0,height:0,'aria-hidden':'true'});
+    const filter=svg(defs,'filter',{id:full?'sanaFullSilk':'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
     function wave(input,result,duration,points){
       const map=document.createElement('canvas');
-      map.width=408;map.height=594;
+      map.width=width*1.2;map.height=height*1.2;
       const ctx=map.getContext('2d');
       ctx.fillStyle='#808080';ctx.fillRect(0,0,map.width,map.height);
-      ctx.translate(34,49.5);
+      ctx.translate(width*.1,height*.1);
       for(const [x,y,rx,ry,color] of points){
         ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
         const g=ctx.createRadialGradient(0,0,.16,0,0,1);
@@ -75,6 +78,19 @@ function sanaResetNotice(){
       svg(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:result+'Map'});
       const move=svg(filter,'feDisplacementMap',{in:input,in2:result+'Map',xChannelSelector:'R',yChannelSelector:'G',result});
       svg(move,'animate',{attributeName:'scale',values:'-10;10;-10',dur:duration,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
+    }
+    if(full){
+      // Poster coordinates before the title crop. Keep the fingers and hair still.
+      wave('SourceGraphic','loop','4.8s',[
+        [277,351,42,32,'#93ff80'],[232,401,31,43,'#fba880'],
+        [442,392,24,39,'#512580'],[424,615,33,29,'#12dc80']
+      ]);
+      wave('loop','silk','3.8s',[
+        [413,333,30,27,'#61f580'],[433,361,22,24,'#1bb080'],
+        [211,557,29,26,'#eeda80'],[229,585,23,22,'#da2680'],
+        [400,638,19,21,'#e4ff80']
+      ]);
+      return;
     }
     wave('SourceGraphic','loop','4.8s',[[26,98,58,74,'#ffdc80'],[90,42,60,38,'#aaff80'],[311,115,54,72,'#002080'],[264,385,51,51,'#ff3280']]);
     wave('loop','silk','3.8s',[[244,43,70,34,'#54ff80'],[312,326,51,73,'#06dc80'],[55,337,65,36,'#da1080']]);
@@ -213,7 +229,8 @@ function sanaResetNotice(){
         art.hidden=art!==selected;
       }
       sky.hidden=selected!==celestial;
-      if(selected===chibi&&!miniSky.querySelector('svg'))addSilkMotion();
+      if(selected===celestial)addSilkMotion(sky);
+      if(selected===chibi)addSilkMotion(miniSky);
       miniSky.hidden=selected!==chibi;
       portrait.dataset.shape=selected===chibi?'miniSky':selected===celestial?'sky':selected===seated?'seated':selected===sparkler||selected===crouch?'low':'standing';
       screen.removeAttribute('data-loading');
