@@ -356,6 +356,11 @@
     #muGiftPanel p{flex:none;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqw,22px);font-weight:550}
     #muGiftPanel p strong{display:block;color:#ffdf91;font-weight:800;margin-bottom:.5cqw}
     #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:#152652;padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
+    #muGiftPanel header{flex-wrap:wrap}
+    #muGiftPanel #muCardOpen{font-size:16px;white-space:normal;text-wrap:balance}
+    @container (max-width:760px){
+      #muGiftPanel #muCardOpen{order:1;flex:0 0 100%;font-size:clamp(13px,3.5cqw,17px);min-height:36px}
+    }
     #muGiftPanel #muCardOpen[hidden]{display:none!important}
     #muGiftGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.8cqw .6cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
     #muGiftGrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
@@ -387,7 +392,7 @@
     }
     const cardButton=document.createElement('button');
     cardButton.id='muCardOpen';cardButton.type='button';cardButton.hidden=true;
-    cardButton.textContent=['X に投稿','Post on X','Publicar en X','X에 게시','發佈到 X','发布到 X'][localeIndex];
+    cardButton.textContent=['💌 ポストカードにしてXに投稿','💌 Share as a postcard on X','💌 Compartir como postal en X','💌 엽서로 만들어 X에 게시','💌 製作明信片並分享到 X','💌 制作明信片并分享到 X'][localeIndex];
     cardButton.setAttribute('aria-haspopup','dialog');
     find('output').after(cardButton);
     let postcard=null;
