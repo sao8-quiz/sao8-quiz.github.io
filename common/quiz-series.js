@@ -4,8 +4,9 @@ window.mountQuizSeries = function(button, host = null) {
   const pop = host && host.id==='deepSeriesPanel';
   const togglePop = pop ? button.onclick : null;
   const current = location.pathname.split('/')[1].replace(/-en$/, '');
+  const cn=new URLSearchParams(location.search).get('lang')==='zh-CN';
   const lang = document.documentElement.lang.startsWith('en') ? 1 :
-    new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
+    cn || new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
   const tr = (ja,en,tw) => [ja,en,tw][lang];
   const study = [
     ['usa','全米50州','50 U.S. States','美國50州'],
@@ -92,7 +93,7 @@ window.mountQuizSeries = function(button, host = null) {
     ? ['characters', 'study', 'japan']
     : ['study', 'characters', 'japan'];
   let page=0;
-  function row(dir,name,area,suffix=tr('','en.html','?lang=zh-TW')){
+  function row(dir,name,area,suffix=tr('','en.html',cn?'?lang=zh-CN':'?lang=zh-TW')){
     const link=document.createElement('a');
     link.href='../'+dir+'/'+suffix;
     link.target='_blank'; link.rel='noopener noreferrer';

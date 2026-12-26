@@ -286,7 +286,7 @@
     schedule();
   }
   setupSwan();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(params.get('lang')==='zh-TW'?'?lang=zh-TW':params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     ['日本語・英語切替','表紙のEnglishボタンで切り替えられます。購入状態は共通で、学習記録と白地図のベストは言語別です。'],
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],
@@ -311,7 +311,7 @@
     ['Western and Southern','Start with larger countries and connect nearby small countries.'],
     ['Eastern, Balkans and Caucasus','Practice one region at a time, then try the full map.']
   ]);
-  if(new URLSearchParams(location.search).get('lang')==='zh-TW') help[5][1]='點選喇叭即可依序切換四種答對音效和靜音。空白地圖可用 ♪ 選擇音效，並在選單內列印地圖和答案、查看最近的成績。';
+  if(['zh-CN','zh-TW'].includes(new URLSearchParams(location.search).get('lang'))) help[5][1]='點選喇叭即可依序切換四種答對音效和靜音。空白地圖可用 ♪ 選擇音效，並在選單內列印地圖和答案、查看最近的成績。';
   function info(k){
     let html='';
     if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
@@ -359,7 +359,7 @@
     if(!k)return;
     if(k==='start') show(false);
     else if(k==='fresh'){
-      if(confirm(document.documentElement.lang==='zh-TW'?'要保留學習紀錄並重新開始目前的模式嗎？':t('学習記録を残して現在のモードをやり直しますか？','Restart this mode and keep learning records?'))){app.fresh();show(false)}
+      if(confirm(document.documentElement.lang==='zh-CN'?'要保留学习记录并重新开始当前模式吗？':document.documentElement.lang==='zh-TW'?'要保留學習紀錄並重新開始目前的模式嗎？':t('学習記録を残して現在のモードをやり直しますか？','Restart this mode and keep learning records?'))){app.fresh();show(false)}
     } else if(k==='blank') blank();
     else info(k);
   };

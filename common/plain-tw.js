@@ -765,8 +765,10 @@ const editions=[[["アラスカ","阿拉斯加","ジュノー","朱諾","ラス�
 const $=id=>document.getElementById(id);
 const k=({'usa':0,'europe-hybrid':1,'europe':1,'asia-hybrid':2,'asia':2,'japan':3})[location.pathname.split('/')[1]];
 if(k==null)return;
+const cn=!!window.quizHans;
+const display=window.quizHans||(text=>text);
 const rows=editions[k];
-document.documentElement.lang='zh-TW';
+document.documentElement.lang=cn?'zh-CN':'zh-TW';
 document.title=['美國50州','歐洲','亞洲','日本47都道府縣'][k]+'地圖測驗';
 if(k===3&&window.PLAIN_TITLE)window.PLAIN_TITLE.freshConfirm='要保留學習紀錄並重新開始隨機測驗嗎？';
 if(k===3&&window.PLAIN_TITLE){
@@ -791,6 +793,7 @@ const chars={'県':'縣','広':'廣','静':'靜','徳':'德','児':'兒','縄':'
 if(k===3){
 const inverse=Object.fromEntries(Object.entries(chars).map(([a,b])=>[b,a]));
 Object.assign(inverse,{'霸':'覇','櫪':'栃','枥':'栃','冲':'沖','繩':'縄','﨑':'崎','羣':'群','冈':'岡','东':'東','县':'県','濵':'浜','島':'島'});
+if(cn)Object.assign(inverse,{'广':'広','岛':'島','马':'馬','爱':'愛','长':'長','冲':'沖','绳':'縄','县':'県','东':'東','静':'静','冈':'岡','儿':'児','鸟':'鳥','宫':'宮','贺':'賀','叶':'葉','库':'庫','枥':'栃','德':'徳','滨':'浜','户':'戸','泽':'沢','桥':'橋','区':'区'});
 function toJP(e){
  if(e.type==='keydown'&&(e.key!=='Enter'||e.isComposing||e.keyCode===229))return;
  if(e.type==='click'&&!e.target.closest('.type-submit'))return;
@@ -816,6 +819,11 @@ if(k===3)Object.assign(parts,{'の県庁所在地「':'的政府所在地「','�
 const pattern=new RegExp(Object.keys(parts).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')).join('|'),'gu');
 const has=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 function translate(v){
+ const text=translateChinese(v);
+ if(!cn)return text;
+ return display(text).replace(/(\d+)ヶ国/g,k===2?'$1个国家和地区':'$1个国家').replace('大きさ比較','面积比较');
+}
+function translateChinese(v){
  const t=v.trim();
  if(!t)return v;
  const no=t.match(/^(\d+\. )(.+)$/);
@@ -836,30 +844,31 @@ function tip(el){
  let mask=null;
  if(el.tagName==='P'&&(mask=el.querySelector('.pt-mask'))){
   const first=el.firstChild,key=first?.nodeType===3&&first.data.trim();
-  if(key&&has(tips,key))first.data=first.data.replace(key,tips[key]),rendered.set(first,first.data);
+  if(key&&has(tips,key))first.data=first.data.replace(key,display(tips[key])),rendered.set(first,first.data);
   return false;
  }
  const key=el.innerHTML.trim();
  if(!has(tips,key))return false;
- el.innerHTML=tips[key];
+ el.innerHTML=display(tips[key]).replace('lang=zh-TW',cn?'lang=zh-CN':'lang=zh-TW');
  for(const n of el.childNodes)if(n.nodeType===3)rendered.set(n,n.data);else for(const t of n.childNodes)rendered.set(t,t.data);
  return true;
 }
 function processText(node){
  const p=node.parentElement;
- if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
+ if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  let v=node.data;
  if((p.id==='factText'||(p.parentElement?.id==='factText'&&!p.classList.contains('fact-capital')))&&/[ぁ-ん]/.test(v)){
   const meta=$('metaText')?.textContent||'';
-  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>meta.startsWith((k?jp:en)+'（')||meta.startsWith(tw+'（')||(!k&&v.includes('州都は「'+cap+'」')));
+  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>cn&&k===3&&(meta.startsWith(display(tw))||meta.startsWith(jp))||meta.startsWith((k?jp:en)+'（')||meta.startsWith(display(tw)+'（')||(!k&&v.includes('州都は「'+cap+'」')));
   if(row)v=row[6]+(k?'':' 州首府是'+row[3]+'。');
  }
- const next=translate(v);
+ const next=(cn&&window.cnTopic?.(node.data,node))||translate(v);
  rendered.set(node,next);
  if(node.data!==next)node.data=next;
 }
 function attr(el,key){
+ if(el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
  const v=el.getAttribute(key);
  if(!v)return;
  const out=translate(v);
@@ -875,12 +884,12 @@ function visit(el){
  for(const child of el.childNodes)visit(child);
 }
 
-const canonical=new URL('./?lang=zh-TW',location.href);
+const canonical=new URL(cn?'./?lang=zh-CN':'./?lang=zh-TW',location.href);
 function shareLink(link,message,region){
  const intent=new URL('https://x.com/intent/tweet');
  const dest=new URL(canonical);
  if(region)dest.searchParams.set('region',region);
- intent.searchParams.set('text',message+'\n#地圖測驗 #地理');
+ intent.searchParams.set('text',display(message+'\n#地圖測驗 #地理'));
  intent.searchParams.set('url',dest.href);
  link.href=intent.href;
 }
@@ -905,9 +914,10 @@ document.querySelector('#jpStreakShare a')?.addEventListener('click',function(){
 function linkForEdition(el){
  if(el.tagName==='A'&&el.origin===location.origin&&el.pathname==='/japan/install.html'&&!el.search)el.search='?lang=zh-TW';
  if(el.tagName!=='A'||el.origin!==location.origin||el.lang==='ja'||el.matches('.us-top a,.pt-lang,.us-switch,#mapLangSwitch,#plainLocale'))return;
- if(/^\/(usa|japan|asia|asia-hybrid|europe-hybrid|europe|usa-muse|japan-sana|europe-rock|asia-deep)\/$/.test(el.pathname)&&!el.search&&!el.hash)el.href=el.pathname+'?lang=zh-TW';
+ if(/^\/(usa|japan|asia|asia-hybrid|europe-hybrid|europe|usa-muse|japan-sana|europe-rock|asia-deep)\/$/.test(el.pathname)&&!el.search&&!el.hash)el.href=el.pathname+(cn?'?lang=zh-CN':'?lang=zh-TW');
 }
 
+document.title=display(document.title);
 visit(document.body);
 new MutationObserver(list=>{
  for(const m of list){

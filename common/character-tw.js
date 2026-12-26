@@ -740,8 +740,10 @@ const editions=[[["アラスカ","阿拉斯加","ジュノー","朱諾","ラス�
 const $=id=>document.getElementById(id);
 const k=['muse','rock','deep'].findIndex(x=>$(x+'Title'));
 if(k<0)return;
+const cn=!!window.quizHans;
+const display=window.quizHans||(text=>text);
 const rows=editions[k], hero=['繆','洛克','蒂普'][k],area=['美國50州','歐洲','亞洲'][k];
-document.documentElement.lang='zh-TW';
+document.documentElement.lang=cn?'zh-CN':'zh-TW';
 document.title='跟著'+hero+'旅行！'+area+'地圖測驗';
 const art=document.querySelector('.muse-splash,.rock-splash,.deep-art')||$('rockSplashMenu')?.parentElement;
 if(art){
@@ -749,6 +751,7 @@ if(art){
  plaque.id='twQuizLogo';
  plaque.style.cssText='position:absolute;pointer-events:none;z-index:3;box-sizing:border-box;display:grid;place-content:center;text-align:center;color:#fff2bb;border:double .85cqw #ffcb72;box-shadow:0 0 0 .35cqw #321638,0 1cqw 1.8cqw #12002988,inset 0 0 1.8cqw #12031b;border-radius:48% 48% 30% 30%/35% 35% 24% 24%;font:900 7.4cqw/1.07 "PingFang TC","Microsoft JhengHei",sans-serif;text-shadow:0 .5cqw .2cqw #130920;background:radial-gradient(ellipse,'+['#295a99,#102458','#6b3287,#2e103d','#16476b,#10173e'][k]+');'+['top:6%;height:20%;left:14%;width:72%','top:9.4%;height:19.5%;left:12%;width:76%','top:12%;height:18%;left:14%;width:72%'][k];
  plaque.innerHTML='<span style="font-size:4cqw;line-height:1.45">✦ 跟著'+hero+'旅行 ✦</span>'+area+'<strong style="font-size:10.2cqw;color:#ffda86">地圖測驗</strong>';
+ if(cn)plaque.innerHTML=display(plaque.innerHTML);
  art.append(plaque);
 }
 const parts={'アジア':'亞洲','日連続':'天連續遊玩','通常衣装・見返り':'日常服裝・回眸','共有先でXを選ぶと画像付きで投稿できます。':'在分享選單選擇 X，就能附圖發文。','Xが見つからない場合は、共有先を左にスワイプして『その他』から選択してください。':'找不到 X 時，請向左滑動應用程式列表，選擇「更多」。','ヶ国・':'國・','件の豆知識を発見':'則已發現的小知識','は購入版の機能です':'是完整版功能','を獲得しました！ ハンガーから着替えられます。':'已解鎖！點選衣架即可換裝。','を解放！ ハンガーから着替えられます。':'已解鎖！點選衣架即可換裝。','ざんねん…':'好可惜…','正解は':'正確答案是','また後で出題されます':'稍後會再考一次','不正解':'答錯了','正解！':'答對了！','ニックネーム':'別稱','ヒント':'提示','州都は':'州首府是','首都は':'首都是','国旗':'國旗','地図クイズ':'地圖測驗','地図から探してタップ':'請在地圖上點選','ミス':'答錯','間違えた回数':'答錯次數','正解率':'答對率','タイム':'用時','自己ベスト更新':'刷新個人紀錄','回':'次','か国':'國','の国・地域':'個國家與地區','の仲間とも、旅に出てみませんか？':'的朋友也在等你，一起旅行吧！','と行く！':'陪你玩！','ボイス':'語音','です。':'。','クリア！':'挑戰成功！','を探して':'在哪裡？','をタップ':'，請點選','つぎへ':'下一題','隣の国':'鄰國'};
@@ -760,6 +763,11 @@ for(const [jp,tw,cap,ct,nick,nt] of rows){
 const pattern=new RegExp(Object.keys(parts).sort((a,b)=>b.length-a.length).map(x=>{const y=x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');return /^[ァ-ヶー]{1,3}$/.test(x)?'(?<![ァ-ヶー])'+y+'(?![ァ-ヶー])':y}).join('|'),'gu');
 const has=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 function translate(v){
+ const text=translateChinese(v);
+ if(!cn)return text;
+ return display(text).replace(/(\d+)ヶ国/g,k===2?'$1个国家和地区':'$1个国家').replace('大きさ比較','面积比较');
+}
+function translateChinese(v){
  const t=v.trim();
  if(!t)return v;
  if(/^🔥\d+日連続$/.test(t))return v.replace(/🔥(\d+)日連続/,'🔥連續$1天');
@@ -883,24 +891,25 @@ const tips={
 function tip(el){
  if(!/^(H3|P|LI|SPAN|FIGCAPTION)$/.test(el.tagName)||el.childElementCount>4||!/[ぁ-ヿ]/.test(el.textContent)||el.querySelector('button,input,svg,.map-help-icon'))return;
  const key=el.textContent.replace(/\s+/g,'');
- if(has(tips,key))el.innerHTML=tips[key];
+ if(has(tips,key))el.innerHTML=display(tips[key]).replace('lang=zh-TW',cn?'lang=zh-CN':'lang=zh-TW');
 }
 const rendered=new WeakMap();
 function processText(node){
  const p=node.parentElement;
- if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
+ if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  let v=node.data;
  if(p.id==='factText'&&/[ぁ-ん]/.test(v)){
   const meta=$('metaText')?.textContent||'';
-  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>meta.startsWith((k?jp:en)+'（')||meta.startsWith(tw+'（')||(!k&&v.includes('州都は「'+cap+'」')));
+  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>meta.startsWith((k?jp:en)+'（')||meta.startsWith(display(tw)+'（')||(!k&&v.includes('州都は「'+cap+'」')));
   if(row)v=row[6]+(k?'':' 州首府是'+row[3]+'。');
  }
- const next=translate(v);
+ const next=(cn&&window.cnTopic?.(node.data,node))||translate(v);
  rendered.set(node,next);
  if(node.data!==next)node.data=next;
 }
 function attr(el,key){
+ if(el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
  const v=el.getAttribute(key);
  if(!v)return;
  const out=translate(v);
@@ -914,6 +923,7 @@ function visit(el){
  tip(el);
  for(const child of el.childNodes)visit(child);
 }
+document.title=display(document.title);
 visit(document.body);
 new MutationObserver(list=>{
  for(const m of list){

@@ -1,0 +1,25 @@
+{
+  "id": "/japan/zh-CN",
+  "name": "日本47都道府县地图测验",
+  "short_name": "日本47都道府县地图测验",
+  "lang": "zh-CN",
+  "start_url": "/japan/?lang=zh-CN",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c2766",
+  "theme_color": "#1c2766",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

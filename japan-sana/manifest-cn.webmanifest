@@ -1,0 +1,25 @@
+{
+  "id": "/japan-sana/zh-CN",
+  "name": "纱奈的日本地图测验",
+  "short_name": "纱奈的日本地图测验",
+  "start_url": "/japan-sana/?lang=zh-CN",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff0f2",
+  "theme_color": "#b84b67",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "zh-CN"
+}

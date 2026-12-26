@@ -1,0 +1,25 @@
+{
+  "id": "/europe-rock/zh-CN",
+  "name": "洛克的欧洲地图测验",
+  "short_name": "洛克的欧洲地图测验",
+  "start_url": "/europe-rock/?lang=zh-CN",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6eafa",
+  "theme_color": "#7651a0",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "lang": "zh-CN"
+}

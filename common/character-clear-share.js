@@ -10,7 +10,9 @@
   const path = location.pathname.split('/')[1], ed = editions[path];
   const ko = path!=='asia-deep' && location.pathname.endsWith('/en.html') && new URLSearchParams(location.search).get('lang')==='ko';
   const en = ko || document.documentElement.lang === 'en';
-  const tw = !!ed && !en && new URLSearchParams(location.search).get('lang')==='zh-TW';
+  const locale=new URLSearchParams(location.search).get('lang');
+  const cn=locale==='zh-CN'&&!en;
+  const tw = !!ed && !en && (cn||locale==='zh-TW');
   if(tw){
     const [name,game,unit,place]={
       'japan-sana':['紗奈','日本47都道府縣地圖測驗','個都道府縣','日本'],
@@ -39,7 +41,7 @@
   }
   const card = document.getElementById('completeCard');
   if (!ed || !card || card.querySelector('[data-clear-share]')) return;
-  const canonical = 'https://sao8-quiz.github.io/' + path + (ko ? '/en.html?lang=ko' : en ? '/en.html' : tw ? '/?lang=zh-TW' : '/');
+  const canonical = 'https://sao8-quiz.github.io/' + path + (ko ? '/en.html?lang=ko' : en ? '/en.html' : tw ? '/?lang='+locale : '/');
   const get = id => document.getElementById(id);
   const txt = id => (get(id)?.textContent || '').trim();
   const labels = ko ? {regionOrder:'지역순',alpha:'ABC순',capital:path==='usa-muse'?'주도':'수도',random:'무작위',regional:'지역순',typing:'직접 입력',silhouette:'윤곽',flag:'깃발',reverseEasy:'찾기 Lv.1',reverseBlock:'찾기 Lv.2',reverseMid:'찾기 Lv.3',reverse:'찾기 Lv.4',kana:'ABC순',weak:'복습',capitalRandom:'소재지 무작위',capitalKana:'소재지 ABC순',capitalWeak:'소재지 복습',capitalReverse:'소재지 찾기'} : tw ? {regionOrder:'依地區',alpha:'ABC順序',capital:'州首府',random:'隨機',regional:'依地區',typing:'輸入漢字',silhouette:'看輪廓',flag:'旗幟',reverseEasy:'找位置 Lv.1',reverseBlock:'找位置 Lv.2',reverseMid:'找位置 Lv.3',reverse:'找位置 Lv.4',kana:'五十音',weak:'易錯題',capitalRandom:'首府隨機',capitalKana:'首府五十音',capitalWeak:'易錯首府',capitalReverse:'首府找位置'} : en ? {
@@ -132,15 +134,15 @@
     const mode = label + (region ? (en ? ' ('+region+')' : '（'+region+'）') : '');
     let miss = null, time = '';
     if (!study) {
-      const mm = (detail + ' ' + accuracy).match(en ? /(?:mistakes|misses|오답)\s*:?\s*(\d+)/i : /(?:答錯(?:次數\s*[:：])?\s*|ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
+      const mm = (detail + ' ' + accuracy).match(en ? /(?:mistakes|misses|오답)\s*:?\s*(\d+)/i : /(?:答[錯错](?:次[數数]\s*[:：])?\s*|ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
       if (mm) miss = Number(mm[1]);
-      else if (en ? /no mistakes|모두 정답/i.test(accuracy) : /一度も間違えませんでした/.test(accuracy)) miss = 0;
+      else if (en ? /no mistakes|모두 정답/i.test(accuracy) : /全部答对|全部答對|一度も間違えませんでした/.test(accuracy)) miss = 0;
       else if (path === 'japan-sana') {
         const saved = readSana(key);
         if (Number.isInteger(saved?.wrong) && saved.wrong >= 0) miss = saved.wrong;
         else if (get('sanaPerfect') && !get('sanaPerfect').hidden) miss = 0;
       }
-      const tm = detail.match(en ? /(?:Time|시간)\s+(\d+:\d{2})/i : /(?:タイム|用時)\s*(\d+分\s*\d+秒)/);
+      const tm = detail.match(en ? /(?:Time|시간)\s+(\d+:\d{2})/i : /(?:タイム|用時|用时)\s*(\d+分\s*\d+秒)/);
       if (tm && tm[1]!=='0:00' && !/^0分\s*0秒$/.test(tm[1])) time = tm[1];
     }
     const museRun=timedEdition&&!study?museOutcome(key,region?reg.value:''):null;
@@ -160,12 +162,12 @@
       const message = [title,'Mode: '+mode,count,...metrics,study?'Try it for free!':'Can you beat my score?', '#MapQuiz #Geography #'+ed.tag+' #'+ed.name+'Chan'].join('\n');
       return {mode,count,metrics,message,study,miss,best,key,regionValue:region ? reg.value : ''};
     }
-    const best = !study && miss===0 && (/刷新個人紀錄|自己ベスト(?:更新|記録)/.test(detail)||!!museRun?.best);
+    const best = !study && miss===0 && (/刷新个人记录|刷新個人紀錄|自己ベスト(?:更新|記録)/.test(detail)||!!museRun?.best);
     if(tw){
       const count=score[2]+(key.startsWith('capital')?'題':ed.unit);
       const metrics=[time&&'用時 '+time,miss!==null&&(miss===0?'全部答對！':'答錯 '+miss+' 次'),best&&'個人最佳紀錄！'].filter(Boolean);
       const message=['我和'+ed.name+'一起完成了「'+ed.game+'」！','模式：'+mode,'範圍：'+count,...metrics,'#地圖測驗 #'+ed.place+'旅遊 #'+ed.name].join('\n');
-      return {mode,count,metrics,message,study,miss,best,key,regionValue:region?reg.value:''};
+      return {mode,count,metrics,message:cn&&window.quizHans?window.quizHans(message):message,study,miss,best,key,regionValue:region?reg.value:''};
     }
     const count = score[2] + (key.startsWith('capital') ? '問' : ed.unit);
     const metrics = [time && 'タイム '+time, miss!==null && (miss===0?'ノーミス達成！':'ミス '+miss+'回'), best && '自己ベスト！'].filter(Boolean);
@@ -290,6 +292,7 @@
     ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
   }
   function fit(ctx,s,x,y,size,max,bold=true) {
+    if(cn&&window.quizHans)s=window.quizHans(s);
     do {ctx.font=(bold?'bold ':'')+size+'px "Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif';size-=2;} while(ctx.measureText(s).width>max && size>16);
     ctx.fillText(s,x,y);
   }

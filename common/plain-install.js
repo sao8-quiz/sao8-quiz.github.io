@@ -5,7 +5,7 @@
   const desktop = !(navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
     || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
   const tw = !en && new URLSearchParams(location.search).get('lang') === 'zh-TW';
-  const url = new URL(location.pathname.endsWith('/en.html') ? (new URLSearchParams(location.search).get('lang')==='ko'?'./en.html?lang=ko':'./en.html') : tw ? './?lang=zh-TW' : './', location.href).href;
+  const url = new URL(location.pathname.endsWith('/en.html') ? (new URLSearchParams(location.search).get('lang')==='ko'?'./en.html?lang=ko':'./en.html') : new URLSearchParams(location.search).get('lang')==='zh-CN' ? './?lang=zh-CN' : tw ? './?lang=zh-TW' : './', location.href).href;
   let installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let pending, refresh;
   if ('serviceWorker' in navigator) {
@@ -426,6 +426,6 @@
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=2';
+ script.src='../common/title-preferences.js?v=4';
  document.head.appendChild(script);
 })();

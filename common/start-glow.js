@@ -377,7 +377,7 @@
 })();
 
 /* The Japanese and English Sana pages share direct language links. */
-if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')) {
+if (document.getElementById('sanaTitle') && document.getElementById('sanaStart') && new URLSearchParams(location.search).get('lang')!=='zh-CN') {
   const localeScript = document.createElement('script');
   localeScript.src = new URL('../japan-sana/sana-tw.js?v=3', document.currentScript.src).href;
   document.head.appendChild(localeScript);
@@ -426,7 +426,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src=document.getElementById('deepStart')?'../common/title-preferences.js?v=3':'../common/title-preferences.js?v=3';
+ script.src='../common/title-preferences.js?v=4';
  document.head.appendChild(script);
 })();
 

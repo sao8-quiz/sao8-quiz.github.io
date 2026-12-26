@@ -7,17 +7,37 @@
   const area={"usa-muse":"usa","japan-sana":"japan","europe-rock":"europe","usa":"usa","japan":"japan","europe-hybrid":"europe","asia-hybrid":"asia"}[base];
   const locale=new URLSearchParams(location.search).get('lang');
   const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
-  if(area){
+  const deep=base==='asia-deep';
+  const cn=(area||deep)&&locale==='zh-CN'&&!/\/(en|ko)\.html$/.test(location.pathname);
+  if(cn&&!document.querySelector('script[data-quiz-cn]')){
+   // Use the same Chinese translations and game model for both writing systems.
+   const modules=['common/quiz-cn','common/cn-tours'];
+   if(base==='japan-sana')modules.push('japan-sana/sana-tw');
+   else if(deep||/-muse$|-rock$/.test(base))modules.push('common/character-tw');
+   else{
+    modules.push('common/plain-tw-install');
+    if(base==='japan')modules.push('common/plain-tw-tips');
+    modules.push('common/plain-tw');
+   }
+   for(const id of modules){
+    const script=document.createElement('script');
+    script.async=false;
+    script.dataset.quizCn=id;
+    script.src='../'+id+'.js?v=cn1';
+    document.head.append(script);
+   }
+  }
+  if(area||deep){
    function shortcut(){
-    if(!korean&&locale!=='zh-TW')return;
+    if(!cn&&locale!=='zh-TW'&&!korean)return;
     for(const a of document.querySelectorAll('.us-switch,#mapLangSwitch')){
-     const url=new URL(korean?'./':'en.html?lang=ko',location.href);
+     const url=new URL(korean?'./':cn?(deep?'ko.html':'en.html?lang=ko'):'./?lang=zh-CN',location.href);
      if(base!=='usa-muse')url.searchParams.set('play','1');
      a.href=url.href;
-     a.lang=a.hreflang=korean?'ja':'ko';
-     a.title=korean?'日本語':'한국어';
+     a.lang=a.hreflang=korean?'ja':cn?'ko':'zh-CN';
+     a.title=korean?'日本語':cn?'한국어':'简体中文';
      a.setAttribute('aria-label',a.title);
-     a.textContent=korean?'日':'한';
+     a.textContent=korean?'日':cn?'한':'简中';
     }
    }
    shortcut();
@@ -32,15 +52,19 @@
    }
   }
   const link=document.querySelector('#langSwitch,.hybrid-switches .pt-lang,.hybrid-switches a,#plainLocale');
+  if(!link&&base==='japan'){
+   // Direct play keeps the title detached until the player returns.
+   document.addEventListener('plain-title-open',mount,{once:true});
+   return;
+  }
   if(!link||document.getElementById('quizLanguage'))return;
-  const deep=base==='asia-deep';
-  const current=korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
+  const current=cn?'zh-CN':korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
    new URLSearchParams(location.search).get('lang')==='zh-TW'?'zh-TW':'ja';
   const names={ja:'日本語',en:'English','zh-TW':'繁體中文'};
-  if(deep||area)names.ko='한국어';
+  if(deep||area){names['zh-CN']='简体中文';names.ko='한국어'}
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
-  const flags={ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
-  const label={ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
+  const flags={'zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
+  const label={'zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
   let stack=link.parentElement;
   if(legacy){
    const head=document.querySelector('.header'), old=document.getElementById('themeBtn');
@@ -115,7 +139,7 @@
    if(to===current||!choices.includes(to))return;
    const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?(deep?'ko.html':'en.html'):''),location.href);
    if(to==='ko'&&!deep)url.searchParams.set('lang','ko');
-   if(to==='zh-TW')url.searchParams.set('lang','zh-TW');
+   if(to==='zh-TW'||to==='zh-CN')url.searchParams.set('lang',to);
    location.assign(url.href);
   };
   window.addEventListener('pageshow',()=>{select.value=current});
