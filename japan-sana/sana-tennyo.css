@@ -48,3 +48,8 @@
 /* Square poses use the full idle height. Keep the original drag coordinates. */
 #sanaMap[data-tennyo][href^="tennyo/"]{width:310px;x:var(--sana-pose-x,685.5px)}
 @keyframes sanaSilkTurn{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+@media(prefers-reduced-motion:no-preference){
+ #sanaTitleTennyo img{animation:sanaTitleHover 4.6s ease-in-out infinite}
+}
+@keyframes sanaTitleHover{0%,100%{translate:0 .45%}50%{translate:0 -.45%}}
+#sanaMap[data-miko]:is(.sana-reward-spin,.sana-reward-wave){scale:1.17}

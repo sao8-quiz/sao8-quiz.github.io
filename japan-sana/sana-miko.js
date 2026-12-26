@@ -18,7 +18,7 @@ window.SanaMiko=(()=>{
  const art={};
  for(const name of ['idle','wave','correct','wrong','think','sleep','clear','cry','lookback','walk','held','presenter'])art[name]=asset(name);
  art.walk+='?v=2';
- Object.assign(art,{idleMotion:art.idle,heldStill:art.held,strollWalk:art.walk,peekBlink:art.think,nod:art.sleep,spin:art.lookback});
+ Object.assign(art,{idleMotion:art.idle,heldStill:art.held,strollWalk:art.walk,peekBlink:art.think,nod:art.sleep,spin:asset('spin')});
  // Keep the original storage key for players who already earned the outfit.
  function award(run,paid,codes){
   if(!paid||lv3||!run||run.sanaTrialAnswers||run.mode!=='reverseMid')return;
