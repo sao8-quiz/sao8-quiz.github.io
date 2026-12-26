@@ -200,7 +200,7 @@
       buy.addEventListener("click", function(){ TB.track("trial_title_buy", "title"); });
     }
     if (!FR().length) return;
-    ["sana","muse","rock"].forEach(function(key){
+    ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
       catalog.src="../common/"+key+"-gifts.js";
@@ -226,6 +226,7 @@
     function schedule(ms){ clearTimeout(timer); timer = setTimeout(visit, ms); }
     function hidden(){ return title.hidden || getComputedStyle(title).display === "none" || document.hidden; }
     function giftCatalog(key){
+      if(key==="deep") return window.DeepGifts;
       if(key==="rock") return window.RockGifts;
       if(key==="muse") return window.MuseGifts;
       if(key==="sana") return window.SanaGifts;
