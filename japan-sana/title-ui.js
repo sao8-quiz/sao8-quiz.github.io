@@ -277,6 +277,15 @@ function setup(){
  const helpPanel=help.querySelector('.map-help-panel'),installPanel=installGuide.querySelector('.map-help-panel'),installSection=help.querySelector('#mapHelpInstallSection');
  function moveInstall(to){if(installSection&&installSection.parentElement!==to)to.appendChild(installSection);}
  const profile=document.getElementById('titleProfile');
+ const origin=profile.querySelector('#titleProfileName + small');
+ if(origin){
+  const aside=document.createElement('span');
+  const copy={ja:'でも実は....',en:'But actually....','zh-CN':'但其实....','zh-TW':'但其實....',ko:'그런데 사실....',es:'Pero en realidad....'};
+  aside.textContent=copy[new URLSearchParams(location.search).get('lang')||document.documentElement.lang]||copy.ja;
+  aside.className='sana-profile-hint';
+  aside.style.cssText='display:block;text-align:center;color:#ffde8c;font-size:.77em;line-height:1.32;margin-top:.12em;font-weight:600';
+  origin.after(aside);
+ }
  profile.querySelector('button').addEventListener('click',()=>{
   profile.open=false;
   profile.querySelector('summary').focus();
