@@ -691,9 +691,9 @@ svg.jpmap{ width:100%; max-width:100%; height:auto; max-height:100%; display:blo
 .sana-look.sana-maid-look:disabled{cursor:default;opacity:1}
 #sanaMikoNotice[hidden]{display:none}
 #sanaMikoNotice{font-weight:800;text-align:center;color:var(--accent);margin:5px 0}
-#sanaMap[data-miko].sana-reward-spin{animation:miko-turn .75s ease-in-out both}
-@keyframes miko-turn{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-@media(prefers-reduced-motion:reduce){#sanaMap[data-miko].sana-reward-spin{animation:none}}
+#sanaMap:is([data-miko],[data-maid]).sana-reward-spin{animation:sana-costume-turn .75s ease-in-out both}
+@keyframes sana-costume-turn{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@media(prefers-reduced-motion:reduce){#sanaMap:is([data-miko],[data-maid]).sana-reward-spin{animation:none}}
 #sanaCloset{box-sizing:border-box}
 #sanaClosetClose{position:sticky;bottom:0;z-index:1}
 #sanaYukataNotice{color:var(--accent);font-weight:800;font-size:.95rem;text-align:center;margin:8px 0}
@@ -953,7 +953,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
 <script src="sana-miko.js?v=turn1"></script>
 <script src="sana-tennyo.js?v=sky3"></script>
 <script src="title-ui.en.js?v=wardrobe3"></script>
-<script src="sana-maid-assets.js?v=20261219-1"></script>
+<script src="sana-maid-assets.js?v=turn12"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
 <script src="sana-presenter-assets.js?v=20261219-3"></script>
@@ -3075,6 +3075,7 @@ var TRIVIA_DATA = {
     if(!sanaEnabled)sanaLocalStop();
     if(hide||(autoTourState&&autoTourState.active))sanaProneStop();
     img.toggleAttribute('data-miko',wearingMiko());
+    img.toggleAttribute('data-maid',sanaLook==='maid');
     img.toggleAttribute('data-tennyo',wearingTennyo());
     if((miko&&img.getAttribute('href')===miko.art.presenter)||(tennyo&&img.getAttribute('href')===tennyo.art.presenter))img.setAttribute('href',sanaImage(sanaState));
     var presenter=sanaPresenterSync(hide);
