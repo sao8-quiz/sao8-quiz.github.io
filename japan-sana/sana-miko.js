@@ -4,12 +4,12 @@ window.SanaMiko=(()=>{
  const key='japan47_sana_miko_perfect';
  const locale=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const labels={
-  ja:["巫女サナ","購入版で逆引きLv.4を全国クリア（ミスありでもOK）",'巫女服','巫女服を解放！ ハンガーから着替えられます。','さらに秘密の衣装も！','選択中','着替える',"逆引きLv.4で全国クリア\n巫女サナを解放！\nミスありでもOK"],
-  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.4. Mistakes are OK!",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Plus a secret outfit!','Wearing','Wear',"Unlock Miko Sana by clearing all 47 prefectures in Find Lv.4. Mistakes are OK!"],
-  'zh-TW':["巫女紗奈","完整版找位置 Lv.4 全國 47 都道府縣通關（答錯也可以）",'巫女服','巫女服已解鎖！點選衣架即可換裝。','還有隱藏服裝！','使用中','換裝',"找位置 Lv.4 全國 47 都道府縣通關即可解鎖巫女紗奈！答錯也可以。"],
-  'zh-CN':["巫女纱奈","完整版找位置 Lv.4 全国 47 都道府县通关（答错也可以）",'巫女服','巫女服已解锁！点击衣架即可换装。','还有隐藏服装！','使用中','换装',"找位置 Lv.4 全国 47 都道府县通关即可解锁巫女纱奈！答错也可以。"],
-  ko:["무녀 사나","정식판에서 지도 찾기 Lv.4 전국 47개 도도부현 클리어 (실수해도 OK)",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','비밀 의상도 있어요!','착용 중','입기',"지도 찾기 Lv.4에서 전국 47개 도도부현을 클리어하면 무녀 사나가 열려요! 실수해도 괜찮아요."],
-  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 4 de búsqueda. Se permiten errores.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡Otro traje secreto!','En uso','Usar',"Desbloquea a Sana de miko al completar las 47 prefecturas en el nivel 4 de búsqueda. ¡Puedes cometer errores!"]
+  ja:["巫女サナ","購入版で逆引きLv.4を全国クリア",'巫女服','巫女服を解放！ ハンガーから着替えられます。','さらに秘密の衣装も！','選択中','着替える',"逆引きLv.4で全国クリア\n巫女サナを解放！"],
+  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.4.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Plus a secret outfit!','Wearing','Wear',"Unlock Miko Sana by clearing all 47 prefectures in Find Lv.4."],
+  'zh-TW':["巫女紗奈","完整版找位置 Lv.4 全國 47 都道府縣通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','還有隱藏服裝！','使用中','換裝',"找位置 Lv.4 全國 47 都道府縣通關即可解鎖巫女紗奈！"],
+  'zh-CN':["巫女纱奈","完整版找位置 Lv.4 全国 47 都道府县通关",'巫女服','巫女服已解锁！点击衣架即可换装。','还有隐藏服装！','使用中','换装',"找位置 Lv.4 全国 47 都道府县通关即可解锁巫女纱奈！"],
+  ko:["무녀 사나","정식판에서 지도 찾기 Lv.4 전국 47개 도도부현 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','비밀 의상도 있어요!','착용 중','입기',"지도 찾기 Lv.4에서 전국 47개 도도부현을 클리어하면 무녀 사나가 열려요!"],
+  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 4 de búsqueda.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡Otro traje secreto!','En uso','Usar',"Desbloquea a Sana de miko al completar las 47 prefecturas en el nivel 4 de búsqueda."]
  };
  const text=labels[locale]||labels.ja;
  let earned=false,pending=false;

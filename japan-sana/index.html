@@ -948,8 +948,10 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<script src="sana-miko.js?v=lv4"></script>
-<script src="title-ui.js?v=lv4"></script>
+<link rel="stylesheet" href="sana-tennyo.css">
+<script src="sana-miko.js?v=sky1"></script>
+<script src="sana-tennyo.js"></script>
+<script src="title-ui.js?v=sky1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -1068,6 +1070,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     <div class="score-big" id="completeScore">0 / 47</div>
     <div id="sanaPerfect" hidden>🏅 ノーミス達成！ おめでとう！</div>
     <div id="sanaYukataNotice" role="status" hidden></div>
+    <div id="sanaTennyoNotice" role="status" hidden></div>
     <div id="sanaMikoNotice" role="status" hidden></div>
     <div id="sanaMaidNotice" role="status" hidden>🌸 和風メイド服を解放！ ハンガーから着替えられます。</div>
     <div class="restart-row">
@@ -3539,6 +3542,14 @@ var TRIVIA_DATA = {
   var sanaMaid = window.SANA_MAID_ASSETS || {};
   var sanaMaidReady = ['idle','correct','wrong','think','sleep','clear','held','walk','cry','heldStill','wave','strollWalk','peekBlink','idleMotion','lookback','nod','spin'].every(function(k){return typeof sanaMaid[k]==='string';});
   if(sanaMaidReady){SANA_LOOKS.maid=sanaMaid;SANA_LOOKBACK.maid=sanaMaid.lookback;SANA_NOD.maid=sanaMaid.nod;SANA_SPIN.maid=sanaMaid.spin;}
+  var tennyo=window.SanaTennyo;
+  function wearingTennyo(){return !!(tennyo&&sanaLook==='tennyo'&&tennyo.canWear(!TRIAL_BUILD));}
+  if(tennyo){
+    SANA_LOOKS.tennyo=tennyo.art;
+    SANA_LOOKBACK.tennyo=tennyo.art.lookback;
+    SANA_NOD.tennyo=tennyo.art.nod;
+    SANA_SPIN.tennyo=tennyo.art.spin;
+  }
   var miko=window.SanaMiko;
   if(miko){
     SANA_LOOKS.miko=miko.art;
@@ -3589,7 +3600,7 @@ var TRIVIA_DATA = {
   function sanaProneRest(){
     var fx=window.sanaExtraMotion,svg=document.getElementById('jpmap');
     if(!fx||!svg||!sanaEnabled||sanaReduced.matches||sanaGesture||sanaJourney||sanaState!=='idle'||document.getElementById('sanaMap').style.visibility==='hidden')return false;
-    if(!fx.prone(svg,sanaLook,sanaReduced.matches))return false;
+    if(wearingTennyo()||!fx.prone(svg,sanaLook,sanaReduced.matches))return false;
     sanaProneActive=true;sanaLast=Date.now();sanaHold=sanaLast+11000+Math.floor(Math.random()*7001);
     sanaVisibility();return true;
   }
@@ -3599,9 +3610,9 @@ var TRIVIA_DATA = {
     if(hide||!autoTourState||!autoTourState.active||!game||game.mode!=='autoTour'){
       fx.stop(svg,'sanaPresenter');return false;
     }
-    if(wearingMiko()){
+    if(wearingMiko()||wearingTennyo()){
       fx.stop(svg,'sanaPresenter');
-      document.getElementById('sanaMap').setAttribute('href',miko.art.presenter);
+      document.getElementById('sanaMap').setAttribute('href',wearingTennyo()?tennyo.art.presenter:miko.art.presenter);
       return false;
     }
     return fx.presenter(svg,sanaLook,sanaReduced.matches,autoTourState.paused);
@@ -3679,6 +3690,7 @@ var TRIVIA_DATA = {
     if(!sanaEnabled)sanaLocalStop();
     if(hide||(autoTourState&&autoTourState.active))sanaProneStop();
     img.toggleAttribute('data-miko',wearingMiko());
+    img.toggleAttribute('data-tennyo',wearingTennyo());
     if(miko&&img.getAttribute('href')===miko.art.presenter)img.setAttribute('href',sanaImage(sanaState));
     var presenter=sanaPresenterSync(hide);
     img.style.visibility = (hide||sanaLocalActive||sanaProneActive||presenter) ? 'hidden' : 'visible';
@@ -3699,7 +3711,9 @@ var TRIVIA_DATA = {
   var SANA_HOME={x:760,y:670,w:235,h:310};
   var sanaReduced=matchMedia('(prefers-reduced-motion: reduce)');
   function sanaAsset(p){var img=document.getElementById('sanaMap');img.setAttribute('href',sanaImage(p));}
-  function sanaXY(x,y){var img=document.getElementById('sanaMap');img.setAttribute('x',x);img.setAttribute('y',y);}
+  function sanaXY(x,y){var img=document.getElementById('sanaMap');img.setAttribute('x',x);img.setAttribute('y',y);
+    if(tennyo)tennyo.trail(img,wearingTennyo()&&!sanaReduced.matches&&sanaJourney&&img.matches('.sana-walk,.sana-stroll'));
+  }
   function sanaHome(){
     sanaLocalStop();sanaProneStop();
     var img=document.getElementById('sanaMap'), layer=document.getElementById('mapZoomLayer');
@@ -3714,6 +3728,7 @@ var TRIVIA_DATA = {
   // Two light steps per four-frame cycle (maid 540 ms, other outfits 560 ms).
   function sanaStepLift(ms){
     if(sanaReduced.matches)return 0;
+    if(wearingTennyo())return 18+12*Math.sin(ms/430);
     var step=sanaLook==='maid'?270:280;
     return 9*Math.pow(Math.sin(Math.PI*ms/step),2);
   }
@@ -3841,7 +3856,7 @@ var TRIVIA_DATA = {
       j.y=baseY;
       setPose('peek');
     }
-    faceDirection();pickMode(lastNow,false);
+    faceDirection();pickMode(lastNow,wearingTennyo());
     function frame(now){
       if(sanaJourney!==j)return;
       if(document.hidden||!sanaStrollEnabled||img.style.visibility==='hidden'){sanaFinish();return;}
@@ -3968,6 +3983,12 @@ var TRIVIA_DATA = {
         try{localStorage.setItem('japan47_sana_look',sanaLook)}catch(e){}
         sanaFinish();updateAvatar();buildCloset();closet.close();
       });
+      if(tennyo)tennyo.add(looksList,!TRIAL_BUILD,wearingTennyo(),function(){
+        if(!tennyo.canWear(!TRIAL_BUILD))return;
+        sanaLook='tennyo';
+        try{localStorage.setItem('japan47_sana_look',sanaLook)}catch(e){}
+        sanaFinish();updateAvatar();buildCloset();closet.close();
+      });
     }
     document.getElementById('sanaHanger').addEventListener('click',function(){buildCloset();if(!closet.open)closet.showModal();});
     document.getElementById('sanaClosetClose').addEventListener('click',function(){closet.close();});
@@ -4005,6 +4026,7 @@ var TRIVIA_DATA = {
 var UNLOCK_KEY = "sao8_japansana_unlock", UNLOCK_HASH = "e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
   if(savedLook==='maid'&&canWearSanaMaid())sanaLook='maid';
+  if(savedLook==='tennyo'&&tennyo&&tennyo.canWear(!TRIAL_BUILD))sanaLook='tennyo';
   if(savedLook==='miko'&&miko&&miko.canWear(!TRIAL_BUILD))sanaLook='miko';
 function relockSana(){
   if(TRIAL_BUILD)return;
@@ -4700,6 +4722,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     document.getElementById('sanaMaidNotice').hidden=!sanaMaidNew;
     sanaMaidNew=false;
     if(miko)miko.notify();
+    if(tennyo)tennyo.notify();
     var completeSana=document.getElementById('sanaComplete');
     completeSana.classList.remove('sana-perfect');void completeSana.offsetWidth;
     completeSana.classList.toggle('sana-perfect',perfect);
@@ -5051,7 +5074,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       playCorrectSound(game.streak + 1);
       game.correct++;
       game.streak++;
-      if (markAsDone) { game.answered[currentCode] = true; learned[currentCode] = true; saveLearned(); recordSanaMaidClear(game); if(miko)miko.award(game,!TRIAL_BUILD,codes); }
+      if (markAsDone) { game.answered[currentCode] = true; learned[currentCode] = true; saveLearned(); recordSanaMaidClear(game); if(miko)miko.award(game,!TRIAL_BUILD,codes); if(tennyo)tennyo.award(game,!TRIAL_BUILD,codes); }
       celebrateStat();
     } else {
       playWrongSound();
@@ -5114,6 +5137,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     }
     els.nextBtn.textContent = isLastAnswer ? "終了 →" : "つぎへ →";
     els.nextBtn.classList.add("show");
+    if(isCorrect&&sanaEnabled&&wearingTennyo()&&!sanaReduced.matches)tennyo.bloom();
     if(isCorrect&&!sanaLocalReward(currentCode,rewardWeak))sanaReward(game.streak,game.mode,rewardWeak);
   }
 
@@ -5992,6 +6016,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
         "jpq_sound_v1","jpq_theme_v1","jpq_reverse_region_v1","jpq_tour_speed_v1",
         "japan47_sana_look","japan47_sana_visible","japan47_sana_title_pose","japan47_sana_title_voice",SANA_MAID_KEY,SANA_YUKATA_KEY];
       if(miko)resetKeys.push(miko.key);
+      if(tennyo)resetKeys.push(tennyo.key);
       try{resetKeys.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
       try{sessionStorage.setItem("japan47_sana_title_launch_once","1");}catch(e){}
       location.reload();return;
@@ -6029,7 +6054,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
   function sanaConnectTitle(){
     document.getElementById("sanaTitleBack").addEventListener("click",sanaReturnTitle);
-    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockSana,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,isMiko:wearingMiko,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
+    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockSana,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,isMiko:wearingMiko,isTennyo:wearingTennyo,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
   }
   document.addEventListener("DOMContentLoaded",sanaConnectTitle);
 })();

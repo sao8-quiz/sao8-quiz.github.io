@@ -42,7 +42,11 @@ function sanaResetNotice(){
   const mikoTitle=new Image();
   mikoTitle.id='sanaTitleMiko';mikoTitle.className='sana-splash-art';
   mikoTitle.hidden=true;mikoTitle.alt='';mikoTitle.setAttribute('aria-hidden','true');
-  normal.after(mikoTitle);
+  const sky=document.createElement('div'),celestial=new Image();
+  sky.id='sanaTitleTennyo';sky.className='sana-splash-art';sky.hidden=true;
+  celestial.alt='';sky.append(celestial);
+  normal.after(mikoTitle,sky);
+  function tennyoSelected(){return paid&&app?.isTennyo?.();}
   function mikoSelected(){return !!(paid&&app&&app.isMiko&&app.isMiko());}
   const seated=$('sanaTitleSeated');
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');
@@ -133,7 +137,7 @@ function sanaResetNotice(){
     for(const el of [wink,maidWink])el.classList.remove('is-winking');
   }
   function maidSelected(){return !!(paid&&app&&typeof app.isMaid==='function'&&app.isMaid());}
-  function resetToMaidDefault(){if((maidSelected()||mikoSelected())&&pose!=='normal'){pose='normal';remember(poseKey,pose);}}
+  function resetToMaidDefault(){if((maidSelected()||mikoSelected()||tennyoSelected())&&pose!=='normal'){pose='normal';remember(poseKey,pose);}}
   function scheduleWink(){
     stopWink();
     if(screen.hidden||document.hidden||reducedMotion.matches)return;
@@ -142,7 +146,7 @@ function sanaResetNotice(){
     winkTimer=setInterval(function(){
       if(screen.hidden||document.hidden)return;
       sparkleBadge();
-      if(winkNext&&!mikoSelected()&&pose==='normal'&&!screen.hasAttribute('data-loading')){
+      if(winkNext&&!mikoSelected()&&!tennyoSelected()&&pose==='normal'&&!screen.hasAttribute('data-loading')){
         const frame=maid.hidden?wink:maidWink;
         frame.classList.add('is-winking');
         winkEnd=setTimeout(()=>frame.classList.remove('is-winking'),650);
@@ -164,6 +168,7 @@ function sanaResetNotice(){
       for(const art of [normal,maid,mikoTitle,look,crouch,peace,seated,sparkler]){
         art.hidden=art!==selected;
       }
+      sky.hidden=selected!==celestial;
       screen.removeAttribute('data-loading');
       syncFire();
     }
@@ -175,7 +180,9 @@ function sanaResetNotice(){
     maidWink.hidden=!showMaid;
     const showMiko=mikoSelected()&&pose==='normal';
     if(showMiko&&!mikoTitle.hasAttribute('src'))mikoTitle.src='miko/title.webp';
-    const art={normal:showMiko?mikoTitle:showMaid?maid:normal,lookback:look,crouch,peace,seated,sparkler};
+    const showSky=tennyoSelected()&&pose==='normal';
+    if(showSky&&!celestial.hasAttribute('src'))celestial.src='tennyo.webp';
+    const art={normal:showSky?celestial:showMiko?mikoTitle:showMaid?maid:normal,lookback:look,crouch,peace,seated,sparkler};
     showArt(art[pose]||normal);
     kyushu.hidden=!paid;
     trial.hidden=paid;
@@ -351,6 +358,6 @@ try{if(document.getElementById(rootId))setup();else document.addEventListener('D
 
 ;(()=>{
  const preview=document.createElement('script');
- preview.src='./sana-purchase-preview.js?v=lv4';
+ preview.src='./sana-purchase-preview.js?v=sky1';
  document.head.append(preview);
 })();

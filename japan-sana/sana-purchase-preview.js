@@ -19,7 +19,14 @@
  const copy=translations[lang]||translations.ja;
  if(window.SanaMiko){
   copy[2]=SanaMiko.text[0];
-  copy[3]=SanaMiko.text[7];
+  copy[3]=({
+   ja:'衣装の解放条件は\n本編のハンガーで確認！',
+   en:'Select the hanger in the game to see how to unlock each outfit.',
+   'zh-TW':'在遊戲中點選衣架圖示，查看服裝解鎖條件。',
+   'zh-CN':'在游戏中点击衣架图标，查看服装解锁条件。',
+   ko:'게임에서 옷걸이 아이콘을 눌러 의상 해제 조건을 확인하세요.',
+   es:'Selecciona la percha en el juego para ver cómo desbloquear cada traje.'
+  })[lang]||'衣装の解放条件は\n本編のハンガーで確認！';
  }
  if(!copy||!content||!steps||!order||!unlock||!trigger)return;
  const make=(tag,cls,value)=>{
@@ -52,7 +59,7 @@
   gallery.append(card);
  });
  const note=make('div','sana-conditions');
- note.append(make('strong','',copy[4]),make('div','',copy[5]),make('div','',copy[6]));
+ note.append(make('strong','',copy[4]),make('div','',copy[6]));
  const bottom=make('div','sana-actions');
  bottom.append(order,unlock);
  const price=content.querySelector('.purchase-guide-price');
@@ -69,7 +76,16 @@
  if(lang==='en')sub.textContent='One-time purchase';
  if(steps.children.length===4)steps.lastElementChild.remove();
  const info=make('div','sana-benefit-scroll');
- info.append(make('div','sana-extra-heading',copy[0]),gallery,make('div','sana-more',copy[3]),price,sub,note,steps);
+ const more=make('div','sana-more',copy[3]);
+ function showHanger(){
+ const hanger=document.querySelector('#sanaHanger svg')?.cloneNode(true);
+ if(hanger){
+  hanger.style.cssText='width:1.35em;height:1.35em;vertical-align:middle;background:#b54767;color:white;border-radius:50%;padding:.1em;margin-right:.2em';
+  more.prepend(hanger);
+ }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showHanger,{once:true});else showHanger();
+ info.append(make('div','sana-extra-heading',copy[0]),gallery,make('div','sana-extra-heading',window.SanaMiko?.text[4]||''),more,price,sub,note,steps);
  content.replaceChildren(info,bottom);
  guide.addEventListener('toggle',()=>{if(guide.open)info.scrollTop=0});
  const style=make('style','');
