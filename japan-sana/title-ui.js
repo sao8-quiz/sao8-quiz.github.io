@@ -35,6 +35,11 @@
     if(!window.PointerEvent||event.detail===0)countKyushuTap(event);
   },true);
   const normal=$('sanaTitleNormal');
+  const mikoTitle=new Image();
+  mikoTitle.id='sanaTitleMiko';mikoTitle.className='sana-splash-art';
+  mikoTitle.hidden=true;mikoTitle.alt='';mikoTitle.setAttribute('aria-hidden','true');
+  normal.after(mikoTitle);
+  function mikoSelected(){return !!(paid&&app&&app.isMiko&&app.isMiko());}
   const seated=$('sanaTitleSeated');
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,7 +129,7 @@
     for(const el of [wink,maidWink])el.classList.remove('is-winking');
   }
   function maidSelected(){return !!(paid&&app&&typeof app.isMaid==='function'&&app.isMaid());}
-  function resetToMaidDefault(){if(maidSelected()&&pose!=='normal'){pose='normal';remember(poseKey,pose);}}
+  function resetToMaidDefault(){if((maidSelected()||mikoSelected())&&pose!=='normal'){pose='normal';remember(poseKey,pose);}}
   function scheduleWink(){
     stopWink();
     if(screen.hidden||document.hidden||reducedMotion.matches)return;
@@ -133,7 +138,7 @@
     winkTimer=setInterval(function(){
       if(screen.hidden||document.hidden)return;
       sparkleBadge();
-      if(winkNext&&pose==='normal'&&!screen.hasAttribute('data-loading')){
+      if(winkNext&&!mikoSelected()&&pose==='normal'&&!screen.hasAttribute('data-loading')){
         const frame=maid.hidden?wink:maidWink;
         frame.classList.add('is-winking');
         winkEnd=setTimeout(()=>frame.classList.remove('is-winking'),650);
@@ -152,7 +157,7 @@
     function reveal(){
       if(currentArt!==next)return;
       const selected=next.naturalWidth?next:normal;
-      for(const art of [normal,maid,look,crouch,peace,seated,sparkler]){
+      for(const art of [normal,maid,mikoTitle,look,crouch,peace,seated,sparkler]){
         art.hidden=art!==selected;
       }
       screen.removeAttribute('data-loading');
@@ -164,7 +169,9 @@
   function update(){
     const showMaid=maidSelected()&&pose==='normal';
     maidWink.hidden=!showMaid;
-    const art={normal:showMaid?maid:normal,lookback:look,crouch,peace,seated,sparkler};
+    const showMiko=mikoSelected()&&pose==='normal';
+    if(showMiko&&!mikoTitle.hasAttribute('src'))mikoTitle.src='miko/title.webp';
+    const art={normal:showMiko?mikoTitle:showMaid?maid:normal,lookback:look,crouch,peace,seated,sparkler};
     showArt(art[pose]||normal);
     kyushu.hidden=!paid;
     trial.hidden=paid;
@@ -339,6 +346,6 @@ try{if(document.getElementById(rootId))setup();else document.addEventListener('D
 
 ;(()=>{
  const preview=document.createElement('script');
- preview.src='./sana-purchase-preview.js?v=1';
+ preview.src='./sana-purchase-preview.js?v=2';
  document.head.append(preview);
 })();
