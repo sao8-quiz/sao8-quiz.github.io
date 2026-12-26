@@ -237,6 +237,14 @@ async function render(d,lang,t){
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
+const shareHints={
+ ja:['Xが見つからないときは、アプリの列を左にスワイプして「その他」をタップしてください。','Xが見つからないときは、共有先の一覧をスクロールしてください。'],
+ en:['If X is missing, swipe left on the app row and tap More.','If X is missing, scroll through the list of apps.'],
+ es:['Si no ves X, desliza la fila de apps a la izquierda y toca Más.','Si no ves X, desplázate por la lista de aplicaciones.'],
+ ko:['X가 안 보이면 앱 목록을 왼쪽으로 쓸어넘겨 더 보기를 누르세요.','X가 안 보이면 공유 앱 목록을 스크롤하세요.'],
+ 'zh-TW':['如果找不到 X，請在 App 那一列向左滑動，點一下「更多」。','如果找不到 X，請捲動分享應用程式清單。'],
+ 'zh-CN':['如果找不到 X，请向左滑动应用栏，轻点“更多”。','如果找不到 X，请滚动共享应用列表。']
+};
 const desktopLabels={
  ja:['画像をコピーしてXを開く','画像をコピーできませんでした。'],
  en:['Copy image and open X','Could not copy the image.'],
@@ -389,7 +397,8 @@ export async function openCard(d,lang,opener){
    if(supported){
     manual.open=false;
     share.hidden=false;share.textContent=t[8];
-    guide.hidden=false;guide.textContent=t[9];
+    const hint=(shareHints[lang]||shareHints.ja)[/Android/i.test(navigator.userAgent)?1:0];
+    guide.hidden=false;guide.replaceChildren(t[9],document.createElement('br'),hint);
     share.onclick=async()=>{
      share.disabled=true;
      try{await navigator.share(payload)}
