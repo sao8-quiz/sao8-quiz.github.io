@@ -947,9 +947,9 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<link rel="stylesheet" href="sana-tennyo.css?v=shade1">
-<script src="sana-miko.js?v=shade1"></script>
-<script src="sana-tennyo.js?v=shade1"></script>
+<link rel="stylesheet" href="sana-tennyo.css?v=earned1">
+<script src="sana-miko.js?v=earned1"></script>
+<script src="sana-tennyo.js?v=earned1"></script>
 <script src="title-ui.js?v=sky1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
@@ -3972,6 +3972,7 @@ var TRIVIA_DATA = {
         pic.alt=pair[1];label.textContent=pair[1];check.className='sana-check';
                 var condition=key==='blue'?'逆引きLv.1を全国クリア':key==='violet'?'ランダムクイズを全国クリア':'購入版で全47都道府県のクイズをクリア';
         check.textContent=locked?(isMaid&&!sanaMaidReady?'衣装素材の読み込みに失敗しました。再読み込みしてください。':'🔒 未解放：'+condition):sanaLook===key?'✓ 選択中':key==='pink'?'着替える':'解放済み・着替える';
+        if(!locked&&key!=='pink'&&miko)miko.showAchievement(check,key,sanaLook===key);
         b.append(pic,label,check);
         b.addEventListener('click',function(){if(isMaid?!canWearSanaMaid():!canWearSanaYukata(key))return;sanaLook=key;try{localStorage.setItem('japan47_sana_look',key)}catch(e){}sanaFinish();updateAvatar();buildCloset();closet.close();});
         looksList.appendChild(b);

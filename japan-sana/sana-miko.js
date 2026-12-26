@@ -34,6 +34,20 @@ window.SanaMiko=(()=>{
   if(pending)el.textContent='🌸 '+text[3];
   pending=false;
  }
+ const goals={
+  ja:{blue:'逆引きLv.1\n全国クリア達成！',violet:'ランダム\n全国クリア達成！',maid:'全47都道府県クリア達成！',miko:'逆引きLv.4全国クリア達成！',tennyo:'逆引きLv.4全国ノーミスクリア達成！'},
+  en:{blue:'Find Lv.1: all 47 cleared!',violet:'Random: all 47 cleared!',maid:'All 47 prefectures cleared!',miko:'Find Lv.4: all 47 cleared!',tennyo:'Find Lv.4: all 47 cleared without a mistake!'},
+  'zh-TW':{blue:'找位置 Lv.1 全國通關！',violet:'隨機測驗全國通關！',maid:'全國 47 都道府縣通關！',miko:'找位置 Lv.4 全國通關！',tennyo:'找位置 Lv.4 全國零失誤通關！'},
+  'zh-CN':{blue:'找位置 Lv.1 全国通关！',violet:'随机测验全国通关！',maid:'全国 47 都道府县通关！',miko:'找位置 Lv.4 全国通关！',tennyo:'找位置 Lv.4 全国零失误通关！'},
+  ko:{blue:'지도 찾기 Lv.1 전국 클리어!',violet:'랜덤 퀴즈 전국 클리어!',maid:'전국 47개 도도부현 클리어!',miko:'지도 찾기 Lv.4 전국 클리어!',tennyo:'지도 찾기 Lv.4 전국 무실수 클리어!'},
+  es:{blue:'Búsqueda N. 1: ¡47 de 47!',violet:'Aleatorio: ¡47 de 47!',maid:'¡47 prefecturas completadas!',miko:'Búsqueda N. 4: ¡47 de 47!',tennyo:'Búsqueda N. 4: ¡47 de 47 sin fallos!'}
+ };
+ function showAchievement(hint,outfit,selected){
+  const goal=document.createElement('span');
+  goal.className='sana-achievement';
+  goal.textContent='✓ '+(goals[locale]||goals.ja)[outfit];
+  hint.replaceChildren(goal,text[selected?5:6]);
+ }
  function add(list,paid,selected,wear){
   const locked=!paid||!earned;
   const b=document.createElement('button');
@@ -44,10 +58,11 @@ window.SanaMiko=(()=>{
   else{icon.alt='';icon.src=art.idle}
   const label=document.createElement('span'),hint=document.createElement('span');
   label.textContent=locked?text[0]:text[2];hint.className='sana-check';
-  hint.textContent=locked?'🔒 '+text[1]:selected?'✓ '+text[5]:text[6];
+  if(locked)hint.textContent='🔒 '+text[1];
+  else showAchievement(hint,'miko',selected);
   b.append(icon,label,hint);
   b.addEventListener('click',()=>{if(!locked)wear()});
   list.append(b);
  }
- return {key,art,text,award,notify,add,canWear:paid=>paid&&earned};
+ return {key,art,text,award,notify,add,showAchievement,canWear:paid=>paid&&earned};
 })();

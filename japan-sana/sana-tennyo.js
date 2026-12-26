@@ -37,7 +37,8 @@ window.SanaTennyo=(()=>{
   else{icon.alt='';icon.src=src}
   const label=document.createElement('span'),hint=document.createElement('span');
   label.textContent=text[0];hint.className='sana-check';
-  hint.textContent=b.disabled?'🔒 '+text[1]:SanaMiko.text[selected?5:6];
+  if(b.disabled)hint.textContent='🔒 '+text[1];
+  else SanaMiko.showAchievement(hint,'tennyo',selected);
   b.append(icon,label,hint);b.addEventListener('click',wear);list.append(b);
  }
  const svgEl=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
