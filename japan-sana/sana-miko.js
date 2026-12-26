@@ -4,16 +4,16 @@ window.SanaMiko=(()=>{
  const key='japan47_sana_miko_perfect';
  const locale=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const labels={
-  ja:["巫女サナ","購入版で逆引きLv.4を全国クリア",'巫女服','巫女服を解放！ ハンガーから着替えられます。','さらに秘密の衣装も！','選択中','着替える',"逆引きLv.4で全国クリア\n巫女サナを解放！"],
-  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.4.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Plus a secret outfit!','Wearing','Wear',"Unlock Miko Sana by clearing all 47 prefectures in Find Lv.4."],
-  'zh-TW':["巫女紗奈","完整版找位置 Lv.4 全國 47 都道府縣通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','還有隱藏服裝！','使用中','換裝',"找位置 Lv.4 全國 47 都道府縣通關即可解鎖巫女紗奈！"],
-  'zh-CN':["巫女纱奈","完整版找位置 Lv.4 全国 47 都道府县通关",'巫女服','巫女服已解锁！点击衣架即可换装。','还有隐藏服装！','使用中','换装',"找位置 Lv.4 全国 47 都道府县通关即可解锁巫女纱奈！"],
-  ko:["무녀 사나","정식판에서 지도 찾기 Lv.4 전국 47개 도도부현 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','비밀 의상도 있어요!','착용 중','입기',"지도 찾기 Lv.4에서 전국 47개 도도부현을 클리어하면 무녀 사나가 열려요!"],
-  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 4 de búsqueda.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡Otro traje secreto!','En uso','Usar',"Desbloquea a Sana de miko al completar las 47 prefecturas en el nivel 4 de búsqueda."]
+  ja:["巫女サナ","購入版で逆引きLv.3の全国47都道府県をノーミスクリア",'巫女服','巫女服を解放！ ハンガーから着替えられます。','さらに秘密の衣装も！','選択中','着替える',"購入版で逆引きLv.3の全国47都道府県をノーミスクリア"],
+  en:["Miko Sana","Full version: clear all 47 prefectures in Find Lv.3 without a mistake.",'Shrine maiden','Shrine maiden outfit unlocked! Tap the hanger to change.','Plus a secret outfit!','Wearing','Wear',"Full version: clear all 47 prefectures in Find Lv.3 without a mistake."],
+  'zh-TW':["巫女紗奈","完整版找位置 Lv.3 全國 47 都道府縣零失誤通關",'巫女服','巫女服已解鎖！點選衣架即可換裝。','還有隱藏服裝！','使用中','換裝',"完整版找位置 Lv.3 全國 47 都道府縣零失誤通關"],
+  'zh-CN':["巫女纱奈","完整版找位置 Lv.3 全国 47 都道府县零失误通关",'巫女服','巫女服已解锁！点击衣架即可换装。','还有隐藏服装！','使用中','换装',"完整版找位置 Lv.3 全国 47 都道府县零失误通关"],
+  ko:["무녀 사나","정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어",'무녀복','무녀복이 열렸어요! 옷걸이를 눌러 갈아입으세요.','비밀 의상도 있어요!','착용 중','입기',"정식판에서 지도 찾기 Lv.3 전국 47개 도도부현을 실수 없이 클리어"],
+  es:["Sana de miko","Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos.",'Traje de miko','¡Traje de miko desbloqueado! Toca la percha para cambiarte.','¡Otro traje secreto!','En uso','Usar',"Versión completa: supera las 47 prefecturas en el nivel 3 de búsqueda sin fallos."]
  };
  const text=labels[locale]||labels.ja;
- let earned=false,pending=false;
- try{earned=localStorage.getItem(key)==='1'}catch(_){}
+ let earned=false,pending=false,lv3=false;
+ try{const saved=localStorage.getItem(key);lv3=saved==='lv3';earned=lv3||saved==='1'}catch(_){}
  const asset=name=>'miko/'+name+'.webp';
  const art={};
  for(const name of ['idle','wave','correct','wrong','think','sleep','clear','cry','lookback','walk','held','presenter'])art[name]=asset(name);
@@ -21,12 +21,13 @@ window.SanaMiko=(()=>{
  Object.assign(art,{idleMotion:art.idle,heldStill:art.held,strollWalk:art.walk,peekBlink:art.think,nod:art.sleep,spin:art.lookback});
  // Keep the original storage key for players who already earned the outfit.
  function award(run,paid,codes){
-  if(!paid||earned||!run||run.sanaTrialAnswers||run.mode!=='reverse')return;
-  // Lv.4 requeues missed questions, so a nationwide run may exceed 47 attempts.
-  if(run.total!==47||codes.length!==47||!run.answered||!Array.isArray(run.queue))return;
+  if(!paid||lv3||!run||run.sanaTrialAnswers||run.mode!=='reverseMid')return;
+  // A corrected retry in Lv.3 still counts as a miss.
+  if(run.wrong!==0||run.correct!==47||run.queue?.length!==47||run.total!==47||codes.length!==47||!run.answered||!Array.isArray(run.queue))return;
   if(!codes.every(c=>run.answered[c]===true&&run.queue.includes(c)))return;
-  pending=earned=true;
-  try{localStorage.setItem(key,'1')}catch(_){}
+  pending=!earned;
+  earned=lv3=true;
+  try{localStorage.setItem(key,'lv3')}catch(_){}
  }
  function notify(){
   const el=document.getElementById('sanaMikoNotice');
@@ -35,12 +36,12 @@ window.SanaMiko=(()=>{
   pending=false;
  }
  const goals={
-  ja:{blue:'逆引きLv.1\n全国クリア達成！',violet:'ランダム\n全国クリア達成！',maid:'全47都道府県クリア達成！',miko:'逆引きLv.4全国クリア達成！',tennyo:'逆引きLv.4全国ノーミスクリア達成！'},
-  en:{blue:'Find Lv.1: all 47 cleared!',violet:'Random: all 47 cleared!',maid:'All 47 prefectures cleared!',miko:'Find Lv.4: all 47 cleared!',tennyo:'Find Lv.4: all 47 cleared without a mistake!'},
-  'zh-TW':{blue:'找位置 Lv.1 全國通關！',violet:'隨機測驗全國通關！',maid:'全國 47 都道府縣通關！',miko:'找位置 Lv.4 全國通關！',tennyo:'找位置 Lv.4 全國零失誤通關！'},
-  'zh-CN':{blue:'找位置 Lv.1 全国通关！',violet:'随机测验全国通关！',maid:'全国 47 都道府县通关！',miko:'找位置 Lv.4 全国通关！',tennyo:'找位置 Lv.4 全国零失误通关！'},
-  ko:{blue:'지도 찾기 Lv.1 전국 클리어!',violet:'랜덤 퀴즈 전국 클리어!',maid:'전국 47개 도도부현 클리어!',miko:'지도 찾기 Lv.4 전국 클리어!',tennyo:'지도 찾기 Lv.4 전국 무실수 클리어!'},
-  es:{blue:'Búsqueda N. 1: ¡47 de 47!',violet:'Aleatorio: ¡47 de 47!',maid:'¡47 prefecturas completadas!',miko:'Búsqueda N. 4: ¡47 de 47!',tennyo:'Búsqueda N. 4: ¡47 de 47 sin fallos!'}
+  ja:{blue:'逆引きLv.1\n全国クリア達成！',violet:'ランダム\n全国クリア達成！',maid:'全47都道府県クリア達成！',miko:'逆引きLv.3全国ノーミスクリア達成！',legacy:'旧条件で解放済み',tennyo:'逆引きLv.4全国ノーミスクリア達成！'},
+  en:{blue:'Find Lv.1: all 47 cleared!',violet:'Random: all 47 cleared!',maid:'All 47 prefectures cleared!',miko:'Find Lv.3: all 47 cleared without a mistake!',legacy:'Unlocked under the previous rules',tennyo:'Find Lv.4: all 47 cleared without a mistake!'},
+  'zh-TW':{blue:'找位置 Lv.1 全國通關！',violet:'隨機測驗全國通關！',maid:'全國 47 都道府縣通關！',miko:'找位置 Lv.3 全國零失誤通關！',legacy:'已按原條件解鎖',tennyo:'找位置 Lv.4 全國零失誤通關！'},
+  'zh-CN':{blue:'找位置 Lv.1 全国通关！',violet:'随机测验全国通关！',maid:'全国 47 都道府县通关！',miko:'找位置 Lv.3 全国零失误通关！',legacy:'已按原条件解锁',tennyo:'找位置 Lv.4 全国零失误通关！'},
+  ko:{blue:'지도 찾기 Lv.1 전국 클리어!',violet:'랜덤 퀴즈 전국 클리어!',maid:'전국 47개 도도부현 클리어!',miko:'지도 찾기 Lv.3 전국 무실수 클리어!',legacy:'이전 조건으로 해제 완료',tennyo:'지도 찾기 Lv.4 전국 무실수 클리어!'},
+  es:{blue:'Búsqueda N. 1: ¡47 de 47!',violet:'Aleatorio: ¡47 de 47!',maid:'¡47 prefecturas completadas!',miko:'Búsqueda N. 3: ¡47 de 47 sin fallos!',legacy:'Desbloqueado con las reglas anteriores',tennyo:'Búsqueda N. 4: ¡47 de 47 sin fallos!'}
  };
  function showAchievement(hint,outfit,selected){
   const goal=document.createElement('span');
@@ -59,7 +60,7 @@ window.SanaMiko=(()=>{
   const label=document.createElement('span'),hint=document.createElement('span');
   label.textContent=locked?text[0]:text[2];hint.className='sana-check';
   if(locked)hint.textContent='🔒 '+text[1];
-  else showAchievement(hint,'miko',selected);
+  else showAchievement(hint,lv3?'miko':'legacy',selected);
   b.append(icon,label,hint);
   b.addEventListener('click',()=>{if(!locked)wear()});
   list.append(b);
