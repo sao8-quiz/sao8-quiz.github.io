@@ -534,8 +534,45 @@
       schedule(SHOW + GAP);
       if (gift) setTimeout(function(){ toss(f, gift); }, 1600);
     }
-    function toss(f, gl){
-      if (gifts.length >= 3 || hidden() || !box.classList.contains("in")) return;
+    // Muse only. Settle draws on return, so gameplay needs no extra timer.
+    if(album){
+      let started=null, played=0;
+      function updatePlayTime(){
+        const now=performance.now();
+        if(started!==null)played+=now-started;
+        started=null;
+        if(document.hidden)return;
+        if(title.hidden){
+          if(gifts.length<3)started=now;
+          return;
+        }
+        if(played<60000 || hidden())return;
+        let draws=Math.floor(played/60000);
+        played%=60000;
+        while(draws-->0 && gifts.length<3){
+          if(Math.random()>=0.30)continue;
+          const candidates=[];
+          for(const friend of order){
+            const catalog=giftCatalog(friend.k);
+            if(!catalog)continue;
+            for(const item of catalog.items){
+              if(!gifts.some(g=>g.e===item[2]))candidates.push(item);
+            }
+          }
+          if(!candidates.length)break;
+          const pool=album.prioritize(candidates);
+          const item=pool[Math.floor(Math.random()*pool.length)];
+          const sender=order.find(friend=>giftCatalog(friend.k)?.items.includes(item));
+          toss(sender,item,true);
+        }
+        if(gifts.length>=3)played=0;
+      }
+      new MutationObserver(updatePlayTime).observe(title,{attributes:true,attributeFilter:['hidden']});
+      document.addEventListener('visibilitychange',updatePlayTime);
+      updatePlayTime();
+    }
+    function toss(f, gl, placed=false){
+      if (gifts.length >= 3 || hidden() || (!placed && !box.classList.contains("in"))) return;
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
       var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; if (gl[4]) giftCatalog(f.k).paint(el,gl); else giftText(el, gl[2]);
@@ -544,7 +581,7 @@
       art.appendChild(el);
       var dir = Math.random() < .5 ? -1 : 1, roll = dir*(3+Math.random()*3), gt = C.groundTop, sx = parseFloat(P.left) + 6;
       el.style.left = slot + "%"; el.style.top = gt + "%";
-      try { el.animate([
+      if(!placed)try { el.animate([
         {left: sx+"%", top:(parseFloat(P.top)+2)+"%", transform:"scale(.4) rotate(0deg)", opacity:0},
         {left:(slot-4)+"%", top:(gt-18)+"%", transform:"scale(1.1) rotate("+(dir*120)+"deg)", opacity:1, offset:.35},
         {left:(slot-roll/2)+"%", top:gt+"%", transform:"scale(1) rotate("+(dir*260)+"deg)", opacity:1, offset:.7},
