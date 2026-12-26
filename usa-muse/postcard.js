@@ -128,12 +128,12 @@ const entries={
   "deep-860":[126, "Uzbekistan", "Rishtan ceramic plate"]
 };
 const strings={
- ja:['お土産ポストカード','ミューより','ミューちゃんと行く！ 全米50州地図クイズ','ミューちゃんと集めたお土産','#地図クイズ #お土産コレクション','画像を保存','画像をコピー','X の投稿画面へ','画像を共有','共有先でXを選んでください。','保存した画像をXの投稿画面で添付してください。','画像をコピーしました。Xの投稿画面で貼り付けてください。','閉じる','カードを作っています…','画像を読み込めませんでした。閉じてもう一度お試しください。','投稿文をコピー','投稿文をコピーしました。','コピーできませんでした。投稿文を選択してコピーしてください。'],
- en:['Souvenir postcard','With love, Muse','50 States Map Quiz with Muse','A souvenir from my travels with Muse','#MapQuiz #Souvenirs','Save image','Copy image','Open X composer','Share image','Choose X in the share sheet.','Attach the saved image in the X composer.','Image copied. Paste it into your post on X.','Close','Making your postcard…','Could not load the image. Close and try again.','Copy text','Text copied.','Select the text to copy it manually.'],
- es:['Postal de recuerdo','Con cariño, Muse','Los 50 estados con Muse','Un recuerdo de mis viajes con Muse','#Geografía #Recuerdos','Guardar imagen','Copiar imagen','Abrir X','Compartir imagen','Elige X en el menú para compartir.','Adjunta la imagen guardada al publicar en X.','Imagen copiada. Pégala en tu publicación en X.','Cerrar','Creando la postal…','No se pudo cargar la imagen. Cierra e inténtalo de nuevo.','Copiar texto','Texto copiado.','Selecciona el texto y cópialo manualmente.'],
- ko:['기념 엽서','뮤가 보냄','뮤와 함께하는 미국 50개 주 지도 퀴즈','뮤와 함께 모은 선물','#지도퀴즈 #기념품','이미지 저장','이미지 복사','X 작성 화면 열기','이미지 공유','공유 메뉴에서 X를 선택하세요.','X에서 저장한 이미지를 첨부하세요.','이미지를 복사했어요. X에 붙여 넣으세요.','닫기','엽서를 만드는 중…','이미지를 불러오지 못했어요. 닫고 다시 시도해 주세요.','글 복사','글을 복사했어요.','글을 선택해 직접 복사해 주세요.'],
- 'zh-TW':['伴手禮明信片','來自 Muse','和 Muse 一起玩美國 50 州地圖測驗','和 Muse 一起收集的伴手禮','#地圖測驗 #伴手禮','儲存圖片','複製圖片','開啟 X 發文頁面','分享圖片','請在分享選單中選擇 X。','請在 X 發文時附上儲存的圖片。','圖片已複製，請貼到 X 貼文中。','關閉','製作明信片中…','無法載入圖片，請關閉後重試。','複製貼文','已複製貼文。','請選取貼文手動複製。'],
- 'zh-CN':['伴手礼明信片','来自 Muse','和 Muse 一起玩美国 50 州地图测验','和 Muse 一起收集的伴手礼','#地图测验 #伴手礼','保存图片','复制图片','打开 X 发帖页面','分享图片','请在分享菜单中选择 X。','请在 X 发帖时附上保存的图片。','图片已复制，请粘贴到 X 帖子中。','关闭','正在制作明信片…','无法加载图片，请关闭后重试。','复制帖子','已复制帖子。','请选择文字手动复制。']
+ ja:['お土産ポストカード','ミューより','ミューちゃんと行く！ 全米50州地図クイズ','ミューちゃんと集めたお土産','#地図クイズ #お土産コレクション','画像を保存','画像をコピー','X の投稿画面へ','画像付きでXに投稿','共有先でXを選んでください。','保存した画像をXの投稿画面で添付してください。','画像をコピーしました。Xの投稿画面で貼り付けてください。','閉じる','カードを作っています…','画像を読み込めませんでした。閉じてもう一度お試しください。','投稿文をコピー','投稿文をコピーしました。','コピーできませんでした。投稿文を選択してコピーしてください。'],
+ en:['Souvenir postcard','With love, Muse','50 States Map Quiz with Muse','A souvenir from my travels with Muse','#MapQuiz #Souvenirs','Save image','Copy image','Open X composer','Post on X with image','Choose X in the share sheet.','Attach the saved image in the X composer.','Image copied. Paste it into your post on X.','Close','Making your postcard…','Could not load the image. Close and try again.','Copy text','Text copied.','Select the text to copy it manually.'],
+ es:['Postal de recuerdo','Con cariño, Muse','Los 50 estados con Muse','Un recuerdo de mis viajes con Muse','#Geografía #Recuerdos','Guardar imagen','Copiar imagen','Abrir X','Publicar en X con imagen','Elige X en el menú para compartir.','Adjunta la imagen guardada al publicar en X.','Imagen copiada. Pégala en tu publicación en X.','Cerrar','Creando la postal…','No se pudo cargar la imagen. Cierra e inténtalo de nuevo.','Copiar texto','Texto copiado.','Selecciona el texto y cópialo manualmente.'],
+ ko:['기념 엽서','뮤가 보냄','뮤와 함께하는 미국 50개 주 지도 퀴즈','뮤와 함께 모은 선물','#지도퀴즈 #기념품','이미지 저장','이미지 복사','X 작성 화면 열기','이미지와 함께 X에 게시','공유 메뉴에서 X를 선택하세요.','X에서 저장한 이미지를 첨부하세요.','이미지를 복사했어요. X에 붙여 넣으세요.','닫기','엽서를 만드는 중…','이미지를 불러오지 못했어요. 닫고 다시 시도해 주세요.','글 복사','글을 복사했어요.','글을 선택해 직접 복사해 주세요.'],
+ 'zh-TW':['伴手禮明信片','來自 Muse','和 Muse 一起玩美國 50 州地圖測驗','和 Muse 一起收集的伴手禮','#地圖測驗 #伴手禮','儲存圖片','複製圖片','開啟 X 發文頁面','在 X 發佈圖文','請在分享選單中選擇 X。','請在 X 發文時附上儲存的圖片。','圖片已複製，請貼到 X 貼文中。','關閉','製作明信片中…','無法載入圖片，請關閉後重試。','複製貼文','已複製貼文。','請選取貼文手動複製。'],
+ 'zh-CN':['伴手礼明信片','来自 Muse','和 Muse 一起玩美国 50 州地图测验','和 Muse 一起收集的伴手礼','#地图测验 #伴手礼','保存图片','复制图片','打开 X 发帖页面','在 X 发布图文','请在分享菜单中选择 X。','请在 X 发帖时附上保存的图片。','图片已复制，请粘贴到 X 帖子中。','关闭','正在制作明信片…','无法加载图片，请关闭后重试。','复制帖子','已复制帖子。','请选择文字手动复制。']
 };
 const pictures=new Map();
 function load(name){
@@ -237,6 +237,11 @@ async function render(d,lang,t){
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
+const manualLabels={
+ ja:'ほかの方法（画像保存・手動添付）',en:'More options (save or attach manually)',
+ es:'Otras opciones (guardar o adjuntar a mano)',ko:'다른 방법 (이미지 저장 및 직접 첨부)',
+ 'zh-TW':'其他方式（儲存圖片或手動附圖）','zh-CN':'其他方式（保存图片或手动附图）'
+};
 const css=`
 #muCardDialog{position:fixed;inset:0;margin:auto;padding:clamp(11px,2vw,20px);box-sizing:border-box;width:min(94vw,720px);height:fit-content;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #e9c67d;border-radius:16px;background:linear-gradient(160deg,#183966,#06173a);color:#ffedc6;font:550 clamp(13px,2vw,16px)/1.45 system-ui;text-align:left;box-shadow:0 12px 48px #0007}
 #muCardDialog::backdrop{background:#010617bf}
@@ -247,7 +252,13 @@ const css=`
 #muCardDialog .muText{margin:8px 0 12px;color:#fff6e6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font-size:.94em}
 #muCardDialog button,#muCardDialog a{flex:1 1 28%;display:flex;box-sizing:border-box;align-items:center;justify-content:center;cursor:pointer;background:#153561;color:#ffedc6;border:1px solid #dcc68c99;border-radius:8px;min-height:42px;padding:6px;font:650 .95em/1.25 system-ui;text-align:center;text-decoration:none;touch-action:manipulation}
 #muCardDialog .muClose{min-width:36px;min-height:36px;flex:none;font-size:18px}
-#muCardDialog .muPrimary{color:#112753;background:#ffd98c;border-color:#ffebaa;flex-basis:45%}
+#muCardDialog .muPrimary{color:#112753;background:#ffd98c;border-color:#ffebaa;width:100%;font-size:1.08em;font-weight:750;min-height:48px}
+#muCardDialog .muPrimary:disabled{opacity:.65}
+#muCardDialog .muGuide{text-align:center;margin:.5em 0;color:#ffe4a1}
+#muCardDialog details{margin:0;padding:0;border:0;border-top:1px solid #edd19e55}
+#muCardDialog summary{display:list-item;text-align:center;cursor:pointer;padding:10px 0;color:#fbe4b4;font-size:.94em}
+#muCardDialog summary:focus-visible{outline:2px solid white}
+#muCardDialog .muIntent{width:100%}
 #muCardDialog .muIntent{background:#fff1d1;color:#0b2348;font-weight:750}
 #muCardDialog .muNote{margin:9px 0;color:#ffdf91;font-size:.94em}
 #muCardDialog :is(button,a):focus-visible{outline:3px solid white}
@@ -258,7 +269,21 @@ export async function openCard(d,lang,opener){
  const t=Object.prototype.hasOwnProperty.call(strings,lang)?strings[lang]:strings.ja;
  const dialog=document.createElement('dialog');
  dialog.id='muCardDialog';dialog.lang=lang;dialog.setAttribute('aria-labelledby','muCardTitle');
- dialog.innerHTML='<div class="muTop"><h2 id="muCardTitle"></h2><button class="muClose" autofocus type="button">×</button></div><section hidden><img><div class="muText"></div><div class="muActions"><a download></a><button class="muCopy" type="button" hidden></button><button class="muTextCopy" type="button" hidden></button></div><div class="muNote" role="status"></div><div class="muActions"><button class="muPrimary" type="button" hidden></button><a class="muIntent" target="_blank" rel="noopener noreferrer"></a></div></section><div class="muWait" role="status"></div>';
+ dialog.innerHTML=`
+  <div class="muTop"><h2 id="muCardTitle"></h2><button class="muClose" autofocus type="button">×</button></div>
+  <section hidden>
+   <img><div class="muText"></div>
+   <button class="muPrimary" type="button" aria-describedby="muShareGuide" hidden></button>
+   <div id="muShareGuide" class="muGuide" hidden></div>
+   <details open>
+    <summary></summary>
+    <div class="muActions">
+     <a download></a><button class="muCopy" type="button" hidden></button><button class="muTextCopy" type="button" hidden></button>
+    </div>
+    <div class="muNote" role="status"></div>
+    <a class="muIntent" target="_blank" rel="noopener noreferrer"></a>
+   </details>
+  </section><div class="muWait" role="status"></div>`;
  const style=document.createElement('style');style.textContent=css;dialog.prepend(style);
  const q=s=>dialog.querySelector(s),close=q('.muClose'),wait=q('.muWait'),note=q('.muNote');
  q('h2').textContent=t[0];close.setAttribute('aria-label',t[12]);wait.textContent=t[13];
@@ -295,20 +320,32 @@ export async function openCard(d,lang,opener){
     try{await navigator.clipboard.writeText(message);note.textContent=t[16]}catch{note.textContent=t[17]}
    };
   }
+  const manual=q('details'),guide=q('.muGuide');
+  q('summary').textContent=manualLabels[lang]||manualLabels.ja;
   note.textContent=t[10];
   if(navigator.share && navigator.canShare && typeof File==='function'){
    const payload={files:[new File([blob],name,{type:'image/png'})],text:message};
    let supported=false;
    try{supported=navigator.canShare({files:payload.files})&&navigator.canShare(payload)}catch{}
    if(supported){
-    share.hidden=false;share.textContent=t[8];note.textContent=t[9];
-    intent.textContent=t[7]+({ja:'（画像は手動添付）',en:' (attach manually)',es:' (adjunta la imagen)',ko:' (이미지 직접 첨부)','zh-CN':'（手动附图）','zh-TW':'（手動附圖）'}[lang]||'');
+    manual.open=false;
+    share.hidden=false;share.textContent=t[8];
+    guide.hidden=false;guide.textContent=t[9];
     share.onclick=async()=>{
      share.disabled=true;
-     try{await navigator.share(payload)}catch(e){if(e.name!=='AbortError')note.textContent=t[10]}
+     try{await navigator.share(payload)}
+     catch(e){
+      if(e?.name!=='AbortError' && dialog.open){
+       manual.open=true;note.textContent=t[10];
+       save.focus();manual.scrollIntoView({block:'nearest'});
+      }
+     }
      finally{share.disabled=false}
     };
    }
+  }
+  if(share.hidden){
+   manual.replaceWith(...Array.from(manual.children).slice(1));
   }
   wait.hidden=true;q('section').hidden=false;
  }catch(e){wait.textContent=t[14]}
