@@ -189,7 +189,7 @@
     node.append(flower, parts[1]);
   }
 
-  function museAlbum(art, catalog) {
+  function giftAlbum(art, catalog) {
     const profile=art.querySelector('#titleProfile');
     if(!profile) return;
     const lang=new URLSearchParams(location.search).get('lang') || (EN?'en':'ja');
@@ -203,7 +203,59 @@
     })[lang] || ['Gifts','Tap a gift, then × to collect it.','Close','Session only'];
     const localeIndex = Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(lang));
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
+    const sana=C.site==='japan-sana';
     const facts = {
+      "muse-AK": ["海で育ち、卵を産むために川をさかのぼります。", "After growing at sea, these salmon swim upriver to spawn.", "Crece en el mar y remonta los ríos para desovar.", "바다에서 자라 알을 낳으러 강을 거슬러 올라요.", "在海裡長大，再逆流而上回到河裡產卵。", "在海里长大，再逆流而上回到河里产卵。"],
+      "muse-AL": ["細長い殻の中には、バターのように濃厚な実が入っています。", "A long shell hides a rich, buttery nut.", "La cáscara alargada esconde una nuez de sabor mantecoso.", "길쭉한 껍데기 안에 버터처럼 고소한 알맹이가 있어요.", "長長的硬殼裡藏著奶油般香濃的果仁。", "长长的硬壳里藏着奶油般香浓的果仁。"],
+      "muse-AR": ["細長いお米は、炊くと一粒ずつほぐれやすいのが特徴です。", "Long-grain rice tends to stay separate when cooked.", "Los granos largos suelen quedar sueltos al cocerse.", "긴 쌀은 밥을 지어도 낟알이 잘 달라붙지 않아요.", "長粒米煮熟後容易粒粒分明。", "长粒米煮熟后容易粒粒分明。"],
+      "muse-AZ": ["平たいサボテンの端に実ります。小さなとげにご注意！", "The fruit grows along the edges of flat cactus pads.", "El fruto crece en los bordes planos del nopal.", "납작한 선인장 줄기 가장자리에 열매가 열려요.", "果實長在扁平仙人掌的邊緣。", "果实长在扁平仙人掌的边缘。"],
+      "muse-CA": ["ぶどうを乾かすと、甘みの詰まったレーズンになります。", "Drying grapes concentrates their sweetness into raisins.", "Al secar las uvas, el dulzor se concentra en las pasas.", "포도를 말리면 단맛이 진한 건포도가 돼요.", "葡萄曬乾後就成了甜味濃郁的葡萄乾。", "葡萄晒干后就成了甜味浓郁的葡萄干。"],
+      "muse-CO": ["体の横に、虹のように光るピンクの帯が見えます。", "Look for a shimmering pink stripe along each side.", "Luce una franja rosa brillante en cada costado.", "몸 옆에 무지개처럼 빛나는 분홍색 줄이 있어요.", "身體兩側有閃亮的粉紅色條紋。", "身体两侧有闪亮的粉红色条纹。"],
+      "muse-CT": ["温かいロブスターに溶かしバターをからめてパンにはさみます。", "Warm lobster in melted butter fills a split roll.", "El pan se rellena de langosta caliente con mantequilla fundida.", "따뜻한 랍스터에 녹인 버터를 묻혀 빵에 넣어요.", "溫熱的龍蝦肉拌上融化的奶油，夾進麵包裡。", "温热的龙虾肉拌上融化的奶油，夹进面包里。"],
+      "muse-DE": ["豚肉ととうもろこし粉などを固め、薄く切って焼く朝食です。", "Slices of a pork and cornmeal loaf are fried for breakfast.", "Se fríen rebanadas de cerdo y harina de maíz para desayunar.", "돼지고기와 옥수숫가루를 굳혀 얇게 썰고 구워 아침에 먹어요.", "豬肉和玉米粉煮成塊，切片煎香當早餐。", "猪肉和玉米粉煮成块，切片煎香当早餐。"],
+      "muse-FL": ["皮をむくと香りが広がるのは、皮の小さな粒に香りの油があるからです。", "Tiny pockets in the peel release fragrant oil as you peel it.", "Al pelarla, diminutas bolsas de la piel sueltan aceite aromático.", "껍질의 작은 주머니에서 향긋한 기름이 나와요.", "剝開時，果皮裡的小油囊會釋放香氣。", "剥开时，果皮里的小油囊会释放香气。"],
+      "muse-GA": ["うぶ毛のある皮の中に、みずみずしい果肉と大きな種があります。", "Fuzzy skin covers juicy flesh and a large pit.", "Bajo la piel aterciopelada hay pulpa jugosa y un gran hueso.", "보송한 껍질 안에 과즙 가득한 과육과 큰 씨가 있어요.", "絨毛下是多汁的果肉和大果核。", "绒毛下是多汁的果肉和大果核。"],
+      "muse-HI": ["木の上ではなく、地面から広がる長い葉の中心に実ります。", "The fruit grows in the center of a rosette of long leaves.", "La fruta crece en el centro de una roseta de hojas largas.", "땅에서 뻗은 긴 잎들 한가운데에 열매가 맺혀요.", "果實長在地面上伸展的長葉中央。", "果实长在地面上伸展的长叶中央。"],
+      "muse-IA": ["ひげの一本一本が、穂の中の一粒ずつにつながっています。", "Each strand of corn silk leads to one kernel.", "Cada hebra de seda de maíz conecta con un grano.", "옥수수수염 한 가닥마다 낟알 하나가 연결돼요.", "每根玉米鬚都連著一粒玉米。", "每根玉米须都连着一粒玉米。"],
+      "muse-ID": ["食べている部分は、土の中で太くなった茎です。", "The part we eat is a swollen underground stem.", "Comemos un tallo que se engrosa bajo tierra.", "우리가 먹는 부분은 땅속에서 굵어진 줄기예요.", "我們吃的是地下膨大的莖。", "我们吃的是地下膨大的茎。"],
+      "muse-IL": ["深い型で焼くシカゴのピザ。チーズの上にトマトソースを重ねます。", "Chicago’s deep pan holds cheese under a layer of tomato sauce.", "En Chicago se hornea en molde hondo con la salsa sobre el queso.", "시카고에서는 깊은 틀에 치즈를 깔고 토마토소스를 올려요.", "芝加哥深盤披薩把番茄醬鋪在起司上面。", "芝加哥深盘披萨把番茄酱铺在起司上面。"],
+      "muse-IN": ["砂糖とクリームで作る、なめらかな甘いフィリングが主役です。", "Sugar and cream make a silky pie filling.", "El azúcar y la nata forman un relleno sedoso.", "설탕과 크림으로 부드럽고 달콤한 속을 만들어요.", "糖與鮮奶油做成柔滑香甜的派餡。", "糖与鲜奶油做成柔滑香甜的派馅。"],
+      "muse-KS": ["黄金色の穂から取れた粒をひくと、パンに使う小麦粉になります。", "Grains from golden wheat heads are milled into bread flour.", "Los granos de las espigas doradas se muelen para hacer harina.", "황금빛 이삭의 낟알을 갈아 빵을 만들 밀가루를 얻어요.", "金黃麥穗裡的麥粒磨成粉就能做麵包。", "金黄麦穗里的麦粒磨成粉就能做面包。"],
+      "muse-KY": ["香辛料を混ぜた小麦粉をまぶして、衣をカリッと揚げます。", "Seasoned flour crisps up as the chicken fries.", "La harina especiada se vuelve crujiente al freír el pollo.", "향신료를 섞은 밀가루를 입혀 바삭하게 튀겨요.", "裹上加了香料的麵粉，炸出酥脆外皮。", "裹上加了香料的面粉，炸出酥脆外皮。"],
+      "muse-LA": ["肉や魚介を煮込んだ濃いスープで、ご飯にかけて食べます。", "This thick meat or seafood stew is often served over rice.", "Este guiso espeso de carne o marisco suele servirse sobre arroz.", "고기나 해산물을 진하게 끓여 밥에 얹어 먹어요.", "肉或海鮮燉成濃湯，常淋在飯上吃。", "肉或海鲜炖成浓汤，常淋在饭上吃。"],
+      "muse-MA": ["水に浮く実です。畑に水を張り、浮かべて収穫する方法があります。", "The berries float, so growers can flood the bog to gather them.", "Como flotan, se puede inundar el cultivo para recogerlas.", "열매가 물에 떠서 밭에 물을 채워 수확하기도 해요.", "果實會浮起來，所以可以在田裡放水採收。", "果实会浮起来，所以可以在田里放水采收。"],
+      "muse-MD": ["チェサピーク湾のワタリガニの仲間は、後ろ脚がオールの形です。", "Chesapeake Bay blue crabs paddle with flat hind legs.", "El cangrejo azul de la bahía de Chesapeake rema con las patas traseras.", "체서피크만의 블루크랩은 뒷다리가 노처럼 납작해요.", "切薩皮克灣的藍蟹用槳狀的後腿游泳。", "切萨皮克湾的蓝蟹用桨状的后腿游泳。"],
+      "muse-ME": ["生きているときは暗い色。ゆでると鮮やかな赤に変わります。", "Its dark shell turns bright red when cooked.", "Su caparazón oscuro se vuelve rojo al cocerlo.", "어두운 껍데기가 익으면 선명한 빨간색으로 변해요.", "深色的外殼煮熟後變成鮮紅色。", "深色的外壳煮熟后变成鲜红色。"],
+      "muse-MI": ["酸味のあるさくらんぼは、甘いパイの中身によく合います。", "Tart cherries give sweet pie fillings a tangy kick.", "Las cerezas ácidas dan un toque fresco a las tartas dulces.", "새콤한 체리가 달콤한 파이 속과 잘 어울려요.", "酸櫻桃很適合搭配甜甜的派餡。", "酸樱桃很适合搭配甜甜的派馅。"],
+      "muse-MN": ["湖などの浅い水辺に育つイネ科の植物の種です。", "These dark grains are seeds of a grass that grows in shallow water.", "Son semillas de una hierba que crece en aguas poco profundas.", "얕은 물에서 자라는 벼과 식물의 씨앗이에요.", "這是生長在淺水中的禾本科植物的種子。", "这是生长在浅水中的禾本科植物的种子。"],
+      "muse-MO": ["骨付きのあばら肉を、煙で香りをつけながらじっくり焼きます。", "Slow cooking over wood smoke gives ribs a rich aroma.", "Las costillas se cocinan lentamente al humo de leña.", "갈비를 나무 연기로 향을 내며 천천히 익혀요.", "帶骨排肉用木煙慢烤，帶有濃郁香氣。", "带骨排肉用木烟慢烤，带有浓郁香气。"],
+      "muse-MS": ["白い綿は、実が割れると顔を出す種のまわりの繊維です。", "When a cotton boll opens, fluffy fibers around the seeds appear.", "Al abrirse la cápsula asoman las fibras que rodean las semillas.", "열매가 벌어지면 씨를 감싼 하얀 솜이 보여요.", "棉桃裂開後，包著種子的白色纖維就露出來了。", "棉桃裂开后，包着种子的白色纤维就露出来了。"],
+      "muse-MT": ["山に自生する小さなベリー。ジャムやアイスにも使います。", "These wild mountain berries flavor jams and ice cream.", "Estas bayas silvestres de montaña se usan en helados y mermeladas.", "산에서 자라는 작은 열매로 잼과 아이스크림을 만들어요.", "山裡的野生小莓果常用來做果醬和冰淇淋。", "山里的野生小莓果常用来做果酱和冰淇淋。"],
+      "muse-NC": ["土の中で養分を蓄え、太くなった根を食べます。", "The edible root swells as it stores nutrients.", "Comemos la raíz que engorda al almacenar nutrientes.", "양분을 저장해 굵어진 뿌리를 먹어요.", "我們吃的是儲存養分後變粗的根。", "我们吃的是储存养分后变粗的根。"],
+      "muse-ND": ["大きな花に見えても、実は小さな花がたくさん集まっています。", "One big sunflower head is made of many tiny flowers.", "Lo que parece una sola flor reúne muchas flores diminutas.", "큰 꽃 한 송이처럼 보이지만 작은 꽃이 모여 있어요.", "看似一朵大花，其實是許多小花聚在一起。", "看似一朵大花，其实是许多小花聚在一起。"],
+      "muse-NE": ["強火で表面に焼き色をつけると、香ばしい風味が生まれます。", "Searing the surface gives steak a savory crust.", "Al dorar la carne a fuego fuerte se forma una costra sabrosa.", "센 불로 겉을 구우면 고소한 풍미가 나요.", "大火煎出焦褐色的表面，帶來濃郁香氣。", "大火煎出焦褐色的表面，带来浓郁香气。"],
+      "muse-NH": ["秋には中をくり抜き、顔を彫ってランタンにします。", "In autumn, hollow pumpkins become carved lanterns.", "En otoño se vacían y se tallan para hacer faroles.", "가을에는 속을 파내고 얼굴을 새겨 등을 만들어요.", "秋天會挖空南瓜，刻上表情做成燈籠。", "秋天会挖空南瓜，刻上表情做成灯笼。"],
+      "muse-NJ": ["切ってみると、ゼリーのような部分に小さな種が並んでいます。", "Cut one open to see tiny seeds nestled in jelly.", "Al abrirlo se ven semillas pequeñas rodeadas de gelatina.", "잘라 보면 젤리 같은 부분에 작은 씨가 보여요.", "切開後，能看到果凍般的果肉包著小種子。", "切开后，能看到果冻般的果肉包着小种子。"],
+      "muse-NM": ["緑の唐辛子を直火で焼くと、皮がふくれて香りが立ちます。", "Fire-roasting blisters the skins and brings out a smoky aroma.", "Al asarlos al fuego, la piel se ampolla y surge un aroma ahumado.", "직화로 구우면 껍질이 부풀고 불향이 나요.", "用火烤青辣椒，表皮會起泡，散出煙燻香。", "用火烤青辣椒，表皮会起泡，散出烟熏香。"],
+      "muse-NV": ["冷やしたえびに、ピリッと辛い赤いソースを添える前菜です。", "Chilled shrimp meet a tangy red dipping sauce.", "Se sirven camarones fríos con una salsa roja picante.", "차가운 새우에 매콤한 빨간 소스를 곁들이는 전채예요.", "冰涼的蝦配上微辣的紅色沾醬，是一道前菜。", "冰凉的虾配上微辣的红色沾酱，是一道前菜。"],
+      "muse-NY": ["ニューヨークの屋台では、マスタードや酢漬けキャベツをのせることも。", "New York street carts offer toppings like mustard and sauerkraut.", "En Nueva York se le añade mostaza o col fermentada.", "뉴욕 노점에서는 겨자나 양배추 절임을 올려 줘요.", "紐約攤車上可搭配芥末醬或酸菜。", "纽约摊车上可搭配芥末酱或酸菜。"],
+      "muse-OH": ["ピーナッツバターの団子を木の実に似せてチョコで包みます。", "A dip in chocolate makes peanut butter balls look like buckeye seeds.", "Las bolitas de crema de cacahuete con chocolate imitan semillas de castaño de Ohio.", "땅콩버터 공에 초콜릿을 입혀 칠엽수 열매를 닮게 만들어요.", "花生醬球裹上巧克力，模仿七葉樹種子的樣子。", "花生酱球裹上巧克力，模仿七叶树种子的样子。"],
+      "muse-OK": ["薄切り玉ねぎを牛ひき肉にぎゅっと押しつけて一緒に焼きます。", "Thin onion slices are pressed into the beef as it cooks.", "Se aplastan finas rodajas de cebolla contra la carne al cocinarla.", "얇게 썬 양파를 소고기 패티에 꾹 눌러 함께 구워요.", "把薄洋蔥片壓進牛肉餅裡一起煎。", "把薄洋葱片压进牛肉饼里一起煎。"],
+      "muse-OR": ["洋梨は収穫したあとも、だんだんやわらかく熟します。", "Pears can soften and ripen after picking.", "Las peras siguen madurando y se ablandan después de la cosecha.", "수확한 뒤에도 점점 부드럽게 익어요.", "西洋梨採收後還會慢慢變軟成熟。", "西洋梨采收后还会慢慢变软成熟。"],
+      "muse-PA": ["細長い生地を結び目の形にして、粗い塩をふって焼きます。", "A rope of dough is twisted into a knot and sprinkled with coarse salt.", "Se anuda una tira de masa y se espolvorea con sal gruesa.", "긴 반죽을 매듭처럼 꼬아 굵은 소금을 뿌려 구워요.", "長麵糰打成結，撒上粗鹽再烤。", "长面团打成结，撒上粗盐再烤。"],
+      "muse-RI": ["冷たい牛乳にコーヒー味の甘いシロップを混ぜた飲み物です。", "Sweet coffee syrup stirred into cold milk makes this drink.", "Se prepara mezclando leche fría con jarabe dulce de café.", "찬 우유에 달콤한 커피 시럽을 섞은 음료예요.", "在冰牛奶裡拌入香甜的咖啡糖漿。", "在冰牛奶里拌入香甜的咖啡糖浆。"],
+      "muse-SC": ["マスタードの黄色とさわやかな酸味が特徴で、豚肉によく合います。", "Yellow mustard gives this tangy sauce its golden color.", "La mostaza amarilla da a esta salsa ácida su color dorado.", "노란 겨자가 황금빛과 산뜻한 신맛을 내요.", "黃芥末讓醬汁呈金黃色，帶著清爽酸味。", "黄芥末让酱汁呈金黄色，带着清爽酸味。"],
+      "muse-SD": ["ひと口大の角切り肉を揚げ、串やつまようじで食べます。", "Bite-size fried meat cubes are eaten with skewers or toothpicks.", "Se comen dados de carne frita con brochetas o palillos.", "한입 크기로 깍둑썰어 튀긴 고기를 꼬치로 먹어요.", "肉切成小方塊油炸，用竹籤或牙籤吃。", "肉切成小方块油炸，用竹签或牙签吃。"],
+      "muse-TN": ["揚げた鶏肉に唐辛子入りの辛い油をからめます。", "Spicy chili oil coats crunchy fried chicken.", "El pollo frito se cubre con aceite picante de chile.", "튀긴 닭에 매운 고추기름을 입혀요.", "酥炸雞肉裹上火辣的辣椒油。", "酥炸鸡肉裹上火辣的辣椒油。"],
+      "muse-TX": ["牛の胸肉を低い温度で何時間もいぶしてやわらかくします。", "Hours of gentle smoking tenderize this cut of beef chest.", "El pecho de res se ahúma a fuego lento durante horas.", "소의 가슴살을 낮은 온도에서 몇 시간씩 훈연해요.", "牛胸肉在低溫下煙燻數小時，變得柔嫩。", "牛胸肉在低温下烟熏数小时，变得柔嫩。"],
+      "muse-UT": ["ミツバチが集める花の種類で、はちみつの色や香りが変わります。", "Honey varies in color and aroma with the flowers bees visit.", "El color y el aroma de la miel dependen de las flores que visitan las abejas.", "벌이 찾는 꽃에 따라 꿀의 색과 향이 달라져요.", "蜜蜂採的花不同，蜂蜜的顏色和香氣也不同。", "蜜蜂采的花不同，蜂蜜的颜色和香气也不同。"],
+      "muse-VA": ["花は地上で咲きますが、さやは土の中で育ちます。", "The flowers bloom above ground, but the pods grow underground.", "Las flores brotan al aire libre, pero las vainas crecen bajo tierra.", "꽃은 땅 위에 피지만 꼬투리는 땅속에서 자라요.", "花開在地面上，豆莢卻長在土裡。", "花开在地面上，豆荚却长在土里。"],
+      "muse-VT": ["カエデの木から集めた樹液を煮詰めて作ります。", "Boiling down maple sap turns it into sweet syrup.", "La savia del arce se hierve hasta obtener un jarabe dulce.", "단풍나무 수액을 졸여 달콤한 시럽을 만들어요.", "把楓樹的樹液熬煮濃縮，就成了楓糖漿。", "把枫树的树液熬煮浓缩，就成了枫糖浆。"],
+      "muse-WA": ["りんごを横に切ると、種の部屋が星の形に並びます。", "Slice an apple across the middle to see a star of seed chambers.", "Al cortarla de lado se ve una estrella formada por las cavidades de semillas.", "사과를 가로로 자르면 씨방이 별 모양이에요.", "把蘋果橫切，種子的小房間排成星形。", "把苹果横切，种子的小房间排成星形。"],
+      "muse-WI": ["作りたてのチーズカードは、かむとキュッと音がします。", "Fresh cheese curds squeak against your teeth.", "La cuajada fresca de queso chirría entre los dientes.", "갓 만든 치즈 커드는 씹으면 뽀드득 소리가 나요.", "新鮮的乳酪凝塊咬起來會吱吱響。", "新鲜的乳酪凝块咬起来会吱吱响。"],
+      "muse-WV": ["スパイスの効いたソーセージをパン生地で包んで焼きます。", "Bread dough is baked around spicy cured sausage.", "Se hornea una salchicha curada y picante envuelta en masa de pan.", "매콤한 소시지를 빵 반죽으로 감싸 구워요.", "用麵糰包住香辣的腸，再一起烤熟。", "用面团包住香辣的肠，再一起烤熟。"],
+      "muse-WY": ["肩の大きなこぶと、あごの下の長い毛がバイソンの目印です。", "Look for the bison’s high shoulder hump and shaggy beard.", "Fíjate en la joroba sobre los hombros y en la barba del bisonte.", "어깨의 큰 혹과 긴 턱수염이 들소의 특징이에요.", "高聳的肩峰和長鬍鬚是美洲野牛的特徵。", "高耸的肩峰和长胡须是美洲野牛的特征。"],
+
       "sana-1": ["毛ガニは脚の身だけでなく、甲羅の中の濃厚なカニみそも人気です。", "Hairy crab is prized for its rich brown meat inside the shell.", "Del cangrejo peludo se aprecia la carne parda del caparazón.", "털게는 다리 살뿐 아니라 고소한 게 내장도 인기예요.", "毛蟹除了蟹腳，殼裡濃郁的蟹膏也很受歡迎。", "毛蟹除了蟹脚，壳里浓郁的蟹膏也很受欢迎。"],
       "sana-2": ["青森生まれの「ふじ」は、甘くてシャキッとした歯ごたえです。", "The sweet, crisp Fuji apple was developed in Aomori.", "La manzana Fuji, dulce y crujiente, nació en Aomori.", "아오모리에서 탄생한 후지 사과는 달고 아삭해요.", "青森培育的富士蘋果，吃起來清脆香甜。", "青森培育的富士苹果，吃起来清脆香甜。"],
       "sana-3": ["ひと口分のそばを食べるたび、次のそばをお椀に入れてくれます。", "Finish a mouthful of noodles and a server refills your bowl.", "Cada vez que terminas un bocado, te sirven otro en el cuenco.", "한입 먹을 때마다 그릇에 메밀국수를 더 담아 줘요.", "每吃完一口蕎麥麵，服務員就會再添一口。", "每吃完一口荞麦面，服务员就会再添一口。"],
@@ -333,16 +385,16 @@
     };
     const style=document.createElement('style');
     style.textContent=`
-    #museTitle #titleProfile #titleProfileToggle,#museTitle #muGifts #muGiftOpen{
+    ${C.titleSel} #titleProfile #titleProfileToggle,${C.titleSel} #muGifts #muGiftOpen{
       width:22.75%!important;top:69.9%!important;height:5.1%!important;min-height:0;
       font-size:clamp(8px,2.9cqw,20px)!important;white-space:normal!important;
       line-height:1.17;text-align:center;overflow-wrap:anywhere;text-wrap:balance;gap:.13em}
-    #museTitle #titleProfile #titleProfileToggle{left:27.25%!important}
-    #museTitle #muGifts #muGiftOpen{left:3.5%!important}
+    ${C.titleSel} #titleProfile #titleProfileToggle{left:27.25%!important}
+    ${C.titleSel} #muGifts #muGiftOpen{left:3.5%!important}
     #muGifts[open] #muGiftOpen{filter:brightness(1.35)}
     #muGifts[open] .official-link-caret{transform:rotate(-90deg)}
     #muGiftPanel{position:absolute;box-sizing:border-box;z-index:35;bottom:31.2%;left:3.5%;width:93%;
-      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,#153870,#071944 80%);
+      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,${sana?'#75233f,#320f25':'#153870,#071944'} 80%);
       border:1.5px solid #edc576;border-radius:12px;padding:3cqw;color:#fff1d1;
       box-shadow:0 2cqw 6cqw #02081799;font:700 clamp(11px,3.1cqw,19px)/1.45 system-ui,sans-serif;
       transform-origin:12% 100%;text-align:left}
@@ -355,7 +407,7 @@
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
     #muGiftPanel p{flex:none;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqw,22px);font-weight:550}
     #muGiftPanel p strong{display:block;color:#ffdf91;font-weight:800;margin-bottom:.5cqw}
-    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:#152652;padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
+    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:${sana?'#541329':'#152652'};padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
     #muGiftPanel header{flex-wrap:wrap}
     #muGiftPanel #muCardOpen{font-size:16px;white-space:normal;text-wrap:balance}
     @container (max-width:760px){
@@ -387,7 +439,7 @@
     if(lang==='ja'){
       find('summary span').innerHTML='お土産<br>コレクション';
       const about=profile.querySelector('summary');
-      const name=document.createElement('span');name.innerHTML='ミューちゃん<br>について';
+      const name=document.createElement('span');name.innerHTML=(sana?'サナちゃん':'ミューちゃん')+'<br>について';
       about.firstChild.replaceWith(name);
     }
     const cardButton=document.createElement('button');
@@ -400,14 +452,14 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=await import('../usa-muse/postcard.js?v=3');
+        const mod=sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
         if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
       }finally{cardButton.disabled=false;}
     };
     profile.before(album);
-    const key='usa-muse.gifts.v1';
+    const key=C.site+'.gifts.v1';
     let ids=[],volatile=false;
     function read(){
       if(volatile)return;
@@ -432,6 +484,7 @@
         picture.setAttribute('aria-hidden','true');
         place.className='muPlace';place.textContent=item[4].place;
         if(place.textContent.startsWith('日本・'))place.replaceChildren('日本',document.createElement('br'),place.textContent.slice(3));
+        if(place.textContent.startsWith('アメリカ・'))place.replaceChildren('アメリカ',document.createElement('br'),place.textContent.slice(5));
         product.className='muProduct';product.textContent=item[4].product;
         button.append(picture,place,product);
         button.setAttribute('aria-label',item[3]);
@@ -456,7 +509,7 @@
         };
         grid.append(button);
       }
-      find('output').textContent=grid.childElementCount+' / '+(all.size===126?all.size:'…');
+      find('output').textContent=grid.childElementCount+' / '+(all.size===(sana?129:126)?all.size:'…');
       find('small').textContent=volatile?temporary:'';
       info.setAttribute('aria-atomic','true');
       info.textContent=grid.childElementCount?tapHint:hint;
@@ -507,12 +560,12 @@
     ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js"+(C.site==='usa-muse'?'?v=geo1':'');
+      catalog.src="../common/"+key+"-gifts.js"+(['usa-muse','japan-sana'].includes(C.site)?'?v=geo1':'');
 
       document.head.appendChild(catalog);
     });
     var ref = document.querySelector(C.frameRefSel);
-    var album = C.site==='usa-muse' ? museAlbum(art,giftCatalog) : null;
+    var album = ['usa-muse','japan-sana'].includes(C.site) ? giftAlbum(art,giftCatalog) : null;
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
     var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);

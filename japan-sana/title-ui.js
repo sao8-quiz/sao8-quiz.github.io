@@ -1,3 +1,7 @@
+function sanaResetNotice(){
+ const messages={"ja": "学習記録・設定と、集めたお土産がすべて消えます。購入版の解放状態は残ります。", "en": "All learning records, settings and collected souvenirs will be erased. Your purchase stays unlocked.", "es": "Se borrarán el progreso, los ajustes y todos los recuerdos. La compra seguirá activa.", "ko": "학습 기록, 설정과 모은 선물이 모두 삭제됩니다. 구매 내역은 유지됩니다.", "zh-TW": "將清除所有學習紀錄、設定與收集的伴手禮。已購買的解鎖狀態會保留。", "zh-CN": "将清除所有学习记录、设置与收集的伴手礼。已购买的解锁状态会保留。"};
+ return messages[new URLSearchParams(location.search).get('lang')] || messages[document.documentElement.lang] || messages.ja;
+}
 ;/* PWA manifest for this title. Keep the game HTML and save data unchanged. */
 (()=>{
  if(!document.head.querySelector('link[rel="manifest"]')){
@@ -218,7 +222,7 @@
     enabled=!enabled;remember(voiceKey,enabled?'on':'off');if(!enabled)stopVoice();update();if(enabled&&paid)playVoice();
   });
   function request(mode){
-    if(mode==='full'&&!window.confirm(document.documentElement.lang==='zh-TW'?'確定清除所有學習紀錄及設定嗎？已購買的解鎖狀態將會保留。':'本当に良いですか？ すべての学習記録・設定がリセットされます。購入解除は保持します。'))return;
+    if(mode==='full'&&!window.confirm(sanaResetNotice()))return;
     if(!app){pending=mode;status.hidden=false;status.textContent='準備中です…';start.setAttribute('aria-busy','true');return;}
     pending=null;status.hidden=true;start.removeAttribute('aria-busy');stopWink();stopVoice();series.open=false;
     app.launch(mode);
@@ -277,8 +281,22 @@ function setup(){
  new MutationObserver(()=>{if(root.hidden){help.open=false;installGuide.open=false;profile.open=false;}}).observe(root,{attributes:true,attributeFilter:['hidden']});
 
  const fullReset=document.getElementById('sanaFull'),fullResetProxy=document.getElementById('mapHelpFullReset');
+ if(fullResetProxy)fullResetProxy.previousElementSibling.textContent=sanaResetNotice();
  if(fullReset&&fullResetProxy)fullResetProxy.addEventListener('click',()=>{help.open=false;fullReset.click();});
  else if(fullResetProxy)fullResetProxy.hidden=true;
+ // The Chinese guide replaces the original panel contents after setup.
+ const locale=new URLSearchParams(location.search).get('lang');
+ if(fullResetProxy && ['zh-CN','zh-TW'].includes(locale)){
+  const note=document.createElement('p');
+  note.textContent=sanaResetNotice();
+  fullResetProxy.textContent=locale==='zh-TW'?'完全重設':'完全重置';
+  function ensureReset(){
+   const panel=help.querySelector('.map-help-panel');
+   if(panel && !panel.contains(fullResetProxy))panel.append(note,fullResetProxy);
+  }
+  help.addEventListener('toggle',ensureReset);
+  window.addEventListener('load',ensureReset);
+ }
  const copyButton=document.getElementById('mapHelpCopyUrl'),copyStatus=document.getElementById('mapHelpCopyStatus'),copyField=document.getElementById('mapHelpCopyField');
  if(copyButton&&copyStatus&&copyField){
   const feedback=message=>{copyStatus.textContent=message;copyStatus.hidden=false;};
