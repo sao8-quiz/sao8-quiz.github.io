@@ -504,7 +504,11 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu button{min-width:0;min-height:0;border:1.5px solid #edc576;border-radius:7px;background:linear-gradient(#10496b,#071a47 65%,#073950);color:#fff2d2;text-shadow:0 1px 3px #010923;font:800 clamp(8px,2.85cqw,21px)/1.12 system-ui,sans-serif;padding:1px;box-shadow:inset 0 0 0 1px #73582e,0 2px 4px #0009;cursor:pointer;touch-action:manipulation;white-space:nowrap}
 .deep-menu .major{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(12px,4.45cqw,32px)}
 .deep-menu .major small{font:650 clamp(8px,2.95cqw,21px)/1.2 system-ui;margin-top:4px}
-.deep-menu #deepAbout{grid-column:1/-1;font-size:min(3.1cqw,22px);white-space:nowrap}
+.deep-menu #deepAbout{grid-column:1/-1}
+.deep-menu #muGiftOpen,.deep-menu #muGiftOpen+#deepAbout{grid-column:auto;display:flex;align-items:center;justify-content:center;gap:.12em;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(8px,2.85cqw,20px);line-height:1.12}
+#deepTitle .deep-menu #muGiftOpen+#deepAbout>span:first-child:not(.deep-caret){font-size:2.5cqw;letter-spacing:-.04em;white-space:nowrap}
+.deep-menu #muGiftOpen[aria-expanded=true]{filter:brightness(1.35)}
+.deep-menu #muGiftOpen[aria-expanded=true] .deep-caret{transform:rotate(-90deg)}
 #deepPanel[data-key="about"]{top:auto;bottom:31%;max-height:66%;padding:3.5cqw;font-size:clamp(13px,3.65cqw,24px);line-height:1.6}
 #deepPanel .deep-bio p{margin:.45em 0 0}
 #deepAbout[aria-expanded="true"] .deep-caret{transform:rotate(-90deg)}
@@ -3404,7 +3408,25 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="Close">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('Erase all records and settings for the Deep version?')){try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='sao8_asia_deep_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="Close">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if(key==='help')bindDeepReset();};
+function bindDeepReset(){
+  const labels={"ja": ["完全リセット", "学習記録・設定と、集めたお土産がすべて消えます。購入版の解放状態は残ります。"], "en": ["Full reset", "All learning records, settings and collected souvenirs will be erased. Your purchase stays unlocked."], "es": ["Restablecer todo", "Se borrarán el progreso, los ajustes y todos los recuerdos. La compra seguirá activa."], "ko": ["전체 초기화", "학습 기록, 설정과 모은 선물이 모두 삭제됩니다. 구매 내역은 유지됩니다."], "zh-TW": ["完全重設", "將清除所有學習紀錄、設定與收集的伴手禮。已購買的解鎖狀態會保留。"], "zh-CN": ["完全重置", "将清除所有学习记录、设置与收集的伴手礼。已购买的解锁状态会保留。"]};
+  const [label,note]=labels[new URLSearchParams(location.search).get('lang')]||labels.en;
+  let button=$('deepFullReset');
+  const existing=!!button;
+  if(!button){
+    button=document.createElement('button');button.type='button';button.id='deepFullReset';
+    button.className='map-help-install deep-danger';button.textContent=label;panel.append(button);
+  }
+  const p=document.createElement('p');p.id='deepResetWarning';p.textContent=note;
+  if(existing&&button.previousElementSibling?.tagName==='P')button.previousElementSibling.replaceWith(p);
+  else button.before(p);
+  button.onclick=()=>{
+    if(!confirm(note))return;
+    try{for(const k of Object.keys(localStorage))if(k.startsWith('deep_')||k==='asia-deep.gifts.v1')localStorage.removeItem(k)}catch(e){}
+    location.reload();
+  };
+}
 const guideButtons=Array.from(document.querySelectorAll('[data-guide=help],[data-guide=install],[data-guide=about],[data-guide=purchase]'));new MutationObserver(()=>{for(const b of guideButtons)b.setAttribute('aria-expanded',String(!panel.hidden&&b.dataset.guide===panel.dataset.key));}).observe(panel,{attributes:true,attributeFilter:['hidden','data-key']});document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('[data-guide],#deepUnlockDialog'))panel.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialog').open){if(currentPop){const b=pops[currentPop].button;closePop();b.focus()}else panel.hidden=true}});
 })();
@@ -3414,9 +3436,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
-<script src="../common/sana-gifts.js" async></script>
-<script src="../common/muse-gifts.js" async></script>
-<script src="../common/rock-gifts.js" async></script>
+<script data-deep-album src="../common/trial-boost.js?v=11"></script>
+<script src="../common/sana-gifts.js?v=geo1" async></script>
+<script src="../common/muse-gifts.js?v=geo1" async></script>
+<script src="../common/rock-gifts.js?v=geo1" async></script>
 <script>
 /* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
@@ -3464,13 +3487,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
       if(key==="muse") return window.MuseGifts;
       if(key==="sana") return window.SanaGifts;
     }
-    function visit(){
+  const album=window.deepGiftAlbum?.(art,giftCatalog);
+  function visit(){
     if(title.hidden || document.hidden){ schedule(GAP_MS); return; }
     var f=order[turn%order.length]; turn++; cur=f;
     var have=gifts.map(function(g){return g.e;});
     var giftPool=((giftCatalog(f.k)||{}).items || f.gifts).filter(function(g){ return have.indexOf(g[2])===-1; });
     var line, gift=null;
     if(turn>1 && gifts.length<3 && giftPool.length && Math.random()<GIFT_RATE){
+      if(album)giftPool=album.prioritize(giftPool);
       gift=giftPool[Math.floor(Math.random()*giftPool.length)]; line=gift;
     } else {
       var i; do { i=Math.floor(Math.random()*f.lines.length); } while(f.lines.length>1 && i===lastLine[f.k]);
@@ -3486,8 +3511,44 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     if(gift) setTimeout(function(){ toss(f, gift); }, 1600);
   }
   var SLOTS=[23,33,43];
-  function toss(f, gl){
-    if(gifts.length>=3 || title.hidden || !box.classList.contains("in")) return;
+  if(album){
+      let started=null,played=0;
+      function updatePlayTime(){
+        const now=performance.now();
+        if(started!==null)played+=now-started;
+        started=null;
+        if(document.hidden)return;
+        if(title.hidden){
+          if(gifts.length<3)started=now;
+          return;
+        }
+        if(played<60000)return;
+        let draws=Math.floor(played/60000);
+        played%=60000;
+        while(draws-->0 && gifts.length<3){
+          if(Math.random()>=0.30)continue;
+          const candidates=[];
+          for(const friend of order){
+            const catalog=giftCatalog(friend.k);
+            if(!catalog)continue;
+            for(const item of catalog.items){
+              if(!gifts.some(g=>g.e===item[2]))candidates.push(item);
+            }
+          }
+          if(!candidates.length)break;
+          const pool=album.prioritize(candidates);
+          const item=pool[Math.floor(Math.random()*pool.length)];
+          const sender=order.find(friend=>giftCatalog(friend.k)?.items.includes(item));
+          toss(sender,item,true);
+        }
+        if(gifts.length>=3)played=0;
+      }
+      new MutationObserver(updatePlayTime).observe(title,{attributes:true,attributeFilter:['hidden']});
+      document.addEventListener('visibilitychange',updatePlayTime);
+      updatePlayTime();
+    }
+  function toss(f, gl, placed=false){
+    if(gifts.length>=3 || title.hidden || (!placed && !box.classList.contains("in"))) return;
     var it=[gl[2], gl[3]];
     var used=gifts.map(function(g){return g.slot;}); var slot=SLOTS.filter(function(x){return used.indexOf(x)===-1;})[0];
     var el=document.createElement("button"); el.type="button"; el.className="deep-gift"; if(gl[4]) giftCatalog(f.k).paint(el,gl); else el.textContent=it[0];
@@ -3502,13 +3563,17 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
       {left:slot+"%",top:"88.5%",transform:"scale(1) rotate("+(dir*360)+"deg)",opacity:1}
     ];
     el.style.left=slot+"%"; el.style.top="88.5%";
-    try{ el.animate(frames,{duration:1500,easing:"ease-out"}); }catch(e){}
+    if(!placed)try{ el.animate(frames,{duration:1500,easing:"ease-out"}); }catch(e){}
     var g={e:it[0],slot:slot,el:el}; gifts.push(g);
     ga("friend_gift",f.k);
     var del=document.createElement("span"); del.className="deep-gift-x"; del.textContent="×"; del.setAttribute("role","button"); del.setAttribute("aria-label","Put away the gifts"); if(gl[4]) del.setAttribute("aria-label",gl[4].close); el.appendChild(del);
     el.addEventListener("click",function(ev){
       ev.stopPropagation();
       if(ev.target===del){
+        if(album&&gl[4]){
+          if(!g.read||!el.classList.contains('sel'))return;
+          album.collect(g.e);
+        }
         el.classList.add("bye"); gifts=gifts.filter(function(x){ return x!==g; });
         var t=art.querySelector(".deep-gift-tip"); if(t) t.remove();
         setTimeout(function(){ el.remove(); },300); return;
@@ -3518,7 +3583,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
       var old=art.querySelector(".deep-gift-tip"); if(old) old.remove();
       if(el.classList.contains("sel")){
         var tip=document.createElement("div"); tip.className="deep-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else tip.textContent=it[0]+" Gift from "+f.name+": "+it[1];
-        art.appendChild(tip); if(tip.offsetTop+tip.offsetHeight>art.clientHeight){tip.style.top="auto";tip.style.bottom="0.5%";} setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
+        art.appendChild(tip); g.read=true; if(tip.offsetTop+tip.offsetHeight>art.clientHeight){tip.style.top="auto";tip.style.bottom="0.5%";} if(!album)setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
       }
     });
   }

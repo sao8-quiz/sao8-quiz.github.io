@@ -4,6 +4,13 @@
    ページ内の処理から TB.lock / TB.isSemi / TB.semiBump / TB.semiBlocked / TB.complete / TB.encyPreview を呼ぶ。 */
 (function(){
   var C = window.TB_CONFIG || {};
+  // Deep has its own title, visitors and purchase flow. Only install the album here.
+  if(document.currentScript?.hasAttribute('data-deep-album')){
+    C={site:'asia-deep',titleSel:'#deepTitle',friendKeys:['sana','muse','rock']};
+    EN=location.pathname.endsWith('/en.html');
+    window.deepGiftAlbum=giftAlbum;
+    return;
+  }
   var TB = window.TB = {};
   var SEMI_LIMIT = C.semiLimit || 5;
   var lastKey = "";
@@ -190,7 +197,8 @@
   }
 
   function giftAlbum(art, catalog) {
-    const profile=art.querySelector('#titleProfile');
+    const deep=C.site==='asia-deep';
+    const profile=art.querySelector(deep?'#deepAbout':'#titleProfile');
     if(!profile) return;
     const lang=new URLSearchParams(location.search).get('lang') || (EN?'en':'ja');
     const [label,hint,close,temporary]=({
@@ -204,7 +212,7 @@
     const localeIndex = Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(lang));
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
     const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
-    const total=rock?127:sana?129:126;
+    const total=deep?146:rock?127:sana?129:126;
     const facts = {
       "muse-AK": ["海で育ち、卵を産むために川をさかのぼります。", "After growing at sea, these salmon swim upriver to spawn.", "Crece en el mar y remonta los ríos para desovar.", "바다에서 자라 알을 낳으러 강을 거슬러 올라요.", "在海裡長大，再逆流而上回到河裡產卵。", "在海里长大，再逆流而上回到河里产卵。"],
       "muse-AL": ["細長い殻の中には、バターのように濃厚な実が入っています。", "A long shell hides a rich, buttery nut.", "La cáscara alargada esconde una nuez de sabor mantecoso.", "길쭉한 껍데기 안에 버터처럼 고소한 알맹이가 있어요.", "長長的硬殼裡藏著奶油般香濃的果仁。", "长长的硬壳里藏着奶油般香浓的果仁。"],
@@ -395,7 +403,7 @@
     #muGifts[open] #muGiftOpen{filter:brightness(1.35)}
     #muGifts[open] .official-link-caret{transform:rotate(-90deg)}
     #muGiftPanel{position:absolute;box-sizing:border-box;z-index:35;bottom:31.2%;left:3.5%;width:93%;
-      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,${rock?'#492767,#1c0d37':sana?'#75233f,#320f25':'#153870,#071944'} 80%);
+      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,${deep?'#075757,#071a3b':rock?'#492767,#1c0d37':sana?'#75233f,#320f25':'#153870,#071944'} 80%);
       border:1.5px solid #edc576;border-radius:12px;padding:3cqw;color:#fff1d1;
       box-shadow:0 2cqw 6cqw #02081799;font:700 clamp(11px,3.1cqw,19px)/1.45 system-ui,sans-serif;
       transform-origin:12% 100%;text-align:left}
@@ -408,7 +416,7 @@
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
     #muGiftPanel p{flex:none;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqw,22px);font-weight:550}
     #muGiftPanel p strong{display:block;color:#ffdf91;font-weight:800;margin-bottom:.5cqw}
-    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:${rock?'#391557':sana?'#541329':'#152652'};padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
+    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:${deep?'#073943':rock?'#391557':sana?'#541329':'#152652'};padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
     #muGiftPanel header{flex-wrap:wrap}
     #muGiftPanel #muCardOpen{font-size:16px;white-space:normal;text-wrap:balance}
     @container (max-width:760px){
@@ -439,8 +447,8 @@
     find('header button').setAttribute('aria-label',close);
     if(lang==='ja'){
       find('summary span').innerHTML='お土産<br>コレクション';
-      const about=profile.querySelector('summary');
-      const name=document.createElement('span');name.innerHTML=(rock?'ロックちゃん':sana?'サナちゃん':'ミューちゃん')+'<br>について';
+      const about=deep?profile:profile.querySelector('summary');
+      const name=document.createElement('span');name.innerHTML=(deep?'ディープちゃん':rock?'ロックちゃん':sana?'サナちゃん':'ミューちゃん')+'<br>について';
       about.firstChild.replaceWith(name);
     }
     const cardButton=document.createElement('button');
@@ -453,13 +461,28 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=rock ? await import('../europe-rock/postcard.js?v=1') : sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
+        const mod=deep ? await import('../asia-deep/postcard.js?v=1') : rock ? await import('../europe-rock/postcard.js?v=1') : sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
         if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
       }finally{cardButton.disabled=false;}
     };
-    profile.before(album);
+    let control=trigger;
+    if(deep){
+      // Keep the trigger in Deep's two-column menu and the panel outside its stacking context.
+      control=document.createElement('button');control.type='button';
+      trigger.hidden=true;trigger.removeAttribute('id');
+      control.id='muGiftOpen';control.setAttribute('aria-controls','muGiftPanel');
+      control.setAttribute('aria-expanded','false');
+      control.innerHTML=trigger.innerHTML;
+      control.lastElementChild.className='deep-caret';
+      control.onclick=()=>{album.open=!album.open;};
+      profile.before(control);art.append(album);
+      album.addEventListener('toggle',()=>{
+        control.setAttribute('aria-expanded',String(album.open));
+        if(album.open)document.getElementById('deepPanel').hidden=true;
+      });
+    }else profile.before(album);
     const key=C.site+'.gifts.v1';
     let ids=[],volatile=false;
     function read(){
@@ -495,9 +518,10 @@
           grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
           button.setAttribute('aria-pressed','true');
           const heading=document.createElement('strong');
-          heading.textContent=item[4].place+' · '+item[4].product;
+          const caption=deep&&lang==='es'?place.textContent:item[4].place;
+          heading.textContent=caption+' · '+item[4].product;
           info.replaceChildren(heading,facts[id]?.[localeIndex] || item[3]);
-          postcard={id,...item[4],product:product.textContent,fact:facts[id]?.[localeIndex] || item[3]};
+          postcard={id,...item[4],place:caption,product:product.textContent,fact:facts[id]?.[localeIndex] || item[3]};
           cardButton.hidden=false;
           const keepVisible=()=>{
             if(!album.open||button.getAttribute('aria-pressed')!=='true'||!grid.contains(button))return;
@@ -517,14 +541,14 @@
       grid.scrollTop=grid.scrollHeight;
       requestAnimationFrame(()=>{if(album.open)grid.scrollTop=grid.scrollHeight;});
     }
-    function shut(){album.open=false;trigger.focus();}
+    function shut(){album.open=false;control.focus();}
     find('header button:not(#muCardOpen)').onclick=shut;
     album.addEventListener('toggle',()=>{
       if(!album.open)return;
       art.querySelectorAll('details[open]').forEach(d=>{if(d!==album&&!d.closest('section'))d.open=false;});
       read();draw();
     });
-    document.addEventListener('click',e=>{if(album.open&&!album.contains(e.target))album.open=false;});
+    document.addEventListener('click',e=>{if(album.open&&!control.contains(e.target)&&!album.contains(e.target))album.open=false;});
     document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape'&&!document.getElementById('muCardDialog')?.open)shut();});
     document.addEventListener('load',e=>{if(album.open&&e.target.tagName==='SCRIPT'&&e.target.src.includes('-gifts.js'))draw();},true);
     // Prefer a missing item on 4 of 5 draws. The rest use the whole
@@ -541,8 +565,8 @@
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
       if(album.open)draw();
-      if(trigger.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        trigger.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
+      if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
     }
     function reset(){
       ids=[];volatile=false;album.open=false;postcard=null;
