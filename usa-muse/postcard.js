@@ -238,12 +238,20 @@ async function render(d,lang,t){
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
 const desktopLabels={
- ja:['画像をコピーしてXを開く','Xの投稿欄で {key} を押すと画像が付きます。','画像をコピーできませんでした。'],
- en:['Copy image and open X','Press {key} in the X composer to paste the image.','Could not copy the image.'],
- es:['Copiar imagen y abrir X','Pulsa {key} en el cuadro de X para pegar la imagen.','No se pudo copiar la imagen.'],
- ko:['이미지 복사 후 X 열기','X 작성란에서 {key} 키로 이미지를 붙여 넣으세요.','이미지를 복사하지 못했어요.'],
- 'zh-TW':['複製圖片並開啟 X','在 X 發文欄按 {key} 貼上圖片。','無法複製圖片。'],
- 'zh-CN':['复制图片并打开 X','在 X 发帖框按 {key} 粘贴图片。','无法复制图片。']
+ ja:['画像をコピーしてXを開く','画像をコピーできませんでした。'],
+ en:['Copy image and open X','Could not copy the image.'],
+ es:['Copiar imagen y abrir X','No se pudo copiar la imagen.'],
+ ko:['이미지 복사 후 X 열기','이미지를 복사하지 못했어요.'],
+ 'zh-TW':['複製圖片並開啟 X','無法複製圖片。'],
+ 'zh-CN':['复制图片并打开 X','无法复制图片。']
+};
+const desktopHelp={
+ ja:['Xの本文の末尾をクリックして {key}。画像が出なければ、下の「画像を保存」を使ってください。','Xの画像アイコンから次のファイルを選択','画像・投稿文のコピー'],
+ en:['Click at the end of the post and press {key}. If no image appears, save it below.','Use the image icon on X to attach','More copy options'],
+ es:['Haz clic al final del texto y pulsa {key}. Si no ves la imagen, guárdala abajo.','Usa el icono de imagen de X para adjuntar','Más opciones de copia'],
+ ko:['X 본문 끝을 클릭하고 {key}를 누르세요. 이미지가 안 보이면 아래에서 저장하세요.','X 이미지 아이콘에서 선택할 파일','다른 복사 방법'],
+ 'zh-TW':['在 X 貼文末尾點一下，再按 {key}。若沒有圖片，請在下方儲存。','在 X 點選圖片圖示，選擇以下檔案','其他複製方式'],
+ 'zh-CN':['点击 X 帖子正文末尾，再按 {key}。如果没有图片，请在下方保存。','在 X 点击图片图标，选择以下文件','其他复制方式']
 };
 const manualLabels={
  ja:'ほかの方法（画像保存・手動添付）',en:'More options (save or attach manually)',
@@ -261,6 +269,9 @@ const css=`
 #muCardDialog button,#muCardDialog a{flex:1 1 28%;display:flex;box-sizing:border-box;align-items:center;justify-content:center;cursor:pointer;background:#153561;color:#ffedc6;border:1px solid #dcc68c99;border-radius:8px;min-height:42px;padding:6px;font:650 .95em/1.25 system-ui;text-align:center;text-decoration:none;touch-action:manipulation}
 #muCardDialog .muClose{min-width:36px;min-height:36px;flex:none;font-size:18px}
 #muCardDialog .muPrimary{color:#112753;background:#ffd98c;border-color:#ffebaa;width:100%;font-size:1.08em;font-weight:750;min-height:48px}
+#muCardDialog .muFile{margin:10px 0 6px;padding-top:10px;border-top:1px solid #edd19e55}
+#muCardDialog .muFile small{display:block;text-align:center;overflow-wrap:anywhere;margin:.45em 0;color:#ffedc6}
+#muCardDialog .muFile small b{display:block;font-size:1.12em}
 #muCardDialog .muPrimary:disabled{opacity:.65}
 #muCardDialog .muGuide{text-align:center;margin:.5em 0;color:#ffe4a1}
 #muCardDialog details{margin:0;padding:0;border:0;border-top:1px solid #edd19e55}
@@ -336,27 +347,40 @@ export async function openCard(d,lang,opener){
   // File sharing support alone does not mean X is available in the system share sheet.
   const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(!mobile && !copy.hidden){
-   const [label,paste,error]=desktopLabels[lang]||desktopLabels.ja;
+  if(!mobile){
+   const [label,error]=desktopLabels[lang]||desktopLabels.ja;
+   const [help,attach,options]=desktopHelp[lang]||desktopHelp.ja;
    const shortcut=/Mac/i.test(navigator.platform)?'⌘ + V':'Ctrl + V';
-   share.hidden=false;share.textContent=label;
-   guide.hidden=false;guide.textContent=paste.replace('{key}',shortcut);
+   const files=document.createElement('div');
+   files.className='muFile';
+   files.innerHTML='<div class="muActions"></div><small></small>';
+   manual.before(files);
+   files.firstChild.append(save,intent);
+   const fileName=document.createElement('b');
+   fileName.textContent=name;
+   files.lastChild.append(attach,fileName);
+   q('summary').textContent=options;
    manual.open=false;
-   share.onclick=async()=>{
-    share.disabled=true;
-    try{
-     await copyImage();
-     if(!dialog.open)return;
-     // Keep a direct link available if a browser blocks opening the tab.
-     manual.open=true;note.textContent=t[11];
-     intent.click();
-    }catch{
-     if(dialog.open){
-      manual.open=true;note.textContent=error+' '+t[10];save.focus();
-      manual.scrollIntoView({block:'nearest'});
-     }
-    }finally{share.disabled=false}
-   };
+   manual.hidden=copy.hidden&&copyText.hidden;
+   note.textContent='';
+   save.onclick=null;
+   if(!copy.hidden){
+    share.hidden=false;share.textContent=label;
+    guide.hidden=false;guide.setAttribute('role','status');
+    guide.textContent=help.replace('{key}',shortcut);
+    share.onclick=async()=>{
+     share.disabled=true;
+     try{
+      await copyImage();
+      if(dialog.open)intent.click();
+     }catch{
+      if(dialog.open){
+       guide.textContent=error+' '+t[10];
+       save.focus();files.scrollIntoView({block:'nearest'});
+      }
+     }finally{share.disabled=false}
+    };
+   }
   }
   if(mobile && navigator.share && navigator.canShare && typeof File==='function'){
    const payload={files:[new File([blob],name,{type:'image/png'})],text:message};
@@ -379,7 +403,7 @@ export async function openCard(d,lang,opener){
     };
    }
   }
-  if(share.hidden){
+  if(mobile && share.hidden){
    manual.replaceWith(...Array.from(manual.children).slice(1));
   }
   wait.hidden=true;q('section').hidden=false;
