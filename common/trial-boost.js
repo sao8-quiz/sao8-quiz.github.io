@@ -200,6 +200,11 @@
       buy.addEventListener("click", function(){ TB.track("trial_title_buy", "title"); });
     }
     if (!FR().length) return;
+    if ((C.friendKeys||[]).includes("sana")) {
+      var catalog=document.createElement("script");
+      catalog.src="../common/sana-gifts.js";
+      document.head.appendChild(catalog);
+    }
     var ref = document.querySelector(C.frameRefSel);
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
@@ -223,7 +228,7 @@
       if (hidden()) { schedule(GAP); return; }
       var f = order[turn % order.length]; turn++; cur = f;
       var have = gifts.map(function(g){ return g.e; });
-      var pool = (f.gifts||[]).filter(function(g){ return have.indexOf(g[2]) === -1; });
+      var pool = (f.k==="sana" && window.SanaGifts ? SanaGifts.items : f.gifts||[]).filter(function(g){ return have.indexOf(g[2]) === -1; });
       var line, gift = null;
       if (turn > 1 && gifts.length < 3 && pool.length && Math.random() < RATE) { gift = pool[Math.floor(Math.random()*pool.length)]; line = gift; }
       else {
@@ -243,9 +248,9 @@
       if (gifts.length >= 3 || hidden() || !box.classList.contains("in")) return;
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
-      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; giftText(el, gl[2]);
-      el.setAttribute("aria-label", EN ? "Gift from " + f.name + ": " + gl[3] : f.name + "のおみやげ：" + gl[3]);
-      var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label", EN ? "Put the gift away" : "おみやげを片づける"); el.appendChild(del);
+      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; if (gl[4]) SanaGifts.paint(el,gl); else giftText(el, gl[2]);
+      if (!gl[4]) el.setAttribute("aria-label", EN ? "Gift from " + f.name + ": " + gl[3] : f.name + "のおみやげ：" + gl[3]);
+      var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label", EN ? "Put the gift away" : "おみやげを片づける"); if(gl[4]) del.setAttribute("aria-label",gl[4].close); el.appendChild(del);
       art.appendChild(el);
       var dir = Math.random() < .5 ? -1 : 1, roll = dir*(3+Math.random()*3), gt = C.groundTop, sx = parseFloat(P.left) + 6;
       el.style.left = slot + "%"; el.style.top = gt + "%";
@@ -268,7 +273,7 @@
         art.querySelectorAll(".tb-gift.sel").forEach(function(o){ if (o !== el) o.classList.remove("sel"); });
         el.classList.toggle("sel"); if (tipOld) tipOld.remove();
         if (el.classList.contains("sel")) {
-          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; giftText(tip, gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3]);
+          var tip = document.createElement("div"); tip.className = "tb-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else giftText(tip, gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3]);
           tip.style.left = C.tipBox.left; tip.style.width = C.tipBox.width; tip.style.top = C.tipBox.top;
           art.appendChild(tip);
           if (tip.offsetTop + tip.offsetHeight > art.clientHeight) {

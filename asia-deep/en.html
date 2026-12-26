@@ -3414,6 +3414,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
+<script src="../common/sana-gifts.js" async></script>
 <script>
 /* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
@@ -3460,7 +3461,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     if(title.hidden || document.hidden){ schedule(GAP_MS); return; }
     var f=order[turn%order.length]; turn++; cur=f;
     var have=gifts.map(function(g){return g.e;});
-    var giftPool=f.gifts.filter(function(g){ return have.indexOf(g[2])===-1; });
+    var giftPool=(f.k==="sana" && window.SanaGifts ? SanaGifts.items : f.gifts).filter(function(g){ return have.indexOf(g[2])===-1; });
     var line, gift=null;
     if(turn>1 && gifts.length<3 && giftPool.length && Math.random()<GIFT_RATE){
       gift=giftPool[Math.floor(Math.random()*giftPool.length)]; line=gift;
@@ -3482,8 +3483,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     if(gifts.length>=3 || title.hidden || !box.classList.contains("in")) return;
     var it=[gl[2], gl[3]];
     var used=gifts.map(function(g){return g.slot;}); var slot=SLOTS.filter(function(x){return used.indexOf(x)===-1;})[0];
-    var el=document.createElement("button"); el.type="button"; el.className="deep-gift"; el.textContent=it[0];
-    el.setAttribute("aria-label", "Gift from "+f.name+": "+it[1]);
+    var el=document.createElement("button"); el.type="button"; el.className="deep-gift"; if(gl[4]) SanaGifts.paint(el,gl); else el.textContent=it[0];
+    if(!gl[4]) el.setAttribute("aria-label", "Gift from "+f.name+": "+it[1]);
     art.appendChild(el);
     var dir=Math.random()<0.5?-1:1, roll=dir*(3+Math.random()*3);
     var frames=[
@@ -3497,7 +3498,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     try{ el.animate(frames,{duration:1500,easing:"ease-out"}); }catch(e){}
     var g={e:it[0],slot:slot,el:el}; gifts.push(g);
     ga("friend_gift",f.k);
-    var del=document.createElement("span"); del.className="deep-gift-x"; del.textContent="×"; del.setAttribute("role","button"); del.setAttribute("aria-label","Put away the gifts"); el.appendChild(del);
+    var del=document.createElement("span"); del.className="deep-gift-x"; del.textContent="×"; del.setAttribute("role","button"); del.setAttribute("aria-label","Put away the gifts"); if(gl[4]) del.setAttribute("aria-label",gl[4].close); el.appendChild(del);
     el.addEventListener("click",function(ev){
       ev.stopPropagation();
       if(ev.target===del){
@@ -3509,8 +3510,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
       el.classList.toggle("sel");
       var old=art.querySelector(".deep-gift-tip"); if(old) old.remove();
       if(el.classList.contains("sel")){
-        var tip=document.createElement("div"); tip.className="deep-gift-tip"; tip.textContent=it[0]+" Gift from "+f.name+": "+it[1];
-        art.appendChild(tip); setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
+        var tip=document.createElement("div"); tip.className="deep-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else tip.textContent=it[0]+" Gift from "+f.name+": "+it[1];
+        art.appendChild(tip); if(tip.offsetTop+tip.offsetHeight>art.clientHeight){tip.style.top="auto";tip.style.bottom="0.5%";} setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
       }
     });
   }
