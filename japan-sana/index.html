@@ -948,8 +948,8 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<script src="sana-miko.js?v=2"></script>
-<script src="title-ui.js?v=album1"></script>
+<script src="sana-miko.js?v=lv4"></script>
+<script src="title-ui.js?v=lv4"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -5051,7 +5051,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       playCorrectSound(game.streak + 1);
       game.correct++;
       game.streak++;
-      if (markAsDone) { game.answered[currentCode] = true; learned[currentCode] = true; saveLearned(); recordSanaMaidClear(game); if(miko)miko.award(game,!TRIAL_BUILD,codes,sanaMaidQuizModes); }
+      if (markAsDone) { game.answered[currentCode] = true; learned[currentCode] = true; saveLearned(); recordSanaMaidClear(game); if(miko)miko.award(game,!TRIAL_BUILD,codes); }
       celebrateStat();
     } else {
       playWrongSound();

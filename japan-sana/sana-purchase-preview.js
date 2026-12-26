@@ -18,8 +18,8 @@
  };
  const copy=translations[lang]||translations.ja;
  if(window.SanaMiko){
-  copy[2]=translations[lang]&&lang!=='ja'?SanaMiko.text[0]:'秘密の衣装';
-  copy[3]=({ja:'47都道府県ノーミスで解放！',en:'Clear all 47 perfectly!',ko:'47개 모두 실수 없이!',es:'¡47 sin errores!','zh-TW':'47題全對即可解鎖！','zh-CN':'47题全对即可解锁！'})[lang]||'47都道府県ノーミスで解放！';
+  copy[2]=SanaMiko.text[0];
+  copy[3]=SanaMiko.text[7];
  }
  if(!copy||!content||!steps||!order||!unlock||!trigger)return;
  const make=(tag,cls,value)=>{
@@ -99,7 +99,7 @@
  #purchaseGuidePanel .sana-mystery:before,#purchaseGuidePanel .sana-mystery:after{content:'✦';position:absolute;font-size:3cqw;top:9%;right:8%}
  #purchaseGuidePanel .sana-mystery:after{top:74%;left:9%;right:auto;font-size:2.3cqw}
  #purchaseGuidePanel figcaption{padding:.7cqw 0;color:#68203b;font-size:2.62cqw;font-weight:850;text-align:center;line-height:1.25}
- #purchaseGuidePanel .sana-more{text-align:center;color:#ffe4a4;padding:1cqw 0 1.3cqw;margin-bottom:1cqw;border-bottom:1px solid #e8c17d77;font-size:3.05cqw}
+ #purchaseGuidePanel .sana-more{white-space:pre-line;text-wrap:balance;text-align:center;color:#ffe4a4;padding:1cqw 0 1.3cqw;margin-bottom:1cqw;border-bottom:1px solid #e8c17d77;font-size:3.05cqw}
  #purchaseGuidePanel .sana-conditions{margin:.75cqw 0;padding:.75cqw;background:#260b204d;border-radius:1cqw;line-height:1.29;text-align:center;white-space:pre-line}
  #purchaseGuidePanel .sana-conditions strong{color:#ffdf90}
  #purchaseGuidePanel .purchase-guide-steps{margin:0;padding-left:4.6cqw;font-size:2.8cqw;gap:.32cqw;line-height:1.32}

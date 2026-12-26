@@ -351,6 +351,6 @@ try{if(document.getElementById(rootId))setup();else document.addEventListener('D
 
 ;(()=>{
  const preview=document.createElement('script');
- preview.src='./sana-purchase-preview.js?v=2';
+ preview.src='./sana-purchase-preview.js?v=lv4';
  document.head.append(preview);
 })();
