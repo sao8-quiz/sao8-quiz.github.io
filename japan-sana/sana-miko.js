@@ -40,7 +40,7 @@ window.SanaMiko=(()=>{
   b.type='button';b.id='sanaMikoLook';b.className='sana-look sana-maid-look';
   b.setAttribute('aria-pressed',String(selected));b.disabled=locked;
   const icon=document.createElement(locked?'span':'img');
-  if(locked){icon.className='miko-mystery';icon.textContent='？';icon.setAttribute('aria-hidden','true')}
+  if(locked){icon.className='miko-mystery';icon.setAttribute('aria-hidden','true')}
   else{icon.alt='';icon.src=art.idle}
   const label=document.createElement('span'),hint=document.createElement('span');
   label.textContent=locked?text[0]:text[2];hint.className='sana-check';

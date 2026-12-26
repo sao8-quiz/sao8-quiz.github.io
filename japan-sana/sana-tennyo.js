@@ -33,7 +33,7 @@ window.SanaTennyo=(()=>{
   b.type='button';b.id='sanaTennyoLook';b.className='sana-look sana-maid-look';
   b.setAttribute('aria-pressed',String(selected));b.disabled=!paid||!earned;
   const icon=document.createElement(b.disabled?'span':'img');
-  if(b.disabled){icon.className='miko-mystery';icon.textContent='？';icon.setAttribute('aria-hidden','true')}
+  if(b.disabled){icon.className='miko-mystery';const stamp=document.createElement('span');stamp.textContent='NOW PRINTING';icon.append(stamp)}
   else{icon.alt='';icon.src=src}
   const label=document.createElement('span'),hint=document.createElement('span');
   label.textContent=text[0];hint.className='sana-check';

@@ -1,4 +1,3 @@
-#sanaTennyoLook .miko-mystery{grid-row:1/3;display:grid;place-items:center;height:96px;border-radius:12px;color:#ffecb8;background:radial-gradient(#487879,#133449);border:2px solid #eabb62;font-size:2.5rem}
 #sanaTennyoNotice{font-weight:800;color:var(--accent);text-align:center;margin:5px 0}
 #sanaTitleTennyo{background:radial-gradient(ellipse at 76% 62%,#b05169 0,#83133e 34%,#430e2d 77%);box-shadow:inset 0 0 0 2px #dbac60}
 #sanaTitleTennyo:before{content:"";position:absolute;inset:0;background:url(title-normal.webp) top center/100% auto no-repeat;mask-image:linear-gradient(#000 28%,transparent 30%,transparent 96%,#000 97%)}
@@ -12,3 +11,8 @@
 }
 @keyframes sanaFloat{0%,100%{translate:0 -1%}50%{translate:0 -5%}}
 @keyframes sanaSoar{0%,100%{rotate:-2deg}50%{rotate:3deg}}
+#sanaMikoLook .miko-mystery{--portrait:url("miko/idle.webp");background:radial-gradient(ellipse,#fbc2cd,#a5496c 64%,#501333)}
+#sanaTennyoLook .miko-mystery{--portrait:url("tennyo.webp");background:radial-gradient(ellipse,#b9ede4,#43868d 65%,#16354c)}
+#sanaLookList .miko-mystery{position:relative;grid-row:1/3;width:96px;height:96px;border:2px solid #eabb62;box-sizing:border-box;border-radius:12px;overflow:hidden}
+#sanaLookList .miko-mystery::before{content:"";position:absolute;inset:3px;background:#180f20;-webkit-mask:var(--portrait) center/contain no-repeat;mask:var(--portrait) center/contain no-repeat}
+#sanaTennyoLook .miko-mystery span{position:absolute;top:55%;left:0;right:0;transform:rotate(-8deg);text-align:center;color:#ffebae;border-block:1px solid #ffd378;background:#122c43f2;font:800 10px/1.85 Arial,sans-serif;letter-spacing:.25px;white-space:nowrap}
