@@ -152,7 +152,9 @@
     sync();
   }
   installBlueButterfly();
+  function cheerUnlocked(){return paid&&app?.canCheer();}
   function setPose(next){
+    if(['cheer','jump','pompoms'].includes(next)&&!cheerUnlocked())next='lookback';
     if(!Object.prototype.hasOwnProperty.call(paths,next))return;
     if(!paid&&next!=='normal'&&next!=='lookback')next='lookback';
     let ticket=++loadingPose;
@@ -196,21 +198,17 @@
   $('museTitleCancel').addEventListener('click',()=>{confirmBox.hidden=true;$('museFull').focus();});
   $('museTitleConfirmYes').addEventListener('click',()=>{if(app){confirmBox.hidden=true;app.fullReset();}});
   function changePose(next){setPose(next);playVoice(next);sparkleBadge();}
-  $('musePoseTap').addEventListener('click',()=>{
-    if(!series.open&&app)changePose(cheerfulDefault()?(pose==='cheer'?'jump':'cheer'):(pose==='lookback'?'normal':'lookback'));
-  });
-  trial.addEventListener('click',()=>{
-    if(!paid)changePose(pose==='lookback'?'normal':'lookback');
-  });
   let resumePose='lookback';
-  badge.addEventListener('click',()=>{
-    if(!paid)return;
-    const cycle=['lookback','cheer','jump','normal'];
+  function nextMusePose(){
+    if(!app||series.open)return;
+    if(!paid){changePose(pose==='lookback'?'normal':'lookback');return;}
+    const cycle=cheerUnlocked()?['lookback','cheer','jump','normal']:['lookback','normal'];
     if(isSecret(pose)){changePose(resumePose);return;}
     resumePose=cycle[(cycle.indexOf(pose)+1)%cycle.length];
     const roll=Math.random();
-    changePose(roll<.04?'ice':roll<.08?'pompoms':resumePose);
-  });
+    changePose(roll<.04?'ice':roll<.08&&cheerUnlocked()?'pompoms':resumePose);
+  }
+  for(const control of [$('musePoseTap'),trial,badge])control.addEventListener('click',nextMusePose);
   document.addEventListener('click',e=>{if(series.open&&!series.contains(e.target))series.open=false;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!confirmBox.hidden){confirmBox.hidden=true;$('museFull').focus();}else if(series.open){series.open=false;$('museSeriesToggle').focus();}}});
   window.museTitleController={
@@ -221,7 +219,7 @@
       try{const q=new URLSearchParams(location.search);if(q.has('mode')||q.has('region'))skip=true;}catch(e){}
       if(!skip){show();const pending=pendingMode;pendingMode=null;if(pending)request(pending);}else{pendingMode=null;hide();}
       // Preload only accessible artwork; do not display paid variants in the trial.
-      (paid?['normal','cheer','jump','ice','pompoms']:['normal']).forEach(p=>{const i=new Image();i.src=paths[p];});
+      (cheerUnlocked()?['normal','cheer','jump','ice','pompoms']:paid?['normal','ice']:['normal']).forEach(p=>{const i=new Image();i.src=paths[p];});
     },
     show:show,hide:hide
   };

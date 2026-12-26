@@ -952,7 +952,7 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
 <link rel="stylesheet" href="sana-tennyo.css?v=sky2">
 <script src="sana-miko.js?v=outfits2"></script>
 <script src="sana-tennyo.js?v=sky2"></script>
-<script src="title-ui.en.js?v=sky2"></script>
+<script src="title-ui.en.js?v=wardrobe1"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -5428,7 +5428,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
   function sanaConnectTitle(){
     document.getElementById("sanaTitleBack").addEventListener("click",sanaReturnTitle);
-    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockSana,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,isMiko:wearingMiko,isTennyo:wearingTennyo,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
+    sanaTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockSana,launch:sanaLaunchFromTitle,launchOnce:sanaLaunchOnce,canMaid:canWearSanaMaid,canMiko:()=>!!miko?.canWear(!TRIAL_BUILD),canTennyo:()=>!!tennyo?.canWear(!TRIAL_BUILD),isMiko:wearingMiko,isTennyo:wearingTennyo,isMaid:function(){return sanaLook==='maid'&&canWearSanaMaid();}});
   }
   document.addEventListener("DOMContentLoaded",sanaConnectTitle);
 })();

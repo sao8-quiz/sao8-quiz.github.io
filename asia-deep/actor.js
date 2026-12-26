@@ -995,6 +995,7 @@
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockSailor,
+    currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
   };
   sync();

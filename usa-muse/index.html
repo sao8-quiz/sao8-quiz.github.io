@@ -1614,7 +1614,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     </div>
   </form>
 </dialog>
-<script src="title-ui.js?v=butterfly2" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
+<script src="title-ui.js?v=wardrobe1" onerror="document.documentElement.classList.remove('muse-title-boot','muse-title-direct')"></script>
 
 <div class="wrap">
   <div class="header">
@@ -2611,7 +2611,7 @@ function play(c,t){if(!enabled||tourPresenting||passageTimer!==null)return;wake(
 function reset(){misses=0;clearTimeout(done);n=0;show('');wake()}
 for(const key of ['pointerdown','touchstart','keydown','wheel'])document.addEventListener(key,wake,{passive:true,capture:true});
 reset();
-return {reset,setTourMode,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2&&cheerBonusTimer===null)special('worry');else play('miss',800);return}
+return {reset,setTourMode,setCheerPaid,grantCheer,takeCheerReward,isCheerSelected,canWearCheer,point(){if(!birthday())play('point',3200)},answer(ok,mode,count,ab,weak){tapsAt=[];const graded=mode!=='alpha'&&mode!=='kana';if(ok&&graded){earned();journal.states[ab]=true;bond(2)}misses=ok?0:misses+1;if(!enabled)return;if(!ok){n=0;if(misses>=2&&cheerBonusTimer===null)special('worry');else play('miss',800);return}
 if(isCheerSelected()){const key=graded&&count%3===0?'cheerKick':'cheerJump';play(key,cheerMotionTimes[key]);return}
 if(graded&&weak){special('clap',1250,884,578,()=>{if(count%5===0)spinAgain();else play('jump',780)});return}
 if(mode==='alpha'||mode==='kana'){play('jump',780);return}if(count%5===3){play('jump',750);clearTimeout(done);done=setTimeout(()=>play('reward fist',1150),750);return}if(count%5===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -5530,7 +5530,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     }
     document.getElementById('museTitleConfirmText')?.replaceChildren(
       question,document.createElement('br'),warning,document.createElement('br'),unlockNote);
-    window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockMuse,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
+    window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockMuse,canCheer:window.buddy.canWearCheer,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.

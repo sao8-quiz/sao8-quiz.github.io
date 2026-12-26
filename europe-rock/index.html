@@ -779,7 +779,7 @@ if ('serviceWorker' in navigator) {
 <style>
 #rockTitle .rock-splash > [hidden]{display:none!important}
 #rockBlackPeace{--peace-mask:radial-gradient(ellipse 21% 8.8% at 68% 40%,black 82%,transparent)}
-#rockPoseTap{position:absolute;inset:31% 2% 29% 56%;z-index:2;appearance:none;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#rockPoseTap{position:absolute;inset:31% 2% 9% 56%;z-index:2;appearance:none;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #rockPoseTap:focus-visible{outline:2px solid #fff2bc;border-radius:30%}
 </style></head><body><main id="rockTitle" aria-label="ロックちゃんと行く！ヨーロッパ地図クイズ">
   <div class="rock-splash">
@@ -1275,13 +1275,13 @@ function updateRockTitlePurchase(){
  const purchased=hasRockPurchase();
  if(!purchased){rockTitlePose='normal';rockTitleFollowWardrobe=true;}
  if(purchased&&!splashArt.hasAttribute('src'))splashArt.src=splashArt.dataset.src;
- const showMaid=purchased&&rockTitlePose==='normal'&&rockTitleFollowWardrobe&&rockTitleMaidSelected();
- const showBlack=!purchased||(rockTitlePose==='normal'&&rockTitleFollowWardrobe&&!showMaid&&!rockTitlePurpleSelected());
+ const showMaid=purchased&&rockWardrobe.maidClear&&(rockTitlePose==='maid'||(rockTitlePose==='normal'&&rockTitleFollowWardrobe&&rockTitleMaidSelected()));
+ const showBlack=!purchased||rockTitlePose==='black'||(rockTitlePose==='normal'&&rockTitleFollowWardrobe&&!showMaid&&!rockTitlePurpleSelected());
  if(!showBlack)blackPeace=false;
  rockStandardArt.hidden=!showBlack;
  splashArt.hidden=showBlack||showMaid;
  rockBlackPeace.hidden=!blackPeace;
- rockPoseTap.hidden=!showBlack;
+ rockPoseTap.hidden=false;
  rockPoseTap.setAttribute('aria-pressed',String(blackPeace));
  rockMaidTitleArt.hidden=!showMaid;
  rockMaidWinkArt.hidden=!showMaid;
@@ -1311,19 +1311,19 @@ function updateRockTitlePurchase(){
 }
 function toggleRockTitleCostume(){
  if(!hasRockPurchase())return;
- if(rockTitlePose==='normal'&&!rockTitleFollowWardrobe&&!rockTitlePurpleSelected()){
-  rockTitleFollowWardrobe=true;
- }else{
-  rockTitleFollowWardrobe=false;
-  if(rockTitlePose==='premium')rockTitlePose='lookback';
-  else if(rockTitlePose==='lookback')rockTitlePose='peace';
-  else if(rockTitlePose!=='normal')rockTitlePose='normal';
-  else if(rockTitlePoseSeen&&Math.random()<ROCK_RARE_POSE_CHANCE){
-   const maidReady=rockWardrobe.maidClear&&rockMaidSecretArt.naturalWidth>0;
-   rockTitlePose=maidReady&&Math.random()<.5?'maidSecret':'secret';
-  }
-  else rockTitlePose='premium';
+ const cycle=['black','blackPeace','purple'];
+ if(rockWardrobe.maidClear)cycle.push('maid');
+ cycle.push('premium','lookback','peace');
+ const current=blackPeace?'blackPeace':rockTitlePose!=='normal'?rockTitlePose:
+   rockTitleMaidSelected()?'maid':rockTitlePurpleSelected()?'purple':'black';
+ let next=cycle[(cycle.indexOf(current)+1)%cycle.length];
+ if(next==='premium'&&rockTitlePoseSeen&&Math.random()<ROCK_RARE_POSE_CHANCE){
+  next=rockWardrobe.maidClear&&rockMaidSecretArt.naturalWidth&&Math.random()<.5?'maidSecret':'secret';
  }
+ if(isRockSecretPose(current))next='premium';
+ rockTitleFollowWardrobe=false;
+ blackPeace=next==='blackPeace';
+ rockTitlePose=blackPeace?'black':next;
  rockTitlePoseSeen=true;
  try{localStorage.setItem(ROCK_TITLE_COSTUME_KEY,rockTitlePose);}catch(e){}
  updateRockTitlePurchase();
@@ -1363,7 +1363,7 @@ function toggleBlackPose(){
  updateRockTitlePurchase();
  playRockBadgeRecording();
 }
-rockPoseTap.addEventListener('click',toggleBlackPose);
+rockPoseTap.addEventListener('click',()=>hasRockPurchase()?rockPaidBadge.click():toggleBlackPose());
 rockTrialBadge.addEventListener('click',toggleBlackPose);
 rockPaidBadge.addEventListener('click',()=>{
  if(!rockStandardArt.hidden&&!blackPeace){toggleBlackPose();playRockBadgeSparkle();return;}
