@@ -61,7 +61,7 @@
     #deepTitle .deep-evening{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     #deepTitle.deep-night{background:#02051b}
     #deepTitle.deep-night .deep-evening{display:block}
-    #deepTitle.deep-night .deep-menu button:not(.start){background:linear-gradient(#142e57,#060f33);border-color:#937b56;color:#ffedca}
+    #deepTitle.deep-night .deep-menu button:not(.start):not(.deep-buy-trial){background:linear-gradient(#142e57,#060f33);border-color:#937b56;color:#ffedca}
     #deepTitle.deep-night .deep-menu .start{border-color:#ffe4a4;box-shadow:inset 0 1px #ffda7e,0 0 2.8cqw #ffcd6040}
     .deep-evening:not(.fx-ready) .mq-lanterns{display:none}
     #deepTitle .deep-evening:not(.fx-ready) :is(.deep-sparkle,.deep-glimmer){animation:none;opacity:.72}
