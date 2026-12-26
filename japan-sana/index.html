@@ -946,10 +946,10 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     </div>
   </form>
 </dialog>
-<link rel="stylesheet" href="sana-tennyo.css?v=earned1">
+<link rel="stylesheet" href="sana-tennyo.css?v=sky2">
 <script src="sana-miko.js?v=outfits2"></script>
-<script src="sana-tennyo.js?v=outfits2"></script>
-<script src="title-ui.js?v=sky1"></script>
+<script src="sana-tennyo.js?v=sky2"></script>
+<script src="title-ui.js?v=sky2"></script>
 <script src="sana-maid-assets.js?v=20261219-1"></script>
 <script src="sana-local-items.js?v=20261221-1"></script>
 <script src="sana-prone-assets.js?v=20261219-4"></script>
@@ -3678,7 +3678,7 @@ var TRIVIA_DATA = {
     if(hide||(autoTourState&&autoTourState.active))sanaProneStop();
     img.toggleAttribute('data-miko',wearingMiko());
     img.toggleAttribute('data-tennyo',wearingTennyo());
-    if(miko&&img.getAttribute('href')===miko.art.presenter)img.setAttribute('href',sanaImage(sanaState));
+    if((miko&&img.getAttribute('href')===miko.art.presenter)||(tennyo&&img.getAttribute('href')===tennyo.art.presenter))img.setAttribute('href',sanaImage(sanaState));
     var presenter=sanaPresenterSync(hide);
     img.style.visibility = (hide||sanaLocalActive||sanaProneActive||presenter) ? 'hidden' : 'visible';
     var localStage=document.getElementById('sanaLocalStage');
@@ -3705,7 +3705,7 @@ var TRIVIA_DATA = {
     sanaLocalStop();sanaProneStop();
     var img=document.getElementById('sanaMap'), layer=document.getElementById('mapZoomLayer');
     if(sanaGesture){var g=sanaGesture;sanaGesture=null;clearTimeout(g.timer);try{if(img.hasPointerCapture(g.id))img.releasePointerCapture(g.id)}catch(e){}}
-    if(sanaJourney){cancelAnimationFrame(sanaJourney.frame);sanaJourney=null;}
+    if(sanaJourney){cancelAnimationFrame(sanaJourney.frame);if(sanaJourney.cleanup)sanaJourney.cleanup();sanaJourney=null;}
     img.style.removeProperty('transform');img.style.removeProperty('opacity');img.style.removeProperty('scale');
     sanaXY(SANA_HOME.x,SANA_HOME.y);
     if(img.nextElementSibling!==layer)layer.parentNode.insertBefore(img,layer);
@@ -3900,6 +3900,10 @@ var TRIVIA_DATA = {
     var img=document.getElementById('sanaMap'),svg=document.getElementById('jpmap'),started=performance.now();
     sanaTaps=[];sanaState='idle';sanaHold=0;svg.appendChild(img);sanaXY(SANA_HOME.x,SANA_HOME.y);
     var j=sanaJourney={frame:0,type:'cry'};var phase='';
+    if(wearingTennyo()&&!sanaReduced.matches&&Math.random()<0.5){
+      tennyo.flyAway(img,j,started,SANA_HOME,setPhase,sanaXY,sanaFinish,()=>sanaJourney===j);
+      return;
+    }
     var entrySide=Math.random()<0.5?-1:1;
     var peekBase=Math.random()<0.5?'lookback':'think';
     var entryX=entrySide>0?1050:-SANA_HOME.w-12, peekX=entrySide>0?900:1000-SANA_HOME.w-900;
@@ -3939,7 +3943,7 @@ var TRIVIA_DATA = {
         sanaHome();var now=performance.now();sanaTaps=sanaTaps.filter(function(t){return now-t<=2000;});sanaTaps.push(now);
         if(window.sanaPlayAvatarTapSound)window.sanaPlayAvatarTapSound(sanaTaps.length);
         if(sanaTaps.length>=4){sanaCry();return;}
-        sanaState='correct';sanaLast=Date.now();sanaHold=sanaLast+1300;sanaAsset('correct');img.setAttribute('class','');void img.getBoundingClientRect();img.setAttribute('class','sana-tap');
+        sanaState='correct';sanaLast=Date.now();sanaHold=sanaLast+1300;sanaAsset(wearingTennyo()?['wave','nod','correct'][sanaTaps.length-1]:'correct');img.setAttribute('class','');void img.getBoundingClientRect();img.setAttribute('class','sana-tap');
       }
     }
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){img.addEventListener(ev,release);});
