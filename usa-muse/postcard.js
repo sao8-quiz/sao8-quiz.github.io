@@ -237,6 +237,14 @@ async function render(d,lang,t){
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
+const desktopLabels={
+ ja:['画像をコピーしてXを開く','Xの投稿欄で {key} を押すと画像が付きます。','画像をコピーできませんでした。'],
+ en:['Copy image and open X','Press {key} in the X composer to paste the image.','Could not copy the image.'],
+ es:['Copiar imagen y abrir X','Pulsa {key} en el cuadro de X para pegar la imagen.','No se pudo copiar la imagen.'],
+ ko:['이미지 복사 후 X 열기','X 작성란에서 {key} 키로 이미지를 붙여 넣으세요.','이미지를 복사하지 못했어요.'],
+ 'zh-TW':['複製圖片並開啟 X','在 X 發文欄按 {key} 貼上圖片。','無法複製圖片。'],
+ 'zh-CN':['复制图片并打开 X','在 X 发帖框按 {key} 粘贴图片。','无法复制图片。']
+};
 const manualLabels={
  ja:'ほかの方法（画像保存・手動添付）',en:'More options (save or attach manually)',
  es:'Otras opciones (guardar o adjuntar a mano)',ko:'다른 방법 (이미지 저장 및 직접 첨부)',
@@ -309,9 +317,11 @@ export async function openCard(d,lang,opener){
   const save=q('[download]'),copy=q('.muCopy'),copyText=q('.muTextCopy'),share=q('.muPrimary'),intent=q('.muIntent');
   save.textContent=t[5];save.download=name;save.href=objectURL;save.onclick=()=>{note.textContent=t[10]};
   intent.textContent=t[7];intent.href='https://x.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
-  if(navigator.clipboard?.write && typeof ClipboardItem==='function'){
+  const copyImage=()=>navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  if(navigator.clipboard?.write && typeof ClipboardItem==='function' &&
+     (!ClipboardItem.supports || ClipboardItem.supports('image/png'))){
    copy.hidden=false;copy.textContent=t[6];copy.onclick=async()=>{
-    try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);note.textContent=t[11]}
+    try{await copyImage();note.textContent=t[11]}
     catch{note.textContent=t[10]}
    };
   }
@@ -323,7 +333,32 @@ export async function openCard(d,lang,opener){
   const manual=q('details'),guide=q('.muGuide');
   q('summary').textContent=manualLabels[lang]||manualLabels.ja;
   note.textContent=t[10];
-  if(navigator.share && navigator.canShare && typeof File==='function'){
+  // File sharing support alone does not mean X is available in the system share sheet.
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(!mobile && !copy.hidden){
+   const [label,paste,error]=desktopLabels[lang]||desktopLabels.ja;
+   const shortcut=/Mac/i.test(navigator.platform)?'⌘ + V':'Ctrl + V';
+   share.hidden=false;share.textContent=label;
+   guide.hidden=false;guide.textContent=paste.replace('{key}',shortcut);
+   manual.open=false;
+   share.onclick=async()=>{
+    share.disabled=true;
+    try{
+     await copyImage();
+     if(!dialog.open)return;
+     // Keep a direct link available if a browser blocks opening the tab.
+     manual.open=true;note.textContent=t[11];
+     intent.click();
+    }catch{
+     if(dialog.open){
+      manual.open=true;note.textContent=error+' '+t[10];save.focus();
+      manual.scrollIntoView({block:'nearest'});
+     }
+    }finally{share.disabled=false}
+   };
+  }
+  if(mobile && navigator.share && navigator.canShare && typeof File==='function'){
    const payload={files:[new File([blob],name,{type:'image/png'})],text:message};
    let supported=false;
    try{supported=navigator.canShare({files:payload.files})&&navigator.canShare(payload)}catch{}
