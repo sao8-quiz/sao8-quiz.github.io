@@ -447,14 +447,24 @@
     document.addEventListener('click',e=>{if(album.open&&!album.contains(e.target))album.open=false;});
     document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape')shut();});
     document.addEventListener('load',e=>{if(album.open&&e.target.tagName==='SCRIPT'&&e.target.src.includes('-gifts.js'))draw();},true);
-    return id=>{
+    // Prefer a missing item on 4 of 5 draws. The rest use the whole
+    // eligible pool, so the odds of a repeat stay low in a new album.
+    function prioritize(pool){
+      if(Math.random()>=0.8)return pool;
+      read();
+      const owned=new Set(ids);
+      const missing=pool.filter(item=>!owned.has(item[2]));
+      return missing.length ? missing : pool;
+    }
+    function collect(id){
       read();if(ids.includes(id))return;
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
       if(album.open)draw();
       if(trigger.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         trigger.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
-    };
+    }
+    return {prioritize,collect};
   }
 
   function initTitle(){
@@ -476,7 +486,7 @@
       document.head.appendChild(catalog);
     });
     var ref = document.querySelector(C.frameRefSel);
-    var collect = C.site==='usa-muse' ? museAlbum(art,giftCatalog) : null;
+    var album = C.site==='usa-muse' ? museAlbum(art,giftCatalog) : null;
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
     var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);
@@ -507,7 +517,10 @@
       var have = gifts.map(function(g){ return g.e; });
       var pool = ((giftCatalog(f.k)||{}).items || f.gifts||[]).filter(function(g){ return have.indexOf(g[2]) === -1; });
       var line, gift = null;
-      if (turn > 1 && gifts.length < 3 && pool.length && Math.random() < RATE) { gift = pool[Math.floor(Math.random()*pool.length)]; line = gift; }
+      if (turn > 1 && gifts.length < 3 && pool.length && Math.random() < RATE) {
+        if(album) pool=album.prioritize(pool);
+        gift = pool[Math.floor(Math.random()*pool.length)]; line = gift;
+      }
       else {
         var i; do { i = Math.floor(Math.random()*f.lines.length); } while (f.lines.length > 1 && i === lastLine[f.k]);
         if (turn === 1 && !force) i = 0;
@@ -544,9 +557,9 @@
         ev.stopPropagation();
         var tipOld = art.querySelector(".tb-gift-tip");
         if (ev.target === del) {
-          if(collect && gl[4]){
+          if(album && gl[4]){
             if(!el.classList.contains('sel') || !g.read)return;
-            collect(gl[2]);
+            album.collect(gl[2]);
           }
           el.classList.add("bye"); gifts = gifts.filter(function(o){ return o !== g; });
           if (tipOld) tipOld.remove(); setTimeout(function(){ el.remove(); }, 300); return;
@@ -560,7 +573,7 @@
           if (tip.offsetTop + tip.offsetHeight > art.clientHeight) {
             tip.style.top = "auto"; tip.style.bottom = "0.5%";
           }
-          if(!collect) setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
+          if(!album) setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
         }
       });
     }
