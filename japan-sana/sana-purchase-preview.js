@@ -1,0 +1,103 @@
+// Reuse the closet and title illustrations. Previewing them never changes the player's pose or unlocks.
+(()=>{
+ const guide=document.getElementById('purchaseGuide');
+ const panel=document.getElementById('purchaseGuidePanel');
+ if(!guide||!panel||panel.querySelector('.sana-extras'))return;
+ const content=panel.querySelector('.purchase-guide-content');
+ const steps=panel.querySelector('ol');
+ const order=panel.querySelector('a.purchase-guide-buy'),unlock=document.getElementById('sanaUnlockOpen');
+ const trigger=document.getElementById('purchaseGuideToggle');
+ const lang=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
+ const translations={
+  ja:['購入版の特典','和風メイド服','見返りポーズ','さらに秘密のポーズも！','全モード・全ボイス付き','全国47都道府県クリアで\n和風メイド服を解放！','バッジでポーズ切替'],
+  en:['Full version extras','Maid outfit','Looking back','Plus secret poses!','All modes and voices','Clear all 47 prefectures to unlock the outfit.','Tap badge to pose.'],
+  'zh-TW':['完整版特典','和風女僕裝','回眸姿勢','還有隱藏姿勢！','所有模式與語音','通關全日本47都道府縣即可解鎖服裝！','點選完整版徽章切換姿勢'],
+  'zh-CN':['完整版特典','和风女仆装','回眸姿势','还有隐藏姿势！','所有模式和语音','通关全日本47都道府县即可解锁服装！','点击完整版徽章切换姿势'],
+  ko:['정식판 혜택','메이드복','뒤돌아보기','비밀 포즈도 있어요!','모든 모드와 음성','전국 47개 도도부현을 클리어하면 의상이 열려요!','배지로 포즈 전환'],
+  es:['Extras de Sana','Traje de maid','De espaldas','¡Y poses secretas!','Todos los modos y voces','Completa las 47 prefecturas para desbloquear el traje.','Cambia con la insignia.']
+ };
+ const copy=translations[lang]||translations.ja;
+ if(!copy||!content||!steps||!order||!unlock||!trigger)return;
+ const make=(tag,cls,value)=>{
+  const el=document.createElement(tag);
+  el.className=cls;
+  if(value)el.textContent=value;
+  return el;
+ };
+ const gallery=make('div','sana-extras');
+ ['Maid','Lookback'].forEach((id,n)=>{
+  const card=make('figure','sana-'+id);
+  const photo=make('div','sana-crop');
+  const img=new Image();
+  img.alt='';
+  img.src=document.getElementById('sanaTitle'+id).src;
+  if(id==='Maid'){
+   const useClosetArt=()=>{
+    const art=window.SANA_MAID_ASSETS?.idle;
+    if(!art)return;
+    photo.classList.add('sana-closet-art');
+    img.src=art;
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',useClosetArt,{once:true});
+   else useClosetArt();
+  }
+  photo.append(img);
+  card.append(photo,make('figcaption','',copy[n+1]));
+  gallery.append(card);
+ });
+ const note=make('div','sana-conditions');
+ note.append(make('strong','',copy[4]),make('div','',copy[5]),make('div','',copy[6]));
+ const bottom=make('div','sana-actions');
+ bottom.append(order,unlock);
+ const price=content.querySelector('.purchase-guide-price');
+ const sub=content.querySelector('.purchase-guide-sub');
+ const shortSteps={
+  en:['Buy on BOOTH.','Find the code in the PDF.','Enter it in “Unlock”.'],
+  es:['Compra en BOOTH.','Busca el código en el PDF.','Usa «Desbloquear».'],
+  'zh-TW':['在 BOOTH 購買。','查看 PDF 的 6 位數代碼。','點「解鎖」輸入代碼。'],
+  'zh-CN':['在 BOOTH 购买。','查看 PDF 的 6 位数代码。','点「解锁」输入代码。'],
+  ko:['BOOTH에서 구매','PDF의 6자리 코드 확인','잠금 해제에서 입력']
+ }[lang];
+ if(shortSteps)shortSteps.forEach((v,i)=>{if(i!==2||!unlock.disabled)steps.children[i].textContent=v});
+ if(lang==='es')price.textContent='Completa · 300 ¥';
+ if(lang==='en')sub.textContent='One-time purchase';
+ if(steps.children.length===4)steps.lastElementChild.remove();
+ const info=make('div','sana-benefit-scroll');
+ info.append(make('div','sana-extra-heading',copy[0]),gallery,make('div','sana-more',copy[3]),price,sub,note,steps);
+ content.replaceChildren(info,bottom);
+ guide.addEventListener('toggle',()=>{if(guide.open)info.scrollTop=0});
+ const style=make('style','');
+ style.textContent=`
+ #sanaTitle #purchaseGuide #purchaseGuidePanel{
+  top:32.5%!important;bottom:2.6%!important;left:51.3%!important;right:3.5%!important;
+  z-index:1001!important;padding:1.6cqw;border:.27cqw solid #f6d28d;border-radius:2cqw;
+  background:linear-gradient(160deg,#772343,#43142f 52%,#301027);
+  box-shadow:0 1.2cqw 4cqw #190618aa;transform-origin:left 36%;
+ }
+ #purchaseGuidePanel:before{bottom:auto;top:35%;background:#581933}
+ #purchaseGuidePanel .purchase-guide-content{
+  padding:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1cqw;
+  overflow:hidden;color:#fff6df;font:650 2.8cqw/1.34 system-ui,sans-serif
+ }
+ #purchaseGuidePanel .sana-extra-heading{text-align:center;line-height:1.22;color:#ffe0a1;font-size:3.35cqw;font-weight:900;margin:0 0 1cqw}
+ #purchaseGuidePanel .sana-benefit-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c89a63 transparent}
+ #purchaseGuidePanel .sana-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
+ #purchaseGuidePanel figure{margin:0;min-width:0;overflow:hidden;background:#fff0cf;border:1px solid #ffda88;border-radius:1.45cqw}
+ #purchaseGuidePanel .sana-crop{position:relative;overflow:hidden;height:30cqw;background:#64092e}
+ #purchaseGuidePanel .sana-crop img{position:absolute;max-width:none;width:129%;height:auto;right:15%;bottom:-8%;display:block}
+ #purchaseGuidePanel .sana-closet-art{background:radial-gradient(ellipse,#fff9ec,#fbe4de 75%,#f4c6be)}
+ #purchaseGuidePanel .sana-closet-art img{width:100%;height:95%;bottom:2.5%;right:0;object-fit:contain}
+ #purchaseGuidePanel figcaption{padding:.7cqw 0;color:#68203b;font-size:2.85cqw;font-weight:850;text-align:center;line-height:1.25}
+ #purchaseGuidePanel .sana-more{text-align:center;color:#ffe4a4;padding:1cqw 0 1.3cqw;margin-bottom:1cqw;border-bottom:1px solid #e8c17d77;font-size:3.05cqw}
+ #purchaseGuidePanel .sana-conditions{margin:.75cqw 0;padding:.75cqw;background:#260b204d;border-radius:1cqw;line-height:1.29;text-align:center;white-space:pre-line}
+ #purchaseGuidePanel .sana-conditions strong{color:#ffdf90}
+ #purchaseGuidePanel .purchase-guide-steps{margin:0;padding-left:4.6cqw;font-size:2.8cqw;gap:.32cqw;line-height:1.32}
+ #purchaseGuidePanel .purchase-guide-price{font-size:4.05cqw}
+ #purchaseGuidePanel .purchase-guide-sub{font-size:2.7cqw}
+ #purchaseGuidePanel .sana-actions{display:grid;gap:1.3cqw}
+ #purchaseGuidePanel .sana-actions .purchase-guide-buy{margin:0;min-height:9.6cqw;font-size:3.3cqw;border-radius:1.45cqw;padding:.65cqw}
+ #purchaseGuidePanel .sana-actions a.purchase-guide-buy{background:linear-gradient(#ffebac,#efb45b);color:#501334;border-color:#ffecb8}
+ #purchaseGuidePanel #sanaUnlockOpen{background:#54233f;color:#fff2cb}
+ `;
+ document.head.append(style);
+})();

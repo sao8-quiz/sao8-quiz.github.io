@@ -336,3 +336,9 @@ function setup(){
 }
 try{if(document.getElementById(rootId))setup();else document.addEventListener('DOMContentLoaded',setup,{once:true});}catch(error){console.warn('Title guide setup',error);}
 })();
+
+;(()=>{
+ const preview=document.createElement('script');
+ preview.src='./sana-purchase-preview.js?v=1';
+ document.head.append(preview);
+})();
