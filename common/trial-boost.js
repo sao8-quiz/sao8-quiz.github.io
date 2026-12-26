@@ -189,6 +189,115 @@
     node.append(flower, parts[1]);
   }
 
+  function museAlbum(art, catalog) {
+    const profile=art.querySelector('#titleProfile');
+    if(!profile) return;
+    const lang=new URLSearchParams(location.search).get('lang') || (EN?'en':'ja');
+    const [label,hint,close,temporary]=({
+      ja:['お土産コレクション','説明を読んで×で片づけると、ここに並ぶよ。','閉じる','この画面を開いている間だけ記録します'],
+      en:['Gift collection','Tap a gift to read about it, then tap × to collect it.','Close','Saved only until this page closes'],
+      ko:['선물 컬렉션','선물을 눌러 설명을 읽고 ×를 누르면 여기에 모여요.','닫기','이 페이지에서만 저장됩니다'],
+      es:['Mis recuerdos','Toca un regalo para leer sobre él y pulsa × para guardarlo.','Cerrar','Solo se guarda en esta página'],
+      'zh-TW':['伴手禮收藏','點選伴手禮閱讀介紹，再按 × 就能收藏。','關閉','僅在此頁面暫存'],
+      'zh-CN':['伴手礼收藏','点击伴手礼阅读介绍，再按 × 就能收藏。','关闭','仅在此页面暂存']
+    })[lang] || ['Gifts','Tap a gift, then × to collect it.','Close','Session only'];
+    const style=document.createElement('style');
+    style.textContent=`
+    #museTitle #titleProfile #titleProfileToggle,#museTitle #muGifts #muGiftOpen{
+      width:22.75%!important;top:69.9%!important;height:5.1%!important;min-height:0;
+      font-size:clamp(8px,2.9cqw,20px)!important;white-space:normal!important;
+      line-height:1.17;text-align:center;overflow-wrap:anywhere;text-wrap:balance;gap:.13em}
+    #museTitle #titleProfile #titleProfileToggle{left:27.25%!important}
+    #museTitle #muGifts #muGiftOpen{left:3.5%!important}
+    #muGifts[open] #muGiftOpen{filter:brightness(1.35)}
+    #muGifts[open] .official-link-caret{transform:rotate(-90deg)}
+    #muGiftPanel{position:absolute;box-sizing:border-box;z-index:35;bottom:31.2%;left:3.5%;width:93%;
+      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,#153870,#071944 80%);
+      border:1.5px solid #edc576;border-radius:12px;padding:3cqw;color:#fff1d1;
+      box-shadow:0 2cqw 6cqw #02081799;font:700 clamp(11px,3.1cqw,19px)/1.45 system-ui,sans-serif;
+      transform-origin:12% 100%;text-align:left}
+    #muGifts:not([open]) #muGiftPanel{display:none}
+    #muGiftPanel header{display:flex;align-items:center;gap:1.6cqw;color:#ffdf95;padding-bottom:2cqw;border-bottom:1px solid #edc57666}
+    #muGiftPanel b{flex:1;font-size:1.18em;text-wrap:balance}
+    #muGiftPanel output{color:#ffdf95;font-variant-numeric:tabular-nums}
+    #muGiftPanel button{cursor:pointer;color:inherit;background:#ffffff0d;border:1px solid #e9c58288;border-radius:9px;padding:0;box-sizing:border-box;min-width:0;touch-action:manipulation}
+    #muGiftPanel header button{width:max(30px,7.5cqw);aspect-ratio:1;font:700 1.4em system-ui}
+    #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
+    #muGiftGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.35cqw;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+    #muGiftGrid button{aspect-ratio:1;padding:1cqw;background:linear-gradient(#f9e6ad24,#ffffff0b)}
+    #muGiftGrid button[aria-pressed=true]{background:#3972a6;border-color:#ffde83;box-shadow:inset 0 0 0 1px #ffde83}
+    #muGiftGrid button:focus-visible{outline:2px solid white;outline-offset:-3px}
+    @media(prefers-reduced-motion:no-preference){
+      #muGifts[open] #muGiftPanel{animation:muRise .23s ease-out}
+      #muGiftGrid button{animation:muPop .2s ease-out backwards}
+      @keyframes muRise{from{transform:scaleY(.14);opacity:0}}
+      @keyframes muPop{from{transform:translateY(1.8cqw) scale(.7);opacity:0}}
+    }`;
+    document.head.append(style);
+    const album=document.createElement('details');
+    album.id='muGifts';album.className='official-link-menu';
+    album.innerHTML='<summary id="muGiftOpen" class="official-link-trigger" aria-controls="muGiftPanel"><span></span><span class="official-link-caret" aria-hidden="true">▶</span></summary><section id="muGiftPanel"><header><b></b><output></output><button type="button">×</button></header><p aria-live="polite"></p><div id="muGiftGrid"></div><small></small></section>';
+    const find=s=>album.querySelector(s), trigger=find('summary'),grid=find('#muGiftGrid'),info=find('p');
+    find('summary span').textContent=find('b').textContent=label;
+    find('header button').setAttribute('aria-label',close);
+    if(lang==='ja'){
+      find('summary span').innerHTML='お土産<br>コレクション';
+      const about=profile.querySelector('summary');
+      const name=document.createElement('span');name.innerHTML='ミューちゃん<br>について';
+      about.firstChild.replaceWith(name);
+    }
+    profile.before(album);
+    const key='usa-muse.gifts.v1';
+    let ids=[],volatile=false;
+    function read(){
+      if(volatile)return;
+      try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))ids=[...new Set(saved.filter(x=>typeof x==='string'))];}
+      catch(e){volatile=true;}
+    }
+    function draw(){
+      const all=new Map();
+      for(const k of C.friendKeys){
+        const src=catalog(k);
+        if(src) for(const item of src.items)all.set(item[2],{src,item});
+      }
+      grid.replaceChildren();
+      for(const id of ids){
+        if(!all.has(id))continue;
+        const {src,item}=all.get(id),button=document.createElement('button');
+        button.type='button';src.paint(button,item);
+        button.style.animationDelay=Math.min(grid.childElementCount,14)*18+'ms';
+        button.setAttribute('aria-pressed','false');
+        button.onclick=()=>{
+          grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+          button.setAttribute('aria-pressed','true');info.textContent=item[3];
+        };
+        grid.append(button);
+      }
+      grid.scrollTop=0;
+      find('output').textContent=grid.childElementCount+' / '+(all.size===126?all.size:'…');
+      find('small').textContent=volatile?temporary:'';
+      info.textContent=hint;
+    }
+    function shut(){album.open=false;trigger.focus();}
+    find('header button').onclick=shut;
+    album.addEventListener('toggle',()=>{
+      if(!album.open)return;
+      art.querySelectorAll('details[open]').forEach(d=>{if(d!==album&&!d.closest('section'))d.open=false;});
+      read();draw();
+    });
+    document.addEventListener('click',e=>{if(album.open&&!album.contains(e.target))album.open=false;});
+    document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape')shut();});
+    document.addEventListener('load',e=>{if(album.open&&e.target.tagName==='SCRIPT'&&e.target.src.includes('-gifts.js'))draw();},true);
+    return id=>{
+      read();if(ids.includes(id))return;
+      ids.unshift(id);
+      try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
+      if(album.open)draw();
+      if(trigger.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        trigger.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
+    };
+  }
+
   function initTitle(){
     var title = document.querySelector(C.titleSel), art = document.querySelector(C.artSel);
     if (!title || !art) return;
@@ -207,6 +316,7 @@
       document.head.appendChild(catalog);
     });
     var ref = document.querySelector(C.frameRefSel);
+    var collect = C.site==='usa-muse' ? museAlbum(art,giftCatalog) : null;
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
     var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);
@@ -274,6 +384,10 @@
         ev.stopPropagation();
         var tipOld = art.querySelector(".tb-gift-tip");
         if (ev.target === del) {
+          if(collect && gl[4]){
+            if(!el.classList.contains('sel') || !g.read)return;
+            collect(gl[2]);
+          }
           el.classList.add("bye"); gifts = gifts.filter(function(o){ return o !== g; });
           if (tipOld) tipOld.remove(); setTimeout(function(){ el.remove(); }, 300); return;
         }
@@ -282,11 +396,11 @@
         if (el.classList.contains("sel")) {
           var tip = document.createElement("div"); tip.className = "tb-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else giftText(tip, gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3]);
           tip.style.left = C.tipBox.left; tip.style.width = C.tipBox.width; tip.style.top = C.tipBox.top;
-          art.appendChild(tip);
+          art.appendChild(tip); g.read=true;
           if (tip.offsetTop + tip.offsetHeight > art.clientHeight) {
             tip.style.top = "auto"; tip.style.bottom = "0.5%";
           }
-          setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
+          if(!collect) setTimeout(function(){ tip.remove(); el.classList.remove("sel"); }, 3500);
         }
       });
     }
