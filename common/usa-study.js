@@ -243,7 +243,7 @@
     schedule();
   }
   setupEagle();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     ['日本語と英語を切り替える','表紙の「English」で英語版へ、英語版の「日本語」で戻れます。購入状態は同じブラウザで共通です。進み具合と白地図のベストは言語ごとに残ります。'],
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],

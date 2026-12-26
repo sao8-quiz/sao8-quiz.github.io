@@ -286,7 +286,7 @@
     schedule();
   }
   setupSwan();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     ['日本語・英語切替','表紙のEnglishボタンで切り替えられます。購入状態は共通で、学習記録と白地図のベストは言語別です。'],
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],

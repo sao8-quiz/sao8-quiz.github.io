@@ -7,6 +7,17 @@
   const area={"usa-muse":"usa","japan-sana":"japan","europe-rock":"europe","usa":"usa","japan":"japan","europe-hybrid":"europe","asia-hybrid":"asia"}[base];
   const locale=new URLSearchParams(location.search).get('lang');
   const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
+  const supported=!!area||base==='asia-deep';
+  const spanish=supported&&locale==='es'&&location.pathname.endsWith('/en.html');
+  if(spanish&&!document.querySelector('script[data-quiz-es]')){
+   for(const id of ['es-'+(area||'asia'),'quiz-es']){
+    const script=document.createElement('script');
+    script.async=false;
+    script.dataset.quizEs=id;
+    script.src='../common/'+id+'.js?v=1';
+    document.head.append(script);
+   }
+  }
   const deep=base==='asia-deep';
   const cn=(area||deep)&&locale==='zh-CN'&&!/\/(en|ko)\.html$/.test(location.pathname);
   if(cn&&!document.querySelector('script[data-quiz-cn]')){
@@ -29,8 +40,18 @@
   }
   if(area||deep){
    function shortcut(){
-    if(!cn&&locale!=='zh-TW'&&!korean)return;
+    if(!spanish&&!cn&&locale!=='zh-TW'&&!korean&&!(deep&&document.documentElement.lang==='ko'))return;
     for(const a of document.querySelectorAll('.us-switch,#mapLangSwitch')){
+     if(spanish||korean||deep&&document.documentElement.lang==='ko'){
+      const target=new URL(spanish?'./':'en.html?lang=es',location.href);
+      if(base!=='usa-muse')target.searchParams.set('play','1');
+      a.href=target.href;
+      a.lang=a.hreflang=spanish?'ja':'es';
+      a.title=spanish?'日本語':'Español';
+      a.setAttribute('aria-label',a.title);
+      a.textContent=spanish?'日':'ES';
+      continue;
+     }
      const url=new URL(korean?'./':cn?(deep?'ko.html':'en.html?lang=ko'):'./?lang=zh-CN',location.href);
      if(base!=='usa-muse')url.searchParams.set('play','1');
      a.href=url.href;
@@ -58,13 +79,14 @@
    return;
   }
   if(!link||document.getElementById('quizLanguage'))return;
-  const current=cn?'zh-CN':korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
+  const current=spanish?'es':cn?'zh-CN':korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
    new URLSearchParams(location.search).get('lang')==='zh-TW'?'zh-TW':'ja';
   const names={ja:'日本語',en:'English','zh-TW':'繁體中文'};
   if(deep||area){names['zh-CN']='简体中文';names.ko='한국어'}
+  if(supported)names.es='Español';
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
-  const flags={'zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
-  const label={'zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
+  const flags={es:'🇪🇸','zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
+  const label={es:'Idioma','zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
   let stack=link.parentElement;
   if(legacy){
    const head=document.querySelector('.header'), old=document.getElementById('themeBtn');
@@ -138,6 +160,7 @@
    const to=select.value;
    if(to===current||!choices.includes(to))return;
    const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?(deep?'ko.html':'en.html'):''),location.href);
+   if(to==='es'){url.pathname+='en.html';url.searchParams.set('lang','es')}
    if(to==='ko'&&!deep)url.searchParams.set('lang','ko');
    if(to==='zh-TW'||to==='zh-CN')url.searchParams.set('lang',to);
    location.assign(url.href);

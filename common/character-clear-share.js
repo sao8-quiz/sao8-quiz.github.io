@@ -9,7 +9,14 @@
   };
   const path = location.pathname.split('/')[1], ed = editions[path];
   const ko = path!=='asia-deep' && location.pathname.endsWith('/en.html') && new URLSearchParams(location.search).get('lang')==='ko';
-  const en = ko || document.documentElement.lang === 'en';
+  const esGame={
+ "usa-muse": "Los 50 estados de EE. UU.",
+ "japan-sana": "Japón · 47 prefecturas",
+ "europe-rock": "Europa · 49 países",
+ "asia-deep": "Asia · 30 países y regiones"
+}[path];
+  const es = !!ed && location.pathname.endsWith('/en.html') && new URLSearchParams(location.search).get('lang')==='es';
+  const en = es || ko || document.documentElement.lang === 'en';
   const locale=new URLSearchParams(location.search).get('lang');
   const cn=locale==='zh-CN'&&!en;
   const tw = !!ed && !en && (cn||locale==='zh-TW');
@@ -41,10 +48,10 @@
   }
   const card = document.getElementById('completeCard');
   if (!ed || !card || card.querySelector('[data-clear-share]')) return;
-  const canonical = 'https://sao8-quiz.github.io/' + path + (ko ? '/en.html?lang=ko' : en ? '/en.html' : tw ? '/?lang='+locale : '/');
+  const canonical = 'https://sao8-quiz.github.io/' + path + (es ? '/en.html?lang=es' : ko ? '/en.html?lang=ko' : en ? '/en.html' : tw ? '/?lang='+locale : '/');
   const get = id => document.getElementById(id);
   const txt = id => (get(id)?.textContent || '').trim();
-  const labels = ko ? {regionOrder:'지역순',alpha:'ABC순',capital:path==='usa-muse'?'주도':'수도',random:'무작위',regional:'지역순',typing:'직접 입력',silhouette:'윤곽',flag:'깃발',reverseEasy:'찾기 Lv.1',reverseBlock:'찾기 Lv.2',reverseMid:'찾기 Lv.3',reverse:'찾기 Lv.4',kana:'ABC순',weak:'복습',capitalRandom:'소재지 무작위',capitalKana:'소재지 ABC순',capitalWeak:'소재지 복습',capitalReverse:'소재지 찾기'} : tw ? {regionOrder:'依地區',alpha:'ABC順序',capital:'州首府',random:'隨機',regional:'依地區',typing:'輸入漢字',silhouette:'看輪廓',flag:'旗幟',reverseEasy:'找位置 Lv.1',reverseBlock:'找位置 Lv.2',reverseMid:'找位置 Lv.3',reverse:'找位置 Lv.4',kana:'五十音',weak:'易錯題',capitalRandom:'首府隨機',capitalKana:'首府五十音',capitalWeak:'易錯首府',capitalReverse:'首府找位置'} : en ? {
+  const labels = es ? {typing:'Escribir',kana:'Orden alfabético',capitalRandom:'Capitales',capitalKana:'Capitales A–Z',capitalWeak:'Repaso de capitales',capitalReverse:'Buscar capitales',random:'Al azar',regional:'Por regiones',regionOrder:'Por regiones',alpha:'Orden alfabético',weak:'Repaso',silhouette:'Siluetas',flag:'Banderas',capital:'Capitales',reverseEasy:'Buscar · Nivel 1',reverseBlock:'Buscar · Nivel 2',reverseMid:'Buscar · Nivel 3',reverse:'Buscar · Nivel 4'} : ko ? {regionOrder:'지역순',alpha:'ABC순',capital:path==='usa-muse'?'주도':'수도',random:'무작위',regional:'지역순',typing:'직접 입력',silhouette:'윤곽',flag:'깃발',reverseEasy:'찾기 Lv.1',reverseBlock:'찾기 Lv.2',reverseMid:'찾기 Lv.3',reverse:'찾기 Lv.4',kana:'ABC순',weak:'복습',capitalRandom:'소재지 무작위',capitalKana:'소재지 ABC순',capitalWeak:'소재지 복습',capitalReverse:'소재지 찾기'} : tw ? {regionOrder:'依地區',alpha:'ABC順序',capital:'州首府',random:'隨機',regional:'依地區',typing:'輸入漢字',silhouette:'看輪廓',flag:'旗幟',reverseEasy:'找位置 Lv.1',reverseBlock:'找位置 Lv.2',reverseMid:'找位置 Lv.3',reverse:'找位置 Lv.4',kana:'五十音',weak:'易錯題',capitalRandom:'首府隨機',capitalKana:'首府五十音',capitalWeak:'易錯首府',capitalReverse:'首府找位置'} : en ? {
     random:'Random',regional:'By region',regionOrder:'By region',typing:'Typing',silhouette:'Silhouettes',
     flag:path==='usa-muse'?'State flags':path==='japan-sana'?'Prefectural flags':'Flags',
     reverseEasy:'Reverse Quiz Lv.1',reverseBlock:'Reverse Quiz Lv.2',reverseMid:'Reverse Quiz Lv.3',reverse:'Reverse Quiz Lv.4',
@@ -134,15 +141,15 @@
     const mode = label + (region ? (en ? ' ('+region+')' : '（'+region+'）') : '');
     let miss = null, time = '';
     if (!study) {
-      const mm = (detail + ' ' + accuracy).match(en ? /(?:mistakes|misses|오답)\s*:?\s*(\d+)/i : /(?:答[錯错](?:次[數数]\s*[:：])?\s*|ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
+      const mm = (detail + ' ' + accuracy).match(en ? /(?:mistakes|misses|errores|오답)\s*:?\s*(\d+)/i : /(?:答[錯错](?:次[數数]\s*[:：])?\s*|ミス\s*|間違えた回数\s*[:：]\s*)(\d+)/);
       if (mm) miss = Number(mm[1]);
-      else if (en ? /no mistakes|모두 정답/i.test(accuracy) : /全部答对|全部答對|一度も間違えませんでした/.test(accuracy)) miss = 0;
+      else if (en ? /no mistakes|sin errores|모두 정답/i.test(accuracy) : /全部答对|全部答對|一度も間違えませんでした/.test(accuracy)) miss = 0;
       else if (path === 'japan-sana') {
         const saved = readSana(key);
         if (Number.isInteger(saved?.wrong) && saved.wrong >= 0) miss = saved.wrong;
         else if (get('sanaPerfect') && !get('sanaPerfect').hidden) miss = 0;
       }
-      const tm = detail.match(en ? /(?:Time|시간)\s+(\d+:\d{2})/i : /(?:タイム|用時|用时)\s*(\d+分\s*\d+秒)/);
+      const tm = detail.match(en ? /(?:Time|Tiempo|시간)\s+(\d+:\d{2})/i : /(?:タイム|用時|用时)\s*(\d+分\s*\d+秒)/);
       if (tm && tm[1]!=='0:00' && !/^0分\s*0秒$/.test(tm[1])) time = tm[1];
     }
     const museRun=timedEdition&&!study?museOutcome(key,region?reg.value:''):null;
@@ -152,6 +159,13 @@
       const count=score[2]+(key.startsWith('capital')?'문제':ed.unit);
       const metrics=[time&&'시간 '+time,miss!==null&&(miss===0?'모두 정답!':'오답 '+miss+'개'),best&&'최고 기록 경신!'].filter(Boolean);
       const message=[ed.game+(study?' 학습 완료!':' 도전 완료!'),mode+' · '+count,...metrics,'함께 도전해 보세요!','#지도퀴즈 #지리 #'+ed.name].join('\n');
+      return {mode,count,metrics,message,study,miss,best,key,regionValue:region?reg.value:''};
+    }
+    if(es){
+      const best=!study&&miss===0&&(/personal best!|récord personal/i.test(detail)||!!museRun?.best);
+      const count=score[2]+(key.startsWith('capital')?' preguntas':' '+({'usa-muse':'estados','japan-sana':'prefecturas','europe-rock':'países','asia-deep':'lugares'}[path]));
+      const metrics=[time&&'Tiempo '+time,miss!==null&&(miss===0?'¡Sin errores!':'Errores: '+miss),best&&'¡Récord personal!'].filter(Boolean);
+      const message=[esGame+' · '+(study?'¡Terminé el repaso':'¡Completé el mapa')+' con '+ed.name+'!',mode+' · '+count,...metrics,'¿Te animas a jugar?','#Geografía #'+ed.name].join('\n');
       return {mode,count,metrics,message,study,miss,best,key,regionValue:region?reg.value:''};
     }
     if (en) {
@@ -346,14 +360,14 @@
       const maskColor=path==='asia-deep'?'#071939':path==='japan-sana'?'#4b081f':path==='usa-muse'?'#071e61':'#28152e';mask.addColorStop(0,maskColor);mask.addColorStop(.88,maskColor);mask.addColorStop(1,maskColor+'00');
       c.fillStyle=mask;c.fillRect(left,top,width,hh);
       c.fillStyle='#ffe39a';
-      fit(c,ko?ed.name+'의 지도 여행':path==='asia-deep'?'Travel with Deep!':path==='japan-sana'?'Travel with Sana!':path==='usa-muse'?'Travel with Mu!':'Travel with Rock!',x+w*.075,y+h*.11,32,w*.36);
-      fit(c,ko?ed.game:path==='asia-deep'?'Asia Map Quiz':path==='japan-sana'?'Japan 47 Prefectures Map Quiz':path==='usa-muse'?'USA 50 States Map Quiz':'Europe Map Quiz',x+w*.075,y+h*.20,31,w*.36);
-      const headings=ko?{normal:r.study?'학습 완료!':'퀴즈 완료!',perfect:'모두 정답!',best:'최고 기록 경신!',secret:'비밀 카드',christmas:'크리스마스 특별판'}:{normal:r.study?'STUDY COMPLETE!':'QUIZ COMPLETE!',perfect:'NO MISTAKES!',best:'NEW PERSONAL BEST!',secret:'SECRET',christmas:'CHRISTMAS SPECIAL'};
+      fit(c,es?'¡Viaja con '+ed.name+'!':ko?ed.name+'의 지도 여행':path==='asia-deep'?'Travel with Deep!':path==='japan-sana'?'Travel with Sana!':path==='usa-muse'?'Travel with Mu!':'Travel with Rock!',x+w*.075,y+h*.11,32,w*.36);
+      fit(c,es?esGame:ko?ed.game:path==='asia-deep'?'Asia Map Quiz':path==='japan-sana'?'Japan 47 Prefectures Map Quiz':path==='usa-muse'?'USA 50 States Map Quiz':'Europe Map Quiz',x+w*.075,y+h*.20,31,w*.36);
+      const headings=es?{normal:r.study?'¡REPASO COMPLETO!':'¡LO LOGRASTE!',perfect:'¡SIN ERRORES!',best:'¡RÉCORD PERSONAL!',secret:'SORPRESA',christmas:'¡FELIZ NAVIDAD!'}:ko?{normal:r.study?'학습 완료!':'퀴즈 완료!',perfect:'모두 정답!',best:'최고 기록 경신!',secret:'비밀 카드',christmas:'크리스마스 특별판'}:{normal:r.study?'STUDY COMPLETE!':'QUIZ COMPLETE!',perfect:'NO MISTAKES!',best:'NEW PERSONAL BEST!',secret:'SECRET',christmas:'CHRISTMAS SPECIAL'};
       fit(c,headings[variant],x+w*.065,y+h*.34,44,w*.38);
       c.strokeStyle='#e8c46a';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.065,y+h*.47);c.lineTo(x+w*.39,y+h*.47);c.stroke();
     }
     // The approved layout intentionally leaves the lower-left dark panel free.
-    const lines=[(ko?'모드 · ':tw?'模式：':en?'Mode: ':'モード：')+r.mode,(en||tw)?r.count:'対象：'+r.count,...r.metrics];
+    const lines=[(es?'Modo: ':ko?'모드 · ':tw?'模式：':en?'Mode: ':'モード：')+r.mode,(en||tw)?r.count:'対象：'+r.count,...r.metrics];
     const compact=timedEdition||path==='asia-deep';
     const deepCard=path==='asia-deep';
     const start=y+h*.555,step=h*(deepCard?.057:compact?.069:.078);
@@ -380,12 +394,12 @@
     const grad=c.createLinearGradient(0,0,1200,675);grad.addColorStop(0,ed.dark);grad.addColorStop(1,ed.light);c.fillStyle=grad;c.fillRect(0,0,1200,675);
     c.fillStyle='#ffffff08';for(let i=0;i<12;i++){c.beginPath();c.arc(30+i*111,25+(i%4)*184,48+(i%3)*28,0,Math.PI*2);c.fill();}
     c.strokeStyle=ed.gold;c.lineWidth=4;rounded(c,20,20,1160,635,26);c.stroke();c.lineWidth=1;rounded(c,30,30,1140,615,20);c.stroke();
-    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,ko?ed.name+'의 지도 여행':tw?'跟著'+ed.name+'遊'+ed.place:en?'Play with '+ed.name:ed.name+'と行く！',72,82,34,720);fit(c,ed.game,72,132,45,1040);
+    c.fillStyle='#ffffff';c.textBaseline='middle';fit(c,es?'¡Viaja con '+ed.name+'!':ko?ed.name+'의 지도 여행':tw?'跟著'+ed.name+'遊'+ed.place:en?'Play with '+ed.name:ed.name+'と行く！',72,82,34,720);fit(c,es?esGame:ed.game,72,132,45,1040);
     c.save();rounded(c,72,188,386,386,40);c.clip();c.drawImage(img,72,188,386,386);c.restore();
     c.strokeStyle=ed.gold;c.lineWidth=5;rounded(c,72,188,386,386,40);c.stroke();
-    c.fillStyle=ed.gold;fit(c,ko?(r.study?'학습 완료!':'퀴즈 완료!'):tw?(r.study?'學習完成！':'挑戰成功！'):en?(r.study?'Study complete!':'Quiz complete!'):r.study?'学習完了！':'クリア達成！',505,226,58,620);
+    c.fillStyle=ed.gold;fit(c,es?'¡Lo lograste!':ko?(r.study?'학습 완료!':'퀴즈 완료!'):tw?(r.study?'學習完成！':'挑戰成功！'):en?(r.study?'Study complete!':'Quiz complete!'):r.study?'学習完了！':'クリア達成！',505,226,58,620);
     c.fillStyle='#fff';fit(c,r.mode,505,301,34,620);fit(c,en?r.count:'対象：'+r.count,505,358,34,620);
-    const items=r.metrics.length?r.metrics:[ko?'잘했어요!':en?'Well done!':'おめでとう！'];
+    const items=r.metrics.length?r.metrics:[es?'¡Muy bien!':ko?'잘했어요!':en?'Well done!':'おめでとう！'];
     items.forEach((m,i)=>{c.fillStyle=i===0&&r.miss===0?ed.gold:'#fff';fit(c,m,505,421+i*49,35,620);});
     c.fillStyle='#fff';fit(c,canonical.slice(8),72,621,25,1050,false);
     return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('blob')),'image/png'));

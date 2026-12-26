@@ -347,7 +347,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
     schedule();
   }
   setupHornbill();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     ['言語の切り替え','タイトル右上で日本語・English・繁體中文を選べます。日本語と繁體中文は学習記録と白地図のベストを共有し、英語は別に保存します。'],
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],
