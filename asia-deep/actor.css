@@ -414,3 +414,8 @@
   26%,79%{rotate:.4deg;scale:.998 1.009}
   28%{rotate:-.2deg;scale:1 .997}
 }
+
+#deepLooks [data-look=qipao] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-qipao.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=qipao] .sprite{background:url('./actor-qipao.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=qipao][data-q-extra] .sprite{background-image:url('./actor-qipao-extra.webp')}
+#deepActor[data-outfit=qipao][data-pose=nap] .zzz{bottom:84%;left:10%}

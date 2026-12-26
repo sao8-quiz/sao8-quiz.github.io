@@ -10,8 +10,19 @@
   const closet=document.getElementById('deepCloset'), list=document.getElementById('deepLooks');
   const notice=document.getElementById('deepGift');
   // Stable keys keep saved choices valid when the list is reordered.
+  const qLang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
+  const qLabels={
+    ja:['チャイナ服','購入版ですぐに解放','着る','✓ 着用中'],
+    en:['Qipao','Included in the full version','Wear','✓ Wearing'],
+    es:['Qipao','Incluido en la versión completa','Vestir','✓ En uso'],
+    ko:['치파오','정식판에서 즉시 해제','입기','✓ 착용 중'],
+    'zh-TW':['旗袍','購買完整版即可穿上','穿上','✓ 穿著中'],
+    'zh-CN':['旗袍','购买完整版即可穿上','穿上','✓ 穿戴中']
+  };
+  const qText=qLabels[qLang]||qLabels.en;
   const looks=[
     ['auto','アオザイ',0],['lotus','蓮とノンラー',0],
+    ['qipao',qText[0],0],
     ['yukata','花の浴衣',3,0],['panda','パンダと一緒',5,1],
     ['tea','お茶摘み',8,8],['hanbok','チマチョゴリ',10,2],
     ['explore','探検服',12,10],['climb','登山服',15,4],
@@ -24,7 +35,7 @@
   let wins=0,paid=false,cleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('deep_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('deep_'+k,String(v))}catch{}}
-  function available(item){return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function available(item){if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
   function setupCloset(isPaid,prior){
     paid=isPaid;
     const stored=read('wins');
@@ -68,6 +79,7 @@
       if(item.cell!=null)pic.style.backgroundPosition=atlasPosition(item.cell);
       name.textContent=special&&btn.disabled?'ひみつの衣装':item.name;
       hint.textContent=selected?'✓ 着用中':!btn.disabled?'着る':special?'購入版で全30問クリア':'あと'+(item.min-wins)+'問';
+      if(item.key==='qipao')hint.textContent=qText[selected?3:paid?2:1];
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
       btn.onclick=()=>{
@@ -119,6 +131,7 @@
   }
   function startHair(){
     stopHair();
+    if(actor.dataset.outfit==='qipao')return;
     const key=actor.dataset.outfit==='sailor'?'sailor':actor.dataset.pose;
     if(!hairCtx||!hairArt[key]||reduced.matches)return;
     const [file,ratio,...bands]=hairArt[key];
@@ -185,6 +198,20 @@
   function frame(index){
     sprite.style.backgroundPosition=atlasPosition(index);
   }
+  // First nine frames mirror the sailor sheet. The second sheet starts at 9.
+  const qFrames={...sailorFrames,walk:9,blink:12,nap:13,held:14,fanReady:15,fanOpen:16,fanDance:17,
+    yawn:6,kick:15,seated:13,breather:4};
+  let qExtra;
+  function qFrame(i){
+    if(!qExtra){qExtra=new Image();qExtra.src='./actor-qipao-extra.webp';}
+    actor.dataset.outfit='qipao';
+    actor.toggleAttribute('data-q-extra',i>=9);
+    sprite.style.backgroundPosition=atlasPosition(i%9,3);
+  }
+  function walkFrame(step){
+    if(actor.dataset.outfit==='qipao')qFrame([9,10,11,10][step%4]);
+    else frame(9+step%2);
+  }
   function pose(name,hat=southeast,result=false){
     stopHair();
     delete actor.dataset.breathing;
@@ -195,6 +222,14 @@
     delete actor.dataset.outfit;
     delete actor.dataset.travelFrame;
     delete actor.dataset.result;
+    actor.removeAttribute('data-q-extra');
+    if(!presenting&&look.key==='qipao'&&Object.hasOwn(qFrames,name)){
+      actor.dataset.pose=({yawn:'sleep',kick:'fanReady',seated:'nap',breather:'think'})[name]||name;
+      actor.classList.remove('hat');
+      if(result)actor.dataset.result=name==='cry'?'miss':'win';
+      qFrame(qFrames[name]);
+      return;
+    }
     // Answer art is separate from the idle trip, even for the same costume.
     if(result && (look.cell!=null || look.key==='lotus' || (look.key==='auto' && southeast))){
       actor.classList.remove('hat');
@@ -356,7 +391,7 @@
       label.textContent='';
       pose('walk',true);
       sprite.style.transform=dx<x?'scaleX(-1)':'';
-      for(let t=210;t<duration;t+=210)tripLater(t,()=>frame(9+Math.round(t/210)%2));
+      for(let t=210;t<duration;t+=210)tripLater(t,()=>walkFrame(Math.round(t/210)));
       trip=actor.animate([{translate:x+'px '+y+'px'},{translate:dx+'px '+dy+'px'}],{duration:duration/tripSpeed,fill:'forwards'});
       trip.onfinish=()=>{
         if(!active()||!actor.classList.contains('traveling'))return;
@@ -494,7 +529,7 @@
     });
     later(swimDuration,()=>{
       whale.remove();
-      pose('sleep',false);
+      pose(look.key==='qipao'?'nap':'sleep',false);
       actor.dataset.idle='hug';
       burst('♥',2);
     });
@@ -611,6 +646,18 @@
       });
       return;
     }
+    if(look.key==='qipao'&&!reduced.matches){
+      const blink=()=>{
+        if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao')return;
+        qFrame(qFrames.blink);
+        later(145,()=>{
+          if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao')return;
+          qFrame(0);
+          later(3300+Math.random()*2400,blink);
+        });
+      };
+      later(3000,blink);
+    }
     const quietMs=20000+Math.random()*8000;
     const untilTrip=nextJourneyAt-performance.now();
     later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);
@@ -633,6 +680,7 @@
     }
 
     const options=[[thinkBreak,10],[kickBreak,10]];
+    if(look.key==='qipao'&&!reduced.matches)options.push([fanDance,22]);
     if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20]);
     if(fullMap&&canTravel&&performance.now()>=nextJourneyAt)options.unshift([journey,55]);
     const pool=options.filter(([activity])=>activity!==lastActivity);
@@ -648,13 +696,24 @@
   }
 
   function whaleTrip(){
-    pose('sleep',false);
+    pose(look.key==='qipao'?'nap':'sleep',false);
     actor.dataset.idle='hug';
     burst('♥',3);
     later(2200,()=>swim(look.key==='auto'));
     later(2200+swimDuration+1300,rest);
   }
 
+  function fanDance(){
+    cancel();
+    pose('fanReady',false);
+    later(420,()=>pose('fanOpen',false));
+    later(980,()=>{
+      pose('fanDance',false);
+      animate(['none','translateY(-9%) rotate(-8deg)','rotate(6deg)','none'],950);
+      burst('★',4);
+    });
+    later(2370,rest);
+  }
   function danceBreak(){
     sailorDance();
     later(danceMs+800,rest);
@@ -754,6 +813,7 @@
       }
       return;
     }
+    if(look.key==='qipao'&&!reduced.matches&&taps.length===1){fanDance();return}
     const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
     lastTap=pool[Math.floor(Math.random()*pool.length)];
     react(lastTap);
@@ -772,7 +832,7 @@
     pose('walk',true);
     sprite.style.transform=x>0?'scaleX(-1)':'';
     let step=0;
-    function stride(){frame(9+(step++%2));later(210,stride)}
+    function stride(){walkFrame(step++);later(210,stride)}
     stride();
     const ms=Math.min(3500,Math.max(840,Math.hypot(x,y)*11));
     trip=actor.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:ms,easing:'linear'});
@@ -790,7 +850,7 @@
     g.dy=Math.max(b.top-r.top+r.height*.12,Math.min(b.bottom-r.bottom,dy));
     actor.style.translate=g.dx+'px '+g.dy+'px';
     g.local=inSoutheast(r.left+r.width/2+g.dx,r.bottom+g.dy);
-    actor.classList.toggle('hat',g.local);
+    actor.classList.toggle('hat',g.local&&look.key!=='qipao');
   }
   function lift(){gesture.held=true;taps=[];pose('held',gesture.local)}
   actor.onpointerdown=e=>{
