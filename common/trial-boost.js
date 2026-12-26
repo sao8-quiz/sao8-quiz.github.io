@@ -1,3 +1,33 @@
+// Title purchase links only. Japan Sana already tracks this event in its HTML.
+(function () {
+  const game = location.pathname.split('/')[1];
+  const buttons = {
+    'usa-muse': '#purchaseGuidePanel a.purchase-guide-buy',
+    'europe-rock': '#purchaseGuidePanel a.purchase-guide-buy',
+    'asia-deep': '#deepPanel a#deepShop',
+    japan: '.pt-purchase a.pt-gold',
+    usa: 'dialog.us-guide article a',
+    'europe-hybrid': 'dialog.us-guide article a',
+    'asia-hybrid': 'dialog.us-guide article a'
+  };
+  if (!Object.prototype.hasOwnProperty.call(buttons, game) || window.sao8BoothTracking) return;
+  window.sao8BoothTracking = true;
+  function trackBoothClick(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const buy = event.target.closest?.(buttons[game]);
+    if (!buy || buy.hostname !== 'sao8.booth.pm' || !buy.pathname.startsWith('/items/')) return;
+    if (window['ga-disable-G-2HFKTQ0J86'] || typeof window.gtag !== 'function') return;
+    try {
+      if (localStorage.getItem('sao8_own_visit') === '1') return;
+      window.gtag('event', 'booth_buy_click', {
+        game_id: game, button_location: 'title_purchase_guide', link_url: buy.href
+      });
+    } catch (_) { /* Analytics must never interrupt navigation. */ }
+  }
+  // Some guides replace their links each time the dialog opens.
+  document.addEventListener('click', trackBoothClick, true);
+  document.addEventListener('auxclick', trackBoothClick, true);
+})();
 /* 体験版→購入版の工夫と、タイトル画面の友達の来訪（サナ・ミュー・ロック版で共通）
    ディープちゃん版（asia-deep）で試した仕組みを、ほかの版でも使えるようにまとめたもの。
    各ページは window.TB_CONFIG を用意してからこのファイルを読み込み、
