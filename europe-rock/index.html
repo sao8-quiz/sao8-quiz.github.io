@@ -744,7 +744,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 .rock-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "europe-rock", "hostName": "ロックちゃん", "unlockKey": "sao8_europe_rock_unlock", "booth": "https://sao8.booth.pm/items/9423179", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_europe-rock_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。国名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"alpha": ["ABC順の学習", "ヨーロッパの国々をABC順に1つずつ学べます。となりの国もいっしょに覚えられます。"], "weak": ["苦手国の復習", "まちがえた国だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "reverseBlock": ["逆引き Lv.2", "国名を見て、同じ地域の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、ヨーロッパ地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、ヨーロッパの地図はもう完璧です。"], "ency": ["豆知識図鑑", "正解した国の豆知識が図鑑にたまっていきます。"], "flag": ["国旗", "購入版なら、すべての国の国旗に挑戦できます。似ている国旗の見分け方も身につきます。体験版は、また明日5問遊べます。", "🔒 国旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、すべての国の形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#rockTitle", "artSel": "#rockTitle .rock-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "muse", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [22, 32, 42], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=8"></script>
+<script src="../common/trial-boost.js?v=10"></script>
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <link rel="stylesheet" href="rock-office.css?v=1">
 <script defer src="rock-office.js?v=1"></script>
@@ -970,7 +970,8 @@ function clearRockData(kind){
   const keys=[];
   if(kind==='full'){
     try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('rock_wq_'))keys.push(key);}}catch(e){}
-    keys.push('rockCostume','rockTitleCostume','rockTitleVoice');
+    titleScreen.dispatchEvent(new Event('rock-full-reset'));
+    keys.push('europe-rock.gifts.v1','rockCostume','rockTitleCostume','rockTitleVoice');
     resetRockWardrobe();
     rockTitlePose='normal';rockTitleFollowWardrobe=true;rockTitlePoseSeen=false;rockVoiceEnabled=false;stopRockVoice();
   }else{keys.push('rock_wq_state_v1','rock_wq_last_mode_v1');}
@@ -1023,6 +1024,30 @@ function returnToRockTitle(){
  updateRockTitlePurchase();
  document.getElementById("rockStart").focus({preventScroll:true});
 }
+const rockGiftResetLabels={"ja": ["完全リセット", "集めたお土産もすべて消えます。購入版の解放状態は残ります。"], "en": ["Full reset", "All collected souvenirs will also be erased. Your purchase stays unlocked."], "es": ["Restablecer todo", "También se borrarán todos los recuerdos. La compra seguirá activa."], "ko": ["전체 초기화", "모은 선물도 모두 삭제됩니다. 구매 내역은 유지됩니다."], "zh-TW": ["完全重設", "收集的伴手禮也會全部刪除。已購買的解鎖狀態會保留。"], "zh-CN": ["完全重置", "收集的伴手礼也会全部删除。已购买的解锁状态会保留。"]};
+const rockGiftResetCopy=rockGiftResetLabels[new URLSearchParams(location.search).get('lang')] || rockGiftResetLabels.ja;
+function rockGiftResetNote(){
+  const p=document.createElement('p');
+  p.className='rock-warning';p.textContent=rockGiftResetCopy[1];
+  return p;
+}
+window.addEventListener('load',()=>{
+ const help=document.getElementById('mapQuizTitleHelp');
+ if(!help)return;
+ function ensureNotice(){
+  const panel=help.querySelector('.map-help-panel');
+  if(!panel || panel.querySelector('#rockGiftWarning'))return;
+  let reset=panel.querySelector('#mapHelpFullReset');
+  if(!reset){
+    reset=document.createElement('button');reset.type='button';reset.id='mapHelpFullReset';
+    reset.className='map-help-install';reset.textContent=rockGiftResetCopy[0];
+    reset.onclick=()=>{help.open=false;requestRockReset('full');};
+    panel.append(reset);
+  }
+  const note=rockGiftResetNote();note.id='rockGiftWarning';reset.before(note);
+ }
+ ensureNotice();help.addEventListener('toggle',ensureNotice);
+});
 function requestRockReset(kind){
   resetKind=kind;
   const full=kind==='full';
@@ -1031,6 +1056,7 @@ function requestRockReset(kind){
     ?'<p class="rock-warning">すべてのプレイ記録がリセットされます。元に戻すことはできません。</p><p>途中経過、自己ベスト、苦手国、豆知識図鑑、連続プレイ日数、設定が消去されます。</p><p>購入済みの解除状態は保持されます。</p>'
     :'<p>全モードのゲーム進捗をリセットします。</p><p>自己ベスト・苦手国・図鑑などの記録は残ります。</p>';
   document.getElementById('rockResetConfirm').textContent=full?'完全リセットする':'最初から始める';
+  if(full)document.getElementById('rockResetDescription').lastElementChild.replaceWith(rockGiftResetNote());
   resetDialog.showModal();document.getElementById('rockResetCancel').focus();
 }
 const splashArt=document.getElementById('rockSplashArt'),splashMenu=document.getElementById('rockSplashMenu');

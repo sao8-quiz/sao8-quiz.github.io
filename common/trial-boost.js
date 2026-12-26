@@ -203,7 +203,8 @@
     })[lang] || ['Gifts','Tap a gift, then × to collect it.','Close','Session only'];
     const localeIndex = Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(lang));
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
-    const sana=C.site==='japan-sana';
+    const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
+    const total=rock?127:sana?129:126;
     const facts = {
       "muse-AK": ["海で育ち、卵を産むために川をさかのぼります。", "After growing at sea, these salmon swim upriver to spawn.", "Crece en el mar y remonta los ríos para desovar.", "바다에서 자라 알을 낳으러 강을 거슬러 올라요.", "在海裡長大，再逆流而上回到河裡產卵。", "在海里长大，再逆流而上回到河里产卵。"],
       "muse-AL": ["細長い殻の中には、バターのように濃厚な実が入っています。", "A long shell hides a rich, buttery nut.", "La cáscara alargada esconde una nuez de sabor mantecoso.", "길쭉한 껍데기 안에 버터처럼 고소한 알맹이가 있어요.", "長長的硬殼裡藏著奶油般香濃的果仁。", "长长的硬壳里藏着奶油般香浓的果仁。"],
@@ -394,7 +395,7 @@
     #muGifts[open] #muGiftOpen{filter:brightness(1.35)}
     #muGifts[open] .official-link-caret{transform:rotate(-90deg)}
     #muGiftPanel{position:absolute;box-sizing:border-box;z-index:35;bottom:31.2%;left:3.5%;width:93%;
-      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,${sana?'#75233f,#320f25':'#153870,#071944'} 80%);
+      max-height:65%;display:flex;flex-direction:column;background:linear-gradient(155deg,${rock?'#492767,#1c0d37':sana?'#75233f,#320f25':'#153870,#071944'} 80%);
       border:1.5px solid #edc576;border-radius:12px;padding:3cqw;color:#fff1d1;
       box-shadow:0 2cqw 6cqw #02081799;font:700 clamp(11px,3.1cqw,19px)/1.45 system-ui,sans-serif;
       transform-origin:12% 100%;text-align:left}
@@ -407,7 +408,7 @@
     #muGiftPanel p{margin:2cqw 0;line-height:1.5;text-align:center;color:#fff1d1}
     #muGiftPanel p{flex:none;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqw,22px);font-weight:550}
     #muGiftPanel p strong{display:block;color:#ffdf91;font-weight:800;margin-bottom:.5cqw}
-    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:${sana?'#541329':'#152652'};padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
+    #muGiftPanel #muCardOpen{flex:none;min-width:0;width:auto;height:auto;min-height:32px;aspect-ratio:auto;border-radius:6px;background:#ffe6a4;color:${rock?'#391557':sana?'#541329':'#152652'};padding:.32em .55em;font:bold clamp(11px,3cqw,18px)/1.3 system-ui;border:1px solid #ffe8ad}
     #muGiftPanel header{flex-wrap:wrap}
     #muGiftPanel #muCardOpen{font-size:16px;white-space:normal;text-wrap:balance}
     @container (max-width:760px){
@@ -439,7 +440,7 @@
     if(lang==='ja'){
       find('summary span').innerHTML='お土産<br>コレクション';
       const about=profile.querySelector('summary');
-      const name=document.createElement('span');name.innerHTML=(sana?'サナちゃん':'ミューちゃん')+'<br>について';
+      const name=document.createElement('span');name.innerHTML=(rock?'ロックちゃん':sana?'サナちゃん':'ミューちゃん')+'<br>について';
       about.firstChild.replaceWith(name);
     }
     const cardButton=document.createElement('button');
@@ -452,7 +453,7 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
+        const mod=rock ? await import('../europe-rock/postcard.js?v=1') : sana ? await import('../japan-sana/postcard.js?v=1') : await import('../usa-muse/postcard.js?v=3');
         if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
@@ -509,7 +510,7 @@
         };
         grid.append(button);
       }
-      find('output').textContent=grid.childElementCount+' / '+(all.size===(sana?129:126)?all.size:'…');
+      find('output').textContent=grid.childElementCount+' / '+(all.size===total?all.size:'…');
       find('small').textContent=volatile?temporary:'';
       info.setAttribute('aria-atomic','true');
       info.textContent=grid.childElementCount?tapHint:hint;
@@ -543,7 +544,11 @@
       if(trigger.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         trigger.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
     }
-    return {prioritize,collect};
+    function reset(){
+      ids=[];volatile=false;album.open=false;postcard=null;
+      grid.replaceChildren();info.textContent=hint;cardButton.hidden=true;
+    }
+    return {prioritize,collect,reset};
   }
 
   function initTitle(){
@@ -560,12 +565,12 @@
     ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js"+(['usa-muse','japan-sana'].includes(C.site)?'?v=geo1':'');
+      catalog.src="../common/"+key+"-gifts.js"+(['usa-muse','japan-sana','europe-rock'].includes(C.site)?'?v=geo1':'');
 
       document.head.appendChild(catalog);
     });
     var ref = document.querySelector(C.frameRefSel);
-    var album = ['usa-muse','japan-sana'].includes(C.site) ? giftAlbum(art,giftCatalog) : null;
+    var album = ['usa-muse','japan-sana','europe-rock'].includes(C.site) ? giftAlbum(art,giftCatalog) : null;
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
     var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);
@@ -613,9 +618,16 @@
       schedule(SHOW + GAP);
       if (gift) setTimeout(function(){ toss(f, gift); }, 1600);
     }
-    // Muse only. Settle draws on return, so gameplay needs no extra timer.
+    // Settle draws on return, so gameplay needs no extra timer.
     if(album){
       let started=null, played=0;
+      if(C.site==='europe-rock')title.addEventListener('rock-full-reset',()=>{
+        started=null;played=0;
+        album.reset();
+        for(const gift of gifts)gift.el.remove();
+        gifts=[];
+        art.querySelector('.tb-gift-tip')?.remove();
+      });
       function updatePlayTime(){
         const now=performance.now();
         if(started!==null)played+=now-started;
