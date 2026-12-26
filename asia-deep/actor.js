@@ -208,7 +208,13 @@
     actor.toggleAttribute('data-q-extra',i>=9);
     sprite.style.backgroundPosition=atlasPosition(i%9,3);
   }
+  const sailorExtra={walk:0,smileWave:3,whaleNap:4,held:5,whaleReady:6,whaleLift:7,whaleHug:8};
+  let sailorArt;
   function walkFrame(step){
+    if(actor.dataset.outfit==='sailor'){
+      sprite.style.backgroundPosition=atlasPosition([0,1,2,1][step%4],3);
+      return;
+    }
     if(actor.dataset.outfit==='qipao')qFrame([9,10,11,10][step%4]);
     else frame(9+step%2);
   }
@@ -223,6 +229,19 @@
     delete actor.dataset.travelFrame;
     delete actor.dataset.result;
     actor.removeAttribute('data-q-extra');
+    delete actor.dataset.sailorExtra;
+    if(!presenting&&look.key==='sailor'){
+      if(!sailorArt){sailorArt=new Image();sailorArt.src='./actor-sailor-extra.webp';}
+      const key=({seated:'whaleNap',breather:'whaleReady'})[name]||name;
+      if(Object.hasOwn(sailorExtra,key)){
+        actor.dataset.pose=key;
+        actor.dataset.outfit='sailor';
+        actor.dataset.sailorExtra='';
+        actor.classList.remove('hat');
+        sprite.style.backgroundPosition=atlasPosition(sailorExtra[key],3);
+        return;
+      }
+    }
     if(!presenting&&look.key==='qipao'&&Object.hasOwn(qFrames,name)){
       actor.dataset.pose=({yawn:'sleep',kick:'fanReady',seated:'nap',breather:'think'})[name]||name;
       actor.classList.remove('hat');
@@ -529,7 +548,7 @@
     });
     later(swimDuration,()=>{
       whale.remove();
-      pose(look.key==='qipao'?'nap':'sleep',false);
+      pose(look.key==='sailor'?'whaleHug':look.key==='qipao'?'nap':'sleep',false);
       actor.dataset.idle='hug';
       burst('♥',2);
     });
@@ -646,6 +665,20 @@
       });
       return;
     }
+    if(look.key==='sailor'&&!reduced.matches){
+      const wave=()=>{
+        if(actor.dataset.pose!=='idle'||actor.dataset.idle)return;
+        pose('smileWave',false);
+        later(360,()=>{
+          if(actor.dataset.pose!=='smileWave')return;
+          pose('idle',false);
+          actor.dataset.breathing='';
+          startHair();
+          later(4300+Math.random()*2400,wave);
+        });
+      };
+      later(3000,wave);
+    }
     if(look.key==='qipao'&&!reduced.matches){
       const blink=()=>{
         if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao')return;
@@ -681,7 +714,7 @@
 
     const options=[[thinkBreak,10],[kickBreak,10]];
     if(look.key==='qipao'&&!reduced.matches)options.push([fanDance,22]);
-    if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20]);
+    if(look.key==='sailor'&&!reduced.matches)options.push([danceBreak,20],[whalePlay,18]);
     if(fullMap&&canTravel&&performance.now()>=nextJourneyAt)options.unshift([journey,55]);
     const pool=options.filter(([activity])=>activity!==lastActivity);
     let roll=Math.random()*pool.reduce((sum,[,weight])=>sum+weight,0);
@@ -696,13 +729,27 @@
   }
 
   function whaleTrip(){
-    pose(look.key==='qipao'?'nap':'sleep',false);
+    pose(look.key==='sailor'?'whaleHug':look.key==='qipao'?'nap':'sleep',false);
     actor.dataset.idle='hug';
     burst('♥',3);
     later(2200,()=>swim(look.key==='auto'));
     later(2200+swimDuration+1300,rest);
   }
 
+  function whalePlay(){
+    cancel();
+    pose('whaleReady',false);
+    later(420,()=>{
+      pose('whaleLift',false);
+      animate(['none','translateY(-10%)','none'],470);
+    });
+    later(1090,()=>{
+      pose('whaleHug',false);
+      animate(['none','rotate(-6deg)','rotate(4deg)','none'],1020);
+      burst('♥',3);
+    });
+    later(2400,rest);
+  }
   function fanDance(){
     cancel();
     pose('fanReady',false);
@@ -733,7 +780,7 @@
   function nap(){
     pose('yawn',false);
     later(2000,()=>{
-      pose('nap',false);
+      pose(look.key==='sailor'&&Math.random()<.5?'whaleNap':'nap',false);
       const seconds=30+Math.floor(Math.random()*91);
       later(seconds*1000,chooseActivity);
     });
@@ -796,7 +843,7 @@
     taps=taps.filter(t=>now-t<=2000);taps.push(now);
     window.deepPlayAvatarTapSound?.(taps.length);
     if(taps.length===4){taps=[];cryAndLeave();return}
-    if(['nap','yawn','sleep'].includes(actor.dataset.pose)&&!actor.dataset.idle){
+    if(['nap','whaleNap','yawn','sleep'].includes(actor.dataset.pose)&&!actor.dataset.idle){
       react('shock',1400);
       burst('!',2);
       return;
@@ -813,6 +860,7 @@
       }
       return;
     }
+    if(look.key==='sailor'&&!reduced.matches&&taps.length===1){whalePlay();return}
     if(look.key==='qipao'&&!reduced.matches&&taps.length===1){fanDance();return}
     const pool=['wink','blush','shock','kiss','jump','think'].filter(v=>v!==lastTap);
     lastTap=pool[Math.floor(Math.random()*pool.length)];
@@ -850,7 +898,7 @@
     g.dy=Math.max(b.top-r.top+r.height*.12,Math.min(b.bottom-r.bottom,dy));
     actor.style.translate=g.dx+'px '+g.dy+'px';
     g.local=inSoutheast(r.left+r.width/2+g.dx,r.bottom+g.dy);
-    actor.classList.toggle('hat',g.local&&look.key!=='qipao');
+    actor.classList.toggle('hat',g.local&&look.key!=='qipao'&&look.key!=='sailor');
   }
   function lift(){gesture.held=true;taps=[];pose('held',gesture.local)}
   actor.onpointerdown=e=>{

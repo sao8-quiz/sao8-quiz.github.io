@@ -419,3 +419,6 @@
 #deepActor[data-outfit=qipao] .sprite{background:url('./actor-qipao.webp') 0 0/300% 300% no-repeat}
 #deepActor[data-outfit=qipao][data-q-extra] .sprite{background-image:url('./actor-qipao-extra.webp')}
 #deepActor[data-outfit=qipao][data-pose=nap] .zzz{bottom:84%;left:10%}
+#deepActor[data-outfit=sailor][data-sailor-extra] .sprite{background-image:url('./actor-sailor-extra.webp')}
+#deepActor[data-outfit=sailor][data-sailor-extra]{width:min(27.6%,170.4px);left:calc(1% - min(2.3%,14.2px))}
+#deepActor[data-pose=whaleNap] .sprite{translate:0 14%}
