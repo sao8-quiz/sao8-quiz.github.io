@@ -20,6 +20,33 @@
     'zh-CN':['旗袍','购买完整版即可穿上','穿上','✓ 穿戴中']
   };
   const qText=qLabels[qLang]||qLabels.en;
+  const sailorLabels={
+    "ja": [
+        "ひみつの衣装",
+        "購入版で逆引きLv.3（全地域）を全30問ノーミスクリア"
+    ],
+    "en": [
+        "Secret outfit",
+        "Full version: Get all 30 right on the first try in Find Lv.3 (all regions)."
+    ],
+    "zh-TW": [
+        "神祕服裝",
+        "完整版：反查 Lv.3（全部地區）30 題全對，零失誤"
+    ],
+    "zh-CN": [
+        "神秘服装",
+        "完整版：反查 Lv.3（全部地区）30 题全对，零失误"
+    ],
+    "ko": [
+        "비밀 의상",
+        "정식판에서 역찾기 Lv.3(전체 지역) 30문제를 실수 없이 모두 맞히세요."
+    ],
+    "es": [
+        "Traje secreto",
+        "Versión completa: acierta las 30 a la primera en Buscar Niv. 3 (todas las regiones)."
+    ]
+};
+  const [secretName,sailorHint]=sailorLabels[qLang]||sailorLabels.en;
   const looks=[
     ['auto','Ao dai',0],['lotus','Lotus & non la',0],
     ['qipao',qText[0],0],
@@ -77,8 +104,8 @@
       btn.setAttribute('aria-pressed',String(selected));
       pic.setAttribute('aria-hidden','true');
       if(item.cell!=null)pic.style.backgroundPosition=atlasPosition(item.cell);
-      name.textContent=special&&btn.disabled?'Secret outfit':item.name;
-      hint.textContent=selected?'✓ Wearing':!btn.disabled?'Wear':special?'Clear all 30 in the full version':(item.min-wins)+' more to go';
+      name.textContent=special&&btn.disabled?secretName:item.name;
+      hint.textContent=selected?'✓ Wearing':!btn.disabled?'Wear':special?sailorHint:(item.min-wins)+' more to go';
       if(item.key==='qipao')hint.textContent=qText[selected?3:paid?2:1];
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
@@ -86,7 +113,7 @@
         if(!available(item)){
           if(special){
             btn.classList.remove('peek');void btn.offsetWidth;btn.classList.add('peek');
-            hint.textContent='Clear all 30 in the full version and…';
+            hint.textContent=sailorHint;
             try{gtag('event','trial_secret_peek',{feature:'sailor'})}catch(e){}
           }
           return;

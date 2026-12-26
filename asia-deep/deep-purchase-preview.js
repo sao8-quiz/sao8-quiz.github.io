@@ -4,12 +4,12 @@
  const button=document.querySelector('.deep-menu [data-guide="purchase"]');
  if(!panel||!button)return;
  const labels={
-  ja:['購入版の特典','チャイナドレス','ひみつの衣装','購入版バッジで着せ替え！','全30問クリアで本編の\nひみつの衣装を解放！','全モード・全ボイス付き','まれに限定ポーズも！'],
-  en:['Full version extras','Qipao','Secret outfit','Tap the full version badge on the title screen to change outfits!','Clear all 30 questions to unlock the secret outfit in the game.','All modes and voices','A rare pose may appear when you change outfits!'],
-  'zh-TW':['完整版特典','旗袍','神祕服裝','點選標題畫面的完整版徽章即可換裝！','完成全部30題，即可在遊戲中解鎖神祕服裝！','所有模式與語音','換裝時偶爾會出現限定姿勢！'],
-  'zh-CN':['完整版特典','旗袍','神秘服装','点击标题画面的完整版徽章即可换装！','完成全部30题，即可在游戏中解锁神秘服装！','所有模式和语音','换装时偶尔会出现限定姿势！'],
-  ko:['정식판 혜택','치파오','비밀 의상','타이틀 화면에서 정식판 배지를 눌러 옷을 갈아입으세요!','30문제를 모두 클리어하면 게임에서 비밀 의상이 열려요!','모든 모드와 음성','갈아입을 때 가끔 한정 포즈가 나와요!'],
-  es:['Extras de pago','Qipao','Traje secreto','Toca la insignia de la versión completa en la portada para cambiar de traje.','Completa las 30 preguntas para desbloquear el traje secreto en el juego.','Todos los modos y voces','¡Al cambiarte, puede aparecer una pose especial!']
+  ja:['購入版の特典','チャイナドレス','ひみつの衣装','購入版バッジで着せ替え！','逆引きLv.3（全地域）で\n全30問ノーミスで解放！','全モード・全ボイス付き','まれに限定ポーズも！'],
+  en:['Full version extras','Qipao','Secret outfit','Tap the full version badge on the title screen to change outfits!','Unlock the secret outfit with 30/30 and no mistakes in Find Lv.3 (all regions).','All modes and voices','A rare pose may appear when you change outfits!'],
+  'zh-TW':['完整版特典','旗袍','神祕服裝','點選標題畫面的完整版徽章即可換裝！','反查 Lv.3（全部地區）30 題零失誤，解鎖神祕服裝！','所有模式與語音','換裝時偶爾會出現限定姿勢！'],
+  'zh-CN':['完整版特典','旗袍','神秘服装','点击标题画面的完整版徽章即可换装！','反查 Lv.3（全部地区）30 题零失误，解锁神秘服装！','所有模式和语音','换装时偶尔会出现限定姿势！'],
+  ko:['정식판 혜택','치파오','비밀 의상','타이틀 화면에서 정식판 배지를 눌러 옷을 갈아입으세요!','역찾기 Lv.3(전체 지역) 30문제를 실수 없이 모두 맞히면 비밀 의상 해제!','모든 모드와 음성','갈아입을 때 가끔 한정 포즈가 나와요!'],
+  es:['Extras de pago','Qipao','Traje secreto','Toca la insignia de la versión completa en la portada para cambiar de traje.','Desbloquea el traje secreto con 30 aciertos sin errores en Buscar Niv. 3 (todas las regiones).','Todos los modos y voces','¡Al cambiarte, puede aparecer una pose especial!']
  };
  const lang=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const copy=labels[lang]||labels.ja;
