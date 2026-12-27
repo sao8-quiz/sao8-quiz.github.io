@@ -280,7 +280,8 @@
   };
   function info(k){
     let html='';
-    if(k==='help') html=help.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
+    if(k==='help') html=help.map(([a,b])=>
+      `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length):'')).join('');
     if(k==='tips') html=tips.map(([a,b,list])=>`<h3>${a}</h3><div class="tip-map" data-list="${list}"></div><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>天気予報に出てくるフロリダ、映画の舞台になったニューヨーク。名前を知っている州を地図で探すところから始めてみましょう。</p><p>まず三択で形と名前を結びつけ、次に白地図で位置を思い出します。州都の問題では、都市と州の関係も確かめられます。</p><p>アラスカとハワイは左下に移して表示しています。位置や縮尺は実際とは異なります。地域区分は米国国勢調査局の4地域です。</p>','<p>Start with a state you know from a film, a trip or the news. Find its outline, then try locating it from memory on the blank map.</p><p>The capital challenge connects cities to states. Alaska and Hawaii appear as insets. Their position and scale differ from reality. The four regions follow the US Census Bureau.</p>');
     if(k==='install') html=`
@@ -454,6 +455,15 @@
     const get=s=>panel.querySelector(s);
     const svg=get('svg'),layer=get('g'),lens=get('.us-lens'),pick=get('select'),log=get('#usLog');
     const heading=get('#usHeading');
+    const practice=window.blankPractice.create(codes.length,prefs,save);
+    let weakRound=false,roundCodes=[];
+    const roundName=()=>regionNames[area]+(weakRound?' · '+practice.label:'');
+    const weakButton=document.createElement('button');
+    weakButton.type='button';
+    weakButton.dataset.weak='';
+    weakButton.textContent=practice.label;
+    weakButton.title=practice.rule;
+    get('[data-order="3"]').after(weakButton);
     const measure=document.createElement('canvas').getContext('2d');
     function fitPrompt(){
       if(pick.clientWidth<=30)return;
@@ -562,7 +572,7 @@
       prefs.timed=!prefs.timed;
       if(!elapsed){
         start=null;
-        partial=!!area||pick.length<total||miss>0;
+        partial=weakRound||!!area||pick.length<total||miss>0;
       }
       save();stats();
     };
@@ -586,7 +596,7 @@
         <button class="sound"></button>
         <button class="labels"></button>
         <div class="us-print"><button>${t('白地図を印刷','Print worksheet')}</button><button>${t('解答を印刷','Print answers')}</button></div>
-        <small>${t('印刷範囲','Print area')} · ${regionNames[area]} / ${subjects[subject]}</small>
+        <small>${t('印刷範囲','Print area')} · ${roundName()} / ${subjects[subject]}</small>
         <h3>${t('直近のタイム','Recent times')} · ${subjects[subject]}</h3>
         <div class="times"></div>
         <small>${t('地域別・途中からの計測は参考記録です。','Regional rounds and late starts count as practice.')}</small>
@@ -598,17 +608,18 @@
         find('.sound').setAttribute('aria-pressed',prefs.sound);
         find('.labels').textContent=t('正解した場所の表示　','Solved labels · ')+labels[prefs.labels];
         find('.us-record span').textContent=(area?t('以前の地域ベスト ','Previous regional best '):t('ベスト ','Best '))+(prefs.best[run]?clock(prefs.best[run]):'—');
-        find('.clear').hidden=!prefs.best[run];
+        find('.clear').closest('.us-record').hidden=weakRound;
+        find('.clear').hidden=weakRound||!prefs.best[run];
       }
       sync();
       find('.sound').onclick=()=>{prefs.sound=melody.next(prefs.sound);changeSound();sync()};
       find('.labels').onclick=()=>{prefs.labels=(prefs.labels+1)%3;refreshLabels();save();sync()};
       find('.clear').onclick=()=>{clearBest();sync()};
-      menu.querySelectorAll('.us-print button').forEach((btn,i)=>btn.onclick=()=>printMap(areas[area],subject,!!i));
+      menu.querySelectorAll('.us-print button').forEach((btn,i)=>btn.onclick=()=>printMap(weakRound?roundCodes:areas[area],subject,!!i));
       if(!history.length)find('.times').textContent=t('まだ記録はありません','No times yet');
       for(const h of history){
         const row=document.createElement('div');
-        row.textContent=[regionNames[h.area]+(h.partial?t('（参考）',' (practice)'):''),t('ミス ','Misses ')+h.miss,clock(h.time)].join('　');
+        row.textContent=[regionNames[h.area]+(h.weakRound?' · '+practice.label:'')+(h.partial?t('（参考）',' (practice)'):''),t('ミス ','Misses ')+h.miss,clock(h.time)].join('　');
         find('.times').append(row);
       }
       find('.done').onclick=()=>menu.close();
@@ -651,7 +662,7 @@
       sheet.setAttribute('aria-labelledby','usResultTitle');
       const line=(label,value)=>`<div class="us-record"><span>${label}</span><strong>${value}</strong></div>`;
       sheet.innerHTML=`<h2 id="usResultTitle">${t(total+'問クリア！',total+' completed!')}</h2>
-        <p>${regionNames[area]} · ${subjects[subject]}</p>
+        <p>${roundName()} · ${subjects[subject]}</p>
         ${time?line(partial?t('参考タイム','Practice time'):t('タイム','Time'),time):''}
         ${line(t('ミス','Mistakes'),miss)}
         ${line(t('正答率','Accuracy'),accuracy+'%')}
@@ -659,7 +670,7 @@
         <button class="again">${t('もう一度','Play again')}</button>`;
       const view=sheet.querySelector('.done');
       if(window.blankShareLink)view.before(window.blankShareLink({
-        game:'usa',area:regionNames[area],subject:subjects[subject],total,misses:miss,accuracy,time,practice:partial
+        game:'usa',area:roundName(),subject:subjects[subject],total,misses:miss,accuracy,time,practice:partial
       }));
       view.onclick=()=>sheet.close();
       sheet.querySelector('.again').onclick=()=>{sheet.close();reset()};
@@ -673,11 +684,12 @@
       }
     }
     results.onclick=summary;
-    function reset(){
+    function reset(subset=null){
       get('.us-board .us-feedback')?.remove();
       results.hidden=true;
       fit(); start=null;elapsed=miss=streak=0;
-      partial=area!==0;
+      weakRound=!!subset;
+      partial=weakRound||area!==0;
       layer.querySelector('.us-labels')?.remove();
       run=subject+'-'+area;
       let list=areas[area].slice();
@@ -690,6 +702,9 @@
       if(order===2) list.sort((a,b)=>app.data[a].name.localeCompare(app.data[b].name));
       if(order===3) list=shuffled(area?[areas[area]]:app.regions).flatMap(shuffled);
       if(order===4) list=shuffled(list);
+      // Keep this round stable when the learner's accuracy changes.
+      roundCodes=subset ? list.filter(c=>subset.includes(c)) : list;
+      list=roundCodes;
       total=list.length;
       pick.replaceChildren(...list.map(c=>new Option(subject?capital(c):state(c),c)));
       pick.hidden=false;
@@ -700,19 +715,25 @@
       heading.textContent=subject?t('正解した州都','Correct capitals'):t('正解した州','Correct states');
       for(const p of Object.values(paths))p.removeAttribute('class');
       layer.querySelectorAll('circle').forEach(c=>c.remove());
-      for(const [name,index] of Object.entries({subject,order,area}))
+      for(const [name,index] of Object.entries({subject,order:weakRound?-1:order,area}))
         panel.querySelectorAll('[data-'+name+']').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[name]===index));
+      weakButton.setAttribute('aria-pressed',String(weakRound));
       stats();
     }
     for(const b of panel.querySelectorAll('.us-group button'))b.onclick=()=>{
       const d=b.dataset;
+      if('weak' in d){
+        const subset=practice.questions(subject,areas[area]);
+        if(!subset.length) return practice.showEmpty();
+        return reset(subset);
+      }
       if('area' in d)area=+d.area;
       if('subject' in d && subject===+d.subject)return;
       if('subject' in d)subject=+d.subject;
       if('order' in d)order=+d.order;
       reset();
     };
-    get('#usReset').onclick=reset;
+    get('#usReset').onclick=()=>reset();
     panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
     svg.onclick=e=>{
       const c=e.target.dataset.us;
@@ -720,6 +741,7 @@
       const now=performance.now();
       if(prefs.timed&&start===null)start=now;
       get('.us-board .us-feedback')?.remove();
+      practice.record(subject,pick.value,c===pick.value);
       if(c!==pick.value){
         miss++;streak=0;showFeedback();if(prefs.sound)window.playQuizMiss(app.getAudioCtx());stats();
         paths[c].animate([{fill:'#eb6850'},{fill:getComputedStyle(paths[c]).fill}],350);return;
@@ -738,7 +760,7 @@
         if(start!==null){
           elapsed=Math.max(1,now-start);start=null;
           if(!partial)prefs.best[run]=Math.min(prefs.best[run]||Infinity,elapsed);
-          prefs.history[subject].unshift({area,partial,miss,time:elapsed});
+          prefs.history[subject].unshift({area,weakRound,partial,miss,time:elapsed});
           prefs.history[subject].splice(5);
           save();
         }
@@ -752,7 +774,17 @@
     };
     reset();
     const interval=setInterval(tick,100);
-    panel.onclose=()=>{sizing.disconnect();clearInterval(interval);controller.abort();stop();panel.replaceChildren();panel.onclose=null};
+    // A previous dialog's close event can arrive after this one opens.
+    function closeRound(){
+      if(panel.open && panel.contains(pick)) return;
+      panel.removeEventListener('close',closeRound);
+      sizing.disconnect();
+      clearInterval(interval);
+      controller.abort();
+      stop();
+      if(panel.contains(pick)) panel.replaceChildren();
+    }
+    panel.addEventListener('close',closeRound);
     panel.showModal();
   }
 })();

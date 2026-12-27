@@ -1,0 +1,19 @@
+#usaPanel .us-group:has([data-weak]) {
+  grid-template-columns:1fr 1fr .9fr 1.35fr 1.25fr 1.2fr;
+  gap:3px;
+  container-type:inline-size;
+}
+#usaPanel .us-group:has([data-weak]) button {
+  font-size:clamp(11px,3.15cqi,16px);
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.12;
+  padding-inline:1px;
+  min-width:0;
+}
+html:lang(ja) #usaPanel .us-group:has([data-weak]) {
+  grid-template-columns:1fr 1fr 1.18fr 1.9fr 1.32fr 1.32fr;
+}
+#usaPanel .us-group:has([data-weak]) button[data-weak]:not([aria-pressed=true]) {
+  border-color:#c58233;
+}
