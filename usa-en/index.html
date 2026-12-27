@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" translate="no">
 <head>
+<script src="../common/main-records.js?v=1" data-game="usa"></script>
 <script src="../common/hybrid-purchase.js?v=5" data-game="usa"></script>
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
@@ -1705,7 +1706,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   var REGION_MODES = ['reverseEasy','reverseBlock','reverseMid','reverse'];
   var reverseRegion = 'all';
   try{
-    var rr = localStorage.getItem('usqen_reverse_region_v1');
+    var rr = mainRecords.get('reverse_region');
     if (rr && DIVISIONS.some(function(d){ return d.key === rr; })) reverseRegion = rr;
   }catch(e){}
   var lastRegionMode = TRIAL_BUILD ? 'reverseEasy' : 'reverse';
@@ -1831,26 +1832,19 @@ svg.usmap.zoomed{ overflow:hidden; }
   // since their single always-correct choice isn't a real test of recall.
   // NOTE: this must be defined before els/syncWeakModeButton below,
   // since that function calls weakAbbrs() on first render.
-  function loadWeakness(){
-    try{
-      var raw = localStorage.getItem('usqen_weakness_v1');
-      if (!raw) return {};
-      var obj = JSON.parse(raw);
-      return (obj && typeof obj === 'object') ? obj : {};
-    }catch(e){ return {}; }
-  }
+  function loadWeakness(){ return mainRecords.get('weakness') || {}; }
   function saveWeakness(w){
-    try{ localStorage.setItem('usqen_weakness_v1', JSON.stringify(w)); }catch(e){}
+    try{ mainRecords.set('weakness',w); }catch(e){}
   }
   var weakness = loadWeakness();
   // Progress map: [right, wrong] per state. Kept on reset, like the weak-state record.
   var mastery = (function(){
-    try{ var o = JSON.parse(localStorage.getItem('usqen_mastery_v1') || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+    try{ var o = (mainRecords.get('mastery') || {}); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
   })();
   function bumpMastery(abbr, ok){
     var m = mastery[abbr]; if (!Array.isArray(m)) m = mastery[abbr] = [0, 0];
     m[ok ? 0 : 1]++;
-    try{ localStorage.setItem('usqen_mastery_v1', JSON.stringify(mastery)); }catch(e){}
+    try{ mainRecords.set('mastery',mastery); }catch(e){}
   }
   function masteryLevel(abbr){
     var m = mastery[abbr], c = m ? (m[0] || 0) : 0, w = m ? (m[1] || 0) : 0;
@@ -1877,16 +1871,9 @@ svg.usmap.zoomed{ overflow:hidden; }
     var db = new Date(b + 'T00:00:00');
     return Math.round((db - da) / 86400000);
   }
-  function loadStreak(){
-    try{
-      var raw = localStorage.getItem('usqen_streak_v1');
-      if (!raw) return { lastDate: null, streak: 0 };
-      var obj = JSON.parse(raw);
-      return (obj && typeof obj === 'object') ? obj : { lastDate: null, streak: 0 };
-    }catch(e){ return { lastDate: null, streak: 0 }; }
-  }
+  function loadStreak(){ return mainRecords.get('streak') || {lastDate:null,streak:0}; }
   function saveStreak(s){
-    try{ localStorage.setItem('usqen_streak_v1', JSON.stringify(s)); }catch(e){}
+    try{ mainRecords.set('streak',s); }catch(e){}
   }
   function updatePlayStreak(){
     var s = loadStreak();
@@ -1910,15 +1897,9 @@ svg.usmap.zoomed{ overflow:hidden; }
   // actually been shown to the player during real play, across sessions,
   // so they can look back at just the trivia they've personally collected
   // rather than the full unplayed dataset.
-  function loadEncyclopedia(){
-    try{
-      var raw = localStorage.getItem('usqen_encyclopedia_v1');
-      var obj = raw ? JSON.parse(raw) : null;
-      return (obj && typeof obj === 'object') ? obj : {};
-    }catch(e){ return {}; }
-  }
+  function loadEncyclopedia(){ return mainRecords.get('encyclopedia') || {}; }
   function saveEncyclopedia(enc){
-    try{ localStorage.setItem('usqen_encyclopedia_v1', JSON.stringify(enc)); }catch(e){}
+    try{ mainRecords.set('encyclopedia',enc); }catch(e){}
   }
   // fact: the specific trivia sentence just shown in 豆知識 (factText), or
   // null when the round's random pick landed on the capital line instead -
@@ -2456,33 +2437,13 @@ svg.usmap.zoomed{ overflow:hidden; }
   // out the mode you're leaving - coming back to it later resumes right
   // where you left off, instead of starting over.
   function loadAllStates(){
-    try{
-      var raw = localStorage.getItem('usqen_state_v6');
-      if (raw){
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.states && typeof parsed.states === 'object') return parsed;
-      }
-    }catch(e){}
-    // Migrate the old single-mode save (v5, one mode's progress only) so
-    // existing progress isn't lost the first time this update runs.
-    try{
-      var oldRaw = localStorage.getItem('usqen_state_v5');
-      if (oldRaw){
-        var oldGame = JSON.parse(oldRaw);
-        if (oldGame && oldGame.mode && Array.isArray(oldGame.queue)){
-          var states = {};
-          states[oldGame.mode] = oldGame;
-          return { currentMode: oldGame.mode, states: states };
-        }
-      }
-    }catch(e){}
-    return { currentMode: 'random', states: {} };
+    return mainRecords.get('state') || {currentMode:'random',states:{}};
   }
   function saveState(s){
     game = s;
     allStates.currentMode = s.mode;
     allStates.states[s.mode] = s;
-    try{ localStorage.setItem('usqen_state_v6', JSON.stringify(allStates)); }catch(e){}
+    try{ mainRecords.set('state',allStates); }catch(e){}
   }
   function freshGameForMode(mode){
     var patternIdx = mode === 'regional' ? Math.floor(Math.random()*REGION_PATTERNS.length) : 0;
@@ -3547,7 +3508,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     REGION_MODES.forEach(function(m){ delete allStates.states[m]; });
   }
   function applyRegionChange(){
-    try{ localStorage.setItem('usqen_reverse_region_v1', reverseRegion); }catch(e){}
+    try{ mainRecords.set('reverse_region',reverseRegion); }catch(e){}
     syncRegionUI();
     clearRegionModeStates();
     if (autoTourActive) stopAutoTour();
@@ -3619,10 +3580,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     game = freshGameForMode(fallbackMode);
     allStates = { currentMode: fallbackMode, states: {} };
     allStates.states[fallbackMode] = game;
-    try{ localStorage.setItem('usqen_state_v6', JSON.stringify(allStates)); }catch(e){}
-    // Also drop the old pre-migration save, so a stale v5 entry can't
-    // resurrect old progress on some future reload.
-    try{ localStorage.removeItem('usqen_state_v5'); }catch(e){}
+    try{ mainRecords.set('state',allStates); }catch(e){}
+
     setMapZoom(false);
     els.completeCard.classList.remove('show');
     var all = els.svg.querySelectorAll('.state');
@@ -4124,6 +4083,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       allStates.states[game.mode] = game;
     }
     updatePlayStreak();
+    saveState(game);
     setModeButtons(game.mode);
     paintAnsweredStates();
     renderRound();
@@ -4263,8 +4223,8 @@ svg.usmap.zoomed{ overflow:hidden; }
 <script src="../common/quiz-series.js?v=3"></script><link rel="stylesheet" href="../common/blank-practice.css?v=4">
 <script src="../common/blank-practice.js?v=3"></script>
 <script src="../common/blank-records.js?v=1"></script>
-<script src="../common/blank-help.js?v=1"></script>
+<script src="../common/blank-help.js?v=2"></script>
 <script src="../common/blank-reset.js?v=3"></script>
-<script src="../common/usa-study.js?v=help1"></script>
+<script src="../common/usa-study.js?v=main1"></script>
 </body>
 </html>

@@ -6,10 +6,12 @@
   const codes = Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0'));
   const pref = code => window.__jpqMapPref(code);
   const read = key => {
+    if(key!=='kana') return mainRecords.get(key)||{};
     try { return JSON.parse(localStorage.getItem(prefix+key+'_v1')) || {}; } catch { return {}; }
   };
   const {state,save,watch} = window.openBlankRecords('japan',en);
-  for (const key of ['places','capitals','missed','blank','blankCapitals','blankBest']) state[key] ||= {};
+  const study=mainRecords.get('study');
+  for (const key of ['blank','blankCapitals','blankBest']) state[key] ||= {};
   const count = map => codes.filter(c=>map[c]).length;
   let root, dlg;
   watch(()=>{
@@ -17,26 +19,26 @@
   });
   function record(code,ok,capital=false) {
     if (!codes.includes(code)) return;
-    if (ok) state[capital?'capitals':'places'][code]=true;
+    if (ok) study[capital?'capitals':'places'][code]=true;
     const key = (capital?'C':'P')+code;
-    if (!ok || state.missed[key]) state.missed[key]=ok?2:1;
-    save();
+    if (!ok || study.missed[key]) study.missed[key]=ok?2:1;
+    mainRecords.set('study',study);
   }
   // Import only records that distinguish a prefecture answer from a capital answer.
   function importRecords() {
-    if (state.imported) return;
+    if (study.imported) return;
     const mastery=read('mastery'), weak=read('weak'), capWeak=read('capital_weak');
     for (const c of codes) {
-      if (mastery[c]?.[0]) state.places[c]=true;
-      if (weak[c] || mastery[c]?.[1]) state.missed['P'+c]=weak[c]?1:2;
-      if (capWeak[c]) state.missed['C'+c]=1;
+      if (mastery[c]?.[0]) study.places[c]=true;
+      if (weak[c] || mastery[c]?.[1]) study.missed['P'+c]=weak[c]?1:2;
+      if (capWeak[c]) study.missed['C'+c]=1;
     }
     for (const [mode,game] of Object.entries(read('state').states || {})) {
       for (const c of codes) if (game.answered?.[c])
-        state[mode.startsWith('capital')?'capitals':'places'][c]=true;
+        study[mode.startsWith('capital')?'capitals':'places'][c]=true;
     }
-    state.imported=true;
-    save();
+    study.imported=true;
+    mainRecords.set('study',study);
   }
   function mount(el) {
     root=el;
@@ -700,7 +702,7 @@
     areas[weakArea]=weakLabel;
     function recordAttempt(c,ok) {
       stats[c]=((stats[c] || '')+(ok?'1':'0')).slice(-10);
-      record(c,ok,capital);
+      save();
     }
     const round=state.mapRound ||= {area:0,wrong:{}};
     const missCount=()=>Object.values(round.wrong).reduce((sum,n)=>sum+n,0);

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" translate="no">
 <head>
+<script src="../common/main-records.js?v=1" data-game="japan"></script>
 <script src="../common/hybrid-purchase.js?v=5" data-game="japan"></script>
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
@@ -2848,7 +2849,7 @@ var TRIVIA_DATA = {
   var REVERSE_REGION_OPTIONS = ["Hokkaido", "Tohoku", "Kanto", "Chubu", "Kinki", "Chugoku", "Shikoku", "Kyushu", "Okinawa"];
   var reverseRegion = "all";
   try {
-    var rr = localStorage.getItem("jpqen_reverse_region_v1");
+    var rr = mainRecords.get('reverse_region');
     if (rr === "all" || REVERSE_REGION_OPTIONS.indexOf(rr) !== -1) reverseRegion = rr;
   } catch (e) {}
   // 地域の絞り込みは逆引きLv.1〜Lv.4すべてに適用する
@@ -2883,37 +2884,30 @@ var TRIVIA_DATA = {
   }
 
   function loadAllStates() {
-    try {
-      var raw = localStorage.getItem("jpqen_state_v1");
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.states) return parsed;
-      }
-    } catch (e) {}
-    return { mode: "random", states: {} };
+    return mainRecords.get("state") || {mode:"random",states:{}};
   }
   function saveAllStates() {
-    try { localStorage.setItem("jpqen_state_v1", JSON.stringify(allStates)); } catch (e) {}
+    try { mainRecords.set('state',allStates); } catch (e) {}
   }
   function loadWeakness() {
-    try { return JSON.parse(localStorage.getItem("jpqen_weak_v1") || "{}"); } catch (e) { return {}; }
+    try { return (mainRecords.get('weak') || {}); } catch (e) { return {}; }
   }
   function saveWeakness(w) {
-    try { localStorage.setItem("jpqen_weak_v1", JSON.stringify(w)); } catch (e) {}
+    try { mainRecords.set('weak',w); } catch (e) {}
   }
   // 県庁所在地クイズ（capitalRandom/capitalKana/capitalReverse/capitalWeak）専用の
   // 苦手県ストア。本編クイズの苦手県（県名を覚える方）とは別管理にする。
   function loadCapitalWeakness() {
-    try { return JSON.parse(localStorage.getItem("jpqen_capital_weak_v1") || "{}"); } catch (e) { return {}; }
+    try { return (mainRecords.get('capital_weak') || {}); } catch (e) { return {}; }
   }
   function saveCapitalWeakness(w) {
-    try { localStorage.setItem("jpqen_capital_weak_v1", JSON.stringify(w)); } catch (e) {}
+    try { mainRecords.set('capital_weak',w); } catch (e) {}
   }
   function loadLearned() {
-    try { return JSON.parse(localStorage.getItem("jpqen_learned_v1") || "{}"); } catch (e) { return {}; }
+    try { return (mainRecords.get('learned') || {}); } catch (e) { return {}; }
   }
   function saveLearned() {
-    try { localStorage.setItem("jpqen_learned_v1", JSON.stringify(learned)); } catch (e) {}
+    try { mainRecords.set('learned',learned); } catch (e) {}
   }
 
   var allStates = loadAllStates();
@@ -3178,7 +3172,7 @@ var TRIVIA_DATA = {
     var len = REVERSE_REGION_OPTIONS.length;
     idx = ((idx + delta) % len + len) % len;
     reverseRegion = REVERSE_REGION_OPTIONS[idx];
-    try { localStorage.setItem("jpqen_reverse_region_v1", reverseRegion); } catch (e) {}
+    try { mainRecords.set('reverse_region',reverseRegion); } catch (e) {}
     if (els.reverseRegionSelect) {
       els.reverseRegionSelect.value = reverseRegion;
     }
@@ -3435,6 +3429,12 @@ var TRIVIA_DATA = {
     var trackWeak = game.mode !== "kana";
     var isCapModeNow = isCapitalFamily(game.mode);
     if (isCorrect || countThisMiss) window.JapanStudy?.record(currentCode, isCorrect, isCapModeNow);
+    if (trackWeak && !isCapModeNow && (isCorrect || countThisMiss)) {
+      const totals = mainRecords.get('mastery') || {};
+      const pair = totals[currentCode] ||= [0,0];
+      pair[isCorrect ? 0 : 1]++;
+      mainRecords.set('mastery',totals);
+    }
     var weakStore = isCapModeNow ? capitalWeakness : weakness;
     var saveWeakStore = isCapModeNow ? saveCapitalWeakness : saveWeakness;
     var isWeakReviewMode = (game.mode === "weak" || game.mode === "capitalWeak");
@@ -4053,10 +4053,7 @@ var TRIVIA_DATA = {
     els.restartConfirmOverlay.classList.remove("show");
   }
 
-  // ---------- clear all (全消去): USA版と同じ仕様で、各モードの「どこまで進んだか」
-  // （jpq_state_v1）だけをリセットする。苦手県/苦手県庁トラッカー（jpq_weak_v1/
-  // jpq_capital_weak_v1）と豆知識図鑑の蓄積（jpq_learned_v1）はユーザーの積み上げた
-  // 学習記録なので消さない。サウンド/テーマ設定（jpq_sound_v1/jpq_theme_v1）も当然消さない。
+  // 全言語の本編の進捗だけを消す。苦手・習得状況・図鑑・白地図の記録は保持する。
   function openClearAllConfirm() {
     els.clearAllConfirmOverlay.classList.add("show");
   }
@@ -4065,7 +4062,7 @@ var TRIVIA_DATA = {
   }
   function clearAllProgress() {
     try {
-      localStorage.removeItem("jpqen_state_v1");
+      mainRecords.set('state',undefined);
     } catch (e) {}
     // 苦手県/苦手県庁・豆知識図鑑・サウンド/テーマ設定は保持したまま、
     // 各モードの進捗だけをまっさらにしてページを再読み込みする。
@@ -4295,7 +4292,7 @@ var TRIVIA_DATA = {
       syncReverseRegionSelectStyle();
       els.reverseRegionSelect.addEventListener("change", function () {
         reverseRegion = els.reverseRegionSelect.value;
-        try { localStorage.setItem("jpqen_reverse_region_v1", reverseRegion); } catch (e) {}
+        try { mainRecords.set('reverse_region',reverseRegion); } catch (e) {}
         // Lv.4の出題範囲が変わるので、保存済みのLv.4の進捗は作り直す
         // （他のモードの進捗には影響しない）。
         clearRegionModeStates();
@@ -4707,9 +4704,9 @@ window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 <script src="../common/blank-share.js?v=1"></script>
 <script src="../common/japan-results.js?v=1"></script>
 <script src="../common/blank-records.js?v=1"></script>
-<script src="../common/blank-help.js?v=1"></script>
+<script src="../common/blank-help.js?v=2"></script>
 <script src="../common/blank-reset.js?v=3"></script>
-<script src="../common/japan-study.js?v=shared2"></script>
+<script src="../common/japan-study.js?v=main1"></script>
 <script src="../common/quiz-series.js?v=3"></script><script src="../common/plain-title.js?v=46"></script>
 </body>
 </html>

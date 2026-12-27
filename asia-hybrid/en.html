@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" translate="no">
 <head>
+<script src="../common/main-records.js?v=1" data-game="asia"></script>
 <script src="./purchase.js?v=4"></script>
 <script>
 window.SAO8_LANG=document.documentElement.lang;
@@ -1380,14 +1381,14 @@ function load(key, fallback){
 }
 function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
 
-var allStates = load("asia_hybrid_en_state_v1", {});
-var weakness = load("asia_hybrid_en_weak_v1", {});
+var allStates = (mainRecords.get("state") || {});
+var weakness = (mainRecords.get("weak") || {});
 var soundOn = load("asia_hybrid_en_sound_v1", true);
 var theme = load("asia_hybrid_en_theme_v1", "auto");
-var reverseRegion = load("asia_hybrid_en_reverse_region_v1", "all");
+var reverseRegion = (mainRecords.get("reverse_region") || "all");
 
-function saveAllStates(){ save("asia_hybrid_en_state_v1", allStates); }
-function saveWeakness(){ save("asia_hybrid_en_weak_v1", weakness); }
+function saveAllStates(){ mainRecords.set("state", allStates); }
+function saveWeakness(){ mainRecords.set("weak", weakness); }
 
 // ---------- 連続プレイ日数ストリーク (2026-11-08追加) ----------
 // 全米50州版の🔥N日連続バッジと同じ仕組み。端末のローカル日付（YYYY-MM-DD）を基準に、
@@ -1399,7 +1400,7 @@ function todayStr(){
   return y + "-" + m + "-" + day;
 }
 function updatePlayStreak(){
-  var st = load("asia_hybrid_en_streak_v1", { lastDate: null, streak: 0 });
+  var st = (mainRecords.get("streak") || { lastDate: null, streak: 0 });
   var today = todayStr();
   if(st.lastDate === today){
     // 同日内の再訪問・リロードでは変化なし
@@ -1409,7 +1410,7 @@ function updatePlayStreak(){
     var yStr = yesterday.getFullYear() + "-" + ("0"+(yesterday.getMonth()+1)).slice(-2) + "-" + ("0"+yesterday.getDate()).slice(-2);
     st.streak = (st.lastDate === yStr) ? (st.streak || 0) + 1 : 1;
     st.lastDate = today;
-    save("asia_hybrid_en_streak_v1", st);
+    mainRecords.set("streak", st);
   }
   if(els.titleStreak){
     if(st.streak >= 1){
@@ -1423,8 +1424,8 @@ function updatePlayStreak(){
 
 // ---------- 豆知識図鑑 (encyclopedia) ----------
 // プレイ中に実際に表示された豆知識だけを記録していく。未プレイの国の豆知識は見せない。
-function loadEncyclopedia(){ return load("asia_hybrid_en_encyclopedia_v1", {}); }
-function saveEncyclopedia(enc){ save("asia_hybrid_en_encyclopedia_v1", enc); }
+function loadEncyclopedia(){ return (mainRecords.get("encyclopedia") || {}); }
+function saveEncyclopedia(enc){ mainRecords.set("encyclopedia", enc); }
 function recordEncyclopedia(code, fact){
   var enc = loadEncyclopedia();
   if(!enc[code]) enc[code] = { capital: false, facts: [] };
@@ -1764,7 +1765,7 @@ populateRegionSelect();
 els.reverseRegionSelect.addEventListener("change", function(){
   if (isLockedMode("reverse")) { els.reverseRegionSelect.value = reverseRegion; openTrialLock(); return; }
   reverseRegion = els.reverseRegionSelect.value;
-  save("asia_hybrid_en_reverse_region_v1", reverseRegion);
+  mainRecords.set("reverse_region", reverseRegion);
   clearRegionModeStates();
   syncReverseRegionSelectStyle();
   if(REGION_MODES.indexOf(game.mode) !== -1){
@@ -2180,10 +2181,7 @@ function handleAnswer(code, isCorrect){
     weakness[code] = (weakness[code]||0) + 1; saveWeakness();
   }
   afterAnswerUI(info, isCorrect, false);
-  if(window.TB?.isSemi(game.mode)){
-    window.TB.semiBump(game.mode);
-    persistCurrent();
-  }
+  if(window.TB?.isSemi(game.mode)) window.TB.semiBump(game.mode);
 }
 
 function handleReverseTap(tappedCode){
@@ -2204,6 +2202,7 @@ function handleReverseTap(tappedCode){
     playWrongSound();
     if(retryable){
       game.miss = (game.miss||0) + 1;
+      persistCurrent();
       pathEls[tappedCode] && pathEls[tappedCode].classList.add("wrong-flash");
       setTimeout(function(){ pathEls[tappedCode] && pathEls[tappedCode].classList.remove("wrong-flash"); }, 420);
       return; // stay on same question, let them retry
@@ -2221,11 +2220,13 @@ function handleReverseTap(tappedCode){
     els.nextBtn.classList.add("show");
     updateStatsUI();
     updateProgress();
+    persistCurrent();
   }
 }
 
 function afterAnswerUI(info, isCorrect, isReverse){
   accrueRoundTime();
+  persistCurrent();
   if(game.mode === "flag"){ hideFlagQuestion(); bringToFront(info.code); if(isCorrect) addFlagPin(info.code, true); }
   else if(isCorrect && PIN_MODES.indexOf(game.mode) >= 0) addFlagPin(info.code, true);
   els.verdictText.textContent = isCorrect ? "Correct!" : ("Not quite… It's " + (game.mode==="capital"?info.capital:info.name) + ".");
@@ -2262,6 +2263,7 @@ els.nextBtn.addEventListener("click", function(){
 });
 
 function persistCurrent(){
+  allStates.currentMode = game.mode;
   allStates[game.mode] = { queue: game.queue, idx: game.idx, answered: game.answered, correct: game.correct, streak: game.streak, total: game.total, timeMs: game.timeMs||0, miss: game.miss||0, legacy: !!game.legacy, won: game.won||[] };
   saveAllStates();
 }
@@ -2284,10 +2286,10 @@ function showComplete(){
     var miss = game.miss||0, sec = Math.round((game.timeMs||0)/1000);
     var detail = (miss === 0 ? "🎉 Perfect score!  " : "") + "⏱ Time " + fmtSec(sec) + "  Misses " + miss;
     if(miss === 0 && game.total > 0 && !game.legacy){
-      var bestKey = game.mode + (isRegionFiltered(game.mode) ? ":" + reverseRegion : "");
-      var bests = load("asia_hybrid_en_best_v1", {}); var prevBest = bests[bestKey];
+      var bestKey = game.mode + (isRegionFiltered(game.mode) ? ":" + mainRecords.region(reverseRegion) : "");
+      var bests = (mainRecords.get("best") || {}); var prevBest = bests[bestKey];
       if(prevBest == null || sec < prevBest){
-        bests[bestKey] = sec; save("asia_hybrid_en_best_v1", bests);
+        bests[bestKey] = sec; mainRecords.set("best", bests);
         detail += '<br><span class="best">' + (prevBest == null ? "🏆 Personal best!" : "🏆 New personal best! (was " + fmtSec(prevBest) + ")") + "</span>";
       } else {
         detail += "<br>Personal best " + fmtSec(prevBest);
@@ -2327,7 +2329,7 @@ function stepReverseRegion(delta){
   if(idx === -1) idx = 0;
   idx = (idx + delta + list.length) % list.length;
   reverseRegion = list[idx];
-  save("asia_hybrid_en_reverse_region_v1", reverseRegion);
+  mainRecords.set("reverse_region", reverseRegion);
   els.reverseRegionSelect.value = reverseRegion;
   syncReverseRegionSelectStyle();
   clearRegionModeStates();
@@ -2343,7 +2345,7 @@ els.clearAllBtn.addEventListener("click", function(){ openOverlay(els.clearAllCo
 els.clearAllCancelBtn.addEventListener("click", function(){ closeOverlay(els.clearAllConfirmOverlay); });
 els.clearAllOkBtn.addEventListener("click", function(){
   closeOverlay(els.clearAllConfirmOverlay);
-  localStorage.removeItem("asia_hybrid_en_state_v1");
+  mainRecords.set("state", undefined);
   location.reload();
 });
 
@@ -2774,7 +2776,10 @@ if (els.trialLockOverlay) els.trialLockOverlay.addEventListener("click", functio
 // ---------- init ----------
 syncWeakModeButton();
 updatePlayStreak();
-startMode("random", false);
+var resumeMode = allStates.currentMode;
+if (!resumeMode || !allStates[resumeMode]?.queue || isLockedMode(resumeMode) || semiBlocked(resumeMode) ||
+    (resumeMode==="weak" && els.weakModeBtn.disabled)) resumeMode="random";
+startMode(resumeMode, false);
 window.asiaStudy={
  data:DATA,capitals:CAPITAL_XY,regionNames:REGIONS,
  paths:Object.fromEntries(ALL_CODES.map(c=>[c,pathEls[c].getAttribute('d')])),
@@ -2899,8 +2904,8 @@ sync();})();</script>
 <script src="../common/quiz-series.js?v=3"></script><link rel="stylesheet" href="../common/blank-practice.css?v=4">
 <script src="../common/blank-practice.js?v=3"></script>
 <script src="../common/blank-records.js?v=1"></script>
-<script src="../common/blank-help.js?v=1"></script>
+<script src="../common/blank-help.js?v=2"></script>
 <script src="../common/blank-reset.js?v=3"></script>
-<script src="./study.js?v=help1"></script>
+<script src="./study.js?v=main1"></script>
 <script>(()=>{const b=document.getElementById('xShareBtn');if(!b)return;b.addEventListener('click',()=>{let score=document.getElementById('completeScore').textContent,mode=document.getElementById('completeTitle').textContent,detail=document.getElementById('completeDetail').textContent;const url=new URL('https://x.com/intent/tweet');url.searchParams.set('text',"I completed Asia Map Quiz!"+'\n'+mode+' '+score+'\n'+detail+'\n'+"#MapQuiz #Geography");url.searchParams.set('url',"https://sao8-quiz.github.io/asia-hybrid/en.html");b.href=url.href;});})();</script>
 </body></html>

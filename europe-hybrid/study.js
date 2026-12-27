@@ -350,7 +350,8 @@
         <li>${t('「インストール」をクリックします。「デスクトップ ショートカットを作成」が表示されたら、チェックを入れて「許可」を押します。','Click “Install”. If offered, check “Create Desktop shortcut” and click “Allow”.')}</li>
       </ol>
       <p>${t('スマホのアイコンを消すときは、アイコンを長押しして削除します。再インストールに備えて、購入コードは大切に保管してください。','To remove the icon on your phone, press and hold it and choose Remove or Delete. Keep your purchase code safe in case you reinstall the quiz.')}</p>`;
-    if(k==='buy') html=`<p>${t('ヨーロッパのマルチリンガル版専用コード（6桁）を入力すると、日本語・英語・繁体字中国語で遊べます。日本語と繁体字中国語は学習記録を共有し、英語の記録は別に保存されます。','One 6-digit Europe Multilingual Edition code unlocks English, Japanese and Traditional Chinese. Japanese and Traditional Chinese share progress. English progress is saved separately.')}</p>
+    if(k==='buy') html=`<p>${window.blankHelp().purchase(['ヨーロッパ', 'Europe', '歐洲', '欧洲', '유럽', 'Europa'])}</p>
+      <p>${window.blankHelp().language}</p>
     <a href="${app.buy}" target="_blank" rel="noopener">BOOTH ›</a><form><input aria-label="Code" required inputmode="numeric" placeholder="${t('購入コード','Purchase code')}"><button>${t('アンロック','Unlock')}</button></form><p role="status"></p>`;
     panel.className=k==='install'?'us-guide us-install':'us-guide';
     panel.innerHTML=`<header><button data-close>${title}</button><b>${items[k]}</b></header><article>${html}</article>`;
