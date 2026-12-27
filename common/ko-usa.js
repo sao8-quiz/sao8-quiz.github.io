@@ -560,7 +560,7 @@ window.quizKorean = {
   "Time trial": "시간 도전",
   "Timing starts with your first map answer and ends with the last correct answer. Full rounds keep separate best times for states and capitals. Regional rounds and late starts count as practice.": "첫 답부터 마지막 정답까지 시간을 재요. 전체 범위를 처음부터 풀면 최고 기록이 저장돼요. 지역별 도전이나 도중에 시작한 기록은 연습으로 남아요.",
   "Blank map controls": "백지도 설정",
-  "Use the speaker to mute or enable effects and ♪ to change the correct sound. These settings are separate from the main quiz. Open Menu to adjust ripples, show solved labels, print worksheets and answers, or see your last five times.": "스피커로 소리를 켜고 끄고 ♪로 정답 소리를 바꿔요. 메뉴에서 정답 표시를 설정하고 문제지와 정답지를 인쇄하거나 최근 기록을 볼 수 있어요.",
+  "Use the speaker to mute or enable effects and ♪ to change the correct sound. These settings are separate from the main quiz. Open Menu to show solved labels, print worksheets and answers, or see your last five times.": "스피커로 소리를 켜고 끄고 ♪로 정답 소리를 바꿔요. 메뉴에서 정답 표시를 설정하고 문제지와 정답지를 인쇄하거나 최근 기록을 볼 수 있어요.",
   "Review": "복습",
   "Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.": "📊에서 학습 기록을 보세요. 정식판에서는 주도 문제와 틀린 문제 복습도 가능해요.",
   "Follow the Pacific coast": "태평양 연안",

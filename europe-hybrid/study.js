@@ -604,7 +604,6 @@
         <button class="done">${t('地図に戻る','Return to map')}</button>`;
       document.body.append(menu);
       const find=s=>menu.querySelector(s);
-      find('.sound').after(melody.control());
       function sync(){
         find('.sound').textContent=t('効果音　','Sound · ')+melody.label(prefs.sound);
         find('.sound').setAttribute('aria-pressed',prefs.sound);

@@ -812,7 +812,6 @@
           record.after(clear);
         }
       }
-      if (blankMelody?.control) sound.after(blankMelody.control());
       function sync() {
         const label=blankMelody?.label(state.blankSound) ?? (state.blankSound?'ON':'OFF');
         sound.textContent=(state.blankSound?'🔊 ':'🔇 ')+t('効果音','Sound')+'　'+label;

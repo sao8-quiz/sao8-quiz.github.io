@@ -250,7 +250,7 @@
     ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
     ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。全米の「西から」はアラスカ州、ハワイ州、ワシントン州の順に始まり、「東から」はメイン州から逆にたどります。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
     ['タイムトライアル','計測をONにすると最初に地図で答えた瞬間から最後の正解までを計測します。全米を最初から計測すると、州名と州都別にベストを記録します。地域別や途中からの計測は参考記録です。'],
-    ['白地図の音とメニュー','スピーカーで効果音をオン・オフ、♪で正解音を選べます。本編とは別に保存されます。メニューでは波紋の濃さ、正解した州や州都の表示、白地図と解答の印刷、直近5回のタイムを確認できます。'],
+    ['白地図の音とメニュー','スピーカーで効果音をオン・オフ、♪で正解音を選べます。本編とは別に保存されます。メニューでは正解した州や州都の表示、白地図と解答の印刷、直近5回のタイムを確認できます。'],
     ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
   ],[
     ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
@@ -258,7 +258,7 @@
     ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
     ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. For all 50 states, “West first” starts with Alaska, Hawaii and Washington. “East first” reverses the order, starting with Maine. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
     ['Time trial','Timing starts with your first map answer and ends with the last correct answer. Full rounds keep separate best times for states and capitals. Regional rounds and late starts count as practice.'],
-    ['Blank map controls','Use the speaker to mute or enable effects and ♪ to change the correct sound. These settings are separate from the main quiz. Open Menu to adjust ripples, show solved labels, print worksheets and answers, or see your last five times.'],
+    ['Blank map controls','Use the speaker to mute or enable effects and ♪ to change the correct sound. These settings are separate from the main quiz. Open Menu to show solved labels, print worksheets and answers, or see your last five times.'],
     ['Review','Check progress with 📊. Tap the speaker to change the sound. The full version includes capital questions and review of missed states.']
   ]);
   const tips=t([
@@ -593,7 +593,6 @@
         <button class="done">${t('地図に戻る','Return to map')}</button>`;
       document.body.append(menu);
       const find=s=>menu.querySelector(s);
-      find('.sound').after(melody.control());
       function sync(){
         find('.sound').textContent=t('効果音　','Sound · ')+melody.label(prefs.sound);
         find('.sound').setAttribute('aria-pressed',prefs.sound);
