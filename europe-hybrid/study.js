@@ -747,6 +747,10 @@
       reset();
     };
     get('#usReset').onclick=()=>reset();
+    window.addBlankReset?.(get('#usReset'),()=>{
+      practice.clearRecords();
+      reset();
+    });
     panel.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>panel.close());
     svg.onclick=e=>{
       let c=e.target.dataset.us;

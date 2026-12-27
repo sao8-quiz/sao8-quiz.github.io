@@ -56,6 +56,13 @@ window.blankPractice = (() => {
     const recent=prefs.recent ||= [{},{}];
     return {
       label,rule,
+      clearRecords() {
+        // Keep the same array for record() and questions() after the reset.
+        recent.splice(0,recent.length,{},{});
+        prefs.best={};
+        prefs.history=[[],[]];
+        save();
+      },
       record(subject,code,correct) {
         const history=recent[subject];
         history[code]=((history[code]||'')+(correct?'1':'0')).slice(-10);

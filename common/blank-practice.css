@@ -19,3 +19,12 @@ html:lang(ja) #usaPanel .us-group:has([data-weak]) button {
 #usaPanel .us-group:has([data-weak]) button[data-weak]:not([aria-pressed=true]) {
   border-color:#c58233;
 }
+
+#usaPanel .us-actions .blank-full-reset {
+  background:#a12d31;
+  color:white;
+  border-color:#822025;
+  grid-row:1;
+  grid-column:1;
+}
+#usaPanel .us-actions #usReset { grid-row:2; grid-column:1; }
