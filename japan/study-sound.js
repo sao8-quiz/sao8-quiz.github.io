@@ -190,8 +190,17 @@
       .blank-screen .blank-pick select:enabled{animation:blankPromptBlink 1.8s ease-in-out infinite}
     }
     .blank-pick .zoom{min-width:44px}
-    .blank-screen footer{grid-area:1/1;place-self:end;position:relative;z-index:2;display:grid;gap:8px;margin:6px;pointer-events:none}
+    /* Raise the buttons only in the sea below the Izu islands. */
+    .blank-screen footer{grid-area:1/1;place-self:end;position:relative;bottom:clamp(0px,min(25% - 125px,50% - min(28vw,168px) - 130px),90px);z-index:2;display:grid;gap:8px;margin:6px;pointer-events:none}
     .blank-screen footer button{pointer-events:auto;font-size:14px;font-weight:750;line-height:1.2;min-width:72px;min-height:34px;padding:2px 6px;white-space:nowrap}
+    @media(max-width:619px), (max-height:540px) {
+      .blank-screen footer{gap:5px}
+      .blank-screen footer button{font-size:12px;min-width:0;padding-inline:4px}
+    }
+    @media(max-height:860px) and (min-width:440px) and (max-width:600px), (max-height:740px) and (max-width:439px), (max-height:540px) {
+      .blank-screen footer{display:flex;bottom:0;gap:4px}
+      .blank-main .atlas:not(.magnified) svg{width:min(100cqw,100cqh - 48px,600px);margin-bottom:48px}
+    }
     .blank-screen footer .back-title{background:#ffdf88;color:#102d50;border-color:#dfae47}
     .blank-screen footer .blank-full-reset{background:#fbe0e8;color:#813653;border-color:#d997ae}
     .study-dialog.blank-screen.blank-dark footer .blank-full-reset{background:#624151;color:#ffe5ee;border-color:#c38ba2}

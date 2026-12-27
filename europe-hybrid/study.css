@@ -79,9 +79,10 @@
 .us-board path{stroke:#517a98;stroke-width:1;fill:white;cursor:pointer}
 .us-board path.done{fill:#4bb59f}
 .us-board circle{stroke:white;stroke-width:2;fill:#fa8129;pointer-events:none}
-/* Keep Alaska and Florida clear of the corner buttons on short screens. */
+/* Reserve space below the map for controls on short screens. */
 .us-board svg{height:calc(100% - var(--controls));position:relative;top:clamp(0px,50cqh - 31.25cqw - var(--controls),calc(var(--controls)/2))}
-.us-actions{position:absolute;bottom:6px;right:6px;display:grid;gap:8px}
+/* End the stack just above the Azores in the fitted SVG. */
+.us-actions{position:absolute;left:8px;bottom:max(56px,50cqh + var(--controls)/2 - min(33cqw, 33cqh - var(--controls)*.33));display:grid;gap:8px}
 #usaPanel .us-actions button{font-size:14px;font-weight:750;line-height:1.2;min-width:72px;height:34px;padding:2px 6px;background:#ffdf88;border-color:#dfae47}
 #usaPanel #usReset{background:#fffdf6;color:#943e2b;border-color:#c77961}
 #usaPanel .us-lens{position:absolute;bottom:6px;left:6px;font-size:20px;border-radius:50%;width:40px;height:40px;padding:0}
@@ -116,7 +117,7 @@
 #usaPanel .us-clock button{padding-inline:4px;font-size:.88em}
 .us-clock{font-variant-numeric:tabular-nums}
 :lang(en) .us-group:last-child{font-size:.81em}
-@media(min-aspect-ratio:1.35) and (min-width:650px){
+@media(min-aspect-ratio:1.35) and (min-width:550px){
  #usaPanel.us-blank[open]{display:grid;grid-template-columns:1fr min(40vw,390px);grid-template-rows:minmax(0,1fr);font-size:clamp(12px,1.6vw,16px)}
  .us-blank section{align-self:center}
 }
@@ -242,7 +243,7 @@
 .us-feedback b{color:#ffdc80;font-size:clamp(39px,10.75vw,54px);line-height:.84;font-weight:900}
 .us-board .us-feedback{position:absolute;bottom:16px;left:clamp(124px,25%,180px);translate:-50% 0;z-index:2}
 .us-sheet .us-feedback{margin:8px auto}
-@media(min-aspect-ratio:1.35) and (min-width:650px){
+@media(min-aspect-ratio:1.35) and (min-width:550px){
   .us-board .us-feedback{left:50%}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -282,11 +283,10 @@
 
 .hybrid-tone{font-size:11px!important;letter-spacing:-.08em;min-width:24px}
 
-/* Keep the entire Europe map above a single row of controls on portrait phones. */
+/* Compact portrait layout. */
 @media (max-width: 600px) and (orientation: portrait) {
   #usaPanel.us-blank[open] { padding: 6px; gap: 4px; }
   .us-blank .us-board { --controls: 48px; }
-  .us-blank .us-actions { grid-auto-flow: column; gap: 8px; bottom: 7px; }
   #usaPanel.us-blank .us-lens { bottom: 4px; }
   .us-blank .us-board .us-feedback { left: 50%; bottom: 52px; }
   .us-blank section { gap: 3px; }
@@ -334,3 +334,14 @@
 #usaPanel.us-night :is(#usReset,#usBest,#usMiss),.us-sheet.us-night .clear{color:#ffb792;border-color:#bc775e}
 #usaPanel.us-night .us-actions [data-close],#usaPanel.us-night .us-q .round-results{color:#ffe3a2;background:#443725;border-color:#c9994c}
 .us-night .us-feedback.incorrect{background:#4e2537;color:#ffd5df;border-color:#da8298}
+
+/* Leave the lower left corner free for the zoom control. */
+@container (max-width: 560px) {
+  #usaPanel .us-actions button { min-width:0; font-size:12px; padding-inline:4px; }
+  .us-actions { left:5px; gap:5px; }
+}
+@container (max-height: 440px) or (max-width: 535px) {
+  #usaPanel .us-board .us-feedback { bottom:52px; left:50%; }
+  #usaPanel .us-actions { left:54px; bottom:7px; display:flex; gap:4px; }
+  #usaPanel .us-actions button { min-width:0; font-size:clamp(10px,3.25cqw,14px); padding-inline:3px; }
+}
