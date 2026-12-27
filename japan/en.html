@@ -4428,6 +4428,7 @@ var TRIVIA_DATA = {
 <div><dt><span aria-hidden="true">2</span>Prefectures or Capitals</dt><dd>Tap Miyagi for Miyagi in Prefectures. In Capitals, tap anywhere in Miyagi when you see Sendai.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Check your answer</dt><dd>The prefecture flashes and turns green. Its name appears on the left of the answer history. In Capitals, an orange dot marks the city.</dd></div>
 <div><dt><span aria-hidden="true">4</span>Zoom in</dt><dd>Pinch the map to zoom in or out. Drag with one finger to move it. Tap + on the magnifying glass at the bottom left to zoom in or − to return to the full map. The button beside the question works the same way.</dd></div>
+<div class="blank-practice"><dt><span aria-hidden="true">5</span>How to practice</dt><dd>Choose Japan and try all 47 prefectures. After three to five rounds, you’ll start to see which ones you often miss.</dd><dd>Choose Weak only next to By region to practice those prefectures.</dd><dd>Try Japan again. Can you finish with fewer mistakes?</dd></div>
 </dl></details>
 <details><summary>Blank map · Areas and order</summary><dl>
 <div><dt><span aria-hidden="true">1</span>Choose an area</dt><dd>Tap Japan or one of the seven regions at the bottom to start a new round. Try the four prefectures of Shikoku first.</dd></div>
@@ -4674,6 +4675,29 @@ var TRIVIA_DATA = {
 </div>
 </template>
 <script>
+{
+  const translations = {
+  "ko": [
+    "추천 연습 방법",
+    "전국 47개 도도부현을 끝까지 풀어 보세요. 3~5회 정도 반복하면 자주 틀리는 곳을 알 수 있어요.",
+    "지역순 오른쪽의 ‘약점만’을 눌러 자주 틀리는 곳을 집중적으로 연습하세요.",
+    "다시 전국에 도전해 보세요. 처음보다 실수가 줄었나요?"
+  ],
+  "es": [
+    "Cómo practicar",
+    "Elige Japón y completa las 47 prefecturas. Prueba a hacer entre 3 y 5 rondas para ver en cuáles te equivocas más.",
+    "Pulsa «Difíciles», a la derecha de «Regiones», para practicar esas prefecturas.",
+    "¡Vuelve a elegir Japón y comprueba si cometes menos errores!"
+  ]
+};
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (Object.hasOwn(translations, lang)) {
+    const tip = document.getElementById('plainHelp').content.querySelector('.blank-practice');
+    const [title, ...steps] = translations[lang];
+    tip.querySelector('dt').lastChild.textContent = title;
+    tip.querySelectorAll('dd').forEach((el, i) => el.textContent = steps[i]);
+  }
+}
 window.PLAIN_TITLE.helpHtml = document.getElementById("plainHelp").innerHTML;
 window.PLAIN_TITLE.tips = "Study tips";
 window.PLAIN_TITLE.tipsHtml = document.getElementById("plainTips").innerHTML;
