@@ -51,12 +51,15 @@ function sanaResetNotice(){
   const moonSky=sky.cloneNode(false),moon=new Image();
   moonSky.id='sanaTitleTennyoMoon';
   moon.alt='';moonSky.append(moon);
-  normal.after(mikoTitle,sky,miniSky,moonSky);
+  const mikoLayer=sky.cloneNode(false),mikoBack=new Image();
+  mikoLayer.id='sanaTitleMikoSeated';
+  mikoBack.alt='';mikoLayer.append(mikoBack);
+  normal.after(mikoTitle,mikoLayer,sky,miniSky,moonSky);
   // Soft displacement fields follow the ribbon, leaving the face and crown still.
   function addSilkMotion(layer){
     if(layer.querySelector('svg'))return;
-    const full=layer===sky, lunar=layer===moonSky;
-    const [width,height]=lunar?[400,600]:full?[470,835]:[340,495];
+    const full=layer===sky, lunar=layer===moonSky,shrine=layer===mikoLayer;
+    const [width,height]=shrine?[300,450]:lunar?[400,600]:full?[470,835]:[340,495];
     const ns='http://www.w3.org/2000/svg';
     function svg(parent,name,attrs){
       const el=document.createElementNS(ns,name);
@@ -65,7 +68,7 @@ function sanaResetNotice(){
       return el;
     }
     const defs=svg(layer,'svg',{width:0,height:0,'aria-hidden':'true'});
-    const filter=svg(defs,'filter',{id:lunar?'sanaMoonSilk':full?'sanaFullSilk':'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
+    const filter=svg(defs,'filter',{id:shrine?'sanaMikoSilk':lunar?'sanaMoonSilk':full?'sanaFullSilk':'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
     function wave(input,result,duration,points){
       const map=document.createElement('canvas');
       map.width=width*1.2;map.height=height*1.2;
@@ -81,6 +84,17 @@ function sanaResetNotice(){
       svg(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:result+'Map'});
       const move=svg(filter,'feDisplacementMap',{in:input,in2:result+'Map',xChannelSelector:'R',yChannelSelector:'G',result});
       svg(move,'animate',{attributeName:'scale',values:'-10;10;-10',dur:duration,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
+    }
+    if(shrine){
+      // Keep the wink, bow, knees and sandals still.
+      wave('SourceGraphic','locks','3.4s',[
+        [58,151,53,44,'#cbcf80'],[26,218,67,65,'#eac480'],
+        [38,290,35,55,'#c84980']
+      ]);
+      wave('locks','sleeve','4.1s',[
+        [182,314,33,46,'#73e780'],[220,278,23,48,'#c6c480']
+      ]);
+      return;
     }
     if(lunar){
       // The crescent, blossom and hands stay anchored to the floating portrait.
@@ -122,7 +136,7 @@ function sanaResetNotice(){
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const rareChance=.08;
-  const isSecret=()=>pose==='seated'||pose==='sparkler'||pose==='tennyoMoon';
+  const isSecret=()=>pose==='seated'||pose==='sparkler'||pose==='tennyoMoon'||pose==='mikoSeated';
   let fireFrame=0;
   function syncFire(){
     cancelAnimationFrame(fireFrame);
@@ -249,13 +263,15 @@ function sanaResetNotice(){
       for(const art of [normal,maid,mikoTitle,look,crouch,peace,seated,sparkler]){
         art.hidden=art!==selected;
       }
+      mikoLayer.hidden=selected!==mikoBack;
+      if(selected===mikoBack)addSilkMotion(mikoLayer);
       sky.hidden=selected!==celestial;
       if(selected===celestial)addSilkMotion(sky);
       if(selected===chibi)addSilkMotion(miniSky);
       miniSky.hidden=selected!==chibi;
       if(selected===moon)addSilkMotion(moonSky);
       moonSky.hidden=selected!==moon;
-      portrait.dataset.shape=selected===chibi||selected===moon?'miniSky':selected===celestial?'sky':selected===seated?'seated':selected===sparkler||selected===crouch?'low':'standing';
+      portrait.dataset.shape=selected===chibi||selected===moon||selected===mikoBack?'miniSky':selected===celestial?'sky':selected===seated?'seated':selected===sparkler||selected===crouch?'low':'standing';
       screen.removeAttribute('data-loading');
       syncFire();
     }
@@ -267,10 +283,11 @@ function sanaResetNotice(){
     maidWink.hidden=!showMaid;
     const unlocked=titleCycle();
     if(unlocked.includes('miko')&&!mikoTitle.hasAttribute('src'))mikoTitle.src='miko/title.webp';
+    if(unlocked.includes('miko')&&!mikoBack.hasAttribute('src'))mikoBack.src='title-miko-seated.webp';
     if(unlocked.includes('tennyo')&&!celestial.hasAttribute('src'))celestial.src='title-tennyo.webp';
     if(unlocked.includes('tennyoMini')&&!chibi.hasAttribute('src'))chibi.src='tennyo.webp';
     if(unlocked.includes('tennyo')&&!moon.hasAttribute('src'))moon.src='title-tennyo-moon.webp';
-    const art={normal,maid,miko:mikoTitle,tennyo:celestial,tennyoMini:chibi,tennyoMoon:moon,lookback:look,crouch,peace,seated,sparkler};
+    const art={normal,maid,miko:mikoTitle,mikoSeated:mikoBack,tennyo:celestial,tennyoMini:chibi,tennyoMoon:moon,lookback:look,crouch,peace,seated,sparkler};
     showArt(art[pose]||normal);
     kyushu.hidden=!paid;
     trial.hidden=paid;
@@ -299,10 +316,11 @@ function sanaResetNotice(){
     }
     const cycle=titleCycle();
     const wasPeace=pose==='peace';
-    // A bonus after mini Sana. Resume the normal cycle on the next tap.
-    const from=pose==='tennyoMoon'?'tennyoMini':pose;
+    // A bonus after the matching unlocked outfit. Resume the normal cycle on the next tap.
+    const from=pose==='mikoSeated'?'miko':pose==='tennyoMoon'?'tennyoMini':pose;
     const next=cycle[(cycle.indexOf(from)+1)%cycle.length];
-    pose=pose==='tennyoMini'&&cycle.includes('tennyoMini')&&Math.random()<rareChance?'tennyoMoon':next;
+    const bonus=pose==='miko'?'mikoSeated':pose==='tennyoMini'?'tennyoMoon':null;
+    pose=bonus&&cycle.includes(pose)&&Math.random()<rareChance?bonus:next;
     if(next==='normal'&&cycle.includes('maid')&&poseSeen&&wasPeace){
       const roll=Math.random();
       if(roll<rareChance/2&&seated.naturalWidth)pose='seated';

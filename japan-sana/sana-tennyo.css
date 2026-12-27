@@ -59,8 +59,14 @@
 }
 
 #sanaTitleTennyoMoon{background:radial-gradient(ellipse at 76% 60%,#a3355d,#501336 41%,#230f32 76%);overflow:hidden}
-#sanaTitleTennyoMoon::before{content:"";position:absolute;inset:0;background:url(title-normal.webp) top center/100% auto no-repeat;mask-image:linear-gradient(#000 28%,transparent 30%,transparent 96%,#000 97%)}
+#sanaTitleMikoSeated::before,#sanaTitleTennyoMoon::before{content:"";position:absolute;inset:0;background:url(title-normal.webp) top center/100% auto no-repeat;mask-image:linear-gradient(#000 28%,transparent 30%,transparent 96%,#000 97%)}
 #sanaTitleTennyoMoon img{position:absolute;width:49%;right:.4%;top:31.3%;filter:drop-shadow(0 0 7px #ffd27c66)}
 @media(prefers-reduced-motion:no-preference){
  #sanaTitleTennyoMoon img{animation:sanaFloat 4.4s ease-in-out infinite;filter:url(#sanaMoonSilk) drop-shadow(0 0 7px #ffd27c66)}
+}
+
+#sanaTitleMikoSeated{overflow:hidden;background:radial-gradient(ellipse at 75% 53%,#b63c5f,#800d35 43%,#3d0923 82%)}
+#sanaTitleMikoSeated img{position:absolute;width:48%;right:1%;top:32.4%;filter:drop-shadow(0 0 6px #ffd98866)}
+@media(prefers-reduced-motion:no-preference){
+ #sanaTitleMikoSeated img{filter:url(#sanaMikoSilk) drop-shadow(0 0 6px #ffd98866)}
 }
