@@ -27,9 +27,6 @@ window.mountQuizSeries = function(button, host = null) {
       box-shadow:0 8px 24px #0005;padding:9px 12px;overflow:auto;overscroll-behavior:contain;
       container-type:inline-size;text-align:left;font:700 16px/1.4 system-ui,sans-serif}
     #quizSeriesBox[hidden]{display:none!important}
-    #plainTitle .pt-menu .pt-series[data-series-page="1"] span span{transform:rotate(90deg)}
-    #plainTitle .pt-menu .pt-series[data-series-page="2"] span span{transform:rotate(-90deg)}
-    #plainTitle .pt-menu .pt-series[data-series-page="3"] span span{transform:rotate(180deg)}
     #quizSeriesBox .qs-heading{font-size:clamp(14px,4.8cqw,19px);color:#ffda82;text-align:center;padding:2px 0 4px}
     #quizSeriesBox a{display:flex;align-items:center;justify-content:space-between;gap:2cqw;
       padding:0 1cqw;min-height:clamp(44px,13cqw,60px);color:#fff5e2;text-decoration:none;
@@ -43,9 +40,6 @@ window.mountQuizSeries = function(button, host = null) {
     #quizSeriesBox .qs-arrow{flex:none;font:500 17px system-ui}
     #usaHome [data-go=series] i{display:inline-block;font-style:normal}
     #usaHome [data-go=series][aria-expanded=true],#plainTitle .pt-menu .pt-series[aria-expanded=true]{outline:2px solid #cf5835;outline-offset:2px}
-    :is(#usaHome,#plainTitle) [data-series-page="1"] :is(i,span span){transform:rotate(90deg)}
-    :is(#usaHome,#plainTitle) [data-series-page="2"] :is(i,span span){transform:rotate(-90deg)}
-    :is(#usaHome,#plainTitle) [data-series-page="3"] :is(i,span span){transform:rotate(180deg)}
   `;
   document.head.append(style);
   const box=document.createElement('div');
@@ -92,21 +86,30 @@ window.mountQuizSeries = function(button, host = null) {
   const groups = journey.some(([dir]) => dir === current)
     ? ['characters', 'study', 'japan']
     : ['study', 'characters', 'japan'];
-  // Character titles rotate through three catalogues before closing.
-  const soundKey = host && ({
+  // Follow the main quiz's mute switch for each title and language.
+  const en = lang===1;
+  const soundKey = host ? ({
     museSeries:'cheer_usq_sound_v1', sanaSeries:'jpq_sound_v1',
     rockSeries:'rock_wq_sound_v1', deepSeriesPanel:'deep_saq_sound_v1'
-  })[host.id];
-  // Preserve the original translated label, including Deep's word break.
-  const original = host && [...button.childNodes];
-  const caret = host && button.querySelector('[aria-hidden="true"]');
+  })[host.id] : ({
+    japan:en?'jpqen_sound_v1':'jpq_sound_v1',
+    usa:en?'usqen_sound_v1':'usq_sound_v1',
+    'asia-hybrid':en?'asia_hybrid_en_sound_v1':'asia_hybrid_ja_sound_v1',
+    'europe-hybrid':en?'eu_hybrid_en_sound_v1':'eu_hybrid_ja_sound_v1'
+  })[current];
+  // Japan wraps its caption, and Deep has a word break in the original label.
+  const labelRoot = button.matches('.pt-series') ? button.firstElementChild : button;
+  const original = [...labelRoot.childNodes];
+  const caret = labelRoot.querySelector('[aria-hidden="true"],i');
+  if(caret)caret.setAttribute('aria-hidden','true');
   let pulse;
-  if(host) style.textContent+=`
+  style.textContent+=`
+    #quizSeriesBox .qs-heading {display:flex; align-items:center; gap:2cqw}
     :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-heading {
-      display:flex; align-items:center; gap:2cqw; font-size:clamp(11px,7.35cqw,18px);
+      font-size:clamp(11px,7.35cqw,18px);
     }
-    :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-name {flex:1; min-width:0; text-wrap:balance}
-    :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-count {
+    #quizSeriesBox .qs-name {flex:1; min-width:0; text-wrap:balance}
+    #quizSeriesBox .qs-count {
       flex:none; align-self:flex-start; border-radius:1em; padding:.12em .5em;
       font:800 clamp(11px,7cqw,16px)/1.25 system-ui,sans-serif;
       font-variant-numeric:tabular-nums; background:#ffda82; color:#10234c; white-space:nowrap;
@@ -169,14 +172,14 @@ window.mountQuizSeries = function(button, host = null) {
     }else if(host)host.open=!!page;
     button.dataset.seriesPage=String(page);
     button.setAttribute('aria-expanded',String(!!page));
-    if(host){
+    {
       const more = page>0 && page<groups.length;
-      if(!page) button.replaceChildren(...original);
-      else if(more) button.replaceChildren(tr('次のシリーズ','Next series','下一系列'),caret);
-      else button.replaceChildren(tr('閉じる','Close',cn?'关闭':'關閉'));
+      if(!page) labelRoot.replaceChildren(...original);
+      else if(more) labelRoot.replaceChildren(tr('次のシリーズ','Next series','下一系列'),...(caret?[caret]:[]));
+      else labelRoot.replaceChildren(tr('閉じる','Close',cn?'关闭':'關閉'));
       pulse?.cancel();
       if(more && matchMedia('(prefers-reduced-motion: no-preference)').matches)
-        pulse=button.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.38)'},{filter:'brightness(1)'}],
+        pulse=button.animate?.([{filter:'brightness(1)'},{filter:host?'brightness(1.38)':'brightness(.84)'},{filter:'brightness(1)'}],
           {duration:1100,iterations:2,easing:'ease-in-out'});
     }
     box.hidden=!page;
@@ -187,7 +190,7 @@ window.mountQuizSeries = function(button, host = null) {
     heading.textContent=group==='study'?tr('学習版シリーズ','Study series','學習版系列'):
       group==='characters'?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
       tr('旅する★日本シリーズ','Japan Tour Series','環遊日本★系列');
-    if(host){
+    {
       const name=document.createElement('span'), count=document.createElement('span');
       name.className='qs-name';name.textContent=heading.textContent;
       count.className='qs-count';count.textContent=page+'/'+groups.length;
