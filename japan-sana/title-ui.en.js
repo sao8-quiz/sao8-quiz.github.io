@@ -89,10 +89,10 @@ function sanaResetNotice(){
       // Keep the wink, bow, knees and sandals still.
       wave('SourceGraphic','locks','3.4s',[
         [58,151,53,44,'#cbcf80'],[26,218,67,65,'#eac480'],
-        [38,290,35,55,'#c84980']
+        [35,282,30,44,'#c84980']
       ]);
       wave('locks','sleeve','4.1s',[
-        [182,314,33,46,'#73e780'],[220,278,23,48,'#c6c480']
+        [145,298,28,40,'#73e780'],[178,257,24,28,'#c6c480']
       ]);
       return;
     }
