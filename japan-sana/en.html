@@ -3091,6 +3091,10 @@ var TRIVIA_DATA = {
     if(sanaJourney && sanaJourney.type==='stroll') sanaFinish();
     sanaLast = Date.now();sanaSleepAt=sanaLast+sanaSleepDelay();
     if (sanaState === 'sleep' || sanaState === 'think') sanaPose('idle');
+    else if (sanaState === 'idle' && !sanaGesture && !sanaJourney && wearingTennyo()) {
+      var avatar = document.getElementById('sanaMap');
+      if (avatar.classList.contains('sana-idle') && avatar.getAttribute('href') === tennyo.art.nod) sanaAsset('idle');
+    }
   }
   // Four quick taps / dangling drag / walking return. All motion stays separate from scoring.
   var sanaGesture=null, sanaJourney=null, sanaTaps=[];
@@ -3405,6 +3409,16 @@ var TRIVIA_DATA = {
       }
       if (game.mode === 'autoTour') return;
       var elapsed = now - sanaLast;
+      // Keep the idle clock running so prayer never delays a stroll or nap.
+      if (sanaState === 'idle' && wearingTennyo()) {
+        var avatar = document.getElementById('sanaMap');
+        if (avatar.classList.contains('sana-idle') && avatar.style.visibility !== 'hidden') {
+          var art = avatar.getAttribute('href');
+          if (elapsed >= 5000 && elapsed < 7500) {
+            if (art === tennyo.art.idle) sanaAsset('nod');
+          } else if (art === tennyo.art.nod) sanaAsset('idle');
+        }
+      }
       if (now >= sanaSleepAt && sanaState !== 'sleep') { var t=sanaLast; sanaPose('sleep'); sanaLast=t; return; }
       if (elapsed >= 8000 && sanaState === 'idle' && !sanaReduced.matches && document.getElementById('sanaMap').style.visibility!=='hidden') {
         if(Math.random()<.35&&sanaProneRest())return;
