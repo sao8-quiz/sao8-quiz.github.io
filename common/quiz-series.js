@@ -189,7 +189,34 @@ window.mountQuizSeries = function(button, host = null) {
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  button.addEventListener('click',e=>{if(host)e.preventDefault();e.stopPropagation();show((page+1)%(groups.length+1))});
+  // Match Muse's correct-answer scale without advancing its streak.
+  let seriesAudio;
+  function playMuseStep(step){
+    try {
+      if(localStorage.getItem('cheer_usq_sound_v1')==='0')return;
+    } catch {}
+    try {
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)return;
+      if(!seriesAudio||seriesAudio.state==='closed')seriesAudio=new Audio();
+      const ctx=seriesAudio;
+      if(ctx.state!=='running')ctx.resume().catch(()=>{});
+      const t=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.frequency.value=[523.25,587.33,659.25,698.46][step];
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(.06,t+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+(step===3 ? .32 : .21));
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.onended=()=>{osc.disconnect();gain.disconnect()};
+      osc.start(t);osc.stop(t+.34);
+    } catch {} // Navigation still works if audio is unavailable.
+  }
+  button.addEventListener('click',e=>{
+    if(host)e.preventDefault();
+    e.stopPropagation();
+    if(muse)playMuseStep(page);
+    show((page+1)%(groups.length+1));
+  });
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
   document.addEventListener('keydown',e=>{
     if(!page)return;
