@@ -8,13 +8,13 @@
   const read = key => {
     try { return JSON.parse(localStorage.getItem(prefix+key+'_v1')) || {}; } catch { return {}; }
   };
-  const state = read('study');
+  const {state,save,watch} = window.openBlankRecords('japan',en);
   for (const key of ['places','capitals','missed','blank','blankCapitals','blankBest']) state[key] ||= {};
   const count = map => codes.filter(c=>map[c]).length;
   let root, dlg;
-  function save() {
-    try { localStorage.setItem(prefix+'study_v1',JSON.stringify(state)); } catch {}
-  }
+  watch(()=>{
+    if(dlg?.open && dlg.classList.contains('blank-screen')) blank();
+  });
   function record(code,ok,capital=false) {
     if (!codes.includes(code)) return;
     if (ok) state[capital?'capitals':'places'][code]=true;

@@ -408,11 +408,8 @@
     frame.contentWindow.print();
   }
   function blank(){
-    const key=en?'usqen_blank_v1':'usq_blank_v1';
-    let prefs={};
-    try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
+    const {state:prefs,save,watch}=window.openBlankRecords('usa',en);
     prefs.best ||= {};
-    function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}}
     const options=(name,list)=>`<div class="us-group">${list.map((x,i)=>`<button data-${name}="${i}">${x}</button>`).join('')}</div>`;
     panel.className='us-blank';
     const zoomLabel=t('拡大・縮小','Zoom');
@@ -790,6 +787,13 @@
       stop();
       if(panel.contains(pick)) panel.replaceChildren();
     }
+    watch(()=>{
+      if(panel.open && panel.contains(pick)) {
+        panel.close();
+        closeRound();
+        blank();
+      }
+    },controller.signal);
     panel.addEventListener('close',closeRound);
     panel.showModal();
   }
