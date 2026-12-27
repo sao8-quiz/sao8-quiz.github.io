@@ -21,10 +21,15 @@ html:lang(ja) #usaPanel .us-group:has([data-weak]) button {
 }
 
 #usaPanel .us-actions .blank-full-reset {
-  background:#a12d31;
-  color:white;
-  border-color:#822025;
+  background:#fbe0e8;
+  color:#813653;
+  border-color:#d997ae;
   grid-row:1;
   grid-column:1;
 }
 #usaPanel .us-actions #usReset { grid-row:2; grid-column:1; }
+#usaPanel.us-night .us-actions .blank-full-reset {
+  background:#624151;
+  color:#ffe5ee;
+  border-color:#c38ba2;
+}

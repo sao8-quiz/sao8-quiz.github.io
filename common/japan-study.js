@@ -194,7 +194,8 @@
     .blank-screen footer{grid-area:1/1;place-self:end;position:relative;z-index:2;display:grid;gap:8px;margin:6px;pointer-events:none}
     .blank-screen footer button{pointer-events:auto;font-size:14px;font-weight:750;line-height:1.2;min-width:72px;min-height:34px;padding:2px 6px;white-space:nowrap}
     .blank-screen footer .back-title{background:#ffdf88;color:#102d50;border-color:#dfae47}
-    .blank-screen footer .blank-full-reset{background:#a12d31;color:white;border-color:#822025}
+    .blank-screen footer .blank-full-reset{background:#fbe0e8;color:#813653;border-color:#d997ae}
+    .study-dialog.blank-screen.blank-dark footer .blank-full-reset{background:#624151;color:#ffe5ee;border-color:#c38ba2}
     .blank-screen footer .blank-reset{background:#fffdf6;color:#943e2b;border-color:#c77961}
     .study-dialog.blank-screen .blank-main .atlas.magnified svg{margin-bottom:88px}
     .blank-screen .orders button{padding-block:5px}
