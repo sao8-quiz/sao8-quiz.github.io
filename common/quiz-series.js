@@ -98,6 +98,15 @@ window.mountQuizSeries = function(button, host = null) {
   const original = muse && label.textContent;
   let pulse;
   if(muse) style.textContent+=`
+    #museSeries #quizSeriesBox .qs-heading {
+      display:flex; align-items:center; gap:2cqw; font-size:clamp(11px,7.35cqw,18px);
+    }
+    #museSeries #quizSeriesBox .qs-name {flex:1; min-width:0; text-wrap:balance}
+    #museSeries #quizSeriesBox .qs-count {
+      flex:none; align-self:flex-start; border-radius:1em; padding:.12em .5em;
+      font:800 clamp(11px,7cqw,16px)/1.25 system-ui,sans-serif;
+      font-variant-numeric:tabular-nums; background:#ffda82; color:#10234c; white-space:nowrap;
+    }
     #museSeries[open] #museSeriesToggle {
       white-space:nowrap; gap:.18em; font-size:min(2.95cqw,18px); letter-spacing:0;
     }
@@ -174,6 +183,12 @@ window.mountQuizSeries = function(button, host = null) {
     heading.textContent=group==='study'?tr('学習版シリーズ','Study series','學習版系列'):
       group==='characters'?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
       tr('旅する★日本シリーズ','Japan Tour Series','環遊日本★系列');
+    if(muse){
+      const name=document.createElement('span'), count=document.createElement('span');
+      name.className='qs-name';name.textContent=heading.textContent;
+      count.className='qs-count';count.textContent=page+'/'+groups.length;
+      heading.replaceChildren(name,' ',count);
+    }
     box.setAttribute('aria-label',heading.textContent);box.replaceChildren(heading);
     if(group==='study'){
       for(const [dir,ja,en,tw] of study)if(dir!==current){
