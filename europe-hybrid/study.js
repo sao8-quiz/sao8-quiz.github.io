@@ -471,7 +471,9 @@
     weakButton.dataset.weak='';
     weakButton.textContent=practice.label;
     weakButton.title=practice.rule;
-    get('[data-order="3"]').after(weakButton);
+    get('[data-order="4"]').after(weakButton);
+    if(document.documentElement.lang==='ja')
+      get('[data-order="3"]').innerHTML='地域<wbr>ランダム';
     const measure=document.createElement('canvas').getContext('2d');
     function fitPrompt(){
       if(pick.clientWidth<=30)return;

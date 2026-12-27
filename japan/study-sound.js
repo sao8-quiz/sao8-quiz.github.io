@@ -360,10 +360,10 @@
     }
     .study-dialog.blank-screen .blank-controls .orders [aria-pressed=true]::before{content:none}
     .study-dialog.blank-screen .blank-controls .orders:has([data-order=kana]) {
-      grid-template-columns:1fr 1fr 1.14fr 1.8fr 1.8fr 1.28fr
+      grid-template-columns:repeat(6,minmax(0,1fr))
     }
-    @container(max-width:355px) {
-      .study-dialog.blank-screen .blank-controls .orders:has([data-order=kana]) button {font-size:11px;letter-spacing:-.045em;word-break:keep-all}
+    .study-dialog.blank-screen .blank-controls .orders:has([data-order=kana]) button {
+      font-size:clamp(10px,3.25cqi,16px);letter-spacing:-.035em;word-break:keep-all
     }`;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');

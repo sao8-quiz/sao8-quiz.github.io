@@ -4,14 +4,14 @@ window.blankPractice = (() => {
     ja: (us,n) => [
       '苦手のみ','おすすめの練習方法',
       `まずは「${us?'全米':'全地域'}」で${us?'全50州':n===30?'アジアの30か国・地域':'ヨーロッパの49か国'}を最後まで解いてみましょう。3〜5周すると、よく間違える${us?'州':'国'}が見えてきます。`,
-      '「地域ランダム」の右の「苦手のみ」で集中練習したら、もう一度全問に挑戦！ ミスは前より減りましたか？',
+      '一番右の「苦手のみ」で集中練習したら、もう一度全問に挑戦！ ミスは前より減りましたか？',
       '各問題の直近10回の正答率が90％未満なら出題します。10回未満は回答済みの分で判定し、未回答は除きます。途中でやめても回答は記録されます。',
       'この範囲には苦手な問題がありません。','閉じる'
     ],
     en: (us,n) => [
       'Weak only','How to practice',
       `Choose All and try all ${n} ${us?'states':n===30?'countries and areas':'countries'}. After three to five rounds, notice which ones you often miss.`,
-      'Choose Weak only next to By region to practice them. Then try the full map again. Can you make fewer mistakes?',
+      'Choose Weak only on the far right to practice them. Then try the full map again. Can you make fewer mistakes?',
       'Practice questions below 90% accuracy over the last 10 attempts per question, or all attempts if fewer. Unanswered questions are excluded. Each answer counts even if you stop early.',
       'No weak questions in this area.','Close'
     ],
