@@ -59,7 +59,7 @@ function sanaResetNotice(){
   function addSilkMotion(layer){
     if(layer.querySelector('svg'))return;
     const full=layer===sky, lunar=layer===moonSky,shrine=layer===mikoLayer;
-    const [width,height]=shrine?[300,450]:lunar?[400,600]:full?[470,835]:[340,495];
+    const [width,height]=shrine?[300,300]:lunar?[400,600]:full?[470,835]:[340,495];
     const ns='http://www.w3.org/2000/svg';
     function svg(parent,name,attrs){
       const el=document.createElementNS(ns,name);
@@ -86,13 +86,13 @@ function sanaResetNotice(){
       svg(move,'animate',{attributeName:'scale',values:'-10;10;-10',dur:duration,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
     }
     if(shrine){
-      // Keep the wink, bow, knees and sandals still.
+      // Keep the wink, sash, knees and sandals still.
       wave('SourceGraphic','locks','3.4s',[
-        [58,151,53,44,'#cbcf80'],[26,218,67,65,'#eac480'],
-        [35,282,30,44,'#c84980']
+        [66,131,40,33,'#cbcf80'],[40,172,48,45,'#eac480'],
+        [36,213,32,34,'#c84980']
       ]);
       wave('locks','sleeve','4.1s',[
-        [145,298,28,40,'#73e780'],[178,257,24,28,'#c6c480']
+        [82,239,41,21,'#73e780'],[229,211,24,11,'#c6c480']
       ]);
       return;
     }
