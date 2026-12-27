@@ -1,4 +1,53 @@
 const entries={
+ "muse-AK-travel":[131,"Alaska","Sled dog plush"],
+ "muse-AL-travel":[132,"Alabama","Camellia"],
+ "muse-AR-travel":[133,"Arkansas","Diamond"],
+ "muse-AZ-travel":[134,"Arizona","Turquoise pendant"],
+ "muse-CA-travel":[135,"California","Blue jeans"],
+ "muse-CO-travel":[136,"Colorado","Skis"],
+ "muse-CT-travel":[137,"Connecticut","Model submarine"],
+ "muse-DE-travel":[138,"Delaware","Blue hen"],
+ "muse-FL-travel":[139,"Florida","Key lime pie"],
+ "muse-GA-travel":[140,"Georgia","Peanuts"],
+ "muse-HI-travel":[141,"Hawaii","Ukulele"],
+ "muse-IA-travel":[142,"Iowa","Toy tractor"],
+ "muse-ID-travel":[143,"Idaho","Star garnet"],
+ "muse-IL-travel":[144,"Illinois","Skyscraper"],
+ "muse-IN-travel":[145,"Indiana","Checkered flag"],
+ "muse-KS-travel":[146,"Kansas","Sunflower"],
+ "muse-LA-travel":[147,"Louisiana","Jazz trumpet"],
+ "muse-MA-travel":[148,"Massachusetts","Tall ship"],
+ "muse-MD-travel":[149,"Maryland","Baltimore oriole"],
+ "muse-ME-travel":[150,"Maine","Lighthouse"],
+ "muse-MI-travel":[151,"Michigan","Cherry pie"],
+ "muse-MN-travel":[152,"Minnesota","Canoe"],
+ "muse-MO-travel":[153,"Missouri","Gateway Arch"],
+ "muse-MS-travel":[154,"Mississippi","Blues guitar"],
+ "muse-MT-travel":[155,"Montana","Dinosaur fossil"],
+ "muse-NC-travel":[156,"North Carolina","Wright Flyer"],
+ "muse-ND-travel":[157,"North Dakota","Durum wheat"],
+ "muse-NE-travel":[158,"Nebraska","Sandhill crane"],
+ "muse-NH-travel":[159,"New Hampshire","Maple bookmark"],
+ "muse-NJ-travel":[160,"New Jersey","Edison bulb"],
+ "muse-NM-travel":[161,"New Mexico","Hot-air balloon"],
+ "muse-NV-travel":[162,"Nevada","Silver dollar"],
+ "muse-NY-travel":[163,"New York","Statue of Liberty"],
+ "muse-OH-travel":[164,"Ohio","Space helmet"],
+ "muse-OK-travel":[165,"Oklahoma","Cowboy boots"],
+ "muse-OR-travel":[166,"Oregon","Portland rose"],
+ "muse-PA-travel":[167,"Pennsylvania","Liberty Bell"],
+ "muse-RI-travel":[168,"Rhode Island","Racing yacht"],
+ "muse-SC-travel":[169,"South Carolina","Indigo dye"],
+ "muse-SD-travel":[170,"South Dakota","Gold nuggets"],
+ "muse-TN-travel":[171,"Tennessee","Country guitar"],
+ "muse-TX-travel":[172,"Texas","Cowboy hat"],
+ "muse-UT-travel":[173,"Utah","Sandstone arch"],
+ "muse-VA-travel":[174,"Virginia","Mariner’s compass"],
+ "muse-VT-travel":[175,"Vermont","Teddy bear"],
+ "muse-WA-travel":[176,"Washington","Seattle coffee"],
+ "muse-WI-travel":[177,"Wisconsin","Dairy cow plush"],
+ "muse-WV-travel":[178,"West Virginia","Glass marbles"],
+ "muse-WY-travel":[179,"Wyoming","Geyser"],
  "muse-KY-bourbon":[130, "Kentucky", "Bourbon"],
  "muse-AK":[1, "Alaska", "Sockeye salmon"],
  "muse-AL":[2, "Alabama", "Pecans"],
@@ -209,13 +258,17 @@ async function render(d,lang,t){
  const c=canvas.getContext('2d');c.imageSmoothingQuality='high';canvas.lang=lang;
  {
   const key=d.id.split('-')[0],cols={muse:10,rock:7,deep:5}[key];
-  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.art || (key==='muse'?'':'../usa-muse/')+key+'-art.webp')]);
+  const travel=d.id.startsWith('muse-') && d.id.endsWith('-travel');
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(travel?'../common/muse-travel.webp':d.art || (key==='muse'?'':'../usa-muse/')+key+'-art.webp')]);
   c.drawImage(base,0,0,1536,1024);
   {
    const tile=pic.width/cols;
    c.save();
    c.shadowColor='rgba(91,53,18,.28)';c.shadowBlur=22;c.shadowOffsetY=20;
-   if(d.art)c.drawImage(pic,141,270,536,536);
+   if(travel){
+     const cell=pic.width/7,slot=d.i-51;
+     c.drawImage(pic,slot%7*cell,Math.floor(slot/7)*cell,cell,cell,141,270,536,536);
+   }else if(d.art)c.drawImage(pic,141,270,536,536);
    else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
    c.restore()
   }
