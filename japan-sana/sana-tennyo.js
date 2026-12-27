@@ -17,8 +17,8 @@ window.SanaTennyo=(()=>{
  Object.assign(art,{heldStill:art.held,strollWalk:art.walk,peekBlink:art.nod,spin:'tennyo/spin.webp'});
  const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let warmed=false;
- // The prayer sprite is 362 × 362. Only the outer silk and loose hair move.
- function prayerBreeze(){
+ // Both poses share the SVG clock. Keep the face, hands and body still.
+ function tennyoBreeze(){
   const root=svgEl('svg');
   root.setAttribute('width','0');root.setAttribute('height','0');
   root.setAttribute('aria-hidden','true');root.style.position='absolute';
@@ -27,21 +27,27 @@ window.SanaTennyo=(()=>{
    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
    parent.append(el);return el;
   }
-  const filter=add(root,'filter',{id:'sanaPrayerBreeze','color-interpolation-filters':'sRGB',x:'0%',y:'0%',width:'100%',height:'100%'});
-  function sway(input,name,period,amplitude,points){
-   const map=document.createElement('canvas');map.width=map.height=362;
-   const ctx=map.getContext('2d');
-   ctx.fillStyle='#808080';ctx.fillRect(0,0,362,362);
-   for(const [x,y,rx,ry,color] of points){
-    ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
-    const g=ctx.createRadialGradient(0,0,.12,0,0,1);
-    g.addColorStop(0,color);g.addColorStop(1,'#808080');
-    ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  function makeSway(id,idle){
+   const bounds=idle?{x:'-5%',y:'-5%',width:'110%',height:'110%'}:{x:'0%',y:'0%',width:'100%',height:'100%'};
+   const filter=add(root,'filter',{id,'color-interpolation-filters':'sRGB',...bounds});
+   return function sway(input,name,period,amplitude,points){
+    const map=document.createElement('canvas');map.width=idle?631:362;map.height=idle?832:362;
+    const ctx=map.getContext('2d');
+    ctx.fillStyle='#808080';ctx.fillRect(0,0,map.width,map.height);
+    // Right-aligned portrait in a 235 × 310 frame with 5% margins.
+    if(idle)ctx.translate(235*756/310-520+29,38);
+    for(const [x,y,rx,ry,color] of points){
+     ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+     const g=ctx.createRadialGradient(0,0,.12,0,0,1);
+     g.addColorStop(0,color);g.addColorStop(1,'#808080');
+     ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+    }
+    add(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:name+'Map'});
+    const move=add(filter,'feDisplacementMap',{in:input,in2:name+'Map',xChannelSelector:'R',yChannelSelector:'G',result:name});
+    add(move,'animate',{attributeName:'scale',values:[-amplitude,amplitude,-amplitude].join(';'),dur:period,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
    }
-   add(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:name+'Map'});
-   const move=add(filter,'feDisplacementMap',{in:input,in2:name+'Map',xChannelSelector:'R',yChannelSelector:'G',result:name});
-   add(move,'animate',{attributeName:'scale',values:[-amplitude,amplitude,-amplitude].join(';'),dur:period,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
   }
+  const sway=makeSway('sanaPrayerBreeze',false);
   sway('SourceGraphic','veil','3.4s',16,[
    [104,48,53,44,'#cafa80'],[259,48,53,44,'#c91080'],
    [65,114,55,67,'#eece80'],[297,112,55,65,'#ee3280']
@@ -49,14 +55,30 @@ window.SanaTennyo=(()=>{
   sway('veil','locks','2.9s',12,[
    [75,211,69,66,'#e9de80'],[286,207,69,64,'#fd5680']
   ]);
+  // Half-resolution coordinates of the tall idle portrait (520 × 756).
+  const idleSway=makeSway('sanaIdleBreeze',true);
+  idleSway('SourceGraphic','veil','3.4s',16,[
+   [145,71,105,70,'#cafa80'],[364,63,103,65,'#c91080'],
+   [35,163,82,73,'#e4ce80'],[473,172,91,100,'#ee3280'],
+   [44,457,64,79,'#d6eb80'],[486,506,86,91,'#ff3980'],
+   [401,590,67,72,'#27de80']
+  ]);
+  idleSway('veil','locks','2.9s',12,[
+   [44,310,56,50,'#e9de80'],[16,369,47,47,'#efaf80'],
+   [133,461,49,45,'#d2ec80'],[459,298,72,62,'#fd5680'],
+   [482,383,29,60,'#ef2680']
+  ]);
   const style=add(root,'style',{});
-  style.textContent='@media(prefers-reduced-motion:no-preference){#sanaMap[data-tennyo][href="tennyo/nod.webp"]{filter:url(#sanaPrayerBreeze)}}';
+  style.textContent=`@media(prefers-reduced-motion:no-preference){
+   #sanaMap[data-tennyo][href="tennyo/nod.webp"]{filter:url(#sanaPrayerBreeze)}
+   #sanaMap[data-tennyo].sana-idle[href="tennyo.webp"]{filter:url(#sanaIdleBreeze)}
+  }`;
   document.body.append(root);
  }
  function warm(){
   if(warmed)return;
   warmed=true;
-  prayerBreeze();
+  tennyoBreeze();
   for(const path of new Set(Object.values(art))){const image=new Image();image.src=path}
  }
  let earned=false,pending=false;
