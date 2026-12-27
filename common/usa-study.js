@@ -245,7 +245,7 @@
   setupEagle();
   if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
-    ['日本語と英語を切り替える','表紙の「English」で英語版へ、英語版の「日本語」で戻れます。購入状態は同じブラウザで共通です。進み具合と白地図のベストは言語ごとに残ります。'],
+    null, // Render the language instructions in the active locale.
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
     ['逆引きと拡大','逆引きでは、表示された州名を地図でタップ。小さな州は2本指で広げ、1本指で移動できます。虫眼鏡は北東部を拡大します。'],
     ['白地図で腕試し','州名ならその州、州都ならその都市がある州をタップ。正解すると州都の位置にオレンジの点がつきます。全米の「西から」はアラスカ州、ハワイ州、ワシントン州の順に始まり、「東から」はメイン州から逆にたどります。「地域ランダム」は地域の順番と各地域内の出題順を混ぜます。地域や出題順を選ぶと最初から始まります。'],
@@ -253,7 +253,7 @@
     ['白地図の音とメニュー','スピーカーで効果音をオン・オフ、♪で正解音を選べます。本編とは別に保存されます。メニューでは正解した州や州都の表示、白地図と解答の印刷、直近5回のタイムを確認できます。'],
     ['復習と音','📊で習得状況を確認。スピーカーを押すと正解音を変更できます。購入版には州都の三択、苦手州の復習などがあります。']
   ],[
-    ['Switch languages','Select 日本語 on the title screen for Japanese, or English to switch back. One purchase covers both languages in this browser. Progress and best times are separate.'],
+    null, // Render the language instructions in the active locale.
     ['Read the map','Choose the highlighted state from three options. Correct states turn green. Tap a state to check its name.'],
     ['Find a state','In reverse mode, tap the named state. Pinch to zoom and drag to pan. The magnifier enlarges the Northeast.'],
     ['Blank map','Tap the named state or the state containing the capital. An orange dot marks the capital after a correct answer. For all 50 states, “West first” starts with Alaska, Hawaii and Washington. “East first” reverses the order, starting with Maine. “By region” shuffles the regions and the states within each region. Changing the region or order restarts the round.'],
@@ -280,8 +280,13 @@
   };
   function info(k){
     let html='';
-    if(k==='help') html=help.map(([a,b])=>
-      `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length):'')).join('');
+    if(k==='help') {
+      const guide=window.blankHelp();
+      html=help.map(item=>{
+        const [a,b]=item || [guide.title,guide.language];
+        return `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length)+guide.html:'');
+      }).join('');
+    }
     if(k==='tips') html=tips.map(([a,b,list])=>`<h3>${a}</h3><div class="tip-map" data-list="${list}"></div><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>天気予報に出てくるフロリダ、映画の舞台になったニューヨーク。名前を知っている州を地図で探すところから始めてみましょう。</p><p>まず三択で形と名前を結びつけ、次に白地図で位置を思い出します。州都の問題では、都市と州の関係も確かめられます。</p><p>アラスカとハワイは左下に移して表示しています。位置や縮尺は実際とは異なります。地域区分は米国国勢調査局の4地域です。</p>','<p>Start with a state you know from a film, a trip or the news. Find its outline, then try locating it from memory on the blank map.</p><p>The capital challenge connects cities to states. Alaska and Hawaii appear as insets. Their position and scale differ from reality. The four regions follow the US Census Bureau.</p>');
     if(k==='install') html=`

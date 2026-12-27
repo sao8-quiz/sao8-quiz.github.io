@@ -5267,7 +5267,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">2</span>答えを確かめる</dt><dd>正解の名前や豆知識を読んだら「つぎへ」。間違えた問題は、少しあとでもう一度出てきます。</dd></div>
 <div><dt><span aria-hidden="true">3</span>進み具合を見る</dt><dd>画面上部に正解数、連続正解数、今のモードで正解した都道府県の数が並びます。</dd></div>
 </dl></details>
-<details><summary>白地図で腕試しの遊び方</summary><dl>
+<details data-blank-help><summary>白地図で腕試しの遊び方</summary><dl>
 <div><dt><span aria-hidden="true">1</span>表紙からスタート</dt><dd>「シンプル機能」の下の「白地図で腕試し」を押します。点滅する札の名前を見て、地図上の場所をタップしましょう。札を押すと、残りの問題から選べます。</dd></div>
 <div><dt><span aria-hidden="true">2</span>どこをタップするの？</dt><dd>「都道府県」で「宮城県」が出たら、宮城県をタップ。「県庁所在地」で「仙台市」が出たときも、宮城県の中をタップすれば正解です。</dd></div>
 <div><dt><span aria-hidden="true">3</span>正解のしるし</dt><dd>正解した場所が一瞬光って緑色に変わり、名前が履歴の左端に並びます。県庁所在地では、街の位置にオレンジ色の点が現れます。</dd></div>
@@ -5324,7 +5324,7 @@ b.addEventListener('click',function(){
 <div><dt><span aria-hidden="true">📖</span>豆知識図鑑</dt><dd>正解した都道府県の豆知識を読み返せます。体験版では見つけた豆知識のうち3件まで読めます。</dd></div>
 <div><dt><span aria-hidden="true">🔍</span>地図の拡大・縮小</dt><dd>地図上で2本指を広げると最大4倍まで拡大し、閉じると縮小します。拡大中は1本指で移動できます。虫眼鏡でも拡大でき、地図マークを押すと全体に戻ります。</dd></div>
 <div><dt><span aria-hidden="true">？</span>ヒント</dt><dd>「ヒント」が表示されたら、押すと県庁所在地がわかります。</dd></div>
-<div><dt><span aria-hidden="true">EN</span>言語切替</dt><dd>英語版を開きます。日英の学習記録は別々に保存されます。</dd></div>
+<div><dt><span aria-hidden="true">EN</span>言語切替</dt><dd data-blank-language>表紙で言語を切り替えられます。同じブラウザでは、白地図の記録は地図ごとに全言語で共通です。</dd></div>
 </dl></details>
 <details><summary>自動解説の操作</summary>
 <dl>
@@ -5558,8 +5558,9 @@ window.showJapanStreakShare = function(mode) {
 <script src="../common/blank-share.js?v=1"></script>
 <script src="../common/japan-results.js?v=1"></script>
 <script src="../common/blank-records.js?v=1"></script>
+<script src="../common/blank-help.js?v=1"></script>
 <script src="../common/blank-reset.js?v=3"></script>
 <script src="./study-sound.js?v=shared2"></script>
-<script src="../common/quiz-series.js?v=3"></script><script src="../common/plain-title.js?v=45"></script>
+<script src="../common/quiz-series.js?v=3"></script><script src="../common/plain-title.js?v=46"></script>
 </body>
 </html>

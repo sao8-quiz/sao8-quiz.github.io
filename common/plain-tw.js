@@ -784,10 +784,10 @@ if(k===3&&window.PLAIN_TITLE){
  ['找位置','在地圖上點選指定的地名。第 1 級有提示，可重試。後續關卡會逐步減少提示。'],
  ['操作按鈕','點選月亮切換夜間模式，喇叭可開關音效，書本可查看小知識。'],
  ['自動導覽','從目錄選擇主題，隨時暫停播放或調整速度。'],
- ['紀錄','回首頁後可繼續遊玩。繁中與日文共用紀錄，英文另存進度。清除瀏覽器資料可能遺失紀錄。'],
+ ['紀錄','回首頁後可繼續遊玩。同一瀏覽器內，每張空白地圖的紀錄由所有語言版本共用。清除瀏覽器資料可能遺失紀錄。'],
  ['完整版','有鎖頭的部分功能限完整版使用。購買後，輸入 PDF 內的六位數解鎖碼。']
  ];
- window.PLAIN_TITLE.helpHtml='<div class="pt-manual"><h2>使用說明</h2><div class="pt-sections">'+chapters.map(([title,desc],i)=>'<details '+(!i?'open':'')+'><summary>'+title+'</summary><p>'+desc+'</p></details>').join('')+'</div></div>';
+ window.PLAIN_TITLE.helpHtml='<div class="pt-manual"><h2>使用說明</h2><div class="pt-sections">'+chapters.map(([title,desc],i)=>'<details '+(i===1?'data-blank-help':!i?'open':'')+'><summary>'+title+'</summary><p>'+desc+'</p></details>').join('')+'</div></div>';
 }
 const chars={'県':'縣','広':'廣','静':'靜','徳':'德','児':'兒','縄':'繩','関':'關','沢':'澤','浜':'濱','横':'橫','戸':'戶','区':'區','国':'國','図':'圖','庁':'廳','栃':'栃','群':'群','愛':'愛','崎':'崎','埼':'埼','島':'島','鳥':'鳥','瀬':'瀨','内':'內','茨':'茨'};
 if(k===3){

@@ -4423,7 +4423,7 @@ var TRIVIA_DATA = {
 <div><dt><span aria-hidden="true">2</span>Check your answer</dt><dd>Read the answer and the fact about the prefecture, then tap Next. Missed questions come back later.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Track progress</dt><dd>The counters show correct answers, your current streak and how many prefectures you have completed in this mode.</dd></div>
 </dl></details>
-<details><summary>How to play Blank map</summary><dl>
+<details data-blank-help><summary>How to play Blank map</summary><dl>
 <div><dt><span aria-hidden="true">1</span>Start on the title screen</dt><dd>Tap Blank map under Simple mode. Find the flashing name on the map and tap its location. Tap the name to pick another unanswered question.</dd></div>
 <div><dt><span aria-hidden="true">2</span>Prefectures or Capitals</dt><dd>Tap Miyagi for Miyagi in Prefectures. In Capitals, tap anywhere in Miyagi when you see Sendai.</dd></div>
 <div><dt><span aria-hidden="true">3</span>Check your answer</dt><dd>The prefecture flashes and turns green. Its name appears on the left of the answer history. In Capitals, an orange dot marks the city.</dd></div>
@@ -4479,7 +4479,7 @@ var TRIVIA_DATA = {
 <div><dt><span aria-hidden="true">📖</span>Fact book</dt><dd>Revisit facts about prefectures you answered correctly. The trial previews up to three discovered facts.</dd></div>
 <div><dt><span aria-hidden="true">🔍</span>Zoom</dt><dd>Enlarge the map to tap small areas more easily. Tap again to zoom out.</dd></div>
 <div><dt><span aria-hidden="true">？</span>Hint</dt><dd>When the Hint button appears, tap it to reveal the capital.</dd></div>
-<div><dt><span aria-hidden="true">日本語</span>Language</dt><dd>Tap 日本語 to open the Japanese version. Each language saves learning progress separately.</dd></div>
+<div><dt><span aria-hidden="true">日本語</span>Language</dt><dd data-blank-language>Choose a language on the title screen. In this browser, all languages share the records for each blank map.</dd></div>
 </dl></details>
 <details><summary>Tour controls</summary>
 <dl>
@@ -4683,8 +4683,9 @@ window.PLAIN_TITLE.aboutHtml = document.getElementById("plainAbout").innerHTML;
 <script src="../common/blank-share.js?v=1"></script>
 <script src="../common/japan-results.js?v=1"></script>
 <script src="../common/blank-records.js?v=1"></script>
+<script src="../common/blank-help.js?v=1"></script>
 <script src="../common/blank-reset.js?v=3"></script>
 <script src="../common/japan-study.js?v=shared2"></script>
-<script src="../common/quiz-series.js?v=3"></script><script src="../common/plain-title.js?v=45"></script>
+<script src="../common/quiz-series.js?v=3"></script><script src="../common/plain-title.js?v=46"></script>
 </body>
 </html>

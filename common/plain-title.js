@@ -747,6 +747,13 @@
       panel(C.helpHtml);
       window.JapanStudy?.decorate(el.querySelector(".pt-manual"));
       const manual = el.querySelector(".pt-manual");
+      const blankSection = manual.querySelector('[data-blank-help]');
+      if (blankSection && window.blankHelp) {
+        const guide = window.blankHelp();
+        blankSection.insertAdjacentHTML('beforeend', guide.html);
+        const language = manual.querySelector('[data-blank-language]');
+        if (language) language.textContent = guide.language;
+      }
       const container = manual.parentElement;
       container.classList.add("pt-help-open");
       const sections = manual.querySelector(".pt-sections");
@@ -879,6 +886,6 @@
  if(dir==='japan'){const tips=document.createElement('script');tips.src='../common/plain-tw-tips.js?v=1';tips.async=false;document.head.append(tips);}
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=5';
+ script.src='../common/plain-tw.js?v=6';
  document.head.append(script);
 })();

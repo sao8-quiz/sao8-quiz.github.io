@@ -349,14 +349,14 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
   setupHornbill();
   if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
-    ['言語の切り替え','タイトル右上で日本語・English・繁體中文を選べます。日本語と繁體中文は学習記録と白地図のベストを共有し、英語は別に保存します。'],
+    null, // Render the language instructions in the active locale.
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],
     ['白地図で腕試し','国名または首都名を見て、その国の場所をタップします。小国の丸印もタップできます。地域別、東西順、ABC順、ランダムに対応します。'],
     ['拡大・縮小','虫眼鏡や2本指で地図を拡大し、1本指で移動します。正解後は元の範囲に戻ります。'],
     ['タイムトライアル','ONにすると最初の回答から最後の正解までを計測。全地域を最初から計測した場合は国名・首都別にベストを記録します。'],
     ['音・印刷','本編はスピーカーを押すたびに正解音が①〜④、消音の順に切り替わります。白地図では♪で正解音を選べます。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
   ],[
-    ['Choose a language','Select Japanese, English or Traditional Chinese at the top right. Japanese and Traditional Chinese share progress and best times. English saves them separately.'],
+    null, // Render the language instructions in the active locale.
     ['Map quiz','Choose the highlighted country from three options. Flags, capitals, silhouettes and reverse quizzes are available.'],
     ['Blank map','Tap the country named or the country containing the capital. Small-country markers can also be tapped. Choose a region or question order.'],
     ['Zoom','Use the magnifier or pinch with two fingers, then drag with one finger. After a correct answer, the map returns to the original area.'],
@@ -375,8 +375,13 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
   if(['zh-CN','zh-TW'].includes(new URLSearchParams(location.search).get('lang'))) help[5][1]='在測驗中點選喇叭即可依序切換 ①～④ 和靜音。空白地圖可用 ♪ 選擇答對音效，並在選單內列印地圖和答案、查看最近的成績。';
   function info(k){
     let html='';
-    if(k==='help') html=help.map(([a,b])=>
-      `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length):'')).join('');
+    if(k==='help') {
+      const guide=window.blankHelp();
+      html=help.map(item=>{
+        const [a,b]=item || [guide.title,guide.language];
+        return `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length)+guide.html:'');
+      }).join('');
+    }
     if(k==='tips') html=tips.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>東アジア・東南アジア・南アジア・中央アジアの30の国と地域を収録。国名、首都、国旗、白地図で練習できます。</p>','<p>Explore 30 countries and regions in East, Southeast, South and Central Asia. Practice names, capitals and flags, or try the blank map.</p>');
     if(k==='install') html=`

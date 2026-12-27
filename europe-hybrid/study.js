@@ -288,14 +288,14 @@
   setupSwan();
   if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
-    ['日本語・英語切替','表紙のEnglishボタンで切り替えられます。購入状態は共通で、学習記録と白地図のベストは言語別です。'],
+    null, // Render the language instructions in the active locale.
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],
     ['白地図で腕試し','国名または首都名を見て、その国の場所をタップします。小国の丸印もタップできます。地域別、東西順、ABC順、ランダムに対応します。'],
     ['拡大・縮小','虫眼鏡や2本指で地図を拡大し、1本指で移動します。正解後は元の範囲に戻ります。'],
     ['タイムトライアル','ONにすると最初の回答から最後の正解までを計測。全地域を最初から計測した場合は国名・首都別にベストを記録します。'],
     ['音・印刷','本編のスピーカーで正解音①〜④と消音を順に切り替えます。白地図では♪で正解音を選べます。白地図メニューで正解した場所の表示、白地図・解答の印刷、最近のタイムが使えます。']
   ],[
-    ['Choose a language','Switch between Japanese and English on the title. Purchase status is shared; progress and best times are separate.'],
+    null, // Render the language instructions in the active locale.
     ['Map quiz','Choose the highlighted country from three options. Flags, capitals, silhouettes and reverse quizzes are available.'],
     ['Blank map','Tap the country named or the country containing the capital. Small-country markers can also be tapped. Choose a region or question order.'],
     ['Zoom','Use the magnifier or pinch with two fingers, then drag with one finger. After a correct answer, the map returns to the original area.'],
@@ -314,8 +314,13 @@
   if(['zh-CN','zh-TW'].includes(new URLSearchParams(location.search).get('lang'))) help[5][1]='點選喇叭即可依序切換四種答對音效和靜音。空白地圖可用 ♪ 選擇音效，並在選單內列印地圖和答案、查看最近的成績。';
   function info(k){
     let html='';
-    if(k==='help') html=help.map(([a,b])=>
-      `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length):'')).join('');
+    if(k==='help') {
+      const guide=window.blankHelp();
+      html=help.map(item=>{
+        const [a,b]=item || [guide.title,guide.language];
+        return `<h3>${a}</h3><p>${b}</p>`+(a===learn?window.blankPractice.guide(codes.length)+guide.html:'');
+      }).join('');
+    }
     if(k==='tips') html=tips.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');
     if(k==='about') html=t('<p>既存のヨーロッパ地図クイズの49か国・地域を収録。国名、国旗、首都、白地図の練習を組み合わせられます。地域区分と収録範囲は従来版に準拠します。</p>','<p>Based on the 49 countries and regions in the original Europe Map Quiz. Learn country names, flags, capitals and locations. The areas follow the original edition.</p>');
     if(k==='install') html=`
