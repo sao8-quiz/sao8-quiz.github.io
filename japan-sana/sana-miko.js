@@ -19,6 +19,47 @@ window.SanaMiko=(()=>{
  for(const name of ['idle','wave','correct','wrong','think','sleep','clear','cry','lookback','walk','held','presenter'])art[name]=asset(name);
  art.walk+='?v=2';
  Object.assign(art,{idleMotion:art.idle,heldStill:art.held,strollWalk:art.walk,peekBlink:art.think,nod:art.sleep,spin:asset('spin')});
+ // Wind reaches the loose hair first, then the hanging sleeves.
+ function prepareMikoBreeze(){
+  if(document.getElementById('sanaMikoBreeze'))return;
+  const svg=(parent,tag,attrs)=>{
+   const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [name,value] of Object.entries(attrs))el.setAttribute(name,value);
+   if(parent)parent.append(el);
+   return el;
+  };
+  const root=svg(null,'svg',{width:0,height:0,'aria-hidden':'true'});
+  root.style.position='absolute';
+  const filter=svg(root,'filter',{id:'sanaMikoBreeze','color-interpolation-filters':'sRGB',x:'-5%',y:'-5%',width:'110%',height:'110%'});
+  function drift(input,name,period,amount,points){
+   // Right-aligned 295 × 504 portrait inside the 235 × 310 map image.
+   const map=document.createElement('canvas');
+   map.width=420;map.height=554;
+   const ctx=map.getContext('2d');
+   ctx.fillStyle='#808080';ctx.fillRect(0,0,map.width,map.height);
+   ctx.translate(235*504/310-295+19,25);
+   for(const [x,y,rx,ry,color] of points){
+    ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+    const g=ctx.createRadialGradient(0,0,.12,0,0,1);
+    g.addColorStop(0,color);g.addColorStop(1,'#808080');
+    ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+   }
+   svg(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:name+'Map'});
+   const move=svg(filter,'feDisplacementMap',{in:input,in2:name+'Map',result:name,xChannelSelector:'R',yChannelSelector:'G'});
+   svg(move,'animate',{attributeName:'scale',dur:period,values:[-amount,amount,-amount].join(';'),repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
+  }
+  drift('SourceGraphic','hair','3.1s',12,[
+   [49,213,55,51,'#d0be80'],[246,211,55,51,'#cf6480'],
+   [23,254,49,60,'#f7b380'],[271,254,48,58,'#f55480']
+  ]);
+  drift('hair','sleeves','3.7s',9,[
+   [92,260,34,37,'#b9f080'],[204,260,34,37,'#48ea80'],
+   [97,299,17,26,'#b5e780'],[199,299,17,26,'#4ce680']
+  ]);
+  svg(root,'style',{}).textContent='@media(prefers-reduced-motion:no-preference){#sanaMap[data-miko].sana-idle[href="miko/idle.webp"]{filter:url(#sanaMikoBreeze)}}';
+  document.body.append(root);
+ }
+ if(earned){try{if(localStorage.getItem('japan47_sana_look')==='miko')prepareMikoBreeze()}catch(_){}}
  // Keep the original storage key for players who already earned the outfit.
  function award(run,paid,codes){
   if(!paid||lv3||!run||run.sanaTrialAnswers||run.mode!=='reverseMid')return;
@@ -63,7 +104,7 @@ window.SanaMiko=(()=>{
   if(locked)hint.textContent='🔒 '+text[1];
   else showAchievement(hint,lv3?'miko':'legacy',selected);
   b.append(icon,label,hint);
-  b.addEventListener('click',()=>{if(!locked)wear()});
+  b.addEventListener('click',()=>{if(!locked){prepareMikoBreeze();wear()}});
   list.append(b);
  }
  return {key,art,text,maidHint:maidHints[locale]||maidHints.ja,award,notify,add,showAchievement,canWear:paid=>paid&&earned};
