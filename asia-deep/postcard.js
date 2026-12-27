@@ -1,4 +1,51 @@
 const entries={
+ "sana-48":[197,"Hokkaido","Carved bear"],
+ "sana-49":[198,"Aomori","Goldfish lantern"],
+ "sana-50":[199,"Iwate","Nambu iron kettle"],
+ "sana-51":[200,"Miyagi","Naruko kokeshi"],
+ "sana-52":[201,"Akita","Namahage mask"],
+ "sana-53":[202,"Yamagata","Tendo shogi piece"],
+ "sana-54":[203,"Fukushima","Aizu white tiger"],
+ "sana-55":[204,"Ibaraki","Kairakuen plum blossoms"],
+ "sana-56":[205,"Tochigi","Nikko sleeping cat"],
+ "sana-57":[206,"Gunma","Tomioka silk"],
+ "sana-58":[207,"Saitama","Iwatsuki doll"],
+ "sana-59":[208,"Chiba","Utase fishing boat"],
+ "sana-60":[209,"Tokyo","Asakusa paddle"],
+ "sana-61":[210,"Kanagawa","Hakone marquetry"],
+ "sana-62":[211,"Niigata","Nishikigoi"],
+ "sana-63":[212,"Toyama","Takaoka temple bell"],
+ "sana-64":[213,"Ishikawa","Gold-leaf screen"],
+ "sana-65":[214,"Fukui","Dinosaur figurine"],
+ "sana-66":[215,"Yamanashi","Rock crystal"],
+ "sana-67":[216,"Nagano","Temple town lantern"],
+ "sana-68":[217,"Gifu","Gifu paper umbrella"],
+ "sana-69":[218,"Shizuoka","Mount Fuji"],
+ "sana-70":[219,"Aichi","Golden shachi"],
+ "sana-71":[220,"Mie","Pearl necklace"],
+ "sana-72":[221,"Shiga","Reed flute"],
+ "sana-73":[222,"Kyoto","Kyoto folding fan"],
+ "sana-74":[223,"Osaka","Osaka Castle"],
+ "sana-75":[224,"Hyogo","Oriental stork"],
+ "sana-76":[225,"Nara","Nara deer"],
+ "sana-77":[226,"Wakayama","Kishu lacquerware"],
+ "sana-78":[227,"Tottori","Dune camel"],
+ "sana-79":[228,"Shimane","Sacred straw rope"],
+ "sana-80":[229,"Okayama","Kojima jeans"],
+ "sana-81":[230,"Hiroshima","Kumano brush"],
+ "sana-82":[231,"Yamaguchi","Stone arch bridge"],
+ "sana-83":[232,"Tokushima","Awa indigo cloth"],
+ "sana-84":[233,"Kagawa","Marugame fan"],
+ "sana-85":[234,"Ehime","Imabari towels"],
+ "sana-86":[235,"Kochi","Naruko clappers"],
+ "sana-87":[236,"Fukuoka","Hakata obi"],
+ "sana-88":[237,"Saga","Striped top"],
+ "sana-89":[238,"Nagasaki","Portuguese ship"],
+ "sana-90":[239,"Kumamoto","Higo inlay"],
+ "sana-91":[240,"Oita","Beppu bamboo basket"],
+ "sana-92":[241,"Miyazaki","Kagura mask"],
+ "sana-93":[242,"Kagoshima","Satsuma glass"],
+ "sana-94":[243,"Okinawa","Shisa guardian"],
  "muse-AK-travel":[148,"Alaska","Sled dog plush"],
  "muse-AL-travel":[149,"Alabama","Camellia"],
  "muse-AR-travel":[150,"Arkansas","Diamond"],
@@ -276,14 +323,15 @@ async function render(d,lang,t){
  {
   const key=d.id.split('-')[0],cols={muse:10,sana:8,rock:7}[key];
   const travel=d.id.startsWith('muse-') && d.id.endsWith('-travel');
-  const [base,pic]=await Promise.all([load('postcard.webp'),load(travel?'../common/muse-travel.webp':d.art || (key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
+  const sanaTravel=key==='sana' && d.i>=47;
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(sanaTravel?'../common/sana-travel.webp':travel?'../common/muse-travel.webp':d.art || (key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
   c.drawImage(base,0,0,1536,1024);
   {
    const tile=pic.width/cols;
    c.save();
    c.shadowColor='rgba(91,53,18,.28)';c.shadowBlur=22;c.shadowOffsetY=20;
-   if(travel){
-     const cell=pic.width/7,slot=d.i-51;
+   if(travel||sanaTravel){
+     const cell=pic.width/7,slot=d.i-(sanaTravel?47:51);
      c.drawImage(pic,slot%7*cell,Math.floor(slot/7)*cell,cell,cell,141,270,536,536);
    }else if(d.art)c.drawImage(pic,141,270,536,536);
    else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
