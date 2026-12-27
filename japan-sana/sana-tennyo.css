@@ -53,3 +53,7 @@
 }
 @keyframes sanaTitleHover{0%,100%{translate:0 .45%}50%{translate:0 -.45%}}
 #sanaMap[data-miko]:is(.sana-reward-spin,.sana-reward-wave){scale:1.17}
+/* Align the right-fitted 1040 × 1512 idle portrait with the 310-unit action frame. */
+#sanaMap[data-tennyo].sana-idle[href="tennyo.webp"][x="760"][y="670"] {
+  x: calc(var(--sana-pose-x, 685.5px) + 26.6px);
+}
