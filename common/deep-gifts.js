@@ -33,6 +33,46 @@
     ["795","トルクメニスタン","黄金の馬の置物","Turkmenistan","Golden horse figurine","Turkmenistán","Figura de caballo dorado","투르크메니스탄","황금 말 장식품","土庫曼","金馬擺飾","土库曼斯坦","金马摆件"],
     ["860","ウズベキスタン","リシタン陶器の絵皿","Uzbekistan","Rishtan ceramic plate","Uzbekistán","Plato de cerámica de Rishtán","우즈베키스탄","리슈탄 도자기 접시","烏茲別克","里什坦彩繪陶盤","乌兹别克斯坦","里什坦彩绘陶盘"]
   ];
+  // Keep the first 30 IDs and tile positions stable. The second sheet
+  // uses the same country order, with a distinct ID for each new souvenir.
+  const travelSheet=new URL('deep-travel.webp',document.currentScript.src).href;
+  const travel=[["手織りじゅうたん","Afghan carpet","Alfombra afgana","아프간 융단","阿富汗地毯","阿富汗地毯"],
+    ["ダッカのリキシャ","Dhaka rickshaw","Riksha de Daca","다카 릭샤","達卡三輪車","达卡三轮车"],
+    ["雷龍の置物","Thunder Dragon","Dragón del trueno","천둥용","雷龍","雷龙"],
+    ["水上集落の家","Stilt house","Casa sobre pilotes","수상 가옥","水上屋","水上屋"],
+    ["バガンの漆器","Bagan lacquerware","Laca de Bagán","바간 칠기","蒲甘漆器","蒲甘漆器"],
+    ["アンコールワット","Angkor Wat","Angkor Wat","앙코르와트","吳哥窟","吴哥窟"],
+    ["セイロンシナモン","Ceylon cinnamon","Canela de Ceilán","실론 계피","錫蘭肉桂","锡兰肉桂"],
+    ["景徳鎮の青花磁器","Blue and white porcelain","Porcelana azul y blanca","징더전 청화백자","景德鎮青花瓷","景德镇青花瓷"],
+    ["平渓の天灯","Pingxi sky lantern","Farol de Pingxi","핑시 천등","平溪天燈","平溪天灯"],
+    ["タージ・マハル","Taj Mahal","Taj Mahal","타지마할","泰姬瑪哈陵","泰姬陵"],
+    ["バティック","Batik","Batik","바틱","蠟染布","蜡染布"],
+    ["折り鶴","Paper crane","Grulla de papel","종이학","紙鶴","纸鹤"],
+    ["ドンブラ","Dombra","Dombra","돔브라","冬不拉","冬不拉"],
+    ["白頭山の天池","Crater lake","Lago del cráter","백두산 천지","長白山天池","长白山天池"],
+    ["韓服","Hanbok","Hanbok","한복","韓服","韩服"],
+    ["アク・カルパク","Ak-kalpak","Ak-kalpak","아크칼파크","白氈帽","白毡帽"],
+    ["ケーン","Khaen","Khaen","캔","笙","笙"],
+    ["ツインタワー","Petronas Towers","Torres Petronas","페트로나스 타워","雙峰塔","双子塔"],
+    ["ウミガメ","Sea turtle","Tortuga marina","바다거북","海龜","海龟"],
+    ["ゲルの模型","Mongolian ger","Ger mongol","몽골 게르","蒙古包","蒙古包"],
+    ["エベレスト","Everest","Everest","에베레스트","聖母峰","珠穆朗玛峰"],
+    ["装飾トラック","Painted truck","Camión pintado","장식 트럭","彩繪卡車","彩绘卡车"],
+    ["ジプニー","Jeepney","Yipni","지프니","吉普尼","吉普尼"],
+    ["タイスの織物","Tais textile","Tejido tais","타이스 직물","泰斯織布","泰斯织布"],
+    ["マーライオン","Merlion","Merlión","멀라이언","魚尾獅","鱼尾狮"],
+    ["ノンラー","Conical hat","Sombrero cónico","논라","越南斗笠","越南斗笠"],
+    ["チャカン刺しゅう","Chakan embroidery","Bordado chakan","차칸 자수","查坎刺繡","查坎刺绣"],
+    ["ゾウの置物","Elephant figurine","Elefante","코끼리 모형","大象擺飾","大象摆件"],
+    ["銀のペンダント","Silver pendant","Colgante de plata","은 펜던트","銀墜飾","银吊坠"],
+    ["サマルカンドの青いドーム","Samarkand dome","Cúpula de Samarcanda","사마르칸트 돔","撒馬爾罕藍穹頂","撒马尔罕蓝穹顶"]];
+  const originalCount=rows.length;
+  travel.forEach((names,index)=>{
+    const row=rows[index].slice();
+    row[0]+='-travel';
+    names.forEach((name,i)=>row[2+2*i]=name);
+    rows.push(row);
+  });
   const locale=new URLSearchParams(location.search).get('lang') || (/en\.html$/.test(location.pathname)?'en':'ja');
   const items=rows.map(([id,jp,item,en,food,sp,es,ko,kItem,tw,tItem,cn,cItem],i)=>{
     const labels={
@@ -49,15 +89,16 @@
     };
     const [place,product]=names[locale] || names.ja;
     const [line,sub,title,close]=labels[locale] || labels.ja;
-    return [line,sub,'deep-'+id,title,{i,close,place,product}];
+    const tile=i>=originalCount?{sheet:travelSheet,slot:i-originalCount,cols:5}:null;
+    return [line,sub,'deep-'+id,title,{i,close,place,product,...(tile?{tile}:{})}];
   });
   function paint(el,gift){
-    const {i}=gift[4];
+    const {tile}=gift[4],i=tile?tile.slot:gift[4].i;
     el.setAttribute('aria-label',gift[3]);
     const icon=document.createElement('span');
     icon.setAttribute('aria-hidden','true');
     icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:500% 600%;background-repeat:no-repeat';
-    icon.style.backgroundImage='url("'+sheet+'")';
+    icon.style.backgroundImage='url("'+(tile?tile.sheet:sheet)+'")';
     icon.style.backgroundPosition=(i%5*25)+'% '+Math.floor(i/5)*20+'%';
     el.appendChild(icon);
   }

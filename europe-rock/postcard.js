@@ -1,4 +1,34 @@
 const entries={
+ "deep-004-travel":[225,"Afghanistan","Afghan carpet"],
+ "deep-050-travel":[226,"Bangladesh","Dhaka rickshaw"],
+ "deep-064-travel":[227,"Bhutan","Thunder Dragon"],
+ "deep-096-travel":[228,"Brunei","Stilt house"],
+ "deep-104-travel":[229,"Myanmar","Bagan lacquerware"],
+ "deep-116-travel":[230,"Cambodia","Angkor Wat"],
+ "deep-144-travel":[231,"Sri Lanka","Ceylon cinnamon"],
+ "deep-156-travel":[232,"China","Blue and white porcelain"],
+ "deep-158-travel":[233,"Taiwan","Pingxi sky lantern"],
+ "deep-356-travel":[234,"India","Taj Mahal"],
+ "deep-360-travel":[235,"Indonesia","Batik"],
+ "deep-392-travel":[236,"Japan","Paper crane"],
+ "deep-398-travel":[237,"Kazakhstan","Dombra"],
+ "deep-408-travel":[238,"North Korea","Crater lake"],
+ "deep-410-travel":[239,"South Korea","Hanbok"],
+ "deep-417-travel":[240,"Kyrgyzstan","Ak-kalpak"],
+ "deep-418-travel":[241,"Laos","Khaen"],
+ "deep-458-travel":[242,"Malaysia","Petronas Towers"],
+ "deep-462-travel":[243,"Maldives","Sea turtle"],
+ "deep-496-travel":[244,"Mongolia","Mongolian ger"],
+ "deep-524-travel":[245,"Nepal","Everest"],
+ "deep-586-travel":[246,"Pakistan","Painted truck"],
+ "deep-608-travel":[247,"Philippines","Jeepney"],
+ "deep-626-travel":[248,"Timor-Leste","Tais textile"],
+ "deep-702-travel":[249,"Singapore","Merlion"],
+ "deep-704-travel":[250,"Vietnam","Conical hat"],
+ "deep-762-travel":[251,"Tajikistan","Chakan embroidery"],
+ "deep-764-travel":[252,"Thailand","Elephant figurine"],
+ "deep-795-travel":[253,"Turkmenistan","Silver pendant"],
+ "deep-860-travel":[254,"Uzbekistan","Samarkand dome"],
  "sana-48":[178,"Hokkaido","Carved bear"],
  "sana-49":[179,"Aomori","Goldfish lantern"],
  "sana-50":[180,"Iwate","Nambu iron kettle"],
@@ -305,13 +335,16 @@ async function render(d,lang,t){
   const key=d.id.split('-')[0],cols={muse:10,sana:8,deep:5}[key];
   const travel=d.id.startsWith('muse-') && d.id.endsWith('-travel');
   const sanaTravel=key==='sana' && d.i>=47;
-  const [base,pic]=await Promise.all([load('postcard.webp'),load(sanaTravel?'../common/sana-travel.webp':travel?'../common/muse-travel.webp':d.art || (key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.tile?d.tile.sheet:sanaTravel?'../common/sana-travel.webp':travel?'../common/muse-travel.webp':d.art || (key==='muse'?'../japan-sana/':'../usa-muse/')+key+'-art.webp')]);
   c.drawImage(base,0,0,1536,1024);
   {
    const tile=pic.width/cols;
    c.save();
    c.shadowColor='rgba(91,53,18,.28)';c.shadowBlur=22;c.shadowOffsetY=20;
-   if(travel||sanaTravel){
+   if(d.tile){
+     const {cols,slot}=d.tile,cell=pic.width/cols;
+     c.drawImage(pic,slot%cols*cell,Math.floor(slot/cols)*cell,cell,cell,141,270,536,536);
+   }else if(travel||sanaTravel){
      const cell=pic.width/7,slot=d.i-(sanaTravel?47:51);
      c.drawImage(pic,slot%7*cell,Math.floor(slot/7)*cell,cell,cell,141,270,536,536);
    }else if(d.art)c.drawImage(pic,141,270,536,536);

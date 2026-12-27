@@ -1,5 +1,84 @@
 // Stable album numbers, postmarks and English captions.
 const entries={
+ "rock-008-travel":[174,"Albania","Two-headed eagle"],
+ "rock-020-travel":[175,"Andorra","Skis"],
+ "rock-031-travel":[176,"Azerbaijan","Pomegranate"],
+ "rock-040-travel":[177,"Austria","Sachertorte"],
+ "rock-051-travel":[178,"Armenia","Duduk"],
+ "rock-056-travel":[179,"Belgium","Bruges lace"],
+ "rock-070-travel":[180,"Bosnia and Herzegovina","Mostar’s Old Bridge"],
+ "rock-100-travel":[181,"Bulgaria","Martenitsa"],
+ "rock-112-travel":[182,"Belarus","Straw bird"],
+ "rock-191-travel":[183,"Croatia","Necktie"],
+ "rock-196-travel":[184,"Cyprus","Lefkara lace"],
+ "rock-203-travel":[185,"Czechia","Marionette"],
+ "rock-208-travel":[186,"Denmark","Viking ship"],
+ "rock-233-travel":[187,"Estonia","Tallinn tower"],
+ "rock-246-travel":[188,"Finland","Kantele"],
+ "rock-250-travel":[189,"France","Eiffel Tower"],
+ "rock-268-travel":[190,"Georgia","Qvevri"],
+ "rock-276-travel":[191,"Germany","Cuckoo clock"],
+ "rock-300-travel":[192,"Greece","Parthenon"],
+ "rock-336-travel":[193,"Vatican City","Keys of St Peter"],
+ "rock-348-travel":[194,"Hungary","Puzzle cube"],
+ "rock-352-travel":[195,"Iceland","Puffin"],
+ "rock-372-travel":[196,"Ireland","Irish harp"],
+ "rock-380-travel":[197,"Italy","Gondola"],
+ "rock-428-travel":[198,"Latvia","Latvian mittens"],
+ "rock-438-travel":[199,"Liechtenstein","Vaduz Castle"],
+ "rock-440-travel":[200,"Lithuania","Carved cross"],
+ "rock-442-travel":[201,"Luxembourg","Grand ducal crown"],
+ "rock-470-travel":[202,"Malta","Luzzu boat"],
+ "rock-492-travel":[203,"Monaco","Sailing yacht"],
+ "rock-498-travel":[204,"Moldova","Grapes"],
+ "rock-499-travel":[205,"Montenegro","Kotor walls"],
+ "rock-528-travel":[206,"Netherlands","Windmill"],
+ "rock-578-travel":[207,"Norway","Norwegian sweater"],
+ "rock-616-travel":[208,"Poland","Polish pottery"],
+ "rock-620-travel":[209,"Portugal","Azulejo tile"],
+ "rock-642-travel":[210,"Romania","Easter egg"],
+ "rock-643-travel":[211,"Russia","Samovar"],
+ "rock-674-travel":[212,"San Marino","Three Towers"],
+ "rock-688-travel":[213,"Serbia","Trumpet"],
+ "rock-703-travel":[214,"Slovakia","Fujara"],
+ "rock-705-travel":[215,"Slovenia","Beehive panel"],
+ "rock-724-travel":[216,"Spain","Spanish fan"],
+ "rock-752-travel":[217,"Sweden","Dala horse"],
+ "rock-756-travel":[218,"Switzerland","Swiss watch"],
+ "rock-792-travel":[219,"Turkey","Nazar bead"],
+ "rock-804-travel":[220,"Ukraine","Sunflower"],
+ "rock-807-travel":[221,"North Macedonia","Ohrid pearls"],
+ "rock-826-travel":[222,"United Kingdom","Double-decker bus"],
+ "deep-004-travel":[223,"Afghanistan","Afghan carpet"],
+ "deep-050-travel":[224,"Bangladesh","Dhaka rickshaw"],
+ "deep-064-travel":[225,"Bhutan","Thunder Dragon"],
+ "deep-096-travel":[226,"Brunei","Stilt house"],
+ "deep-104-travel":[227,"Myanmar","Bagan lacquerware"],
+ "deep-116-travel":[228,"Cambodia","Angkor Wat"],
+ "deep-144-travel":[229,"Sri Lanka","Ceylon cinnamon"],
+ "deep-156-travel":[230,"China","Blue and white porcelain"],
+ "deep-158-travel":[231,"Taiwan","Pingxi sky lantern"],
+ "deep-356-travel":[232,"India","Taj Mahal"],
+ "deep-360-travel":[233,"Indonesia","Batik"],
+ "deep-392-travel":[234,"Japan","Paper crane"],
+ "deep-398-travel":[235,"Kazakhstan","Dombra"],
+ "deep-408-travel":[236,"North Korea","Crater lake"],
+ "deep-410-travel":[237,"South Korea","Hanbok"],
+ "deep-417-travel":[238,"Kyrgyzstan","Ak-kalpak"],
+ "deep-418-travel":[239,"Laos","Khaen"],
+ "deep-458-travel":[240,"Malaysia","Petronas Towers"],
+ "deep-462-travel":[241,"Maldives","Sea turtle"],
+ "deep-496-travel":[242,"Mongolia","Mongolian ger"],
+ "deep-524-travel":[243,"Nepal","Everest"],
+ "deep-586-travel":[244,"Pakistan","Painted truck"],
+ "deep-608-travel":[245,"Philippines","Jeepney"],
+ "deep-626-travel":[246,"Timor-Leste","Tais textile"],
+ "deep-702-travel":[247,"Singapore","Merlion"],
+ "deep-704-travel":[248,"Vietnam","Conical hat"],
+ "deep-762-travel":[249,"Tajikistan","Chakan embroidery"],
+ "deep-764-travel":[250,"Thailand","Elephant figurine"],
+ "deep-795-travel":[251,"Turkmenistan","Silver pendant"],
+ "deep-860-travel":[252,"Uzbekistan","Samarkand dome"],
  "sana-48":[127,"Hokkaido","Carved bear"],
  "sana-49":[128,"Aomori","Goldfish lantern"],
  "sana-50":[129,"Iwate","Nambu iron kettle"],
@@ -257,7 +336,7 @@ async function render(d,lang,t){
  }else{
   const key=d.id.split('-')[0],cols={sana:8,rock:7,deep:5}[key];
   const sanaTravel=key==='sana' && d.i>=47;
-  const [base,pic]=await Promise.all([load('postcard.webp'),load(sanaTravel?'../common/sana-travel.webp':tokyo?'edo-kiriko.webp':key+'-art.webp')]);
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.tile?d.tile.sheet:sanaTravel?'../common/sana-travel.webp':tokyo?'edo-kiriko.webp':key+'-art.webp')]);
   c.drawImage(base,0,0,1536,1024);
   if(tokyo){
    c.drawImage(pic,0,0,791,909,0,0,791,909);
@@ -265,7 +344,10 @@ async function render(d,lang,t){
    const tile=pic.width/cols;
    c.save();
    c.shadowColor='rgba(91,53,18,.28)';c.shadowBlur=22;c.shadowOffsetY=20;
-   if(sanaTravel){
+   if(d.tile){
+     const {cols,slot}=d.tile,cell=pic.width/cols;
+     c.drawImage(pic,slot%cols*cell,Math.floor(slot/cols)*cell,cell,cell,141,270,536,536);
+   }else if(sanaTravel){
      const cell=pic.width/7,slot=d.i-47;
      c.drawImage(pic,slot%7*cell,Math.floor(slot/7)*cell,cell,cell,141,270,536,536);
    }else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
