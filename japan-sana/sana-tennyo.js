@@ -17,9 +17,46 @@ window.SanaTennyo=(()=>{
  Object.assign(art,{heldStill:art.held,strollWalk:art.walk,peekBlink:art.nod,spin:'tennyo/spin.webp'});
  const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let warmed=false;
+ // The prayer sprite is 362 × 362. Only the outer silk and loose hair move.
+ function prayerBreeze(){
+  const root=svgEl('svg');
+  root.setAttribute('width','0');root.setAttribute('height','0');
+  root.setAttribute('aria-hidden','true');root.style.position='absolute';
+  function add(parent,tag,attrs){
+   const el=svgEl(tag);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   parent.append(el);return el;
+  }
+  const filter=add(root,'filter',{id:'sanaPrayerBreeze','color-interpolation-filters':'sRGB',x:'0%',y:'0%',width:'100%',height:'100%'});
+  function sway(input,name,period,amplitude,points){
+   const map=document.createElement('canvas');map.width=map.height=362;
+   const ctx=map.getContext('2d');
+   ctx.fillStyle='#808080';ctx.fillRect(0,0,362,362);
+   for(const [x,y,rx,ry,color] of points){
+    ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+    const g=ctx.createRadialGradient(0,0,.12,0,0,1);
+    g.addColorStop(0,color);g.addColorStop(1,'#808080');
+    ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+   }
+   add(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:name+'Map'});
+   const move=add(filter,'feDisplacementMap',{in:input,in2:name+'Map',xChannelSelector:'R',yChannelSelector:'G',result:name});
+   add(move,'animate',{attributeName:'scale',values:[-amplitude,amplitude,-amplitude].join(';'),dur:period,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
+  }
+  sway('SourceGraphic','veil','3.4s',16,[
+   [104,48,53,44,'#cafa80'],[259,48,53,44,'#c91080'],
+   [65,114,55,67,'#eece80'],[297,112,55,65,'#ee3280']
+  ]);
+  sway('veil','locks','2.9s',12,[
+   [75,211,69,66,'#e9de80'],[286,207,69,64,'#fd5680']
+  ]);
+  const style=add(root,'style',{});
+  style.textContent='@media(prefers-reduced-motion:no-preference){#sanaMap[data-tennyo][href="tennyo/nod.webp"]{filter:url(#sanaPrayerBreeze)}}';
+  document.body.append(root);
+ }
  function warm(){
   if(warmed)return;
   warmed=true;
+  prayerBreeze();
   for(const path of new Set(Object.values(art))){const image=new Image();image.src=path}
  }
  let earned=false,pending=false;
