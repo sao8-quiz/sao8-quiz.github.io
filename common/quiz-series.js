@@ -92,26 +92,29 @@ window.mountQuizSeries = function(button, host = null) {
   const groups = journey.some(([dir]) => dir === current)
     ? ['characters', 'study', 'japan']
     : ['study', 'characters', 'japan'];
-  // Muse's series tab advances twice before the next tap closes the panel.
-  const muse = button.id === 'museSeriesToggle';
-  const label = muse && button.firstChild;
-  const original = muse && label.textContent;
+  // Character titles rotate through three catalogues before closing.
+  const soundKey = host && ({
+    museSeries:'cheer_usq_sound_v1', sanaSeries:'jpq_sound_v1',
+    rockSeries:'rock_wq_sound_v1', deepSeriesPanel:'deep_saq_sound_v1'
+  })[host.id];
+  // Preserve the original translated label, including Deep's word break.
+  const original = host && [...button.childNodes];
+  const caret = host && button.querySelector('[aria-hidden="true"]');
   let pulse;
-  if(muse) style.textContent+=`
-    #museSeries #quizSeriesBox .qs-heading {
+  if(host) style.textContent+=`
+    :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-heading {
       display:flex; align-items:center; gap:2cqw; font-size:clamp(11px,7.35cqw,18px);
     }
-    #museSeries #quizSeriesBox .qs-name {flex:1; min-width:0; text-wrap:balance}
-    #museSeries #quizSeriesBox .qs-count {
+    :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-name {flex:1; min-width:0; text-wrap:balance}
+    :is(#museSeries,#sanaSeries,#rockSeries,#deepSeriesPanel) #quizSeriesBox .qs-count {
       flex:none; align-self:flex-start; border-radius:1em; padding:.12em .5em;
       font:800 clamp(11px,7cqw,16px)/1.25 system-ui,sans-serif;
       font-variant-numeric:tabular-nums; background:#ffda82; color:#10234c; white-space:nowrap;
     }
-    #museSeries[open] #museSeriesToggle {
+    :is(#museTitle #museSeries,#sanaTitle #sanaSeries,#rockTitle #rockSeries,#deepTitle) [data-series-page][aria-expanded="true"] {
       white-space:nowrap; gap:.18em; font-size:min(2.95cqw,18px); letter-spacing:0;
     }
-    #museSeries[open] #museSeriesToggle .muse-series-caret {transform:none}
-    #museSeries[open] #museSeriesToggle[data-series-page="3"] .muse-series-caret {display:none}
+    :is(#museTitle #museSeries,#sanaTitle #sanaSeries,#rockTitle #rockSeries,#deepTitle) [data-series-page][aria-expanded="true"] [aria-hidden="true"] {transform:none}
   `;
   let page=0;
   function row(dir,name,area,suffix=tr('','en.html',cn?'?lang=zh-CN':'?lang=zh-TW')){
@@ -166,10 +169,11 @@ window.mountQuizSeries = function(button, host = null) {
     }else if(host)host.open=!!page;
     button.dataset.seriesPage=String(page);
     button.setAttribute('aria-expanded',String(!!page));
-    if(muse){
+    if(host){
       const more = page>0 && page<groups.length;
-      label.textContent = !page ? original : more ? tr('次のシリーズ','Next series','下一系列')
-        : tr('閉じる','Close',cn?'关闭':'關閉');
+      if(!page) button.replaceChildren(...original);
+      else if(more) button.replaceChildren(tr('次のシリーズ','Next series','下一系列'),caret);
+      else button.replaceChildren(tr('閉じる','Close',cn?'关闭':'關閉'));
       pulse?.cancel();
       if(more && matchMedia('(prefers-reduced-motion: no-preference)').matches)
         pulse=button.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.38)'},{filter:'brightness(1)'}],
@@ -183,7 +187,7 @@ window.mountQuizSeries = function(button, host = null) {
     heading.textContent=group==='study'?tr('学習版シリーズ','Study series','學習版系列'):
       group==='characters'?tr('旅する★世界シリーズ','World Tour Series','環遊世界★系列'):
       tr('旅する★日本シリーズ','Japan Tour Series','環遊日本★系列');
-    if(muse){
+    if(host){
       const name=document.createElement('span'), count=document.createElement('span');
       name.className='qs-name';name.textContent=heading.textContent;
       count.className='qs-count';count.textContent=page+'/'+groups.length;
@@ -204,11 +208,12 @@ window.mountQuizSeries = function(button, host = null) {
     box.scrollTop=0;place();
     if(document.fonts)document.fonts.ready.then(place);
   }
-  // Match Muse's correct-answer scale without advancing its streak.
+  // Match the correct-answer scale without advancing its streak.
   let seriesAudio;
-  function playMuseStep(step){
+  function playSeriesStep(step){
     try {
-      if(localStorage.getItem('cheer_usq_sound_v1')==='0')return;
+      const saved=localStorage.getItem(soundKey);
+      if(saved==='0'||saved==='false')return;
     } catch {}
     try {
       const Audio=window.AudioContext||window.webkitAudioContext;
@@ -229,7 +234,7 @@ window.mountQuizSeries = function(button, host = null) {
   button.addEventListener('click',e=>{
     if(host)e.preventDefault();
     e.stopPropagation();
-    if(muse)playMuseStep(page);
+    if(soundKey)playSeriesStep(page);
     show((page+1)%(groups.length+1));
   });
   document.addEventListener('click',e=>{if(page&&!button.contains(e.target)&&(!box.contains(e.target)||e.target.closest('a')))show(0)});
