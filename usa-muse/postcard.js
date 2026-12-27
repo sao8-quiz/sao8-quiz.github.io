@@ -332,7 +332,10 @@ async function render(d,lang,t){
  const c=canvas.getContext('2d');c.imageSmoothingQuality='high';canvas.lang=lang;
  const tokyo=d.id==='sana-13';
  if(tokyo&&lang==='ja'){
-  c.drawImage(await load('edo-kiriko.webp'),0,0,1536,1024);
+  const card=await load('edo-kiriko.webp');
+  c.drawImage(card,0,0,1536,1024);
+  // Replace the preprinted number with matching blank paper from the same footer.
+  c.drawImage(card,350,926,380,48,80,926,380,48);
  }else{
   const key=d.id.split('-')[0],cols={sana:8,rock:7,deep:5}[key];
   const sanaTravel=key==='sana' && d.i>=47;
@@ -364,9 +367,10 @@ async function render(d,lang,t){
   const origin=d.place.startsWith('日本・')?d.place.slice(3).replace(/[都府県]$/,''):d.place;
   const sign=lang==='ja'?origin+'から、ミューより':t[1];
   label(c,sign,0,0,46,494,navy,500);label(c,'♡',68,-7,58,60,red);c.restore();
-  label(c,'No. '+n+' / 126',87,928,34,380);
   c.textAlign='right';label(c,t[2],1449,928,32,945);
  }
+ c.textAlign='left';c.textBaseline='top';
+ label(c,'No. '+n+' / '+Object.keys(entries).length,87,928,34,380);
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));
  return {blob,name:'Muse-'+n+'-'+city.replace(/[^a-zA-Z]+/g,'-')+'.png'};
 }
