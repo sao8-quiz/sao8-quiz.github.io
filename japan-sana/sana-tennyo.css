@@ -62,5 +62,5 @@
 #sanaTitleTennyoMoon::before{content:"";position:absolute;inset:0;background:url(title-normal.webp) top center/100% auto no-repeat;mask-image:linear-gradient(#000 28%,transparent 30%,transparent 96%,#000 97%)}
 #sanaTitleTennyoMoon img{position:absolute;width:49%;right:.4%;top:31.3%;filter:drop-shadow(0 0 7px #ffd27c66)}
 @media(prefers-reduced-motion:no-preference){
- #sanaTitleTennyoMoon img{animation:sanaFloat 4.4s ease-in-out infinite}
+ #sanaTitleTennyoMoon img{animation:sanaFloat 4.4s ease-in-out infinite;filter:url(#sanaMoonSilk) drop-shadow(0 0 7px #ffd27c66)}
 }

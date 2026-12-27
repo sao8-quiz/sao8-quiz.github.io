@@ -55,8 +55,8 @@ function sanaResetNotice(){
   // Soft displacement fields follow the ribbon, leaving the face and crown still.
   function addSilkMotion(layer){
     if(layer.querySelector('svg'))return;
-    const full=layer===sky;
-    const [width,height]=full?[470,835]:[340,495];
+    const full=layer===sky, lunar=layer===moonSky;
+    const [width,height]=lunar?[400,600]:full?[470,835]:[340,495];
     const ns='http://www.w3.org/2000/svg';
     function svg(parent,name,attrs){
       const el=document.createElementNS(ns,name);
@@ -65,7 +65,7 @@ function sanaResetNotice(){
       return el;
     }
     const defs=svg(layer,'svg',{width:0,height:0,'aria-hidden':'true'});
-    const filter=svg(defs,'filter',{id:full?'sanaFullSilk':'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
+    const filter=svg(defs,'filter',{id:lunar?'sanaMoonSilk':full?'sanaFullSilk':'sanaSilk','color-interpolation-filters':'sRGB',x:'-10%',y:'-10%',width:'120%',height:'120%'});
     function wave(input,result,duration,points){
       const map=document.createElement('canvas');
       map.width=width*1.2;map.height=height*1.2;
@@ -81,6 +81,24 @@ function sanaResetNotice(){
       svg(filter,'feImage',{href:map.toDataURL(),preserveAspectRatio:'none',result:result+'Map'});
       const move=svg(filter,'feDisplacementMap',{in:input,in2:result+'Map',xChannelSelector:'R',yChannelSelector:'G',result});
       svg(move,'animate',{attributeName:'scale',values:'-10;10;-10',dur:duration,repeatCount:'indefinite',calcMode:'spline',keySplines:'.42 0 .58 1;.42 0 .58 1'});
+    }
+    if(lunar){
+      // The crescent, blossom and hands stay anchored to the floating portrait.
+      wave('SourceGraphic','halo','4.2s',[
+        [94,80,65,46,'#aaf880'],[28,150,48,62,'#f3b680'],
+        [59,220,57,19,'#acd880'],[268,60,24,20,'#9a2080'],
+        [306,115,27,42,'#e72580']
+      ]);
+      wave('halo','tails','3.6s',[
+        [35,439,23,41,'#f3a580'],[351,439,50,39,'#ef3480'],
+        [348,511,45,62,'#26b580'],[286,489,31,46,'#fed980'],
+        [270,562,36,41,'#14a680']
+      ]);
+      wave('tails','hair','3.1s',[
+        [68,263,43,38,'#c6bd80'],[31,315,43,34,'#ebac80'],
+        [308,213,37,48,'#de6580'],[300,272,27,24,'#bd4b80']
+      ]);
+      return;
     }
     if(full){
       // Poster coordinates before the title crop. Keep the fingers and hair still.
@@ -235,6 +253,7 @@ function sanaResetNotice(){
       if(selected===celestial)addSilkMotion(sky);
       if(selected===chibi)addSilkMotion(miniSky);
       miniSky.hidden=selected!==chibi;
+      if(selected===moon)addSilkMotion(moonSky);
       moonSky.hidden=selected!==moon;
       portrait.dataset.shape=selected===chibi||selected===moon?'miniSky':selected===celestial?'sky':selected===seated?'seated':selected===sparkler||selected===crouch?'low':'standing';
       screen.removeAttribute('data-loading');
