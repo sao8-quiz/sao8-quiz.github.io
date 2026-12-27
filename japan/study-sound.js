@@ -257,7 +257,7 @@
       .blank-screen .race-clock{display:inline}
       .blank-screen .answer-history [role=status]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     }
-    /* Keep the five order choices in a single row. */
+    /* Keep the order choices in a single row. */
     html:lang(ja) .blank-screen .orders{
       grid-template-columns:1fr 1fr 1.1fr 1.9fr 1.9fr;gap:4px;container-type:inline-size
     }
@@ -351,6 +351,20 @@
     .study-dialog.blank-dark.blank-screen :is(.back-title,.round-results),.map-sheet.blank-dark .record{color:#ffe3a2;background:#443725;border-color:#c9994c}
     .blank-screen.blank-dark .area-grid.choose-next{background:#101a2b;box-shadow:0 0 0 4px #101a2b}
 `;
+    style.textContent+=`
+    .study-dialog.blank-screen .blank-controls .orders {
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;container-type:inline-size
+    }
+    .study-dialog.blank-screen .blank-controls .orders button {
+      min-width:0;padding-inline:1px;font-size:clamp(11px,3.2cqi,16px);overflow-wrap:anywhere;white-space:normal
+    }
+    .study-dialog.blank-screen .blank-controls .orders [aria-pressed=true]::before{content:none}
+    .study-dialog.blank-screen .blank-controls .orders:has([data-order=kana]) {
+      grid-template-columns:1fr 1fr 1.14fr 1.8fr 1.8fr 1.28fr
+    }
+    @container(max-width:355px) {
+      .study-dialog.blank-screen .blank-controls .orders:has([data-order=kana]) button {font-size:11px;letter-spacing:-.045em;word-break:keep-all}
+    }`;
     document.head.append(style);
     const stage=root.querySelector('.pt-stage');
     stage.insertAdjacentHTML('beforeend',`<div class="study-tools"><div class="study-caption">${t('シンプル機能','Simple mode')}</div><button class="study-blank" type="button">${t('白地図で<br>腕試し','Blank<br>map')} ›</button></div>`);
@@ -471,8 +485,33 @@
     frame.contentWindow.focus();
     frame.contentWindow.print();
   }
+  // Preserve the active pre-upgrade round once. Earlier rounds did not store exact counts.
+  function initBlankStats() {
+    if (state.blankStats) return;
+    const subject=state.blankSubject==='capitals'?'capitals':'places';
+    const stats=state.blankStats={places:{},capitals:{}};
+    const filled=subject==='places'?state.blank:state.blankCapitals;
+    for (const c of codes) {
+      const misses=Number(state.mapRound?.wrong?.[c])||0;
+      if (filled[c] || misses) stats[subject][c]={right:filled[c]?1:0,misses};
+    }
+    save();
+  }
+  function weakText() {
+    return ({
+      ja:['苦手のみ','正答率50％未満の問題だけで再スタート','この範囲に正答率50％未満の問題はありません。未回答は対象外です。'],
+      en:['Weak only','Restart with accuracy below 50%','No questions below 50% in this area. Unanswered questions are excluded.'],
+      'zh-TW':['只練弱項','只練正確率低於 50% 的題目','這個範圍沒有正確率低於 50% 的題目。未作答的不計。'],
+      'zh-CN':['只练弱项','只练正确率低于 50% 的题目','这个范围没有正确率低于 50% 的题目。未作答的不计。'],
+      ko:['약점만','정답률 50% 미만만 다시 풀기','이 지역에는 정답률이 50% 미만인 문제가 없습니다. 풀지 않은 문제는 제외됩니다.'],
+      es:['Difíciles','Repetir solo preguntas con menos del 50 % de aciertos','No hay preguntas con menos del 50 % de aciertos en esta zona. Las preguntas sin responder no cuentan.']
+    })[document.documentElement.lang] || [t('苦手のみ','Weak only'),'< 50%','—'];
+  }
   function startBlankRound(subject,mode,enabled,area=0,review=[]) {
-    state.mapRound={area,review,wrong:{}};
+    // A review is a temporary subset. Keep its original scope across nested reviews and reloads.
+    const previous=state.mapRound;
+    const origin=area>=8 ? (previous?.area>=8 ? previous.origin : previous?.area) : undefined;
+    state.mapRound={area,review,wrong:{},origin};
     const capital=subject==='capitals';
     state.blankSubject=subject;
     state.blankTimers[subject]={enabled};
@@ -643,6 +682,17 @@
     const mapKey=capital?'blankCapitals':'blank';
     const orderKey=capital?'capitalBlankOrder':'blankOrder';
     const modeKey=capital?'capitalBlankMode':'blankMode';
+    initBlankStats();
+    const stats=state.blankStats[subject];
+    const [weakLabel,weakHint,weakEmpty]=weakText();
+    const weakArea=9;
+    areas[weakArea]=weakLabel;
+    function recordAttempt(c,ok) {
+      const score=stats[c] ||= {right:0,misses:0};
+      if (ok) score.right++;
+      else score.misses++;
+      record(c,ok,capital);
+    }
     const round=state.mapRound ||= {area:0,wrong:{}};
     const missCount=()=>Object.values(round.wrong).reduce((sum,n)=>sum+n,0);
     const filled=state[mapKey];
@@ -651,11 +701,11 @@
       north:t('北から','North first'), south:t('南から','South first'), kana:'50音順',
       random:t('完全ランダム','Shuffle all'), region:t('地域ランダム','By region')
     };
-    const list=(state[orderKey] || codes).filter(c=>round.area===8?round.review.includes(c):!round.area || areaOf(c)===round.area);
+    const list=(state[orderKey] || codes).filter(c=>round.area>=8?round.review.includes(c):!round.area || areaOf(c)===round.area);
     const todo=list.filter(c=>!filled[c]);
     open(t('白地図で腕試し','Blank map'),`
       <div class="blank-main">
-      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area===8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
+      <div class="atlas"><svg viewBox="0 0 1000 1000">${codes.map(c=>`<path d="${pref(c).d}" data-code="${c}" fill="${filled[c]?'#51bba0':(!round.area || round.area>=8 || list.includes(c))?'white':'#cbdce2'}" stroke="#597897" stroke-width="1.7" tabindex="0" role="button" aria-label="${t('地図の区画','Map area')} ${+c}"/>`).join('')}</svg></div>
       <button type="button" class="atlas-lens atlas-bottom-left" data-sign="+" aria-label="${t('地図を拡大','Zoom in')}"></button>
       <div class="blank-controls">
       <p class="blank-pick"><select aria-label="${capital?t('県庁所在地','Capital'):t('都道府県','Prefecture')}"></select><button class="round-results" hidden>${t('結果','Results')}</button> <button class="zoom">＋</button> <b></b></p>
@@ -684,7 +734,8 @@
       </div>
       <div>
       <div class="orders">${Object.entries(modes).map(([key,label])=>
-        `<button data-order="${key}" aria-pressed="${key===(state[modeKey] || 'north')}">${label.replace('ランダム','<wbr>ランダム')}</button>`).join('')}</div></div>
+        `<button data-order="${key}" aria-pressed="${round.area!==weakArea && key===(state[modeKey] || 'north')}">${label.replace('ランダム','<wbr>ランダム')}</button>`).join('')}
+        <button type="button" class="weak-only" title="${weakHint}" aria-pressed="${round.area===weakArea}">${weakLabel}</button></div></div>
       <div class="area-grid" role="group" aria-label="${t('地域を選んでスタート','Start a new round')}">
         ${areas.slice(0,8).map((name,i)=>`<button type="button" data-area="${i}" aria-pressed="${i===round.area}">${name.replace('・','・<wbr>').replace(' & ',' &<wbr> ')}</button>`).join('')}
       </div>
@@ -702,6 +753,21 @@
     refreshLabels();
     function restart(mode=state[modeKey] || 'north',area=round.area,review=round.review) {
       startBlankRound(subject,mode,timer.enabled,area,review);
+    }
+    const baseArea=round.area>=8 ? (round.origin ?? 0) : round.area;
+    find('.weak-only').onclick=()=>{
+      // Freeze this set until the next restart, even when scores improve mid-round.
+      const weak=codes.filter(c=>(!baseArea || areaOf(c)===baseArea) &&
+        stats[c] && stats[c].right < stats[c].misses);
+      if (!weak.length) {
+        sheet(weakLabel,`<p>${weakEmpty}</p>`);
+        return;
+      }
+      restart(undefined,weakArea,weak);
+    };
+    function replayScope() {
+      // Older saved reviews have no origin. Resume with all 47 prefectures.
+      restart(undefined,baseArea,[]);
     }
     function retry(panel) {
       panel.close();
@@ -758,7 +824,7 @@
         total:list.length,misses,accuracy:pct,time:timer.elapsed?clockText(timer.elapsed):'',practice:timer.partial
       }));
       panel.querySelector('.view').onclick=()=>panel.close();
-      panel.querySelector('.again').onclick=()=>{panel.close();restart();};
+      panel.querySelector('.again').onclick=()=>{panel.close();replayScope();};
       if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);
       return panel;
     }
@@ -861,7 +927,7 @@
         const nextMode=state[next==='capitals'?'capitalBlankMode':'blankMode'] || 'north';
         timers[subject]={enabled:timer.enabled};
         state[mapKey]={};
-        startBlankRound(next,nextMode,timer.enabled,round.area===8?0:round.area);
+        startBlankRound(next,nextMode,timer.enabled,round.area>=8?0:round.area);
       };
     });
     let frame;
@@ -958,9 +1024,9 @@
     update();
     select.onchange=()=>{delete msg.dataset.miss;msg.textContent='';};
     setupBlankZoom(svg,find('.zoom'),round.area>=1 && round.area<=7 ? list : null);
-    dlg.querySelector('.blank-reset').onclick=()=>restart();
+    dlg.querySelector('.blank-reset').onclick=replayScope;
     dlg.querySelectorAll('[data-order]').forEach(button=>{
-      button.onclick=()=>restart(button.dataset.order);
+      button.onclick=()=>round.area===weakArea ? restart(button.dataset.order,baseArea,[]) : restart(button.dataset.order);
     });
     function guess(event) {
       // Compare input timestamps across reloads, excluding rendering and storage work.
@@ -982,7 +1048,7 @@
         round.wrong[target]=(round.wrong[target]||0)+1;
         update();
         chime(missNotes);
-        record(target,false,capital);
+        recordAttempt(target,false);
         msg.dataset.miss=true;
         msg.textContent=t('もう一度！','Try another spot.');
         if(motion()) path.animate([{fill:'#fb9884'},{fill:getComputedStyle(path).fill}],450);
@@ -999,7 +1065,7 @@
       round.streak=(round.streak || 0)+1;
       playBlankCorrect(round.streak);
       blankMelody?.ripple?.(svg,window.__jpqCapitalPair(c)[2]);
-      record(c,true,capital);
+      recordAttempt(c,true);
       path.setAttribute('fill','#51bba0');
       msg.textContent='';
       addAnswer(c,true);
