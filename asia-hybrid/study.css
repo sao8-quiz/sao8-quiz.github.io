@@ -286,7 +286,7 @@
 @media (max-width: 600px) and (orientation: portrait) {
   #usaPanel.us-blank[open] { padding: 6px; gap: 4px; }
   .us-blank .us-board { --controls: 48px; }
-  #usaPanel.us-blank .us-lens { bottom: 4px; }
+  #usaPanel.us-blank .us-lens { bottom: 6px; }
   .us-blank .us-board .us-feedback { left: 50%; bottom: 52px; }
   .us-blank section { gap: 3px; }
 }
@@ -346,8 +346,10 @@ html[data-hybrid-night] #usaHome .us-atlas path[data-us="764"]{fill:#ffab5c}
   #usaPanel .us-actions button { min-width:0; font-size:12px; padding-inline:4px; }
   .us-actions { left:5px; gap:5px; }
 }
-@container (max-height: 440px) or ((max-width: 480px) and (max-height: 535px)) {
+@container (max-height: 440px) or (max-width: 600px) {
   #usaPanel .us-board .us-feedback { bottom:52px; left:50%; }
-  #usaPanel .us-actions { left:54px; bottom:7px; display:flex; gap:4px; }
+  #usaPanel .us-actions { left:54px; right:6px; bottom:8px; display:flex; justify-content:flex-end; gap:4px; }
   #usaPanel .us-actions button { min-width:0; font-size:clamp(10px,3.25cqw,14px); padding-inline:3px; }
 }
+
+#usaPanel.us-night #usReset { background:#20354b; }
