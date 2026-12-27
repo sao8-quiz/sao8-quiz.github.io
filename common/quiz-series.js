@@ -92,6 +92,18 @@ window.mountQuizSeries = function(button, host = null) {
   const groups = journey.some(([dir]) => dir === current)
     ? ['characters', 'study', 'japan']
     : ['study', 'characters', 'japan'];
+  // Muse's series tab advances twice before the next tap closes the panel.
+  const muse = button.id === 'museSeriesToggle';
+  const label = muse && button.firstChild;
+  const original = muse && label.textContent;
+  let pulse;
+  if(muse) style.textContent+=`
+    #museSeries[open] #museSeriesToggle {
+      white-space:nowrap; gap:.18em; font-size:min(2.95cqw,18px); letter-spacing:0;
+    }
+    #museSeries[open] #museSeriesToggle .muse-series-caret {transform:none}
+    #museSeries[open] #museSeriesToggle[data-series-page="3"] .muse-series-caret {display:none}
+  `;
   let page=0;
   function row(dir,name,area,suffix=tr('','en.html',cn?'?lang=zh-CN':'?lang=zh-TW')){
     const link=document.createElement('a');
@@ -145,6 +157,15 @@ window.mountQuizSeries = function(button, host = null) {
     }else if(host)host.open=!!page;
     button.dataset.seriesPage=String(page);
     button.setAttribute('aria-expanded',String(!!page));
+    if(muse){
+      const more = page>0 && page<groups.length;
+      label.textContent = !page ? original : more ? tr('次のシリーズ','Next series','下一系列')
+        : tr('閉じる','Close',cn?'关闭':'關閉');
+      pulse?.cancel();
+      if(more && matchMedia('(prefers-reduced-motion: no-preference)').matches)
+        pulse=button.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.38)'},{filter:'brightness(1)'}],
+          {duration:1100,iterations:2,easing:'ease-in-out'});
+    }
     box.hidden=!page;
     if(!page)return;
     const group = groups[page - 1];
