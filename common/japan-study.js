@@ -466,27 +466,36 @@
     frame.contentWindow.focus();
     frame.contentWindow.print();
   }
-  // Preserve the active pre-upgrade round once. Earlier rounds did not store exact counts.
+  // Cumulative counts alone cannot establish the order of past attempts.
+  // Within the saved round, misses for a question always precede its one correct answer.
   function initBlankStats() {
-    if (state.blankStats) return;
+    if (state.blankRecent) return;
+    const recent=state.blankRecent={places:{},capitals:{}};
     const subject=state.blankSubject==='capitals'?'capitals':'places';
-    const stats=state.blankStats={places:{},capitals:{}};
     const filled=subject==='places'?state.blank:state.blankCapitals;
     for (const c of codes) {
-      const misses=Number(state.mapRound?.wrong?.[c])||0;
-      if (filled[c] || misses) stats[subject][c]={right:filled[c]?1:0,misses};
+      const misses=state.mapRound?.wrong?.[c] || 0;
+      if (filled[c] || misses) {
+        recent[subject][c]=('0'.repeat(Math.min(10,misses))+(filled[c]?'1':'')).slice(-10);
+      }
     }
     save();
   }
+  function isWeak(history) {
+    if (!history) return false;
+    const correct=history.split('1').length-1;
+    return correct*10 < history.length*9;
+  }
   function weakText() {
-    return ({
-      ja:['苦手のみ','正答率50％未満の問題だけで再スタート','この範囲に正答率50％未満の問題はありません。未回答は対象外です。'],
-      en:['Weak only','Restart with accuracy below 50%','No questions below 50% in this area. Unanswered questions are excluded.'],
-      'zh-TW':['只練弱項','只練正確率低於 50% 的題目','這個範圍沒有正確率低於 50% 的題目。未作答的不計。'],
-      'zh-CN':['只练弱项','只练正确率低于 50% 的题目','这个范围没有正确率低于 50% 的题目。未作答的不计。'],
-      ko:['약점만','정답률 50% 미만만 다시 풀기','이 지역에는 정답률이 50% 미만인 문제가 없습니다. 풀지 않은 문제는 제외됩니다.'],
-      es:['Difíciles','Repetir solo preguntas con menos del 50 % de aciertos','No hay preguntas con menos del 50 % de aciertos en esta zona. Las preguntas sin responder no cuentan.']
-    })[document.documentElement.lang] || [t('苦手のみ','Weak only'),'< 50%','—'];
+    const labels={
+      ja:['苦手のみ','各問題の直近10回の正答率が90％未満なら出題。10回未満は回答済みの分で判定します。','この範囲に直近10回の正答率が90％未満の問題はありません。未回答は対象外です。'],
+      en:['Weak only','Practice questions below 90% over the last 10 attempts per question, or all attempts if fewer.','No questions below 90% in the last 10 attempts in this area. Unanswered questions are excluded.'],
+      'zh-TW':['只練弱項','只練最近10次正確率低於90%的題目。未滿10次按實際次數計算。','這個範圍沒有最近10次正確率低於90%的題目。未作答的不計。'],
+      'zh-CN':['只练弱项','只练最近10次正确率低于90%的题目。不足10次按实际次数计算。','这个范围没有最近10次正确率低于90%的题目。未作答的不计。'],
+      ko:['약점만','최근 최대 10회 정답률이 90% 미만인 문제만 다시 풀기','이 지역에는 최근 최대 10회 정답률이 90% 미만인 문제가 없습니다. 풀지 않은 문제는 제외됩니다.'],
+      es:['Difíciles','Practica las preguntas con menos del 90 % de aciertos en los últimos 10 intentos o los que lleves.','En esta zona no hay preguntas con menos del 90 % de aciertos en los últimos 10 intentos. Las preguntas sin responder no cuentan.']
+    };
+    return labels[document.documentElement.lang] || labels[en?'en':'ja'];
   }
   function startBlankRound(subject,mode,enabled,area=0,review=[]) {
     // A review is a temporary subset. Keep its original scope across nested reviews and reloads.
@@ -590,14 +599,12 @@
     const orderKey=capital?'capitalBlankOrder':'blankOrder';
     const modeKey=capital?'capitalBlankMode':'blankMode';
     initBlankStats();
-    const stats=state.blankStats[subject];
+    const stats=state.blankRecent[subject];
     const [weakLabel,weakHint,weakEmpty]=weakText();
     const weakArea=9;
     areas[weakArea]=weakLabel;
     function recordAttempt(c,ok) {
-      const score=stats[c] ||= {right:0,misses:0};
-      if (ok) score.right++;
-      else score.misses++;
+      stats[c]=((stats[c] || '')+(ok?'1':'0')).slice(-10);
       record(c,ok,capital);
     }
     const round=state.mapRound ||= {area:0,wrong:{}};
@@ -664,7 +671,7 @@
     find('.weak-only').onclick=()=>{
       // Freeze this set until the next restart, even when scores improve mid-round.
       const weak=codes.filter(c=>(!baseArea || areaOf(c)===baseArea) &&
-        stats[c] && stats[c].right < stats[c].misses);
+        isWeak(stats[c]));
       if (!weak.length) {
         sheet(weakLabel,`<p>${weakEmpty}</p>`);
         return;
@@ -674,10 +681,6 @@
     function replayScope() {
       // Older saved reviews have no origin. Resume with all 47 prefectures.
       restart(undefined,baseArea,[]);
-    }
-    function retry(panel) {
-      panel.close();
-      restart('north',8,Object.keys(round.wrong));
     }
     function showFeedback(panel) {
       const badge=document.createElement('span');
@@ -722,7 +725,6 @@
         ${line(t('ミス','Mistakes'),misses)}
         ${line(t('正答率','Accuracy'),pct+'%')}
         ${round.record && state.blankBest[subject]===timer.elapsed?'<p class="record">★ '+t('自己ベスト更新！','New personal best!')+'</p>':''}
-        ${misses?`<button class="wide primary retry">${t('間違えた問題だけ復習','Retry missed questions')} (${Object.keys(round.wrong).length})</button>`:''}
         <button class="wide view">${t('地図を見る','View map')}</button>
         <button class="wide again">${t('もう一度','Play again')}</button>`,true);
       if (window.blankShareLink) panel.querySelector('.view').before(window.blankShareLink({
@@ -731,7 +733,6 @@
       }));
       panel.querySelector('.view').onclick=()=>panel.close();
       panel.querySelector('.again').onclick=()=>{panel.close();replayScope();};
-      if(misses) panel.querySelector('.retry').onclick=()=>retry(panel);
       return panel;
     }
     dlg.querySelectorAll('[data-area]').forEach(button=>{
