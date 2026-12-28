@@ -207,8 +207,8 @@ if ('serviceWorker' in navigator) {
 #museRecordDialog .record-best{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff15}
 #museRecordDialog .record-note{margin-top:14px;border-top:1px solid #e9bb6244;padding-top:10px}
 @media(max-width:360px){#museRecordDialog .record-inner{padding:12px 10px}#museRecordDialog .record-cell{padding:8px}#museRecordDialog .record-cell strong{font-size:1.08rem}}
-/* Keep the five-character plaque caption on one line on narrow phones. */
-#museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
+/* Two-line play-record plaque: keep both lines inside the existing height. */
+#museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);line-height:1.08;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
 
 /* Match the Rock title's vertical layout (1.45:1 rows, 32.5%–51%),
    retaining the Muse pilot's two equal columns on the second row. */
@@ -1560,7 +1560,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
-      <button type="button" id="musePlayRecordBtn" class="muse-plaque" aria-haspopup="dialog"><span>プレイ記録</span></button>
+      <button type="button" id="musePlayRecordBtn" class="muse-plaque" aria-haspopup="dialog"><span>プレイ記録<br>習熟度マップ</span></button>
       <button type="button" id="museFresh" class="muse-plaque" title="記録を残してやり直す"><span>もう一度<br>最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </nav>
