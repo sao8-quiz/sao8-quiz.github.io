@@ -256,7 +256,7 @@ window.mainRecords = (() => {
         if(done&&!run.done&&total===count&&!run.partial&&!y[1]&&!['weak','capitalWeak'].includes(mode)&&run.ms>0){
           d.best[mode]=Math.min(d.best[mode]||Infinity,run.ms);
         }
-        if(game==='usa'&&done&&!run.done&&total===50){(d.medalFullModes||={})[mode]=true;if(y[1]===0)d.medalPerfect=true;}
+        if(done&&!run.done&&total===count){(d.medalFullModes||={})[mode]=true;if(y[1]===0)d.medalPerfect=true;}
         run.done=done;
         const row={id:run.id,updated:Date.now(),mode,correct:run.correct,wrong:run.wrong,ms:run.ms,answered:Math.min(total,answered(b)),total,done,partial:run.partial};
         const rows=d.history[mode]||[];
@@ -265,7 +265,7 @@ window.mainRecords = (() => {
       }
     }else if(changedQuestion||dc<0||dw<0)clock.ms=0;
     clock.mode=mode;clock.last=performance.now();
-    if(dirty){if(game==='usa')collectLearningMedals(d);save(d);}
+    if(dirty){collectLearningMedals(d);save(d);}
   }
   const originalSet=mainRecords.set;
   mainRecords.set=function(name,value){
@@ -376,8 +376,8 @@ window.mainRecords = (() => {
     if(!rows.length)body.append(el('p','lr-note',L('empty')));
     for(const r of rows){const line=el('div','lr-history');const head=el('div','lr-list');head.append(el('b','',modeName(r.mode)),el('span','',new Date(r.updated).toLocaleDateString(locale())));line.append(head,el('div','lr-note',L(r.done?'done':'ongoing')+' · '+r.answered+'/'+r.total+' · '+L('correct')+' '+r.correct+' / '+L('wrong')+' '+r.wrong+' · '+percent(pct(r.correct,r.wrong))+' · '+duration(r.ms)+(r.partial?' · '+L('partial'):'')));body.append(line);}
   }
-// US learning-edition pilot. Reuse the character edition's original souvenir atlas art.
-  const learningMedals=[
+// Learning-edition gold medals reuse the character editions' original souvenir atlas art.
+  const usaLearningMedals=[
     {id:'start',sheet:'food',tile:8,n:['フロリダのオレンジ','Florida orange','佛州柳橙','佛州柳橙','플로리다 오렌지','Naranja de Florida'],r:['初めてクイズに回答する','Answer your first quiz question','首次回答測驗題目','首次回答测验题目','첫 문제에 답하기','Responde tu primera pregunta']},
     {id:'fifty',sheet:'food',tile:37,n:['プレッツェル','Pretzel','蝴蝶餅','蝴蝶饼','프레첼','Pretzel'],r:['累計50問正解する','Answer 50 questions correctly','累計答對50題','累计答对50题','누적 50문제 정답','50 respuestas correctas']},
     {id:'hundred',sheet:'travel',tile:41,n:['カウボーイハット','Cowboy hat','牛仔帽','牛仔帽','카우보이 모자','Sombrero vaquero'],r:['累計100問正解する','Answer 100 questions correctly','累計答對100題','累计答对100题','누적 100문제 정답','100 respuestas correctas']},
@@ -391,17 +391,41 @@ window.mainRecords = (() => {
     {id:'space',sheet:'travel',tile:33,n:['宇宙飛行士','Astronaut','太空人頭盔','太空人头盔','우주비행사','Astronauta'],r:['累計1000問正解する','Answer 1,000 questions correctly','累計答對1000題','累计答对1000题','누적 1000문제 정답','1.000 respuestas correctas']},
     {id:'rocket',sheet:'rocket',tile:0,n:['栄光の宇宙ロケット','Rocket to the stars','榮耀太空火箭','荣耀太空火箭','우주 로켓','Cohete hacia las estrellas'],r:['他の11枚の金メダルをすべて獲得する','Collect all other 11 gold medals','收集其餘11枚金牌','收集其余11枚金牌','나머지 금메달 11개 획득','Consigue las otras 11 medallas']}
   ];
-  const paidLearning=()=>game==='usa'&&(window.hybridPurchase?.full===true||window.usStudy?.trial===false);
+
+  // The same award IDs and thresholds across four independent learning records.
+  const regionalLearningArt={"japan":[{"sheet":"food","tile":1,"n":["青森のりんご","Aomori apple","青森蘋果","青森苹果","아오모리 사과","Manzana de Aomori"]},{"sheet":"food","tile":6,"n":["赤べこ","Akabeko doll","紅牛玩偶","红牛玩偶","아카베코","Muñeco akabeko"]},{"sheet":"travel","tile":25,"n":["京扇子","Kyoto folding fan","京扇子","京扇子","교토 부채","Abanico de Kioto"]},{"sheet":"travel","tile":8,"n":["日光の眠り猫","Nikko sleeping cat","日光眠貓","日光眠猫","닛코의 잠자는 고양이","Gato dormido"]},{"sheet":"food","tile":12,"n":["江戸切子","Edo cut glass","江戶切子","江户切子","에도 키리코","Cristal Edo Kiriko"]},{"sheet":"travel","tile":31,"n":["大しめ縄","Sacred straw rope","大注連繩","大注连绳","금줄","Cuerda sagrada"]},{"sheet":"travel","tile":16,"n":["金箔の屏風","Gold-leaf screen","金箔屏風","金箔屏风","금박 병풍","Biombo dorado"]},{"sheet":"travel","tile":23,"n":["真珠の首飾り","Pearl necklace","珍珠項鍊","珍珠项链","진주 목걸이","Collar de perlas"]},{"sheet":"travel","tile":41,"n":["南蛮船の模型","Portuguese ship","南蠻船模型","南蛮船模型","포르투갈 범선","Barco portugués"]},{"sheet":"travel","tile":22,"n":["金のしゃちほこ","Golden shachi","金鯱","金鯱","금빛 샤치호코","Shachi dorado"]},{"sheet":"travel","tile":26,"n":["大阪城","Osaka Castle","大阪城","大阪城","오사카성","Castillo de Osaka"]},{"sheet":"travel","tile":21,"n":["富士山","Mount Fuji","富士山","富士山","후지산","Monte Fuji"]}],"europe":[{"sheet":"food","tile":15,"n":["クロワッサン","Croissant","可頌","可颂","크루아상","Cruasán"]},{"sheet":"food","tile":32,"n":["チューリップ","Tulip","鬱金香","郁金香","튤립","Tulipán"]},{"sheet":"food","tile":3,"n":["バイオリン","Violin","小提琴","小提琴","바이올린","Violín"]},{"sheet":"travel","tile":23,"n":["ゴンドラ","Gondola","貢多拉船","贡多拉船","곤돌라","Góndola"]},{"sheet":"travel","tile":12,"n":["バイキング船","Viking ship","維京船","维京船","바이킹 배","Barco vikingo"]},{"sheet":"travel","tile":25,"n":["ファドゥーツ城","Vaduz Castle","瓦杜茲城堡","瓦杜兹城堡","파두츠성","Castillo de Vaduz"]},{"sheet":"travel","tile":27,"n":["大公の冠","Grand ducal crown","大公冠冕","大公冠冕","대공의 관","Corona gran ducal"]},{"sheet":"travel","tile":44,"n":["スイスの腕時計","Swiss watch","瑞士手錶","瑞士手表","스위스 시계","Reloj suizo"]},{"sheet":"travel","tile":32,"n":["風車の模型","Windmill","風車","风车","풍차","Molino de viento"]},{"sheet":"travel","tile":18,"n":["パルテノン神殿","Parthenon","帕德嫩神殿","帕特农神庙","파르테논 신전","Partenón"]},{"sheet":"food","tile":19,"n":["サン・ピエトロ大聖堂","St. Peter’s Basilica","聖伯多祿大殿","圣伯多禄大殿","성 베드로 대성전","Basílica de San Pedro"]},{"sheet":"travel","tile":15,"n":["エッフェル塔","Eiffel Tower","艾菲爾鐵塔","埃菲尔铁塔","에펠탑","Torre Eiffel"]}],"asia":[{"sheet":"food","tile":8,"n":["小籠包","Xiaolongbao","小籠包","小笼包","샤오룽바오","Xiaolongbao"]},{"sheet":"food","tile":7,"n":["パンダのぬいぐるみ","Panda plushie","熊貓玩偶","熊猫玩偶","판다 인형","Panda de peluche"]},{"sheet":"travel","tile":7,"n":["景徳鎮の青花磁器","Blue and white porcelain","景德鎮青花瓷","景德镇青花瓷","징더전 청화백자","Porcelana azul y blanca"]},{"sheet":"travel","tile":8,"n":["平渓の天灯","Pingxi sky lantern","平溪天燈","平溪天灯","핑시 천등","Farol de Pingxi"]},{"sheet":"travel","tile":24,"n":["マーライオン","Merlion","魚尾獅","鱼尾狮","멀라이언","Merlión"]},{"sheet":"travel","tile":17,"n":["ペトロナスツインタワー","Petronas Towers","雙峰塔","双峰塔","페트로나스 트윈 타워","Torres Petronas"]},{"sheet":"food","tile":28,"n":["黄金の馬の置物","Golden horse figurine","金馬擺飾","金马摆件","황금 말 장식품","Figura de caballo dorado"]},{"sheet":"food","tile":4,"n":["ルビー","Ruby","紅寶石","红宝石","루비","Rubí"]},{"sheet":"travel","tile":29,"n":["サマルカンドの青いドーム","Samarkand dome","撒馬爾罕藍穹頂","撒马尔罕蓝穹顶","사마르칸트 돔","Cúpula de Samarcanda"]},{"sheet":"travel","tile":5,"n":["アンコールワット","Angkor Wat","吳哥窟","吴哥窟","앙코르와트","Angkor Wat"]},{"sheet":"travel","tile":9,"n":["タージ・マハル","Taj Mahal","泰姬瑪哈陵","泰姬陵","타지마할","Taj Mahal"]},{"sheet":"travel","tile":20,"n":["エベレスト","Everest","聖母峰","珠穆朗玛峰","에베레스트","Everest"]}]};
+  const regionalNames={
+    japan:['全47都道府県','all 47 prefectures','全日本47都道府縣','全日本47都道府县','47개 도도부현 전체','las 47 prefecturas'],
+    europe:['全49か国・地域','all 49 countries and regions','歐洲全部49個國家與地區','欧洲全部49个国家与地区','49개 국가 및 지역 전체','los 49 países y regiones'],
+    asia:['全30か国・地域','all 30 countries and regions','亞洲全部30個國家與地區','亚洲全部30个国家与地区','30개 국가 및 지역 전체','los 30 países y regiones']
+  };
+  function regionalRules(i,fallback){
+    const names=regionalNames[game];if(!names)return fallback;
+    const [ja,en,tw,cn,ko,es]=names;
+    if(i===3)return [ja+'をクリアする','Complete '+en+' in one quiz','完成'+tw+'的測驗','完成'+cn+'的测验',ko+' 완료','Completa '+es];
+    if(i===4)return [ja+'をノーミスでクリアする','Complete '+en+' without a mistake',tw+'全部答對',cn+'全部答对',ko+' 무오답 완료','Completa '+es+' sin errores'];
+    if(i===5)return [ja+'を習得する（各地域3回答以上・正答率80%以上）','Master '+en+' (3+ answers and 80%+ accuracy per region)','掌握'+tw+'（每地區作答3次以上、正確率80%以上）','掌握'+cn+'（每地区作答3次以上、正确率80%以上）',ko+' 습득 (각 3회 이상, 80% 이상)','Domina '+es+' (3+ respuestas y 80%+ por región)'];
+    if(i===9)return ['3種類のモードで'+ja+'をクリアする','Complete '+en+' in 3 different modes','以3種不同模式完成'+tw,'以3种不同模式完成'+cn,'서로 다른 3개 모드에서 '+ko+' 완료','Completa '+es+' en 3 modos'];
+    return fallback;
+  }
+  const learningMedals=game==='usa'?usaLearningMedals:usaLearningMedals.map((m,i)=>({...m,...regionalLearningArt[game][i],r:regionalRules(i,m.r)}));
+  const paidLearning=()=>window.hybridPurchase?.full===true||({usa:window.usStudy,europe:window.euStudy,asia:window.asiaStudy}[game]?.trial===false);
+  const learningMedalAtlases={
+    usa:{prefix:'muse',food:[10,5],travel:[7,7]},
+    japan:{prefix:'sana',food:[8,6],travel:[7,7]},
+    europe:{prefix:'rock',food:[7,7],travel:[7,7]},
+    asia:{prefix:'deep',food:[5,6],travel:[5,6]}
+  };
+
   function collectLearningMedals(d){
-    if(game!=='usa')return false;
     const before=JSON.stringify([d.learningMedals,d.medalFullModes,d.medalPerfect]);
     const earned=d.learningMedals||={},completed=d.medalFullModes||={};
     // Backfill genuine full-map completions from the existing journal; never count a short regional run.
     for(const [m,rows] of Object.entries(d.history||{}))for(const r of rows||[]){
-      if(r.done&&r.total===50){completed[m]=true;if(!r.partial&&r.wrong===0) d.medalPerfect=true;}
+      if(r.done&&r.total===count){completed[m]=true;if(!r.partial&&r.wrong===0) d.medalPerfect=true;}
     }
     const a=d.all||{},n=Object.keys(completed).length;
-    const pairs=mergedMap(d),mastered=Object.values(pairs).filter(v=>classification(v)===3).length>=50;
+    const pairs=mergedMap(d),mastered=Object.values(pairs).filter(v=>classification(v)===3).length>=count;
     const paid=paidLearning();
     const requirements=[num(a.correct)+num(a.wrong)>0,num(a.correct)>=50,num(a.correct)>=100,n>0,!!d.medalPerfect,mastered,paid,num(a.correct)>=250,num(a.correct)>=500,n>=3,num(a.correct)>=1000];
     learningMedals.forEach((m,i)=>{
@@ -418,8 +442,8 @@ window.mainRecords = (() => {
       for(const c of ['lr-rocket-flame','lr-rocket-fins','lr-rocket-body','lr-rocket-window'])rocket.append(el('span',c));
       center.append(rocket);
     }else{
-      const image=el('span','lr-medal-sprite'),n=m.sheet==='food'?10:7,rows=m.sheet==='food'?5:7;
-      image.style.backgroundImage='url("/common/muse-'+(m.sheet==='food'?'gifts':'travel')+'.webp")';
+      const image=el('span','lr-medal-sprite'),atlas=learningMedalAtlases[game],[n,rows]=atlas[m.sheet];
+      image.style.backgroundImage='url("/common/'+atlas.prefix+'-'+(m.sheet==='food'?'gifts':'travel')+'.webp")';
       image.style.backgroundSize=(n*100)+'% '+(rows*100)+'%';
       image.style.backgroundPosition=(m.tile%n*100/(n-1))+'% '+(Math.floor(m.tile/n)*100/(rows-1))+'%';
       center.append(image);
@@ -455,7 +479,7 @@ window.mainRecords = (() => {
       panel.append(close,art,name,rule,info);
       if(locked){
         const buy=el('button','lr-medal-buy',tr('購入版について','About the full version','關於完整版','关于完整版','정식판 안내','Acerca de la versión completa'));
-        buy.type='button';buy.onclick=()=>{hide();dialog.close();document.querySelector('#usaHome [data-go=buy]')?.click();};panel.append(buy);
+        buy.type='button';buy.onclick=()=>{hide();dialog.close();document.querySelector('#plainTitle .pt-buy,#usaHome [data-go=buy]')?.click();};panel.append(buy);
       }
       backdrop.setAttribute('aria-label',medalName(m));backdrop.replaceChildren(panel);backdrop.hidden=false;close.focus({preventScroll:true});
     }
@@ -472,7 +496,7 @@ window.mainRecords = (() => {
 
   function render(){
     const data=journal(),s=selected==='all'?data.all:data.byMode[selected]||stats();
-    if(game==='usa'&&collectLearningMedals(data))save(data);
+    if(collectLearningMedals(data))save(data);
     dialog.replaceChildren();
     const head=el('header','lr-head'),title=el('h2','',L('record')),sub=el('span','',titleName()),close=el('button','lr-close','×');close.type='button';close.setAttribute('aria-label',L('close'));close.onclick=()=>dialog.close();head.append(title,sub,close);
     const inner=el('div','lr-scroll'),label=el('label','lr-label',L('mode')),select=el('select');select.id='learningRecordMode';label.htmlFor=select.id;
@@ -485,7 +509,7 @@ window.mainRecords = (() => {
     if(view==='graph')renderGraph(body,data,s);else if(view==='history')renderHistory(body,data);else renderMap(body,data,s);
     inner.append(summary,tabs,body,el('p','lr-note',L('notes')));
     if(failed)inner.append(el('p','lr-note',L('notSaved')));
-    if(game==='usa')dialog.append(head,learningMedalCollection(data),inner);else dialog.append(head,inner);
+    dialog.append(head,learningMedalCollection(data),inner);
   }
   let returnFocus;
   function open(button){
