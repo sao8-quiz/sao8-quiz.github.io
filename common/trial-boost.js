@@ -1013,13 +1013,25 @@
       .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { right: 54px; }
       ${game === 'japan-sana' ? `
       .map-stage #zoomToggle.zoom-toggle {
-        left: 0;
+        left: clamp(0px, 10vw - 33px, 5px);
         right: auto;
         transform-origin: top left;
       }
-      .map-stage #zoomToggle:not([hidden]) ~ #mapLangSwitch { top: 50px; left: 0; }
+      .map-stage #zoomToggle:not([hidden]) ~ #mapLangSwitch { top: 50px; left: clamp(0px, 10vw - 33px, 5px); }
       .map-stage:has(#zoomToggle:not([hidden])) #geoLabels .reg[x="150"][y="52"] { transform: translateX(155px); }
-      .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { left: 50px; }
+      .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { left: 55px; }
+      .map-stage #levelRule {
+        left: 56px;
+        top: 38px;
+        max-width: calc(100% - 64px);
+        box-sizing: border-box;
+        padding: 6px 9px;
+      }
+      .map-stage #levelRule .lr-line {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
       ` : ''}
     }`;
   document.head.appendChild(style);
