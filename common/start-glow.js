@@ -394,7 +394,7 @@
 /* The Japanese and English Sana pages share direct language links. */
 if (document.getElementById('sanaTitle') && document.getElementById('sanaStart') && new URLSearchParams(location.search).get('lang')!=='zh-CN') {
   const localeScript = document.createElement('script');
-  localeScript.src = new URL('../japan-sana/sana-tw.js?v=3', document.currentScript.src).href;
+  localeScript.src = new URL('../japan-sana/sana-tw.js?v=sanaCompact1', document.currentScript.src).href;
   document.head.appendChild(localeScript);
 }
 
