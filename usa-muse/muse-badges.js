@@ -90,6 +90,14 @@
     let section=document.getElementById('museBadgeCollection');
     if(!section){
       section=node('section','muse-pin-collection');section.id='museBadgeCollection';filter.before(section);
+      // Bring the existing, localized game name into the header beside the title.
+      const recordHead=dialog.querySelector('.record-head');
+      const gameTitle=dialog.querySelector('.record-inner > .record-sub');
+      const close=recordHead?.querySelector('.record-close');
+      if(gameTitle&&close){
+        gameTitle.className+=' record-title-inline';
+        close.before(gameTitle);
+      }
       // Keep the title and the 12-pin collection outside the scrolling records.
       const scroll=node('div','muse-record-scroll');filter.before(scroll);
       while(scroll.nextSibling)scroll.append(scroll.nextSibling);
