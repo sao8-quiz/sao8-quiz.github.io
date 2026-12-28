@@ -4498,7 +4498,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     return { mode: mode, queue: [], idx: 0, answered: {}, correct: 0, wrong: 0, streak: 0, total: codes.length, weakProgress: {} };
   }
 
-  function buildQueue(mode) {
+  function buildQueue(mode, retryCodes) {
     if (isRegionFiltered(mode)) {
       var regionCodes = reverseRegionCodes();
       if (regionCodes.length) return shuffle(regionCodes);
@@ -4513,7 +4513,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       return codes.slice().sort(function (a, b) { return DATA[a].kana < DATA[b].kana ? -1 : 1; });
     }
     if (mode === "weak" || mode === "capitalWeak") {
-      var wl = mode === "capitalWeak" ? capitalWeakCodes() : weakCodes();
+      var wl = retryCodes || (mode === "capitalWeak" ? capitalWeakCodes() : weakCodes());
       if (!wl.length) return shuffle(codes);
       var expanded = [];
       wl.forEach(function (c) {
@@ -4608,7 +4608,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     Object.keys(game.answered || {}).forEach(function (c) { addFlagPin(c, false); });
   }
 
-  function startMode(mode, forceFresh) {
+  function startMode(mode, forceFresh, retryCodes) {
     sanaPose("idle");
     stopAutoTour();
     allStates.mode = mode;
@@ -4618,7 +4618,8 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       game = saved;
     } else {
       game = freshGameState(mode);
-      game.queue = buildQueue(mode);
+      game.queue = buildQueue(mode, retryCodes);
+      if (mode === "weak" || mode === "capitalWeak") game.total = new Set(game.queue).size;
       // 地域限定のLv.4は出題数が47より少ないので、進捗表示（X/47）がおかしくならないよう
       // 実際のキュー件数をtotalにする（「全国」選択時は従来通り47のまま）。
       if (isRegionFiltered(mode)) game.total = game.queue.length;
@@ -5922,7 +5923,11 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       closeRestartConfirm();
       startMode(game.mode, true);
     });
-    els.restartBtn.addEventListener("click", function () { startMode(game.mode, true); });
+    els.restartBtn.addEventListener("click", function () {
+      // 正解で苦手リストが変わっても、直前の出題範囲で復習する。
+      var retry = game.mode === "weak" || game.mode === "capitalWeak";
+      startMode(game.mode, true, retry ? Array.from(new Set(game.queue)) : null);
+    });
     if (els.prevRegionBtn) els.prevRegionBtn.addEventListener("click", function () { stepReverseRegion(-1); });
     if (els.nextRegionBtn) els.nextRegionBtn.addEventListener("click", function () { stepReverseRegion(1); });
 
