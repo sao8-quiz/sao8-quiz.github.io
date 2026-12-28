@@ -314,3 +314,11 @@
   #usaPanel .us-actions { display:flex; gap:4px; bottom:8px; }
   #usaPanel .us-actions button { font-size:clamp(10px,3.25cqw,14px); padding-inline:3px; }
 }
+
+/* Keep the enlarged zoom control clear of Maine on phones. */
+@media (max-width: 600px) {
+  #zoomToggle.zoom-toggle {
+    transform: translateY(-8px) scale(1.5);
+    transform-origin: center;
+  }
+}
