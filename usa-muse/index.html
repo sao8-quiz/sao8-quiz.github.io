@@ -209,9 +209,26 @@ if ('serviceWorker' in navigator) {
 @media(max-width:360px){#museRecordDialog .record-inner{padding:12px 10px}#museRecordDialog .record-cell{padding:8px}#museRecordDialog .record-cell strong{font-size:1.08rem}}
 /* Keep the five-character plaque caption on one line on narrow phones. */
 #museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
-/* Match the secondary title plaques without shrinking the Start button. */
-#museTitle #musePlayRecordBtn,#museTitle #museFresh{height:60%;align-self:center;padding:2px 3px}
-#museTitle #museFresh span{font-size:clamp(8px,2.7cqw,15px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.015em}
+/* Two equal columns and a compact title stack: each secondary plaque is
+   exactly 22.85% wide and 5.1% tall, with the existing .7% vertical gap. */
+#museTitle .muse-splash nav.muse-splash-menu{
+  top:32.5%!important;bottom:auto!important;height:14.7%!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,8.9fr) minmax(0,5.1fr)!important;
+  gap:1.2423cqw .8cqw!important
+}
+#museTitle #musePlayRecordBtn,#museTitle #museFresh{height:auto;align-self:stretch;padding:2px}
+#museTitle #museFresh span{font-size:clamp(7px,2.55cqw,14px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.015em}
+/* Move all subsequent small rows together; keep their sizes and alignment. */
+#museTitle .muse-splash #purchaseGuide #purchaseGuideToggle,
+#museTitle .muse-splash #museSeries #museSeriesToggle{top:47.9%!important}
+#museTitle .muse-splash #mapQuizTitleHelp #mapQuizTitleHelpToggle,
+#museTitle .muse-splash #officialLinks #officialLinksToggle{top:53.7%!important}
+#museTitle .muse-splash #mapQuizTitleInstall #mapQuizTitleInstallToggle,
+#museTitle .muse-splash #museTitleVoice{top:59.5%!important}
+#museTitle .muse-splash #muGifts #muGiftOpen,
+#museTitle .muse-splash #titleProfile #titleProfileToggle{top:65.3%!important}
+#museTitle .muse-splash #museSeries .muse-series-panel{top:46.8%!important;bottom:37.9%!important}
 
 </style>
 </head>
