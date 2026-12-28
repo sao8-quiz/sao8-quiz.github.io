@@ -35,12 +35,14 @@
 (function(){
   var C = window.TB_CONFIG || {};
   // Match the existing source game's purchase entitlement (same origin/browser).
+  const rareEntitlements={"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
   function rareUnlocked(sender){
-    if(sender!=='deep')return false;
-    try{return localStorage.getItem('sao8_asia_deep_unlock')=== '1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb';}catch(e){return false;}
+    const entry=Object.prototype.hasOwnProperty.call(rareEntitlements,sender)?rareEntitlements[sender]:null;
+    if(!entry)return false;
+    try{return localStorage.getItem(entry[0])===entry[1];}catch(e){return false;}
   }
   function rarePick(sender,normal,src,album,onGround){
-    if(!sender||!album||!src?.rareItems?.length||!rareUnlocked(sender.k))return normal;
+    if(!sender||!C.friendKeys?.includes(sender.k)||!album||!src?.rareItems?.length||!rareUnlocked(sender.k))return normal;
     const pool=album.missingRare(src.rareItems).filter(g=>!onGround.includes(g[2]));
     if(!pool.length||Math.random()>=0.05)return normal;
     return pool[Math.floor(Math.random()*pool.length)];
@@ -804,10 +806,10 @@
           const item=items[i],have=!!item&&rareIds.includes(item[2]),btn=document.createElement('button');
           btn.type='button';btn.className='muRareSlot'+(have?' owned':'');btn.disabled=!have;
           const pic=document.createElement('span');
-          if(item){pic.className='muRarePicture';src.paint(pic,item);pic.removeAttribute('aria-label');}
+          if(have){pic.className='muRarePicture';src.paint(pic,item);pic.removeAttribute('aria-label');}
           else{pic.className='muRareUnknown';pic.textContent='?';}
           pic.setAttribute('aria-hidden','true');
-          const caption=document.createElement('span');caption.className='muRareName';caption.textContent=item?item[4].product:rt[6];btn.append(pic,caption);
+          const caption=document.createElement('span');caption.className='muRareName';caption.textContent=have?item[4].product:'?';btn.append(pic,caption);
           if(!have&&(!ready||!item)){const lock=document.createElement('span');lock.className='muRareLock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');btn.append(lock);}
           if(have)btn.onclick=()=>openRare(src,item);
           slots.append(btn);
@@ -929,7 +931,10 @@
       grid.replaceChildren();info.textContent=hint;cardButton.hidden=true;
     }
     readRare(); // Reconcile the reset sentinel before any new normal souvenir is collected.
-    return {prioritize,collect,reset,track,missingRare};
+    return {prioritize,collect,reset,track,missingRare,
+      pickRare:(sender,normal,onGround)=>rarePick(sender,normal,catalog(sender.k),{missingRare},onGround),
+      canDropRare:(sender,item,onGround)=>!!sender&&C.friendKeys.includes(sender.k)&&rareUnlocked(sender.k)&&
+        !!catalog(sender.k)?.rareItems?.some(g=>g[2]===item[2])&&missingRare([item]).length>0&&!onGround.includes(item[2])};
   }
 
   function initTitle(){
@@ -946,7 +951,7 @@
     ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js?v="+(key==="deep"?"rare1":"travel352");
+      catalog.src="../common/"+key+"-gifts.js?v=rare2";
 
       document.head.appendChild(catalog);
     });
@@ -1045,7 +1050,7 @@
     }
     function toss(f, gl, placed=false){
       if (gifts.length >= 3 || hidden() || (!placed && !box.classList.contains("in"))) return;
-      if(gl[4]?.rare && (!rareUnlocked(f.k)||gifts.some(g=>g.e===gl[2])))return;
+      if(gl[4]?.rare && !album?.canDropRare(f,gl,gifts.map(g=>g.e)))return;
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
       var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"+(gl[4]?.rare?" tb-rare":""); if (gl[4]) giftCatalog(f.k).paint(el,gl); else giftText(el, gl[2]);

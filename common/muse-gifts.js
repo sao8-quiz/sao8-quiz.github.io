@@ -132,7 +132,27 @@
     const [line,sub,title,close]=labels[locale] || labels.ja;
     return [line,sub,'muse-'+id,title,{i,close,place,product,art:id==='KY-bourbon'?bourbon:null}];
   });
+  // Rare collectibles are intentionally separate from normal souvenirs.
+  const rareSheet=new URL('rare-series-gifts.webp',document.currentScript.src).href;
+  const rareLocale=Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(locale));
+  const rareSender=["ミューちゃん","Mu","Mu","뮤","繆","缪"][rareLocale];
+  const rareLine=['レアお土産が届いたよ！','A rare gift for you!','¡Un regalo raro!','희귀 선물이에요!','稀有伴手禮來了！','稀有伴手礼来了！'][rareLocale];
+  const rareClose=['片づける','Collect','Guardar','수집','收藏','收藏'][rareLocale];
+  const rareItems=[["liberty",["金の自由の女神","Golden Statue of Liberty","Estatua de la Libertad dorada","황금 자유의 여신상","金色自由女神像","金色自由女神像"]],["rocket",["金のロケット","Golden Rocket","Cohete dorado","황금 로켓","金色火箭","金色火箭"]],["eagle",["金のハクトウワシ","Golden Bald Eagle","Águila calva dorada","황금 흰머리수리","金色白頭海鵰","金色白头海雕"]]].map(([id,translations],i)=>{
+    const product=translations[rareLocale];
+    return [rareLine,product,'muse-rare-'+id,rareSender+' · '+product,{rare:true,i:0+i,close:rareClose,place:rareSender,product}];
+  });
   function paint(el,gift){
+    if(gift[4].rare){
+      const i=gift[4].i,icon=document.createElement('span');
+      el.setAttribute('aria-label',gift[3]);
+      icon.setAttribute('aria-hidden','true');
+      icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:300% 300%;background-repeat:no-repeat';
+      icon.style.backgroundImage='url("'+rareSheet+'")';
+      icon.style.backgroundPosition=(i%3*50)+'% '+Math.floor(i/3)*50+'%';
+      el.appendChild(icon);
+      return;
+    }
     const {i}=gift[4];
     el.setAttribute('aria-label',gift[3]);
     const icon=document.createElement('span');
@@ -152,5 +172,5 @@
     }
     el.appendChild(icon);
   }
-  window.MuseGifts={items,paint};
+  window.MuseGifts={items,rareItems,paint};
 })();

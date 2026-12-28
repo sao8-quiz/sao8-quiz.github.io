@@ -130,7 +130,27 @@
     const tile=i>=originalCount?{sheet:travelSheet,slot:i-originalCount,cols:7}:null;
     return [line,sub,'rock-'+id,title,{i,close,place,product,...(tile?{tile}:{})}];
   });
+  // Rare collectibles are intentionally separate from normal souvenirs.
+  const rareSheet=new URL('rare-series-gifts.webp',document.currentScript.src).href;
+  const rareLocale=Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(locale));
+  const rareSender=["ロックちゃん","Rock","Rock","록","洛克","洛克"][rareLocale];
+  const rareLine=['レアお土産が届いたよ！','A rare gift for you!','¡Un regalo raro!','희귀 선물이에요!','稀有伴手禮來了！','稀有伴手礼来了！'][rareLocale];
+  const rareClose=['片づける','Collect','Guardar','수집','收藏','收藏'][rareLocale];
+  const rareItems=[["eiffel",["金のエッフェル塔","Golden Eiffel Tower","Torre Eiffel dorada","황금 에펠탑","金色艾菲爾鐵塔","金色埃菲尔铁塔"]],["crown",["金の王冠","Golden Royal Crown","Corona real dorada","황금 왕관","金色王冠","金色王冠"]],["rose",["金のバラ","Golden Rose","Rosa dorada","황금 장미","金色玫瑰","金色玫瑰"]]].map(([id,translations],i)=>{
+    const product=translations[rareLocale];
+    return [rareLine,product,'rock-rare-'+id,rareSender+' · '+product,{rare:true,i:6+i,close:rareClose,place:rareSender,product}];
+  });
   function paint(el,gift){
+    if(gift[4].rare){
+      const i=gift[4].i,icon=document.createElement('span');
+      el.setAttribute('aria-label',gift[3]);
+      icon.setAttribute('aria-hidden','true');
+      icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:300% 300%;background-repeat:no-repeat';
+      icon.style.backgroundImage='url("'+rareSheet+'")';
+      icon.style.backgroundPosition=(i%3*50)+'% '+Math.floor(i/3)*50+'%';
+      el.appendChild(icon);
+      return;
+    }
     const {tile}=gift[4],i=tile?tile.slot:gift[4].i;
     el.setAttribute('aria-label',gift[3]);
     const icon=document.createElement('span');
@@ -140,5 +160,5 @@
     icon.style.backgroundPosition=(i%7*100/6)+'% '+Math.floor(i/7)*100/6+'%';
     el.appendChild(icon);
   }
-  window.RockGifts={items,paint};
+  window.RockGifts={items,rareItems,paint};
 })();

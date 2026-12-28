@@ -129,7 +129,27 @@
     }[locale]||'')+place+' · '+product : title;
     return [line,sub,'sana-'+(i+1),fullTitle,{i,close,place,product}];
   });
+  // Rare collectibles are intentionally separate from normal souvenirs.
+  const rareSheet=new URL('rare-series-gifts.webp',document.currentScript.src).href;
+  const rareLocale=Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(locale));
+  const rareSender=["サナちゃん","Sana","Sana","사나","莎娜","莎娜"][rareLocale];
+  const rareLine=['レアお土産が届いたよ！','A rare gift for you!','¡Un regalo raro!','희귀 선물이에요!','稀有伴手禮來了！','稀有伴手礼来了！'][rareLocale];
+  const rareClose=['片づける','Collect','Guardar','수집','收藏','收藏'][rareLocale];
+  const rareItems=[["fuji",["金の富士山","Golden Mount Fuji","Monte Fuji dorado","황금 후지산","金色富士山","金色富士山"]],["cat",["金の招き猫","Golden Lucky Cat","Gato de la suerte dorado","황금 마네키네코","金色招財貓","金色招财猫"]],["castle",["金の日本のお城","Golden Japanese Castle","Castillo japonés dorado","황금 일본 성","金色日本城堡","金色日本城堡"]]].map(([id,translations],i)=>{
+    const product=translations[rareLocale];
+    return [rareLine,product,'sana-rare-'+id,rareSender+' · '+product,{rare:true,i:3+i,close:rareClose,place:rareSender,product}];
+  });
   function paint(el,gift){
+    if(gift[4].rare){
+      const i=gift[4].i,icon=document.createElement('span');
+      el.setAttribute('aria-label',gift[3]);
+      icon.setAttribute('aria-hidden','true');
+      icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:300% 300%;background-repeat:no-repeat';
+      icon.style.backgroundImage='url("'+rareSheet+'")';
+      icon.style.backgroundPosition=(i%3*50)+'% '+Math.floor(i/3)*50+'%';
+      el.appendChild(icon);
+      return;
+    }
     const {i}=gift[4];
     el.setAttribute('aria-label',gift[3]);
     const icon=document.createElement('span');
@@ -145,5 +165,5 @@
     }
     el.appendChild(icon);
   }
-  window.SanaGifts={items,paint};
+  window.SanaGifts={items,rareItems,paint};
 })();
