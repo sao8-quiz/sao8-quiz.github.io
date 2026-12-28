@@ -106,7 +106,7 @@
       rows.forEach(r=>r.dataset.expanded=String(r===activeRow&&!!record));
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pinId===id)));
       if(secret&&!paid){
-        const buy=node('button','muse-pin-buy',t.buy);buy.type='button';buy.addEventListener('click',()=>openPurchase(dialog));
+        const buy=node('button','muse-pin-buy',t.buy);buy.type='button';buy.addEventListener('click',e=>{e.stopPropagation();openPurchase(dialog);});
         detail.replaceChildren(node('strong','muse-pin-detail-name',t.trial),node('span','muse-pin-rule',t.pitch),buy);
       }else{
         detail.replaceChildren(node('strong','muse-pin-detail-name',secret&&!record?t.mystery:t.names[i]),node('span','muse-pin-rule',t.rules[i]),node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked));
