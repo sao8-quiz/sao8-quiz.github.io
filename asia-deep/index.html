@@ -3442,4 +3442,18 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
 <script src="../common/series-shortcut.js?v=9"></script>
 <script src="../common/start-glow.js?v=11"></script>
 <script src="./deep-purchase-preview.js?v=2"></script>
+<script id="quiz-record-title-rows">
+(function(){
+  const menu=document.getElementById('deepStart').parentElement;
+  let applied;
+  function alignRows(){
+    const property='grid-template-rows';
+    if(menu.style.getPropertyValue(property)===applied && menu.style.getPropertyPriority(property)==='important')return;
+    menu.style.setProperty(property,'1.45fr repeat(5,minmax(0,1fr))','important');
+    applied=menu.style.getPropertyValue(property);
+  }
+  alignRows();
+  new MutationObserver(alignRows).observe(menu,{attributes:true,attributeFilter:['style']});
+})();
+</script>
 </body></html>
