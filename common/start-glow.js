@@ -5,6 +5,21 @@
   var css = ".sg-start{animation:sgBlink 2.2s ease-in-out infinite}" +
     "@keyframes sgBlink{0%,100%{box-shadow:inset 0 0 0 300px rgba(235,60,40,0),0 0 0 0 rgba(235,60,40,0)}50%{box-shadow:inset 0 0 0 300px rgba(235,60,40,.30),0 0 18px 6px rgba(235,60,40,.75)}}" +
     "@media (prefers-reduced-motion:reduce){.sg-start{animation:none;box-shadow:inset 0 0 0 300px rgba(235,60,40,.2),0 0 12px 3px rgba(235,60,40,.6)}}";
+  // クリア画面の再挑戦ボタン。白地図版と同じ金色の点滅。
+  css += `
+      #restartBtn.restart-btn {
+        box-shadow: 0 0 0 3px #f3af32;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #restartBtn.restart-btn {
+          animation: quiz-retry-glow 1.6s ease-in-out infinite;
+        }
+        @keyframes quiz-retry-glow {
+          0%, 100% { box-shadow: 0 0 0 1px #ffbb3426, 0 0 0 #ffb52600; }
+          50% { box-shadow: 0 0 0 3px #ffbb34, 0 0 12px #ffb526b3; }
+        }
+      }
+  `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   function grow() {
     IDS.forEach(function (id) {
