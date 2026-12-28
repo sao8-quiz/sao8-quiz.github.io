@@ -225,6 +225,36 @@ if ('serviceWorker' in navigator) {
 #museRecordDialog .record-filter label{font-size:.82rem;font-weight:700;color:#ffe3a0}
 #museRecordDialog #museRecordMode{box-sizing:border-box;width:100%;height:43px;padding:7px 12px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer;color-scheme:dark}
 #museRecordDialog #museRecordMode:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
+
+#museRecordDialog .record-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 8px}
+#museRecordDialog .record-tabs button{box-sizing:border-box;min-width:0;min-height:42px;padding:6px 2px;border:1px solid #a3b3db70;border-radius:7px;background:#091c45;color:#d6e4fa;font:700 clamp(10px,3vw,13px)/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#museRecordDialog .record-tabs button[aria-pressed="true"]{border-color:#ffe3a0;background:#17517b;color:#fff2cf;box-shadow:inset 0 -2px #e4b361}
+#museRecordDialog .record-panel[hidden]{display:none!important}
+#museRecordDialog .record-panel h3:first-child{margin-top:12px}
+#museRecordDialog .record-chart{display:block;width:100%;height:auto;overflow:visible;margin:5px 0 2px}
+#museRecordDialog .record-chart text{font:10px system-ui,sans-serif;fill:#d6e4fa}
+#museRecordDialog .record-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:5px 0;font-size:.78rem;color:#d6e4fa}
+#museRecordDialog .record-legend-item{display:inline-flex;align-items:center;gap:5px}
+#museRecordDialog .record-swatch{display:inline-block;width:10px;height:10px;border:1px solid #fff8;border-radius:3px;flex:none}
+#museRecordDialog .record-graph-summary{font-size:.82rem;margin:5px 0;color:#fff2cf}
+#museRecordDialog .record-date-table{width:100%;border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums;text-align:right;margin:7px 0}
+#museRecordDialog .record-date-table th,#museRecordDialog .record-date-table td{padding:3px 4px;border-bottom:1px solid #ffffff16}
+#museRecordDialog .record-date-table th:first-child,#museRecordDialog .record-date-table td:first-child{text-align:left}
+#museRecordDialog .record-history-row{border:1px solid #e9bb623f;border-radius:9px;padding:8px 10px;margin-top:7px;background:#071c4380}
+#museRecordDialog .record-history-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#museRecordDialog .record-history-head strong{font-size:.88rem;min-width:0;overflow-wrap:anywhere}
+#museRecordDialog .record-history-rate{font-size:1rem;font-weight:800;color:#ffe3a0;white-space:nowrap}
+#museRecordDialog .record-history-status{color:#8bdbc2}
+#museRecordDialog .record-history-meta{font-size:.75rem;color:#d6e4fa;margin:3px 0 0;overflow-wrap:anywhere}
+#museRecordDialog #museRecordMap{display:block;box-sizing:border-box;width:100%;height:auto;background:#0b234b;border:1px solid #ffffff26;border-radius:8px;margin:8px 0;touch-action:pan-y}
+#museRecordDialog #museRecordMap .record-map-state{stroke:#132a4f;stroke-width:1.6;cursor:pointer;stroke-linejoin:round}
+#museRecordDialog #museRecordMap .record-map-state.is-selected{stroke:#fff3a0;stroke-width:4}
+#museRecordDialog #museRecordMap .record-map-label{font:800 23px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#0e2244;stroke:#fff8e3;stroke-width:4;paint-order:stroke;stroke-linejoin:round;cursor:pointer}
+#museRecordDialog #museRecordMap .record-map-label.callout{text-anchor:start;font-size:22px}
+#museRecordDialog #museRecordMap .record-map-leader{stroke:#d5e4ff;stroke-width:1.6;pointer-events:none}
+#museRecordDialog .record-state-label{display:block;color:#ffe3a0;font-size:.8rem;margin:7px 0 4px}
+#museRecordDialog #museRecordStateSelect{box-sizing:border-box;width:100%;height:40px;padding:5px 10px;border:1px solid #e9bb62;border-radius:8px;background:#102f67;color:#fff2cf;font:600 16px system-ui,sans-serif;color-scheme:dark}
+#museRecordDialog .record-state-detail{font-size:.85rem;min-height:1.5em;margin:7px 0;padding:7px 9px;background:#071c4380;border-radius:6px;color:#fff2cf}
 </style>
 </head>
 <body>
@@ -1676,10 +1706,33 @@ svg.usmap.zoomed{ overflow:hidden; }
     <div class="record-summary" id="museRecordSummary"></div>
     <p id="museRecordEmpty" class="record-empty">まだプレイ記録はありません。クイズで回答すると記録が始まります。</p>
     <p id="museRecordSaveWarning" class="record-empty" hidden>このブラウザでは端末への保存ができません。ページを閉じると記録が消えます。</p>
-    <h3>正解率の推移（直近7プレイ日）</h3><div id="museRecordDays"></div>
-    <h3>苦手州ランキング（不正解回数・率）</h3><div id="museRecordWeak"></div>
-    <h3 id="museRecordBestHeading">自己ベスト（全50州・モード別）</h3><div id="museRecordBest"></div>
-    <p class="record-note">クイズ回答をこの端末に保存します。モード別の集計は今回の更新以降の回答が対象です。以前の合算記録は総合に残り、モード別の自己ベストも引き継ぎます。自動解説・ABC順・50音順は集計対象外です。回答時間は前面での回答待ち時間を集計した目安（長時間の放置は除外）です。「もう一度最初から」では消えず、完全リセットで消去されます。</p>
+    <div class="record-tabs" role="group" aria-label="記録の表示">
+      <button type="button" data-record-panel="growth" aria-pressed="true">成長グラフ</button>
+      <button type="button" data-record-panel="history" aria-pressed="false">プレイ履歴</button>
+      <button type="button" data-record-panel="map" aria-pressed="false">習熟度マップ</button>
+    </div>
+    <section id="museRecordPanelGrowth" class="record-panel">
+      <h3>正解率の推移（直近7プレイ日）</h3>
+      <div id="museRecordDays"></div>
+      <p id="museRecordGraphNote" class="record-sub"></p>
+      <h3 id="museRecordBestHeading">自己ベスト（全50州・モード別）</h3><div id="museRecordBest"></div>
+    </section>
+    <section id="museRecordPanelHistory" class="record-panel" hidden>
+      <h3>最近のプレイ履歴（最大10件）</h3>
+      <p class="record-sub">途中のクイズも記録します。同じプレイを再開した場合は1件として更新します。</p>
+      <div id="museRecordRecent"></div>
+    </section>
+    <section id="museRecordPanelMap" class="record-panel" hidden>
+      <h3>50州の習熟度マップ</h3>
+      <div id="museRecordMapLegend" class="record-legend"></div>
+      <svg id="museRecordMap" viewBox="0 0 990 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回答成績で色分けした全米50州地図"></svg>
+      <label class="record-state-label" for="museRecordStateSelect">州を選択（地図をタップでも選択できます）</label>
+      <select id="museRecordStateSelect"><option value="">州を選択</option></select>
+      <p id="museRecordStateDetail" class="record-state-detail" aria-live="polite">州ごとの正解数・不正解数・正解率を表示します。</p>
+      <p class="record-sub">得意：正解率80%以上かつ3回答以上／苦手：50%未満／練習中：その他の回答済み州。</p>
+      <h3>苦手州ランキング（不正解回数・率）</h3><div id="museRecordWeak"></div>
+    </section>
+    <p class="record-note">クイズ回答をこの端末に保存します。モード別の集計は機能追加後の回答が対象です。初回正解率と個別プレイ履歴は今回の更新から記録します。初回正解率は1周の中で同じ州を最初に答えたときのみ集計します。以前の合算記録は総合に残り、モード別の自己ベストも引き継ぎます。自動解説・ABC順・50音順は集計対象外です。回答時間は前面での回答待ち時間を集計した目安（長時間の放置は除外）です。「もう一度最初から」では消えず、完全リセットで消去されます。</p>
   </div>
 </dialog>
 
@@ -1689,10 +1742,10 @@ svg.usmap.zoomed{ overflow:hidden; }
   const KEY='usa-muse.play-history.v1';
   const MODES={random:'ランダム',regional:'地域順',silhouette:'シルエット',flag:'州旗当て',capital:'州都当て',reverseEasy:'逆引き Lv.1',reverseBlock:'逆引き Lv.2',reverseMid:'逆引き Lv.3',reverse:'逆引き Lv.4',weak:'苦手州'};
   const el=id=>document.getElementById(id);
-  const counters=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},states:{}});
+  const counters=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},firstDays:{},states:{}});
   // Preserve the original storage key and lifetime totals. V1 data without
   // byMode is valid: past aggregate answers cannot be assigned retrospectively.
-  const blank=()=>Object.assign(counters(),{v:1,best:{},byMode:{}});
+  const blank=()=>Object.assign(counters(),{v:1,best:{},byMode:{},history:{}});
   let memory=blank(),saveFailed=false;
   function read(){
     if(saveFailed)return memory;
@@ -1713,6 +1766,8 @@ svg.usmap.zoomed{ overflow:hidden; }
       // A run begun before this update cannot have a verified full-run time.
       g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(g.correct+g.wrong===1)};
       d.plays++;
+      // Only a newly observed run can yield reliable first-attempt scores.
+      if(g.playHistoryV1.eligible)g.playHistoryV1.firstSeen={};
     }
     const run=g.playHistoryV1;
     if(run.done)return;
@@ -1725,13 +1780,19 @@ svg.usmap.zoomed{ overflow:hidden; }
     // on its first new answer; its lifetime run count is not incremented twice.
     if(run.modeCounted!==g.mode){mode.plays++;run.modeCounted=g.mode;}
     const day=today();
+    // First encounter with a state in the current run, not a retry after a miss.
+    // Already-started legacy runs lack this information and are excluded.
+    const first=run.eligible&&run.firstSeen&&!Object.prototype.hasOwnProperty.call(run.firstSeen,abbr);
+    if(first)run.firstSeen[abbr]=ok?1:0;
     for(const stats of [d,mode]){
       stats.ms+=dt;
       if(ok)stats.correct++;else stats.wrong++;
       stats.last=day;
       const daily=stats.days[day]||[0,0];daily[ok?0:1]++;stats.days[day]=daily;
-      // Keep the last 90 recorded dates per scope; lifetime counters never expire.
-      Object.keys(stats.days).sort().slice(0,-90).forEach(k=>delete stats.days[k]);
+      if(!stats.firstDays)stats.firstDays={};
+      if(first){const f=stats.firstDays[day]||[0,0];f[ok?0:1]++;stats.firstDays[day]=f;}
+      // Retain the last 90 recorded days per scope; lifetime counters never expire.
+      Object.keys(stats.days).sort().slice(0,-90).forEach(k=>{delete stats.days[k];delete stats.firstDays[k];});
       const st=stats.states[abbr]||[0,0];st[ok?0:1]++;stats.states[abbr]=st;
       if(finished){stats.clears++;if(!g.wrong)stats.perfect++;}
     }
@@ -1742,9 +1803,145 @@ svg.usmap.zoomed{ overflow:hidden; }
         if(!previous||run.ms<previous)d.best[g.mode]=run.ms;
       }
     }
+    // A stable run ID lives in the game's saved progress, so resuming or
+    // switching modes updates the same row instead of creating duplicates.
+    if(!run.historyId)run.historyId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+    const history=d.history[g.mode]||[];
+    const record={
+      id:run.historyId,updated:Date.now(),mode:g.mode,total:g.total||50,
+      answered:Math.min(g.total||50,Object.keys(g.answered||{}).length),correct:g.correct||0,
+      wrong:g.wrong||0,ms:run.ms,done:!!run.done,partial:!run.eligible
+    };
+    if(run.firstSeen&&run.eligible){
+      const f=Object.values(run.firstSeen);
+      record.firstCorrect=f.filter(x=>x===1).length;
+      record.firstWrong=f.length-record.firstCorrect;
+    }
+    d.history[g.mode]=[record,...history.filter(x=>x.id!==record.id)].slice(0,10);
     write(d);
   }
   function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  const SVGNS='http://www.w3.org/2000/svg';
+  const svgNode=(tag,attrs={},label)=>{const n=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;};
+  function legendItem(label,color){
+    const n=node('span','record-legend-item'),sw=node('span','record-swatch');
+    sw.style.background=color;n.append(sw,node('span','',label));return n;
+  }
+  const pct=v=>v===null?'—':v+'%';
+  function renderGraph(d){
+    const daily=el('museRecordDays'),note=el('museRecordGraphNote');daily.replaceChildren();
+    const dates=Object.keys(d.days).sort().slice(-7);
+    note.textContent='初回正解率は1周につき各州の最初の回答のみ（今回の更新以降、新しく始めたクイズが対象）。';
+    if(!dates.length){daily.append(node('p','record-sub','まだ記録がありません。クイズに回答するとグラフが表示されます。'));return;}
+    const series=[
+      {label:'回答正解率',color:'#f6c86f',rates:dates.map(day=>accuracy(...d.days[day]))},
+      {label:'初回正解率',color:'#81ded2',rates:dates.map(day=>d.firstDays&&d.firstDays[day]?accuracy(...d.firstDays[day]):null)}
+    ];
+    const legend=node('div','record-legend');
+    series.forEach(s=>legend.append(legendItem(s.label,s.color)));
+    daily.append(legend);
+    const chart=svgNode('svg',{class:'record-chart',viewBox:'0 0 320 148',role:'img','aria-label':'直近7プレイ日の回答正解率と初回正解率の推移'});
+    const left=34,right=304,top=10,bottom=118;
+    const x=i=>dates.length===1?(left+right)/2:left+(right-left)*i/(dates.length-1);
+    const y=v=>bottom-(bottom-top)*v/100;
+    [0,25,50,75,100].forEach(v=>{
+      chart.append(svgNode('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#a6b9dc40','stroke-width':1}));
+      if(v%50===0)chart.append(svgNode('text',{x:left-5,y:y(v)+3,'text-anchor':'end'},v+'%'));
+    });
+    dates.forEach((day,i)=>chart.append(svgNode('text',{x:x(i),y:137,'text-anchor':i===0&&dates.length>1?'start':i===dates.length-1&&dates.length>1?'end':'middle'},day.slice(5).replace('-','/'))));
+    series.forEach(s=>{
+      let previous=null;
+      s.rates.forEach((v,i)=>{
+        if(v===null){previous=null;return;}
+        if(previous!==null)chart.append(svgNode('line',{x1:x(previous),y1:y(s.rates[previous]),x2:x(i),y2:y(v),stroke:s.color,'stroke-width':2.5,'stroke-linecap':'round'}));
+        previous=i;
+      });
+      s.rates.forEach((v,i)=>{
+        if(v===null)return;
+        const c=svgNode('circle',{cx:x(i),cy:y(v),r:3.3,fill:s.color,stroke:'#10274c','stroke-width':1});
+        c.append(svgNode('title',{},dates[i]+' '+s.label+' '+v+'%'));chart.append(c);
+      });
+    });
+    daily.append(chart);
+    const summary=node('div','record-graph-summary');
+    series.forEach(s=>{
+      const known=s.rates.filter(v=>v!==null);
+      const delta=known.length>1?known[known.length-1]-known[0]:null;
+      summary.append(node('div','',s.label+'：'+(known.length?pct(known[known.length-1]):'記録待ち')+(delta===null?'':'（期間内 '+(delta>0?'+':'')+delta+'ポイント）')));
+    });
+    daily.append(summary);
+    const table=node('table','record-date-table'),head=node('thead'),tr=node('tr');
+    ['プレイ日','回答正解率','初回正解率'].forEach(label=>{const th=node('th','',label);th.setAttribute('scope','col');tr.append(th);});
+    head.append(tr);table.append(head);
+    const body=node('tbody');
+    dates.forEach((day,i)=>{const r=node('tr');r.append(node('td','',day.slice(5).replace('-','/')),node('td','',pct(series[0].rates[i])),node('td','',pct(series[1].rates[i])));body.append(r);});
+    table.append(body);daily.append(table);
+  }
+  function renderRecent(all,selected){
+    const target=el('museRecordRecent');target.replaceChildren();
+    const list=(selected==='all'?Object.values(all.history).flat():(all.history[selected]||[])).slice().sort((a,b)=>b.updated-a.updated).slice(0,10);
+    if(!list.length){target.append(node('p','record-empty','今回の更新以降にプレイすると、ここに履歴が残ります。'));return;}
+    const formatDate=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+    list.forEach(r=>{
+      const item=node('div','record-history-row'),head=node('div','record-history-head');
+      const label=node('strong','',MODES[r.mode]||r.mode);
+      head.append(label,node('span','record-history-rate',pct(accuracy(r.correct,r.wrong))));
+      const progress=node('p','record-history-meta');
+      progress.append(node('span',r.done?'record-history-status':'',r.done?'クリア':'途中'),node('span','', '・'+r.answered+'/'+r.total+'州・'+elapsed(r.ms)));
+      item.append(head,progress,node('p','record-history-meta',formatDate(r.updated)+'・不正解 '+r.wrong+'回'+(r.partial?'（回答時間は記録開始後の分のみ）':'')));
+      if(typeof r.firstCorrect==='number')item.append(node('p','record-history-meta','初回正解率 '+pct(accuracy(r.firstCorrect,r.firstWrong))));
+      target.append(item);
+    });
+  }
+  const mapLevels=[
+    {label:'未回答',color:'#8796b0'},
+    {label:'苦手',color:'#ef8490'},
+    {label:'練習中',color:'#f3d478'},
+    {label:'得意',color:'#6fceb2'}
+  ];
+  function mapLevel(pair){
+    if(!pair||!(pair[0]+pair[1]))return 0;
+    const rate=pair[0]/(pair[0]+pair[1]);
+    return rate<.5?1:rate>=.8&&pair[0]+pair[1]>=3?3:2;
+  }
+  function renderMap(d){
+    const svg=el('museRecordMap'),legend=el('museRecordMapLegend'),sel=el('museRecordStateSelect'),detail=el('museRecordStateDetail');
+    svg.replaceChildren();legend.replaceChildren();sel.replaceChildren();
+    const empty=node('option','','州を選択');empty.value='';sel.append(empty);
+    const paths={},counts=[0,0,0,0],names=window.MusePlayHistoryNames||{};
+    const originals=Array.from(document.querySelectorAll('#usmap path.state[id^="st-"]'));
+    const labels=svgNode('g',{'aria-hidden':'true'});
+    function choose(ab){
+      if(!paths[ab]){detail.textContent='州ごとの正解数・不正解数・正解率を表示します。';return;}
+      sel.value=ab;
+      Object.entries(paths).forEach(([key,p])=>p.setAttribute('class','record-map-state'+(key===ab?' is-selected':'')));
+      svg.appendChild(paths[ab]);svg.appendChild(labels);
+      const pair=d.states[ab]||[0,0];
+      detail.textContent=(names[ab]||ab)+'（'+ab+'）：'+mapLevels[mapLevel(pair)].label+(pair[0]+pair[1]?'・正解 '+pair[0]+'回／不正解 '+pair[1]+'回・正解率 '+pct(accuracy(...pair)):'・まだ回答していません');
+    }
+    originals.forEach(src=>{
+      const ab=src.id.slice(3),pair=d.states[ab],lv=mapLevel(pair);
+      counts[lv]++;
+      const p=svgNode('path',{d:src.getAttribute('d'),class:'record-map-state',fill:mapLevels[lv].color});
+      if(src.getAttribute('transform'))p.setAttribute('transform',src.getAttribute('transform'));
+      p.append(svgNode('title',{},(names[ab]||ab)+'：'+mapLevels[lv].label));p.addEventListener('click',()=>choose(ab));
+      paths[ab]=p;svg.append(p);
+      const ldr=el('ldr-'+ab),lbl=el('lbl-'+ab);
+      if(ldr&&ldr.getAttribute('x1')!==null)labels.append(svgNode('line',{class:'record-map-leader',x1:ldr.getAttribute('x1'),y1:ldr.getAttribute('y1'),x2:ldr.getAttribute('x2'),y2:ldr.getAttribute('y2')}));
+      if(lbl&&lbl.getAttribute('x')!==null){
+        const t=svgNode('text',{class:'record-map-label'+(lbl.classList.contains('callout')?' callout':''),x:lbl.getAttribute('x'),y:lbl.getAttribute('y')},ab);
+        t.addEventListener('click',()=>choose(ab));labels.append(t);
+      }
+    });
+    Object.keys(paths).sort((a,b)=>(names[a]||a).localeCompare(names[b]||b,'ja')).forEach(ab=>{
+      const opt=node('option','',(names[ab]||ab)+'（'+ab+'）');opt.value=ab;sel.append(opt);
+    });
+    svg.append(labels);
+    [3,2,1,0].forEach(i=>legend.append(legendItem(mapLevels[i].label+' '+counts[i]+'州',mapLevels[i].color)));
+    sel.value='';
+    sel.onchange=()=>{if(sel.value)choose(sel.value);else{Object.values(paths).forEach(p=>p.setAttribute('class','record-map-state'));detail.textContent='州ごとの正解数・不正解数・正解率を表示します。';}};
+    detail.textContent='州ごとの正解数・不正解数・正解率を表示します。';
+  }
   function populate(){
     const all=read(),filter=el('museRecordMode').value;
     const selected=Object.prototype.hasOwnProperty.call(MODES,filter)?filter:'all';
@@ -1752,7 +1949,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     const metrics=el('museRecordSummary');
     el('museRecordScope').textContent=selected==='all'
       ?'すべてのモードの記録（以前の合算記録も含む）'
-      :MODES[selected]+'の記録（今回の更新以降）';
+      :MODES[selected]+'の記録';
     el('museRecordBestHeading').textContent=selected==='all'?'自己ベスト（全50州・モード別）':'自己ベスト（全50州）';
     el('museRecordEmpty').textContent=selected==='all'
       ?'まだプレイ記録はありません。クイズで回答すると記録が始まります。'
@@ -1768,10 +1965,9 @@ svg.usmap.zoomed{ overflow:hidden; }
       fill.style.width=Math.max(0,Math.min(100,rate))+'%';if(tone)fill.style.background=tone;
       track.append(fill);r.append(node('span','',label),track,node('strong','',display));parent.append(r);
     }
-    const daily=el('museRecordDays');daily.replaceChildren();
-    const dates=Object.keys(d.days).sort().slice(-7);
-    if(!dates.length)daily.append(node('p','record-sub','まだ記録がありません。'));
-    dates.forEach(day=>{const [c,w]=d.days[day],r=accuracy(c,w);row(daily,day.slice(5).replace('-','/'),r||0,(r===null?'—':r+'%'));});
+    renderGraph(d);
+    renderRecent(all,selected);
+    renderMap(d);
     const weak=el('museRecordWeak');weak.replaceChildren();
     const names=window.MusePlayHistoryNames||{};
     const items=Object.entries(d.states).filter(([k,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||accuracy(...a[1])-accuracy(...b[1])).slice(0,5);
@@ -1783,8 +1979,14 @@ svg.usmap.zoomed{ overflow:hidden; }
     list.forEach(([k,v])=>{const r=node('div','record-best');r.append(node('span','',MODES[k]),node('strong','',elapsed(v)));best.append(r);});
   }
   const dialog=el('museRecordDialog'),btn=el('musePlayRecordBtn');
+  const panels={growth:'museRecordPanelGrowth',history:'museRecordPanelHistory',map:'museRecordPanelMap'};
+  function activatePanel(name){
+    for(const [k,id] of Object.entries(panels))el(id).hidden=k!==name;
+    dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.recordPanel===name)));
+  }
+  dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.addEventListener('click',()=>activatePanel(b.dataset.recordPanel)));
   el('museRecordMode').addEventListener('change',populate);
-  btn.addEventListener('click',()=>{el('museRecordMode').value='all';populate();dialog.showModal();el('museRecordClose').focus();});
+  btn.addEventListener('click',()=>{el('museRecordMode').value='all';activatePanel('growth');populate();dialog.showModal();el('museRecordClose').focus();});
   el('museRecordClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>btn.focus());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
