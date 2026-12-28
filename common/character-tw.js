@@ -893,10 +893,12 @@ function tip(el){
  const key=el.textContent.replace(/\s+/g,'');
  if(has(tips,key))el.innerHTML=display(tips[key]).replace('lang=zh-TW',cn?'lang=zh-CN':'lang=zh-TW');
 }
+// Community feed already localizes its UI. Preserve user-authored names and comments verbatim.
+const sharedUi="#muSharedDialog,.qs-title-latest";
 const rendered=new WeakMap();
 function processText(node){
  const p=node.parentElement;
- if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
+ if(!p||p.closest(sharedUi)||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  let v=node.data;
  if(p.id==='factText'&&/[ぁ-ん]/.test(v)){
@@ -909,7 +911,7 @@ function processText(node){
  if(node.data!==next)node.data=next;
 }
 function attr(el,key){
- if(el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
+ if(el.closest(sharedUi)||el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
  const v=el.getAttribute(key);
  if(!v)return;
  const out=translate(v);
@@ -918,7 +920,7 @@ function attr(el,key){
 const attrs=['title','aria-label','alt','placeholder'];
 function visit(el){
  if(el.nodeType===3)return processText(el);
- if(el.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName))return;
+ if(el.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName)||el.closest(sharedUi))return;
  for(const a of attrs)attr(el,a);
  tip(el);
  for(const child of el.childNodes)visit(child);

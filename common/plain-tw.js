@@ -836,6 +836,8 @@ function translateChinese(v){
  if(!/[ぁ-ヿ一-龥]/.test(t))return v;
  const value=v.replace(pattern,m=>parts[m]||m);return k===3?value.replace(/[県広静徳児縄関沢浜横戸区国図庁瀬内]/g,c=>chars[c]):value;
 }
+// Community feed already localizes its UI. Preserve user-authored names and comments verbatim.
+const sharedUi="#muSharedDialog,.qs-title-latest";
 const rendered=new WeakMap();
 // 長い文は語の置き換えではなく、文ごとの訳を使う（plain-tw-tips.js）
 const tips=Object.assign({},window.PLAIN_TW_INSTALL,k===3?window.PLAIN_TW_TIPS:{});
@@ -855,7 +857,7 @@ function tip(el){
 }
 function processText(node){
  const p=node.parentElement;
- if(!p||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
+ if(!p||p.closest(sharedUi)||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  let v=node.data;
  if((p.id==='factText'||(p.parentElement?.id==='factText'&&!p.classList.contains('fact-capital')))&&/[ぁ-ん]/.test(v)){
@@ -868,7 +870,7 @@ function processText(node){
  if(node.data!==next)node.data=next;
 }
 function attr(el,key){
- if(el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
+ if(el.closest(sharedUi)||el.closest('.quizLanguageBox,#mapLangSwitch,.us-switch'))return;
  const v=el.getAttribute(key);
  if(!v)return;
  const out=translate(v);
@@ -877,7 +879,7 @@ function attr(el,key){
 const attrs=['title','aria-label','alt','placeholder'];
 function visit(el){
  if(el.nodeType===3)return processText(el);
- if(el.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName))return;
+ if(el.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName)||el.closest(sharedUi))return;
  linkForEdition(el);
  for(const a of attrs)attr(el,a);
  if(tip(el))return;
