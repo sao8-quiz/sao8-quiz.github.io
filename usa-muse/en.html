@@ -168,7 +168,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .muse-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "usa-muse", "hostName": "Mu", "unlockKey": "sao8_usamuse_unlock", "booth": "https://sao8.booth.pm/items/9401255", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_usa-muse_", "nextKey": "reverseBlock", "nextText": "Next step: Find Lv.2–4. Finding states on the map by name is in the full version.", "lockInfo": {"alpha": ["Learn A–Z", "Go through all 50 states in alphabetical order, one at a time, and learn their neighbors too."], "kana": ["Learn A–Z (Japanese order)", "Go through all 50 states in Japanese order."], "weak": ["Review", "Practice only the states you got wrong. Watch your weak spots shrink."], "capital": ["Capitals quiz", "See a capital and guess its state. Handy for US news and travel."], "reverseBlock": ["Find Lv.2", "See a state's name and find it within its region. The next step after Lv.1."], "reverseMid": ["Find Lv.3", "No hints — find it anywhere on the US map. Wrong taps are fine; keep trying."], "reverse": ["Find Lv.4", "No hints and only one tap. Get them all right and you know all 50 states."], "mastery": ["Mastery map", "See at a glance, by color, which states you know and which you don't."], "ency": ["Fact book", "Facts about every state you answer correctly are collected here."], "flag": ["Flags", "The full version lets you try all 50 state flags. In the free trial you get 5 more tomorrow.", "🔒 More flag questions in the full version (free trial: 5 a day)"], "silhouette": ["Silhouette", "The full version lets you try all 50 shapes. In the free trial you get 5 more tomorrow.", "🔒 More shape questions in the full version (free trial: 5 a day)"]}, "titleSel": "#museTitle", "artSel": "#museTitle .muse-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [15, 25, 35], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=8"></script>
+<script src="../common/trial-boost.js?v=musePins3"></script>
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <script>
 if ('serviceWorker' in navigator) {
@@ -1743,7 +1743,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <p class="record-note">Quiz records are saved in this browser and shared across languages. New records are collected from the feature update onward; existing learning progress and purchases are retained. First-attempt accuracy counts only the first answer per region per quiz. Guided tours and alphabetical study are excluded. Answer time estimates active time waiting for answers, excluding long idle periods. Start over keeps records; full reset erases them.</p>
   </div>
 </dialog>
-<link rel="stylesheet" href="./muse-badges.css?v=2"><script src="./muse-badges.js?v=2"></script>
+<link rel="stylesheet" href="./muse-badges.css?v=3"><script src="./muse-badges.js?v=3"></script>
 <script id="muse-play-record-js">
 (function(){
   'use strict';
@@ -2002,7 +2002,13 @@ svg.usmap.zoomed{ overflow:hidden; }
   el('museRecordClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>btn.focus());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  window.MusePlayHistory={key:KEY,answer};
+  function refreshBadges(previousGiftCount){
+    if(!window.MuseBadges)return;
+    const d=read(),old=window.MuseBadges.collect(d,true,previousGiftCount);
+    const earned=window.MuseBadges.collect(d,false);
+    if(old.length||earned.length){write(d);window.MuseBadges.announce(earned);if(dialog.open)populate();}
+  }
+  window.MusePlayHistory={key:KEY,answer,refreshBadges};
 })();
 </script>
 <dialog id="museUnlockDialog" aria-labelledby="museUnlockHeading">
@@ -3276,6 +3282,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   var UNLOCK_KEY = "sao8_usamuse_unlock", UNLOCK_HASH = "073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2";
   try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
   window.buddy.setCheerPaid(!TRIAL_BUILD);
+  window.MuseBadges?.setPaid(!TRIAL_BUILD);
   function relockMuse(){
     if(TRIAL_BUILD)return;
     try{localStorage.removeItem(UNLOCK_KEY);}

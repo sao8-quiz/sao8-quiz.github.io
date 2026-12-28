@@ -39,3 +39,28 @@
 .muse-pin-spark{font-size:22px;color:#ffe899;text-shadow:0 0 8px #fff}
 @keyframes musePinPop{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}12%,84%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-5px)}}
 @media(prefers-reduced-motion:reduce){.muse-pin-toast{animation:none}#museRecordDialog .muse-pin-row,#museRecordDialog .muse-pin-button,#museRecordDialog .muse-pin-button[data-earned=true][aria-pressed=true]{transition:none}}
+/* The 12-pin case keeps two six-column rows in the larger record dialog. */
+#museRecordDialog{max-height:min(94vh,920px);max-height:min(94dvh,920px)}
+#museRecordDialog .muse-secret-head{margin-top:14px;padding-top:10px;border-top:1px solid #d5ad6055;color:#ffe6ae}
+#museRecordDialog .muse-secret-head .muse-pin-heading{font-size:clamp(10px,3.1vw,12px)}
+.muse-pin.is-mystery{--pin-rim:linear-gradient(140deg,#fce4a9,#af7937 27%,#ffdf8b 52%,#885c2f 82%,#f9d68d);filter:none;opacity:.88;box-shadow:0 2px 4px #0007}
+.muse-pin-mystery{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#655a86,#1a2349 56%,#080f27);color:#ffe9b7;font:800 clamp(14px,5vw,30px)/1 Georgia,serif;text-shadow:0 1px 3px #000;box-shadow:inset 0 0 0 1px #ffe2a350}
+.muse-pin-lock{position:absolute;right:16%;bottom:15%;width:19%;height:15%;border-radius:2px;background:#e8c36b;box-shadow:0 1px 2px #0009}
+.muse-pin-lock:before{content:"";position:absolute;left:23%;top:-65%;width:54%;height:75%;box-sizing:border-box;border:1.5px solid #e8c36b;border-bottom:0;border-radius:50% 50% 0 0}
+.muse-pin-lock:after{content:"";position:absolute;left:45%;top:25%;width:12%;height:40%;border-radius:50%;background:#463114}
+.muse-pin.is-mystery .muse-pin-shine{opacity:.8}
+.muse-pin-gold{--pin-rim:linear-gradient(135deg,#fff2a8,#df9a26,#ffe997,#9a6119,#ffe58e)}
+.muse-pin-cowboy{--pin-rim:linear-gradient(135deg,#ffd7a4,#b86c34,#f8d28c,#663415,#ffd7a0)}
+.muse-pin-aloha{--pin-rim:linear-gradient(135deg,#ffd9f1,#f18bb8,#ffe1c3,#a52a60,#ffe1f6)}
+.muse-pin-liberty{--pin-rim:linear-gradient(135deg,#e0ffe9,#4ab7ac,#b4e8dc,#276562,#a5ffe6)}
+.muse-pin-space{--pin-rim:linear-gradient(135deg,#f9fbff,#a7b6e8,#f6fffe,#575d8b,#d9e5ff)}
+.muse-pin-explorer{--pin-rim:conic-gradient(from 30deg,#ffe6a2,#f59cc8,#b1a2f7,#a4e8ff,#a2f4d4,#ffe993,#ffe6a2)}
+.muse-secret-row .muse-pin-art,.muse-pin-toast .muse-pin-art{background-color:#142b58}
+.muse-pin-gold.is-earned .muse-pin-art{background-image:url('./muse-adventure-local.webp');background-size:300% 300%;background-position:100% 50%;background-color:#856123}
+.muse-pin-cowboy.is-earned .muse-pin-art{background-image:url('./muse-adventure-local.webp');background-size:300% 300%;background-position:50% 0%;background-color:#a36235}
+.muse-pin-aloha.is-earned .muse-pin-art{background-image:url('./muse-trip-wild.webp');background-size:400% 300%;background-position:66.6667% 0%;background-color:#734a8b}
+.muse-pin-liberty.is-earned .muse-pin-art{background-image:url('./muse-adventure-local.webp');background-size:300% 300%;background-position:50% 50%;background-color:#18575c}
+.muse-pin-space.is-earned .muse-pin-art{background-image:url('./muse-trip-sky.webp');background-size:400% 300%;background-position:0% 100%;background-color:#273d81}
+.muse-pin-explorer.is-earned .muse-pin-art{background-image:url('./muse-adventure-local.webp');background-size:300% 300%;background-position:50% 100%;background-color:#475d90}
+#museRecordDialog .muse-pin-progress{color:#ffe4a8;font-weight:700}
+#museRecordDialog .muse-pin-buy{justify-self:start;margin-top:4px;padding:7px 14px;border:1px solid #ffe4a2;border-radius:7px;color:#3a270b;background:linear-gradient(#ffe5a6,#d6a63c);font:700 .85rem/1.15 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}

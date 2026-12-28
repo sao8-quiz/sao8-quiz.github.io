@@ -164,7 +164,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .muse-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "usa-muse", "hostName": "ミューちゃん", "unlockKey": "sao8_usamuse_unlock", "booth": "https://sao8.booth.pm/items/9401255", "semiModes": ["flag", "silhouette"], "semiPrefix": "sao8_semi_usa-muse_", "nextKey": "reverseBlock", "nextText": "次のステップは「逆引き Lv.2〜4」。州名を見て地図から探す上級編は購入版で遊べます。", "lockInfo": {"alpha": ["ABC順の学習", "50州をABC順に1つずつ学べます。となりの州もいっしょに覚えられます。"], "kana": ["50音順の学習", "50州を50音順に1つずつ学べます。"], "weak": ["苦手州の復習", "まちがえた州だけを集めて、くり返し練習できます。苦手が少しずつ減っていくのが目に見えます。"], "capital": ["州都クイズ", "州都の名前を見て、どの州かを当てます。アメリカのニュースや旅行で役立ちます。"], "reverseBlock": ["逆引き Lv.2", "州名を見て、同じ地域の中から場所を探します。Lv.1の次のステップです。"], "reverseMid": ["逆引き Lv.3", "ヒントなしで、アメリカ地図全体から探します。まちがえても何度でもやり直せます。"], "reverse": ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、50州はもう完璧です。"], "mastery": ["習得マップ", "州ごとの得意・苦手が、地図の色でひと目でわかります。"], "ency": ["豆知識図鑑", "正解した州の豆知識が図鑑にたまっていきます。"], "flag": ["州旗", "購入版なら、50州すべての州旗に挑戦できます。体験版は、また明日5問遊べます。", "🔒 州旗クイズの続きは購入版で（体験版は1日5問まで）"], "silhouette": ["シルエット", "購入版なら、50州すべての形に挑戦できます。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]}, "titleSel": "#museTitle", "artSel": "#museTitle .muse-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [15, 25, 35], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=8"></script>
+<script src="../common/trial-boost.js?v=musePins3"></script>
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <script>
 if ('serviceWorker' in navigator) {
@@ -1736,7 +1736,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   </div>
 </dialog>
 
-<link rel="stylesheet" href="./muse-badges.css?v=2"><script src="./muse-badges.js?v=2"></script>
+<link rel="stylesheet" href="./muse-badges.css?v=3"><script src="./muse-badges.js?v=3"></script>
 <script id="muse-play-record-js">
 if(new URLSearchParams(location.search).get('lang')==='zh-TW'){
 document.getElementById("museRecordDialog").outerHTML="<dialog id=\"museRecordDialog\" aria-labelledby=\"museRecordHeading\">\n  <div class=\"record-inner\">\n    <header class=\"record-head\"><h2 id=\"museRecordHeading\">遊玩紀錄</h2><button class=\"record-close\" id=\"museRecordClose\" type=\"button\" aria-label=\"關閉\">×</button></header>\n    <p class=\"record-sub\">跟著繆旅行！美國50州地圖測驗</p>\n    <div class=\"record-filter\">\n      <label for=\"museRecordMode\">模式・等級</label>\n      <select id=\"museRecordMode\">\n        <option value=\"all\">全部模式</option>\n        <option value=\"random\">隨機</option>\n        <option value=\"regional\">依地區</option>\n        <option value=\"silhouette\">輪廓</option>\n        <option value=\"flag\">旗幟測驗</option>\n        <option value=\"capital\">州首府</option>\n        <option value=\"reverseEasy\">找位置 Lv.1</option>\n        <option value=\"reverseBlock\">找位置 Lv.2</option>\n        <option value=\"reverseMid\">找位置 Lv.3</option>\n        <option value=\"reverse\">找位置 Lv.4</option>\n        <option value=\"weak\">易錯地區</option>\n      </select>\n    </div>\n    <p id=\"museRecordScope\" class=\"record-sub\" aria-live=\"polite\">顯示全部模式的紀錄。</p>\n    <div class=\"record-summary\" id=\"museRecordSummary\"></div>\n    <p id=\"museRecordEmpty\" class=\"record-empty\">尚無遊玩紀錄。開始答題後即會記錄。</p>\n    <p id=\"museRecordSaveWarning\" class=\"record-empty\" hidden>此瀏覽器無法儲存紀錄，關閉頁面後將遺失紀錄。</p>\n    <div class=\"record-tabs\" role=\"group\" aria-label=\"紀錄檢視\">\n      <button type=\"button\" data-record-panel=\"growth\" aria-pressed=\"true\">成長圖表</button>\n      <button type=\"button\" data-record-panel=\"history\" aria-pressed=\"false\">遊玩歷程</button>\n      <button type=\"button\" data-record-panel=\"map\" aria-pressed=\"false\">熟練度地圖</button>\n    </div>\n    <section id=\"museRecordPanelGrowth\" class=\"record-panel\">\n      <h3>正確率趨勢（最近7個遊玩日）</h3>\n      <div id=\"museRecordDays\"></div>\n      <p id=\"museRecordGraphNote\" class=\"record-sub\"></p>\n      <h3 id=\"museRecordBestHeading\">個人最佳（全部50州）</h3><div id=\"museRecordBest\"></div>\n    </section>\n    <section id=\"museRecordPanelHistory\" class=\"record-panel\" hidden>\n      <h3>最近遊玩歷程（最多10筆）</h3>\n      <p class=\"record-sub\">未完成的測驗也會記錄。繼續同一局時會更新原有紀錄。</p>\n      <div id=\"museRecordRecent\"></div>\n    </section>\n    <section id=\"museRecordPanelMap\" class=\"record-panel\" hidden>\n      <h3>50州熟練度地圖</h3>\n      <div id=\"museRecordMapLegend\" class=\"record-legend\"></div>\n      <svg id=\"museRecordMap\" viewBox=\"0 0 990 600\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"依答題表現著色的美國50州地圖\"></svg>\n      <label class=\"record-state-label\" for=\"museRecordStateSelect\">選擇州（也可點選地圖）</label>\n      <select id=\"museRecordStateSelect\"><option value=\"\">選擇州</option></select>\n      <p id=\"museRecordStateDetail\" class=\"record-state-detail\" aria-live=\"polite\">顯示各州的答對次數、答錯次數和正確率。</p>\n      <p class=\"record-sub\">熟練：正確率80%以上且至少答題3次／易錯：低於50%／練習中：其他已作答地區。</p>\n      <h3>易錯地區排行（答錯次數・比例）</h3><div id=\"museRecordWeak\"></div>\n    </section>\n    <p class=\"record-note\">答題紀錄儲存在此裝置的瀏覽器中，三種語言共用。新紀錄自功能更新後開始計算；既有學習進度與完整版解鎖狀態不變。首次答題正確率只計算每局第一次回答。自動導覽及依字母／五十音學習不計入。答題時間為前景等待回答的估計值（不含長時間閒置）。重新開始會保留紀錄，完全重設則會刪除紀錄。</p>\n  </div>\n</dialog>";
@@ -2001,7 +2001,13 @@ document.getElementById("museFresh").title="保留紀錄，重新開始";
   el('museRecordClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>btn.focus());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  window.MusePlayHistory={key:KEY,answer};
+  function refreshBadges(previousGiftCount){
+    if(!window.MuseBadges)return;
+    const d=read(),old=window.MuseBadges.collect(d,true,previousGiftCount);
+    const earned=window.MuseBadges.collect(d,false);
+    if(old.length||earned.length){write(d);window.MuseBadges.announce(earned);if(dialog.open)populate();}
+  }
+  window.MusePlayHistory={key:KEY,answer,refreshBadges};
 })();
 
 }else{
@@ -2262,7 +2268,13 @@ document.getElementById("museFresh").title="保留紀錄，重新開始";
   el('museRecordClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>btn.focus());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  window.MusePlayHistory={key:KEY,answer};
+  function refreshBadges(previousGiftCount){
+    if(!window.MuseBadges)return;
+    const d=read(),old=window.MuseBadges.collect(d,true,previousGiftCount);
+    const earned=window.MuseBadges.collect(d,false);
+    if(old.length||earned.length){write(d);window.MuseBadges.announce(earned);if(dialog.open)populate();}
+  }
+  window.MusePlayHistory={key:KEY,answer,refreshBadges};
 })();
 
 }
@@ -3538,6 +3550,7 @@ const action=['reward wink','jump','reward thumb','reward fist','jump big'][coun
   var UNLOCK_KEY = "sao8_usamuse_unlock", UNLOCK_HASH = "073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2";
   try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
   window.buddy.setCheerPaid(!TRIAL_BUILD);
+  window.MuseBadges?.setPaid(!TRIAL_BUILD);
   function relockMuse(){
     if(TRIAL_BUILD)return;
     try{localStorage.removeItem(UNLOCK_KEY);}

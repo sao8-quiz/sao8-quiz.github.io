@@ -793,6 +793,7 @@
       read();if(ids.includes(id))return;
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
+      if(C.site==='usa-muse'&&!volatile){try{window.MusePlayHistory?.refreshBadges?.(ids.length-1);}catch(e){}}
       if(album.open)draw();
       if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
