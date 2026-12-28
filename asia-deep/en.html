@@ -3461,7 +3461,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
-<script data-deep-album src="../common/trial-boost.js?v=11"></script>
+<script data-deep-album src="../common/trial-boost.js?v=12"></script>
 <script src="../common/sana-gifts.js?v=geo1" async></script>
 <script src="../common/muse-gifts.js?v=geo1" async></script>
 <script src="../common/rock-gifts.js?v=geo1" async></script>
@@ -3603,12 +3603,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
         var t=art.querySelector(".deep-gift-tip"); if(t) t.remove();
         setTimeout(function(){ el.remove(); },300); return;
       }
+      album?.track?.('gift_tap',gl[4] ? gl[2] : null);
       art.querySelectorAll(".deep-gift.sel").forEach(function(o){ if(o!==el) o.classList.remove("sel"); });
       el.classList.toggle("sel");
       var old=art.querySelector(".deep-gift-tip"); if(old) old.remove();
       if(el.classList.contains("sel")){
         var tip=document.createElement("div"); tip.className="deep-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else tip.textContent=it[0]+" Gift from "+f.name+": "+it[1];
-        art.appendChild(tip); g.read=true; if(tip.offsetTop+tip.offsetHeight>art.clientHeight){tip.style.top="auto";tip.style.bottom="0.5%";} if(!album)setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
+        art.appendChild(tip); g.read=true;
+        if(gl[4])album?.track?.('gift_fact_view',gl[2]);
+        if(tip.offsetTop+tip.offsetHeight>art.clientHeight){tip.style.top="auto";tip.style.bottom="0.5%";} if(!album)setTimeout(function(){ tip.remove(); el.classList.remove("sel"); },3500);
       }
     });
   }

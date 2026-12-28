@@ -240,6 +240,16 @@
       'zh-CN':['伴手礼收藏','点击伴手礼阅读介绍，再按 × 就能收藏。','关闭','仅在此页面暂存']
     })[lang] || ['Gifts','Tap a gift, then × to collect it.','Close','Session only'];
     const localeIndex = Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(lang));
+    // Only send fixed interface labels and internal catalog IDs.
+    function track(event, id){
+      try{
+        if(window['ga-disable-G-2HFKTQ0J86'] || typeof window.gtag!=='function')return;
+        if(localStorage.getItem('sao8_own_visit')==='1')return;
+        const params={game_id:C.site,quiz_language:['ja','en','es','ko','zh-TW','zh-CN'][localeIndex]};
+        if(id)params.gift_id=id;
+        window.gtag('event',event,params);
+      }catch(e){ /* Analytics must never interrupt play. */ }
+    }
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
     const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
     const facts = {
@@ -667,7 +677,19 @@
       cardButton.disabled=true;
       try{
         const mod=deep ? await import('../asia-deep/postcard.js?v=travel352') : rock ? await import('../europe-rock/postcard.js?v=travel352') : sana ? await import('../japan-sana/postcard.js?v=travel352') : await import('../usa-muse/postcard.js?v=dynamic-count');
-        if(album.open&&postcard)mod.openCard(postcard,lang,cardButton);
+        if(!album.open || !postcard || document.getElementById('muCardDialog'))return;
+        const selected=postcard;
+        const ready=mod.openCard(selected,lang,cardButton);
+        const dialog=document.getElementById('muCardDialog');
+        await ready;
+        // An error or early dismissal leaves no visible postcard.
+        const save=dialog?.querySelector('section:not([hidden]) a[download][href]');
+        if(!dialog?.open || !save)return;
+        save.addEventListener('click',()=>track('postcard_save_click',selected.id));
+        const image=dialog.querySelector('img');
+        const shown=()=>{if(dialog.open && image.naturalWidth)track('postcard_view',selected.id);};
+        if(image.complete)shown();
+        else image.addEventListener('load',shown,{once:true});
       }catch(error){
         info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
       }finally{cardButton.disabled=false;}
@@ -728,6 +750,7 @@
           info.replaceChildren(heading,facts[id]?.[localeIndex] || item[3]);
           postcard={id,...item[4],place:caption,product:product.textContent,fact:facts[id]?.[localeIndex] || item[3]};
           cardButton.hidden=false;
+          track('gift_album_item_view',id);
           const keepVisible=()=>{
             if(!album.open||button.getAttribute('aria-pressed')!=='true'||!grid.contains(button))return;
             const b=button.getBoundingClientRect(),g=grid.getBoundingClientRect();
@@ -752,6 +775,7 @@
       if(!album.open)return;
       art.querySelectorAll('details[open]').forEach(d=>{if(d!==album&&!d.closest('section'))d.open=false;});
       read();draw();
+      track('gift_album_open');
     });
     document.addEventListener('click',e=>{if(album.open&&!control.contains(e.target)&&!album.contains(e.target))album.open=false;});
     document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape'&&!document.getElementById('muCardDialog')?.open)shut();});
@@ -777,7 +801,7 @@
       ids=[];volatile=false;album.open=false;postcard=null;
       grid.replaceChildren();info.textContent=hint;cardButton.hidden=true;
     }
-    return {prioritize,collect,reset};
+    return {prioritize,collect,reset,track};
   }
 
   function initTitle(){
@@ -921,12 +945,14 @@
           el.classList.add("bye"); gifts = gifts.filter(function(o){ return o !== g; });
           if (tipOld) tipOld.remove(); setTimeout(function(){ el.remove(); }, 300); return;
         }
+        album?.track('gift_tap',gl[4] ? gl[2] : null);
         art.querySelectorAll(".tb-gift.sel").forEach(function(o){ if (o !== el) o.classList.remove("sel"); });
         el.classList.toggle("sel"); if (tipOld) tipOld.remove();
         if (el.classList.contains("sel")) {
           var tip = document.createElement("div"); tip.className = "tb-gift-tip"; if(gl[4]) tip.textContent=gl[3]; else giftText(tip, gl[2] + " " + (EN ? "Gift from " + f.name + ": " : f.name + "のおみやげ：") + gl[3]);
           tip.style.left = C.tipBox.left; tip.style.width = C.tipBox.width; tip.style.top = C.tipBox.top;
           art.appendChild(tip); g.read=true;
+          if(gl[4])album?.track('gift_fact_view',gl[2]);
           if (tip.offsetTop + tip.offsetHeight > art.clientHeight) {
             tip.style.top = "auto"; tip.style.bottom = "0.5%";
           }
