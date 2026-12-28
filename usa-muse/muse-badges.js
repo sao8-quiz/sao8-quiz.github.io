@@ -181,11 +181,13 @@
   window.MuseBadges={collect,render,announce,qualified,consecutive,giftCount,setPaid(v){paid=v===true;}};
 })();
 
-/* Muse-only shared records module; no modification of medal or local record logic. */
+
+/* Eight-game moderated community records. Load separately from the existing quiz logic. */
 (()=>{
-  if(window.__museSharedLoading)return;
-  window.__museSharedLoading=true;
-  const base=new URL('.',document.currentScript.src);
-  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('muse-shared.css?v=1',base).href;document.head.appendChild(css);
-  const js=document.createElement('script');js.src=new URL('muse-shared.js?v=1',base).href;js.async=true;document.head.appendChild(js);
+  const site=location.pathname.split('/')[1];
+  if(!['usa-muse'].includes(site)||window.__quizSharedLoading)return;
+  window.__quizSharedLoading=true;
+  const base=new URL('../common/',document.currentScript.src);
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('shared-records.css?v=2',base).href;document.head.append(css);
+  const js=document.createElement('script');js.src=new URL('shared-records.js?v=2',base).href;js.async=true;document.head.append(js);
 })();
