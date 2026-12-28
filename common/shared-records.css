@@ -64,3 +64,22 @@
 #museTitle #musePlayRecordBtn .qs-title-three-lines>span,#sanaTitle #quizPlayRecordBtn .qs-title-three-lines>span,#rockTitle #quizPlayRecordBtn .qs-title-three-lines>span,#deepTitle #quizPlayRecordBtn .qs-title-three-lines>span,#plainTitle .lr-title-button .qs-title-three-lines>span,#usaHome .lr-title-button .qs-title-three-lines>span{display:block!important;font-size:inherit!important;line-height:1.03!important;white-space:nowrap!important;max-width:100%;padding:0!important;margin:0!important}
 /* Some learning titles style every span as a bordered plaque. Nested label lines are text only. */
 #plainTitle .lr-title-button .qs-title-three-lines,#usaHome .lr-title-button .qs-title-three-lines,#plainTitle .lr-title-button .qs-title-three-lines>span,#usaHome .lr-title-button .qs-title-three-lines>span{border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;height:auto!important;max-height:none!important;flex-shrink:0!important;box-sizing:border-box!important}
+
+/* Souvenir sharing uses the same community feed and existing artwork. */
+.mu-share-actions.qs-three-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qs-three-tabs .mu-share-btn{min-width:0;overflow-wrap:anywhere;padding:7px 4px;font-size:clamp(11px,3.2vw,13px)}
+.qs-type-filter{grid-column:1/-1}
+.qs-gift-badge{flex:none;color:#ffdc91;font-size:11px;max-width:35%;text-align:right;line-height:1.25}
+.qs-gift-display{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid #c3d6ed35;border-radius:9px;background:#223d61;margin-bottom:6px;min-width:0;text-align:left}
+.qs-gift-art{display:block;flex:none;width:66px;aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 2px 3px #0007)}
+.qs-gift-meta{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.qs-gift-meta strong{font-size:16px;color:#fff3d2}
+.qs-gift-meta span{font-size:11px;color:#d5e2ed}
+.qs-gift-meta .qs-gift-kind{font-weight:800;color:#ffe39c}
+.mu-share-card.qs-rare-card{border-color:#e8bf5e;background:linear-gradient(145deg,#3c2d1d,#162849 70%);box-shadow:inset 0 0 13px #d7a83920}
+.qs-rare-gift{background:linear-gradient(145deg,#77512166,#241c15a8);border-color:#f6d476}
+.qs-rare-gift .qs-gift-art{filter:drop-shadow(0 0 7px #ffd66c88)}
+.qs-rare-card .qs-gift-badge{color:#ffdf86}
+.qs-gift-preview .qs-gift-display{margin:7px 0 0}
+.qs-gift-preview .qs-gift-art{width:78px}
+.qs-title-latest.qs-latest-rare{background:linear-gradient(145deg,#79541f,#243351);border-color:#ffda7d}

@@ -3,7 +3,7 @@
  const BASE='https://reaiafryaxuhdvuoqezn.supabase.co';
  const KEY='sb_publishable_hE5GmxTrSVFB_UCbMrHqiA_1XhJBp-t';
  const TABLE='/rest/v1/muse_shared_records_v1';
- const FIELDS='id,game,total,answered,done,mode,correct,wrong,ms,medals,nickname,comment,country,language,created_at,status';
+ const FIELDS='id,game,total,answered,done,mode,correct,wrong,ms,medals,nickname,comment,country,language,created_at,status,gift_id';
  const PAGE=50, $=id=>document.getElementById(id);
  const GAMES={'usa-muse':'全米・ミュー','japan-sana':'日本・サナ','europe-rock':'欧州・ロック','asia-deep':'アジア・ディープ','usa-learning':'全米・学習版','japan-learning':'日本・学習版','europe-learning':'欧州・学習版','asia-learning':'アジア・学習版'};
  const MODES={random:'ランダム',regional:'地域順',silhouette:'シルエット',flag:'旗',capital:'州都・首都',reverseEasy:'逆引き Lv.1',reverseBlock:'逆引き Lv.2',reverseMid:'逆引き Lv.3',reverse:'逆引き Lv.4',weak:'苦手問題',typing:'漢字入力',capitalRandom:'県庁所在地',capitalKana:'県庁所在地 50音',capitalReverse:'県庁所在地 逆引き',capitalWeak:'苦手県庁所在地'};
@@ -29,10 +29,11 @@
  }catch(e){logout(e.message);}finally{busy=false;$('signIn').disabled=false;if(session&&!$('desk').hidden)render();}}
  function flag(c){return /^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))+' ':'';}
  function formatTime(date){try{return new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tokyo'}).format(new Date(date));}catch{return '';}}
+ let giftNames={};fetch('/common/gift-catalog.json?v=1').then(r=>r.ok?r.json():{}).then(d=>{giftNames=d;render();}).catch(()=>{});
  function render(){const p=$('posts');p.replaceChildren();if(!rows.length){p.append(el('div','empty','該当する投稿はありません。'));return;}
  for(const row of rows){const card=el('article','post'),top=el('div','post-top'),meta=el('div');meta.append(el('div','post-name',flag(row.country)+(row.nickname||'旅人')),el('div','date',formatTime(row.created_at)));
  const label=row.status==='published'?'公開中':row.status==='rejected'?'非公開':'承認待ち';top.append(meta,el('span','badge '+(row.status==='rejected'?'hiddenpost':row.status==='pending'?'pendingpost':''),label));card.append(top);
- const stat=el('div','stats');for(const t of [GAMES[row.game]||row.game,MODES[row.mode]||row.mode,(row.answered??row.total)+' / '+row.total,Math.round(row.correct/Math.max(1,row.correct+row.wrong)*100)+'%','回答 '+(row.correct+row.wrong),'🏅 '+row.medals])stat.append(el('span','',t));card.append(stat);
+ const stat=el('div','stats');for(const t of row.gift_id?[GAMES[row.game]||row.game,row.gift_id.includes('-rare-')?'レアお土産自慢':'お土産自慢',giftNames[row.gift_id]?.names?.[0]||row.gift_id]:[GAMES[row.game]||row.game,MODES[row.mode]||row.mode,(row.answered??row.total)+' / '+row.total,Math.round(row.correct/Math.max(1,row.correct+row.wrong)*100)+'%','回答 '+(row.correct+row.wrong),'🏅 '+row.medals])stat.append(el('span','',t));card.append(stat);
  if(row.comment)card.append(el('p','comment',row.comment));else card.append(el('p','note','コメントなし'));
  const actions=el('div','actions');const action=el('button',row.status==='published'?'danger':'restore',row.status==='published'?'非公開にする':'公開する');action.type='button';action.disabled=busy;action.addEventListener('click',()=>moderate(row,row.status==='published'?'rejected':'published',action));actions.append(action);card.append(actions);p.append(card);}}
  async function load(silent=false){if(!session)return;const run=++seq;const q=new URLSearchParams({select:FIELDS,order:'created_at.desc,id.desc',limit:String(PAGE+1),offset:String(offset)});if($('filter').value!=='all')q.set('status','eq.'+$('filter').value);if($('game').value!=='all')q.set('game','eq.'+$('game').value);
