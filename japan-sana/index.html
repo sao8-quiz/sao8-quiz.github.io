@@ -779,6 +779,81 @@ if ('serviceWorker' in navigator) {
 <script defer src="sana-office.js?v=4"></script>
 <script src="../common/quiz-correct.js?v=5" data-fixed-ripple></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
+<style id="quiz-play-record-css">
+#quizRecordDialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:min(90dvh,760px);padding:0;border:2px solid #e9bb62;border-radius:15px;background:linear-gradient(170deg,#183d78,#091c45);color:#fff2cf;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 18px 60px #01091ed9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#quizRecordDialog::backdrop{background:#01091dbb}
+#quizRecordDialog .record-inner{padding:15px 14px 19px}
+#quizRecordDialog .record-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#quizRecordDialog h2{margin:0;font-size:1.25rem;color:#ffe3a0}
+#quizRecordDialog h3{margin:18px 0 7px;font-size:.95rem;color:#ffe3a0;border-bottom:1px solid #e9bb6244;padding-bottom:5px}
+#quizRecordDialog .record-close{width:36px;height:36px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font-size:21px;cursor:pointer;flex:none}
+#quizRecordDialog .record-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#quizRecordDialog .record-cell{min-width:0;border:1px solid #e9bb624a;border-radius:9px;background:#071c4380;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+#quizRecordDialog .record-cell span{font-size:.76rem;color:#d6e4fa}
+#quizRecordDialog .record-cell strong{font-size:1.22rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#quizRecordDialog .record-sub,#quizRecordDialog .record-note{font-size:.76rem;color:#c7d6e7;margin:0}
+#quizRecordDialog .record-empty{border:1px dashed #e9bb6270;border-radius:8px;padding:10px;color:#d6e4fa;margin:10px 0}
+#quizRecordDialog .record-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,28%) 48px;align-items:center;gap:8px;margin:7px 0;font-size:.82rem}
+#quizRecordDialog .record-line>span:first-child{overflow-wrap:anywhere}
+#quizRecordDialog .record-track{display:block;height:8px;background:#e5effa24;border-radius:5px;overflow:hidden}
+#quizRecordDialog .record-fill{display:block;height:100%;background:#6fc6b3;border-radius:5px}
+#quizRecordDialog .record-line strong{text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums}
+#quizRecordDialog .record-best{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff15}
+#quizRecordDialog .record-note{margin-top:14px;border-top:1px solid #e9bb6244;padding-top:10px}
+@media(max-width:360px){#quizRecordDialog .record-inner{padding:12px 10px}#quizRecordDialog .record-cell{padding:8px}#quizRecordDialog .record-cell strong{font-size:1.08rem}}
+#quizRecordDialog .record-filter{display:flex;flex-direction:column;gap:4px;margin:12px 0 7px;min-width:0}
+#quizRecordDialog .record-filter label{font-size:.82rem;font-weight:700;color:#ffe3a0}
+#quizRecordDialog #quizRecordMode{box-sizing:border-box;width:100%;height:43px;padding:7px 12px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer;color-scheme:dark}
+#quizRecordDialog #quizRecordMode:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
+#quizRecordDialog .record-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 8px}
+#quizRecordDialog .record-tabs button{box-sizing:border-box;min-width:0;min-height:42px;padding:6px 2px;border:1px solid #a3b3db70;border-radius:7px;background:#091c45;color:#d6e4fa;font:700 clamp(10px,3vw,13px)/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#quizRecordDialog .record-tabs button[aria-pressed="true"]{border-color:#ffe3a0;background:#17517b;color:#fff2cf;box-shadow:inset 0 -2px #e4b361}
+#quizRecordDialog .record-panel[hidden]{display:none!important}
+#quizRecordDialog .record-panel h3:first-child{margin-top:12px}
+#quizRecordDialog .record-chart{display:block;width:100%;height:auto;overflow:visible;margin:5px 0 2px}
+#quizRecordDialog .record-chart text{font:10px system-ui,sans-serif;fill:#d6e4fa}
+#quizRecordDialog .record-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:5px 0;font-size:.78rem;color:#d6e4fa}
+#quizRecordDialog .record-legend-item{display:inline-flex;align-items:center;gap:5px}
+#quizRecordDialog .record-swatch{display:inline-block;width:10px;height:10px;border:1px solid #fff8;border-radius:3px;flex:none}
+#quizRecordDialog .record-graph-summary{font-size:.82rem;margin:5px 0;color:#fff2cf}
+#quizRecordDialog .record-date-table{width:100%;border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums;text-align:right;margin:7px 0}
+#quizRecordDialog .record-date-table th,#quizRecordDialog .record-date-table td{padding:3px 4px;border-bottom:1px solid #ffffff16}
+#quizRecordDialog .record-date-table th:first-child,#quizRecordDialog .record-date-table td:first-child{text-align:left}
+#quizRecordDialog .record-history-row{border:1px solid #e9bb623f;border-radius:9px;padding:8px 10px;margin-top:7px;background:#071c4380}
+#quizRecordDialog .record-history-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#quizRecordDialog .record-history-head strong{font-size:.88rem;min-width:0;overflow-wrap:anywhere}
+#quizRecordDialog .record-history-rate{font-size:1rem;font-weight:800;color:#ffe3a0;white-space:nowrap}
+#quizRecordDialog .record-history-status{color:#8bdbc2}
+#quizRecordDialog .record-history-meta{font-size:.75rem;color:#d6e4fa;margin:3px 0 0;overflow-wrap:anywhere}
+#quizRecordDialog #quizRecordMap{display:block;box-sizing:border-box;width:100%;height:auto;background:#0b234b;border:1px solid #ffffff26;border-radius:8px;margin:8px 0;touch-action:pan-y}
+#quizRecordDialog #quizRecordMap .record-map-state{stroke:#132a4f;stroke-width:1.6;cursor:pointer;stroke-linejoin:round}
+#quizRecordDialog #quizRecordMap .record-map-state.is-selected{stroke:#fff3a0;stroke-width:4}
+#quizRecordDialog #quizRecordMap .record-map-label{font:800 23px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#0e2244;stroke:#fff8e3;stroke-width:4;paint-order:stroke;stroke-linejoin:round;cursor:pointer}
+#quizRecordDialog #quizRecordMap .record-map-label.callout{text-anchor:start;font-size:22px}
+#quizRecordDialog #quizRecordMap .record-map-leader{stroke:#d5e4ff;stroke-width:1.6;pointer-events:none}
+#quizRecordDialog .record-state-label{display:block;color:#ffe3a0;font-size:.8rem;margin:7px 0 4px}
+#quizRecordDialog #quizRecordStateSelect{box-sizing:border-box;width:100%;height:40px;padding:5px 10px;border:1px solid #e9bb62;border-radius:8px;background:#102f67;color:#fff2cf;font:600 16px system-ui,sans-serif;color-scheme:dark}
+#quizRecordDialog .record-state-detail{font-size:.85rem;min-height:1.5em;margin:7px 0;padding:7px 9px;background:#071c4380;border-radius:6px;color:#fff2cf}
+
+#quizRecordDialog{background:linear-gradient(170deg,#772d52,#301029);color:#fff2cf}
+#quizRecordDialog .record-cell,#quizRecordDialog .record-history-row,#quizRecordDialog .record-state-detail{background:#30102999}
+#quizRecordDialog .record-close,#quizRecordDialog #quizRecordMode,#quizRecordDialog #quizRecordStateSelect,#quizRecordDialog .record-tabs button[aria-pressed="true"]{background:#4e2046;color:#fff2cf}
+#quizRecordDialog .record-tabs button{background:#301029}
+#quizRecordDialog #quizRecordMap{background:#301029}
+#quizRecordDialog .record-sub,#quizRecordDialog .record-note,#quizRecordDialog .record-history-meta,#quizRecordDialog .record-legend,#quizRecordDialog .record-cell span{color:#fbe1ef}
+
+
+html body #sanaTitle .sana-splash .sana-splash-menu{top:32.5%!important;bottom:49%!important;height:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr)!important;gap:clamp(4px,.7dvh,8px) .8cqw!important}
+#sanaTitle #sanaStart{grid-column:1/-1}
+#sanaTitle #sanaFull{display:none!important}
+
+#sanaTitle #quizPlayRecordBtn,#sanaTitle #sanaFresh{padding:2px!important;min-width:0;min-height:0;grid-column:auto;display:flex;align-items:center;justify-content:center;text-align:center}
+#sanaTitle #quizPlayRecordBtn:before,#sanaTitle #quizPlayRecordBtn:after,#sanaTitle #sanaFresh:before,#sanaTitle #sanaFresh:after{display:none!important}
+#sanaTitle #quizPlayRecordBtn{background:linear-gradient(180deg,#772d52,#301029 64%,#4e2046);border-color:#e9bb62}
+#sanaTitle #quizPlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:-.02em}
+#sanaTitle #sanaFresh span{font-size:clamp(10px,3.6cqw,20px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:0}
+
+</style>
 </head>
 <body>
 <template id="profileStoryText">
@@ -809,7 +884,8 @@ if ('serviceWorker' in navigator) {
     <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <div class="sana-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" class="sana-plaque sana-start" id="sanaStart"><span>ゲームスタート</span><small>初回・続きから</small></button>
-      <button type="button" class="sana-plaque" id="sanaFresh"><span>もう一度最初から</span><small>記録を残してやり直す</small></button>
+      <button type="button" class="sana-plaque" id="quizPlayRecordBtn" aria-haspopup="dialog"><span>プレイ記録<br>習熟度マップ</span></button>
+      <button type="button" class="sana-plaque" id="sanaFresh" title="記録を残してやり直す"><span>もう一度<br>最初から</span></button>
       <button type="button" class="sana-plaque sana-reset" id="sanaFull"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </div>
     
@@ -934,6 +1010,344 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
     <p id="sanaTitleStatus" role="status" hidden></p>
   </div>
 </main>
+<dialog id="quizRecordDialog" aria-labelledby="quizRecordHeading">
+  <div class="record-inner">
+    <header class="record-head"><h2 id="quizRecordHeading">プレイ記録</h2><button class="record-close" id="quizRecordClose" type="button" aria-label="閉じる">×</button></header>
+    <p class="record-sub">サナちゃんと行く！日本全国47都道府県地図クイズ</p>
+    <div class="record-filter">
+      <label for="quizRecordMode">モード・レベル</label>
+      <select id="quizRecordMode">
+        <option value="all">全モード総合</option>
+        <option value="random">ランダム</option>
+        <option value="typing">漢字入力</option>
+        <option value="regional">地域順</option>
+        <option value="silhouette">シルエット</option>
+        <option value="flag">県旗当て</option>
+        <option value="capitalRandom">県庁所在地・ランダム</option>
+        <option value="capitalKana">県庁所在地・50音別</option>
+        <option value="capitalWeak">苦手県庁</option>
+        <option value="capitalReverse">県庁所在地・逆引き</option>
+        <option value="weak">苦手県</option>
+        <option value="reverseEasy">逆引き Lv.1</option>
+        <option value="reverseBlock">逆引き Lv.2</option>
+        <option value="reverseMid">逆引き Lv.3</option>
+        <option value="reverse">逆引き Lv.4</option>
+      </select>
+    </div>
+    <p id="quizRecordScope" class="record-sub" aria-live="polite">すべてのモードの記録を集計しています。</p>
+    <div class="record-summary" id="quizRecordSummary"></div>
+    <p id="quizRecordEmpty" class="record-empty">まだプレイ記録はありません。クイズで回答すると記録が始まります。</p>
+    <p id="quizRecordSaveWarning" class="record-empty" hidden>このブラウザでは端末への保存ができません。ページを閉じると記録が消えます。</p>
+    <div class="record-tabs" role="group" aria-label="記録の表示">
+      <button type="button" data-record-panel="growth" aria-pressed="true">成長グラフ</button>
+      <button type="button" data-record-panel="history" aria-pressed="false">プレイ履歴</button>
+      <button type="button" data-record-panel="map" aria-pressed="false">習熟度マップ</button>
+    </div>
+    <section id="quizRecordPanelGrowth" class="record-panel">
+      <h3>正解率の推移（直近7プレイ日）</h3>
+      <div id="quizRecordDays"></div>
+      <p id="quizRecordGraphNote" class="record-sub"></p>
+      <h3 id="quizRecordBestHeading">自己ベスト（全47都道府県・モード別）</h3><div id="quizRecordBest"></div>
+    </section>
+    <section id="quizRecordPanelHistory" class="record-panel" hidden>
+      <h3>最近のプレイ履歴（最大10件）</h3>
+      <p class="record-sub">途中のクイズも記録します。同じプレイを再開した場合は1件として更新します。</p>
+      <div id="quizRecordRecent"></div>
+    </section>
+    <section id="quizRecordPanelMap" class="record-panel" hidden>
+      <h3>47都道府県の習熟度マップ</h3>
+      <div id="quizRecordMapLegend" class="record-legend"></div>
+      <svg id="quizRecordMap" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回答成績で色分けした地図"></svg>
+      <label class="record-state-label" for="quizRecordStateSelect">都道府県を選択（地図をタップでも選択できます）</label>
+      <select id="quizRecordStateSelect"><option value="">都道府県を選択</option></select>
+      <p id="quizRecordStateDetail" class="record-state-detail" aria-live="polite">都道府県ごとの正解数・不正解数・正解率を表示します。</p>
+      <p class="record-sub">得意：正解率80%以上かつ3回答以上／苦手：50%未満／練習中：その他の回答済みの都道府県。</p>
+      <h3>苦手県ランキング（不正解回数・率）</h3><div id="quizRecordWeak"></div>
+    </section>
+    <p class="record-note">クイズ回答をこの端末に保存します。すべてのプレイ記録は今回の機能追加以降の回答が対象です。初回正解率は1周の中で同じ州を最初に答えたときのみ集計します。従来の学習進捗・購入版の解放状態は変更しません。自動解説・ABC順・50音順は集計対象外です。回答時間は前面での回答待ち時間を集計した目安（長時間の放置は除外）です。「もう一度最初から」では消えず、完全リセットで消去されます。</p>
+  </div>
+</dialog>
+
+<script id="quiz-play-record-js">
+(function(){
+  'use strict';
+  const CONFIG={"key":"japan-sana.play-history.v1","count":47,"place":"都道府県","unit":"都道府県","tinySize":0,"weakModes":["weak","capitalWeak"],"perfectBest":false,"modes":{"random":"ランダム","typing":"漢字入力","regional":"地域順","silhouette":"シルエット","flag":"県旗当て","capitalRandom":"県庁所在地・ランダム","capitalKana":"県庁所在地・50音別","capitalWeak":"苦手県庁","capitalReverse":"県庁所在地・逆引き","weak":"苦手県","reverseEasy":"逆引き Lv.1","reverseBlock":"逆引き Lv.2","reverseMid":"逆引き Lv.3","reverse":"逆引き Lv.4"},"titleId":"sanaTitle","names":{"01":"北海道","02":"青森","03":"岩手","04":"宮城","05":"秋田","06":"山形","07":"福島","08":"茨城","09":"栃木","10":"群馬","11":"埼玉","12":"千葉","13":"東京","14":"神奈川","15":"新潟","16":"富山","17":"石川","18":"福井","19":"山梨","20":"長野","21":"岐阜","22":"静岡","23":"愛知","24":"三重","25":"滋賀","26":"京都","27":"大阪","28":"兵庫","29":"奈良","30":"和歌山","31":"鳥取","32":"島根","33":"岡山","34":"広島","35":"山口","36":"徳島","37":"香川","38":"愛媛","39":"高知","40":"福岡","41":"佐賀","42":"長崎","43":"熊本","44":"大分","45":"宮崎","46":"鹿児島","47":"沖縄"},"geo":{},"mapSelector":"#worldSvg path.country[data-code]"};
+  const KEY=CONFIG.key,MODES=CONFIG.modes;
+  const el=id=>document.getElementById(id);
+  const counters=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},firstDays:{},states:{}});
+  // Preserve the original storage key and lifetime totals. V1 data without
+  // byMode is valid: past aggregate answers cannot be assigned retrospectively.
+  const blank=()=>Object.assign(counters(),{v:1,best:{},byMode:{},history:{}});
+  let memory=blank(),saveFailed=false;
+  function read(){
+    if(saveFailed)return memory;
+    try{
+      const s=localStorage.getItem(KEY);
+      if(s){const d=JSON.parse(s);if(d&&d.v===1)return Object.assign(blank(),d);}
+      return saveFailed?memory:blank();
+    }catch(e){saveFailed=true;return memory;}
+  }
+  function write(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d));saveFailed=false;}catch(e){saveFailed=true;}}
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const elapsed=s=>{const n=Math.floor(s/1000);return n>=3600?Math.floor(n/3600)+'時間 '+Math.floor(n%3600/60)+'分':Math.floor(n/60)+'分 '+n%60+'秒';};
+  const accuracy=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
+  const mistakes=g=>g.wrong!=null?(g.wrong||0):(g.miss||0);
+  let clock={active:false,ms:0,last:performance.now(),until:0};
+  function tick(){
+    const now=performance.now(),title=document.getElementById(CONFIG.titleId);
+    if(clock.active&&!document.hidden&&title&&title.hidden&&clock.last<clock.until&&!document.querySelector('dialog[open],.trial-lock-overlay.show,.restart-confirm-overlay.show,.overlay.show,.complete-card.show')){
+      clock.ms+=Math.max(0,Math.min(now,clock.until)-clock.last);
+    }
+    clock.last=now;
+  }
+  function round(mode){const now=performance.now();clock={active:Object.prototype.hasOwnProperty.call(MODES,mode),ms:0,last:now,until:now+120000};}
+  function capture(){tick();const ms=clock.ms;const now=performance.now();clock={active:clock.active,ms:0,last:now,until:now+120000};return ms;}
+  function pause(){clock.active=false;clock.ms=0;}
+  document.addEventListener('visibilitychange',()=>{clock.last=performance.now();});
+  setInterval(tick,500);
+  function answer(g,abbr,ok,finished,retry=false){
+    const ms=capture();if(!retry)pause();
+    if(!g||!Object.prototype.hasOwnProperty.call(MODES,g.mode)||!abbr)return;
+    const d=read();
+    if(!g.playHistoryV1){
+      // A run begun before this update cannot have a verified full-run time.
+      g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(!g.legacy&&(g.correct||0)+mistakes(g)===1)};
+      d.plays++;
+      // Only a newly observed run can yield reliable first-attempt scores.
+      if(g.playHistoryV1.eligible)g.playHistoryV1.firstSeen={};
+    }
+    const run=g.playHistoryV1;
+    if(run.done)return;
+    run.recorded=(run.recorded||0)+1;
+    if((g.correct||0)+mistakes(g)!==run.recorded)run.eligible=false;
+    const dt=Math.max(0,Math.min(120000,Math.round(ms)||0));
+    run.ms+=dt;
+    const mode=d.byMode[g.mode]||(d.byMode[g.mode]=counters());
+    // A run already in progress on upgrade starts its mode-specific record
+    // on its first new answer; its lifetime run count is not incremented twice.
+    if(run.modeCounted!==g.mode){mode.plays++;run.modeCounted=g.mode;}
+    const day=today();
+    // First encounter with a state in the current run, not a retry after a miss.
+    // Already-started legacy runs lack this information and are excluded.
+    const first=run.eligible&&run.firstSeen&&!Object.prototype.hasOwnProperty.call(run.firstSeen,abbr);
+    if(first)run.firstSeen[abbr]=ok?1:0;
+    for(const stats of [d,mode]){
+      stats.ms+=dt;
+      if(ok)stats.correct++;else stats.wrong++;
+      stats.last=day;
+      const daily=stats.days[day]||[0,0];daily[ok?0:1]++;stats.days[day]=daily;
+      if(!stats.firstDays)stats.firstDays={};
+      if(first){const f=stats.firstDays[day]||[0,0];f[ok?0:1]++;stats.firstDays[day]=f;}
+      // Retain the last 90 recorded days per scope; lifetime counters never expire.
+      Object.keys(stats.days).sort().slice(0,-90).forEach(k=>{delete stats.days[k];delete stats.firstDays[k];});
+      const st=stats.states[abbr]||[0,0];st[ok?0:1]++;stats.states[abbr]=st;
+      if(finished){stats.clears++;if(!mistakes(g))stats.perfect++;}
+    }
+    if(finished){
+      run.done=true;
+      if(run.eligible&&g.total===CONFIG.count&&!CONFIG.weakModes.includes(g.mode)&&(!CONFIG.perfectBest||!mistakes(g))&&run.ms>0){
+        const previous=d.best[g.mode];
+        if(!previous||run.ms<previous)d.best[g.mode]=run.ms;
+      }
+    }
+    // A stable run ID lives in the game's saved progress, so resuming or
+    // switching modes updates the same row instead of creating duplicates.
+    if(!run.historyId)run.historyId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+    const history=d.history[g.mode]||[];
+    const record={
+      id:run.historyId,updated:Date.now(),mode:g.mode,total:g.total||CONFIG.count,
+      answered:Math.min(g.total||CONFIG.count,Object.keys(g.answered||{}).length),correct:g.correct||0,
+      wrong:mistakes(g),ms:run.ms,done:!!run.done,partial:!run.eligible
+    };
+    if(run.firstSeen&&run.eligible){
+      const f=Object.values(run.firstSeen);
+      record.firstCorrect=f.filter(x=>x===1).length;
+      record.firstWrong=f.length-record.firstCorrect;
+    }
+    d.history[g.mode]=[record,...history.filter(x=>x.id!==record.id)].slice(0,10);
+    write(d);
+  }
+  function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  const SVGNS='http://www.w3.org/2000/svg';
+  const svgNode=(tag,attrs={},label)=>{const n=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;};
+  function legendItem(label,color){
+    const n=node('span','record-legend-item'),sw=node('span','record-swatch');
+    sw.style.background=color;n.append(sw,node('span','',label));return n;
+  }
+  const pct=v=>v===null?'—':v+'%';
+  function renderGraph(d){
+    const daily=el('quizRecordDays'),note=el('quizRecordGraphNote');daily.replaceChildren();
+    const dates=Object.keys(d.days).sort().slice(-7);
+    note.textContent='初回正解率は1周につき各'+CONFIG.place+'の最初の回答のみ（今回の更新以降、新しく始めたクイズが対象）。';
+    if(!dates.length){daily.append(node('p','record-sub','まだ記録がありません。クイズに回答するとグラフが表示されます。'));return;}
+    const series=[
+      {label:'回答正解率',color:'#f6c86f',rates:dates.map(day=>accuracy(...d.days[day]))},
+      {label:'初回正解率',color:'#81ded2',rates:dates.map(day=>d.firstDays&&d.firstDays[day]?accuracy(...d.firstDays[day]):null)}
+    ];
+    const legend=node('div','record-legend');
+    series.forEach(s=>legend.append(legendItem(s.label,s.color)));
+    daily.append(legend);
+    const chart=svgNode('svg',{class:'record-chart',viewBox:'0 0 320 148',role:'img','aria-label':'直近7プレイ日の回答正解率と初回正解率の推移'});
+    const left=34,right=304,top=10,bottom=118;
+    const x=i=>dates.length===1?(left+right)/2:left+(right-left)*i/(dates.length-1);
+    const y=v=>bottom-(bottom-top)*v/100;
+    [0,25,50,75,100].forEach(v=>{
+      chart.append(svgNode('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#a6b9dc40','stroke-width':1}));
+      if(v%50===0)chart.append(svgNode('text',{x:left-5,y:y(v)+3,'text-anchor':'end'},v+'%'));
+    });
+    dates.forEach((day,i)=>chart.append(svgNode('text',{x:x(i),y:137,'text-anchor':i===0&&dates.length>1?'start':i===dates.length-1&&dates.length>1?'end':'middle'},day.slice(5).replace('-','/'))));
+    series.forEach(s=>{
+      let previous=null;
+      s.rates.forEach((v,i)=>{
+        if(v===null){previous=null;return;}
+        if(previous!==null)chart.append(svgNode('line',{x1:x(previous),y1:y(s.rates[previous]),x2:x(i),y2:y(v),stroke:s.color,'stroke-width':2.5,'stroke-linecap':'round'}));
+        previous=i;
+      });
+      s.rates.forEach((v,i)=>{
+        if(v===null)return;
+        const c=svgNode('circle',{cx:x(i),cy:y(v),r:3.3,fill:s.color,stroke:'#10274c','stroke-width':1});
+        c.append(svgNode('title',{},dates[i]+' '+s.label+' '+v+'%'));chart.append(c);
+      });
+    });
+    daily.append(chart);
+    const summary=node('div','record-graph-summary');
+    series.forEach(s=>{
+      const known=s.rates.filter(v=>v!==null);
+      const delta=known.length>1?known[known.length-1]-known[0]:null;
+      summary.append(node('div','',s.label+'：'+(known.length?pct(known[known.length-1]):'記録待ち')+(delta===null?'':'（期間内 '+(delta>0?'+':'')+delta+'ポイント）')));
+    });
+    daily.append(summary);
+    const table=node('table','record-date-table'),head=node('thead'),tr=node('tr');
+    ['プレイ日','回答正解率','初回正解率'].forEach(label=>{const th=node('th','',label);th.setAttribute('scope','col');tr.append(th);});
+    head.append(tr);table.append(head);
+    const body=node('tbody');
+    dates.forEach((day,i)=>{const r=node('tr');r.append(node('td','',day.slice(5).replace('-','/')),node('td','',pct(series[0].rates[i])),node('td','',pct(series[1].rates[i])));body.append(r);});
+    table.append(body);daily.append(table);
+  }
+  function renderRecent(all,selected){
+    const target=el('quizRecordRecent');target.replaceChildren();
+    const list=(selected==='all'?Object.values(all.history).flat():(all.history[selected]||[])).slice().sort((a,b)=>b.updated-a.updated).slice(0,10);
+    if(!list.length){target.append(node('p','record-empty','今回の更新以降にプレイすると、ここに履歴が残ります。'));return;}
+    const formatDate=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+    list.forEach(r=>{
+      const item=node('div','record-history-row'),head=node('div','record-history-head');
+      const label=node('strong','',MODES[r.mode]||r.mode);
+      head.append(label,node('span','record-history-rate',pct(accuracy(r.correct,r.wrong))));
+      const progress=node('p','record-history-meta');
+      progress.append(node('span',r.done?'record-history-status':'',r.done?'クリア':'途中'),node('span','', '・'+r.answered+'/'+r.total+CONFIG.unit+'・'+elapsed(r.ms)));
+      item.append(head,progress,node('p','record-history-meta',formatDate(r.updated)+'・不正解 '+r.wrong+'回'+(r.partial?'（回答時間は記録開始後の分のみ）':'')));
+      if(typeof r.firstCorrect==='number')item.append(node('p','record-history-meta','初回正解率 '+pct(accuracy(r.firstCorrect,r.firstWrong))));
+      target.append(item);
+    });
+  }
+  const mapLevels=[
+    {label:'未回答',color:'#8796b0'},
+    {label:'苦手',color:'#ef8490'},
+    {label:'練習中',color:'#f3d478'},
+    {label:'得意',color:'#6fceb2'}
+  ];
+  function mapLevel(pair){
+    if(!pair||!(pair[0]+pair[1]))return 0;
+    const rate=pair[0]/(pair[0]+pair[1]);
+    return rate<.5?1:rate>=.8&&pair[0]+pair[1]>=3?3:2;
+  }
+  let suppliedMap=null;
+  function setMap(shapes){suppliedMap=shapes;for(const s of shapes)CONFIG.names[s.code]=s.name;}
+  function renderMap(d){
+    const svg=el('quizRecordMap'),legend=el('quizRecordMapLegend'),sel=el('quizRecordStateSelect'),detail=el('quizRecordStateDetail');
+    svg.replaceChildren();legend.replaceChildren();sel.replaceChildren();
+    const empty=node('option','',CONFIG.place+'を選択');empty.value='';sel.append(empty);
+    const paths={},dots={},counts=[0,0,0,0],names=CONFIG.names||{};
+    const shapes=suppliedMap||Array.from(document.querySelectorAll(CONFIG.mapSelector)).map(p=>{
+      const code=p.getAttribute('data-code'),geo=CONFIG.geo[code]||{};
+      return {code,d:p.getAttribute('d'),transform:p.getAttribute('transform'),centroid:geo.centroid,bbox:geo.bbox};
+    });
+    const locations=svgNode('g',{});
+    const prompt=CONFIG.place+'ごとの正解数・不正解数・正解率を表示します。';
+    function choose(code){
+      if(!paths[code])return;
+      sel.value=code;
+      Object.entries(paths).forEach(([key,p])=>p.setAttribute('class','record-map-state'+(key===code?' is-selected':'')));
+      Object.entries(dots).forEach(([key,p])=>p.setAttribute('stroke',key===code?'#fff3a0':'#132a4f'));
+      svg.appendChild(paths[code]);svg.appendChild(locations);
+      const pair=d.states[code]||[0,0];
+      detail.textContent=(names[code]||code)+'：'+mapLevels[mapLevel(pair)].label+(pair[0]+pair[1]?'・正解 '+pair[0]+'回／不正解 '+pair[1]+'回・正解率 '+pct(accuracy(...pair)):'・まだ回答していません');
+    }
+    shapes.forEach(src=>{
+      const code=src.code;if(!src.d||!code||paths[code])return;
+      const lv=mapLevel(d.states[code]);counts[lv]++;
+      const p=svgNode('path',{d:src.d,class:'record-map-state',fill:mapLevels[lv].color});
+      if(src.transform)p.setAttribute('transform',src.transform);
+      p.append(svgNode('title',{},(names[code]||code)+'：'+mapLevels[lv].label));p.addEventListener('click',()=>choose(code));
+      paths[code]=p;svg.append(p);
+      // Keep tiny countries visible; the native selector is also a precise
+      // alternative on small touch screens.
+      if(src.centroid&&src.bbox&&Math.hypot(src.bbox[2]-src.bbox[0],src.bbox[3]-src.bbox[1])<CONFIG.tinySize){
+        const dot=svgNode('circle',{cx:src.centroid[0],cy:src.centroid[1],r:CONFIG.tinySize/3,fill:mapLevels[lv].color,stroke:'#132a4f','stroke-width':2,cursor:'pointer'});
+        dot.append(svgNode('title',{},names[code]||code));dot.addEventListener('click',()=>choose(code));dots[code]=dot;locations.append(dot);
+      }
+    });
+    Object.keys(paths).sort((a,b)=>(names[a]||a).localeCompare(names[b]||b,'ja')).forEach(code=>{
+      const opt=node('option','',names[code]||code);opt.value=code;sel.append(opt);
+    });
+    svg.append(locations);
+    [3,2,1,0].forEach(i=>legend.append(legendItem(mapLevels[i].label+' '+counts[i]+CONFIG.unit,mapLevels[i].color)));
+    sel.value='';
+    sel.onchange=()=>{if(sel.value)choose(sel.value);else{Object.values(paths).forEach(p=>p.setAttribute('class','record-map-state'));Object.values(dots).forEach(p=>p.setAttribute('stroke','#132a4f'));detail.textContent=prompt;}};
+    detail.textContent=prompt;
+  }
+  function populate(){
+    const all=read(),filter=el('quizRecordMode').value;
+    const selected=Object.prototype.hasOwnProperty.call(MODES,filter)?filter:'all';
+    const d=selected==='all'?all:(all.byMode[selected]||counters());
+    const metrics=el('quizRecordSummary');
+    el('quizRecordScope').textContent=selected==='all'
+      ?'すべてのモードの記録'
+      :MODES[selected]+'の記録';
+    el('quizRecordBestHeading').textContent='自己ベスト（全'+CONFIG.count+CONFIG.unit+(CONFIG.perfectBest?'・ノーミス':'')+(selected==='all'?'・モード別':'')+'）';
+    el('quizRecordEmpty').textContent=selected==='all'
+      ?'まだプレイ記録はありません。クイズで回答すると記録が始まります。'
+      :'このモードの新しい記録はまだありません。回答すると記録が始まります。';
+    metrics.replaceChildren();
+    const rate=accuracy(d.correct,d.wrong);
+    const values=[['累計プレイ回数',d.plays+' 回'],['累計回答時間',elapsed(d.ms)],['クリア回数',d.clears+' 回'],['ノーミスクリア',d.perfect+' 回'],['累計正解率',rate===null?'—':rate+'%'],['最終プレイ日',d.last?d.last.replaceAll('-','/'):'—']];
+    values.forEach(([name,value])=>{const cell=node('div','record-cell');cell.append(node('span','',name),node('strong','',value));metrics.append(cell);});
+    el('quizRecordEmpty').hidden=!!d.plays;
+    el('quizRecordSaveWarning').hidden=!saveFailed;
+    function row(parent,label,rate,display,tone){
+      const r=node('div','record-line'),track=node('span','record-track'),fill=node('span','record-fill');
+      fill.style.width=Math.max(0,Math.min(100,rate))+'%';if(tone)fill.style.background=tone;
+      track.append(fill);r.append(node('span','',label),track,node('strong','',display));parent.append(r);
+    }
+    renderGraph(d);
+    renderRecent(all,selected);
+    renderMap(d);
+    const weak=el('quizRecordWeak');weak.replaceChildren();
+    const names=CONFIG.names||{};
+    const items=Object.entries(d.states).filter(([k,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||accuracy(...a[1])-accuracy(...b[1])).slice(0,5);
+    if(!items.length)weak.append(node('p','record-sub','不正解の記録はまだありません。'));
+    items.forEach(([ab,v])=>{const denominator=v[0]+v[1];row(weak,(names[ab]||ab)+'（'+v[1]+'回）',100*v[1]/denominator,Math.round(100*v[1]/denominator)+'%','#e4b361');});
+    const best=el('quizRecordBest');best.replaceChildren();
+    const list=Object.entries(all.best).filter(([k,v])=>Object.prototype.hasOwnProperty.call(MODES,k)&&v>0&&(selected==='all'||k===selected));
+    if(!list.length)best.append(node('p','record-sub',CONFIG.weakModes.includes(selected)?'苦手問題モードは自己ベストの対象外です。':'全'+CONFIG.count+CONFIG.unit+'のクイズを'+(CONFIG.perfectBest?'ノーミスで':'')+'クリアすると表示されます。'));
+    list.forEach(([k,v])=>{const r=node('div','record-best');r.append(node('span','',MODES[k]),node('strong','',elapsed(v)));best.append(r);});
+  }
+  const dialog=el('quizRecordDialog'),btn=el('quizPlayRecordBtn');
+  const panels={growth:'quizRecordPanelGrowth',history:'quizRecordPanelHistory',map:'quizRecordPanelMap'};
+  function activatePanel(name){
+    for(const [k,id] of Object.entries(panels))el(id).hidden=k!==name;
+    dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.recordPanel===name)));
+  }
+  dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.addEventListener('click',()=>activatePanel(b.dataset.recordPanel)));
+  el('quizRecordMode').addEventListener('change',populate);
+  btn.addEventListener('click',()=>{el('quizRecordMode').value='all';activatePanel('growth');populate();dialog.showModal();el('quizRecordClose').focus();});
+  el('quizRecordClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>btn.focus());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  window.QuizPlayHistory={key:KEY,answer,round,pause,setMap};
+})();
+
+</script>
 <dialog id="sanaUnlockDialog" aria-labelledby="sanaUnlockHeading">
   <form id="sanaUnlockForm">
     <h2 id="sanaUnlockHeading">購入版のアンロック</h2>
@@ -4101,6 +4515,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     };
   });
 
+  window.QuizPlayHistory?.setMap(codes.map(function(c){return {code:c,name:DATA[c].name,d:DATA[c].d};}));
   var MAP_W = 1000, MAP_H = 1000;
 
   // ---------- grouping data ----------
@@ -4825,6 +5240,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     setMapZoom(false);
 
     currentCode = game.queue[game.idx];
+    window.QuizPlayHistory?.round(game.mode);
     var target = DATA[currentCode];
     var el = document.getElementById("pref-" + currentCode);
     var reverse = isReverseMode(game.mode);
@@ -5096,6 +5512,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
         game.queue.splice(insertAt, 0, currentCode);
       }
     }
+    if(trackWeak && (isCorrect || countThisMiss))window.QuizPlayHistory?.answer(game,currentCode,isCorrect,isCorrect&&Object.keys(game.answered).length>=game.total,isRetryMiss);
     allStates.states[game.mode] = game;
     saveAllStates();
     setStats();
@@ -6022,7 +6439,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   function sanaLaunchFromTitle(action){
     if(action==="full"){
       // Do not remove the purchase hash or any other series' storage.
-      var resetKeys=["japan-sana.gifts.v1","jpq_state_v1","jpq_weak_v1","jpq_capital_weak_v1","jpq_learned_v1","jpq_mastery_v1",
+      var resetKeys=["japan-sana.play-history.v1","japan-sana.gifts.v1","jpq_state_v1","jpq_weak_v1","jpq_capital_weak_v1","jpq_learned_v1","jpq_mastery_v1",
         "jpq_sound_v1","jpq_theme_v1","jpq_reverse_region_v1","jpq_tour_speed_v1",
         "japan47_sana_look","japan47_sana_visible","japan47_sana_title_pose","japan47_sana_title_voice","japan47_sana_maid_clear",SANA_YUKATA_KEY];
       if(miko)resetKeys.push(miko.key);
