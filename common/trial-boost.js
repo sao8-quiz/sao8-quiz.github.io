@@ -1020,8 +1020,8 @@
   const site=location.pathname.split('/')[1];
   if(!['japan-sana','europe-rock','asia-deep'].includes(site)||document.getElementById('seriesBadgeScript'))return;
   const base=new URL('.',document.currentScript?.src||location.origin+'/common/trial-boost.js');
-  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('series-badges.css?v=2',base).href;
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('series-badges.css?v=3',base).href;
   css.id='seriesBadgeStyle';document.head.append(css);
-  const js=document.createElement('script');js.id='seriesBadgeScript';js.src=new URL('series-badges.js?v=2',base).href;js.async=true;
+  const js=document.createElement('script');js.id='seriesBadgeScript';js.src=new URL('series-badges.js?v=3',base).href;js.async=true;
   document.head.append(js);
 })();
