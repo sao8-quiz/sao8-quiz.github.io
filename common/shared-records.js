@@ -16,6 +16,9 @@ const MODES={random:['ランダム','Random','隨機','随机','무작위','Alea
 const WORDS={
  title:['みんなのプレイ記録','Community play records','大家的遊玩紀錄','大家的游玩记录','모두의 플레이 기록','Registros de la comunidad'],
  common:['全8作品共通','All 8 games','8款作品共用','8款作品共用','8개 작품 공통','8 juegos conectados'],
+ play:['プレイ記録','Play records','遊玩紀錄','游玩记录','플레이 기록','Registro de juego'],
+ study:['学習記録','Learning records','學習紀錄','学习记录','학습 기록','Registro de estudio'],
+ mastery:['習熟度マップ','Mastery map','熟練度地圖','熟练度地图','숙련도 지도','Mapa de dominio'],
  open:['みんなの記録','Shared records','共享紀錄','共享记录','공유 기록','Registros compartidos'],
  share:['🌏 記録を共有する','🌏 Share my record','🌏 分享遊玩紀錄','🌏 分享游玩记录','🌏 기록 공유','🌏 Compartir registro'],
  list:['みんなの記録','Community records','大家的紀錄','大家的记录','모두의 기록','Registros'],
@@ -102,12 +105,22 @@ function build(){if(dialog)return;
  dialog.addEventListener('close',()=>{const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
 }
 function open(which='list',record=null,from=null){build();active=eligible(record,game)?record:latest();origin=from;nick.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';modeOptions();modeFilter.value='all';if(!dialog.open)dialog.showModal();view(which);}
-let observed=null,clearButton;
+let observed=null,clearButton,titleObserved=null;
+function labelTitle(){
+ const b=doc.querySelector(isLearning?'.lr-title-button':game==='usa-muse'?'#musePlayRecordBtn':'#quizPlayRecordBtn');
+ if(!b)return false;
+ const words=[T(isLearning?'study':'play'),T('mastery'),T('open')];
+ if(!b.querySelector('.qs-title-three-lines')){
+  const wrap=el('span','qs-title-three-lines');for(const word of words)wrap.append(el('span','',word));b.replaceChildren(wrap);b.classList.add('qs-three-line-button');
+ }
+ if(b!==titleObserved){titleObserved=b;new MutationObserver(()=>labelTitle()).observe(b,{childList:true});}
+ return true;
+}
 function updateClear(){if(!clearButton)return;let r=rows()[0];clearButton.hidden=!eligible(r,game);}
-function mount(){const rd=doc.getElementById(isLearning?'learningRecordDialog':game==='usa-muse'?'museRecordDialog':'quizRecordDialog');const tabs=rd?.querySelector(isLearning?'.lr-tabs':'.record-tabs');if(tabs&&!tabs.querySelector('#muSharedOpen')){const b=button(T('open'),()=>{rd.close();open('list',null,rd);},'');b.id='muSharedOpen';tabs.classList.add('qs-has-shared');tabs.append(b);}if(isLearning&&rd&&rd!==observed){observed=rd;new MutationObserver(mount).observe(rd,{childList:true});}
+function mount(){labelTitle();const rd=doc.getElementById(isLearning?'learningRecordDialog':game==='usa-muse'?'museRecordDialog':'quizRecordDialog');const tabs=rd?.querySelector(isLearning?'.lr-tabs':'.record-tabs');if(tabs&&!tabs.querySelector('#muSharedOpen')){const b=button(T('open'),()=>{rd.close();open('list',null,rd);},'');b.id='muSharedOpen';tabs.classList.add('qs-has-shared');tabs.append(b);}if(isLearning&&rd&&rd!==observed){observed=rd;new MutationObserver(mount).observe(rd,{childList:true});}
  const cc=doc.getElementById('completeCard');if(cc&&!doc.getElementById('muShareClear')){clearButton=button(T('share'),()=>open('form',rows()[0]),'');clearButton.id='muShareClear';clearButton.hidden=true;const anchor=cc.querySelector('.restart-row')||cc.firstElementChild;if(anchor)anchor.after(clearButton);else cc.append(clearButton);updateClear();}
 }
-function init(){mount();doc.addEventListener('click',e=>{if(e.target.closest?.('.lr-title-button,.lr-tabs button'))setTimeout(mount,0);},true);
+function init(){mount();if(!labelTitle()){const observer=new MutationObserver(()=>{if(labelTitle())observer.disconnect();});observer.observe(doc.body,{childList:true,subtree:true});}doc.addEventListener('click',e=>{if(e.target.closest?.('.lr-title-button,.lr-tabs button'))setTimeout(mount,0);},true);
  if(isLearning){const h=root.mainRecords;if(h&&typeof h.set==='function'){const orig=h.set;h.set=function(name,value){const r=orig.apply(this,arguments);if(name==='state')try{updateClear();}catch{}return r;};}}
  else{const h=game==='usa-muse'?root.MusePlayHistory:root.QuizPlayHistory;if(h&&typeof h.answer==='function'){const orig=h.answer;h.answer=function(){const r=orig.apply(this,arguments);try{updateClear();}catch{}return r;};}setupTitle();}
 }
