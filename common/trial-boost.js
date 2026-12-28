@@ -687,6 +687,19 @@
     #muRareDetail .muRareLarge::after{content:"✦";position:absolute;pointer-events:none;right:8px;top:8px;font-size:38px;color:#fff9dc;text-shadow:0 0 9px #ffd56a}
     #muRareDetail button{display:block;width:100%;min-height:42px;padding:8px;margin-top:12px;border:1px solid #e9bd69;border-radius:8px;background:#163255;color:#fff0c8;font:bold 15px system-ui;cursor:pointer}
     @media(prefers-reduced-motion:no-preference){#muRareDetail[open] .muRareLarge{animation:muRareZoom .45s cubic-bezier(.17,.89,.4,1.35) both}#muRareDetail[open] .muRareLarge::after{animation:muRareFlash 1.15s ease-out both}@keyframes muRareZoom{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes muRareFlash{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.35);opacity:1}100%{transform:scale(.4);opacity:0}}}
+    #muRareAcquired{box-sizing:border-box;width:min(86vw,360px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:18px 20px 16px;border:1.5px solid #f4d178;border-radius:16px;background:radial-gradient(ellipse at 50% 22%,#72522a,#15243f 66%);color:#fff2c9;text-align:center;box-shadow:0 0 32px #e9b34466;font:700 15px/1.45 system-ui,sans-serif}
+    #muRareAcquired::backdrop{background:#000a}
+    #muRareAcquired h2{margin:0 0 7px;color:#ffdf88;font:850 clamp(17px,5vw,23px)/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+    #muRareAcquired .muAcquiredPicture{position:relative;display:block;width:min(154px,42vw,26dvh);aspect-ratio:1;margin:0 auto 5px;filter:drop-shadow(0 0 12px #fce39599)}
+    #muRareAcquired .muAcquiredPicture::after{content:"✦";position:absolute;right:3px;top:3px;font-size:34px;color:#fff9dc;text-shadow:0 0 10px #ffd56a;pointer-events:none;opacity:0}
+    #muRareAcquired .muAcquiredName{display:block;font-size:clamp(18px,5vw,23px);color:#ffebaf;overflow-wrap:anywhere}
+    #muRareAcquired p{margin:3px 0 15px;font:600 13px/1.35 system-ui,sans-serif;color:#e1ddce;overflow-wrap:anywhere}
+    #muRareAcquired button{display:block;box-sizing:border-box;width:100%;min-height:44px;border:1px solid #e9bd69;border-radius:8px;padding:9px 12px;margin-top:8px;font:750 15px/1.3 system-ui,sans-serif;cursor:pointer;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+    #muRareAcquired button.muAcquiredShare{background:linear-gradient(#ffe7a5,#dbad54);color:#3a2608}
+    #muRareAcquired button.muAcquiredLater{background:#1d344f;color:#fff0c8;border-color:#d5b6777f}
+    #muRareAcquired button:disabled{opacity:.6;cursor:default}
+    #muRareAcquired button[hidden]{display:none!important}
+    @media(prefers-reduced-motion:no-preference){#muRareAcquired[open] .muAcquiredPicture{animation:muRareZoom .45s cubic-bezier(.17,.89,.4,1.35) both}#muRareAcquired[open] .muAcquiredPicture::after{animation:muRareFlash 1.15s ease-out both}}
     @media(prefers-reduced-motion:no-preference){
       #muGifts[open] #muGiftPanel{animation:muRise .23s ease-out}
       #muGiftGrid button{animation:muPop .2s ease-out backwards}
@@ -728,6 +741,47 @@
     rareDetail.append(rareHeading,rareLarge,rareBrag,rareDismiss);album.append(rareDetail);
     function brag(id){if(!window.QuizShared?.openGift)return;const wasOpen=rareDetail.open;if(wasOpen)rareDetail.close();album.open=false;if(!window.QuizShared.openGift(id)){album.open=true;}}
     function openRare(src,item){rareHeading.textContent=item[4].product;rareLarge.replaceChildren();src.paint(rareLarge,item);rareBrag.onclick=()=>brag(item[2]);rareBrag.hidden=!window.QuizShared?.openGift;rareDetail.showModal();track('rare_gift_album_view',item[2]);}
+    // Only a newly collected rare item opens this confirmation. Nothing is
+    // posted without the existing community form and the player's consent.
+    let rareAcquired=null,acquiredTimer=0;
+    const acquireHeading=['レアお土産 GET！','Rare souvenir collected!','¡Recuerdo raro conseguido!','희귀 기념품 획득!','獲得稀有伴手禮！','获得稀有伴手礼！'][localeIndex];
+    const acquireLater=['あとで','Later','Más tarde','나중에','稍後','稍后'][localeIndex];
+    const acquirePosted=['このお土産は投稿済みです','Already shared','Ya compartido','이미 공유했어요','此伴手禮已分享','此伴手礼已分享'][localeIndex];
+    const acquireFrom=['贈り主：','From: ','De: ','보낸 친구: ','送禮者：','送礼者：'][localeIndex];
+    function announceRare(sender,src,item,saved){
+      if(!src||!item)return;
+      clearTimeout(acquiredTimer);
+      acquiredTimer=setTimeout(()=>{
+        acquiredTimer=0;
+        if(!art.isConnected||!art.getClientRects().length||document.hidden||document.querySelector('dialog[open]'))return;
+        if(!rareAcquired){
+          rareAcquired=document.createElement('dialog');rareAcquired.id='muRareAcquired';rareAcquired.setAttribute('aria-labelledby','muRareAcquiredHeading');
+          document.body.append(rareAcquired);
+        }
+        const h=document.createElement('h2');h.id='muRareAcquiredHeading';h.textContent=acquireHeading;
+        const pic=document.createElement('span');pic.className='muAcquiredPicture';src.paint(pic,item);pic.removeAttribute('aria-label');pic.setAttribute('aria-hidden','true');
+        const name=document.createElement('strong');name.className='muAcquiredName';name.textContent=item[4].product;
+        const donor=document.createElement('p');donor.textContent=acquireFrom+(rareNames[sender]?.[localeIndex]||item[4].place);
+        if(!saved)donor.append(document.createElement('br'),temporary);
+        const share=document.createElement('button'),later=document.createElement('button');
+        share.type=later.type='button';share.className='muAcquiredShare';later.className='muAcquiredLater';
+        share.textContent=bragLabel;later.textContent=acquireLater;later.autofocus=true;
+        const syncShare=()=>{
+          share.hidden=!saved||typeof window.QuizShared?.openGift!=='function';
+          share.disabled=!!window.QuizShared?.hasSharedGift?.(item[2]);
+          share.textContent=share.disabled?acquirePosted:bragLabel;
+        };
+        syncShare();
+        share.onclick=()=>{
+          syncShare();if(share.hidden||share.disabled)return;
+          rareAcquired.close();album.open=false;
+          if(!window.QuizShared.openGift(item[2]))rareAcquired.showModal();
+        };
+        later.onclick=()=>rareAcquired.close();
+        rareAcquired.replaceChildren(h,pic,name,donor,share,later);
+        rareAcquired.showModal();
+      },300);
+    }
 
     find('summary span').textContent=find('b').textContent=label;
     find('header button').setAttribute('aria-label',close);
@@ -909,14 +963,17 @@
       if(id.includes('-rare-')){
         const sender=C.friendKeys.find(k=>catalog(k)?.rareItems?.some(g=>g[2]===id));
         if(!sender||!rareUnlocked(sender))return;
+        const src=catalog(sender),item=src?.rareItems?.find(g=>g[2]===id);
         readRare();if(rareIds.includes(id))return;
         rareIds.unshift(id);
+        let saved=false;
         try{
           if(localStorage.getItem(key)===null)localStorage.setItem(key,'[]');
-          localStorage.setItem(rareKey,JSON.stringify(rareIds));
+          localStorage.setItem(rareKey,JSON.stringify(rareIds));saved=true;
         }catch(e){rareVolatile=true;}
         if(album.open)draw();
         if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
+        announceRare(sender,src,item,saved);
         return;
       }
       read();if(ids.includes(id))return;
@@ -931,6 +988,7 @@
     function reset(){
       ids=[];volatile=false;rareIds=[];rareVolatile=false;album.open=false;postcard=null;
       try{localStorage.removeItem(rareKey);}catch(e){}
+      clearTimeout(acquiredTimer);acquiredTimer=0;if(rareAcquired?.open)rareAcquired.close();
       if(rareDetail.open)rareDetail.close();rareGrid.replaceChildren();
       grid.replaceChildren();info.textContent=hint;cardButton.hidden=true;bragButton.hidden=true;
     }
