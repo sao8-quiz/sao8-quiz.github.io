@@ -209,6 +209,9 @@ if ('serviceWorker' in navigator) {
 @media(max-width:360px){#museRecordDialog .record-inner{padding:12px 10px}#museRecordDialog .record-cell{padding:8px}#museRecordDialog .record-cell strong{font-size:1.08rem}}
 /* Keep the five-character plaque caption on one line on narrow phones. */
 #museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
+/* Match the secondary title plaques without shrinking the Start button. */
+#museTitle #musePlayRecordBtn,#museTitle #museFresh{height:60%;align-self:center;padding:2px 3px}
+#museTitle #museFresh span{font-size:clamp(8px,2.7cqw,15px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.015em}
 
 </style>
 </head>
