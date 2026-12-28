@@ -128,43 +128,38 @@
     const detail=node('div','muse-pin-detail');detail.hidden=true;detail.setAttribute('aria-live','polite');
     const rows=[row,secretRow],buttons=[];
     function show(i){
-      const id=IDS[i],secret=SECRET.includes(id),record=visibleEarned(id)?d.badges[id]:null,activeRow=secret?secretRow:row;
-      rows.forEach(r=>r.dataset.expanded=String(r===activeRow&&!!record));
+      const id=IDS[i];if(!id||!visibleEarned(id))return;
+      const secret=SECRET.includes(id),record=d.badges[id],activeRow=secret?secretRow:row;
+      rows.forEach(r=>r.dataset.expanded=String(r===activeRow));
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pinId===id)));
-      detail.dataset.zoom=String(!!record);
-      if(secret&&!paid){
-        const buy=node('button','muse-pin-buy',t.buy);buy.type='button';buy.addEventListener('click',e=>{e.stopPropagation();openPurchase(dialog);});
-        detail.replaceChildren(node('strong','muse-pin-detail-name',t.mystery+' '+(i+1)+' — '+t.trial),node('span','muse-pin-rule',t.rules[i]));
-        if(GIFT_LEVELS[id])detail.append(node('span','muse-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
-        detail.append(node('span','muse-pin-date',t.pitch),buy);
-      }else{
-        const name=node('strong','muse-pin-detail-name',secret&&!record?t.mystery:displayName(id,i)),rule=node('span','muse-pin-rule',displayRule(id,i)),date=node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked);
-        if(record){
-          // A double-size preview grows forward without covering any of the twelve slots.
-          const preview=node('span','muse-pin-preview'),copy=node('div','muse-pin-detail-copy');
-          const width=buttons[i].getBoundingClientRect().width;
-          if(width>0)detail.style.setProperty('--muse-preview-size',(width*2)+'px');
-          preview.setAttribute('aria-hidden','true');preview.append(pin(id,true));copy.append(name,rule,date);detail.replaceChildren(preview,copy);
-        }else{
-          detail.replaceChildren(name,rule,date);
-          if(GIFT_LEVELS[id])detail.append(node('span','muse-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
-        }
-      }
+      detail.dataset.zoom='true';
+      const name=node('strong','muse-pin-detail-name',displayName(id,i)),rule=node('span','muse-pin-rule',displayRule(id,i)),date=node('span','muse-pin-date',(record.retro?t.seen:t.date)+': '+record.date);
+      // Only an earned medal can open its original double-size, sparkling preview.
+      const preview=node('span','muse-pin-preview'),copy=node('div','muse-pin-detail-copy');
+      const width=buttons[i].getBoundingClientRect().width;
+      if(width>0)detail.style.setProperty('--muse-preview-size',(width*2)+'px');
+      preview.setAttribute('aria-hidden','true');preview.append(pin(id,true));copy.append(name,rule,date);detail.replaceChildren(preview,copy);
       detail.hidden=false;
     }
     IDS.forEach((id,i)=>{
       const secret=SECRET.includes(id),earned=visibleEarned(id),b=node('button','muse-pin-button');
-      const label=secret&&!earned?t.mystery+' '+(i+1):displayName(id,i);
-      const description=secret&&!paid?t.trial+' — '+displayRule(id,i):displayRule(id,i);
       b.type='button';b.dataset.pinId=id;b.dataset.earned=String(earned);
-      b.setAttribute('aria-label',label+' — '+(earned?t.earned:t.locked)+' — '+description);
-      b.setAttribute('aria-pressed','false');b.title=label+' — '+(secret&&!paid?t.trial:earned?t.earned:t.locked);
+      b.setAttribute('aria-pressed','false');
+      if(earned){
+        const label=displayName(id,i);
+        b.setAttribute('aria-label',label+' — '+t.earned+' — '+displayRule(id,i));
+        b.title=label+' — '+t.earned;
+        b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed','false');rows.forEach(r=>r.dataset.expanded='false');detail.hidden=true;}else show(i);});
+      }else{
+        b.disabled=true;
+        b.setAttribute('aria-label',secret&&!paid?t.trial:t.locked);
+        b.style.setProperty('cursor','default');b.style.setProperty('opacity','1');
+      }
       b.append(pin(id,earned));
-      b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed','false');rows.forEach(r=>r.dataset.expanded='false');detail.hidden=true;}else show(i);});
       buttons.push(b);(secret?secretRow:row).append(b);
     });
     section.replaceChildren(head,row,secretHead,secretRow,detail);
-    if(IDS.includes(selected))show(IDS.indexOf(selected));
+    if(IDS.includes(selected)&&visibleEarned(selected))show(IDS.indexOf(selected));
   }
   let pending=[],timer=0;
   function announce(ids){
