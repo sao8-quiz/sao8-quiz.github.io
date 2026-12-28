@@ -97,3 +97,11 @@ html.muse-title-open{overflow:hidden}
 #museLiberty:focus-visible{outline:2px dashed #ffe49b;border-radius:8px}
 /* Align the gold frame with the title bounds, excluding the extra right margin. */
 #museTitleArt[data-pose="pompoms"]{width:103%;right:auto}
+
+/* Keep the enlarged zoom control clear of Maine on phones. */
+@media (max-width: 600px) {
+  #zoomToggle.zoom-toggle {
+    transform: translateY(-8px) scale(1.5);
+    transform-origin: center;
+  }
+}
