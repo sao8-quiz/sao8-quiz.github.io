@@ -1,3 +1,26 @@
+// Both completion screens use the same highlight, even before the blank map opens.
+if (!document.getElementById('blank-retry-style')) {
+  const style = document.createElement('style');
+  style.id = 'blank-retry-style';
+  style.textContent = `
+    .round-summary button.again,
+    button#restartBtn.restart-btn {
+      box-shadow: 0 0 0 3px #f3af32;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .round-summary button.again,
+      button#restartBtn.restart-btn {
+        animation: blank-retry-glow 1.6s ease-in-out infinite;
+      }
+      @keyframes blank-retry-glow {
+        0%, 100% { box-shadow: 0 0 0 1px #ffbb3426, 0 0 0 #ffb52600; }
+        50% { box-shadow: 0 0 0 3px #ffbb34, 0 0 12px #ffb526b3; }
+      }
+    }
+  `;
+  document.head.append(style);
+}
+
 // The blank map is already a modal dialog. Keep the region picker interactive
 // inside it while the score is open, without enabling other map controls.
 window.showBlankResults = function (map, panel, blockedControls) {
@@ -45,24 +68,5 @@ window.showBlankResults = function (map, panel, blockedControls) {
     blocked.forEach(node => node.inert = false);
   }, {once:true});
   fit();
-  if (!document.getElementById('blank-retry-style')) {
-    const style = document.createElement('style');
-    style.id = 'blank-retry-style';
-    style.textContent = `
-      .round-summary button.again {
-        box-shadow: 0 0 0 3px #f3af32;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .round-summary button.again {
-          animation: blank-retry-glow 1.6s ease-in-out infinite;
-        }
-        @keyframes blank-retry-glow {
-          0%, 100% { box-shadow: 0 0 0 1px #ffbb3426, 0 0 0 #ffb52600; }
-          50% { box-shadow: 0 0 0 3px #ffbb34, 0 0 12px #ffb526b3; }
-        }
-      }
-    `;
-    document.head.append(style);
-  }
   panel.show();
 };
