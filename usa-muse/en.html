@@ -1743,6 +1743,7 @@ svg.usmap.zoomed{ overflow:hidden; }
     <p class="record-note">Quiz records are saved in this browser and shared across languages. New records are collected from the feature update onward; existing learning progress and purchases are retained. First-attempt accuracy counts only the first answer per region per quiz. Guided tours and alphabetical study are excluded. Answer time estimates active time waiting for answers, excluding long idle periods. Start over keeps records; full reset erases them.</p>
   </div>
 </dialog>
+<link rel="stylesheet" href="./muse-badges.css?v=1"><script src="./muse-badges.js?v=1"></script>
 <script id="muse-play-record-js">
 (function(){
   'use strict';
@@ -1769,6 +1770,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   function answer(g,abbr,ok,ms,finished){
     if(!g||!Object.prototype.hasOwnProperty.call(MODES,g.mode)||!abbr)return;
     const d=read();
+    window.MuseBadges?.collect(d,true);
     if(!g.playHistoryV1){
       // A run begun before this update cannot have a verified full-run time.
       g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(g.correct+g.wrong===1)};
@@ -1825,7 +1827,9 @@ svg.usmap.zoomed{ overflow:hidden; }
       record.firstWrong=f.length-record.firstCorrect;
     }
     d.history[g.mode]=[record,...history.filter(x=>x.id!==record.id)].slice(0,10);
+    const newPins=window.MuseBadges?.collect(d,false);
     write(d);
+    window.MuseBadges?.announce(newPins);
   }
   function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
   const SVGNS='http://www.w3.org/2000/svg';
@@ -1951,6 +1955,7 @@ svg.usmap.zoomed{ overflow:hidden; }
   }
   function populate(){
     const all=read(),filter=el('museRecordMode').value;
+    if(window.MuseBadges){if(window.MuseBadges.collect(all,true).length)write(all);window.MuseBadges.render(all);}
     const selected=Object.prototype.hasOwnProperty.call(MODES,filter)?filter:'all';
     const d=selected==='all'?all:(all.byMode[selected]||counters());
     const metrics=el('museRecordSummary');

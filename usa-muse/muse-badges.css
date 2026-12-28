@@ -1,0 +1,35 @@
+/* Compact six-pin case. Artwork is cropped at display time from existing title art. */
+#museRecordDialog .muse-pin-collection{box-sizing:border-box;margin:8px 0 13px;padding:9px 8px 8px;border:1px solid #d5ad6066;border-radius:12px;background:linear-gradient(155deg,#253b63a6,#112443b3);box-shadow:inset 0 1px 0 #fbe1a02b}
+#museRecordDialog .muse-pin-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 1px 8px;color:#ffe5a9;font-size:clamp(11px,3.5vw,13px);font-weight:700;line-height:1.2}
+#museRecordDialog .muse-pin-count{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff1c2}
+#museRecordDialog .muse-pin-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(3px,1.4vw,7px);align-items:center}
+#museRecordDialog .muse-pin-button{display:block;box-sizing:border-box;padding:0;border:0;background:transparent;width:100%;min-width:0;min-height:0;aspect-ratio:1;cursor:pointer;border-radius:50%;line-height:0;box-shadow:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#museRecordDialog .muse-pin-button:focus-visible,#museRecordDialog .muse-pin-button[aria-pressed=true]{outline:2px solid #fff3c6;outline-offset:2px}
+.muse-pin{--pin-rim:linear-gradient(150deg,#fff0ba,#cb8050 25%,#ffe0ac 50%,#8b411d 82%,#f2c57c);display:block;position:relative;box-sizing:border-box;width:100%;aspect-ratio:1;border-radius:50%;isolation:isolate;background:var(--pin-rim);padding:clamp(2px,.65vw,4px);box-shadow:0 3px 5px #0009,inset 0 1px 1px #fff8;overflow:hidden}
+.muse-pin-art{display:block;width:100%;height:100%;border-radius:50%;background-repeat:no-repeat;background-color:#0f3179;box-shadow:inset 0 0 0 1px #fff8,inset 0 -3px 4px #0003}
+.muse-pin-shine{position:absolute;inset:3%;border-radius:50%;pointer-events:none;background:linear-gradient(155deg,#fff8 0%,#fff1 22%,transparent 29% 80%,#fff2 100%);box-shadow:inset 0 1px 2px #fff7}
+.muse-pin-first .muse-pin-art{background-image:url('./title-normal.webp');background-size:219%;background-position:91% 38%}
+.muse-pin-hundred{--pin-rim:linear-gradient(140deg,#e8fbff,#478bd9 26%,#bce9ff 48%,#244ca8 80%,#99e7ff)}
+.muse-pin-hundred .muse-pin-art{background-image:url('./title-lookback.webp');background-size:224%;background-position:91% 35%}
+.muse-pin-week{--pin-rim:linear-gradient(140deg,#fff0f5,#f092ae 27%,#ffd5e6 51%,#b54883 82%,#ffd4f0)}
+.muse-pin-week .muse-pin-art{background-image:url('./title-ice.webp');background-size:214%;background-position:89% 38%}
+.muse-pin-clear{--pin-rim:linear-gradient(140deg,#fff,#aab9cd 27%,#f5f9ff 52%,#687e9a 82%,#e2efff)}
+.muse-pin-clear .muse-pin-art{background-image:url('./title-jump.webp');background-size:188%;background-position:90% 37%}
+.muse-pin-perfect{--pin-rim:linear-gradient(140deg,#fffbd2,#ebaa29 28%,#ffec8b 50%,#a2620a 82%,#ffe897)}
+.muse-pin-perfect .muse-pin-art{background-image:url('./title-cheer.webp');background-size:198%;background-position:92% 39%}
+.muse-pin-master{--pin-rim:conic-gradient(from 25deg,#fff1a2,#ffa9c7,#c1a4ff,#9be9ff,#9af2d9,#fff2aa,#ffa9c7,#fff1a2)}
+.muse-pin-master .muse-pin-art{background-image:url('./title-pompoms.webp');background-size:200%;background-position:88% 49%}
+.muse-pin.is-locked{filter:saturate(.18);opacity:.58;box-shadow:inset 0 1px 2px #0008}
+.muse-pin.is-locked .muse-pin-art{filter:grayscale(1) brightness(.65) contrast(.78)}
+.muse-pin.is-locked .muse-pin-shine{opacity:.45}
+#museRecordDialog .muse-pin-detail{display:grid;gap:3px;margin-top:10px;padding:9px 10px;border-radius:8px;background:#091b37ab;border:1px solid #ddbd6c4a;color:#eff3ff;font-size:.77rem;line-height:1.35;overflow-wrap:anywhere}
+#museRecordDialog .muse-pin-detail[hidden]{display:none}
+#museRecordDialog .muse-pin-detail-name{color:#ffe5a9;font-size:.87rem}
+#museRecordDialog .muse-pin-date{color:#b8cde9;font-size:.72rem}
+.muse-pin-toast{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;box-sizing:border-box;width:max-content;max-width:min(92vw,340px);padding:9px 15px 9px 10px;border:1px solid #f7d481;border-radius:16px;background:linear-gradient(145deg,#224f92,#071d46);color:#fff4cb;box-shadow:0 4px 18px #0007,0 0 12px #f9dc7e8c;pointer-events:none;animation:musePinPop 3s ease both}
+.muse-pin-toast .muse-pin{width:52px;flex:0 0 52px;padding:3px}
+.muse-pin-toast-words{display:grid;gap:3px;font-size:.82rem;line-height:1.2}
+.muse-pin-toast-words strong{font-size:.86rem;color:#ffe7a6}
+.muse-pin-spark{font-size:22px;color:#ffe899;text-shadow:0 0 8px #fff}
+@keyframes musePinPop{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}12%,84%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-5px)}}
+@media(prefers-reduced-motion:reduce){.muse-pin-toast{animation:none}}
