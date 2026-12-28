@@ -6,17 +6,17 @@
   const IDS=FREE.concat(SECRET);
   let paid=false;
   const FULL_MODES=['random','regional','silhouette','flag','capital','reverseEasy','reverseBlock','reverseMid','reverse'];
-  const GIFT_LEVELS={cowboy:5,aloha:20,liberty:50};
+  const GIFT_LEVELS={week:3,cowboy:5,aloha:20,liberty:50};
   const STATES='AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY'.split(' ');
   const TEXT={
-    ja:{heading:'ミューちゃん缶バッジ',earned:'獲得済み',locked:'未獲得',date:'獲得日',seen:'旧記録からの確認日',toast:'新しい缶バッジ獲得！',names:['旅の始まり','100問正解','7日連続','全米制覇','パーフェクト','地図博士'],rules:['クイズに初めて回答する','累計100問正解する','7日連続でクイズに回答する','全50州のクイズをクリアする','全50州のクイズをノーミスでクリアする','全50州を習熟済みにする（各州3回答以上・正答率80%以上）']},
-    en:{heading:'Muse pin collection',earned:'Collected',locked:'Not collected',date:'Earned on',seen:'Confirmed from earlier records on',toast:'New pin collected!',names:['First journey','100 correct','7-day streak','Across the USA','Perfect run','Map master'],rules:['Answer your first quiz question','Answer 100 questions correctly in total','Answer quiz questions on 7 consecutive days','Clear a quiz covering all 50 states','Clear all 50 states without a wrong answer','Master all 50 states (at least 3 answers and 80% accuracy per state)']},
-    tw:{heading:'繆的圓形徽章收藏',earned:'已獲得',locked:'尚未獲得',date:'獲得日期',seen:'舊紀錄確認日期',toast:'獲得新徽章！',names:['初次旅行','答對100題','連續7天','全美制霸','完美通關','地圖博士'],rules:['首次回答測驗題目','累計答對100題','連續7天回答測驗題目','完成全美50州測驗','全美50州測驗零錯誤通關','精熟全美50州（每州至少答題3次，正確率80%以上）']}
+    ja:{heading:'ミューちゃん缶バッジ',earned:'獲得済み',locked:'未獲得',date:'獲得日',seen:'旧記録からの確認日',toast:'新しい缶バッジ獲得！',names:['旅の始まり','100問正解','お土産3種類','全米制覇','パーフェクト','地図博士'],rules:['クイズに初めて回答する','累計100問正解する','お土産を3種類集める','全50州のクイズをクリアする','全50州のクイズをノーミスでクリアする','全50州を習熟済みにする（各州3回答以上・正答率80%以上）']},
+    en:{heading:'Muse pin collection',earned:'Collected',locked:'Not collected',date:'Earned on',seen:'Confirmed from earlier records on',toast:'New pin collected!',names:['First journey','100 correct','3 souvenirs','Across the USA','Perfect run','Map master'],rules:['Answer your first quiz question','Answer 100 questions correctly in total','Collect 3 different souvenirs','Clear a quiz covering all 50 states','Clear all 50 states without a wrong answer','Master all 50 states (at least 3 answers and 80% accuracy per state)']},
+    tw:{heading:'繆的圓形徽章收藏',earned:'已獲得',locked:'尚未獲得',date:'獲得日期',seen:'舊紀錄確認日期',toast:'獲得新徽章！',names:['初次旅行','答對100題','3種伴手禮','全美制霸','完美通關','地圖博士'],rules:['首次回答測驗題目','累計答對100題','收集3種不同的伴手禮','完成全美50州測驗','全美50州測驗零錯誤通關','精熟全美50州（每州至少答題3次，正確率80%以上）']}
   };
   const EXTRAS={
-    ja:{secret:'シークレット缶バッジ（購入版限定）',mystery:'シークレット',trial:'購入版限定',pitch:'購入版で6種類の特別衣装の缶バッジを集められます。',buy:'購入版について',progress:'お土産の収集数',names:['ゴールドミュー','カウボーイミュー','アロハミュー','自由の女神ミュー','宇宙飛行士ミュー','大冒険ミュー'],rules:['購入版を解除する','お土産を5種類集める','お土産を20種類集める','お土産を50種類集める','全50州を3種類のクイズモードでクリアする','他の11枚の缶バッジをすべて獲得する']},
-    en:{secret:'Secret pins (full version)',mystery:'Secret pin',trial:'Full version only',pitch:'Collect six special-costume Muse pins in the full version.',buy:'About the full version',progress:'Souvenirs collected',names:['Golden Muse','Cowgirl Muse','Aloha Muse','Liberty Muse','Astronaut Muse','Explorer Muse'],rules:['Unlock the full version','Collect 5 different souvenirs','Collect 20 different souvenirs','Collect 50 different souvenirs','Clear all 50 states in 3 different quiz modes','Collect all the other 11 pins']},
-    tw:{secret:'秘密徽章（完整版限定）',mystery:'秘密徽章',trial:'完整版限定',pitch:'解鎖完整版即可收集6款繆的特別服裝圓形徽章。',buy:'關於完整版',progress:'已收集伴手禮',names:['黃金繆','牛仔繆','夏威夷繆','自由女神繆','太空人繆','探險家繆'],rules:['解鎖完整版','收集5種不同的伴手禮','收集20種不同的伴手禮','收集50種不同的伴手禮','以3種不同測驗模式完成全美50州','收集其餘11枚徽章']}
+    ja:{oldWeekName:'7日連続',oldWeekRule:'旧条件：7日連続でクイズに回答する',secret:'シークレット缶バッジ（購入版限定）',mystery:'シークレット',trial:'購入版限定',pitch:'購入版で6種類の特別衣装の缶バッジを集められます。',buy:'購入版について',progress:'お土産の収集数',names:['ゴールドミュー','カウボーイミュー','アロハミュー','自由の女神ミュー','宇宙飛行士ミュー','大冒険ミュー'],rules:['購入版を解除する','お土産を5種類集める','お土産を20種類集める','お土産を50種類集める','全50州を3種類のクイズモードでクリアする','他の11枚の缶バッジをすべて獲得する']},
+    en:{oldWeekName:'7-day streak',oldWeekRule:'Previous condition: answer on 7 consecutive days',secret:'Secret pins (full version)',mystery:'Secret pin',trial:'Full version only',pitch:'Collect six special-costume Muse pins in the full version.',buy:'About the full version',progress:'Souvenirs collected',names:['Golden Muse','Cowgirl Muse','Aloha Muse','Liberty Muse','Astronaut Muse','Explorer Muse'],rules:['Unlock the full version','Collect 5 different souvenirs','Collect 20 different souvenirs','Collect 50 different souvenirs','Clear all 50 states in 3 different quiz modes','Collect all the other 11 pins']},
+    tw:{oldWeekName:'連續7天',oldWeekRule:'原取得條件：連續7天回答測驗題目',secret:'秘密徽章（完整版限定）',mystery:'秘密徽章',trial:'完整版限定',pitch:'解鎖完整版即可收集6款繆的特別服裝圓形徽章。',buy:'關於完整版',progress:'已收集伴手禮',names:['黃金繆','牛仔繆','夏威夷繆','自由女神繆','太空人繆','探險家繆'],rules:['解鎖完整版','收集5種不同的伴手禮','收集20種不同的伴手禮','收集50種不同的伴手禮','以3種不同測驗模式完成全美50州','收集其餘11枚徽章']}
   };
   function language(){
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'ja';
@@ -52,7 +52,7 @@
       const v=d.states?.[ab];if(!Array.isArray(v))return false;
       const c=Number(v[0]),w=Number(v[1]);return c+w>=3&&c/(c+w)>=.8;
     });
-    const free=[Number(d.correct||0)+Number(d.wrong||0)>0,Number(d.correct||0)>=100,consecutive(d.days)>=7,completedModes.size>0,rows.some(r=>Number(r.wrong)===0&&Number(r.correct)>=50),mastered];
+    const free=[Number(d.correct||0)+Number(d.wrong||0)>0,Number(d.correct||0)>=100,gifts>=3,completedModes.size>0,rows.some(r=>Number(r.wrong)===0&&Number(r.correct)>=50),mastered];
     return free.concat([paid,paid&&gifts>=5,paid&&gifts>=20,paid&&gifts>=50,paid&&completedModes.size>=3,paid&&IDS.slice(0,-1).every(id=>!!d.badges?.[id])]);
   }
   function collect(d,retro=false,gifts=giftCount()){
@@ -61,7 +61,7 @@
       const ready=i===IDS.length-1?paid&&IDS.slice(0,-1).every(k=>!!d.badges?.[k]):eligible[i];
       if(!ready||d.badges?.[id])return;
       if(!d.badges||typeof d.badges!=='object'||Array.isArray(d.badges))d.badges={};
-      d.badges[id]={date:day(),retro:!!retro};
+      d.badges[id]={date:day(),retro:!!retro,...(id==='week'?{source:'souvenir3'}:{})};
       added.push(id);
     });
     return added;
@@ -102,6 +102,9 @@
     const scroll=dialog.querySelector('.muse-record-scroll');
     if(!dialog.open&&scroll)scroll.scrollTop=0;
     const t=language(),visibleEarned=id=>!!d.badges?.[id]&&(!SECRET.includes(id)||paid);
+    const oldWeek=id=>id==='week'&&!!d.badges?.week&&d.badges.week.source!=='souvenir3';
+    const displayName=(id,i)=>oldWeek(id)?t.oldWeekName:t.names[i];
+    const displayRule=(id,i)=>oldWeek(id)?t.oldWeekRule:t.rules[i];
     const selected=dialog.open?(section.querySelector('[aria-pressed="true"]')?.dataset.pinId||''):'';
     function header(ids,label){
       const h=node('div','muse-pin-head');
@@ -121,9 +124,11 @@
       detail.dataset.zoom=String(!!record);
       if(secret&&!paid){
         const buy=node('button','muse-pin-buy',t.buy);buy.type='button';buy.addEventListener('click',e=>{e.stopPropagation();openPurchase(dialog);});
-        detail.replaceChildren(node('strong','muse-pin-detail-name',t.trial),node('span','muse-pin-rule',t.pitch),buy);
+        detail.replaceChildren(node('strong','muse-pin-detail-name',t.mystery+' '+(i+1)+' — '+t.trial),node('span','muse-pin-rule',t.rules[i]));
+        if(GIFT_LEVELS[id])detail.append(node('span','muse-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
+        detail.append(node('span','muse-pin-date',t.pitch),buy);
       }else{
-        const name=node('strong','muse-pin-detail-name',secret&&!record?t.mystery:t.names[i]),rule=node('span','muse-pin-rule',t.rules[i]),date=node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked);
+        const name=node('strong','muse-pin-detail-name',secret&&!record?t.mystery:displayName(id,i)),rule=node('span','muse-pin-rule',displayRule(id,i)),date=node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked);
         if(record){
           // A double-size preview grows forward without covering any of the twelve slots.
           const preview=node('span','muse-pin-preview'),copy=node('div','muse-pin-detail-copy');
@@ -139,8 +144,8 @@
     }
     IDS.forEach((id,i)=>{
       const secret=SECRET.includes(id),earned=visibleEarned(id),b=node('button','muse-pin-button');
-      const label=secret&&!earned?t.mystery+' '+(i+1):t.names[i];
-      const description=secret&&!paid?t.trial:t.rules[i];
+      const label=secret&&!earned?t.mystery+' '+(i+1):displayName(id,i);
+      const description=secret&&!paid?t.trial+' — '+displayRule(id,i):displayRule(id,i);
       b.type='button';b.dataset.pinId=id;b.dataset.earned=String(earned);
       b.setAttribute('aria-label',label+' — '+(earned?t.earned:t.locked)+' — '+description);
       b.setAttribute('aria-pressed','false');b.title=label+' — '+(secret&&!paid?t.trial:earned?t.earned:t.locked);
