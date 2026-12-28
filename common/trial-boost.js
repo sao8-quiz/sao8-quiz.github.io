@@ -199,7 +199,7 @@
     sr.innerHTML = '<p></p><div class="tb-series-row"></div>';
     sr.querySelector("p").textContent = EN ? "Travel with " + C.hostName + "'s friends, too!" : C.hostName + "の仲間とも、旅に出てみませんか？";
     FR().forEach(function(f){
-      var a = document.createElement("a"); a.href = f.url + "?utm_source=" + C.site + "&utm_medium=complete"; a.target = "_blank"; a.rel = "noopener";
+      var a = document.createElement("a"); a.href = f.url; a.dataset.gamePosition = "complete"; a.target = "_blank"; a.rel = "noopener";
       a.innerHTML = '<img alt="" width="56" height="56"><span></span>';
       a.querySelector("img").src = f.img;
       var sp = a.querySelector("span"); sp.textContent = f.name; var sm = document.createElement("small"); sm.textContent = f.area; sp.appendChild(sm);
@@ -1001,7 +1001,9 @@
         lastLine[f.k] = i; line = f.lines[i];
       }
       giftText(t1, host(line[0])); sm.textContent = host(line[1]);
-      img.src = f.img; a.href = f.url + "?utm_source=" + C.site + "&utm_medium=title_friend";
+      img.src = f.img; a.href = f.url;
+      img.dataset.gameHref = a.href;
+      a.dataset.gamePosition = img.dataset.gamePosition = "title_friend";
       box.classList.remove("out"); void box.offsetWidth; box.classList.add("in");
       TB.track("friend_visit_show", f.k);
       hideT = setTimeout(hide, SHOW);
