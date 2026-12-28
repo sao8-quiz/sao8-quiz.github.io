@@ -468,27 +468,26 @@ window.mainRecords = (() => {
       if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
     }};
     function show(m,button){
-      origin=button;const locked=learningMedals.indexOf(m)>=6&&!paid;
+      if(!earned(m))return;
+      origin=button;
       const panel=el('div','lr-medal-pop'),close=el('button','lr-medal-pop-close','×');
       close.type='button';close.setAttribute('aria-label',L('close'));close.onclick=hide;
-      const art=el('div','lr-medal-preview'+(earned(m)?' is-earned':''));
+      const art=el('div','lr-medal-preview is-earned');
       const w=button.getBoundingClientRect().width;art.style.setProperty('--lm-size',Math.round(w*2)+'px');
-      art.append(learningMedalArt(m,earned(m),locked));
+      art.append(learningMedalArt(m,true,false));
       const name=el('h3','lr-medal-pop-name',medalName(m)),rule=el('p','lr-medal-pop-rule',medalRule(m));
       const info=el('p','lr-medal-pop-status',status(m)+(earned(m)?' · '+data.learningMedals[m.id].replaceAll('-','/'):''));
       panel.append(close,art,name,rule,info);
-      if(locked){
-        const buy=el('button','lr-medal-buy',tr('購入版について','About the full version','關於完整版','关于完整版','정식판 안내','Acerca de la versión completa'));
-        buy.type='button';buy.onclick=()=>{hide();dialog.close();document.querySelector('#plainTitle .pt-buy,#usaHome [data-go=buy]')?.click();};panel.append(buy);
-      }
       backdrop.setAttribute('aria-label',medalName(m));backdrop.replaceChildren(panel);backdrop.hidden=false;close.focus({preventScroll:true});
     }
     for(let r=0;r<2;r++){
       const medals=learningMedals.slice(r*6,r*6+6),head=el('div','lr-medal-head'),row=el('div','lr-medal-row');
       head.append(el('span','',headings[r]),el('b','',medals.filter(earned).length+' / 6'));
       row.setAttribute('aria-label',headings[r]);
-      for(const m of medals){const button=el('button','lr-medal-btn');button.type='button';button.dataset.medal=m.id;button.dataset.earned=String(earned(m));button.setAttribute('aria-label',medalName(m)+' — '+status(m)+' — '+medalRule(m));button.title=medalName(m);
-        button.append(learningMedalArt(m,earned(m),r===1&&!paid));button.onclick=()=>show(m,button);row.append(button);}
+      for(const m of medals){const button=el('button','lr-medal-btn'),hasEarned=earned(m);button.type='button';button.dataset.medal=m.id;button.dataset.earned=String(hasEarned);
+        button.setAttribute('aria-label',hasEarned?medalName(m)+' — '+status(m)+' — '+medalRule(m):status(m));
+        if(hasEarned){button.title=medalName(m);button.onclick=()=>show(m,button);}else{button.disabled=true;}
+        button.append(learningMedalArt(m,hasEarned,r===1&&!paid));row.append(button);}
       root.append(head,row);
     }
     root.append(backdrop);return root;
@@ -576,7 +575,9 @@ window.mainRecords = (() => {
 #learningRecordDialog .lr-medal-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:center}
 #learningRecordDialog .lr-medal-row+.lr-medal-head{border-top:1px solid #d2ad633c;margin-top:8px;padding-top:7px}
 #learningRecordDialog .lr-medal-btn{padding:0;border:0;background:none;display:block;aspect-ratio:1;min-height:0;width:100%;margin:0;cursor:pointer;border-radius:50%;transition:transform .18s}
-#learningRecordDialog .lr-medal-btn:hover{transform:translateY(-2px)}
+#learningRecordDialog .lr-medal-btn:not(:disabled){touch-action:manipulation}
+#learningRecordDialog .lr-medal-btn:not(:disabled):hover{transform:translateY(-2px)}
+#learningRecordDialog .lr-medal-btn:disabled{cursor:default;opacity:1;transform:none}
 #learningRecordDialog .lr-medal-btn:focus-visible{outline:2px solid #fff3b0;outline-offset:2px}
 #learningRecordDialog .lr-medal-coin{display:block;position:relative;width:100%;height:100%;aspect-ratio:1;border-radius:50%;padding:7%;border:1px solid #efcb73;background:repeating-conic-gradient(from 9deg,#fff0ab4a 0deg 1.3deg,#6c431d3a 1.3deg 3deg),conic-gradient(from 20deg,#fff4b0,#d79b37,#9a5b13,#f8d56f,#fff4ba,#c78b25,#805018,#f3cc61,#fff4b0);box-shadow:0 3px 5px #0007,inset 0 0 0 1px #fff7cb,inset 0 0 0 2px #94641d;isolation:isolate}
 #learningRecordDialog .lr-medal-face{display:block;position:relative;width:100%;height:100%;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 40% 26%,#fff1bd,#d29d39 55%,#8f511b 92%);box-shadow:0 0 0 1px #784a16,0 0 0 2px #ffe8a2,inset 0 1px 4px #0007}
@@ -606,7 +607,6 @@ window.mainRecords = (() => {
 #learningRecordDialog .lr-medal-pop-name{font-size:clamp(15px,4.2vw,23px);margin:0 0 8px;border:0}
 #learningRecordDialog .lr-medal-pop-rule{font-weight:700;color:#fff2d3;margin:8px 0}
 #learningRecordDialog .lr-medal-pop-status{font-size:12px;color:#b9d1ec;margin:7px 0}
-#learningRecordDialog .lr-medal-buy{margin-top:8px;background:linear-gradient(#ffe09b,#c58a26);border:1px solid #ffdf8e;color:#412810;font-weight:800;padding:7px 12px}
 @keyframes lr-medal-pop{0%{transform:scale(.5);opacity:.65}72%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 @keyframes lr-medal-sweep{0%{background-position:100% 0;opacity:0}16%{opacity:1}85%{opacity:.85}100%{background-position:0 0;opacity:0}}
 @keyframes lr-medal-spark{0%{opacity:0;transform:scale(.15) rotate(-30deg)}33%{opacity:1;transform:scale(1.25) rotate(10deg)}68%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(.25) rotate(40deg)}}
