@@ -987,3 +987,28 @@
   ready(function(){ if (trial()) syncSemi(); initTitle(); });
 
 })();
+
+/* Mobile main map controls. The US games have separate zoom styles. */
+;(() => {
+  const game = location.pathname.split('/')[1];
+  if (!['japan-sana', 'japan', 'japan-en', 'asia-deep', 'asia-hybrid', 'europe-rock', 'europe-hybrid'].includes(game)) return;
+  const style = document.createElement('style');
+  style.id = 'mobile-map-zoom';
+  style.textContent = `
+    @media (max-width: 600px) {
+      .map-stage #zoomToggle.zoom-toggle {
+        top: 0;
+        transform: scale(1.5);
+        transform-origin: top right;
+        z-index: 5;
+      }
+      .map-stage .map-tools:has(#zoomToggle:not([hidden])) {
+        top: 0;
+        gap: 19px;
+      }
+      .map-stage #zoomToggle:not([hidden]) ~ #sanaStrollToggle { right: 55px; }
+      .map-stage #zoomToggle:not([hidden]) ~ #flagPinToggle { top: 50px; }
+      .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { right: 54px; }
+    }`;
+  document.head.appendChild(style);
+})();
