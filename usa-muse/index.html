@@ -177,6 +177,40 @@ if ('serviceWorker' in navigator) {
 <script defer src="muse-office.js"></script>
 <script src="../common/quiz-correct.js?v=fixed70"></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
+<style id="muse-play-record-css">
+/* Play-record pilot: keep the original 2-row title menu and all other plaques. */
+#museTitle .muse-splash .muse-splash-menu{grid-template-columns:minmax(0,43%) minmax(0,1fr);column-gap:clamp(3px,.9cqw,7px)}
+#museTitle #museStart{grid-column:1/-1}
+#museTitle #musePlayRecordBtn,#museTitle #museFresh{padding:3px 3px;min-width:0}
+#museTitle #musePlayRecordBtn:before,#museTitle #musePlayRecordBtn:after,#museTitle #museFresh:before,#museTitle #museFresh:after{display:none}
+#museTitle #musePlayRecordBtn span,#museTitle #museFresh span{font-size:clamp(10px,3.45cqw,19px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+#museTitle #museFresh small{display:none}
+#museTitle #musePlayRecordBtn{background:linear-gradient(180deg,#1b6078,#0c314d 60%,#195576);border-color:#e9bb62}
+#museRecordDialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:min(90dvh,760px);padding:0;border:2px solid #e9bb62;border-radius:15px;background:linear-gradient(170deg,#183d78,#091c45);color:#fff2cf;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 18px 60px #01091ed9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#museRecordDialog::backdrop{background:#01091dbb}
+#museRecordDialog .record-inner{padding:15px 14px 19px}
+#museRecordDialog .record-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#museRecordDialog h2{margin:0;font-size:1.25rem;color:#ffe3a0}
+#museRecordDialog h3{margin:18px 0 7px;font-size:.95rem;color:#ffe3a0;border-bottom:1px solid #e9bb6244;padding-bottom:5px}
+#museRecordDialog .record-close{width:36px;height:36px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font-size:21px;cursor:pointer;flex:none}
+#museRecordDialog .record-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#museRecordDialog .record-cell{min-width:0;border:1px solid #e9bb624a;border-radius:9px;background:#071c4380;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+#museRecordDialog .record-cell span{font-size:.76rem;color:#d6e4fa}
+#museRecordDialog .record-cell strong{font-size:1.22rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#museRecordDialog .record-sub,#museRecordDialog .record-note{font-size:.76rem;color:#c7d6e7;margin:0}
+#museRecordDialog .record-empty{border:1px dashed #e9bb6270;border-radius:8px;padding:10px;color:#d6e4fa;margin:10px 0}
+#museRecordDialog .record-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,28%) 48px;align-items:center;gap:8px;margin:7px 0;font-size:.82rem}
+#museRecordDialog .record-line>span:first-child{overflow-wrap:anywhere}
+#museRecordDialog .record-track{display:block;height:8px;background:#e5effa24;border-radius:5px;overflow:hidden}
+#museRecordDialog .record-fill{display:block;height:100%;background:#6fc6b3;border-radius:5px}
+#museRecordDialog .record-line strong{text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums}
+#museRecordDialog .record-best{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff15}
+#museRecordDialog .record-note{margin-top:14px;border-top:1px solid #e9bb6244;padding-top:10px}
+@media(max-width:360px){#museRecordDialog .record-inner{padding:12px 10px}#museRecordDialog .record-cell{padding:8px}#museRecordDialog .record-cell strong{font-size:1.08rem}}
+/* Keep the five-character plaque caption on one line on narrow phones. */
+#museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
+
+</style>
 </head>
 <body>
 <template id="profileStoryText">
@@ -1481,7 +1515,8 @@ svg.usmap.zoomed{ overflow:hidden; }
     <a class="lang-switch" id="langSwitch" href="en.html" hreflang="en" lang="en">🌐 English</a>
 <nav class="muse-splash-menu" aria-label="ゲーム開始の選択肢">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>ゲームスタート</span><small>初回・続きから</small></button>
-      <button type="button" id="museFresh" class="muse-plaque"><span>もう一度最初から</span><small>記録を残してやり直す</small></button>
+      <button type="button" id="musePlayRecordBtn" class="muse-plaque" aria-haspopup="dialog"><span>プレイ記録</span></button>
+      <button type="button" id="museFresh" class="muse-plaque" title="記録を残してやり直す"><span>もう一度最初から</span><small>記録を残してやり直す</small></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </nav>
     
@@ -1602,6 +1637,106 @@ svg.usmap.zoomed{ overflow:hidden; }
     <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">本当に良いですか？<br>すべての記録・設定がリセットされます。<br>購入版の解除状態は維持します。</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">キャンセル</button><button id="museTitleConfirmYes" type="button">リセット</button></div></div></div>
   </div>
 </section>
+<dialog id="museRecordDialog" aria-labelledby="museRecordHeading">
+  <div class="record-inner">
+    <header class="record-head"><h2 id="museRecordHeading">プレイ記録</h2><button class="record-close" id="museRecordClose" type="button" aria-label="閉じる">×</button></header>
+    <p class="record-sub">ミューちゃんと行く！全米50州地図クイズ</p>
+    <div class="record-summary" id="museRecordSummary"></div>
+    <p id="museRecordEmpty" class="record-empty">まだプレイ記録はありません。クイズで回答すると記録が始まります。</p>
+    <p id="museRecordSaveWarning" class="record-empty" hidden>このブラウザでは端末への保存ができません。ページを閉じると記録が消えます。</p>
+    <h3>正解率の推移（直近7プレイ日）</h3><div id="museRecordDays"></div>
+    <h3>苦手州ランキング（不正解回数・率）</h3><div id="museRecordWeak"></div>
+    <h3>自己ベスト（全50州・モード別）</h3><div id="museRecordBest"></div>
+    <p class="record-note">この機能の追加後のクイズ回答を、この端末に保存します。自動解説・ABC順・50音順は集計対象外です。回答時間は前面での回答待ち時間を集計した目安（長時間の放置は除外）です。「もう一度最初から」では消えず、完全リセットで消去されます。</p>
+  </div>
+</dialog>
+
+<script id="muse-play-record-js">
+(function(){
+  'use strict';
+  const KEY='usa-muse.play-history.v1';
+  const MODES={random:'ランダム',regional:'地域順',silhouette:'シルエット',flag:'州旗',capital:'州都',reverseEasy:'逆引き Lv.1',reverseBlock:'逆引き Lv.2',reverseMid:'逆引き Lv.3',reverse:'逆引き Lv.4',weak:'苦手州'};
+  const el=id=>document.getElementById(id);
+  const blank=()=>({v:1,plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},states:{},best:{}});
+  let memory=blank(),saveFailed=false;
+  function read(){
+    if(saveFailed)return memory;
+    try{
+      const s=localStorage.getItem(KEY);
+      if(s){const d=JSON.parse(s);if(d&&d.v===1)return Object.assign(blank(),d);}
+      return saveFailed?memory:blank();
+    }catch(e){saveFailed=true;return memory;}
+  }
+  function write(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d));saveFailed=false;}catch(e){saveFailed=true;}}
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const elapsed=s=>{const n=Math.floor(s/1000);return n>=3600?Math.floor(n/3600)+'時間 '+Math.floor(n%3600/60)+'分':Math.floor(n/60)+'分 '+n%60+'秒';};
+  const accuracy=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
+  function answer(g,abbr,ok,ms,finished){
+    if(!g||!Object.prototype.hasOwnProperty.call(MODES,g.mode)||!abbr)return;
+    const d=read();
+    if(!g.playHistoryV1){
+      // A run begun before this update cannot have a verified full-run time.
+      g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(g.correct+g.wrong===1)};
+      d.plays++;
+    }
+    const run=g.playHistoryV1;
+    if(run.done)return;
+    run.recorded=(run.recorded||0)+1;
+    if(g.correct+g.wrong!==run.recorded)run.eligible=false;
+    const dt=Math.max(0,Math.min(120000,Math.round(ms)||0));
+    run.ms+=dt;d.ms+=dt;
+    if(ok)d.correct++;else d.wrong++;
+    const day=today();d.last=day;
+    const daily=d.days[day]||[0,0];daily[ok?0:1]++;d.days[day]=daily;
+    // Keep the last 90 recorded dates. Lifetime counters never expire.
+    Object.keys(d.days).sort().slice(0,-90).forEach(k=>delete d.days[k]);
+    const st=d.states[abbr]||[0,0];st[ok?0:1]++;d.states[abbr]=st;
+    if(finished){
+      run.done=true;d.clears++;if(!g.wrong)d.perfect++;
+      if(run.eligible&&g.total===50&&g.mode!=='weak'&&run.ms>0){
+        const previous=d.best[g.mode];
+        if(!previous||run.ms<previous)d.best[g.mode]=run.ms;
+      }
+    }
+    write(d);
+  }
+  function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  function populate(){
+    const d=read(),metrics=el('museRecordSummary');
+    metrics.replaceChildren();
+    const rate=accuracy(d.correct,d.wrong);
+    const values=[['累計プレイ回数',d.plays+' 回'],['累計回答時間',elapsed(d.ms)],['クリア回数',d.clears+' 回'],['ノーミスクリア',d.perfect+' 回'],['累計正解率',rate===null?'—':rate+'%'],['最終プレイ日',d.last?d.last.replaceAll('-','/'):'—']];
+    values.forEach(([name,value])=>{const cell=node('div','record-cell');cell.append(node('span','',name),node('strong','',value));metrics.append(cell);});
+    el('museRecordEmpty').hidden=!!d.plays;
+    el('museRecordSaveWarning').hidden=!saveFailed;
+    function row(parent,label,rate,display,tone){
+      const r=node('div','record-line'),track=node('span','record-track'),fill=node('span','record-fill');
+      fill.style.width=Math.max(0,Math.min(100,rate))+'%';if(tone)fill.style.background=tone;
+      track.append(fill);r.append(node('span','',label),track,node('strong','',display));parent.append(r);
+    }
+    const daily=el('museRecordDays');daily.replaceChildren();
+    const dates=Object.keys(d.days).sort().slice(-7);
+    if(!dates.length)daily.append(node('p','record-sub','まだ記録がありません。'));
+    dates.forEach(day=>{const [c,w]=d.days[day],r=accuracy(c,w);row(daily,day.slice(5).replace('-','/'),r||0,(r===null?'—':r+'%'));});
+    const weak=el('museRecordWeak');weak.replaceChildren();
+    const names=window.MusePlayHistoryNames||{};
+    const items=Object.entries(d.states).filter(([k,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||accuracy(...a[1])-accuracy(...b[1])).slice(0,5);
+    if(!items.length)weak.append(node('p','record-sub','不正解の記録はまだありません。'));
+    items.forEach(([ab,v])=>{const denominator=v[0]+v[1];row(weak,(names[ab]||ab)+'（'+v[1]+'回）',100*v[1]/denominator,Math.round(100*v[1]/denominator)+'%','#e4b361');});
+    const best=el('museRecordBest');best.replaceChildren();
+    const list=Object.entries(d.best).filter(([k,v])=>MODES[k]&&v>0);
+    if(!list.length)best.append(node('p','record-sub','全50州のクイズをクリアすると表示されます。'));
+    list.forEach(([k,v])=>{const r=node('div','record-best');r.append(node('span','',MODES[k]),node('strong','',elapsed(v)));best.append(r);});
+  }
+  const dialog=el('museRecordDialog'),btn=el('musePlayRecordBtn');
+  btn.addEventListener('click',()=>{populate();dialog.showModal();el('museRecordClose').focus();});
+  el('museRecordClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>btn.focus());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  window.MusePlayHistory={key:KEY,answer};
+})();
+
+</script>
 <dialog id="museUnlockDialog" aria-labelledby="museUnlockHeading">
   <form id="museUnlockForm">
     <h2 id="museUnlockHeading">購入版のアンロック</h2>
@@ -4346,6 +4481,19 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
   function hideFlagQuestion(){ var fq = document.getElementById('flagQuestion'); if (fq) fq.classList.remove('show'); }
 
+  var playRecordClock={ms:0,last:performance.now(),idleUntil:performance.now()+120000};
+  function playRecordTick(){
+    var c=playRecordClock, now=performance.now(), title=document.getElementById('museTitle');
+    if(!document.hidden && title && title.hidden && !autoTourActive && !answeredThisRound
+      && !document.querySelector('dialog[open],.trial-lock-overlay.show') && c.last<c.idleUntil){
+      c.ms+=Math.max(0,Math.min(now,c.idleUntil)-c.last);
+    }
+    c.last=now;
+  }
+  function playRecordResetClock(){playRecordClock={ms:0,last:performance.now(),idleUntil:performance.now()+120000};}
+  document.addEventListener('visibilitychange',function(){playRecordClock.last=performance.now();});
+  setInterval(playRecordTick,500);
+  // Do not count an open title, idle screen, or delayed programmatic re-render as play.
   function renderRound(){ if(window.TB&&TB.semiBlocked(game.mode)&&game.idx<game.queue.length){ if(els.choices) els.choices.innerHTML=""; openTrialLock(game.mode); return; }window.buddy.point();
     hideFlagQuestion();
     syncFlagPins();
@@ -4370,6 +4518,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     els.hintBtn.hidden = false;
     clearTransientClasses();
 
+    playRecordResetClock();
     currentAbbr = game.queue[game.idx];
     var target = DATA[currentAbbr];
     var el = document.getElementById('st-'+currentAbbr);
@@ -4513,6 +4662,8 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   function handleAnswer(chosenAbbr, btnEl){
     if (answeredThisRound) return;
 
+    playRecordTick();
+    var playAnswerMs=playRecordClock.ms;
     var isCorrect = (chosenAbbr === currentAbbr);
     // 逆引き Lv.1/Lv.2/Lv.3 let a wrong tap be retried within the SAME round
     // instead of ending it (Lv.4 keeps the original one-tap-only rule). Only
@@ -4711,6 +4862,11 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
         var insertAt = Math.min(game.idx + 1 + 3 + Math.floor(Math.random()*4), game.queue.length);
         game.queue.splice(insertAt, 0, currentAbbr);
       }
+    }
+    if(trackWeakness && (isCorrect || countThisMiss)){
+      if(window.MusePlayHistory)window.MusePlayHistory.answer(game,currentAbbr,isCorrect,playAnswerMs,
+        isCorrect && Object.keys(game.answered).length >= (game.total || 50));
+      playRecordResetClock();
     }
     saveState(game);
     setStats();
@@ -5475,6 +5631,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     syncWeakModeButton();
   }
 
+  window.MusePlayHistoryNames=Object.fromEntries(abbrs.map(function(a){return [a,DATA[a].nameJa||DATA[a].name||a];}));
   function start(snapshotData){
     if (snapshotData && snapshotData.game){
       game = snapshotData.game;
@@ -5532,10 +5689,11 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     document.getElementById('museTitleConfirmText')?.replaceChildren(
       question,document.createElement('br'),warning,document.createElement('br'),unlockNote);
     window.museTitleController.ready({paid:!TRIAL_BUILD,unlock:tryUnlock,relock:relockMuse,canCheer:window.buddy.canWearCheer,isCheer:function(){return window.buddy.isCheerSelected();},launch:function(mode){
+      playRecordResetClock();
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
-      var keys=['usa-muse.gifts.v1','museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
+      var keys=['usa-muse.play-history.v1','usa-muse.gifts.v1','museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
       try{keys.forEach(function(k){localStorage.removeItem(k);});sessionStorage.setItem('museTitleSkipOnce','1');}catch(e){}
       location.reload();
     }});
