@@ -1,0 +1,88 @@
+/* Compact six-pin case. Artwork is cropped at display time from existing title art. */
+#quizRecordDialog .series-pin-collection{box-sizing:border-box;margin:8px 0 13px;padding:9px 8px 8px;border:1px solid #d5ad6066;border-radius:12px;background:linear-gradient(155deg,#253b63a6,#112443b3);box-shadow:inset 0 1px 0 #fbe1a02b}
+#quizRecordDialog .series-pin-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 1px 8px;color:#ffe5a9;font-size:clamp(11px,3.5vw,13px);font-weight:700;line-height:1.2}
+#quizRecordDialog .series-pin-count{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff1c2}
+#quizRecordDialog .series-pin-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));--series-pin-gap:clamp(3px,1.4vw,7px);gap:var(--series-pin-gap);align-items:center;position:relative;isolation:isolate;padding-block:0;transition:padding-block .24s ease}
+#quizRecordDialog .series-pin-button{display:block;box-sizing:border-box;padding:0;border:0;background:transparent;width:100%;min-width:0;min-height:0;aspect-ratio:1;cursor:pointer;border-radius:50%;line-height:0;box-shadow:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:0;transform:scale(1);transform-origin:center;transition:transform .26s cubic-bezier(.2,.85,.28,1.3),z-index 0s .26s}
+/* The grid keeps six fixed columns; only its temporary vertical space expands.
+   Edge pins grow inward so the dialog never clips their enlarged portraits. */
+#quizRecordDialog .series-pin-row[data-expanded=true]{padding-block:calc((100% - 5 * var(--series-pin-gap)) / 12)}
+#quizRecordDialog .series-pin-button[data-earned=true][aria-pressed=true]{transform:scale(2);z-index:3;transition:transform .26s cubic-bezier(.2,.85,.28,1.3),z-index 0s}
+#quizRecordDialog .series-pin-button:first-child{transform-origin:left center}
+#quizRecordDialog .series-pin-button:last-child{transform-origin:right center}
+#quizRecordDialog .series-pin-button:focus-visible,#quizRecordDialog .series-pin-button[aria-pressed=true]{outline:2px solid #fff3c6;outline-offset:2px}
+.series-pin{--pin-rim:linear-gradient(150deg,#fff0ba,#cb8050 25%,#ffe0ac 50%,#8b411d 82%,#f2c57c);display:block;position:relative;box-sizing:border-box;width:100%;aspect-ratio:1;border-radius:50%;isolation:isolate;background:var(--pin-rim);padding:clamp(2px,.65vw,4px);box-shadow:0 3px 5px #0009,inset 0 1px 1px #fff8;overflow:hidden}
+.series-pin-art{display:block;width:100%;height:100%;border-radius:50%;background-repeat:no-repeat;background-color:#0f3179;box-shadow:inset 0 0 0 1px #fff8,inset 0 -3px 4px #0003}
+.series-pin-shine{position:absolute;inset:3%;border-radius:50%;pointer-events:none;background:linear-gradient(155deg,#fff8 0%,#fff1 22%,transparent 29% 80%,#fff2 100%);box-shadow:inset 0 1px 2px #fff7}
+.series-pin-hundred{--pin-rim:linear-gradient(140deg,#e8fbff,#478bd9 26%,#bce9ff 48%,#244ca8 80%,#99e7ff)}
+.series-pin-week{--pin-rim:linear-gradient(140deg,#fff0f5,#f092ae 27%,#ffd5e6 51%,#b54883 82%,#ffd4f0)}
+.series-pin-clear{--pin-rim:linear-gradient(140deg,#fff,#aab9cd 27%,#f5f9ff 52%,#687e9a 82%,#e2efff)}
+.series-pin-perfect{--pin-rim:linear-gradient(140deg,#fffbd2,#ebaa29 28%,#ffec8b 50%,#a2620a 82%,#ffe897)}
+.series-pin-master{--pin-rim:conic-gradient(from 25deg,#fff1a2,#ffa9c7,#c1a4ff,#9be9ff,#9af2d9,#fff2aa,#ffa9c7,#fff1a2)}
+.series-pin.is-locked{filter:saturate(.18);opacity:.58;box-shadow:inset 0 1px 2px #0008}
+.series-pin.is-locked .series-pin-art{filter:grayscale(1) brightness(.65) contrast(.78)}
+.series-pin.is-locked .series-pin-shine{opacity:.45}
+#quizRecordDialog .series-pin-detail{display:grid;gap:3px;margin-top:10px;padding:9px 10px;border-radius:8px;background:#091b37ab;border:1px solid #ddbd6c4a;color:#eff3ff;font-size:.77rem;line-height:1.35;overflow-wrap:anywhere}
+#quizRecordDialog .series-pin-detail[hidden]{display:none}
+#quizRecordDialog .series-pin-detail-name{color:#ffe5a9;font-size:.87rem}
+#quizRecordDialog .series-pin-date{color:#b8cde9;font-size:.72rem}
+.series-pin-toast{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;box-sizing:border-box;width:max-content;max-width:min(92vw,340px);padding:9px 15px 9px 10px;border:1px solid #f7d481;border-radius:16px;background:linear-gradient(145deg,#224f92,#071d46);color:#fff4cb;box-shadow:0 4px 18px #0007,0 0 12px #f9dc7e8c;pointer-events:none;animation:seriesPinPop 3s ease both}
+.series-pin-toast .series-pin{width:52px;flex:0 0 52px;padding:3px}
+.series-pin-toast-words{display:grid;gap:3px;font-size:.82rem;line-height:1.2}
+.series-pin-toast-words strong{font-size:.86rem;color:#ffe7a6}
+.series-pin-spark{font-size:22px;color:#ffe899;text-shadow:0 0 8px #fff}
+@keyframes seriesPinPop{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}12%,84%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-5px)}}
+@media(prefers-reduced-motion:reduce){.series-pin-toast{animation:none}#quizRecordDialog .series-pin-row,#quizRecordDialog .series-pin-button,#quizRecordDialog .series-pin-button[data-earned=true][aria-pressed=true]{transition:none}}
+/* The 12-pin case keeps two six-column rows in the larger record dialog. */
+#quizRecordDialog{max-height:min(94vh,920px);max-height:min(94dvh,920px)}
+#quizRecordDialog .series-secret-head{margin-top:14px;padding-top:10px;border-top:1px solid #d5ad6055;color:#ffe6ae}
+#quizRecordDialog .series-secret-head .series-pin-heading{font-size:clamp(10px,3.1vw,12px)}
+.series-pin.is-mystery{--pin-rim:linear-gradient(140deg,#f2f2f2,#858585 27%,#e4e4e4 52%,#555 82%,#c7c7c7);filter:none;opacity:1;box-shadow:0 2px 4px #0007}
+.series-pin-mystery{display:block;width:100%;height:100%;border-radius:50%;background-color:#363c48;background-repeat:no-repeat;color:transparent;font-size:0;text-shadow:none;filter:grayscale(1) brightness(.92) contrast(.90);box-shadow:inset 0 0 0 1px #fff7,inset 0 -3px 4px #0003}
+.series-pin-lock{position:absolute;z-index:2;right:12%;bottom:12%;width:22%;height:18%;border-radius:2px;background:#f1cd78;box-shadow:0 0 0 1px #735629,0 1px 3px #000b}
+.series-pin-lock:before{content:"";position:absolute;left:23%;top:-65%;width:54%;height:75%;box-sizing:border-box;border:1.5px solid #e8c36b;border-bottom:0;border-radius:50% 50% 0 0}
+.series-pin-lock:after{content:"";position:absolute;left:45%;top:25%;width:12%;height:40%;border-radius:50%;background:#463114}
+.series-pin.is-mystery .series-pin-shine{opacity:.45}
+.series-pin-gold{--pin-rim:linear-gradient(135deg,#fff2a8,#df9a26,#ffe997,#9a6119,#ffe58e)}
+.series-pin-cowboy{--pin-rim:linear-gradient(135deg,#ffd7a4,#b86c34,#f8d28c,#663415,#ffd7a0)}
+.series-pin-aloha{--pin-rim:linear-gradient(135deg,#ffd9f1,#f18bb8,#ffe1c3,#a52a60,#ffe1f6)}
+.series-pin-liberty{--pin-rim:linear-gradient(135deg,#e0ffe9,#4ab7ac,#b4e8dc,#276562,#a5ffe6)}
+.series-pin-space{--pin-rim:linear-gradient(135deg,#f9fbff,#a7b6e8,#f6fffe,#575d8b,#d9e5ff)}
+.series-pin-explorer{--pin-rim:conic-gradient(from 30deg,#ffe6a2,#f59cc8,#b1a2f7,#a4e8ff,#a2f4d4,#ffe993,#ffe6a2)}
+.series-secret-row .series-pin-art,.series-pin-toast .series-pin-art{background-color:#142b58}
+#quizRecordDialog .series-pin-progress{color:#ffe4a8;font-weight:700}
+#quizRecordDialog .series-pin-buy{justify-self:start;margin-top:4px;padding:7px 14px;border:1px solid #ffe4a2;border-radius:7px;color:#3a270b;background:linear-gradient(#ffe5a6,#d6a63c);font:700 .85rem/1.15 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+
+/* Fixed display case, with a single independent scroll area below. */
+#quizRecordDialog[data-pins-fixed=true]{height:min(94vh,920px);height:min(94dvh,920px);overflow:hidden}
+#quizRecordDialog[data-pins-fixed=true] .record-inner{box-sizing:border-box;height:100%;max-height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#quizRecordDialog[data-pins-fixed=true] .record-inner>.record-head,#quizRecordDialog[data-pins-fixed=true] .record-inner>.record-sub{flex:none}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-collection{flex:none;position:relative;z-index:3;overflow:visible;margin-bottom:8px}
+#quizRecordDialog[data-pins-fixed=true] .series-record-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#d0b67877 #102a56;position:relative;z-index:0;padding-right:4px;padding-bottom:3px}
+#quizRecordDialog[data-pins-fixed=true] .series-record-scroll>.record-filter{margin-top:4px}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-row[data-expanded=true]{padding-block:0}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-button[data-earned=true][aria-pressed=true]{transform:none;z-index:0}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-detail{position:absolute;top:calc(100% + 5px);left:0;right:0;margin:0;z-index:6;box-shadow:0 5px 18px #0008;background:linear-gradient(145deg,#233b66,#0b203e);border:1px solid #e9c66e}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-detail[data-zoom=true]{grid-template-columns:min(var(--series-preview-size,124px),34vw) minmax(0,1fr);align-items:center;gap:12px;padding:10px}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-detail-copy{display:grid;gap:4px;min-width:0}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-preview{display:block;width:100%;aspect-ratio:1;animation:seriesPinZoom .32s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes seriesPinZoom{0%{transform:scale(.5);opacity:.65}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#quizRecordDialog[data-pins-fixed=true] .series-pin-preview{animation:none}}
+@media(max-height:480px){
+  #quizRecordDialog[data-pins-fixed=true] .record-inner{padding:7px 10px}
+  #quizRecordDialog[data-pins-fixed=true] .record-head{margin-bottom:3px}
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-collection{margin:4px 0 5px;padding:5px 6px}
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-head{margin-bottom:5px}
+  #quizRecordDialog[data-pins-fixed=true] .series-secret-head{margin-top:6px;padding-top:6px}
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-row{max-width:260px;margin-inline:auto}
+}
+/* Match each character's title palette, without replacing the artwork. */
+#quizRecordDialog[data-series-pins="japan-sana"] .series-pin-collection{background:linear-gradient(155deg,#743047c7,#3e1230d9)}
+#quizRecordDialog[data-series-pins="europe-rock"] .series-pin-collection{background:linear-gradient(155deg,#512967c7,#291439e0)}
+#quizRecordDialog[data-series-pins="asia-deep"] .series-pin-collection{background:linear-gradient(155deg,#213d77c7,#111d4ee0)}
+.series-pin-art[data-series="japan-sana"]{background-color:#842c50}
+.series-pin-art[data-series="europe-rock"]{background-color:#422156}
+.series-pin-art[data-series="asia-deep"]{background-color:#234a78}
+#quizRecordDialog[data-series-pins="japan-sana"] .series-pin-detail{background:linear-gradient(145deg,#762e49,#3a1129)}
+#quizRecordDialog[data-series-pins="europe-rock"] .series-pin-detail{background:linear-gradient(145deg,#522b6b,#281337)}
+@media(max-height:570px){#quizRecordDialog[data-pins-fixed=true] .series-pin-row{max-width:260px;margin-inline:auto}}
