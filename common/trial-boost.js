@@ -1011,6 +1011,16 @@
       .map-stage #zoomToggle:not([hidden]) ~ #sanaStrollToggle { right: 55px; }
       .map-stage #zoomToggle:not([hidden]) ~ #flagPinToggle { top: 50px; }
       .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { right: 54px; }
+      ${game === 'japan-sana' ? `
+      .map-stage #zoomToggle.zoom-toggle {
+        left: 0;
+        right: auto;
+        transform-origin: top left;
+      }
+      .map-stage #zoomToggle:not([hidden]) ~ #mapLangSwitch { top: 50px; left: 0; }
+      .map-stage:has(#zoomToggle:not([hidden])) #geoLabels .reg[x="150"][y="52"] { transform: translateX(155px); }
+      .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { left: 50px; }
+      ` : ''}
     }`;
   document.head.appendChild(style);
 })();
