@@ -106,12 +106,6 @@
   box-shadow:0 3px 5px #0009,inset 0 0 0 1px #fff7cb,inset 0 0 0 2px #8d5d19;
   overflow:visible;
 }
-.muse-pin::before{
-  content:"";position:absolute;z-index:0;top:-13%;left:33%;width:34%;height:18%;
-  background:linear-gradient(90deg,#173b7c 0 12%,#79b7f2 12% 17%,#1d529e 17% 40%,#fff5d8 40% 46%,#bd313e 46% 56%,#fff5d8 56% 62%,#1d529e 62% 83%,#79b7f2 83% 88%,#173b7c 88% 100%);
-  clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);
-  border-radius:2px;pointer-events:none;
-}
 .muse-pin-art,.muse-pin-mystery{
   position:relative;z-index:1;
   box-shadow:0 0 0 1px #784a16,0 0 0 2px #ffe8a2,inset 0 1px 3px #0007;
@@ -124,9 +118,7 @@
     conic-gradient(from 20deg,#dedede,#858585,#555,#dedede,#f2f2f2,#aaa,#555,#c7c7c7,#dedede);
   border-color:#b5b5b5;box-shadow:0 2px 4px #0008,inset 0 0 0 1px #f4f4f4,inset 0 0 0 2px #666;
 }
-.muse-pin.is-mystery::before{filter:grayscale(1)}
 .muse-pin.is-mystery .muse-pin-mystery{box-shadow:0 0 0 1px #666,0 0 0 2px #ddd,inset 0 -2px 3px #0006}
-.muse-pin-toast{padding-top:15px}
 .muse-pin-toast .muse-pin{padding:4px}
 
 /* A single celebratory gold flash, after the existing 2× zoom. */
