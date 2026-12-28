@@ -2998,7 +2998,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     group.forEach(function(ab){ BLOCK_FOR_ABBR[ab] = group; });
   });
 
-  function buildQueue(mode, patternIdx){
+  function buildQueue(mode, patternIdx, retryCodes){
     if (isRegionFiltered(mode)){
       var rq = regionAbbrs();
       if (rq.length) return shuffle(rq);
@@ -3022,7 +3022,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       // weak state is queued 2-3 times (not back-to-back) and only counts
       // as reviewed once it's been answered correctly that many times -
       // see game.weakProgress / handleAnswer.
-      var weakList = weakAbbrs();
+      var weakList = retryCodes || weakAbbrs();
       if (!weakList.length) return shuffle(abbrs); // guard only; the button is disabled when this is empty
       var expanded = [];
       weakList.forEach(function(ab){
@@ -3783,9 +3783,9 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     allStates.states[s.mode] = s;
     try{ localStorage.setItem('museDemo_usq_state_v6', JSON.stringify(allStates)); }catch(e){}
   }
-  function freshGameForMode(mode){
+  function freshGameForMode(mode, retryCodes){
     var patternIdx = mode === 'regional' ? Math.floor(Math.random()*REGION_PATTERNS.length) : 0;
-    var queue = buildQueue(mode, patternIdx);
+    var queue = buildQueue(mode, patternIdx, retryCodes);
     var weakProgress = {};
     if (mode === 'weak'){
       queue.forEach(function(ab){ weakProgress[ab] = (weakProgress[ab]||0) + 1; });
@@ -4797,15 +4797,15 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       : 'Accuracy 100% (no mistakes at all)';
   }
 
-  function resetGame(mode){window.buddy.reset();
+  function resetGame(mode, retryCodes){window.buddy.reset();
     // The weak-state list can be empty (no mistakes recorded yet, or they've
     // all been cleared) — the button is disabled in that case, but guard
     // here too rather than starting an empty round.
-    if (mode === 'weak' && weakAbbrs().length === 0) return;
+    if (mode === 'weak' && !(retryCodes || weakAbbrs()).length) return;
     // Explicit restart (header icon, or "もう一度プレイ" after completion)
     // always throws away this mode's saved progress and starts it clean -
     // unlike switchToMode() below, which preserves it.
-    game = freshGameForMode(mode);
+    game = freshGameForMode(mode, retryCodes);
     saveState(game);
     setMapZoom(false);
     els.completeCard.classList.remove('show');
@@ -4843,7 +4843,8 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
 
   els.restartBtn.addEventListener('click', function(){
-    resetGame(game.mode);
+    // Repeat the same states, without carrying extra attempts from mistakes.
+    resetGame(game.mode, game.mode === 'weak' ? Array.from(new Set(game.queue)) : null);
   });
 
   // ---------- 逆引きの地域限定：セレクタ・「地域」バッジ・前後の地域ボタン ----------

@@ -2117,8 +2117,8 @@ function buildQueue(mode){
   return shuffle(ALL_CODES);
 }
 
-function freshGameForMode(mode){
-  var queue = buildQueue(mode);
+function freshGameForMode(mode, retryCodes){
+  var queue = retryCodes || buildQueue(mode);
   return { mode: mode, queue: queue, idx: 0, answered: {}, correct: 0, streak: 0, total: queue.length, current: null, timeMs: 0, miss: 0, won: [] };
 }
 
@@ -2785,8 +2785,10 @@ els.restartBtn.addEventListener("click", function(){ openOverlay(els.restartConf
 els.restartCancelBtn.addEventListener("click", function(){ closeOverlay(els.restartConfirmOverlay); });
 els.restartOkBtn.addEventListener("click", function(){
   closeOverlay(els.restartConfirmOverlay);
+  // Only replay the completed weak round. A mid-game reset uses current records.
+  var retry = game.mode === "weak" && game.queue.length && game.idx >= game.queue.length;
   delete allStates[game.mode]; saveAllStates();
-  startMode(game.mode, true);
+  startMode(game.mode, true, retry ? game.queue.slice() : null);
 });
 // ヘッダーの🔄: プレイ中でも現在のモードをいつでも最初からやり直せる（もう一度ボタンは完了後のみ）。
 if(els.restartIconBtn){
@@ -2829,7 +2831,7 @@ function syncWeakModeButton(){
 }
 
 // ---------- mode switching ----------
-function startMode(mode, forceFresh){
+function startMode(mode, forceFresh, retryCodes){
   save("rock_wq_last_mode_v1", mode);
   hideComplete();
   if(silZoomed && mode !== "silhouette"){ silZoomed = false; setMapZoom(false); }
@@ -2844,7 +2846,7 @@ function startMode(mode, forceFresh){
       // 以前の版で保存された途中経過にはタイム・ミスの記録がないので、自己ベストの対象外にする
       legacy: !!existing.legacy || (existing.timeMs == null && (existing.idx||0) > 0) };
   } else {
-    game = freshGameForMode(mode);
+    game = freshGameForMode(mode, retryCodes);
   }
   // 回答した直後（「つぎへ」を押す前）にモードを切り替えて戻ると、回答済みの問題が再出題されて
   // 押せなくなるため、回答済みの問題は飛ばす（愛知県版で見つかった不具合の対策）
