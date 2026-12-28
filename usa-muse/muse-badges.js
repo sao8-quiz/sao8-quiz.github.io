@@ -180,3 +180,12 @@
   }
   window.MuseBadges={collect,render,announce,qualified,consecutive,giftCount,setPaid(v){paid=v===true;}};
 })();
+
+/* Muse-only shared records module; no modification of medal or local record logic. */
+(()=>{
+  if(window.__museSharedLoading)return;
+  window.__museSharedLoading=true;
+  const base=new URL('.',document.currentScript.src);
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('muse-shared.css?v=1',base).href;document.head.appendChild(css);
+  const js=document.createElement('script');js.src=new URL('muse-shared.js?v=1',base).href;js.async=true;document.head.appendChild(js);
+})();
