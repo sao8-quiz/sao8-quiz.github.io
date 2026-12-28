@@ -1737,6 +1737,269 @@ svg.usmap.zoomed{ overflow:hidden; }
 </dialog>
 
 <script id="muse-play-record-js">
+if(new URLSearchParams(location.search).get('lang')==='zh-TW'){
+document.getElementById("museRecordDialog").outerHTML="<dialog id=\"museRecordDialog\" aria-labelledby=\"museRecordHeading\">\n  <div class=\"record-inner\">\n    <header class=\"record-head\"><h2 id=\"museRecordHeading\">遊玩紀錄</h2><button class=\"record-close\" id=\"museRecordClose\" type=\"button\" aria-label=\"關閉\">×</button></header>\n    <p class=\"record-sub\">跟著繆旅行！美國50州地圖測驗</p>\n    <div class=\"record-filter\">\n      <label for=\"museRecordMode\">模式・等級</label>\n      <select id=\"museRecordMode\">\n        <option value=\"all\">全部模式</option>\n        <option value=\"random\">隨機</option>\n        <option value=\"regional\">依地區</option>\n        <option value=\"silhouette\">輪廓</option>\n        <option value=\"flag\">旗幟測驗</option>\n        <option value=\"capital\">州首府</option>\n        <option value=\"reverseEasy\">找位置 Lv.1</option>\n        <option value=\"reverseBlock\">找位置 Lv.2</option>\n        <option value=\"reverseMid\">找位置 Lv.3</option>\n        <option value=\"reverse\">找位置 Lv.4</option>\n        <option value=\"weak\">易錯地區</option>\n      </select>\n    </div>\n    <p id=\"museRecordScope\" class=\"record-sub\" aria-live=\"polite\">顯示全部模式的紀錄。</p>\n    <div class=\"record-summary\" id=\"museRecordSummary\"></div>\n    <p id=\"museRecordEmpty\" class=\"record-empty\">尚無遊玩紀錄。開始答題後即會記錄。</p>\n    <p id=\"museRecordSaveWarning\" class=\"record-empty\" hidden>此瀏覽器無法儲存紀錄，關閉頁面後將遺失紀錄。</p>\n    <div class=\"record-tabs\" role=\"group\" aria-label=\"紀錄檢視\">\n      <button type=\"button\" data-record-panel=\"growth\" aria-pressed=\"true\">成長圖表</button>\n      <button type=\"button\" data-record-panel=\"history\" aria-pressed=\"false\">遊玩歷程</button>\n      <button type=\"button\" data-record-panel=\"map\" aria-pressed=\"false\">熟練度地圖</button>\n    </div>\n    <section id=\"museRecordPanelGrowth\" class=\"record-panel\">\n      <h3>正確率趨勢（最近7個遊玩日）</h3>\n      <div id=\"museRecordDays\"></div>\n      <p id=\"museRecordGraphNote\" class=\"record-sub\"></p>\n      <h3 id=\"museRecordBestHeading\">個人最佳（全部50州）</h3><div id=\"museRecordBest\"></div>\n    </section>\n    <section id=\"museRecordPanelHistory\" class=\"record-panel\" hidden>\n      <h3>最近遊玩歷程（最多10筆）</h3>\n      <p class=\"record-sub\">未完成的測驗也會記錄。繼續同一局時會更新原有紀錄。</p>\n      <div id=\"museRecordRecent\"></div>\n    </section>\n    <section id=\"museRecordPanelMap\" class=\"record-panel\" hidden>\n      <h3>50州熟練度地圖</h3>\n      <div id=\"museRecordMapLegend\" class=\"record-legend\"></div>\n      <svg id=\"museRecordMap\" viewBox=\"0 0 990 600\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"依答題表現著色的美國50州地圖\"></svg>\n      <label class=\"record-state-label\" for=\"museRecordStateSelect\">選擇州（也可點選地圖）</label>\n      <select id=\"museRecordStateSelect\"><option value=\"\">選擇州</option></select>\n      <p id=\"museRecordStateDetail\" class=\"record-state-detail\" aria-live=\"polite\">顯示各州的答對次數、答錯次數和正確率。</p>\n      <p class=\"record-sub\">熟練：正確率80%以上且至少答題3次／易錯：低於50%／練習中：其他已作答地區。</p>\n      <h3>易錯地區排行（答錯次數・比例）</h3><div id=\"museRecordWeak\"></div>\n    </section>\n    <p class=\"record-note\">答題紀錄儲存在此裝置的瀏覽器中，三種語言共用。新紀錄自功能更新後開始計算；既有學習進度與完整版解鎖狀態不變。首次答題正確率只計算每局第一次回答。自動導覽及依字母／五十音學習不計入。答題時間為前景等待回答的估計值（不含長時間閒置）。重新開始會保留紀錄，完全重設則會刪除紀錄。</p>\n  </div>\n</dialog>";
+document.querySelector("#musePlayRecordBtn span").innerHTML="遊玩紀錄<br>熟練度地圖";
+document.querySelector("#museFresh span").innerHTML="重新<br>開始";
+document.getElementById("museFresh").title="保留紀錄，重新開始";
+
+(function(){
+  'use strict';
+  const KEY='usa-muse.play-history.v1';
+  const MODES={"random": "隨機", "regional": "依地區", "silhouette": "輪廓", "flag": "旗幟測驗", "capital": "州首府", "reverseEasy": "找位置 Lv.1", "reverseBlock": "找位置 Lv.2", "reverseMid": "找位置 Lv.3", "reverse": "找位置 Lv.4", "weak": "易錯地區"};
+  const el=id=>document.getElementById(id);
+  const counters=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},firstDays:{},states:{}});
+  // Preserve the original storage key and lifetime totals. V1 data without
+  // byMode is valid: past aggregate answers cannot be assigned retrospectively.
+  const blank=()=>Object.assign(counters(),{v:1,best:{},byMode:{},history:{}});
+  let memory=blank(),saveFailed=false;
+  function read(){
+    if(saveFailed)return memory;
+    try{
+      const s=localStorage.getItem(KEY);
+      if(s){const d=JSON.parse(s);if(d&&d.v===1)return Object.assign(blank(),d);}
+      return saveFailed?memory:blank();
+    }catch(e){saveFailed=true;return memory;}
+  }
+  function write(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d));saveFailed=false;}catch(e){saveFailed=true;}}
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const elapsed=s=>{const n=Math.floor(s/1000);return n>=3600?Math.floor(n/3600)+'小時 '+Math.floor(n%3600/60)+'分':Math.floor(n/60)+'分 '+n%60+'秒';};
+  const accuracy=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
+  function answer(g,abbr,ok,ms,finished){
+    if(!g||!Object.prototype.hasOwnProperty.call(MODES,g.mode)||!abbr)return;
+    const d=read();
+    if(!g.playHistoryV1){
+      // A run begun before this update cannot have a verified full-run time.
+      g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(g.correct+g.wrong===1)};
+      d.plays++;
+      // Only a newly observed run can yield reliable first-attempt scores.
+      if(g.playHistoryV1.eligible)g.playHistoryV1.firstSeen={};
+    }
+    const run=g.playHistoryV1;
+    if(run.done)return;
+    run.recorded=(run.recorded||0)+1;
+    if(g.correct+g.wrong!==run.recorded)run.eligible=false;
+    const dt=Math.max(0,Math.min(120000,Math.round(ms)||0));
+    run.ms+=dt;
+    const mode=d.byMode[g.mode]||(d.byMode[g.mode]=counters());
+    // A run already in progress on upgrade starts its mode-specific record
+    // on its first new answer; its lifetime run count is not incremented twice.
+    if(run.modeCounted!==g.mode){mode.plays++;run.modeCounted=g.mode;}
+    const day=today();
+    // First encounter with a state in the current run, not a retry after a miss.
+    // Already-started legacy runs lack this information and are excluded.
+    const first=run.eligible&&run.firstSeen&&!Object.prototype.hasOwnProperty.call(run.firstSeen,abbr);
+    if(first)run.firstSeen[abbr]=ok?1:0;
+    for(const stats of [d,mode]){
+      stats.ms+=dt;
+      if(ok)stats.correct++;else stats.wrong++;
+      stats.last=day;
+      const daily=stats.days[day]||[0,0];daily[ok?0:1]++;stats.days[day]=daily;
+      if(!stats.firstDays)stats.firstDays={};
+      if(first){const f=stats.firstDays[day]||[0,0];f[ok?0:1]++;stats.firstDays[day]=f;}
+      // Retain the last 90 recorded days per scope; lifetime counters never expire.
+      Object.keys(stats.days).sort().slice(0,-90).forEach(k=>{delete stats.days[k];delete stats.firstDays[k];});
+      const st=stats.states[abbr]||[0,0];st[ok?0:1]++;stats.states[abbr]=st;
+      if(finished){stats.clears++;if(!g.wrong)stats.perfect++;}
+    }
+    if(finished){
+      run.done=true;
+      if(run.eligible&&g.total===50&&g.mode!=='weak'&&run.ms>0){
+        const previous=d.best[g.mode];
+        if(!previous||run.ms<previous)d.best[g.mode]=run.ms;
+      }
+    }
+    // A stable run ID lives in the game's saved progress, so resuming or
+    // switching modes updates the same row instead of creating duplicates.
+    if(!run.historyId)run.historyId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+    const history=d.history[g.mode]||[];
+    const record={
+      id:run.historyId,updated:Date.now(),mode:g.mode,total:g.total||50,
+      answered:Math.min(g.total||50,Object.keys(g.answered||{}).length),correct:g.correct||0,
+      wrong:g.wrong||0,ms:run.ms,done:!!run.done,partial:!run.eligible
+    };
+    if(run.firstSeen&&run.eligible){
+      const f=Object.values(run.firstSeen);
+      record.firstCorrect=f.filter(x=>x===1).length;
+      record.firstWrong=f.length-record.firstCorrect;
+    }
+    d.history[g.mode]=[record,...history.filter(x=>x.id!==record.id)].slice(0,10);
+    write(d);
+  }
+  function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  const SVGNS='http://www.w3.org/2000/svg';
+  const svgNode=(tag,attrs={},label)=>{const n=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;};
+  function legendItem(label,color){
+    const n=node('span','record-legend-item'),sw=node('span','record-swatch');
+    sw.style.background=color;n.append(sw,node('span','',label));return n;
+  }
+  const pct=v=>v===null?'—':v+'%';
+  function renderGraph(d){
+    const daily=el('museRecordDays'),note=el('museRecordGraphNote');daily.replaceChildren();
+    const dates=Object.keys(d.days).sort().slice(-7);
+    note.textContent="首次答題正確率只計算每局每個州的第一次回答（限本次更新後新開始的測驗）。";
+    if(!dates.length){daily.append(node('p','record-sub','尚無紀錄，答題後即會顯示圖表。'));return;}
+    const series=[
+      {label:'答題正確率',color:'#f6c86f',rates:dates.map(day=>accuracy(...d.days[day]))},
+      {label:'首次答題正確率',color:'#81ded2',rates:dates.map(day=>d.firstDays&&d.firstDays[day]?accuracy(...d.firstDays[day]):null)}
+    ];
+    const legend=node('div','record-legend');
+    series.forEach(s=>legend.append(legendItem(s.label,s.color)));
+    daily.append(legend);
+    const chart=svgNode('svg',{class:'record-chart',viewBox:'0 0 320 148',role:'img','aria-label':'最近7個遊玩日的答題正確率與首次答題正確率趨勢'});
+    const left=34,right=304,top=10,bottom=118;
+    const x=i=>dates.length===1?(left+right)/2:left+(right-left)*i/(dates.length-1);
+    const y=v=>bottom-(bottom-top)*v/100;
+    [0,25,50,75,100].forEach(v=>{
+      chart.append(svgNode('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#a6b9dc40','stroke-width':1}));
+      if(v%50===0)chart.append(svgNode('text',{x:left-5,y:y(v)+3,'text-anchor':'end'},v+'%'));
+    });
+    dates.forEach((day,i)=>chart.append(svgNode('text',{x:x(i),y:137,'text-anchor':i===0&&dates.length>1?'start':i===dates.length-1&&dates.length>1?'end':'middle'},day.slice(5).replace('-','/'))));
+    series.forEach(s=>{
+      let previous=null;
+      s.rates.forEach((v,i)=>{
+        if(v===null){previous=null;return;}
+        if(previous!==null)chart.append(svgNode('line',{x1:x(previous),y1:y(s.rates[previous]),x2:x(i),y2:y(v),stroke:s.color,'stroke-width':2.5,'stroke-linecap':'round'}));
+        previous=i;
+      });
+      s.rates.forEach((v,i)=>{
+        if(v===null)return;
+        const c=svgNode('circle',{cx:x(i),cy:y(v),r:3.3,fill:s.color,stroke:'#10274c','stroke-width':1});
+        c.append(svgNode('title',{},dates[i]+' '+s.label+' '+v+'%'));chart.append(c);
+      });
+    });
+    daily.append(chart);
+    const summary=node('div','record-graph-summary');
+    series.forEach(s=>{
+      const known=s.rates.filter(v=>v!==null);
+      const delta=known.length>1?known[known.length-1]-known[0]:null;
+      summary.append(node('div','',s.label+'：'+(known.length?pct(known[known.length-1]):'等待紀錄')+(delta===null?'':'（期間內 '+(delta>0?'+':'')+delta+'個百分點）')));
+    });
+    daily.append(summary);
+    const table=node('table','record-date-table'),head=node('thead'),tr=node('tr');
+    ['遊玩日期','答題正確率','首次答題正確率'].forEach(label=>{const th=node('th','',label);th.setAttribute('scope','col');tr.append(th);});
+    head.append(tr);table.append(head);
+    const body=node('tbody');
+    dates.forEach((day,i)=>{const r=node('tr');r.append(node('td','',day.slice(5).replace('-','/')),node('td','',pct(series[0].rates[i])),node('td','',pct(series[1].rates[i])));body.append(r);});
+    table.append(body);daily.append(table);
+  }
+  function renderRecent(all,selected){
+    const target=el('museRecordRecent');target.replaceChildren();
+    const list=(selected==='all'?Object.values(all.history).flat():(all.history[selected]||[])).slice().sort((a,b)=>b.updated-a.updated).slice(0,10);
+    if(!list.length){target.append(node('p','record-empty','本次更新後遊玩，即會在此留下紀錄。'));return;}
+    const formatDate=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+    list.forEach(r=>{
+      const item=node('div','record-history-row'),head=node('div','record-history-head');
+      const label=node('strong','',MODES[r.mode]||r.mode);
+      head.append(label,node('span','record-history-rate',pct(accuracy(r.correct,r.wrong))));
+      const progress=node('p','record-history-meta');
+      progress.append(node('span',r.done?'record-history-status':'',r.done?'已通關':'進行中'),node('span','', '・'+r.answered+'/'+r.total+'州・'+elapsed(r.ms)));
+      item.append(head,progress,node('p','record-history-meta',formatDate(r.updated)+'・答錯 '+r.wrong+'次'+(r.partial?'（僅計算開始記錄後的答題時間）':'')));
+      if(typeof r.firstCorrect==='number')item.append(node('p','record-history-meta','首次答題正確率 '+pct(accuracy(r.firstCorrect,r.firstWrong))));
+      target.append(item);
+    });
+  }
+  const mapLevels=[
+    {label:'未作答',color:'#8796b0'},
+    {label:'易錯',color:'#ef8490'},
+    {label:'練習中',color:'#f3d478'},
+    {label:'熟練',color:'#6fceb2'}
+  ];
+  function mapLevel(pair){
+    if(!pair||!(pair[0]+pair[1]))return 0;
+    const rate=pair[0]/(pair[0]+pair[1]);
+    return rate<.5?1:rate>=.8&&pair[0]+pair[1]>=3?3:2;
+  }
+  function renderMap(d){
+    const svg=el('museRecordMap'),legend=el('museRecordMapLegend'),sel=el('museRecordStateSelect'),detail=el('museRecordStateDetail');
+    svg.replaceChildren();legend.replaceChildren();sel.replaceChildren();
+    const empty=node('option','',"選擇州");empty.value='';sel.append(empty);
+    const paths={},counts=[0,0,0,0],names={"AK": "阿拉斯加", "AL": "阿拉巴馬", "AR": "阿肯色", "AZ": "亞利桑那", "CA": "加利福尼亞", "CO": "科羅拉多", "CT": "康乃狄克", "DE": "德拉瓦", "FL": "佛羅里達", "GA": "喬治亞", "HI": "夏威夷", "IA": "愛荷華", "ID": "愛達荷", "IL": "伊利諾", "IN": "印第安納", "KS": "堪薩斯", "KY": "肯塔基", "LA": "路易斯安那", "MA": "麻薩諸塞", "MD": "馬里蘭", "ME": "緬因", "MI": "密西根", "MN": "明尼蘇達", "MO": "密蘇里", "MS": "密西西比", "MT": "蒙大拿", "NC": "北卡羅來納", "ND": "北達科他", "NE": "內布拉斯加", "NH": "新罕布夏", "NJ": "紐澤西", "NM": "新墨西哥", "NV": "內華達", "NY": "紐約", "OH": "俄亥俄", "OK": "奧克拉荷馬", "OR": "奧勒岡", "PA": "賓夕法尼亞", "RI": "羅德島", "SC": "南卡羅來納", "SD": "南達科他", "TN": "田納西", "TX": "德克薩斯", "UT": "猶他", "VA": "維吉尼亞", "VT": "佛蒙特", "WA": "華盛頓", "WI": "威斯康辛", "WV": "西維吉尼亞", "WY": "懷俄明"};
+    const originals=Array.from(document.querySelectorAll('#usmap path.state[id^="st-"]'));
+    const labels=svgNode('g',{'aria-hidden':'true'});
+    function choose(ab){
+      if(!paths[ab]){detail.textContent="顯示各州的答對次數、答錯次數和正確率。";return;}
+      sel.value=ab;
+      Object.entries(paths).forEach(([key,p])=>p.setAttribute('class','record-map-state'+(key===ab?' is-selected':'')));
+      svg.appendChild(paths[ab]);svg.appendChild(labels);
+      const pair=d.states[ab]||[0,0];
+      detail.textContent=(names[ab]||ab)+'（'+ab+'）：'+mapLevels[mapLevel(pair)].label+(pair[0]+pair[1]?'・答對 '+pair[0]+'次／答錯 '+pair[1]+'次・正確率 '+pct(accuracy(...pair)):'・尚未作答');
+    }
+    originals.forEach(src=>{
+      const ab=src.id.slice(3),pair=d.states[ab],lv=mapLevel(pair);
+      counts[lv]++;
+      const p=svgNode('path',{d:src.getAttribute('d'),class:'record-map-state',fill:mapLevels[lv].color});
+      if(src.getAttribute('transform'))p.setAttribute('transform',src.getAttribute('transform'));
+      p.append(svgNode('title',{},(names[ab]||ab)+'：'+mapLevels[lv].label));p.addEventListener('click',()=>choose(ab));
+      paths[ab]=p;svg.append(p);
+      const ldr=el('ldr-'+ab),lbl=el('lbl-'+ab);
+      if(ldr&&ldr.getAttribute('x1')!==null)labels.append(svgNode('line',{class:'record-map-leader',x1:ldr.getAttribute('x1'),y1:ldr.getAttribute('y1'),x2:ldr.getAttribute('x2'),y2:ldr.getAttribute('y2')}));
+      if(lbl&&lbl.getAttribute('x')!==null){
+        const t=svgNode('text',{class:'record-map-label'+(lbl.classList.contains('callout')?' callout':''),x:lbl.getAttribute('x'),y:lbl.getAttribute('y')},ab);
+        t.addEventListener('click',()=>choose(ab));labels.append(t);
+      }
+    });
+    Object.keys(paths).sort((a,b)=>(names[a]||a).localeCompare(names[b]||b,'zh-TW')).forEach(ab=>{
+      const opt=node('option','',(names[ab]||ab)+'（'+ab+'）');opt.value=ab;sel.append(opt);
+    });
+    svg.append(labels);
+    [3,2,1,0].forEach(i=>legend.append(legendItem(mapLevels[i].label+' '+counts[i]+'州',mapLevels[i].color)));
+    sel.value='';
+    sel.onchange=()=>{if(sel.value)choose(sel.value);else{Object.values(paths).forEach(p=>p.setAttribute('class','record-map-state'));detail.textContent="顯示各州的答對次數、答錯次數和正確率。";}};
+    detail.textContent="顯示各州的答對次數、答錯次數和正確率。";
+  }
+  function populate(){
+    const all=read(),filter=el('museRecordMode').value;
+    const selected=Object.prototype.hasOwnProperty.call(MODES,filter)?filter:'all';
+    const d=selected==='all'?all:(all.byMode[selected]||counters());
+    const metrics=el('museRecordSummary');
+    el('museRecordScope').textContent=selected==='all'
+      ?'全部模式的紀錄（含先前合計紀錄）'
+      :MODES[selected]+'的紀錄';
+    el('museRecordBestHeading').textContent=selected==='all'?"個人最佳（全部50州・依模式）":"個人最佳（全部50州）";
+    el('museRecordEmpty').textContent=selected==='all'
+      ?'尚無遊玩紀錄。開始答題後即會記錄。'
+      :'此模式尚無新紀錄。答題後即會記錄。';
+    metrics.replaceChildren();
+    const rate=accuracy(d.correct,d.wrong);
+    const values=[['累計遊玩次數',d.plays+' 次'],['累計答題時間',elapsed(d.ms)],['通關次數',d.clears+' 次'],['零失誤通關',d.perfect+' 次'],['累計正確率',rate===null?'—':rate+'%'],['最後遊玩日期',d.last?d.last.replaceAll('-','/'):'—']];
+    values.forEach(([name,value])=>{const cell=node('div','record-cell');cell.append(node('span','',name),node('strong','',value));metrics.append(cell);});
+    el('museRecordEmpty').hidden=!!d.plays;
+    el('museRecordSaveWarning').hidden=!saveFailed;
+    function row(parent,label,rate,display,tone){
+      const r=node('div','record-line'),track=node('span','record-track'),fill=node('span','record-fill');
+      fill.style.width=Math.max(0,Math.min(100,rate))+'%';if(tone)fill.style.background=tone;
+      track.append(fill);r.append(node('span','',label),track,node('strong','',display));parent.append(r);
+    }
+    renderGraph(d);
+    renderRecent(all,selected);
+    renderMap(d);
+    const weak=el('museRecordWeak');weak.replaceChildren();
+    const names={"AK": "阿拉斯加", "AL": "阿拉巴馬", "AR": "阿肯色", "AZ": "亞利桑那", "CA": "加利福尼亞", "CO": "科羅拉多", "CT": "康乃狄克", "DE": "德拉瓦", "FL": "佛羅里達", "GA": "喬治亞", "HI": "夏威夷", "IA": "愛荷華", "ID": "愛達荷", "IL": "伊利諾", "IN": "印第安納", "KS": "堪薩斯", "KY": "肯塔基", "LA": "路易斯安那", "MA": "麻薩諸塞", "MD": "馬里蘭", "ME": "緬因", "MI": "密西根", "MN": "明尼蘇達", "MO": "密蘇里", "MS": "密西西比", "MT": "蒙大拿", "NC": "北卡羅來納", "ND": "北達科他", "NE": "內布拉斯加", "NH": "新罕布夏", "NJ": "紐澤西", "NM": "新墨西哥", "NV": "內華達", "NY": "紐約", "OH": "俄亥俄", "OK": "奧克拉荷馬", "OR": "奧勒岡", "PA": "賓夕法尼亞", "RI": "羅德島", "SC": "南卡羅來納", "SD": "南達科他", "TN": "田納西", "TX": "德克薩斯", "UT": "猶他", "VA": "維吉尼亞", "VT": "佛蒙特", "WA": "華盛頓", "WI": "威斯康辛", "WV": "西維吉尼亞", "WY": "懷俄明"};
+    const items=Object.entries(d.states).filter(([k,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||accuracy(...a[1])-accuracy(...b[1])).slice(0,5);
+    if(!items.length)weak.append(node('p','record-sub','尚無答錯紀錄。'));
+    items.forEach(([ab,v])=>{const denominator=v[0]+v[1];row(weak,(names[ab]||ab)+'（'+v[1]+'次）',100*v[1]/denominator,Math.round(100*v[1]/denominator)+'%','#e4b361');});
+    const best=el('museRecordBest');best.replaceChildren();
+    const list=Object.entries(all.best).filter(([k,v])=>Object.prototype.hasOwnProperty.call(MODES,k)&&v>0&&(selected==='all'||k===selected));
+    if(!list.length)best.append(node('p','record-sub',selected==='weak'?'易錯州練習不計入個人最佳紀錄。':"完成全部50州的測驗後顯示。"));
+    list.forEach(([k,v])=>{const r=node('div','record-best');r.append(node('span','',MODES[k]),node('strong','',elapsed(v)));best.append(r);});
+  }
+  const dialog=el('museRecordDialog'),btn=el('musePlayRecordBtn');
+  const panels={growth:'museRecordPanelGrowth',history:'museRecordPanelHistory',map:'museRecordPanelMap'};
+  function activatePanel(name){
+    for(const [k,id] of Object.entries(panels))el(id).hidden=k!==name;
+    dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.recordPanel===name)));
+  }
+  dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.addEventListener('click',()=>activatePanel(b.dataset.recordPanel)));
+  el('museRecordMode').addEventListener('change',populate);
+  btn.addEventListener('click',()=>{el('museRecordMode').value='all';activatePanel('growth');populate();dialog.showModal();el('museRecordClose').focus();});
+  el('museRecordClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>btn.focus());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  window.MusePlayHistory={key:KEY,answer};
+})();
+
+}else{
 (function(){
   'use strict';
   const KEY='usa-muse.play-history.v1';
@@ -1992,6 +2255,8 @@ svg.usmap.zoomed{ overflow:hidden; }
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
   window.MusePlayHistory={key:KEY,answer};
 })();
+
+}
 </script>
 <dialog id="museUnlockDialog" aria-labelledby="museUnlockHeading">
   <form id="museUnlockForm">

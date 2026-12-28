@@ -182,7 +182,88 @@ if ('serviceWorker' in navigator) {
 <style id="en-fit-css">#museTitle .muse-en-title{position:absolute;left:18.066%;top:5.266%;width:64.293%;height:auto;z-index:2;pointer-events:none}.mode-btn[data-mode="kana"]{display:none!important}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}</style>
 <script src="../common/quiz-correct.js?v=fixed70"></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
-<script>if(new URLSearchParams(location.search).get('lang')==='ko'){var km=document.querySelector('link[rel=manifest]');if(!km){km=document.createElement('link');km.rel='manifest';document.head.append(km)}km.href='./manifest-ko.webmanifest?v=1'}</script></head>
+<script>if(new URLSearchParams(location.search).get('lang')==='ko'){var km=document.querySelector('link[rel=manifest]');if(!km){km=document.createElement('link');km.rel='manifest';document.head.append(km)}km.href='./manifest-ko.webmanifest?v=1'}</script><style id="muse-play-record-css">
+/* Play-record pilot: keep the original 2-row title menu and all other plaques. */
+#museTitle .muse-splash .muse-splash-menu{grid-template-columns:minmax(0,43%) minmax(0,1fr);column-gap:clamp(3px,.9cqw,7px)}
+#museTitle #museStart{grid-column:1/-1}
+#museTitle #musePlayRecordBtn,#museTitle #museFresh{padding:3px 3px;min-width:0}
+#museTitle #musePlayRecordBtn:before,#museTitle #musePlayRecordBtn:after,#museTitle #museFresh:before,#museTitle #museFresh:after{display:none}
+#museTitle #musePlayRecordBtn span,#museTitle #museFresh span{font-size:clamp(10px,3.45cqw,19px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+#museTitle #museFresh small{display:none}
+#museTitle #musePlayRecordBtn{background:linear-gradient(180deg,#1b6078,#0c314d 60%,#195576);border-color:#e9bb62}
+#museRecordDialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:min(90dvh,760px);padding:0;border:2px solid #e9bb62;border-radius:15px;background:linear-gradient(170deg,#183d78,#091c45);color:#fff2cf;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 18px 60px #01091ed9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#museRecordDialog::backdrop{background:#01091dbb}
+#museRecordDialog .record-inner{padding:15px 14px 19px}
+#museRecordDialog .record-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#museRecordDialog h2{margin:0;font-size:1.25rem;color:#ffe3a0}
+#museRecordDialog h3{margin:18px 0 7px;font-size:.95rem;color:#ffe3a0;border-bottom:1px solid #e9bb6244;padding-bottom:5px}
+#museRecordDialog .record-close{width:36px;height:36px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font-size:21px;cursor:pointer;flex:none}
+#museRecordDialog .record-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#museRecordDialog .record-cell{min-width:0;border:1px solid #e9bb624a;border-radius:9px;background:#071c4380;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+#museRecordDialog .record-cell span{font-size:.76rem;color:#d6e4fa}
+#museRecordDialog .record-cell strong{font-size:1.22rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#museRecordDialog .record-sub,#museRecordDialog .record-note{font-size:.76rem;color:#c7d6e7;margin:0}
+#museRecordDialog .record-empty{border:1px dashed #e9bb6270;border-radius:8px;padding:10px;color:#d6e4fa;margin:10px 0}
+#museRecordDialog .record-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,28%) 48px;align-items:center;gap:8px;margin:7px 0;font-size:.82rem}
+#museRecordDialog .record-line>span:first-child{overflow-wrap:anywhere}
+#museRecordDialog .record-track{display:block;height:8px;background:#e5effa24;border-radius:5px;overflow:hidden}
+#museRecordDialog .record-fill{display:block;height:100%;background:#6fc6b3;border-radius:5px}
+#museRecordDialog .record-line strong{text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums}
+#museRecordDialog .record-best{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff15}
+#museRecordDialog .record-note{margin-top:14px;border-top:1px solid #e9bb6244;padding-top:10px}
+@media(max-width:360px){#museRecordDialog .record-inner{padding:12px 10px}#museRecordDialog .record-cell{padding:8px}#museRecordDialog .record-cell strong{font-size:1.08rem}}
+/* Two-line play-record plaque: keep both lines inside the existing height. */
+#museTitle #musePlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px);line-height:1.08;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.02em}
+
+/* Match the Rock title's vertical layout (1.45:1 rows, 32.5%–51%),
+   retaining the Muse pilot's two equal columns on the second row. */
+#museTitle .muse-splash nav.muse-splash-menu{
+  top:32.5%!important;bottom:49%!important;height:auto!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1.45fr) minmax(0,1fr)!important;
+  gap:clamp(4px,.7dvh,8px) .8cqw!important
+}
+#museTitle #musePlayRecordBtn,#museTitle #museFresh{height:auto;align-self:stretch;padding:2px}
+#museTitle #museFresh span{font-size:clamp(10px,3.6cqw,20px);line-height:1.08;white-space:nowrap;overflow-wrap:normal;letter-spacing:0}
+
+#museRecordDialog .record-filter{display:flex;flex-direction:column;gap:4px;margin:12px 0 7px;min-width:0}
+#museRecordDialog .record-filter label{font-size:.82rem;font-weight:700;color:#ffe3a0}
+#museRecordDialog #museRecordMode{box-sizing:border-box;width:100%;height:43px;padding:7px 12px;border:1px solid #e9bb62;border-radius:9px;background:#102f67;color:#fff2cf;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer;color-scheme:dark}
+#museRecordDialog #museRecordMode:focus-visible{outline:2px solid #ffe3a0;outline-offset:2px}
+
+#museRecordDialog .record-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 8px}
+#museRecordDialog .record-tabs button{box-sizing:border-box;min-width:0;min-height:42px;padding:6px 2px;border:1px solid #a3b3db70;border-radius:7px;background:#091c45;color:#d6e4fa;font:700 clamp(10px,3vw,13px)/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#museRecordDialog .record-tabs button[aria-pressed="true"]{border-color:#ffe3a0;background:#17517b;color:#fff2cf;box-shadow:inset 0 -2px #e4b361}
+#museRecordDialog .record-panel[hidden]{display:none!important}
+#museRecordDialog .record-panel h3:first-child{margin-top:12px}
+#museRecordDialog .record-chart{display:block;width:100%;height:auto;overflow:visible;margin:5px 0 2px}
+#museRecordDialog .record-chart text{font:10px system-ui,sans-serif;fill:#d6e4fa}
+#museRecordDialog .record-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:5px 0;font-size:.78rem;color:#d6e4fa}
+#museRecordDialog .record-legend-item{display:inline-flex;align-items:center;gap:5px}
+#museRecordDialog .record-swatch{display:inline-block;width:10px;height:10px;border:1px solid #fff8;border-radius:3px;flex:none}
+#museRecordDialog .record-graph-summary{font-size:.82rem;margin:5px 0;color:#fff2cf}
+#museRecordDialog .record-date-table{width:100%;border-collapse:collapse;font-size:.74rem;font-variant-numeric:tabular-nums;text-align:right;margin:7px 0}
+#museRecordDialog .record-date-table th,#museRecordDialog .record-date-table td{padding:3px 4px;border-bottom:1px solid #ffffff16}
+#museRecordDialog .record-date-table th:first-child,#museRecordDialog .record-date-table td:first-child{text-align:left}
+#museRecordDialog .record-history-row{border:1px solid #e9bb623f;border-radius:9px;padding:8px 10px;margin-top:7px;background:#071c4380}
+#museRecordDialog .record-history-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#museRecordDialog .record-history-head strong{font-size:.88rem;min-width:0;overflow-wrap:anywhere}
+#museRecordDialog .record-history-rate{font-size:1rem;font-weight:800;color:#ffe3a0;white-space:nowrap}
+#museRecordDialog .record-history-status{color:#8bdbc2}
+#museRecordDialog .record-history-meta{font-size:.75rem;color:#d6e4fa;margin:3px 0 0;overflow-wrap:anywhere}
+#museRecordDialog #museRecordMap{display:block;box-sizing:border-box;width:100%;height:auto;background:#0b234b;border:1px solid #ffffff26;border-radius:8px;margin:8px 0;touch-action:pan-y}
+#museRecordDialog #museRecordMap .record-map-state{stroke:#132a4f;stroke-width:1.6;cursor:pointer;stroke-linejoin:round}
+#museRecordDialog #museRecordMap .record-map-state.is-selected{stroke:#fff3a0;stroke-width:4}
+#museRecordDialog #museRecordMap .record-map-label{font:800 23px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#0e2244;stroke:#fff8e3;stroke-width:4;paint-order:stroke;stroke-linejoin:round;cursor:pointer}
+#museRecordDialog #museRecordMap .record-map-label.callout{text-anchor:start;font-size:22px}
+#museRecordDialog #museRecordMap .record-map-leader{stroke:#d5e4ff;stroke-width:1.6;pointer-events:none}
+#museRecordDialog .record-state-label{display:block;color:#ffe3a0;font-size:.8rem;margin:7px 0 4px}
+#museRecordDialog #museRecordStateSelect{box-sizing:border-box;width:100%;height:40px;padding:5px 10px;border:1px solid #e9bb62;border-radius:8px;background:#102f67;color:#fff2cf;font:600 16px system-ui,sans-serif;color-scheme:dark}
+#museRecordDialog .record-state-detail{font-size:.85rem;min-height:1.5em;margin:7px 0;padding:7px 9px;background:#071c4380;border-radius:6px;color:#fff2cf}
+</style>
+<style>#museTitle #museFull{display:none!important}</style>
+<style id="record-en-fit">#museTitle #musePlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #museRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #museRecordDialog .record-cell span{overflow-wrap:anywhere}</style>
+</head>
 <body>
 <template id="profileStoryText">
   <p>The leader's secret</p>
@@ -1487,7 +1568,8 @@ svg.usmap.zoomed{ overflow:hidden; }
 <img class="muse-en-title" src="title-en.webp?v=1" alt="" aria-hidden="true" width="605" height="357">
 <nav class="muse-splash-menu" aria-label="Start options">
       <button type="button" id="museStart" class="muse-plaque muse-start"><span>Start</span><small>New game / continue</small></button>
-      <button type="button" id="museFresh" class="muse-plaque"><span>Start over</span><small>Keep records, restart</small></button>
+      <button type="button" id="musePlayRecordBtn" class="muse-plaque" aria-haspopup="dialog"><span>Play records<br>Mastery map</span></button>
+<button type="button" id="museFresh" class="muse-plaque" title="Keep records; start over"><span>Start<br>over</span></button>
       <button type="button" id="museFull" class="muse-plaque muse-reset"><span>Full reset and<br>Start over</span><small>Erase all records and settings</small></button>
     </nav>
     
@@ -1608,6 +1690,316 @@ svg.usmap.zoomed{ overflow:hidden; }
     <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">Are you sure?<br>All records and settings will be reset.<br>Your full-version unlock is kept.</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">Cancel</button><button id="museTitleConfirmYes" type="button">Reset</button></div></div></div>
   </div>
 </section>
+<dialog id="museRecordDialog" aria-labelledby="museRecordHeading">
+  <div class="record-inner">
+    <header class="record-head"><h2 id="museRecordHeading">Play records</h2><button class="record-close" id="museRecordClose" type="button" aria-label="Close">×</button></header>
+    <p class="record-sub">US 50 States Map Quiz with Muse</p>
+    <div class="record-filter">
+      <label for="museRecordMode">Mode / level</label>
+      <select id="museRecordMode">
+        <option value="all">All modes</option>
+        <option value="random">Random</option>
+        <option value="regional">Region order</option>
+        <option value="silhouette">Silhouette</option>
+        <option value="flag">Flag quiz</option>
+        <option value="capital">State capitals</option>
+        <option value="reverseEasy">Find on map Lv.1</option>
+        <option value="reverseBlock">Find on map Lv.2</option>
+        <option value="reverseMid">Find on map Lv.3</option>
+        <option value="reverse">Find on map Lv.4</option>
+        <option value="weak">Weak regions</option>
+      </select>
+    </div>
+    <p id="museRecordScope" class="record-sub" aria-live="polite">Showing records for all modes.</p>
+    <div class="record-summary" id="museRecordSummary"></div>
+    <p id="museRecordEmpty" class="record-empty">No records yet. Answer a quiz question to start.</p>
+    <p id="museRecordSaveWarning" class="record-empty" hidden>This browser cannot save records. Closing the page will erase them.</p>
+    <div class="record-tabs" role="group" aria-label="Record views">
+      <button type="button" data-record-panel="growth" aria-pressed="true">Progress chart</button>
+      <button type="button" data-record-panel="history" aria-pressed="false">Play history</button>
+      <button type="button" data-record-panel="map" aria-pressed="false">Mastery map</button>
+    </div>
+    <section id="museRecordPanelGrowth" class="record-panel">
+      <h3>Accuracy trend (last 7 play days)</h3>
+      <div id="museRecordDays"></div>
+      <p id="museRecordGraphNote" class="record-sub"></p>
+      <h3 id="museRecordBestHeading">Personal best (all 50 states)</h3><div id="museRecordBest"></div>
+    </section>
+    <section id="museRecordPanelHistory" class="record-panel" hidden>
+      <h3>Recent plays (up to 10)</h3>
+      <p class="record-sub">Unfinished quizzes are recorded too. Resuming a quiz updates the same entry.</p>
+      <div id="museRecordRecent"></div>
+    </section>
+    <section id="museRecordPanelMap" class="record-panel" hidden>
+      <h3>Mastery map: 50 states</h3>
+      <div id="museRecordMapLegend" class="record-legend"></div>
+      <svg id="museRecordMap" viewBox="0 0 990 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of 50 US states colored by answer performance"></svg>
+      <label class="record-state-label" for="museRecordStateSelect">Select a state (or tap the map)</label>
+      <select id="museRecordStateSelect"><option value="">Select a state</option></select>
+      <p id="museRecordStateDetail" class="record-state-detail" aria-live="polite">Select a state to see correct answers, errors and accuracy.</p>
+      <p class="record-sub">Mastered: at least 80% accuracy and 3 answers. Needs practice: below 50%. Practicing: all other answered regions.</p>
+      <h3>Weak regions (wrong answers and error rate)</h3><div id="museRecordWeak"></div>
+    </section>
+    <p class="record-note">Quiz records are saved in this browser and shared across languages. New records are collected from the feature update onward; existing learning progress and purchases are retained. First-attempt accuracy counts only the first answer per region per quiz. Guided tours and alphabetical study are excluded. Answer time estimates active time waiting for answers, excluding long idle periods. Start over keeps records; full reset erases them.</p>
+  </div>
+</dialog>
+<script id="muse-play-record-js">
+(function(){
+  'use strict';
+  const KEY='usa-muse.play-history.v1';
+  const MODES={"random": "Random", "regional": "Region order", "silhouette": "Silhouette", "flag": "Flag quiz", "capital": "State capitals", "reverseEasy": "Find on map Lv.1", "reverseBlock": "Find on map Lv.2", "reverseMid": "Find on map Lv.3", "reverse": "Find on map Lv.4", "weak": "Weak regions"};
+  const el=id=>document.getElementById(id);
+  const counters=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},firstDays:{},states:{}});
+  // Preserve the original storage key and lifetime totals. V1 data without
+  // byMode is valid: past aggregate answers cannot be assigned retrospectively.
+  const blank=()=>Object.assign(counters(),{v:1,best:{},byMode:{},history:{}});
+  let memory=blank(),saveFailed=false;
+  function read(){
+    if(saveFailed)return memory;
+    try{
+      const s=localStorage.getItem(KEY);
+      if(s){const d=JSON.parse(s);if(d&&d.v===1)return Object.assign(blank(),d);}
+      return saveFailed?memory:blank();
+    }catch(e){saveFailed=true;return memory;}
+  }
+  function write(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d));saveFailed=false;}catch(e){saveFailed=true;}}
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const elapsed=s=>{const n=Math.floor(s/1000);return n>=3600?Math.floor(n/3600)+'h '+Math.floor(n%3600/60)+'m':Math.floor(n/60)+'m '+n%60+'s';};
+  const accuracy=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
+  function answer(g,abbr,ok,ms,finished){
+    if(!g||!Object.prototype.hasOwnProperty.call(MODES,g.mode)||!abbr)return;
+    const d=read();
+    if(!g.playHistoryV1){
+      // A run begun before this update cannot have a verified full-run time.
+      g.playHistoryV1={ms:0,done:false,recorded:0,eligible:(g.correct+g.wrong===1)};
+      d.plays++;
+      // Only a newly observed run can yield reliable first-attempt scores.
+      if(g.playHistoryV1.eligible)g.playHistoryV1.firstSeen={};
+    }
+    const run=g.playHistoryV1;
+    if(run.done)return;
+    run.recorded=(run.recorded||0)+1;
+    if(g.correct+g.wrong!==run.recorded)run.eligible=false;
+    const dt=Math.max(0,Math.min(120000,Math.round(ms)||0));
+    run.ms+=dt;
+    const mode=d.byMode[g.mode]||(d.byMode[g.mode]=counters());
+    // A run already in progress on upgrade starts its mode-specific record
+    // on its first new answer; its lifetime run count is not incremented twice.
+    if(run.modeCounted!==g.mode){mode.plays++;run.modeCounted=g.mode;}
+    const day=today();
+    // First encounter with a state in the current run, not a retry after a miss.
+    // Already-started legacy runs lack this information and are excluded.
+    const first=run.eligible&&run.firstSeen&&!Object.prototype.hasOwnProperty.call(run.firstSeen,abbr);
+    if(first)run.firstSeen[abbr]=ok?1:0;
+    for(const stats of [d,mode]){
+      stats.ms+=dt;
+      if(ok)stats.correct++;else stats.wrong++;
+      stats.last=day;
+      const daily=stats.days[day]||[0,0];daily[ok?0:1]++;stats.days[day]=daily;
+      if(!stats.firstDays)stats.firstDays={};
+      if(first){const f=stats.firstDays[day]||[0,0];f[ok?0:1]++;stats.firstDays[day]=f;}
+      // Retain the last 90 recorded days per scope; lifetime counters never expire.
+      Object.keys(stats.days).sort().slice(0,-90).forEach(k=>{delete stats.days[k];delete stats.firstDays[k];});
+      const st=stats.states[abbr]||[0,0];st[ok?0:1]++;stats.states[abbr]=st;
+      if(finished){stats.clears++;if(!g.wrong)stats.perfect++;}
+    }
+    if(finished){
+      run.done=true;
+      if(run.eligible&&g.total===50&&g.mode!=='weak'&&run.ms>0){
+        const previous=d.best[g.mode];
+        if(!previous||run.ms<previous)d.best[g.mode]=run.ms;
+      }
+    }
+    // A stable run ID lives in the game's saved progress, so resuming or
+    // switching modes updates the same row instead of creating duplicates.
+    if(!run.historyId)run.historyId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+    const history=d.history[g.mode]||[];
+    const record={
+      id:run.historyId,updated:Date.now(),mode:g.mode,total:g.total||50,
+      answered:Math.min(g.total||50,Object.keys(g.answered||{}).length),correct:g.correct||0,
+      wrong:g.wrong||0,ms:run.ms,done:!!run.done,partial:!run.eligible
+    };
+    if(run.firstSeen&&run.eligible){
+      const f=Object.values(run.firstSeen);
+      record.firstCorrect=f.filter(x=>x===1).length;
+      record.firstWrong=f.length-record.firstCorrect;
+    }
+    d.history[g.mode]=[record,...history.filter(x=>x.id!==record.id)].slice(0,10);
+    write(d);
+  }
+  function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+  const SVGNS='http://www.w3.org/2000/svg';
+  const svgNode=(tag,attrs={},label)=>{const n=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label!==undefined)n.textContent=label;return n;};
+  function legendItem(label,color){
+    const n=node('span','record-legend-item'),sw=node('span','record-swatch');
+    sw.style.background=color;n.append(sw,node('span','',label));return n;
+  }
+  const pct=v=>v===null?'—':v+'%';
+  function renderGraph(d){
+    const daily=el('museRecordDays'),note=el('museRecordGraphNote');daily.replaceChildren();
+    const dates=Object.keys(d.days).sort().slice(-7);
+    note.textContent="First-attempt accuracy counts only the first answer for each state in a quiz started after this update.";
+    if(!dates.length){daily.append(node('p','record-sub','No records yet. Answer a question to see the chart.'));return;}
+    const series=[
+      {label:'Answer accuracy',color:'#f6c86f',rates:dates.map(day=>accuracy(...d.days[day]))},
+      {label:'First-attempt accuracy',color:'#81ded2',rates:dates.map(day=>d.firstDays&&d.firstDays[day]?accuracy(...d.firstDays[day]):null)}
+    ];
+    const legend=node('div','record-legend');
+    series.forEach(s=>legend.append(legendItem(s.label,s.color)));
+    daily.append(legend);
+    const chart=svgNode('svg',{class:'record-chart',viewBox:'0 0 320 148',role:'img','aria-label':'Answer and first-attempt accuracy for the last 7 play days'});
+    const left=34,right=304,top=10,bottom=118;
+    const x=i=>dates.length===1?(left+right)/2:left+(right-left)*i/(dates.length-1);
+    const y=v=>bottom-(bottom-top)*v/100;
+    [0,25,50,75,100].forEach(v=>{
+      chart.append(svgNode('line',{x1:left,x2:right,y1:y(v),y2:y(v),stroke:'#a6b9dc40','stroke-width':1}));
+      if(v%50===0)chart.append(svgNode('text',{x:left-5,y:y(v)+3,'text-anchor':'end'},v+'%'));
+    });
+    dates.forEach((day,i)=>chart.append(svgNode('text',{x:x(i),y:137,'text-anchor':i===0&&dates.length>1?'start':i===dates.length-1&&dates.length>1?'end':'middle'},day.slice(5).replace('-','/'))));
+    series.forEach(s=>{
+      let previous=null;
+      s.rates.forEach((v,i)=>{
+        if(v===null){previous=null;return;}
+        if(previous!==null)chart.append(svgNode('line',{x1:x(previous),y1:y(s.rates[previous]),x2:x(i),y2:y(v),stroke:s.color,'stroke-width':2.5,'stroke-linecap':'round'}));
+        previous=i;
+      });
+      s.rates.forEach((v,i)=>{
+        if(v===null)return;
+        const c=svgNode('circle',{cx:x(i),cy:y(v),r:3.3,fill:s.color,stroke:'#10274c','stroke-width':1});
+        c.append(svgNode('title',{},dates[i]+' '+s.label+' '+v+'%'));chart.append(c);
+      });
+    });
+    daily.append(chart);
+    const summary=node('div','record-graph-summary');
+    series.forEach(s=>{
+      const known=s.rates.filter(v=>v!==null);
+      const delta=known.length>1?known[known.length-1]-known[0]:null;
+      summary.append(node('div','',s.label+': '+(known.length?pct(known[known.length-1]):'No data')+(delta===null?'':' (change: '+(delta>0?'+':'')+delta+' pp)')));
+    });
+    daily.append(summary);
+    const table=node('table','record-date-table'),head=node('thead'),tr=node('tr');
+    ['Date','Answer accuracy','First-attempt accuracy'].forEach(label=>{const th=node('th','',label);th.setAttribute('scope','col');tr.append(th);});
+    head.append(tr);table.append(head);
+    const body=node('tbody');
+    dates.forEach((day,i)=>{const r=node('tr');r.append(node('td','',day.slice(5).replace('-','/')),node('td','',pct(series[0].rates[i])),node('td','',pct(series[1].rates[i])));body.append(r);});
+    table.append(body);daily.append(table);
+  }
+  function renderRecent(all,selected){
+    const target=el('museRecordRecent');target.replaceChildren();
+    const list=(selected==='all'?Object.values(all.history).flat():(all.history[selected]||[])).slice().sort((a,b)=>b.updated-a.updated).slice(0,10);
+    if(!list.length){target.append(node('p','record-empty','Play after this update to see your history here.'));return;}
+    const formatDate=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+    list.forEach(r=>{
+      const item=node('div','record-history-row'),head=node('div','record-history-head');
+      const label=node('strong','',MODES[r.mode]||r.mode);
+      head.append(label,node('span','record-history-rate',pct(accuracy(r.correct,r.wrong))));
+      const progress=node('p','record-history-meta');
+      progress.append(node('span',r.done?'record-history-status':'',r.done?'Cleared':'In progress'),node('span','', ' · '+r.answered+'/'+r.total+' · '+elapsed(r.ms)));
+      item.append(head,progress,node('p','record-history-meta',formatDate(r.updated)+' · Wrong: '+r.wrong+''+(r.partial?' (time since recording began)':'')));
+      if(typeof r.firstCorrect==='number')item.append(node('p','record-history-meta','First-attempt accuracy '+pct(accuracy(r.firstCorrect,r.firstWrong))));
+      target.append(item);
+    });
+  }
+  const mapLevels=[
+    {label:'Unanswered',color:'#8796b0'},
+    {label:'Needs practice',color:'#ef8490'},
+    {label:'Practicing',color:'#f3d478'},
+    {label:'Mastered',color:'#6fceb2'}
+  ];
+  function mapLevel(pair){
+    if(!pair||!(pair[0]+pair[1]))return 0;
+    const rate=pair[0]/(pair[0]+pair[1]);
+    return rate<.5?1:rate>=.8&&pair[0]+pair[1]>=3?3:2;
+  }
+  function renderMap(d){
+    const svg=el('museRecordMap'),legend=el('museRecordMapLegend'),sel=el('museRecordStateSelect'),detail=el('museRecordStateDetail');
+    svg.replaceChildren();legend.replaceChildren();sel.replaceChildren();
+    const empty=node('option','',"Select a state");empty.value='';sel.append(empty);
+    const paths={},counts=[0,0,0,0],names={"AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "IA": "Iowa", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "MA": "Massachusetts", "MD": "Maryland", "ME": "Maine", "MI": "Michigan", "MN": "Minnesota", "MO": "Missouri", "MS": "Mississippi", "MT": "Montana", "NC": "North Carolina", "ND": "North Dakota", "NE": "Nebraska", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NV": "Nevada", "NY": "New York", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VA": "Virginia", "VT": "Vermont", "WA": "Washington", "WI": "Wisconsin", "WV": "West Virginia", "WY": "Wyoming"};
+    const originals=Array.from(document.querySelectorAll('#usmap path.state[id^="st-"]'));
+    const labels=svgNode('g',{'aria-hidden':'true'});
+    function choose(ab){
+      if(!paths[ab]){detail.textContent="Select a state to see correct answers, errors and accuracy.";return;}
+      sel.value=ab;
+      Object.entries(paths).forEach(([key,p])=>p.setAttribute('class','record-map-state'+(key===ab?' is-selected':'')));
+      svg.appendChild(paths[ab]);svg.appendChild(labels);
+      const pair=d.states[ab]||[0,0];
+      detail.textContent=(names[ab]||ab)+' ('+ab+'): '+mapLevels[mapLevel(pair)].label+(pair[0]+pair[1]?' · Correct: '+pair[0]+' / Wrong: '+pair[1]+' · Accuracy: '+pct(accuracy(...pair)):' · No answers yet');
+    }
+    originals.forEach(src=>{
+      const ab=src.id.slice(3),pair=d.states[ab],lv=mapLevel(pair);
+      counts[lv]++;
+      const p=svgNode('path',{d:src.getAttribute('d'),class:'record-map-state',fill:mapLevels[lv].color});
+      if(src.getAttribute('transform'))p.setAttribute('transform',src.getAttribute('transform'));
+      p.append(svgNode('title',{},(names[ab]||ab)+': '+mapLevels[lv].label));p.addEventListener('click',()=>choose(ab));
+      paths[ab]=p;svg.append(p);
+      const ldr=el('ldr-'+ab),lbl=el('lbl-'+ab);
+      if(ldr&&ldr.getAttribute('x1')!==null)labels.append(svgNode('line',{class:'record-map-leader',x1:ldr.getAttribute('x1'),y1:ldr.getAttribute('y1'),x2:ldr.getAttribute('x2'),y2:ldr.getAttribute('y2')}));
+      if(lbl&&lbl.getAttribute('x')!==null){
+        const t=svgNode('text',{class:'record-map-label'+(lbl.classList.contains('callout')?' callout':''),x:lbl.getAttribute('x'),y:lbl.getAttribute('y')},ab);
+        t.addEventListener('click',()=>choose(ab));labels.append(t);
+      }
+    });
+    Object.keys(paths).sort((a,b)=>(names[a]||a).localeCompare(names[b]||b,'en')).forEach(ab=>{
+      const opt=node('option','',(names[ab]||ab)+' ('+ab+')');opt.value=ab;sel.append(opt);
+    });
+    svg.append(labels);
+    [3,2,1,0].forEach(i=>legend.append(legendItem(mapLevels[i].label+' '+counts[i]+'',mapLevels[i].color)));
+    sel.value='';
+    sel.onchange=()=>{if(sel.value)choose(sel.value);else{Object.values(paths).forEach(p=>p.setAttribute('class','record-map-state'));detail.textContent="Select a state to see correct answers, errors and accuracy.";}};
+    detail.textContent="Select a state to see correct answers, errors and accuracy.";
+  }
+  function populate(){
+    const all=read(),filter=el('museRecordMode').value;
+    const selected=Object.prototype.hasOwnProperty.call(MODES,filter)?filter:'all';
+    const d=selected==='all'?all:(all.byMode[selected]||counters());
+    const metrics=el('museRecordSummary');
+    el('museRecordScope').textContent=selected==='all'
+      ?'All modes (including earlier totals)'
+      :MODES[selected]+' records';
+    el('museRecordBestHeading').textContent=selected==='all'?"Personal best (all 50 states, by mode)":"Personal best (all 50 states)";
+    el('museRecordEmpty').textContent=selected==='all'
+      ?'No records yet. Answer a quiz question to start.'
+      :'No new records for this mode. Answer a question to start.';
+    metrics.replaceChildren();
+    const rate=accuracy(d.correct,d.wrong);
+    const values=[['Total plays',d.plays+''],['Total answer time',elapsed(d.ms)],['Clears',d.clears+''],['Perfect clears',d.perfect+''],['Overall accuracy',rate===null?'—':rate+'%'],['Last played',d.last?d.last.replaceAll('-','/'):'—']];
+    values.forEach(([name,value])=>{const cell=node('div','record-cell');cell.append(node('span','',name),node('strong','',value));metrics.append(cell);});
+    el('museRecordEmpty').hidden=!!d.plays;
+    el('museRecordSaveWarning').hidden=!saveFailed;
+    function row(parent,label,rate,display,tone){
+      const r=node('div','record-line'),track=node('span','record-track'),fill=node('span','record-fill');
+      fill.style.width=Math.max(0,Math.min(100,rate))+'%';if(tone)fill.style.background=tone;
+      track.append(fill);r.append(node('span','',label),track,node('strong','',display));parent.append(r);
+    }
+    renderGraph(d);
+    renderRecent(all,selected);
+    renderMap(d);
+    const weak=el('museRecordWeak');weak.replaceChildren();
+    const names={"AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "IA": "Iowa", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "MA": "Massachusetts", "MD": "Maryland", "ME": "Maine", "MI": "Michigan", "MN": "Minnesota", "MO": "Missouri", "MS": "Mississippi", "MT": "Montana", "NC": "North Carolina", "ND": "North Dakota", "NE": "Nebraska", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NV": "Nevada", "NY": "New York", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VA": "Virginia", "VT": "Vermont", "WA": "Washington", "WI": "Wisconsin", "WV": "West Virginia", "WY": "Wyoming"};
+    const items=Object.entries(d.states).filter(([k,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||accuracy(...a[1])-accuracy(...b[1])).slice(0,5);
+    if(!items.length)weak.append(node('p','record-sub','No incorrect answers recorded.'));
+    items.forEach(([ab,v])=>{const denominator=v[0]+v[1];row(weak,(names[ab]||ab)+' ('+v[1]+')',100*v[1]/denominator,Math.round(100*v[1]/denominator)+'%','#e4b361');});
+    const best=el('museRecordBest');best.replaceChildren();
+    const list=Object.entries(all.best).filter(([k,v])=>Object.prototype.hasOwnProperty.call(MODES,k)&&v>0&&(selected==='all'||k===selected));
+    if(!list.length)best.append(node('p','record-sub',selected==='weak'?'Weak-state practice is excluded from personal bests.':"Clear all 50 states to see your best time."));
+    list.forEach(([k,v])=>{const r=node('div','record-best');r.append(node('span','',MODES[k]),node('strong','',elapsed(v)));best.append(r);});
+  }
+  const dialog=el('museRecordDialog'),btn=el('musePlayRecordBtn');
+  const panels={growth:'museRecordPanelGrowth',history:'museRecordPanelHistory',map:'museRecordPanelMap'};
+  function activatePanel(name){
+    for(const [k,id] of Object.entries(panels))el(id).hidden=k!==name;
+    dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.recordPanel===name)));
+  }
+  dialog.querySelectorAll('[data-record-panel]').forEach(b=>b.addEventListener('click',()=>activatePanel(b.dataset.recordPanel)));
+  el('museRecordMode').addEventListener('change',populate);
+  btn.addEventListener('click',()=>{el('museRecordMode').value='all';activatePanel('growth');populate();dialog.showModal();el('museRecordClose').focus();});
+  el('museRecordClose').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>btn.focus());
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  window.MusePlayHistory={key:KEY,answer};
+})();
+</script>
 <dialog id="museUnlockDialog" aria-labelledby="museUnlockHeading">
   <form id="museUnlockForm">
     <h2 id="museUnlockHeading">Unlock the full version</h2>
@@ -4302,6 +4694,19 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
   function hideFlagQuestion(){ var fq = document.getElementById('flagQuestion'); if (fq) fq.classList.remove('show'); }
 
+  var playRecordClock={ms:0,last:performance.now(),idleUntil:performance.now()+120000};
+  function playRecordTick(){
+    var c=playRecordClock, now=performance.now(), title=document.getElementById('museTitle');
+    if(!document.hidden && title && title.hidden && !autoTourActive && !answeredThisRound
+      && !document.querySelector('dialog[open],.trial-lock-overlay.show') && c.last<c.idleUntil){
+      c.ms+=Math.max(0,Math.min(now,c.idleUntil)-c.last);
+    }
+    c.last=now;
+  }
+  function playRecordResetClock(){playRecordClock={ms:0,last:performance.now(),idleUntil:performance.now()+120000};}
+  document.addEventListener('visibilitychange',function(){playRecordClock.last=performance.now();});
+  setInterval(playRecordTick,500);
+  // Do not count an open title, idle screen, or delayed programmatic re-render as play.
   function renderRound(){ if(window.TB&&TB.semiBlocked(game.mode)&&game.idx<game.queue.length){ if(els.choices) els.choices.innerHTML=""; openTrialLock(game.mode); return; }window.buddy.point();
     hideFlagQuestion();
     syncFlagPins();
@@ -4327,6 +4732,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
     clearTransientClasses();
 
     currentAbbr = game.queue[game.idx];
+    playRecordResetClock();
     var target = DATA[currentAbbr];
     var el = document.getElementById('st-'+currentAbbr);
     // 逆引きモード has four levels, all sharing the same "find it on the
@@ -4468,6 +4874,8 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
   }
   function handleAnswer(chosenAbbr, btnEl){
     if (answeredThisRound) return;
+    playRecordTick();
+    var playAnswerMs=playRecordClock.ms;
 
     var isCorrect = (chosenAbbr === currentAbbr);
     // 逆引き Lv.1/Lv.2/Lv.3 let a wrong tap be retried within the SAME round
@@ -4667,6 +5075,11 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
         var insertAt = Math.min(game.idx + 1 + 3 + Math.floor(Math.random()*4), game.queue.length);
         game.queue.splice(insertAt, 0, currentAbbr);
       }
+    }
+    if(trackWeakness && (isCorrect || countThisMiss)){
+      if(window.MusePlayHistory)window.MusePlayHistory.answer(game,currentAbbr,isCorrect,playAnswerMs,
+        isCorrect && Object.keys(game.answered).length >= (game.total || 50));
+      playRecordResetClock();
     }
     saveState(game);
     setStats();
@@ -5491,7 +5904,7 @@ function openTrialLock(key){ if(window.TB) TB.lock(key);
       if(mode==='fresh'){if(autoTourActive)stopAutoTour();resetAllProgress();}
     },fullReset:function(){
       // Exact app-owned keys only. Keep entitlement and other site apps intact.
-      var keys=['usa-muse.gifts.v1','museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
+      var keys=['usa-muse.play-history.v1','usa-muse.gifts.v1','museDemo_usq_state_v6','museDemo_usq_state_v5','cheer_usq_theme_v1','cheer_usq_reverse_region_v1','cheer_usq_sound_v1','cheer_usq_weakness_v1','cheer_usq_mastery_v1','cheer_usq_streak_v1','cheer_usq_encyclopedia_v1','cheer_usq_tour_speed_v1','usaMuseBook1','usa50_muse_visible','museWins','museLook','usa50_muse_cheer_clear','usa50_muse_title_voice'];
       try{keys.forEach(function(k){localStorage.removeItem(k);});sessionStorage.setItem('museTitleSkipOnce','1');}catch(e){}
       location.reload();
     }});
