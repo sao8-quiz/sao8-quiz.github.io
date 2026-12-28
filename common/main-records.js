@@ -179,6 +179,7 @@ window.mainRecords = (() => {
     flag:['旗当て','Flag quiz','旗幟測驗','旗帜测验','깃발 퀴즈','Banderas'],
     capital:['州都・首都','Capitals','首府／首都','首府／首都','수도','Capitales'],
     capitalRandom:['県庁ランダム','Prefectural capitals','縣廳所在地','县厅所在地','현청 소재지','Capitales prefecturales'],
+    capitalKana:['県庁50音別','Prefectural capitals A–Z','縣廳所在地順序','县厅所在地顺序','현청 소재지 순서','Capitales prefecturales A–Z'],
     capitalWeak:['苦手県庁','Weak capitals','需複習縣廳','需复习县厅','취약 현청','Repasar capitales'],
     capitalReverse:['県庁逆引き','Find capital','反向尋找縣廳','反向查找县厅','현청 찾기','Encontrar capital'],
     weak:['苦手問題','Weak regions','弱項複習','弱项复习','취약 지역','Repaso'],
@@ -187,7 +188,7 @@ window.mainRecords = (() => {
     reverseMid:['逆引き Lv.3','Find Lv.3','反向 Lv.3','反向 Lv.3','찾기 Lv.3','Ubicar Lv.3'],
     reverse:['逆引き Lv.4','Find Lv.4','反向 Lv.4','反向 Lv.4','찾기 Lv.4','Ubicar Lv.4']
   };
-  const modes=game==='japan'?['random','typing','regional','silhouette','flag','capitalRandom','capitalWeak','capitalReverse','weak','reverseEasy','reverseBlock','reverseMid','reverse']:['random',hybrid?'regionOrder':'regional','silhouette','flag','capital','weak','reverseEasy','reverseBlock','reverseMid','reverse'];
+  const modes=game==='japan'?['random','typing','regional','silhouette','flag','capitalRandom','capitalKana','capitalWeak','capitalReverse','weak','reverseEasy','reverseBlock','reverseMid','reverse']:['random',hybrid?'regionOrder':'regional','silhouette','flag','capital','weak','reverseEasy','reverseBlock','reverseMid','reverse'];
   const modeName=m=>m==='flag'?(game==='japan'?tr('県旗','Prefectural flags','縣旗','县旗','현기','Banderas prefecturales'):game==='usa'?tr('州旗','State flags','州旗','州旗','주기','Banderas estatales'):tr('国旗','Flags','國旗','国旗','국기','Banderas')):m==='capital'?(game==='usa'?tr('州都','State capitals','州首府','州首府','주도','Capitales estatales'):tr('首都','Capitals','首都','首都','수도','Capitales')):tr(...(modeWords[m]||[m,m]));
   const num=n=>Number.isFinite(+n)&&+n>=0?+n:0;
   const copy=o=>JSON.parse(JSON.stringify(o??null));
@@ -292,6 +293,10 @@ window.mainRecords = (() => {
       const row=out[code]||=[0,0];row[0]+=num(pair?.[0]);row[1]+=num(pair?.[1]);
     }return out;
   }
+  // Keep the mastery labels consistent with the quiz's existing Traditional Chinese names.
+  const twRegionNames={"usa":{"AK":"阿拉斯加","AL":"阿拉巴馬","AR":"阿肯色","AZ":"亞利桑那","CA":"加利福尼亞","CO":"科羅拉多","CT":"康乃狄克","DE":"德拉瓦","FL":"佛羅里達","GA":"喬治亞","HI":"夏威夷","IA":"愛荷華","ID":"愛達荷","IL":"伊利諾","IN":"印第安納","KS":"堪薩斯","KY":"肯塔基","LA":"路易斯安那","MA":"麻薩諸塞","MD":"馬里蘭","ME":"緬因","MI":"密西根","MN":"明尼蘇達","MO":"密蘇里","MS":"密西西比","MT":"蒙大拿","NC":"北卡羅來納","ND":"北達科他","NE":"內布拉斯加","NH":"新罕布夏","NJ":"紐澤西","NM":"新墨西哥","NV":"內華達","NY":"紐約","OH":"俄亥俄","OK":"奧克拉荷馬","OR":"奧勒岡","PA":"賓夕法尼亞","RI":"羅德島","SC":"南卡羅來納","SD":"南達科他","TN":"田納西","TX":"德克薩斯","UT":"猶他","VA":"維吉尼亞","VT":"佛蒙特","WA":"華盛頓","WI":"威斯康辛","WV":"西維吉尼亞","WY":"懷俄明"},"europe":{"100":"保加利亞","112":"白俄羅斯","191":"克羅埃西亞","196":"賽普勒斯","203":"捷克","208":"丹麥","233":"愛沙尼亞","246":"芬蘭","250":"法國","268":"喬治亞","276":"德國","300":"希臘","336":"梵蒂岡","348":"匈牙利","352":"冰島","372":"愛爾蘭","380":"義大利","428":"拉脫維亞","438":"列支敦斯登","440":"立陶宛","442":"盧森堡","470":"馬爾他","492":"摩納哥","498":"摩爾多瓦","499":"蒙特內哥羅","528":"荷蘭","578":"挪威","616":"波蘭","620":"葡萄牙","642":"羅馬尼亞","643":"俄羅斯","674":"聖馬利諾","688":"塞爾維亞","703":"斯洛伐克","705":"斯洛維尼亞","724":"西班牙","752":"瑞典","756":"瑞士","792":"土耳其","804":"烏克蘭","807":"北馬其頓","826":"英國","056":"比利時","040":"奧地利","020":"安道爾","070":"波士尼亞與赫塞哥維納","008":"阿爾巴尼亞","051":"亞美尼亞","031":"亞塞拜然"},"asia":{"104":"緬甸","116":"柬埔寨","144":"斯里蘭卡","156":"中國","158":"臺灣","356":"印度","360":"印尼","392":"日本","398":"哈薩克","408":"北韓","410":"南韓","417":"吉爾吉斯","418":"寮國","458":"馬來西亞","462":"馬爾地夫","496":"蒙古","524":"尼泊爾","586":"巴基斯坦","608":"菲律賓","626":"東帝汶","702":"新加坡","704":"越南","762":"塔吉克","764":"泰國","795":"土庫曼","860":"烏茲別克","096":"汶萊","050":"孟加拉","064":"不丹","004":"阿富汗"}};
+  // World-atlas uses ISO numeric keys; Intl.DisplayNames needs alpha-2 for countries.
+  const isoRegion={"100":"BG","104":"MM","112":"BY","116":"KH","144":"LK","156":"CN","158":"TW","191":"HR","196":"CY","203":"CZ","208":"DK","233":"EE","246":"FI","250":"FR","268":"GE","276":"DE","300":"GR","336":"VA","348":"HU","352":"IS","356":"IN","360":"ID","372":"IE","380":"IT","392":"JP","398":"KZ","408":"KP","410":"KR","417":"KG","418":"LA","428":"LV","438":"LI","440":"LT","442":"LU","458":"MY","462":"MV","470":"MT","492":"MC","496":"MN","498":"MD","499":"ME","524":"NP","528":"NL","578":"NO","586":"PK","608":"PH","616":"PL","620":"PT","626":"TL","642":"RO","643":"RU","674":"SM","688":"RS","702":"SG","703":"SK","704":"VN","705":"SI","724":"ES","752":"SE","756":"CH","762":"TJ","764":"TH","792":"TR","795":"TM","804":"UA","807":"MK","826":"GB","860":"UZ","008":"AL","020":"AD","031":"AZ","040":"AT","051":"AM","056":"BE","070":"BA","004":"AF","050":"BD","064":"BT","096":"BN"};
   function geographic(){
     if(game==='japan'){
       const svg=document.querySelector('#jpmap');
@@ -304,8 +309,14 @@ window.mainRecords = (() => {
     const map=document.querySelector('#usaHome .us-atlas svg');
     return {box:map?.getAttribute('viewBox')||(game==='usa'?'0 0 960 600':'0 0 1400 1098'),items:Object.entries(app?.data||{}).map(([code,info])=>{
       const path=map?.querySelector('[data-us="'+code+'"]');
-      let name=game==='usa'?(locale()==='ja'?info.nameJa||info.name:info.name||info.nameJa):info.name;
-      if(game!=='usa'&&!['ja','en'].includes(locale()))try{name=new Intl.DisplayNames([locale()],{type:'region'}).of(code)||name;}catch(_){}
+      const lang=locale();
+      let name=game==='usa'?(lang==='ja'?info.nameJa||info.name:info.name||info.nameJa):info.name;
+      if(lang==='zh-TW'||lang==='zh-CN'){
+        const tw=twRegionNames[game]?.[code];
+        if(tw)name=lang==='zh-CN'&&typeof window.quizHans==='function'?window.quizHans(tw):tw;
+      }else if(hybrid&&!['ja','en'].includes(lang)&&isoRegion[code]){
+        try{name=new Intl.DisplayNames([lang],{type:'region'}).of(isoRegion[code])||name;}catch(_){}
+      }
       return {code,name:name||code,d:path?.getAttribute('d')||app.paths?.[code]||document.getElementById('st-'+code)?.getAttribute('d'),transform:path?.getAttribute('transform')};
     }).filter(p=>p.d)};
   }
