@@ -212,3 +212,29 @@
   #quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell{padding:5px 5px;gap:4px}
   #quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell strong{font-size:12px}
 }
+
+/* Size medals from the square controls, including the rim inside each square.
+   Avoid WebKit resolving a child's percentage height against a padded aspect ratio. */
+#quizRecordDialog .series-pin-button,
+#quizRecordDialog[data-pins-fixed=true] .series-pin-preview {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  min-height: 0;
+  align-self: center;
+}
+#quizRecordDialog .series-pin-button { -webkit-appearance: none; appearance: none; }
+#quizRecordDialog :is(.series-pin-button, .series-pin-preview) > .series-pin {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0;
+}
+#quizRecordDialog .series-pin > :is(.series-pin-art, .series-pin-mystery) {
+  position: absolute;
+  inset: clamp(3px, 1vw, 6px);
+  width: auto;
+  height: auto;
+}
+.series-pin-toast .series-pin { height: 52px; }
