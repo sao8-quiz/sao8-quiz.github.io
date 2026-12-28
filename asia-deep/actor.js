@@ -20,6 +20,16 @@
     'zh-CN':['旗袍','购买完整版即可穿上','穿上','✓ 穿戴中']
   };
   const qText=qLabels[qLang]||qLabels.en;
+  const aoDaiLabels={
+    ja:['花刺繍の黒アオザイ','全30か国クリアで解放','着る','✓ 着用中','🎁 花刺繍の黒アオザイを獲得！'],
+    en:['Black embroidered Ao dai','Complete all 30 countries to unlock','Wear','✓ Wearing','🎁 Black embroidered Ao dai unlocked!'],
+    es:['Áo dài negro bordado','Completa los 30 países para desbloquear','Vestir','✓ En uso','🎁 ¡Áo dài negro bordado desbloqueado!'],
+    ko:['꽃 자수 검은 아오자이','30개국 모두 완료하면 해제','입기','✓ 착용 중','🎁 꽃 자수 검은 아오자이 획득!'],
+    'zh-TW':['花卉刺繡黑色奧黛','完成全部30個國家即可解鎖','穿上','✓ 穿著中','🎁 獲得花卉刺繡黑色奧黛！'],
+    'zh-CN':['花卉刺绣黑色奥黛','完成全部30个国家即可解锁','穿上','✓ 穿戴中','🎁 获得花卉刺绣黑色奥黛！']
+  };
+  const aoText=aoDaiLabels[qLang]||aoDaiLabels.en;
+
   const sailorLabels={
     "ja": [
         "ひみつの衣装",
@@ -49,6 +59,7 @@
   const [secretName,sailorHint]=sailorLabels[qLang]||sailorLabels.en;
   const looks=[
     ['auto','アオザイ',0],['lotus','蓮とノンラー',0],
+    ['aoDaiBlack',aoText[0],0],
     ['qipao',qText[0],0],
     ['yukata','花の浴衣',3,0],['panda','パンダと一緒',5,1],
     ['tea','お茶摘み',8,8],['hanbok','チマチョゴリ',10,2],
@@ -59,16 +70,18 @@
     ['sailor','セーラー服',0]
   ].map(([key,name,min,cell])=>({key,name,min,cell}));
   const sailorFrames={idle:0,jump:1,cry:2,wink:3,think:4,shock:5,sleep:6,point:7,blush:8,kiss:8,held:5};
-  let wins=0,paid=false,cleared=false,look=looks[0],giftTimer;
+  let wins=0,paid=false,cleared=false,aoDaiCleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('deep_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('deep_'+k,String(v))}catch{}}
-  function available(item){if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
-  function setupCloset(isPaid,prior){
+  function available(item){if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function setupCloset(isPaid,prior,priorFullClear=false){
     paid=isPaid;
     const stored=read('wins');
     wins=stored===null?prior:Number(stored)||0;
     if(stored===null)saveLook('wins',wins);
     cleared=read('sailor_clear')==='1';
+    aoDaiCleared=read('ao_dai_black_clear')==='1'||priorFullClear;
+    if(aoDaiCleared)saveLook('ao_dai_black_clear',1);
     const saved=read('look');
     look=looks.find(item=>item.key===saved&&available(item))||looks[0];
   }
@@ -82,6 +95,13 @@
     wins++;saveLook('wins',wins);
     gift(looks.find(item=>item.min===wins));
   }
+  function unlockAoDai(){
+    if(aoDaiCleared)return false;
+    aoDaiCleared=true;saveLook('ao_dai_black_clear',1);
+    look=looks.find(item=>item.key==='aoDaiBlack');saveLook('look',look.key);
+    gift(look);return true;
+  }
+  const isAoDai=()=>look.key==='aoDaiBlack';
   function unlockSailor(){
     if(!paid||cleared)return;
     cleared=true;saveLook('sailor_clear',1);
@@ -107,6 +127,7 @@
       name.textContent=special&&btn.disabled?secretName:item.name;
       hint.textContent=selected?'✓ 着用中':!btn.disabled?'着る':special?sailorHint:'あと'+(item.min-wins)+'問';
       if(item.key==='qipao')hint.textContent=qText[selected?3:paid?2:1];
+      if(item.key==='aoDaiBlack')hint.textContent=aoText[selected?3:aoDaiCleared?2:1];
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
       btn.onclick=()=>{
@@ -158,7 +179,7 @@
   }
   function startHair(){
     stopHair();
-    if(actor.dataset.outfit==='qipao')return;
+    if(actor.dataset.outfit==='qipao'||actor.dataset.outfit==='aoDaiBlack')return;
     const key=actor.dataset.outfit==='sailor'?'sailor':actor.dataset.pose;
     if(!hairCtx||!hairArt[key]||reduced.matches)return;
     const [file,ratio,...bands]=hairArt[key];
@@ -228,10 +249,15 @@
   // First nine frames mirror the sailor sheet. The second sheet starts at 9.
   const qFrames={...sailorFrames,walk:9,blink:12,nap:13,held:14,fanReady:15,fanOpen:16,fanDance:17,
     yawn:6,kick:15,seated:13,breather:4};
-  let qExtra;
+  let qExtra,aoExtra;
   function qFrame(i){
-    if(!qExtra){qExtra=new Image();qExtra.src='./actor-qipao-extra.webp';}
-    actor.dataset.outfit='qipao';
+    if(isAoDai()){
+      if(!aoExtra){aoExtra=new Image();aoExtra.src='./actor-ao-dai-black-extra.webp';}
+      actor.dataset.outfit='aoDaiBlack';
+    }else{
+      if(!qExtra){qExtra=new Image();qExtra.src='./actor-qipao-extra.webp';}
+      actor.dataset.outfit='qipao';
+    }
     actor.toggleAttribute('data-q-extra',i>=9);
     sprite.style.backgroundPosition=atlasPosition(i%9,3);
   }
@@ -242,7 +268,7 @@
       sprite.style.backgroundPosition=atlasPosition([0,1,2,1][step%4],3);
       return;
     }
-    if(actor.dataset.outfit==='qipao')qFrame([9,10,11,10][step%4]);
+    if(actor.dataset.outfit==='qipao'||actor.dataset.outfit==='aoDaiBlack')qFrame([9,10,11,10][step%4]);
     else frame(9+step%2);
   }
   function pose(name,hat=southeast,result=false){
@@ -269,7 +295,7 @@
         return;
       }
     }
-    if(!presenting&&look.key==='qipao'&&Object.hasOwn(qFrames,name)){
+    if(!presenting&&(look.key==='qipao'||isAoDai())&&Object.hasOwn(qFrames,name)){
       actor.dataset.pose=({yawn:'sleep',kick:'fanReady',seated:'nap',breather:'think'})[name]||name;
       actor.classList.remove('hat');
       if(result)actor.dataset.result=name==='cry'?'miss':'win';
@@ -575,7 +601,7 @@
     });
     later(swimDuration,()=>{
       whale.remove();
-      pose(look.key==='sailor'?'whaleHug':look.key==='qipao'?'nap':'sleep',false);
+      pose(look.key==='sailor'?'whaleHug':(look.key==='qipao'||isAoDai())?'nap':'sleep',false);
       actor.dataset.idle='hug';
       burst('♥',2);
     });
@@ -706,12 +732,12 @@
       };
       later(3000,wave);
     }
-    if(look.key==='qipao'&&!reduced.matches){
+    if((look.key==='qipao'||isAoDai())&&!reduced.matches){
       const blink=()=>{
-        if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao')return;
+        if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao'&&actor.dataset.outfit!=='aoDaiBlack')return;
         qFrame(qFrames.blink);
         later(145,()=>{
-          if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao')return;
+          if(actor.dataset.pose!=='idle'||actor.dataset.outfit!=='qipao'&&actor.dataset.outfit!=='aoDaiBlack')return;
           qFrame(0);
           later(3300+Math.random()*2400,blink);
         });
@@ -756,7 +782,7 @@
   }
 
   function whaleTrip(){
-    pose(look.key==='sailor'?'whaleHug':look.key==='qipao'?'nap':'sleep',false);
+    pose(look.key==='sailor'?'whaleHug':(look.key==='qipao'||isAoDai())?'nap':'sleep',false);
     actor.dataset.idle='hug';
     burst('♥',3);
     later(2200,()=>swim(look.key==='auto'));
@@ -925,7 +951,7 @@
     g.dy=Math.max(b.top-r.top+r.height*.12,Math.min(b.bottom-r.bottom,dy));
     actor.style.translate=g.dx+'px '+g.dy+'px';
     g.local=inSoutheast(r.left+r.width/2+g.dx,r.bottom+g.dy);
-    actor.classList.toggle('hat',g.local&&look.key!=='qipao'&&look.key!=='sailor');
+    actor.classList.toggle('hat',g.local&&look.key!=='qipao'&&!isAoDai()&&look.key!=='sailor');
   }
   function lift(){gesture.held=true;taps=[];pose('held',gesture.local)}
   actor.onpointerdown=e=>{
@@ -994,7 +1020,7 @@
       taps=[];
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
-    answer,setupCloset,unlockSailor,
+    answer,setupCloset,unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
     currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
   };
