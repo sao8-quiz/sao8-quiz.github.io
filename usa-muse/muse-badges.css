@@ -169,3 +169,15 @@
   #museRecordDialog[data-pins-fixed=true] .muse-pin-row,
   #museRecordDialog[data-pins-fixed=true] .muse-pin-row[data-expanded=true]{padding-block:3px 0}
 }
+
+/* Gold-infused artwork: retain the character's original colours beneath
+   a warm metallic glaze. Unearned and secret-locked medals stay monochrome. */
+.muse-pin.is-earned .muse-pin-art{
+  filter:sepia(.24) saturate(1.12) contrast(1.035);
+}
+.muse-pin.is-earned .muse-pin-art::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,#ffe19a55 0%,#ffc85d30 25%,#fff4bf0c 44%,#d69a2c18 65%,#ffdf8f54 100%);
+  box-shadow:inset 0 0 6px #d9a13b80,inset 0 1px 2px #fff0ad7d;
+  mix-blend-mode:screen;
+}
