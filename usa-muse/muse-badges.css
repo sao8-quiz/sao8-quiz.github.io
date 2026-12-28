@@ -64,3 +64,27 @@
 .muse-pin-explorer.is-earned .muse-pin-art{background-image:url('./muse-adventure-local.webp');background-size:300% 300%;background-position:50% 100%;background-color:#475d90}
 #museRecordDialog .muse-pin-progress{color:#ffe4a8;font-weight:700}
 #museRecordDialog .muse-pin-buy{justify-self:start;margin-top:4px;padding:7px 14px;border:1px solid #ffe4a2;border-radius:7px;color:#3a270b;background:linear-gradient(#ffe5a6,#d6a63c);font:700 .85rem/1.15 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+
+/* Fixed display case, with a single independent scroll area below. */
+#museRecordDialog[data-pins-fixed=true]{height:min(94vh,920px);height:min(94dvh,920px);overflow:hidden}
+#museRecordDialog[data-pins-fixed=true] .record-inner{box-sizing:border-box;height:100%;max-height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#museRecordDialog[data-pins-fixed=true] .record-inner>.record-head,#museRecordDialog[data-pins-fixed=true] .record-inner>.record-sub{flex:none}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-collection{flex:none;position:relative;z-index:3;overflow:visible;margin-bottom:8px}
+#museRecordDialog[data-pins-fixed=true] .muse-record-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#d0b67877 #102a56;position:relative;z-index:0;padding-right:4px;padding-bottom:3px}
+#museRecordDialog[data-pins-fixed=true] .muse-record-scroll>.record-filter{margin-top:4px}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-row[data-expanded=true]{padding-block:0}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-button[data-earned=true][aria-pressed=true]{transform:none;z-index:0}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-detail{position:absolute;top:calc(100% + 5px);left:0;right:0;margin:0;z-index:6;box-shadow:0 5px 18px #0008;background:linear-gradient(145deg,#233b66,#0b203e);border:1px solid #e9c66e}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-detail[data-zoom=true]{grid-template-columns:min(var(--muse-preview-size,124px),34vw) minmax(0,1fr);align-items:center;gap:12px;padding:10px}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-detail-copy{display:grid;gap:4px;min-width:0}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-preview{display:block;width:100%;aspect-ratio:1;animation:musePinZoom .32s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes musePinZoom{0%{transform:scale(.5);opacity:.65}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#museRecordDialog[data-pins-fixed=true] .muse-pin-preview{animation:none}}
+@media(max-height:480px){
+  #museRecordDialog[data-pins-fixed=true] .record-inner{padding:7px 10px}
+  #museRecordDialog[data-pins-fixed=true] .record-head{margin-bottom:3px}
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-collection{margin:4px 0 5px;padding:5px 6px}
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-head{margin-bottom:5px}
+  #museRecordDialog[data-pins-fixed=true] .muse-secret-head{margin-top:6px;padding-top:6px}
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-row{max-width:260px;margin-inline:auto}
+}

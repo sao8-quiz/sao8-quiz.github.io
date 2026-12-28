@@ -87,7 +87,20 @@
     const dialog=document.getElementById('museRecordDialog'),filter=dialog?.querySelector('.record-filter');
     if(!filter)return;
     let section=document.getElementById('museBadgeCollection');
-    if(!section){section=node('section','muse-pin-collection');section.id='museBadgeCollection';filter.before(section);}
+    if(!section){
+      section=node('section','muse-pin-collection');section.id='museBadgeCollection';filter.before(section);
+      // Keep the title and the 12-pin collection outside the scrolling records.
+      const scroll=node('div','muse-record-scroll');filter.before(scroll);
+      while(scroll.nextSibling)scroll.append(scroll.nextSibling);
+      dialog.dataset.pinsFixed='true';
+      // Clear the floating preview when the player begins browsing records.
+      scroll.addEventListener('scroll',()=>{
+        const selected=section.querySelector('[aria-pressed="true"]');
+        if(selected)selected.click();
+      },{passive:true});
+    }
+    const scroll=dialog.querySelector('.muse-record-scroll');
+    if(!dialog.open&&scroll)scroll.scrollTop=0;
     const t=language(),visibleEarned=id=>!!d.badges?.[id]&&(!SECRET.includes(id)||paid);
     const selected=dialog.open?(section.querySelector('[aria-pressed="true"]')?.dataset.pinId||''):'';
     function header(ids,label){
@@ -105,14 +118,24 @@
       const id=IDS[i],secret=SECRET.includes(id),record=visibleEarned(id)?d.badges[id]:null,activeRow=secret?secretRow:row;
       rows.forEach(r=>r.dataset.expanded=String(r===activeRow&&!!record));
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pinId===id)));
+      detail.dataset.zoom=String(!!record);
       if(secret&&!paid){
         const buy=node('button','muse-pin-buy',t.buy);buy.type='button';buy.addEventListener('click',e=>{e.stopPropagation();openPurchase(dialog);});
         detail.replaceChildren(node('strong','muse-pin-detail-name',t.trial),node('span','muse-pin-rule',t.pitch),buy);
       }else{
-        detail.replaceChildren(node('strong','muse-pin-detail-name',secret&&!record?t.mystery:t.names[i]),node('span','muse-pin-rule',t.rules[i]),node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked));
-        if(!record&&GIFT_LEVELS[id])detail.append(node('span','muse-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
+        const name=node('strong','muse-pin-detail-name',secret&&!record?t.mystery:t.names[i]),rule=node('span','muse-pin-rule',t.rules[i]),date=node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked);
+        if(record){
+          // A double-size preview grows forward without covering any of the twelve slots.
+          const preview=node('span','muse-pin-preview'),copy=node('div','muse-pin-detail-copy');
+          const width=buttons[i].getBoundingClientRect().width;
+          if(width>0)detail.style.setProperty('--muse-preview-size',(width*2)+'px');
+          preview.append(pin(id,true));copy.append(name,rule,date);detail.replaceChildren(preview,copy);
+        }else{
+          detail.replaceChildren(name,rule,date);
+          if(GIFT_LEVELS[id])detail.append(node('span','muse-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
+        }
       }
-      activeRow.after(detail);detail.hidden=false;
+      detail.hidden=false;
     }
     IDS.forEach((id,i)=>{
       const secret=SECRET.includes(id),earned=visibleEarned(id),b=node('button','muse-pin-button');
