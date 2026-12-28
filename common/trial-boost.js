@@ -794,6 +794,7 @@
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
       if(C.site==='usa-muse'&&!volatile){try{window.MusePlayHistory?.refreshBadges?.(ids.length-1);}catch(e){}}
+      if(!volatile&&['japan-sana','europe-rock','asia-deep'].includes(C.site)){try{window.SeriesBadges?.refresh?.();}catch(e){}}
       if(album.open)draw();
       if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
@@ -1012,4 +1013,15 @@
       .map-stage:has(#zoomToggle:not([hidden])) > .progress-track { right: 54px; }
     }`;
   document.head.appendChild(style);
+})();
+
+/* Muse-based pin collection: the three companion character games only. */
+(function(){
+  const site=location.pathname.split('/')[1];
+  if(!['japan-sana','europe-rock','asia-deep'].includes(site)||document.getElementById('seriesBadgeScript'))return;
+  const base=new URL('.',document.currentScript?.src||location.origin+'/common/trial-boost.js');
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('series-badges.css?v=1',base).href;
+  css.id='seriesBadgeStyle';document.head.append(css);
+  const js=document.createElement('script');js.id='seriesBadgeScript';js.src=new URL('series-badges.js?v=1',base).href;js.async=true;
+  document.head.append(js);
 })();
