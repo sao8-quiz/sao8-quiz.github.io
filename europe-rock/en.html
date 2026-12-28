@@ -682,6 +682,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 @media (pointer:coarse),(max-width:600px){.map-stage,.map-stage svg.worldmap{touch-action:none;-webkit-tap-highlight-color:transparent}}
 </style><script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script defer src="../common/game-navigation.js?v=1"></script>
+<script defer src="../common/game-language.js?v=1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2HFKTQ0J86");</script>
 <style id="official-links-css">
 /* A second title disclosure, using the existing menu colors and bounds. */
@@ -3045,6 +3046,7 @@ function bump(el){
 }
 
 function handleAnswer(code, isCorrect){
+  window.quizLanguagePlayed?.();
   var info = DATA[code];
   game.answered[code] = true;
   if(isCorrect){
@@ -3068,6 +3070,7 @@ function handleAnswer(code, isCorrect){
 }
 
 function handleReverseTap(tappedCode){
+  window.quizLanguagePlayed?.();
   var correctCode = game.current;
   var correct = tappedCode === correctCode;
   var retryable = game.mode !== "reverse";

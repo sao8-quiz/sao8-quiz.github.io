@@ -4,6 +4,7 @@
 <script>(function(){try{var m=location.hash.match(/code=([^&]+)/);if(m){sessionStorage.setItem("sao8_pending_code",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <script defer src="../common/game-navigation.js?v=1"></script>
+<script defer src="../common/game-language.js?v=1"></script>
 
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="UTF-8">
@@ -923,6 +924,7 @@ function onMapClick(code){
   if (game.idx >= game.total) return;
   var target = game.queue[game.idx];
   if (game.answered[target]) return; // question already finalized; ignore stray/duplicate clicks
+  window.quizLanguagePlayed?.();
   var correct = (code === target);
   if (correct) {
     handleReverseCorrect(target);
@@ -963,6 +965,7 @@ function finishQuestion(code, isCorrect){
 }
 
 function handleAnswer(code, chosen, btn, opts){
+  window.quizLanguagePlayed?.();
   var correct = chosen === code;
   document.querySelectorAll(".opt-btn").forEach(function(b, i){
     b.disabled = true;

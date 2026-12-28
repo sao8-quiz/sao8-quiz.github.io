@@ -64,6 +64,7 @@ window.blankPractice = (() => {
         save();
       },
       record(subject,code,correct) {
+        window.quizLanguagePlayed?.();
         const history=recent[subject];
         history[code]=((history[code]||'')+(correct?'1':'0')).slice(-10);
         save();

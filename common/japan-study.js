@@ -1039,6 +1039,7 @@
         button.textContent=capital?pref(c).capital:pref(c).name;
         dlg.querySelector('.choices').append(button);
         button.onclick=()=>{
+          window.quizLanguagePlayed?.();
           record(code,c===code,capital);
           const msg=dlg.querySelector('[role=status]');
           if (c!==code) {
