@@ -61,25 +61,26 @@
     let section=document.getElementById('museBadgeCollection');
     if(!section){section=node('section','muse-pin-collection');section.id='museBadgeCollection';filter.before(section);}
     const t=language(),count=IDS.filter(id=>d.badges?.[id]).length;
-    const selected=section.querySelector('[aria-pressed="true"]')?.dataset.pinId||'';
+    const selected=dialog.open?(section.querySelector('[aria-pressed="true"]')?.dataset.pinId||''):'';
     const head=node('div','muse-pin-head');
     head.append(node('span','muse-pin-heading',t.heading),node('span','muse-pin-count',count+' / '+IDS.length));
-    const row=node('div','muse-pin-row');
+    const row=node('div','muse-pin-row');row.dataset.expanded='false';
     row.setAttribute('aria-label',t.heading);
     const detail=node('div','muse-pin-detail');detail.hidden=true;detail.setAttribute('aria-live','polite');
     function show(i){
       const id=IDS[i],record=d.badges?.[id];
+      row.dataset.expanded=String(!!record);
       row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pinId===id)));
       detail.replaceChildren(node('strong','muse-pin-detail-name',t.names[i]),node('span','muse-pin-rule',t.rules[i]),node('span','muse-pin-date',record?(record.retro?t.seen:t.date)+': '+record.date:t.locked));
       detail.hidden=false;
     }
     IDS.forEach((id,i)=>{
       const earned=!!d.badges?.[id],b=node('button','muse-pin-button');
-      b.type='button';b.dataset.pinId=id;
+      b.type='button';b.dataset.pinId=id;b.dataset.earned=String(earned);
       b.setAttribute('aria-label',t.names[i]+' — '+(earned?t.earned:t.locked)+' — '+t.rules[i]);
       b.setAttribute('aria-pressed','false');b.title=t.names[i]+' — '+(earned?t.earned:t.locked);
       b.append(pin(id,earned));
-      b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed','false');detail.hidden=true;}else show(i);});
+      b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed','false');row.dataset.expanded='false';detail.hidden=true;}else show(i);});
       row.append(b);
     });
     section.replaceChildren(head,row,detail);
