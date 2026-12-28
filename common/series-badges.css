@@ -86,3 +86,129 @@
 #quizRecordDialog[data-series-pins="japan-sana"] .series-pin-detail{background:linear-gradient(145deg,#762e49,#3a1129)}
 #quizRecordDialog[data-series-pins="europe-rock"] .series-pin-detail{background:linear-gradient(145deg,#522b6b,#281337)}
 @media(max-height:570px){#quizRecordDialog[data-pins-fixed=true] .series-pin-row{max-width:260px;margin-inline:auto}}
+
+/* Gold medal presentation — existing art, awards and collection slots stay intact. */
+#quizRecordDialog[data-pins-fixed=true]{
+  height:min(98vh,1100px);max-height:min(98vh,1100px);
+  height:min(98dvh,1100px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px));
+  max-height:min(98dvh,1100px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px));
+}
+#quizRecordDialog[data-pins-fixed=true] .series-pin-row,
+#quizRecordDialog[data-pins-fixed=true] .series-pin-row[data-expanded=true]{padding-block:5px 1px}
+.series-pin{
+  /* Fluted, double-edged metal rather than a coloured badge rim. */
+  background:repeating-conic-gradient(from 8deg,#fff0ab35 0deg 1.3deg,#7e4d1529 1.3deg 3deg),
+    conic-gradient(from 20deg,#fff4b0,#d79b37,#9a5b13,#f8d56f,#fff4ba,#c78b25,#805018,#f3cc61,#fff4b0);
+  border:1px solid #d7ad4d;
+  padding:clamp(3px,1vw,6px);
+  box-shadow:0 3px 5px #0009,inset 0 0 0 1px #fff7cb,inset 0 0 0 2px #8d5d19;
+  overflow:visible;
+}
+.series-pin-art,.series-pin-mystery{
+  position:relative;z-index:1;
+  box-shadow:0 0 0 1px #784a16,0 0 0 2px #ffe8a2,inset 0 1px 3px #0007;
+}
+.series-pin-shine{z-index:2;inset:1%;box-shadow:inset 0 1px 2px #fff8}
+.series-pin-lock{z-index:3}
+.series-pin.is-locked:not(.is-mystery){filter:grayscale(1);opacity:.65}
+.series-pin.is-mystery{
+  background:repeating-conic-gradient(from 8deg,#ffffff28 0deg 1.3deg,#22222222 1.3deg 3deg),
+    conic-gradient(from 20deg,#dedede,#858585,#555,#dedede,#f2f2f2,#aaa,#555,#c7c7c7,#dedede);
+  border-color:#b5b5b5;box-shadow:0 2px 4px #0008,inset 0 0 0 1px #f4f4f4,inset 0 0 0 2px #666;
+}
+.series-pin.is-mystery .series-pin-mystery{box-shadow:0 0 0 1px #666,0 0 0 2px #ddd,inset 0 -2px 3px #0006}
+.series-pin-toast .series-pin{padding:4px}
+
+/* A single celebratory gold flash, after the existing 2× zoom. */
+#quizRecordDialog[data-pins-fixed=true] .series-pin-preview{
+  position:relative;margin-block:8px 2px;overflow:visible;
+}
+#quizRecordDialog .series-pin-preview .series-pin{
+  animation:seriesMedalGlow .95s .25s ease-out both;
+}
+#quizRecordDialog .series-pin-preview .series-pin-shine{
+  background-image:linear-gradient(120deg,transparent 35%,#fff4ac80 44%,#fffef9f5 50%,#fff6a780 56%,transparent 65%);
+  background-size:300% 100%;background-position:100% 0;
+  animation:seriesMedalSweep .72s .24s ease-out both;
+}
+#quizRecordDialog .series-pin-preview::before,
+#quizRecordDialog .series-pin-preview::after{
+  content:"✦";position:absolute;z-index:5;pointer-events:none;
+  color:#fffbe4;font-size:clamp(19px,4.2vw,34px);line-height:1;
+  text-shadow:0 0 3px #fff,0 0 8px #fff6ab,0 0 15px #ffbd35,0 0 23px #e99a17;
+  opacity:0;transform:scale(0);
+  animation:seriesMedalSpark .85s .24s cubic-bezier(.15,.7,.3,1) both;
+}
+#quizRecordDialog .series-pin-preview::before{top:2%;right:-4%}
+#quizRecordDialog .series-pin-preview::after{bottom:7%;left:-3%;font-size:clamp(12px,2.8vw,23px);animation-delay:.42s}
+@keyframes seriesMedalGlow{
+  0%,100%{filter:drop-shadow(0 0 0 #ffd67a00)}
+  45%{filter:drop-shadow(0 0 11px #ffdb76e0) drop-shadow(0 0 3px #fff2be)}
+}
+@keyframes seriesMedalSweep{
+  0%{background-position:100% 0;opacity:0}
+  16%{opacity:1}
+  83%{opacity:.85}
+  100%{background-position:0 0;opacity:0}
+}
+@keyframes seriesMedalSpark{
+  0%{opacity:0;transform:scale(.15) rotate(-32deg)}
+  35%{opacity:1;transform:scale(1.22) rotate(9deg)}
+  62%{opacity:.92;transform:scale(.86) rotate(22deg)}
+  100%{opacity:0;transform:scale(.25) rotate(46deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #quizRecordDialog .series-pin-preview .series-pin{animation:none}
+  #quizRecordDialog .series-pin-preview .series-pin-shine{animation:none;background:linear-gradient(155deg,#fff8,transparent 29% 80%,#fff2)}
+  #quizRecordDialog .series-pin-preview::before,#quizRecordDialog .series-pin-preview::after{animation:none;display:none}
+}
+@media(max-height:480px){
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-detail[data-zoom=true]{grid-template-columns:min(var(--series-preview-size,124px),25vh) minmax(0,1fr)}
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-row,
+  #quizRecordDialog[data-pins-fixed=true] .series-pin-row[data-expanded=true]{padding-block:3px 0}
+}
+
+/* Gold-infused artwork: retain the character's original colours beneath
+   a warm metallic glaze. Unearned and secret-locked medals stay monochrome. */
+.series-pin.is-earned .series-pin-art{
+  filter:sepia(.24) saturate(1.12) contrast(1.035);
+}
+.series-pin.is-earned .series-pin-art::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(145deg,#ffe19a55 0%,#ffc85d30 25%,#fff4bf0c 44%,#d69a2c18 65%,#ffdf8f54 100%);
+  box-shadow:inset 0 0 6px #d9a13b80,inset 0 1px 2px #fff0ad7d;
+  mix-blend-mode:screen;
+}
+
+/* Compact record header and six summary cells, preserving the fixed medal case. */
+#quizRecordDialog[data-pins-fixed=true] .record-head{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:7px;margin-bottom:3px;min-width:0;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-head h2{
+  font-size:clamp(1rem,4.3vw,1.25rem);white-space:nowrap;line-height:1.15;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-head .record-title-inline{
+  margin:0;min-width:0;font-size:clamp(10px,2.65vw,12px);
+  line-height:1.25;overflow-wrap:anywhere;text-align:left;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-summary{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:7px 0 8px;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell{
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+  gap:6px;padding:5px 8px;min-height:33px;border-radius:7px;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell span{
+  flex:1 1 auto;min-width:0;font-size:clamp(10px,2.75vw,12px);
+  line-height:1.22;overflow-wrap:anywhere;
+}
+#quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell strong{
+  flex:0 0 auto;max-width:63%;font-size:clamp(12px,3.4vw,16px);
+  line-height:1.2;text-align:right;white-space:normal;overflow-wrap:anywhere;
+}
+@media(max-width:360px){
+  #quizRecordDialog[data-pins-fixed=true] .record-head{gap:5px}
+  #quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell{padding:5px 5px;gap:4px}
+  #quizRecordDialog[data-pins-fixed=true] .record-summary .record-cell strong{font-size:12px}
+}
