@@ -88,3 +88,92 @@
   #museRecordDialog[data-pins-fixed=true] .muse-secret-head{margin-top:6px;padding-top:6px}
   #museRecordDialog[data-pins-fixed=true] .muse-pin-row{max-width:260px;margin-inline:auto}
 }
+
+/* Gold medal presentation — existing art, awards and collection slots stay intact. */
+#museRecordDialog[data-pins-fixed=true]{
+  height:min(98vh,1100px);max-height:min(98vh,1100px);
+  height:min(98dvh,1100px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px));
+  max-height:min(98dvh,1100px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px));
+}
+#museRecordDialog[data-pins-fixed=true] .muse-pin-row,
+#museRecordDialog[data-pins-fixed=true] .muse-pin-row[data-expanded=true]{padding-block:5px 1px}
+.muse-pin{
+  /* Fluted, double-edged metal rather than a coloured badge rim. */
+  background:repeating-conic-gradient(from 8deg,#fff0ab35 0deg 1.3deg,#7e4d1529 1.3deg 3deg),
+    conic-gradient(from 20deg,#fff4b0,#d79b37,#9a5b13,#f8d56f,#fff4ba,#c78b25,#805018,#f3cc61,#fff4b0);
+  border:1px solid #d7ad4d;
+  padding:clamp(3px,1vw,6px);
+  box-shadow:0 3px 5px #0009,inset 0 0 0 1px #fff7cb,inset 0 0 0 2px #8d5d19;
+  overflow:visible;
+}
+.muse-pin::before{
+  content:"";position:absolute;z-index:0;top:-13%;left:33%;width:34%;height:18%;
+  background:linear-gradient(90deg,#173b7c 0 12%,#79b7f2 12% 17%,#1d529e 17% 40%,#fff5d8 40% 46%,#bd313e 46% 56%,#fff5d8 56% 62%,#1d529e 62% 83%,#79b7f2 83% 88%,#173b7c 88% 100%);
+  clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);
+  border-radius:2px;pointer-events:none;
+}
+.muse-pin-art,.muse-pin-mystery{
+  position:relative;z-index:1;
+  box-shadow:0 0 0 1px #784a16,0 0 0 2px #ffe8a2,inset 0 1px 3px #0007;
+}
+.muse-pin-shine{z-index:2;inset:1%;box-shadow:inset 0 1px 2px #fff8}
+.muse-pin-lock{z-index:3}
+.muse-pin.is-locked:not(.is-mystery){filter:grayscale(1);opacity:.65}
+.muse-pin.is-mystery{
+  background:repeating-conic-gradient(from 8deg,#ffffff28 0deg 1.3deg,#22222222 1.3deg 3deg),
+    conic-gradient(from 20deg,#dedede,#858585,#555,#dedede,#f2f2f2,#aaa,#555,#c7c7c7,#dedede);
+  border-color:#b5b5b5;box-shadow:0 2px 4px #0008,inset 0 0 0 1px #f4f4f4,inset 0 0 0 2px #666;
+}
+.muse-pin.is-mystery::before{filter:grayscale(1)}
+.muse-pin.is-mystery .muse-pin-mystery{box-shadow:0 0 0 1px #666,0 0 0 2px #ddd,inset 0 -2px 3px #0006}
+.muse-pin-toast{padding-top:15px}
+.muse-pin-toast .muse-pin{padding:4px}
+
+/* A single celebratory gold flash, after the existing 2× zoom. */
+#museRecordDialog[data-pins-fixed=true] .muse-pin-preview{
+  position:relative;margin-block:8px 2px;overflow:visible;
+}
+#museRecordDialog .muse-pin-preview .muse-pin{
+  animation:museMedalGlow .95s .25s ease-out both;
+}
+#museRecordDialog .muse-pin-preview .muse-pin-shine{
+  background-image:linear-gradient(120deg,transparent 35%,#fff4ac80 44%,#fffef9f5 50%,#fff6a780 56%,transparent 65%);
+  background-size:300% 100%;background-position:100% 0;
+  animation:museMedalSweep .72s .24s ease-out both;
+}
+#museRecordDialog .muse-pin-preview::before,
+#museRecordDialog .muse-pin-preview::after{
+  content:"✦";position:absolute;z-index:5;pointer-events:none;
+  color:#fffbe4;font-size:clamp(19px,4.2vw,34px);line-height:1;
+  text-shadow:0 0 3px #fff,0 0 8px #fff6ab,0 0 15px #ffbd35,0 0 23px #e99a17;
+  opacity:0;transform:scale(0);
+  animation:museMedalSpark .85s .24s cubic-bezier(.15,.7,.3,1) both;
+}
+#museRecordDialog .muse-pin-preview::before{top:2%;right:-4%}
+#museRecordDialog .muse-pin-preview::after{bottom:7%;left:-3%;font-size:clamp(12px,2.8vw,23px);animation-delay:.42s}
+@keyframes museMedalGlow{
+  0%,100%{filter:drop-shadow(0 0 0 #ffd67a00)}
+  45%{filter:drop-shadow(0 0 11px #ffdb76e0) drop-shadow(0 0 3px #fff2be)}
+}
+@keyframes museMedalSweep{
+  0%{background-position:100% 0;opacity:0}
+  16%{opacity:1}
+  83%{opacity:.85}
+  100%{background-position:0 0;opacity:0}
+}
+@keyframes museMedalSpark{
+  0%{opacity:0;transform:scale(.15) rotate(-32deg)}
+  35%{opacity:1;transform:scale(1.22) rotate(9deg)}
+  62%{opacity:.92;transform:scale(.86) rotate(22deg)}
+  100%{opacity:0;transform:scale(.25) rotate(46deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #museRecordDialog .muse-pin-preview .muse-pin{animation:none}
+  #museRecordDialog .muse-pin-preview .muse-pin-shine{animation:none;background:linear-gradient(155deg,#fff8,transparent 29% 80%,#fff2)}
+  #museRecordDialog .muse-pin-preview::before,#museRecordDialog .muse-pin-preview::after{animation:none;display:none}
+}
+@media(max-height:480px){
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-detail[data-zoom=true]{grid-template-columns:min(var(--muse-preview-size,124px),25vh) minmax(0,1fr)}
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-row,
+  #museRecordDialog[data-pins-fixed=true] .muse-pin-row[data-expanded=true]{padding-block:3px 0}
+}
