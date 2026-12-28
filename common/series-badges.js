@@ -1,4 +1,4 @@
-/* Shared character pin collection. Eligibility follows the USA/Muse reference. */
+/* Shared character gold medals. Eligibility follows the USA/Muse reference. */
 (function(){
   'use strict';
   const FREE=['first','hundred','week','clear','perfect','master'];
@@ -13,30 +13,30 @@
   const GIFT_LEVELS={week:10,cowboy:50,aloha:100,liberty:250};
   const STATES=cfg.territories;
   const TEXT={
-    ja:{heading:'ミューちゃん缶バッジ',earned:'獲得済み',locked:'未獲得',date:'獲得日',seen:'旧記録からの確認日',toast:'新しい缶バッジ獲得！',names:['旅の始まり','100問正解','お土産10種類','全米制覇','パーフェクト','地図博士'],rules:['クイズに初めて回答する','累計100問正解する','お土産を10種類集める','全50州のクイズをクリアする','全50州のクイズをノーミスでクリアする','全50州を習熟済みにする（各州3回答以上・正答率80%以上）']},
-    en:{heading:'Muse pin collection',earned:'Collected',locked:'Not collected',date:'Earned on',seen:'Confirmed from earlier records on',toast:'New pin collected!',names:['First journey','100 correct','10 souvenirs','Across the USA','Perfect run','Map master'],rules:['Answer your first quiz question','Answer 100 questions correctly in total','Collect 10 different souvenirs','Clear a quiz covering all 50 states','Clear all 50 states without a wrong answer','Master all 50 states (at least 3 answers and 80% accuracy per state)']},
-    tw:{heading:'繆的圓形徽章收藏',earned:'已獲得',locked:'尚未獲得',date:'獲得日期',seen:'舊紀錄確認日期',toast:'獲得新徽章！',names:['初次旅行','答對100題','10種伴手禮','全美制霸','完美通關','地圖博士'],rules:['首次回答測驗題目','累計答對100題','收集10種不同的伴手禮','完成全美50州測驗','全美50州測驗零錯誤通關','精熟全美50州（每州至少答題3次，正確率80%以上）']}
+    ja:{heading:'ミューちゃん金メダル',earned:'獲得済み',locked:'未獲得',date:'獲得日',seen:'旧記録からの確認日',toast:'新しい金メダル獲得！',names:['旅の始まり','100問正解','お土産10種類','全米制覇','パーフェクト','地図博士'],rules:['クイズに初めて回答する','累計100問正解する','お土産を10種類集める','全50州のクイズをクリアする','全50州のクイズをノーミスでクリアする','全50州を習熟済みにする（各州3回答以上・正答率80%以上）']},
+    en:{heading:'Muse gold medals',earned:'Collected',locked:'Not collected',date:'Earned on',seen:'Confirmed from earlier records on',toast:'New gold medal earned!',names:['First journey','100 correct','10 souvenirs','Across the USA','Perfect run','Map master'],rules:['Answer your first quiz question','Answer 100 questions correctly in total','Collect 10 different souvenirs','Clear a quiz covering all 50 states','Clear all 50 states without a wrong answer','Master all 50 states (at least 3 answers and 80% accuracy per state)']},
+    tw:{heading:'繆的金牌收藏',earned:'已獲得',locked:'尚未獲得',date:'獲得日期',seen:'舊紀錄確認日期',toast:'獲得新金牌！',names:['初次旅行','答對100題','10種伴手禮','全美制霸','完美通關','地圖博士'],rules:['首次回答測驗題目','累計答對100題','收集10種不同的伴手禮','完成全美50州測驗','全美50州測驗零錯誤通關','精熟全美50州（每州至少答題3次，正確率80%以上）']}
   };
   const EXTRAS={
-    ja:{oldGiftName:'お土産3種類',oldGiftPrefix:'旧条件：',oldWeekName:'7日連続',oldWeekRule:'旧条件：7日連続でクイズに回答する',secret:'シークレット缶バッジ（購入版限定）',mystery:'シークレット',trial:'購入版限定',pitch:'購入版で6種類の特別衣装の缶バッジを集められます。',buy:'購入版について',progress:'お土産の収集数',names:['ゴールドミュー','カウボーイミュー','アロハミュー','自由の女神ミュー','宇宙飛行士ミュー','大冒険ミュー'],rules:['購入版を解除する','お土産を50種類集める','お土産を100種類集める','お土産を250種類集める','全50州を3種類のクイズモードでクリアする','他の11枚の缶バッジをすべて獲得する']},
-    en:{oldGiftName:'3 souvenirs',oldGiftPrefix:'Previous condition: ',oldWeekName:'7-day streak',oldWeekRule:'Previous condition: answer on 7 consecutive days',secret:'Secret pins (full version)',mystery:'Secret pin',trial:'Full version only',pitch:'Collect six special-costume Muse pins in the full version.',buy:'About the full version',progress:'Souvenirs collected',names:['Golden Muse','Cowgirl Muse','Aloha Muse','Liberty Muse','Astronaut Muse','Explorer Muse'],rules:['Unlock the full version','Collect 50 different souvenirs','Collect 100 different souvenirs','Collect 250 different souvenirs','Clear all 50 states in 3 different quiz modes','Collect all the other 11 pins']},
-    tw:{oldGiftName:'3種伴手禮',oldGiftPrefix:'原取得條件：',oldWeekName:'連續7天',oldWeekRule:'原取得條件：連續7天回答測驗題目',secret:'秘密徽章（完整版限定）',mystery:'秘密徽章',trial:'完整版限定',pitch:'解鎖完整版即可收集6款繆的特別服裝圓形徽章。',buy:'關於完整版',progress:'已收集伴手禮',names:['黃金繆','牛仔繆','夏威夷繆','自由女神繆','太空人繆','探險家繆'],rules:['解鎖完整版','收集50種不同的伴手禮','收集100種不同的伴手禮','收集250種不同的伴手禮','以3種不同測驗模式完成全美50州','收集其餘11枚徽章']}
+    ja:{oldGiftName:'お土産3種類',oldGiftPrefix:'旧条件：',oldWeekName:'7日連続',oldWeekRule:'旧条件：7日連続でクイズに回答する',secret:'シークレット金メダル（購入版限定）',mystery:'シークレット金メダル',trial:'購入版限定',pitch:'購入版で6種類の特別衣装の金メダルを集められます。',buy:'購入版について',progress:'お土産の収集数',names:['ゴールドミュー','カウボーイミュー','アロハミュー','自由の女神ミュー','宇宙飛行士ミュー','大冒険ミュー'],rules:['購入版を解除する','お土産を50種類集める','お土産を100種類集める','お土産を250種類集める','全50州を3種類のクイズモードでクリアする','他の11枚の金メダルをすべて獲得する']},
+    en:{oldGiftName:'3 souvenirs',oldGiftPrefix:'Previous condition: ',oldWeekName:'7-day streak',oldWeekRule:'Previous condition: answer on 7 consecutive days',secret:'Secret gold medals (full version)',mystery:'Secret medal',trial:'Full version only',pitch:'Collect six special-costume Muse gold medals in the full version.',buy:'About the full version',progress:'Souvenirs collected',names:['Golden Muse','Cowgirl Muse','Aloha Muse','Liberty Muse','Astronaut Muse','Explorer Muse'],rules:['Unlock the full version','Collect 50 different souvenirs','Collect 100 different souvenirs','Collect 250 different souvenirs','Clear all 50 states in 3 different quiz modes','Collect all the other 11 medals']},
+    tw:{oldGiftName:'3種伴手禮',oldGiftPrefix:'原取得條件：',oldWeekName:'連續7天',oldWeekRule:'原取得條件：連續7天回答測驗題目',secret:'秘密金牌（完整版限定）',mystery:'秘密金牌',trial:'完整版限定',pitch:'解鎖完整版即可收集6款繆的特別服裝金牌。',buy:'關於完整版',progress:'已收集伴手禮',names:['黃金繆','牛仔繆','夏威夷繆','自由女神繆','太空人繆','探險家繆'],rules:['解鎖完整版','收集50種不同的伴手禮','收集100種不同的伴手禮','收集250種不同的伴手禮','以3種不同測驗模式完成全美50州','收集其餘11枚金牌']}
   };
   // Extra interface languages already available in the games.
   function extraLanguage(k){
     const n=cfg.count,ja=site==='japan-sana',eu=site==='europe-rock',i=ja?0:eu?1:2;
     if(k==='es'){
       const c=cfg.character[1],area=ja?'las 47 prefecturas':eu?'los 49 países':'los 30 países y regiones';
-      return {heading:'Colección de chapas de '+c,earned:'Conseguida',locked:'Sin conseguir',date:'Fecha de obtención',seen:'Confirmada con registros anteriores',toast:'¡Nueva chapa!',secret:'Chapas secretas (versión completa)',mystery:'Chapa secreta',trial:'Solo versión completa',pitch:'Consigue seis chapas de trajes especiales en la versión completa.',buy:'Sobre la versión completa',progress:'Recuerdos coleccionados',names:['Primer viaje','100 aciertos','10 recuerdos',['Todo Japón','Toda Europa','Toda Asia'][i],'Partida perfecta','Maestría del mapa',...[['Sana doncella','Sana doncella sentada','Sana sacerdotisa','Sana hada lunar','Sana de oficina','Sana celestial'],['Rock gótica violeta','Rock doncella','Rock doncella secreta','Rock prémium','Rock de oficina','Rock mirando atrás'],['Deep con qipao','Deep marinera','Deep ídolo','Deep sirena','Deep ninja','Deep exploradora de invierno']][i]],rules:['Responde tu primera pregunta','Acumula 100 respuestas correctas','Colecciona 10 recuerdos diferentes','Completa un quiz de '+area,'Completa '+area+' sin errores','Domina '+area+' (3 respuestas como mínimo y 80% de aciertos por lugar)','Desbloquea la versión completa','Colecciona 50 recuerdos diferentes','Colecciona 100 recuerdos diferentes','Colecciona 250 recuerdos diferentes','Completa '+area+' en 3 modos de juego distintos','Consigue las otras 11 chapas']};
+      return {heading:'Colección de medallas de oro de '+c,earned:'Conseguida',locked:'Sin conseguir',date:'Fecha de obtención',seen:'Confirmada con registros anteriores',toast:'¡Nueva medalla de oro!',secret:'Medallas de oro secretas (versión completa)',mystery:'Medalla secreta',trial:'Solo versión completa',pitch:'Consigue seis medallas de oro de trajes especiales en la versión completa.',buy:'Sobre la versión completa',progress:'Recuerdos coleccionados',names:['Primer viaje','100 aciertos','10 recuerdos',['Todo Japón','Toda Europa','Toda Asia'][i],'Partida perfecta','Maestría del mapa',...[['Sana doncella','Sana doncella sentada','Sana sacerdotisa','Sana hada lunar','Sana de oficina','Sana celestial'],['Rock gótica violeta','Rock doncella','Rock doncella secreta','Rock prémium','Rock de oficina','Rock mirando atrás'],['Deep con qipao','Deep marinera','Deep ídolo','Deep sirena','Deep ninja','Deep exploradora de invierno']][i]],rules:['Responde tu primera pregunta','Acumula 100 respuestas correctas','Colecciona 10 recuerdos diferentes','Completa un quiz de '+area,'Completa '+area+' sin errores','Domina '+area+' (3 respuestas como mínimo y 80% de aciertos por lugar)','Desbloquea la versión completa','Colecciona 50 recuerdos diferentes','Colecciona 100 recuerdos diferentes','Colecciona 250 recuerdos diferentes','Completa '+area+' en 3 modos de juego distintos','Consigue las otras 11 medallas de oro']};
     }
     if(k==='ko'){
       const c=['사나','록','딥'][i],area=ja?'47개 도도부현':eu?'49개국':'30개 국가·지역';
       const costumes=[['메이드 사나','앉은 메이드 사나','무녀 사나','달의 선녀 사나','오피스 사나','선녀 사나'],['보라색 고스로리 록','메이드 록','시크릿 메이드 록','프리미엄 록','오피스 록','뒤돌아보는 록'],['치파오 딥','세일러복 딥','아이돌 딥','인어 딥','닌자 딥','겨울 모험 딥']][i];
-      return {heading:c+' 배지 컬렉션',earned:'획득 완료',locked:'미획득',date:'획득일',seen:'이전 기록 확인일',toast:'새 배지 획득!',secret:'시크릿 배지 (정식판 전용)',mystery:'시크릿 배지',trial:'정식판 전용',pitch:'정식판에서 특별 의상 배지 6종을 모을 수 있어요.',buy:'정식판 안내',progress:'수집한 기념품',names:['여행의 시작','100문제 정답','기념품 10종',['일본 제패','유럽 제패','아시아 제패'][i],'퍼펙트','지도 박사',...costumes],rules:['첫 퀴즈에 답하기','누적 100문제 맞히기','서로 다른 기념품 10종 모으기',area+' 전체 퀴즈 완료하기',area+' 전체 퀴즈를 오답 없이 완료하기',area+' 모두 숙달하기 (지역별 3회 이상 응답, 정답률 80% 이상)','정식판 잠금 해제하기','서로 다른 기념품 50종 모으기','서로 다른 기념품 100종 모으기','서로 다른 기념품 250종 모으기',area+' 전체 퀴즈를 3가지 모드로 완료하기','나머지 배지 11개 모두 획득하기']};
+      return {heading:c+' 금메달 컬렉션',earned:'획득 완료',locked:'미획득',date:'획득일',seen:'이전 기록 확인일',toast:'새 금메달 획득!',secret:'시크릿 금메달 (정식판 전용)',mystery:'시크릿 금메달',trial:'정식판 전용',pitch:'정식판에서 특별 의상 금메달 6종을 모을 수 있어요.',buy:'정식판 안내',progress:'수집한 기념품',names:['여행의 시작','100문제 정답','기념품 10종',['일본 제패','유럽 제패','아시아 제패'][i],'퍼펙트','지도 박사',...costumes],rules:['첫 퀴즈에 답하기','누적 100문제 맞히기','서로 다른 기념품 10종 모으기',area+' 전체 퀴즈 완료하기',area+' 전체 퀴즈를 오답 없이 완료하기',area+' 모두 숙달하기 (지역별 3회 이상 응답, 정답률 80% 이상)','정식판 잠금 해제하기','서로 다른 기념품 50종 모으기','서로 다른 기념품 100종 모으기','서로 다른 기념품 250종 모으기',area+' 전체 퀴즈를 3가지 모드로 완료하기','나머지 금메달 11개 모두 획득하기']};
     }
     const c=['纱奈','洛克','蒂普'][i],area=ja?'日本47个都道府县':eu?'欧洲49个国家':'亚洲30个国家和地区';
     const costumes=[['女仆纱奈','坐姿女仆纱奈','巫女纱奈','月之天女纱奈','办公室纱奈','天女纱奈'],['紫色哥特萝莉洛克','女仆洛克','秘密女仆洛克','珍藏洛克','办公室洛克','回眸洛克'],['旗袍蒂普','水手服蒂普','偶像蒂普','人鱼蒂普','忍者蒂普','冬日探险蒂普']][i];
-    return {heading:c+'圆形徽章收藏',earned:'已获得',locked:'尚未获得',date:'获得日期',seen:'旧记录确认日期',toast:'获得新徽章！',secret:'秘密徽章（完整版限定）',mystery:'秘密徽章',trial:'完整版限定',pitch:'解锁完整版即可收集6款特别服装圆形徽章。',buy:'关于完整版',progress:'已收集伴手礼',names:['初次旅行','答对100题','10种伴手礼',['日本制霸','欧洲制霸','亚洲制霸'][i],'完美通关','地图博士',...costumes],rules:['首次回答测验题目','累计答对100题','收集10种不同的伴手礼','完成'+area+'测验','零错误完成'+area+'测验','熟练掌握'+area+'（每个地区至少答题3次，正确率80%以上）','解锁完整版','收集50种不同的伴手礼','收集100种不同的伴手礼','收集250种不同的伴手礼','以3种不同测验模式完成'+area,'收集其余11枚徽章']};
+    return {heading:c+'金牌收藏',earned:'已获得',locked:'尚未获得',date:'获得日期',seen:'旧记录确认日期',toast:'获得新金牌！',secret:'秘密金牌（完整版限定）',mystery:'秘密金牌',trial:'完整版限定',pitch:'解锁完整版即可收集6款特别服装金牌。',buy:'关于完整版',progress:'已收集伴手礼',names:['初次旅行','答对100题','10种伴手礼',['日本制霸','欧洲制霸','亚洲制霸'][i],'完美通关','地图博士',...costumes],rules:['首次回答测验题目','累计答对100题','收集10种不同的伴手礼','完成'+area+'测验','零错误完成'+area+'测验','熟练掌握'+area+'（每个地区至少答题3次，正确率80%以上）','解锁完整版','收集50种不同的伴手礼','收集100种不同的伴手礼','收集250种不同的伴手礼','以3种不同测验模式完成'+area,'收集其余11枚金牌']};
   }
   function language(){
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang||(location.pathname.endsWith('/en.html')?'en':'ja');
@@ -50,7 +50,7 @@
       return rule.replace(/全美50州/g,area).replace(/每州/g,site==='japan-sana'?'每個都道府縣':'每個國家或地區');
     });
     const names=t.names.slice();names[3]=cfg.clear[idx];
-    return {...t,...x,heading:k==='ja'?cfg.character[idx]+'缶バッジ':k==='en'?cfg.character[idx]+' pin collection':cfg.character[idx]+'的圓形徽章收藏',
+    return {...t,...x,heading:k==='ja'?cfg.character[idx]+'金メダル':k==='en'?cfg.character[idx]+' gold medals':cfg.character[idx]+'的金牌收藏',
       pitch:x.pitch.replace('Muse',cfg.character[idx]).replace('繆',cfg.character[idx]),names:names.concat(cfg.costumes[idx]),rules};
   }
   function day(){
@@ -117,6 +117,14 @@
     let section=document.getElementById('seriesBadgeCollection');
     if(!section){
       section=node('section','series-pin-collection');section.id='seriesBadgeCollection';filter.before(section);
+      // Bring the existing, localized game name into the header beside the title.
+      const recordHead=dialog.querySelector('.record-head');
+      const gameTitle=dialog.querySelector('.record-inner > .record-sub');
+      const close=recordHead?.querySelector('.record-close');
+      if(gameTitle&&close){
+        gameTitle.className+=' record-title-inline';
+        close.before(gameTitle);
+      }
       // Keep the title and the 12-pin collection outside the scrolling records.
       const scroll=node('div','series-record-scroll');filter.before(scroll);
       while(scroll.nextSibling)scroll.append(scroll.nextSibling);
@@ -161,7 +169,7 @@
           const preview=node('span','series-pin-preview'),copy=node('div','series-pin-detail-copy');
           const width=buttons[i].getBoundingClientRect().width;
           if(width>0)detail.style.setProperty('--series-preview-size',(width*2)+'px');
-          preview.append(pin(id,true));copy.append(name,rule,date);detail.replaceChildren(preview,copy);
+          preview.setAttribute('aria-hidden','true');preview.append(pin(id,true));copy.append(name,rule,date);detail.replaceChildren(preview,copy);
         }else{
           detail.replaceChildren(name,rule,date);
           if(GIFT_LEVELS[id])detail.append(node('span','series-pin-progress',t.progress+': '+Math.min(giftCount(),GIFT_LEVELS[id])+' / '+GIFT_LEVELS[id]));
