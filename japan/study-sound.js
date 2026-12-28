@@ -776,7 +776,7 @@
     }
     const baseArea=round.area>=8 ? (round.origin ?? 0) : round.area;
     find('.weak-only').onclick=()=>{
-      // Freeze this set until the next restart, even when scores improve mid-round.
+      // Keep this set for retries, even when scores improve mid-round.
       const weak=codes.filter(c=>(!baseArea || areaOf(c)===baseArea) &&
         isWeak(stats[c]));
       if (!weak.length) {
@@ -839,7 +839,11 @@
         total:list.length,misses,accuracy:pct,time:timer.elapsed?clockText(timer.elapsed):'',practice:timer.partial
       }));
       panel.querySelector('.view').onclick=()=>panel.close();
-      panel.querySelector('.again').onclick=()=>{panel.close();replayScope();};
+      panel.querySelector('.again').onclick=()=>{
+        panel.close();
+        if (round.area===weakArea) restart();
+        else replayScope();
+      };
       return panel;
     }
     dlg.querySelectorAll('[data-area]').forEach(button=>{

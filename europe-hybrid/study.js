@@ -689,7 +689,10 @@
         game:'europe-hybrid',area:roundName(),subject:subjects[subject],total,misses:miss,accuracy,time,practice:partial
       }));
       view.onclick=()=>sheet.close();
-      sheet.querySelector('.again').onclick=()=>{sheet.close();reset()};
+      sheet.querySelector('.again').onclick=()=>{
+        sheet.close();
+        reset(weakRound ? roundCodes : null);
+      };
       sheet.onclose=()=>sheet.remove();
       showFeedback(sheet);
       if(window.showBlankResults){

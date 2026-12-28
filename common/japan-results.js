@@ -45,5 +45,24 @@ window.showBlankResults = function (map, panel, blockedControls) {
     blocked.forEach(node => node.inert = false);
   }, {once:true});
   fit();
+  if (!document.getElementById('blank-retry-style')) {
+    const style = document.createElement('style');
+    style.id = 'blank-retry-style';
+    style.textContent = `
+      .round-summary button.again {
+        box-shadow: 0 0 0 3px #f3af32;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .round-summary button.again {
+          animation: blank-retry-glow 1.6s ease-in-out infinite;
+        }
+        @keyframes blank-retry-glow {
+          0%, 100% { box-shadow: 0 0 0 1px #ffbb3426, 0 0 0 #ffb52600; }
+          50% { box-shadow: 0 0 0 3px #ffbb34, 0 0 12px #ffb526b3; }
+        }
+      }
+    `;
+    document.head.append(style);
+  }
   panel.show();
 };
