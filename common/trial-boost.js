@@ -34,6 +34,17 @@
    ページ内の処理から TB.lock / TB.isSemi / TB.semiBump / TB.semiBlocked / TB.complete / TB.encyPreview を呼ぶ。 */
 (function(){
   var C = window.TB_CONFIG || {};
+  // Match the existing source game's purchase entitlement (same origin/browser).
+  function rareUnlocked(sender){
+    if(sender!=='deep')return false;
+    try{return localStorage.getItem('sao8_asia_deep_unlock')=== '1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb';}catch(e){return false;}
+  }
+  function rarePick(sender,normal,src,album,onGround){
+    if(!sender||!album||!src?.rareItems?.length||!rareUnlocked(sender.k))return normal;
+    const pool=album.missingRare(src.rareItems).filter(g=>!onGround.includes(g[2]));
+    if(!pool.length||Math.random()>=0.05)return normal;
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
   // Deep has its own title, visitors and purchase flow. Only install the album here.
   if(document.currentScript?.hasAttribute('data-deep-album')){
     C={site:'asia-deep',titleSel:'#deepTitle',friendKeys:['sana','muse','rock']};
@@ -98,6 +109,9 @@
     '.tb-gift{position:absolute;z-index:7;width:8cqw;height:8cqw;margin:0;padding:0;border:0;background:none;font-size:6.2cqw;line-height:8cqw;text-align:center;cursor:pointer;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.55))}',
     '.tb-gift-x{display:none;position:absolute;top:-1.6cqw;right:-1.6cqw;width:4.4cqw;height:4.4cqw;min-width:18px;min-height:18px;border-radius:50%;border:1px solid #edc576;background:#0b1d4a;color:#fff;font:700 clamp(9px,2.6cqw,15px)/1 system-ui;align-items:center;justify-content:center}',
     '.tb-gift.sel .tb-gift-x{display:flex}.tb-gift.sel{outline:1.5px dashed #edc576;outline-offset:.4cqw;border-radius:50%}',
+    '.tb-gift.tb-rare{filter:drop-shadow(0 0 1.2cqw #ffe390) drop-shadow(0 .4cqw .4cqw #4e260c);}',
+    '.tb-gift.tb-rare::after{content:"✦";position:absolute;pointer-events:none;right:-.35em;top:-.5em;font-size:.7em;color:#fff6c5;text-shadow:0 0 .2em #fff1a0;line-height:1}',
+    '@media(prefers-reduced-motion:no-preference){.tb-gift.tb-rare::after{animation:tbRareSpark 1.8s ease-in-out infinite}@keyframes tbRareSpark{0%,100%{opacity:.35;transform:scale(.65)}45%{opacity:1;transform:scale(1.25)}}}',
     '.tb-gift.bye{transition:opacity .3s,transform .3s;opacity:0;transform:scale(.3)}',
     '.tb-gift-tip{position:absolute;z-index:9;padding:1cqw 1.6cqw;border:1px solid #edc576;border-radius:6px;background:#0b1d4af2;color:#fff2d2;font:700 clamp(8px,2.4cqw,16px)/1.4 system-ui,sans-serif;text-align:center}',
     '@media (prefers-reduced-motion:reduce){.tb-buy-gold::after{animation:none}#tbFriend.in{animation:none;opacity:1;transform:none}}'
@@ -647,6 +661,30 @@
     #muGiftGrid .muProduct{color:#fff;font-size:clamp(10px,2.5cqw,15px);font-weight:550}
     #muGiftGrid button[aria-pressed=true] .muPicture{filter:drop-shadow(0 0 1.1cqw #ffdf80);transform:scale(1.08)}
     #muGiftGrid button:focus-visible{outline:2px solid white;outline-offset:-3px}
+    #muGiftTabs{display:flex;gap:1.2cqw;padding-top:1.5cqw;flex:none}
+    #muGiftTabs button{flex:1;min-height:32px;padding:.5em .3em;font:inherit;font-size:clamp(11px,2.9cqw,17px)}
+    #muGiftTabs button[aria-selected=true]{background:#f2d18a;color:#221b15;font-weight:850}
+    #muGiftPanel [hidden]{display:none!important}
+    #muRareGrid{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+    #muRareGrid .muRareGroup{padding:1.4cqw 0;border-top:1px solid #efce823c}
+    #muRareGrid .muRareHeader{display:flex;align-items:center;justify-content:space-between;gap:1cqw;margin:0 0 .8cqw;font-size:clamp(10px,2.75cqw,16px);color:#ffe2a1}
+    #muRareGrid .muRareStatus{font-size:.85em;color:#e3e6ef;font-weight:550;text-align:right}
+    #muRareGrid .muRareSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw}
+    #muRareGrid .muRareSlot{position:relative;aspect-ratio:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5cqw;gap:.1cqw;border-color:#e8c58150;background:#06132e55;min-width:0;line-height:1.2;font-family:inherit}
+    #muRareGrid .muRareSlot:disabled{cursor:default;opacity:1}
+    #muRareGrid .muRareSlot.owned{border-color:#eed17a;background:radial-gradient(ellipse at 50% 35%,#dca43144,#06132e55);box-shadow:inset 0 0 1.8cqw #ecca5833}
+    #muRareGrid .muRarePicture{display:block;width:min(15cqw,68%);aspect-ratio:1;flex:none}
+    #muRareGrid .muRareSlot:not(.owned) .muRarePicture{filter:grayscale(1) brightness(.75);opacity:.52}
+    #muRareGrid .muRareUnknown{display:grid;place-items:center;aspect-ratio:1;width:min(12cqw,55%);border:1px dashed #e7d4a966;border-radius:50%;color:#e7d4a966;font-size:clamp(16px,5cqw,30px)}
+    #muRareGrid .muRareName{font-size:clamp(9px,2.5cqw,14px);font-weight:700;overflow-wrap:anywhere;text-align:center}
+    #muRareGrid .muRareLock{position:absolute;top:.6cqw;right:.7cqw;font-size:clamp(9px,2.8cqw,15px)}
+    #muRareDetail{width:min(84vw,340px);max-width:90vw;border:1.5px solid #e9bd69;border-radius:15px;background:radial-gradient(ellipse at 50% 25%,#46496a,#0e2241 70%);color:#ffe9af;padding:18px;text-align:center;box-shadow:0 0 30px #eab44355}
+    #muRareDetail::backdrop{background:#000a}
+    #muRareDetail h2{font:800 19px/1.4 system-ui;margin:0 0 12px}
+    #muRareDetail .muRareLarge{display:block;width:min(200px,57vw);aspect-ratio:1;position:relative;margin:0 auto;filter:drop-shadow(0 0 12px #e7b03d88)}
+    #muRareDetail .muRareLarge::after{content:"✦";position:absolute;pointer-events:none;right:8px;top:8px;font-size:38px;color:#fff9dc;text-shadow:0 0 9px #ffd56a}
+    #muRareDetail button{display:block;width:100%;min-height:42px;padding:8px;margin-top:12px;border:1px solid #e9bd69;border-radius:8px;background:#163255;color:#fff0c8;font:bold 15px system-ui;cursor:pointer}
+    @media(prefers-reduced-motion:no-preference){#muRareDetail[open] .muRareLarge{animation:muRareZoom .45s cubic-bezier(.17,.89,.4,1.35) both}#muRareDetail[open] .muRareLarge::after{animation:muRareFlash 1.15s ease-out both}@keyframes muRareZoom{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes muRareFlash{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.35);opacity:1}100%{transform:scale(.4);opacity:0}}}
     @media(prefers-reduced-motion:no-preference){
       #muGifts[open] #muGiftPanel{animation:muRise .23s ease-out}
       #muGiftGrid button{animation:muPop .2s ease-out backwards}
@@ -658,6 +696,34 @@
     album.id='muGifts';album.className='official-link-menu';
     album.innerHTML='<summary id="muGiftOpen" class="official-link-trigger" aria-controls="muGiftPanel"><span></span><span class="official-link-caret" aria-hidden="true">▶</span></summary><section id="muGiftPanel"><header><b></b><output></output><button type="button">×</button></header><p aria-live="polite"></p><div id="muGiftGrid"></div><small></small></section>';
     const find=s=>album.querySelector(s), trigger=find('summary'),grid=find('#muGiftGrid'),info=find('p');
+    const rt=[
+      ['通常のお土産','レアお土産','ほかの3人から金色のお土産を集めよう！','購入版で解放','入手可能','準備中','未解放','コンプリート'],
+      ['Souvenirs','Rare souvenirs','Collect gold souvenirs from the other three friends!','Unlock full version','Available','Coming soon','Locked','Complete'],
+      ['Recuerdos','Recuerdos raros','¡Colecciona recuerdos dorados de tus tres amigas!','Desbloquear versión completa','Disponible','Próximamente','Bloqueado','Completo'],
+      ['기념품','희귀 기념품','다른 세 친구의 황금 기념품을 모아요!','정식판에서 해제','획득 가능','준비 중','잠김','완료'],
+      ['一般伴手禮','稀有伴手禮','收集另外三位好友的金色伴手禮！','購買完整版解鎖','可以取得','準備中','未解鎖','收集完成'],
+      ['普通伴手礼','稀有伴手礼','收集另外三位好友的金色伴手礼！','购买完整版解锁','可以获取','准备中','未解锁','收集完成']
+    ][localeIndex];
+    const rareNames={
+      muse:['ミューちゃん','Mu','Mu','뮤','繆','缪'],
+      sana:['サナちゃん','Sana','Sana','사나','莎娜','莎娜'],
+      rock:['ロックちゃん','Rock','Rock','록','洛克','洛克'],
+      deep:['ディープちゃん','Deep','Deep','딥','蒂普','蒂普']
+    };
+    const tabs=document.createElement('div');tabs.id='muGiftTabs';tabs.setAttribute('role','tablist');
+    const ordinaryTab=document.createElement('button'),rareTab=document.createElement('button');
+    for(const [i,tab] of [ordinaryTab,rareTab].entries()){tab.type='button';tab.textContent=rt[i];tab.setAttribute('role','tab');tabs.append(tab);}
+    find('header').after(tabs);
+    const rareGrid=document.createElement('div');rareGrid.id='muRareGrid';rareGrid.hidden=true;grid.after(rareGrid);
+    let showRare=false;
+    ordinaryTab.setAttribute('aria-selected','true');rareTab.setAttribute('aria-selected','false');
+    ordinaryTab.onclick=()=>{showRare=false;read();draw();};rareTab.onclick=()=>{showRare=true;read();draw();};
+    const rareDetail=document.createElement('dialog');rareDetail.id='muRareDetail';
+    const rareHeading=document.createElement('h2'),rareLarge=document.createElement('span'),rareDismiss=document.createElement('button');
+    rareLarge.className='muRareLarge';rareDismiss.type='button';rareDismiss.textContent=close;rareDismiss.onclick=()=>rareDetail.close();
+    rareDetail.append(rareHeading,rareLarge,rareDismiss);album.append(rareDetail);
+    function openRare(src,item){rareHeading.textContent=item[4].product;rareLarge.replaceChildren();src.paint(rareLarge,item);rareDetail.showModal();track('rare_gift_album_view',item[2]);}
+
     find('summary span').textContent=find('b').textContent=label;
     find('header button').setAttribute('aria-label',close);
     if(lang==='ja'){
@@ -710,14 +776,57 @@
         if(album.open)document.getElementById('deepPanel').hidden=true;
       });
     }else profile.before(album);
-    const key=C.site+'.gifts.v1';
-    let ids=[],volatile=false;
+    const key=C.site+'.gifts.v1',rareKey=C.site+'.rare-gifts.v1';
+    let ids=[],volatile=false,rareIds=[],rareVolatile=false;
+    function readRare(){
+      if(rareVolatile)return;
+      try{
+        // The normal key is also our full-reset sentinel. Keep it present when collecting rare items.
+        if(localStorage.getItem(key)===null){localStorage.removeItem(rareKey);rareIds=[];return;}
+        const saved=JSON.parse(localStorage.getItem(rareKey)||'[]');
+        rareIds=Array.isArray(saved)?[...new Set(saved.filter(x=>typeof x==='string'))]:[];
+      }catch(e){rareVolatile=true;}
+    }
+    function missingRare(pool){readRare();return pool.filter(g=>!rareIds.includes(g[2]));}
+    function drawRare(){
+      readRare();rareGrid.replaceChildren();
+      let total=0;
+      for(const sender of C.friendKeys){
+        const src=catalog(sender),items=src?.rareItems||[],owned=items.filter(g=>rareIds.includes(g[2])).length,ready=rareUnlocked(sender);
+        total+=owned;
+        const group=document.createElement('section');group.className='muRareGroup';
+        const head=document.createElement('div');head.className='muRareHeader';
+        const name=document.createElement('span');name.textContent=rareNames[sender]?.[localeIndex]||sender;
+        const status=document.createElement('span');status.className='muRareStatus';status.textContent=owned+' / 3 · '+(items.length===0?rt[5]:owned===3?rt[7]:ready?rt[4]:rt[3]);
+        head.append(name,status);group.append(head);
+        const slots=document.createElement('div');slots.className='muRareSlots';
+        for(let i=0;i<3;i++){
+          const item=items[i],have=!!item&&rareIds.includes(item[2]),btn=document.createElement('button');
+          btn.type='button';btn.className='muRareSlot'+(have?' owned':'');btn.disabled=!have;
+          const pic=document.createElement('span');
+          if(item){pic.className='muRarePicture';src.paint(pic,item);pic.removeAttribute('aria-label');}
+          else{pic.className='muRareUnknown';pic.textContent='?';}
+          pic.setAttribute('aria-hidden','true');
+          const caption=document.createElement('span');caption.className='muRareName';caption.textContent=item?item[4].product:rt[6];btn.append(pic,caption);
+          if(!have&&(!ready||!item)){const lock=document.createElement('span');lock.className='muRareLock';lock.textContent='🔒';lock.setAttribute('aria-hidden','true');btn.append(lock);}
+          if(have)btn.onclick=()=>openRare(src,item);
+          slots.append(btn);
+        }
+        group.append(slots);rareGrid.append(group);
+      }
+      find('output').textContent=total+' / '+(C.friendKeys.length*3);
+      find('small').textContent=rareVolatile?temporary:'';
+      info.textContent=rt[2];
+    }
     function read(){
       if(volatile)return;
       try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))ids=[...new Set(saved.filter(x=>typeof x==='string'))];}
       catch(e){volatile=true;}
     }
     function draw(){
+      ordinaryTab.setAttribute('aria-selected',String(!showRare));rareTab.setAttribute('aria-selected',String(showRare));
+      grid.hidden=showRare;rareGrid.hidden=!showRare;
+      if(showRare){postcard=null;cardButton.hidden=true;drawRare();return;}
       const all=new Map();
       for(const k of C.friendKeys){
         const src=catalog(k);
@@ -769,16 +878,16 @@
       grid.scrollTop=grid.scrollHeight;
       requestAnimationFrame(()=>{if(album.open)grid.scrollTop=grid.scrollHeight;});
     }
-    function shut(){album.open=false;control.focus();}
+    function shut(){if(rareDetail.open)rareDetail.close();album.open=false;control.focus();}
     find('header button:not(#muCardOpen)').onclick=shut;
     album.addEventListener('toggle',()=>{
-      if(!album.open)return;
+      if(!album.open){if(rareDetail.open)rareDetail.close();return;}
       art.querySelectorAll('details[open]').forEach(d=>{if(d!==album&&!d.closest('section'))d.open=false;});
       read();draw();
       track('gift_album_open');
     });
     document.addEventListener('click',e=>{if(album.open&&!control.contains(e.target)&&!album.contains(e.target))album.open=false;});
-    document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape'&&!document.getElementById('muCardDialog')?.open)shut();});
+    document.addEventListener('keydown',e=>{if(album.open&&e.key==='Escape'&&!rareDetail.open&&!document.getElementById('muCardDialog')?.open)shut();});
     document.addEventListener('load',e=>{if(album.open&&e.target.tagName==='SCRIPT'&&e.target.src.includes('-gifts.js'))draw();},true);
     // Prefer a missing item on 4 of 5 draws. The rest use the whole
     // eligible pool, so the odds of a repeat stay low in a new album.
@@ -790,6 +899,20 @@
       return missing.length ? missing : pool;
     }
     function collect(id){
+      // A rare ID is never written to the normal collection or counted for medals.
+      if(id.includes('-rare-')){
+        const sender=C.friendKeys.find(k=>catalog(k)?.rareItems?.some(g=>g[2]===id));
+        if(!sender||!rareUnlocked(sender))return;
+        readRare();if(rareIds.includes(id))return;
+        rareIds.unshift(id);
+        try{
+          if(localStorage.getItem(key)===null)localStorage.setItem(key,'[]');
+          localStorage.setItem(rareKey,JSON.stringify(rareIds));
+        }catch(e){rareVolatile=true;}
+        if(album.open)draw();
+        if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
+        return;
+      }
       read();if(ids.includes(id))return;
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
@@ -800,10 +923,13 @@
         control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
     }
     function reset(){
-      ids=[];volatile=false;album.open=false;postcard=null;
+      ids=[];volatile=false;rareIds=[];rareVolatile=false;album.open=false;postcard=null;
+      try{localStorage.removeItem(rareKey);}catch(e){}
+      if(rareDetail.open)rareDetail.close();rareGrid.replaceChildren();
       grid.replaceChildren();info.textContent=hint;cardButton.hidden=true;
     }
-    return {prioritize,collect,reset,track};
+    readRare(); // Reconcile the reset sentinel before any new normal souvenir is collected.
+    return {prioritize,collect,reset,track,missingRare};
   }
 
   function initTitle(){
@@ -820,7 +946,7 @@
     ["sana","muse","rock","deep"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js?v=travel352";
+      catalog.src="../common/"+key+"-gifts.js?v="+(key==="deep"?"rare1":"travel352");
 
       document.head.appendChild(catalog);
     });
@@ -858,7 +984,7 @@
       var line, gift = null;
       if (turn > 1 && gifts.length < 3 && pool.length && Math.random() < RATE) {
         if(album) pool=album.prioritize(pool);
-        gift = pool[Math.floor(Math.random()*pool.length)]; line = gift;
+        gift = pool[Math.floor(Math.random()*pool.length)]; gift=rarePick(f,gift,giftCatalog(f.k),album,have); line = gift;
       }
       else {
         var i; do { i = Math.floor(Math.random()*f.lines.length); } while (f.lines.length > 1 && i === lastLine[f.k]);
@@ -909,7 +1035,7 @@
           const pool=album.prioritize(candidates);
           const item=pool[Math.floor(Math.random()*pool.length)];
           const sender=order.find(friend=>giftCatalog(friend.k)?.items.includes(item));
-          toss(sender,item,true);
+          if(sender)toss(sender,rarePick(sender,item,giftCatalog(sender.k),album,gifts.map(g=>g.e)),true);
         }
         if(gifts.length>=3)played=0;
       }
@@ -919,9 +1045,10 @@
     }
     function toss(f, gl, placed=false){
       if (gifts.length >= 3 || hidden() || (!placed && !box.classList.contains("in"))) return;
+      if(gl[4]?.rare && (!rareUnlocked(f.k)||gifts.some(g=>g.e===gl[2])))return;
       var used = gifts.map(function(g){ return g.slot; });
       var slot = C.slots.filter(function(s){ return used.indexOf(s) === -1; })[0];
-      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"; if (gl[4]) giftCatalog(f.k).paint(el,gl); else giftText(el, gl[2]);
+      var el = document.createElement("button"); el.type = "button"; el.className = "tb-gift"+(gl[4]?.rare?" tb-rare":""); if (gl[4]) giftCatalog(f.k).paint(el,gl); else giftText(el, gl[2]);
       if (!gl[4]) el.setAttribute("aria-label", EN ? "Gift from " + f.name + ": " + gl[3] : f.name + "のおみやげ：" + gl[3]);
       var del = document.createElement("span"); del.className = "tb-gift-x"; del.textContent = "×"; del.setAttribute("role","button"); del.setAttribute("aria-label", EN ? "Put the gift away" : "おみやげを片づける"); if(gl[4]) del.setAttribute("aria-label",gl[4].close); el.appendChild(del);
       art.appendChild(el);

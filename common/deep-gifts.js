@@ -92,15 +92,33 @@
     const tile=i>=originalCount?{sheet:travelSheet,slot:i-originalCount,cols:5}:null;
     return [line,sub,'deep-'+id,title,{i,close,place,product,...(tile?{tile}:{})}];
   });
+  // Separately tracked: rare gifts never change the original souvenir or medal count.
+  const rareSheet=new URL('rare-deep-gifts.webp',document.currentScript.src).href;
+  const rareNames=[
+    ['金のくじらちゃん','Golden Whale','Ballena dorada','황금 고래','金色鯨魚','金色鲸鱼'],
+    ['金の蓮の花','Golden Lotus','Loto dorado','황금 연꽃','金色蓮花','金色莲花'],
+    ['金の寺院','Golden Temple','Templo dorado','황금 사원','金色寺院','金色寺院']
+  ];
+  const li=Math.max(0,['ja','en','es','ko','zh-TW','zh-CN'].indexOf(locale));
+  const rareSender=['ディープちゃん','Deep','Deep','딥','蒂普','蒂普'][li];
+  const rareLine=['レアお土産が届いたよ！','A rare gift for you!','¡Un regalo raro!','희귀 선물이에요!','稀有伴手禮來了！','稀有伴手礼来了！'][li];
+  const rareClose=['片づける','Collect','Guardar','수집','收藏','收藏'][li];
+  const rareItems=rareNames.map((names,i)=>{
+    const product=names[li];
+    return [rareLine,product,'deep-rare-'+['whale','lotus','temple'][i],rareSender+' · '+product,{rare:true,i,close:rareClose,place:rareSender,product}];
+  });
   function paint(el,gift){
-    const {tile}=gift[4],i=tile?tile.slot:gift[4].i;
+    const {tile,rare}=gift[4],i=tile?tile.slot:gift[4].i;
     el.setAttribute('aria-label',gift[3]);
     const icon=document.createElement('span');
     icon.setAttribute('aria-hidden','true');
     icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background-size:500% 600%;background-repeat:no-repeat';
-    icon.style.backgroundImage='url("'+(tile?tile.sheet:sheet)+'")';
-    icon.style.backgroundPosition=(i%5*25)+'% '+Math.floor(i/5)*20+'%';
+    icon.style.backgroundImage='url("'+(rare?rareSheet:tile?tile.sheet:sheet)+'")';
+    if(rare){
+      icon.style.backgroundSize='200% 200%';
+      icon.style.backgroundPosition=(i%2*100)+'% '+Math.floor(i/2)*100+'%';
+    }else icon.style.backgroundPosition=(i%5*25)+'% '+Math.floor(i/5)*20+'%';
     el.appendChild(icon);
   }
-  window.DeepGifts={items,paint};
+  window.DeepGifts={items,rareItems,paint};
 })();
