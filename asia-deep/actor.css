@@ -426,5 +426,9 @@
 /* Full-map clear reward: independent from paid qipao. */
 #deepLooks [data-look=aoDaiBlack] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-ao-dai-black.webp') 0 0/300% 300% no-repeat}
 #deepActor[data-outfit=aoDaiBlack] .sprite{background:url('./actor-ao-dai-black.webp') 0 0/300% 300% no-repeat}
-#deepActor[data-outfit=aoDaiBlack][data-q-extra] .sprite{background-image:url('./actor-ao-dai-black-extra.webp')}
+#deepActor[data-outfit=aoDaiBlack][data-ao-rest]{aspect-ratio:8/5;width:min(31%,196px)}
+#deepActor[data-outfit=aoDaiBlack][data-ao-rest] .sprite{background:url('./actor-ao-dai-black-extra.webp') 0 0/200% 100% no-repeat;animation:none}
+#deepActor[data-outfit=aoDaiBlack][data-pose=kick] .figure{animation:aoDaiRestSway 1.15s ease-in-out infinite}
 #deepActor[data-outfit=aoDaiBlack][data-pose=nap] .zzz{bottom:84%;left:10%}
+@keyframes aoDaiRestSway{50%{transform:rotate(.65deg) translateY(-1%)}}
+#deepLooks :is([data-look=aoDaiBlack],[data-look=qipao]):disabled::after{content:'\1F512';position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);font-size:clamp(18px,5vw,26px);pointer-events:none}
