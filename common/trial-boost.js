@@ -839,7 +839,7 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=1') : deep ? await import('../asia-deep/postcard.js?v=papu1') : rock ? await import('../europe-rock/postcard.js?v=papu1') : sana ? await import('../japan-sana/postcard.js?v=papu1') : await import('../usa-muse/postcard.js?v=papu1');
+        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=album2') : deep ? await import('../asia-deep/postcard.js?v=album2') : rock ? await import('../europe-rock/postcard.js?v=album2') : sana ? await import('../japan-sana/postcard.js?v=album2') : await import('../usa-muse/postcard.js?v=album2');
         if(!album.open || !postcard || document.getElementById('muCardDialog'))return;
         const selected=postcard;
         const ready=mod.openCard(selected,lang,cardButton);
