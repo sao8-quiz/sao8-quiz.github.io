@@ -1,10 +1,10 @@
 {
- "id":"./",
+ "id":"/south-america-papu/",
  "name":"パプちゃんと行く！南米地図クイズ",
  "short_name":"パプちゃん 南米地図クイズ",
  "lang":"ja",
- "start_url":"./",
- "scope":"./",
+ "start_url":"/south-america-papu/?app=papu",
+ "scope":"/south-america-papu/",
  "display":"standalone",
  "theme_color":"#032c29",
  "background_color":"#032c29",

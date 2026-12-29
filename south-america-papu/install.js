@@ -61,7 +61,7 @@ function showPapuInstall(){
  const a=installCopy[lang],url='https://sao8-quiz.github.io/south-america-papu/';
  const pc='<section><h3>Windows · Chrome</h3><p>'+a[4]+'</p></section><section><h3>Windows · Edge</h3><p>'+a[5]+'</p></section><section><h3>'+a[6]+'</h3><p>'+a[7]+'</p><p style="user-select:text">Chrome → <code>chrome://apps</code><br>Edge → <code>edge://apps</code></p></section>';
  const mobile='<section><h3>iPhone / iPad · Safari</h3><p>'+a[8]+'</p></section><section><h3>Android · Chrome</h3><p>'+a[9]+'</p></section>';
- const link=papuDesktop&&!papuInstalled?'<a class="btn" href="./install.html" target="_blank" rel="noopener">'+pageLabels[lang]+'</a>':'';
+ const link=papuDesktop&&!papuInstalled?'<a class="btn" href="./install.html?v=papu-id1" target="_blank" rel="noopener">'+pageLabels[lang]+'</a>':'';
  panel('install','<div style="display:flex;align-items:center;gap:3cqw"><img width="64" height="64" style="border-radius:18%" src="papu-192.png" alt=""><b>'+document.title+'</b></div><button class="btn warm" id="papu-install"></button><p role="status" id="install-note"></p>'+link+'<details id="papu-help" '+(!papuDesktop?'open':'')+'><summary>'+moreLabels[lang]+'</summary>'+(papuDesktop?pc+mobile:mobile+pc)+'</details><button id="copy-game" class="btn">'+a[2]+'</button><input readonly hidden aria-label="URL" value="'+url+'"><button class="btn" id="papu-remove">'+uninstallGuide(lang).label+'</button>');
  syncPapuInstall();
  popup.querySelector('#papu-install').onclick=startPapuInstall;
@@ -78,12 +78,12 @@ if(dedicated){
 
 function uninstallGuide(l){
  const [label,warning,app,chrome,edge,phone,copy,copied]=[
- ['アンインストール','プレイ記録を残すには「サイトのデータも削除」などの項目にチェックを入れないでください。同じサイトの他作品の記録にも影響する場合があります。','パプちゃんのアプリ右上の「︙」または「…」からアンインストールを選び、アプリ名を確認して削除します。','Chromeのアドレス欄に貼り付けて開き、パプちゃんを右クリックして削除します。','Edgeのアドレス欄に貼り付けて開き、パプちゃんの「詳細」からアンインストールします。','ホーム画面でパプちゃんを長押しし、削除またはアンインストールを選びます。','管理画面のアドレスをコピー','コピーしました'],
- ['Uninstall','Leave site data deletion unchecked to protect saved games across this site.','Open the app menu (⋮ or …), select Uninstall and confirm the app name.','Paste in Chrome’s address bar. Right-click Papu and remove it.','Paste in Edge’s address bar. Open Papu’s Details and choose Uninstall.','Hold the Papu icon and choose Remove or Uninstall.','Copy apps address','Copied'],
- ['解除安裝','請勿勾選清除網站資料，以保留此網站的遊戲進度。','在帕普的選單中選擇解除安裝並確認名稱。','貼到 Chrome 網址列，右鍵點選帕普並移除。','貼到 Edge 網址列，在帕普的詳細資料中解除安裝。','長按帕普圖示並移除或解除安裝。','複製管理網址','已複製'],
- ['卸载','请勿勾选清除网站数据，以保留本站游戏进度。','在帕普的菜单中选择卸载并确认名称。','粘贴到 Chrome 地址栏，右键点击帕普并移除。','粘贴到 Edge 地址栏，在帕普的详情中卸载。','长按帕普图标并移除或卸载。','复制管理地址','已复制'],
- ['앱 제거','게임 기록을 유지하려면 사이트 데이터 삭제를 선택하지 마세요.','앱 메뉴에서 제거를 선택하고 앱 이름을 확인하세요.','Chrome 주소창에 붙여넣고 파푸를 우클릭하여 삭제하세요.','Edge 주소창에 붙여넣고 파푸의 세부 정보에서 제거하세요.','파푸 아이콘을 길게 눌러 삭제 또는 제거하세요.','관리 주소 복사','복사됨'],
- ['Desinstalar','No borres los datos del sitio si quieres conservar las partidas.','En el menú de la aplicación, selecciona Desinstalar y verifica el nombre.','Pega la dirección en Chrome, haz clic derecho en Papu y quítala.','Pega la dirección en Edge y desinstala Papu desde Detalles.','Mantén pulsado el icono y elige Eliminar o Desinstalar.','Copiar dirección','Copiada']
+ ['アンインストール','「パプちゃん」以外の名前が表示されたら、削除せずキャンセルしてください。プレイ記録を残すには「サイトのデータも削除」などの項目にチェックを入れないでください。同じサイトの他作品の記録にも影響する場合があります。','パプちゃんのアプリ右上の「︙」または「…」からアンインストールを選び、アプリ名を確認して削除します。','Chromeのアドレス欄に貼り付けて開き、パプちゃんを右クリックして削除します。','Edgeのアドレス欄に貼り付けて開き、パプちゃんの「詳細」からアンインストールします。','ホーム画面でパプちゃんを長押しし、削除またはアンインストールを選びます。','管理画面のアドレスをコピー','コピーしました'],
+ ['Uninstall','Cancel if the name is not Papu. Leave site data deletion unchecked to protect saved games across this site.','Open the app menu (⋮ or …), select Uninstall and confirm the app name.','Paste in Chrome’s address bar. Right-click Papu and remove it.','Paste in Edge’s address bar. Open Papu’s Details and choose Uninstall.','Hold the Papu icon and choose Remove or Uninstall.','Copy apps address','Copied'],
+ ['解除安裝','若不是帕普，請取消。請勿勾選清除網站資料，以保留此網站的遊戲進度。','在帕普的選單中選擇解除安裝並確認名稱。','貼到 Chrome 網址列，右鍵點選帕普並移除。','貼到 Edge 網址列，在帕普的詳細資料中解除安裝。','長按帕普圖示並移除或解除安裝。','複製管理網址','已複製'],
+ ['卸载','如果不是帕普，请取消。请勿勾选清除网站数据，以保留本站游戏进度。','在帕普的菜单中选择卸载并确认名称。','粘贴到 Chrome 地址栏，右键点击帕普并移除。','粘贴到 Edge 地址栏，在帕普的详情中卸载。','长按帕普图标并移除或卸载。','复制管理地址','已复制'],
+ ['앱 제거','파푸가 아니면 취소하세요. 게임 기록을 유지하려면 사이트 데이터 삭제를 선택하지 마세요.','앱 메뉴에서 제거를 선택하고 앱 이름을 확인하세요.','Chrome 주소창에 붙여넣고 파푸를 우클릭하여 삭제하세요.','Edge 주소창에 붙여넣고 파푸의 세부 정보에서 제거하세요.','파푸 아이콘을 길게 눌러 삭제 또는 제거하세요.','관리 주소 복사','복사됨'],
+ ['Desinstalar','Si no es Papu, cancela. No borres los datos del sitio si quieres conservar las partidas.','En el menú de la aplicación, selecciona Desinstalar y verifica el nombre.','Pega la dirección en Chrome, haz clic derecho en Papu y quítala.','Pega la dirección en Edge y desinstala Papu desde Detalles.','Mantén pulsado el icono y elige Eliminar o Desinstalar.','Copiar dirección','Copiada']
  ][l];
  const browser=(name,msg)=>'<section><h3>'+name+'</h3><p>'+msg+'</p><div class="papu-address"><input aria-label="'+name+'" readonly value="'+name.toLowerCase()+'://apps"><button type="button" data-copy-apps>'+copy+'</button></div></section>';
  const pc='<section><h3>PC</h3><p>'+app+'</p></section>'+browser('Chrome',chrome)+browser('Edge',edge);
