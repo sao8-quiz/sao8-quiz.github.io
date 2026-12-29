@@ -32,3 +32,4 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 #deepActor#deepActor[data-papu-stop] .sprite{background-image:var(--papu-stop)!important}
 #deepLooks [data-look=auto] span{background:url(./papu/basic.webp) center/contain no-repeat!important}
 .trip-label{font:bold 19px sans-serif;text-anchor:middle;paint-order:stroke;stroke:#032c29;stroke-width:4;fill:#ffda70}
+@media (min-width:560px){#deepTitle .deep-art{min-height:min(100dvh,190vw)}}

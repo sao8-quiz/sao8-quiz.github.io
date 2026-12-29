@@ -790,7 +790,7 @@
     if(lang==='ja'){
       find('summary span').innerHTML='お土産<br>コレクション';
       const about=deep?profile:profile.querySelector('summary');
-      const name=document.createElement('span');name.innerHTML=(deep?'ディープちゃん':rock?'ロックちゃん':sana?'サナちゃん':'ミューちゃん')+'<br>について';
+      const name=document.createElement('span');name.innerHTML=(C.site==='south-america-papu'?'パプちゃん':deep?'ディープちゃん':rock?'ロックちゃん':sana?'サナちゃん':'ミューちゃん')+'<br>について';
       about.firstChild.replaceWith(name);
     }
     const cardButton=document.createElement('button');
