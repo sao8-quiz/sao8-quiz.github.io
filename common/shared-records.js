@@ -284,7 +284,67 @@ function labels(){
  return Object.hasOwn(replyLabels,l)?replyLabels[l]:replyLabels[locales[locale()]]||replyLabels.en;
 }
 const authBase=new URL(api).origin+'/auth/v1/';
-let authorToken='',authorTimer,authorPanel;
+const sessionKey='sao8.quiz.author.v1',week=7*86400000;
+let authorId='',authorTimer,authorPanel,volatileSession=null;
+const expired=()=>Object.assign(Error('session'),{status:401});
+function storedSession(){
+ try{
+  const s=JSON.parse(root.localStorage.getItem(sessionKey));
+  return s&&typeof s.id==='string'&&typeof s.access==='string'&&typeof s.refresh==='string'&&Number.isFinite(s.until)&&Number.isFinite(s.expires)?s:null;
+ }catch{return null}
+}
+function currentSession(){return volatileSession||storedSession()}
+function writeSession(s){
+ try{root.localStorage.setItem(sessionKey,JSON.stringify(s));volatileSession=null}
+ catch{volatileSession=s}
+}
+function forgetSession(id){
+ if(volatileSession?.id===id)volatileSession=null;
+ try{if(storedSession()?.id===id)root.localStorage.removeItem(sessionKey)}catch{}
+}
+function activate(s){
+ clearTimeout(authorTimer);authorId=s.id;
+ authorTimer=setTimeout(()=>leaveAuthor('ログインの有効期限が切れました。'),Math.max(0,Math.min(week,s.until-Date.now())));
+}
+function remember(session,keep){
+ const now=Date.now(),expires=now+1000*(session.expires_in||3600);
+ const s={id:crypto.randomUUID(),access:session.access_token,refresh:session.refresh_token||'',expires,until:keep&&session.refresh_token?now+week:expires};
+ if(keep&&s.refresh)writeSession(s);else volatileSession=s;
+ activate(s);
+}
+async function accessFor(id){
+ const run=async()=>{
+  const s=currentSession();
+  if(!s||s.id!==id||s.until<=Date.now())throw expired();
+  if(s.expires>Date.now()+(s.refresh?60000:0))return s.access;
+  if(!s.refresh)throw expired();
+  let next;
+  try{next=await sendAuthor(authBase+'token?grant_type=refresh_token',{refresh_token:s.refresh})}
+  catch(e){if(e.status===400)throw expired();throw e}
+  if(!next.access_token||!next.refresh_token||currentSession()?.id!==id||Date.now()>=s.until)throw expired();
+  const updated={...s,access:next.access_token,refresh:next.refresh_token,expires:Date.now()+1000*(next.expires_in||3600)};
+  if(volatileSession)volatileSession=updated;else writeSession(updated);
+  return updated.access;
+ };
+ return navigator.locks?navigator.locks.request(sessionKey,run):run();
+}
+async function authorized(url,data,id){
+ const access=await accessFor(id);
+ if(currentSession()?.id!==id)throw expired();
+ return sendAuthor(url,data,access);
+}
+function syncSession(){
+ if(!authorPanel)return;
+ const s=currentSession();
+ if(authorId&&s?.id===authorId&&s.until>Date.now())return;
+ if(!authorId&&!s)return;
+ clearTimeout(authorTimer);authorId='';resetModeration();renderLogin();
+ if(dialog.open&&currentView==='list')refresh();
+}
+root.addEventListener('storage',e=>{if(e.key===sessionKey||e.key===null)syncSession()});
+root.addEventListener('pageshow',e=>{if(e.persisted)syncSession()});
+doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&authorId)syncSession()});
+
 async function sendAuthor(url,data,token=''){
  const res=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
  headers:{...headers,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
@@ -292,7 +352,7 @@ async function sendAuthor(url,data,token=''){
  return res.status===204?{}:res.json();
 }
 function leaveAuthor(note=''){
- const old=authorToken;authorToken='';clearTimeout(authorTimer);resetModeration();
+ const saved=currentSession(),old=saved?.id===authorId?saved.access:'';forgetSession(authorId);authorId='';clearTimeout(authorTimer);resetModeration();
  if(old)sendAuthor(authBase+'logout?scope=local',{},old).catch(()=>{});
  renderLogin(note);
  if(dialog.open&&currentView==='list')refresh();
@@ -300,7 +360,9 @@ function leaveAuthor(note=''){
 function renderLogin(note=''){
  const msg=el('div','mu-share-small',note);msg.setAttribute('role','status');
  authorPanel.replaceChildren();
- if(authorToken){
+ if(authorId){
+  const s=currentSession();
+  msg.textContent=volatileSession||!s?'この画面でのみログイン中':'ログイン保持期限 '+new Date(s.until).toLocaleString('ja-JP');
   authorPanel.append(button('👑 sao8 · ログアウト',()=>leaveAuthor()),msg);return;
  }
  const entry=button(labels()[5],()=>{form.hidden=!form.hidden;if(!form.hidden)email.focus()});
@@ -310,7 +372,10 @@ function renderLogin(note=''){
  const verify=field('確認コード、またはメール内の確認リンクを開かずにコピーして貼り付け',code);
  const start=button('確認メールを送る',()=>{});start.type='submit';
  const back=button('戻る',()=>renderLogin());
- form.append(field('作者用メールアドレス',email),start,back);
+ const rememberLabel=el('label','mu-share-small'),keep=el('input');
+ keep.type='checkbox';keep.checked=true;keep.style.cssText='width:auto;margin-right:6px';rememberLabel.style.gridColumn='1/-1';
+ rememberLabel.append(keep,'このブラウザで全9作品のログインを7日間保持（共用端末ではオフ）');
+ form.append(field('作者用メールアドレス',email),rememberLabel,start,back);
  authorPanel.append(entry,form,msg);
  form.onsubmit=async e=>{
   e.preventDefault();if(start.disabled)return;
@@ -336,7 +401,7 @@ function renderLogin(note=''){
    try{
     if(!(await sendAuthor(api+'?author=login',{},token)).author||!form.isConnected||!dialog.open)throw Error();
    }catch(err){sendAuthor(authBase+'logout?scope=local',{},token).catch(()=>{});throw err}
-   authorToken=token;authorTimer=setTimeout(()=>leaveAuthor('ログインの有効期限が切れました。'),Math.min(3600,session.expires_in||3600)*1000);
+   remember(session,keep.checked);
    renderLogin();refresh();
   }catch(err){
    if(!code.isConnected)email.readOnly=false;
@@ -357,10 +422,10 @@ function authorSection(box,r){
    if(r.author_updated_at)answer.append(el('small','',date(r.author_updated_at)));
    area.append(answer);
   }
-  if(authorToken)area.append(button('返信・対応状況を編集',edit));
+  if(authorId)area.append(button('返信・対応状況を編集',edit));
  }
  function edit(){
-  const token=authorToken;if(!token)return;
+  const token=authorId;if(!token)return;
   const form=el('form','qs-owner-form'),state=el('select'),text=el('textarea');
   states.forEach((s,i)=>{const opt=el('option','',dots[i]+' '+words[i+1]);opt.value=s;state.append(opt)});
   state.value=r.author_state;text.rows=4;text.maxLength=400;text.value=r.author_reply||'';
@@ -370,16 +435,16 @@ function authorSection(box,r){
   if(r.author_reply)form.append(button('返信を空にする',()=>{text.value='';text.focus()}));
   form.append(save,cancel,info);area.replaceChildren(form);
   form.onsubmit=async e=>{
-   e.preventDefault();if(save.disabled||token!==authorToken)return;
+   e.preventDefault();if(save.disabled||token!==authorId)return;
    const message=text.value.trim();
    if(!message&&r.author_reply&&!confirm('返信を削除して対応状況を保存しますか？'))return;
    const controls=Array.from(form.elements);controls.forEach(x=>x.disabled=true);
    try{
-    const result=await sendAuthor(api+'?author=save',{thread:r.thread_id,version:r.author_version,state:state.value,message},token);
+    const result=await authorized(api+'?author=save',{thread:r.thread_id,version:r.author_version,state:state.value,message},token);
     if(result.thread_id!==r.thread_id)throw Error();
     Object.assign(r,result);paint();
    }catch(err){
-    if([401,403].includes(err.status)&&token===authorToken)leaveAuthor('再ログインしてください。');
+    if([401,403].includes(err.status)&&token===authorId)leaveAuthor('再ログインしてください。');
     info.textContent=err.status===409?'投稿が変更されました。返信を控えてから一覧を更新してください。':'保存できません。再度お試しください。';
    }finally{controls.forEach(x=>x.disabled=false)}
   };
@@ -396,7 +461,7 @@ function resetModeration(){
 }
 function moderationBar(){
  modBar.replaceChildren();
- if(!authorToken)return;
+ if(!authorId)return;
  for(const [hidden,label] of [[false,'公開中'],[true,'非表示の投稿']]){
   const b=button(label,()=>{hiddenList=hidden;refresh()});
   b.setAttribute('aria-pressed',String(hidden===hiddenList));modBar.append(b);
@@ -404,12 +469,12 @@ function moderationBar(){
 }
 function moderateCard(r){
  const box=card(r);
- if(!authorToken||!r.thread_id)return box;
- const token=authorToken,hidden=hiddenList,controls=el('div','qs-mod-actions');
+ if(!authorId||!r.thread_id)return box;
+ const token=authorId,hidden=hiddenList,controls=el('div','qs-mod-actions');
  if(hidden)box.querySelector('.qs-owner button')?.remove();
  const note=el('div','mu-share-small');note.setAttribute('role','status');
  async function change(action){
-  if(token!==authorToken||!box.isConnected)return;
+  if(token!==authorId||!box.isConnected)return;
   const removing=action==='delete';
   const data={thread:r.thread_id,version:r.author_version,from:hidden?'hidden':'published'};
   if(removing){
@@ -419,14 +484,14 @@ function moderateCard(r){
   }
   controls.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
-   const result=await sendAuthor(api+'?author='+action,data,token);
+   const result=await authorized(api+'?author='+action,data,token);
    if(result.thread_id!==r.thread_id)throw Error();
    resetTeaser();
-   if(token!==authorToken||!box.isConnected)return;
+   if(token!==authorId||!box.isConnected)return;
    await refresh(pageOffset);
-   if(token===authorToken)modNotice.textContent=removing?'投稿を削除しました。':hidden?'投稿を再公開しました。':'投稿を非表示にしました。';
+   if(token===authorId)modNotice.textContent=removing?'投稿を削除しました。':hidden?'投稿を再公開しました。':'投稿を非表示にしました。';
   }catch(err){
-   if(token!==authorToken)return;
+   if(token!==authorId)return;
    if([401,403].includes(err.status)){leaveAuthor('再ログインしてください。');return}
    note.textContent=err.status===409?'投稿が変更されています。一覧を更新してください。':'変更できませんでした。一覧を更新してください。';
    controls.querySelectorAll('button').forEach(b=>b.disabled=false);
@@ -436,7 +501,10 @@ function moderateCard(r){
  box.append(controls,note);return box;
 }
 async function refresh(offset=0){
- const n=++seq,token=authorToken;
+ const n=++seq;
+ const saved=currentSession();
+ if(saved&&saved.until<=Date.now()){forgetSession(saved.id);clearTimeout(authorTimer);authorId='';renderLogin('ログインの有効期限が切れました。')}
+ const token=authorId||currentSession()?.id||'';
  pageOffset=Number.isInteger(offset)?offset:0;
  moderationBar();modNotice.textContent='';
  list.replaceChildren(el('div','mu-share-empty',T('loading')));
@@ -445,11 +513,13 @@ async function refresh(offset=0){
   if(token){
    const u=new URL(api);
    u.search=new URLSearchParams({author:'list',visibility:hiddenList?'hidden':'published',offset:String(pageOffset),game:gameFilter.value,mode:modeFilter.value,type:typeFilter.value});
-   const d=await sendAuthor(u.href,{},token);
+   const d=await authorized(u.href,{},token);
+   if(n!==seq||currentSession()?.id!==token)return;
+   if(!authorId){activate(currentSession());renderLogin();moderationBar()}
    if(d.records.some(r=>r.gift_id))await catalog();
    items=d.records.filter(publicRow);more=d.more;
   }else items=await get(gameFilter.value,modeFilter.value,typeFilter.value);
-  if(n!==seq||token!==authorToken)return;
+  if(n!==seq||token!==authorId)return;
   if(!items.length&&pageOffset&&!more)return refresh(pageOffset-50);
   list.replaceChildren(...items.map(moderateCard));
   if(!items.length)list.append(el('div','mu-share-empty',T('empty')));
@@ -462,7 +532,10 @@ async function refresh(offset=0){
   }
  }catch(err){
   if(n!==seq)return;
-  if(token&&[401,403].includes(err.status)){leaveAuthor('再ログインしてください。');return}
+  if(token&&[401,403].includes(err.status)){
+   if(!authorId)forgetSession(token);
+   leaveAuthor('再ログインしてください。');return;
+  }
   list.replaceChildren(el('div','mu-share-empty',T('error')));
  }
 }
@@ -502,7 +575,7 @@ function build(){if(dialog)return;
  formView=el('section','mu-share-view');let form=el('form','mu-share-form');score=el('div','mu-share-scorebox');nick=el('input');nick.type='text';nick.maxLength=16;nick.autocomplete='off';country=el('select');country.id='muSharedCountry';const unspecified=el('option','',T('unspecified'));unspecified.value='';country.append(unspecified);for(const c of Object.keys(COUNTRY_NAMES).sort((a,b)=>countryName(a).localeCompare(countryName(b),locales[locale()]))){const o=el('option','',countryLabel(c));o.value=c;country.append(o);}comment=el('textarea');comment.rows=3;comment.maxLength=80;countText=el('div','mu-share-count','0 / 80');comment.oninput=()=>{countText.textContent=Array.from(comment.value).length+' / 80';enable();};consent=el('input');consent.type='checkbox';consent.onchange=enable;let c=el('label','mu-share-consent');consentText=el('span','',T('consent'));c.append(consent,consentText);submit=el('button','mu-share-btn primary',T('submit'));submit.type='submit';status=el('div','mu-share-status');status.setAttribute('role','status');const commentField=field(T('comment'),comment);commentLabel=commentField.firstElementChild;form.append(topicField(),score,field(T('nickname'),nick),field(T('country'),country),commentField,countText,el('p','mu-share-safety',T('safety')),c,submit,status);
  form.onsubmit=async e=>{e.preventDefault();const gift=currentView==='gift',selected=giftSelection,record=active;if(busy||(comment.required&&!clean(comment.value))||!consent.checked||(gift?!canGift(selected):!eligible(record,game)||submitted(record)))return;let n=clean(nick.value),m=clean(comment.value);if(Array.from(n).length>16||Array.from(m).length>80||!safe(n)||!safe(m)){status.textContent=T('invalid');return;}busy=true;enable();try{if(gift){await postGift(selected,n,m,country.value);markGift(selected);}else{await post(record,n,m,country.value);mark(record);}nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=T('pending');busy=false;topic='feedback';view('list');}catch(e){if(e.message==='giftDuplicate')markGift(selected);else if(e.message==='duplicate')mark(record);status.textContent=T(WORDS[e.message]?e.message:'error');}finally{busy=false;enable();}};
  formView.append(form,button(T('back'),()=>view('list')));banner=el('div','mu-share-banner',T('banner'));banner.setAttribute('aria-live','polite');scroll.append(banner,actions,listView,formView);inner.append(head,scroll);dialog.append(inner);doc.body.append(dialog);
- dialog.addEventListener('close',()=>{resetModeration();if(!authorToken)renderLogin();const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
+ dialog.addEventListener('close',()=>{resetModeration();if(!authorId)renderLogin();const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
 }
 function open(which='list',record=null,from=null,preferred=''){build();if(busy)return;topic='feedback';active=eligible(record,game)?record:latest();origin=from;nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=T('banner');if(!dialog.open)dialog.showModal();view(which,preferred);}
 function openGift(id){if(isLearning||busy)return false;open('gift',null,null,id);return true;}
