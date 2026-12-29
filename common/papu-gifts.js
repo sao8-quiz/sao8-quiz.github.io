@@ -6,11 +6,17 @@ const items=Object.entries(data).map(([id,g])=>{
  const place=g.places[i],product=g.names[i],close=['片づける','Put away','收起','收起','치우기','Guardar'][i];
  return [place,product,id,place+' · '+product,{close,place,product,art:g.img}];
 });
+const rare={"papu-rare-hummingbird":{"sender":"papu","rare":true,"names":["金のハチドリ","Golden Hummingbird","金色蜂鳥","金色蜂鸟","황금 벌새","Colibrí dorado"],"places":["パプちゃん","Papu","帕普","帕普","파푸","Papu"],"img":"/common/papu-rare-hummingbird.svg","size":"contain","pos":"center"},"papu-rare-alpaca":{"sender":"papu","rare":true,"names":["金のアルパカ","Golden Alpaca","金色羊駝","金色羊驼","황금 알파카","Alpaca dorada"],"places":["パプちゃん","Papu","帕普","帕普","파푸","Papu"],"img":"/common/papu-rare-alpaca.svg","size":"contain","pos":"center"},"papu-rare-inti":{"sender":"papu","rare":true,"names":["金のインカ太陽神","Golden Inca Sun God","金色印加太陽神","金色印加太阳神","황금 잉카 태양신","Dios del Sol inca dorado"],"places":["パプちゃん","Papu","帕普","帕普","파푸","Papu"],"img":"/common/papu-rare-inti.svg","size":"contain","pos":"center"}};
+const rareItems=Object.entries(rare).map(([id,g])=>{
+ const place=g.places[i],product=g.names[i],close=['片づける','Collect','收藏','收藏','수집','Guardar'][i];
+ const line=['レアお土産が届いたよ！','A rare gift for you!','稀有伴手禮來了！','稀有伴手礼来了！','희귀 선물이에요!','¡Un regalo raro!'][i];
+ return [line,product,id,place+' · '+product,{rare:true,close,place,product}];
+});
 function paint(el,item){
  el.setAttribute('aria-label',item[3]);
  const icon=document.createElement('span');
  icon.style.cssText='display:block;width:100%;height:100%;pointer-events:none;background:center/contain no-repeat';
- icon.style.backgroundImage='url("'+data[item[2]].img+'")';el.appendChild(icon)
+ icon.style.backgroundImage='url("'+(data[item[2]]||rare[item[2]]).img+'")';el.appendChild(icon)
 }
-window.PapuGifts={items,rareItems:[],paint}
+window.PapuGifts={items,rareItems,paint}
 })();

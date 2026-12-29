@@ -35,10 +35,11 @@
 (function(){
   var C = window.TB_CONFIG || {};
   // Match the existing source game's purchase entitlement (same origin/browser).
-  const rareEntitlements={"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
+  // Papu remains unavailable until its purchase hash is configured.
+  const rareEntitlements={"papu":["sao8_south_america_papu_unlock",null],"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
   function rareUnlocked(sender){
     const entry=Object.prototype.hasOwnProperty.call(rareEntitlements,sender)?rareEntitlements[sender]:null;
-    if(!entry)return false;
+    if(!entry?.[1])return false;
     try{return localStorage.getItem(entry[0])===entry[1];}catch(e){return false;}
   }
   function rarePick(sender,normal,src,album,onGround){
@@ -714,14 +715,15 @@
     album.innerHTML='<summary id="muGiftOpen" class="official-link-trigger" aria-controls="muGiftPanel"><span></span><span class="official-link-caret" aria-hidden="true">▶</span></summary><section id="muGiftPanel"><header><b></b><output></output><button type="button">×</button></header><p aria-live="polite"></p><div id="muGiftGrid"></div><small></small></section>';
     const find=s=>album.querySelector(s), trigger=find('summary'),grid=find('#muGiftGrid'),info=find('p');
     const rt=[
-      ['通常のお土産','レアお土産','ほかの3人から金色のお土産を集めよう！','購入版で解放','入手可能','準備中','未解放','コンプリート'],
-      ['Souvenirs','Rare souvenirs','Collect gold souvenirs from the other three friends!','Unlock full version','Available','Coming soon','Locked','Complete'],
-      ['Recuerdos','Recuerdos raros','¡Colecciona recuerdos dorados de tus tres amigas!','Desbloquear versión completa','Disponible','Próximamente','Bloqueado','Completo'],
-      ['기념품','희귀 기념품','다른 세 친구의 황금 기념품을 모아요!','정식판에서 해제','획득 가능','준비 중','잠김','완료'],
-      ['一般伴手禮','稀有伴手禮','收集另外三位好友的金色伴手禮！','購買完整版解鎖','可以取得','準備中','未解鎖','收集完成'],
-      ['普通伴手礼','稀有伴手礼','收集另外三位好友的金色伴手礼！','购买完整版解锁','可以获取','准备中','未解锁','收集完成']
+      ['通常のお土産','レアお土産','ほかの4人から金色のお土産を集めよう！','購入版で解放','入手可能','準備中','未解放','コンプリート'],
+      ['Souvenirs','Rare souvenirs','Collect gold souvenirs from the other four friends!','Unlock full version','Available','Coming soon','Locked','Complete'],
+      ['Recuerdos','Recuerdos raros','¡Colecciona recuerdos dorados de tus cuatro amigas!','Desbloquear versión completa','Disponible','Próximamente','Bloqueado','Completo'],
+      ['기념품','희귀 기념품','다른 네 친구의 황금 기념품을 모아요!','정식판에서 해제','획득 가능','준비 중','잠김','완료'],
+      ['一般伴手禮','稀有伴手禮','收集另外四位好友的金色伴手禮！','購買完整版解鎖','可以取得','準備中','未解鎖','收集完成'],
+      ['普通伴手礼','稀有伴手礼','收集另外四位好友的金色伴手礼！','购买完整版解锁','可以获取','准备中','未解锁','收集完成']
     ][localeIndex];
     const rareNames={
+      papu:['パプちゃん','Papu','Papu','파푸','帕普','帕普'],
       muse:['ミューちゃん','Mu','Mu','뮤','繆','缪'],
       sana:['サナちゃん','Sana','Sana','사나','莎娜','莎娜'],
       rock:['ロックちゃん','Rock','Rock','록','洛克','洛克'],
@@ -850,16 +852,32 @@
       }catch(e){rareVolatile=true;}
     }
     function missingRare(pool){readRare();return pool.filter(g=>!rareIds.includes(g[2]));}
+    const combined=document.createElement('span');
+    combined.id='muGiftCombined';
+    combined.style.cssText='display:block;font-size:.8em;text-align:right;white-space:nowrap;color:#fff1cd';
+    const counts=document.createElement('div');
+    const albumOutput=find('output');albumOutput.replaceWith(counts);
+    counts.append(albumOutput,combined);
+    function drawCombined(){
+      read();readRare();
+      const sources=C.friendKeys.map(k=>catalog(k));
+      const label=['合計','Total','Total','합계','合計','合计'][localeIndex];
+      if(sources.some(src=>!src)){combined.textContent=label+' …';return;}
+      const normal=new Set(sources.flatMap(src=>src.items.map(item=>item[2])));
+      const rare=new Set(sources.flatMap(src=>(src.rareItems||[]).map(item=>item[2])));
+      const owned=ids.filter(id=>normal.has(id)).length+rareIds.filter(id=>rare.has(id)).length;
+      combined.textContent=label+' '+owned+' / '+(normal.size+rare.size);
+    }
     function drawRare(){
       readRare();rareGrid.replaceChildren();
       let total=0;
-      for(const sender of C.friendKeys){if(sender==="papu")continue;
+      for(const sender of C.friendKeys){
         const src=catalog(sender),items=src?.rareItems||[],owned=items.filter(g=>rareIds.includes(g[2])).length,ready=rareUnlocked(sender);
         total+=owned;
         const group=document.createElement('section');group.className='muRareGroup';
         const head=document.createElement('div');head.className='muRareHeader';
         const name=document.createElement('span');name.textContent=rareNames[sender]?.[localeIndex]||sender;
-        const status=document.createElement('span');status.className='muRareStatus';status.textContent=owned+' / 3 · '+(items.length===0?rt[5]:owned===3?rt[7]:ready?rt[4]:rt[3]);
+        const status=document.createElement('span');status.className='muRareStatus';status.textContent=owned+' / 3 · '+(owned===3?rt[7]:!items.length||!rareEntitlements[sender]?.[1]?rt[5]:ready?rt[4]:rt[3]);
         head.append(name,status);group.append(head);
         const slots=document.createElement('div');slots.className='muRareSlots';
         for(let i=0;i<3;i++){
@@ -876,7 +894,7 @@
         }
         group.append(slots);rareGrid.append(group);
       }
-      find('output').textContent=total+' / '+(C.friendKeys.filter(k=>k!=='papu').length*3);
+      find('output').textContent=total+' / '+(C.friendKeys.length*3);
       find('small').textContent=rareVolatile?temporary:'';
       info.textContent=rt[2];
     }
@@ -886,6 +904,7 @@
       catch(e){volatile=true;}
     }
     function draw(){
+      drawCombined();
       ordinaryTab.setAttribute('aria-selected',String(!showRare));rareTab.setAttribute('aria-selected',String(showRare));
       grid.hidden=showRare;rareGrid.hidden=!showRare;
       if(showRare){postcard=null;cardButton.hidden=true;bragButton.hidden=true;drawRare();return;}
@@ -1015,7 +1034,7 @@
     ["sana","muse","rock","deep","papu"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
-      catalog.src="../common/"+key+"-gifts.js?v=rare2";
+      catalog.src="../common/"+key+"-gifts.js?v=rare3";
 
       document.head.appendChild(catalog);
     });

@@ -96,7 +96,7 @@ function clientId(){let id=read(clientKey,null);if(typeof id==='string'&&/^[0-9a
 function url(g){let c=GAMES[g],lang=locale();return '/'+(lang===1?c.english||c.path+'en.html':c.path)+(lang>1?'?lang='+locales[lang]:'');}
 const senderGames={muse:'usa-muse',sana:'japan-sana',rock:'europe-rock',deep:'asia-deep',papu:'south-america-papu'};
 let giftCatalog=null,giftLoading=null;
-async function catalog(){if(giftCatalog)return giftCatalog;if(!giftLoading)giftLoading=fetch('/common/gift-catalog.json?v=papu1',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('error');return r.json();}).then(d=>{giftCatalog=d;return d;}).finally(()=>giftLoading=null);return giftLoading;}
+async function catalog(){if(giftCatalog)return giftCatalog;if(!giftLoading)giftLoading=fetch('/common/gift-catalog.json?v=papu2',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('error');return r.json();}).then(d=>{giftCatalog=d;return d;}).finally(()=>giftLoading=null);return giftLoading;}
 const giftData=id=>typeof id==='string'&&giftCatalog&&Object.prototype.hasOwnProperty.call(giftCatalog,id)?giftCatalog[id]:null;
 const giftName=id=>giftData(id)?.names[locale()]||'';
 const giftSentKey='quiz-shared.gift-sent.v1.'+game;
