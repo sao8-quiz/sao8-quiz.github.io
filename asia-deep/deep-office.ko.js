@@ -11,6 +11,7 @@
   launch.innerHTML = '<video muted playsinline preload="none" poster="deep-office.webp?v=3" aria-hidden="true"></video><span aria-hidden="true">▶</span>';
   launch.style.cssText = 'display:flex;flex-direction:column;padding:0;aspect-ratio:auto;height:auto';
   launch.querySelector('span').style.cssText = 'position:static;width:100%;height:16px;aspect-ratio:auto;border-radius:0;font-size:10px';
+  const videoUrl = 'deep-office.mp4?v=5';
   const preview = launch.querySelector('video');
   preview.style.cssText = 'height:auto;aspect-ratio:3/2;object-fit:contain';
   const modal = document.createElement('dialog');
@@ -39,7 +40,7 @@
   seek.setAttribute('aria-label', label('재생 위치','Seek','播放位置'));
   const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
   function render() {
-    const paused = player.paused || player.ended;
+    const paused = player.paused || player.ended || !!player.error;
     toggle.textContent = paused ? '▶︎' : 'Ⅱ';
     toggle.setAttribute('aria-label', paused ? label('재생','Play','播放') : label('일시 정지','Pause','暫停'));
     sound.textContent = player.muted ? '🔇' : '🔊';
@@ -54,38 +55,57 @@
     seek.setAttribute('aria-valuetext', time.textContent);
   }
   toggle.onclick = () => {
-    if (player.paused || player.ended) player.play().catch(render);
+    if (player.paused || player.ended || player.error) {
+      if (player.error) {
+        const resumeAt = player.currentTime;
+        player.load();
+        if (resumeAt > 0) player.addEventListener('loadedmetadata', () => {
+          if (resumeAt < player.duration) player.currentTime = resumeAt;
+        }, {once:true});
+      } else if (player.ended) player.currentTime = 0;
+      player.play().catch(render);
+    }
     else player.pause();
   };
   sound.onclick = () => { player.muted = !player.muted; };
   seek.oninput = () => { player.currentTime = Number(seek.value); };
-  for (const event of ['play','pause','ended','volumechange']) player.addEventListener(event,render);
+  for (const event of ['play','pause','ended','volumechange','error']) player.addEventListener(event,render);
   for (const event of ['durationchange','timeupdate','seeked']) player.addEventListener(event,progress);
   render();
   progress();
   document.body.append(modal);
+  let previewSession = false;
   function sync() {
-    if (profile.hidden || !launch.isConnected || modal.open || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const header = profile.querySelector('.deep-intro');
+    if (profile.hidden || !header) {
+      previewSession = false;
       preview.pause();
       return;
     }
-    if (!preview.src) preview.src='deep-office.mp4?v=4';
-    preview.muted=true;
-    preview.currentTime=0;
-    preview.play().catch(()=>{});
+    if (!header.contains(launch)) header.append(launch);
+    if (modal.open || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      preview.pause();
+      return;
+    }
+    // Begin once per profile opening, not on every mutation or visibility change.
+    if (!previewSession) {
+      previewSession = true;
+      if (!preview.getAttribute('src')) preview.src = videoUrl;
+      else if (preview.error) preview.load();
+      else if (preview.currentTime > 0) preview.currentTime = 0;
+    }
+    preview.muted = true;
+    if (preview.paused && !preview.ended && !preview.error) preview.play().catch(()=>{});
   }
-  new MutationObserver(()=>{
-    const header=profile.querySelector(".deep-intro");
-    if (header && !profile.hidden && !header.contains(launch)) header.append(launch);
-    sync();
-  }).observe(profile,{childList:true,attributes:true,attributeFilter:["hidden"]});
+  new MutationObserver(sync).observe(profile,{childList:true,attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',sync);
   launch.onclick=()=>{
     preview.pause();
     modal.showModal();
-    if (!player.src) player.src='deep-office.mp4?v=4';
-    player.currentTime=0;
-    player.play().catch(()=>{});
+    if (!player.getAttribute('src')) player.src = videoUrl;
+    else if (player.error) player.load();
+    if (player.currentTime > 0) player.currentTime = 0;
+    player.play().catch(render);
   };
   const close=modal.querySelector('button');
   close.setAttribute('aria-label',en?'Close video':'동영상 닫기');
@@ -94,5 +114,6 @@
     e.stopPropagation();
     if(e.target===modal)modal.close();
   };
-  modal.onclose=()=>{player.pause(); launch.focus({preventScroll:true})};
+  modal.onclose=()=>{player.pause(); sync(); launch.focus({preventScroll:true})};
+  sync();
 })();
