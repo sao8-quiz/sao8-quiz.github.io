@@ -89,3 +89,14 @@
 .qs-gift-preview .qs-gift-display{margin:7px 0 0}
 .qs-gift-preview .qs-gift-art{width:78px}
 .qs-title-latest.qs-latest-rare{background:linear-gradient(145deg,#79541f,#243351);border-color:#ffda7d}
+
+#muSharedDialog .qs-topics{margin:0;padding:0;border:0;min-width:0}
+#muSharedDialog .qs-topics legend{font:700 13px/1.4 system-ui;color:#ffe2a2;padding:0 0 6px}
+#muSharedDialog .qs-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#muSharedDialog .qs-topic-grid button{font:700 13px/1.25 system-ui;min-width:0;padding:7px 3px;overflow-wrap:anywhere;white-space:normal;min-height:38px}
+#muSharedDialog .qs-topic-grid button[aria-pressed=true]{color:#29200d;background:linear-gradient(#ffe8ac,#efc979);border-color:#ffecbd}
+#muSharedDialog .qs-public{font:600 12px/1.5 system-ui;margin:8px 0 0;color:#ffe7ad;background:#071c3c9c;padding:7px 10px;border-left:3px solid #efc979;border-radius:3px 7px 7px 3px}
+#muSharedDialog .qs-topic-label{color:#ffe6ab;border-color:#dfb65e;background:#40341c}
+#muSharedDialog .mu-share-banner[hidden]{display:none}
+#muSharedDialog .mu-share-actions button[hidden]{display:none!important}
+#muSharedDialog .mu-share-actions .mu-share-btn{min-width:0;overflow-wrap:anywhere;white-space:normal}
