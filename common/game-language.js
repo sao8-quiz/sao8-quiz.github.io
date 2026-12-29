@@ -1,7 +1,7 @@
 // Bounded suffixes let GA4 report game languages by event name even without
 // custom dimensions. Never use the browser locale or arbitrary URL values.
 (() => {
-  const codes = new Map(['ja','en','zh-TW','zh-CN','ko','es'].map(code =>
+  const codes = new Map(['ja','en','zh-TW','zh-CN','ko','es','pt-BR','fr','de'].map(code =>
     [code, code.toLowerCase().replace('-', '_')]));
   const game = location.pathname.split('/')[1].replace(/-en$/, '');
   const current = () => document.documentElement.lang;

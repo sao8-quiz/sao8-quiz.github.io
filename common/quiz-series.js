@@ -5,7 +5,7 @@ window.mountQuizSeries = function(button, host = null) {
   const togglePop = pop ? button.onclick : null;
   const current = location.pathname.split('/')[1].replace(/-en$/, '');
   const cn=new URLSearchParams(location.search).get('lang')==='zh-CN';
-  const lang = document.documentElement.lang.startsWith('en') ? 1 :
+  const lang = (window.QuizLocale||document.documentElement.lang.startsWith('en')) ? 1 :
     cn || new URLSearchParams(location.search).get('lang') === 'zh-TW' ? 2 : 0;
   const tr = (ja,en,tw) => [ja,en,tw][lang];
   const study = [

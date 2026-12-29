@@ -103,7 +103,7 @@
     const [jp,,en,,,ko,,tw,,cn=tw]=rows[index];
     rows.push([jp,name,en,english,spanish,ko,korean,tw,traditional,cn,simplified]);
   });
-  const locale=new URLSearchParams(location.search).get('lang') || (/en\.html$/.test(location.pathname)?'en':'ja');
+  const locale=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de)$/,'en') || (/en\.html$/.test(location.pathname)?'en':'ja');
   const items=rows.map(([jp,item,en,food,es,ko,kItem,tw,tItem,cn=tw,cItem=tItem],i)=>{
     const labels={
       ja:[jp+'からだよ！',item+'をどうぞ！','サナちゃんのおみやげ：'+jp+'・'+item,'片づける'],

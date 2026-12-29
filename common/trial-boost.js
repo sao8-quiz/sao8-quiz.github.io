@@ -248,7 +248,7 @@
     const deep=['asia-deep','south-america-papu'].includes(C.site);
     const profile=art.querySelector(deep?'#deepAbout':'#titleProfile');
     if(!profile) return;
-    const lang=new URLSearchParams(location.search).get('lang') || (/ko\.html$/.test(location.pathname)?'ko':EN?'en':'ja');
+    const lang=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de)$/,'en') || (/ko\.html$/.test(location.pathname)?'ko':EN?'en':'ja');
     const [label,hint,close,temporary]=({
       ja:['お土産コレクション','説明を読んで×で片づけると、ここに並ぶよ。','閉じる','この画面を開いている間だけ記録します'],
       en:['Gift collection','Tap a gift to read about it, then tap × to collect it.','Close','Saved only until this page closes'],
@@ -263,7 +263,7 @@
       try{
         if(window['ga-disable-G-2HFKTQ0J86'] || typeof window.gtag!=='function')return;
         if(localStorage.getItem('sao8_own_visit')==='1')return;
-        const params={game_id:C.site,quiz_language:['ja','en','es','ko','zh-TW','zh-CN'][localeIndex]};
+        const params={game_id:C.site,quiz_language:window.QuizLocale?.locale||['ja','en','es','ko','zh-TW','zh-CN'][localeIndex]};
         if(id)params.gift_id=id;
         window.gtag('event',event,params);
       }catch(e){ /* Analytics must never interrupt play. */ }
@@ -891,10 +891,10 @@
       const parent=opener.closest('dialog');
       opener.disabled=true;
       try{
-        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=shared1') : deep ? await import('../asia-deep/postcard.js?v=shared1') : rock ? await import('../europe-rock/postcard.js?v=shared1') : sana ? await import('../japan-sana/postcard.js?v=shared1') : await import('../usa-muse/postcard.js?v=shared1');
+        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=world1') : deep ? await import('../asia-deep/postcard.js?v=world1') : rock ? await import('../europe-rock/postcard.js?v=world1') : sana ? await import('../japan-sana/postcard.js?v=world1') : await import('../usa-muse/postcard.js?v=world1');
         if(!opener.isConnected||document.getElementById('muCardDialog'))return;
         if(parent?!parent.open:(!album.open||postcard!==selected))return;
-        const ready=mod.openCard(selected,lang,opener);
+        const ready=mod.openCard(selected,window.QuizLocale?.locale||lang,opener);
         const dialog=document.getElementById('muCardDialog');
         await ready;
         // An error or early dismissal leaves no visible postcard.

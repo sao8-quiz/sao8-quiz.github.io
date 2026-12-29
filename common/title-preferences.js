@@ -8,6 +8,17 @@
   const locale=new URLSearchParams(location.search).get('lang');
   const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
   const supported=!!area||['asia-deep','south-america-papu'].includes(base);
+  const extra={'pt-BR':'Português (Brasil)',fr:'Français',de:'Deutsch'};
+  const added=supported&&Object.hasOwn(extra,locale)&&location.pathname.endsWith('/en.html');
+  if(added&&!document.querySelector('script[data-quiz-locale]')){
+   for(const id of ['locale-'+locale,'quiz-locale']){
+    const script=document.createElement('script');
+    script.async=false;
+    script.dataset.quizLocale=id;
+    script.src='../common/'+id+'.js?v=1';
+    document.head.append(script);
+   }
+  }
   const spanish=supported&&locale==='es'&&location.pathname.endsWith('/en.html');
   if(spanish&&!document.querySelector('script[data-quiz-es]')){
    for(const id of [base==='south-america-papu'?'es-papu':'es-'+(area||'asia'),'quiz-es']){
@@ -40,16 +51,24 @@
   }
   if(area||deep){
    function shortcut(){
-    if(!spanish&&!cn&&locale!=='zh-TW'&&!korean&&!(deep&&document.documentElement.lang==='ko'))return;
+    if(!added&&!spanish&&!cn&&locale!=='zh-TW'&&!korean&&!(deep&&document.documentElement.lang==='ko'))return;
     for(const a of document.querySelectorAll('.us-switch,#mapLangSwitch')){
-     if(spanish||korean||deep&&document.documentElement.lang==='ko'){
-      const target=new URL(spanish?'./':'en.html?lang=es',location.href);
+     if(spanish||added){
+      const next={es:'pt-BR','pt-BR':'fr',fr:'de',de:'ja'}[locale];
+      const target=new URL(next==='ja'?'./':'en.html?lang='+next,location.href);
+      if(base!=='usa-muse')target.searchParams.set('play','1');
+      a.href=target.href;a.lang=a.hreflang=next;a.title=extra[next]||'日本語';
+      a.setAttribute('aria-label',a.title);a.textContent=next==='ja'?'日':next.slice(0,2).toUpperCase();
+      continue;
+     }
+     if(korean||deep&&document.documentElement.lang==='ko'){
+      const target=new URL('en.html?lang=es',location.href);
       if(base!=='usa-muse')target.searchParams.set('play','1');
       a.href=target.href;
-      a.lang=a.hreflang=spanish?'ja':'es';
-      a.title=spanish?'日本語':'Español';
+      a.lang=a.hreflang='es';
+      a.title='Español';
       a.setAttribute('aria-label',a.title);
-      a.textContent=spanish?'日':'ES';
+      a.textContent='ES';
       continue;
      }
      const url=new URL(korean?'./':cn?(deep?'ko.html':'en.html?lang=ko'):'./?lang=zh-CN',location.href);
@@ -79,14 +98,14 @@
    return;
   }
   if(!link||document.getElementById('quizLanguage'))return;
-  const current=spanish?'es':cn?'zh-CN':korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
+  const current=added?locale:spanish?'es':cn?'zh-CN':korean||deep&&document.documentElement.lang==='ko'?'ko':document.documentElement.lang.startsWith('en')?'en':
    new URLSearchParams(location.search).get('lang')==='zh-TW'?'zh-TW':'ja';
   const names={ja:'日本語',en:'English','zh-TW':'繁體中文'};
   if(deep||area){names['zh-CN']='简体中文';names.ko='한국어'}
-  if(supported)names.es='Español';
+  if(supported)Object.assign(names,{es:'Español'},extra);
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
-  const flags={es:'🇪🇸','zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
-  const label={es:'Idioma','zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
+  const flags={'pt-BR':'🇧🇷',fr:'🇫🇷',de:'🇩🇪',es:'🇪🇸','zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
+  const label={'pt-BR':'Idioma',fr:'Langue',de:'Sprache',es:'Idioma','zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
   let stack=link.parentElement;
   if(legacy){
    const head=document.querySelector('.header'), old=document.getElementById('themeBtn');
@@ -147,7 +166,8 @@
   box.title=label;
   const visible=document.createElement('bdi');
   visible.setAttribute('aria-hidden','true');
-  visible.textContent='🌐 '+names[current];
+  visible.textContent='🌐 '+(current==='pt-BR'?'PT-BR':names[current]);
+  if(added)box.style.setProperty('font-size','min(2.25cqw,14px)','important');
   const select=document.createElement('select');
   select.id='quizLanguage';
   select.setAttribute('aria-label',label);
@@ -160,7 +180,7 @@
    const to=select.value;
    if(to===current||!choices.includes(to))return;
    const url=new URL('/'+base+'/'+(to==='en'?'en.html':to==='ko'?(deep?'ko.html':'en.html'):''),location.href);
-   if(to==='es'){url.pathname+='en.html';url.searchParams.set('lang','es')}
+   if(to==='es'||Object.hasOwn(extra,to)){url.pathname+='en.html';url.searchParams.set('lang',to)}
    if(to==='ko'&&!deep)url.searchParams.set('lang','ko');
    if(to==='zh-TW'||to==='zh-CN')url.searchParams.set('lang',to);
    location.assign(url.href);

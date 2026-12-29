@@ -111,7 +111,7 @@
     names.forEach((name,i)=>row[2+2*i]=name);
     rows.push(row);
   });
-  const locale=new URLSearchParams(location.search).get('lang') || (/en\.html$/.test(location.pathname)?'en':'ja');
+  const locale=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de)$/,'en') || (/en\.html$/.test(location.pathname)?'en':'ja');
   const items=rows.map(([id,jp,item,en,food,sp,es,ko,kItem,tw,tItem,cn,cItem],i)=>{
     const labels={
       ja:[jp+'から♪',item,'ロックちゃんのおみやげ：'+jp+'・'+item,'片づける'],

@@ -286,7 +286,7 @@
     schedule();
   }
   setupSwan();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es','pt-BR','fr','de'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     null, // Render the language instructions in the active locale.
     ['地図クイズ','光る国を見て三択で答えます。国旗・首都・シルエットの問題、逆引きもあります。'],

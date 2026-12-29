@@ -40,7 +40,7 @@
   }
   function language(){
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang||(location.pathname.endsWith('/en.html')?'en':'ja');
-    const k=lang==='zh-TW'||lang==='zh-Hant'?'tw':lang==='zh-CN'||lang==='zh-Hans'?'cn':lang==='ko'?'ko':lang==='es'?'es':lang==='en'?'en':'ja';
+    const k=lang==='zh-TW'||lang==='zh-Hant'?'tw':lang==='zh-CN'||lang==='zh-Hans'?'cn':lang==='ko'?'ko':lang==='es'?'es':['pt-BR','fr','de','en'].includes(lang)?'en':'ja';
     if(['cn','ko','es'].includes(k))return extraLanguage(k);
     const idx=['ja','en','tw'].indexOf(k),t=TEXT[k],x=EXTRAS[k];
     const area=cfg.area[idx],unit=site==='japan-sana'?'各都道府県':'各国・地域';

@@ -170,7 +170,12 @@ const css=`
 `;
 export async function openCard(d,lang,opener){
  if(document.getElementById('muCardDialog'))return;
- const t=Object.prototype.hasOwnProperty.call(strings,lang)?strings[lang]:strings.ja;
+ const local=window.QuizLocale?.locale===lang?window.QuizLocale:null;
+ if(local){
+  const tr=local.translate;
+  d={...d,product:tr(d.product),place:tr(d.place),fact:tr(d.fact)};
+ }
+ const t=local?local.cardLabels:Object.prototype.hasOwnProperty.call(strings,lang)?strings[lang]:strings.ja;
  const dialog=document.createElement('dialog');
  dialog.id='muCardDialog';dialog.lang=lang;dialog.setAttribute('aria-labelledby','muCardTitle');
  dialog.innerHTML=`
@@ -200,7 +205,7 @@ export async function openCard(d,lang,opener){
  },{once:true});
  document.body.append(dialog);
  try{dialog.showModal()}catch(e){dialog.remove();throw e}
- const path=['en','es','ko'].includes(lang)?'en.html':'';
+ const path=local?'en.html':['en','es','ko'].includes(lang)?'en.html':'';
  const url='https://sao8-quiz.github.io/usa-muse/'+path+(lang==='ja'?'':'?lang='+encodeURIComponent(lang));
  const text=t[3]+(d.rare?' ✦ '+d.rareEntry[0]:'')+' ✈️\n'+d.place+' · '+d.product+'\n'+d.fact+'\n'+t[4];
  const message=text+'\n'+url;
@@ -227,13 +232,13 @@ export async function openCard(d,lang,opener){
    };
   }
   const manual=q('details'),guide=q('.muGuide');
-  q('summary').textContent=manualLabels[lang]||manualLabels.ja;
+  q('summary').textContent=local?t[18]:manualLabels[lang]||manualLabels.ja;
   note.textContent=t[10];
   // File sharing support alone does not mean X is available in the system share sheet.
   const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   if(!mobile){
-   const [openX,attach]=desktopLabels[lang]||desktopLabels.ja;
+   const [openX,attach]=local?[t[7],'③ '+t[10]]:desktopLabels[lang]||desktopLabels.ja;
    save.textContent='① '+t[5];save.onclick=null;
    intent.textContent='② '+openX;
    const files=document.createElement('div');
