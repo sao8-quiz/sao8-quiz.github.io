@@ -1,7 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 348" preserveAspectRatio="none">
  <defs>
   <linearGradient id="sea" x2="0" y2="1">
-    <stop stop-color="#228889"/><stop offset=".16" stop-color="#064951"/><stop offset=".46" stop-color="#032b3c"/><stop offset=".83" stop-color="#074455"/><stop offset="1" stop-color="#186b71"/>
+    <stop stop-color="#72e5ce" stop-opacity=".49"/>
+    <stop offset=".18" stop-color="#005452" stop-opacity=".34"/>
+    <stop offset=".5" stop-color="#003b43" stop-opacity=".39"/>
+    <stop offset=".8" stop-color="#005655" stop-opacity=".30"/>
+    <stop offset="1" stop-color="#007b78" stop-opacity=".52"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".34" stop-color="#fff">
+    <stop stop-color="#eaffff" stop-opacity=".19"/>
+    <stop offset=".28" stop-color="#eaffff" stop-opacity=".04"/>
+    <stop offset=".29" stop-color="#eaffff" stop-opacity=".14"/>
+    <stop offset=".36" stop-color="#eaffff" stop-opacity="0"/>
+    <stop offset=".75" stop-color="#eaffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#eaffff" stop-opacity=".12"/>
   </linearGradient>
   <linearGradient id="brass" x2="0.17" y2="1">
     <stop stop-color="#fcdd75"/><stop offset=".18" stop-color="#fff1a5"/><stop offset=".27" stop-color="#d6832b"/><stop offset=".46" stop-color="#f2a540"/><stop offset=".67" stop-color="#fff0a3"/><stop offset=".81" stop-color="#ffcc55"/><stop offset="1" stop-color="#a76721"/>
@@ -18,6 +30,7 @@
   </g>
  </defs>
  <use href="#outline" fill="url(#sea)" stroke="#653b1d" stroke-width="11"/>
+ <use href="#outline" fill="url(#sheen)"/>
  <use href="#outline" fill="none" stroke="url(#brass)" stroke-width="7"/>
  <use href="#outline" fill="none" stroke="#ffe79e" stroke-opacity=".62" stroke-width="2" transform="translate(450 173) scale(.979 .945) translate(-450 -173)"/>
  <use href="#scroll"/><use href="#scroll" transform="translate(900) scale(-1 1)"/>

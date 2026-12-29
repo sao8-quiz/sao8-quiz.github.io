@@ -52,6 +52,12 @@
 .qs-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:8px}
 .qs-refresh{width:100%;margin-bottom:9px;min-height:32px!important}
 .qs-game-link{display:inline-block;color:#ffdc92!important;text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:800;margin:0 0 7px;overflow-wrap:anywhere}
+/* Match Muse's title layout. Keep the visitor close button below the taller Deep/Papu menu. */
+#deepTitle #deepTrialBadge{left:auto;right:0;top:72.5%;width:24%}
+#deepTitle #deepBadge,#rockTitle #rockPaidBadge{left:auto;right:-.8%;top:72.5%;width:22.5%}
+#deepTitle #deepFriend{left:4%;top:76.5%;width:46%}
+#deepTitle #deepFriend .fr-close{top:-.4cqw}
+#deepTitle .deep-gift-tip{left:4%;right:auto;top:94%;width:46%}
 .qs-title-latest{position:absolute;z-index:6;box-sizing:border-box;min-height:6cqw;padding:1.2cqw 1.6cqw;background:linear-gradient(#234b76,#0b214c);box-shadow:0 2px 8px #0008;color:#fff2ce;border:1px solid #e1c077;border-radius:7px;display:flex;flex-direction:column;gap:.5cqw;text-align:left;cursor:pointer;font:700 clamp(9px,2.4cqw,16px)/1.2 system-ui,sans-serif;overflow:hidden}
 .qs-title-latest[hidden]{display:none!important}
 .qs-title-latest strong{color:#ffdc91;font-size:.86em}

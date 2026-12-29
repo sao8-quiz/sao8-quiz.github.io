@@ -13,7 +13,7 @@
 #deepActor#deepActor[data-pose=visit] .sprite{background:url(./papu/peace.webp) center bottom/contain no-repeat!important}
 
 @font-face{font-family:Papu;src:url(title.woff) format('woff');font-weight:700;font-display:swap}
-.crest{position:absolute;width:94%;height:20.25%;top:12.15%;left:3%;background:url(wave-title.svg) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3cae)}
+.crest{position:absolute;width:94%;height:20.25%;top:12.15%;left:3%;background:url(wave-title.svg?v=glass1) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3c55)}
 .deep-art .papu-heading{margin:0;position:absolute;top:13.45%;width:100%;display:grid;justify-items:center;line-height:1;pointer-events:none;font-family:Papu,"Yu Mincho",serif}
 .deep-art .papu-heading span{display:block;position:relative;white-space:nowrap;text-align:center}
 .deep-art .papu-heading .by{font-size:5.1cqw;line-height:1.2;letter-spacing:.025em;padding-left:.85em;color:#fff4ce;paint-order:stroke fill;-webkit-text-stroke:.85cqw #271005;text-shadow:0 .65cqw .4cqw #1e0801,0 0 2cqw #ffc25a}
@@ -33,3 +33,4 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 #deepLooks [data-look=auto] span{background:url(./papu/basic.webp) center/contain no-repeat!important}
 .trip-label{font:bold 19px sans-serif;text-anchor:middle;paint-order:stroke;stroke:#032c29;stroke-width:4;fill:#ffda70}
 @media (min-width:560px){#deepTitle .deep-art{min-height:min(100dvh,190vw)}}
+#deepTitle .deep-menu #muGiftOpen + #deepAbout{grid-column:auto}
