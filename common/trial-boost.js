@@ -248,7 +248,7 @@
     const deep=['asia-deep','south-america-papu'].includes(C.site);
     const profile=art.querySelector(deep?'#deepAbout':'#titleProfile');
     if(!profile) return;
-    const lang=new URLSearchParams(location.search).get('lang') || (EN?'en':'ja');
+    const lang=new URLSearchParams(location.search).get('lang') || (/ko\.html$/.test(location.pathname)?'ko':EN?'en':'ja');
     const [label,hint,close,temporary]=({
       ja:['お土産コレクション','説明を読んで×で片づけると、ここに並ぶよ。','閉じる','この画面を開いている間だけ記録します'],
       en:['Gift collection','Tap a gift to read about it, then tap × to collect it.','Close','Saved only until this page closes'],
@@ -271,6 +271,37 @@
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
     const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
     const facts = {
+      "papu-CO": ["セヌーの人々が伝えてきた帽子だよ。\n草の繊維を白と黒に編み、渦巻きに縫うんだ。", "Zenú artisans braid dark and pale fibres.\nThey sew the braid into a spiral.", "El pueblo zenú trenza fibras claras y oscuras.\nLuego cose la trenza en espiral.", "세누족은 밝고 어두운 풀 섬유를 땋아\n나선형으로 돌려 가며 꿰매요.", "塞努人將深淺兩色的草纖維編成帶子，\n再沿著螺旋縫成一頂帽子。", "塞努人将深浅两色的草纤维编成带子，\n再沿着螺旋缝成一顶帽子。"],
+      "papu-CO-travel": ["ムソの鉱山で採れる緑の宝石だよ。\n原石の色やひびを見て、磨く形を決めるんだ。", "Muzo is famous for green emeralds.\nCutters study each stone before shaping it.", "Muzo es famoso por sus esmeraldas.\nEl tallador estudia la piedra antes de cortarla.", "무소 광산은 에메랄드로 유명해요.\n원석의 빛깔과 균열을 보고 모양을 정해요.", "穆索以盛產祖母綠聞名。\n工匠依原石的顏色和裂紋決定切法。", "穆索以盛产祖母绿闻名。\n工匠依原石的颜色和裂纹决定切法。"],
+      "papu-VE": ["コンゴウインコの羽の青は、色素の青じゃないよ。\n羽の細かな構造が青い光を散らすんだ。", "A macaw’s blue comes from tiny structures.\nThey scatter blue light in the feathers.", "El azul del guacamayo no viene de un pigmento.\nLa estructura de la pluma dispersa la luz azul.", "금강앵무의 파란색은 색소가 아니에요.\n깃털의 미세한 구조가 푸른빛을 흩뜨려요.", "金剛鸚鵡的藍色並非來自藍色色素。\n羽毛的細微結構會散射藍光。", "金刚鹦鹉的蓝色并非来自蓝色色素。\n羽毛的细微结构会散射蓝光。"],
+      "papu-VE-travel": ["先住民の時代から続くトウモロコシ料理だよ。\n丸く平たく焼き、切れ目に具を詰めるんだ。", "Arepas have Indigenous roots.\nGrill round corn cakes and split them to fill.", "La arepa tiene raíces indígenas.\nSe asa la masa de maíz y se abre para rellenarla.", "원주민에게서 전해진 옥수수 요리예요.\n둥글납작하게 구워 갈라서 속을 채워요.", "這道玉米餅源自原住民的飲食傳統。\n烤成扁圓形後，從側面切開填入餡料。", "这道玉米饼源自原住民的饮食传统。\n烤成扁圆形后，从侧面切开填入馅料。"],
+      "papu-GY": ["ガイアナの国花は、大きな葉を浮かべる水草だよ。\n最初の夜は白い花が、次の夜には桃色になるよ。", "Guyana’s national flower opens white.\nOn its second night it turns pink.", "La flor nacional de Guyana se abre blanca.\nLa segunda noche se vuelve rosada.", "가이아나의 국화는 첫날 밤엔 하얗고\n다음 날 밤에는 분홍빛으로 변해요.", "蓋亞那的國花在第一晚綻放白花，\n到了第二晚，花瓣就變成粉紅色。", "圭亚那的国花在第一晚绽放白花，\n到了第二晚，花瓣就变成粉红色。"],
+      "papu-GY-travel": ["熱帯雨林を流れるポタロ川にある滝だよ。\n水が一気に約226メートルも落ちるんだ。", "The Potaro River runs through rainforest.\nAt Kaieteur it plunges 226 m in one drop.", "El río Potaro atraviesa la selva.\nEn Kaieteur cae 226 m de un solo salto.", "열대 우림을 흐르는 포타로강의 폭포예요.\n물이 한 번에 약 226m나 떨어져요.", "波塔羅河流經熱帶雨林，\n在這裡一口氣垂直落下約226公尺。", "波塔罗河流经热带雨林，\n在这里一口气垂直落下约226公尺。"],
+      "papu-SR": ["森の奥の村を結ぶ道は、川なんだ。\n大木の幹をくりぬいて丸木舟を作るよ。", "Rivers link villages deep in the forest.\nBoatbuilders hollow a single log for a canoe.", "Los ríos unen las aldeas de la selva.\nSe ahueca un solo tronco para hacer la canoa.", "숲속 마을을 잇는 길은 강이에요.\n큰 나무 한 그루를 파내 통나무배를 만들어요.", "河流連接著森林深處的村落。\n工匠挖空一整根樹幹，做成獨木舟。", "河流连接着森林深处的村落。\n工匠挖空一整根树干，做成独木舟。"],
+      "papu-SR-travel": ["旧市街には、植民地時代の木の家が残るよ。\n欧州の建築様式と地元の木工技術が出合ったんだ。", "Old Paramaribo’s wooden houses combine\nEuropean designs with local craftsmanship.", "Las casas de madera de Paramaribo combinan\ndiseños europeos con carpintería local.", "파라마리보 구시가지의 목조 주택에는\n유럽식 설계와 현지 목공 기술이 어우러져요.", "帕拉馬里博老城的木造房屋，\n融合了歐洲建築風格和當地木工技術。", "帕拉马里博老城的木造房屋，\n融合了欧洲建筑风格和当地木工技术。"],
+      "papu-GF": ["フランス領ギアナの砂浜は産卵場所のひとつ。\n母ガメは後ろ足で砂を掘り、卵を産むよ。", "Green turtles nest on Guiana’s beaches.\nMothers dig egg chambers with rear flippers.", "En las playas de Guayana Francesa, las tortugas\nverdes cavan el nido con las aletas traseras.", "프랑스령 기아나의 해변에서 어미 거북은\n뒷지느러미로 모래를 파고 알을 낳아요.", "法屬圭亞那的海灘是綠蠵龜的產卵地。\n母龜用後鰭挖出沙坑，再產下龜卵。", "法属圭亚那的海滩是绿蠵龟的产卵地。\n母龟用后鳍挖出沙坑，再产下龟卵。"],
+      "papu-GF-travel": ["クールーの宇宙基地は赤道のすぐ近く。\n東に打ち上げると地球の自転が後押しするよ。", "Kourou lies close to the equator.\nEarth’s spin gives eastbound rockets a boost.", "Kurú está cerca del ecuador.\nLa rotación terrestre impulsa los vuelos al este.", "쿠루 우주 기지는 적도 가까이에 있어요.\n동쪽으로 쏘면 지구 자전의 도움을 받아요.", "庫魯太空中心靠近赤道，\n向東發射火箭能借助地球自轉的力量。", "库鲁太空中心靠近赤道，\n向东发射火箭能借助地球自转的力量。"],
+      "papu-EC": ["ガラパゴス諸島で見られる鳥だよ。\n青い足を片方ずつ高く上げて相手に見せるんだ。", "In the Galápagos, blue-footed boobies court\nby lifting one bright blue foot at a time.", "En las Galápagos, el piquero de patas azules\ncorteja alzando una pata y luego la otra.", "갈라파고스의 푸른발얼가니새는 구애할 때\n파란 발을 한쪽씩 높이 들어 보여 줘요.", "加拉巴哥群島的藍腳鰹鳥求偶時，\n會輪流高抬雙腳，展示鮮豔的藍色。", "加拉巴哥群岛的蓝脚鲣鸟求偶时，\n会轮流高擡双脚，展示鲜艳的蓝色。"],
+      "papu-EC-travel": ["国名のエクアドルはスペイン語で「赤道」。\n記念碑は18世紀の測量隊の功績をたたえているよ。", "Ecuador means “equator” in Spanish.\nThe monument honours an 18th-century survey.", "Ecuador debe su nombre a la línea ecuatorial.\nEl monumento recuerda la misión del siglo XVIII.", "에콰도르는 스페인어로 적도라는 뜻이에요.\n기념비는 18세기 측량대의 업적을 기려요.", "厄瓜多在西班牙語中意為赤道。\n紀念碑表揚了18世紀測量隊的貢獻。", "厄瓜多尔在西班牙语中意为赤道。\n纪念碑表扬了18世纪测量队的贡献。"],
+      "papu-PE": ["アンデスでは昔からアルパカを飼ってきたよ。\n柔らかな毛を紡ぎ、暖かい布を織るんだ。", "Andean herders have long raised alpacas.\nTheir soft fleece is spun and woven into cloth.", "En los Andes se crían alpacas desde hace siglos.\nSe hila su fibra suave para tejer ropa de abrigo.", "안데스에서는 오래전부터 알파카를 길러\n부드러운 털로 실을 잣고 천을 짰어요.", "安地斯山區很早就有人飼養羊駝。\n人們將柔軟的毛紡成線，再織成保暖的布。", "安地斯山区很早就有人饲养羊驼。\n人们将柔软的毛纺成线，再织成保暖的布。"],
+      "papu-PE-travel": ["15世紀、インカの人々が山の尾根に築いたよ。\n石をぴたりと合わせ、すき間のない壁を造ったんだ。", "The Inca built this mountain site in the 1400s.\nMany stones fit together without mortar.", "Los incas la levantaron en el siglo XV.\nMuchas piedras encajan sin usar mortero.", "15세기에 잉카인들이 산등성이에 지었어요.\n돌을 정교하게 맞춰 벽을 쌓았어요.", "15世紀，印加人在山脊上建城。\n許多石牆不用灰漿，石塊也能緊密咬合。", "15世纪，印加人在山脊上建城。\n许多石墙不用灰浆，石块也能紧密咬合。"],
+      "papu-BR": ["オオハシのくちばしには血管がいっぱい。\n暑いときは血流を増やして熱を逃がすよ。", "A toucan’s bill is full of blood vessels.\nMore blood flows through it to shed heat.", "El pico del tucán tiene muchos vasos sanguíneos.\nCon calor, aumenta el flujo para enfriarse.", "큰부리새의 부리에는 혈관이 많아요.\n더울 때는 피를 더 많이 보내 열을 식혀요.", "巨嘴鳥的喙裡布滿血管。\n天熱時，牠會增加流到喙部的血液來散熱。", "巨嘴鸟的喙里布满血管。\n天热时，牠会增加流到喙部的血液来散热。"],
+      "papu-BR-travel": ["サンバのリズムを刻む手で持つ太鼓だよ。\n皮をたたき、手首を返して金属の小皿を鳴らすよ。", "This hand drum keeps time in samba.\nTap the skin and twist your wrist to jingle.", "El pandeiro marca el ritmo de la samba.\nSe golpea el parche y se agitan las sonajas.", "삼바의 장단을 맞추는 손북이에요.\n가죽을 두드리고 손목을 돌려 쇳조각을 울려요.", "這種手鼓為森巴舞打拍子。\n手指敲鼓面，手腕轉動時金屬片便會響。", "这种手鼓为森巴舞打拍子。\n手指敲鼓面，手腕转动时金属片便会响。"],
+      "papu-BR-coffee": ["豆はコーヒーの赤い実の中にある種だよ。\nブラジルでは実を丸ごと天日で干す方法もあるよ。", "Coffee beans are seeds inside a fruit.\nSome Brazilian growers sun-dry the fruit whole.", "El grano es la semilla del fruto del café.\nEn Brasil también se seca el fruto entero al sol.", "커피콩은 커피 열매 안의 씨앗이에요.\n브라질에서는 열매를 통째로 햇볕에 말리기도 해요.", "咖啡豆其實是果實裡的種子。\n巴西有些農家把整顆咖啡果放在陽光下曬乾。", "咖啡豆其实是果实里的种子。\n巴西有些农家把整颗咖啡果放在阳光下晒干。"],
+      "papu-BO": ["アンデスの高地で寒さをしのぐ帽子だよ。\n耳あてまで編み込み、あごの下でひもを結ぶんだ。", "A chullo keeps out the Andean cold.\nIts knitted earflaps tie under the chin.", "El chullo protege del frío de los Andes.\nSus orejeras se atan bajo la barbilla.", "안데스 고원의 추위를 막아 주는 모자예요.\n귀덮개까지 떠서 턱 밑에 끈을 묶어요.", "這種帽子能抵擋安地斯高原的寒風。\n織出護耳後，再把帶子繫在下巴下方。", "这种帽子能抵挡安地斯高原的寒风。\n织出护耳后，再把带子系在下巴下方。"],
+      "papu-BO-travel": ["大昔の湖が干上がり、白い塩の大地が残ったよ。\n雨で浅く水がたまると、空を映す鏡になるんだ。", "Ancient lakes dried up and left a salt flat.\nA thin layer of rainwater mirrors the sky.", "Antiguos lagos se secaron y dejaron el salar.\nUna fina capa de agua refleja el cielo.", "옛 호수가 말라 하얀 소금 평원이 남았어요.\n빗물이 얕게 고이면 하늘을 비추는 거울이 돼요.", "古代湖泊乾涸後留下白色鹽原。\n雨水積成薄薄一層，就像鏡子映出天空。", "古代湖泊干涸后留下白色盐原。\n雨水积成薄薄一层，就像镜子映出天空。"],
+      "papu-PY": ["名前はグアラニー語で「クモの巣」の意味。\n放射状に張った糸に、針で模様をかがるよ。", "Ñandutí means “spiderweb” in Guaraní.\nLacemakers stitch patterns over radial threads.", "Ñandutí significa «tela de araña» en guaraní.\nSe borda sobre hilos radiales.", "과라니어로 거미줄이라는 뜻이에요.\n방사형으로 펼친 실에 바늘로 무늬를 놓아요.", "名字在瓜拉尼語中意為蜘蛛網。\n工匠沿著放射狀的底線，用針繡出花紋。", "名字在瓜拉尼语中意为蜘蛛网。\n工匠沿着放射状的底线，用针绣出花纹。"],
+      "papu-PY-travel": ["キャッサバの根から取ったでんぷんに、\nチーズや卵を混ぜ、輪の形にして焼くパンだよ。", "Mix cassava starch with cheese and eggs.\nShape the dough into rings and bake.", "Lleva almidón de mandioca, queso y huevo.\nSe forman aros y se hornean.", "카사바 뿌리의 전분에 치즈와 달걀을 섞어\n고리 모양으로 빚은 뒤 구워요.", "把樹薯澱粉、起司和雞蛋揉成麵糰，\n再捏成圓環，放進烤箱烘烤。", "把树薯淀粉、起司和鸡蛋揉成面团，\n再捏成圆环，放进烤箱烘烤。"],
+      "papu-CL": ["チリのアンデス山脈で採れる青い石だよ。\n夜空の星のような金色の粒は、黄鉄鉱なんだ。", "Chile’s Andes yield deep blue lapis lazuli.\nThe gold flecks are tiny grains of pyrite.", "En los Andes chilenos se extrae lapislázuli.\nSus puntos dorados son granos de pirita.", "칠레 안데스산맥에서 나는 푸른 돌이에요.\n별처럼 반짝이는 금빛 알갱이는 황철석이에요.", "智利的安地斯山脈出產青金石。\n石頭裡像星星一樣的金色斑點是黃鐵礦。", "智利的安地斯山脉出产青金石。\n石头里像星星一样的金色斑点是黄铁矿。"],
+      "papu-CL-travel": ["ラパ・ヌイ島の人々が祖先を表した石像だよ。\n多くは火山灰が固まった岩を彫って作られたよ。", "Moai honour Rapa Nui ancestors.\nMost were carved from hardened volcanic ash.", "Los moáis representan a los ancestros.\nLa mayoría se talló en toba volcánica.", "라파누이 사람들이 조상을 기려 만든 석상이에요.\n대부분 화산재가 굳은 암석을 깎아 만들었어요.", "拉帕努伊人雕刻石像來紀念祖先。\n多數石像用火山灰凝固而成的岩石雕成。", "拉帕努伊人雕刻石像来纪念祖先。\n多数石像用火山灰凝固而成的岩石雕成。"],
+      "papu-AR": ["ひょうたんを乾かし、中をくりぬいて器にするよ。\n茶葉をこす穴のついたストローで飲むんだ。", "A dried, hollow gourd becomes a mate cup.\nA filter in the straw keeps out the leaves.", "Se seca y vacía una calabaza para hacer el mate.\nLa bombilla filtra las hojas al beber.", "박을 말리고 속을 파내 잔을 만들어요.\n거름망이 달린 빨대로 찻잎을 걸러 마셔요.", "把葫蘆曬乾挖空，做成馬黛茶杯。\n用末端有濾孔的吸管喝，就能濾掉茶葉。", "把葫芦晒干挖空，做成马黛茶杯。\n用末端有滤孔的吸管喝，就能滤掉茶叶。"],
+      "papu-AR-travel": ["ドイツ生まれの楽器が海を渡り、タンゴの主役に。\n蛇腹を押し引きすると、空気で金属の舌が震えるよ。", "Born in Germany, it became a voice of tango.\nAir from the bellows vibrates metal reeds.", "Nació en Alemania y se hizo parte del tango.\nEl aire del fuelle hace vibrar lengüetas metálicas.", "독일에서 태어나 탱고를 대표하는 악기가 됐어요.\n풀무의 바람이 금속 떨림판을 울려요.", "這件樂器從德國傳來，成了探戈的主角。\n推拉風箱，氣流就會帶動金屬簧片振動。", "这件乐器从德国传来，成了探戈的主角。\n推拉风箱，气流就会带动金属簧片振动。"],
+      "papu-UY": ["牛乳と砂糖を煮詰めたクリームを、\n丸い焼き菓子で挟むよ。チョコで包むことも！", "Milk and sugar cook down into dulce de leche.\nSpread it between two biscuits.", "Se cuecen leche y azúcar a fuego lento.\nEl dulce de leche se pone entre dos tapas.", "우유와 설탕을 졸여 만든 크림을 과자 사이에 넣고\n겉에 초콜릿을 입히기도 해요.", "把牛奶和糖熬成牛奶糖醬，夾在兩片餅乾中間，\n有時還會裹上一層巧克力。", "把牛奶和糖熬成牛奶糖酱，夹在两片饼干中间，\n有时还会裹上一层巧克力。"],
+      "papu-UY-travel": ["1930年、初のサッカーＷ杯が開かれたよ。\n首都での決勝で、地元ウルグアイが初代王者に！", "Uruguay hosted the first World Cup in 1930.\nThe home team won the final in Montevideo.", "Uruguay organizó el primer Mundial en 1930.\nGanó la final en Montevideo.", "1930년 첫 월드컵이 우루과이에서 열렸어요.\n수도에서 열린 결승에서 개최국이 우승했어요.", "1930年，烏拉圭主辦首屆世界盃足球賽。\n地主隊在首都贏得決賽，成為首屆冠軍！", "1930年，乌拉圭主办首届世界杯足球赛。\n地主队在首都赢得决赛，成为首届冠军！"],
+      "papu-rare-hummingbird": ["花の前で羽を八の字に動かし、\n空中に止まって蜜を吸うよ。", "Its wings trace a figure eight.\nIt hovers to sip nectar.", "Sus alas dibujan un ocho.\nAsí flota para beber néctar.", "날개로 8자를 그리며 날아\n공중에 멈춰 꿀을 빨아요.", "雙翅劃出八字形，\n就能停在空中吸花蜜。", "双翅划出八字形，\n就能停在空中吸花蜜。"],
+      "papu-rare-alpaca": ["アンデスで育てられてきたよ。\n毛は白や茶、黒など色とりどり。", "Raised high in the Andes,\nits fleece can be white, brown or black.", "Se cría en los Andes.\nSu lana puede ser blanca, parda o negra.", "안데스에서 길러 왔어요.\n털빛은 흰색, 갈색, 검은색 등 다양해요.", "羊駝在安地斯高原長大，\n毛色有白、棕、黑等多種。", "羊驼在安地斯高原长大，\n毛色有白、棕、黑等多种。"],
+      "papu-rare-inti": ["インカの太陽神の名はインティ。\nクスコでは今も太陽祭を開くよ。", "Inti was the Inca sun god.\nCusco still holds a festival in his honour.", "Inti era el dios solar inca.\nCusco aún celebra el Inti Raymi.", "잉카의 태양신은 인티예요.\n쿠스코에서는 지금도 태양제를 열어요.", "印加太陽神名叫因蒂。\n庫斯科至今仍舉辦太陽祭。", "印加太阳神名叫因蒂。\n库斯科至今仍举办太阳祭。"],
+
       "muse-AK-travel": ["1925年、雪に閉ざされたノームへ。犬ぞりのリレーで血清を届けたよ。","In 1925, dog teams relayed serum to snowbound Nome.","En 1925, trineos de perros llevaron suero a Nome.","1925년 개썰매가 릴레이로 놈에 혈청을 전했어요.","1925年，狗拉雪橇接力把血清送到諾姆。","1925年，狗拉雪橇接力把血清送到诺姆。"],
       "muse-AL-travel": ["1959年に州花になったツバキ。冬の庭をピンクや赤に染めるよ。","This winter bloomer became the state flower in 1959.","Esta flor de invierno es la flor estatal desde 1959.","1959년 주화로 지정된 겨울꽃이에요.","這朵冬花在1959年成為州花。","这朵冬花在1959年成为州花。"],
       "muse-AR-travel": ["ダイヤモンド・クレーター州立公園では、自分で掘り当てた宝石を持ち帰れるよ。","At Crater of Diamonds State Park, finders keep their gems.","En el parque Cráter de Diamantes puedes quedarte con las gemas que halles.","다이아몬드 분화구 주립공원에서는 찾은 보석을 가져갈 수 있어요.","在鑽石坑州立公園，挖到的寶石可以帶回家。","在钻石坑州立公园，挖到的宝石可以带回家。"],
@@ -683,6 +714,8 @@
     #muRareGrid .muRareName{font-size:clamp(9px,2.5cqw,14px);font-weight:700;overflow-wrap:anywhere;text-align:center}
     #muRareGrid .muRareLock{position:absolute;top:.6cqw;right:.7cqw;font-size:clamp(9px,2.8cqw,15px)}
     #muRareDetail{width:min(84vw,340px);max-width:90vw;border:1.5px solid #e9bd69;border-radius:15px;background:radial-gradient(ellipse at 50% 25%,#46496a,#0e2241 70%);color:#ffe9af;padding:18px;text-align:center;box-shadow:0 0 30px #eab44355}
+    #muGiftPanel .papuFact,#muRareDetail .papuFact{display:block;white-space:pre-line;text-wrap:wrap;line-height:1.48;font-size:clamp(11px,3.05cqw,20px)}
+    #muRareDetail .papuFact{font-size:clamp(11px,3.25vw,15px);margin:10px auto 0}
     #muRareDetail::backdrop{background:#000a}
     #muRareDetail h2{font:800 19px/1.4 system-ui;margin:0 0 12px}
     #muRareDetail .muRareLarge{display:block;width:min(200px,57vw);aspect-ratio:1;position:relative;margin:0 auto;filter:drop-shadow(0 0 12px #e7b03d88)}
@@ -741,9 +774,10 @@
     rareLarge.className='muRareLarge';rareDismiss.type='button';rareDismiss.textContent=close;rareDismiss.onclick=()=>rareDetail.close();
     const bragLabel=['🎁 お土産自慢を投稿','🎁 Share a souvenir','🎁 Compartir recuerdo','🎁 기념품 자랑','🎁 分享伴手禮','🎁 分享伴手礼'][localeIndex];
     const rareBrag=document.createElement('button');rareBrag.type='button';rareBrag.textContent=bragLabel;rareBrag.className='muGiftBrag';
-    rareDetail.append(rareHeading,rareLarge,rareBrag,rareDismiss);album.append(rareDetail);
+    const rareFact=document.createElement('span');rareFact.className='papuFact';
+    rareDetail.append(rareHeading,rareLarge,rareFact,rareBrag,rareDismiss);album.append(rareDetail);
     function brag(id){if(!window.QuizShared?.openGift)return;const wasOpen=rareDetail.open;if(wasOpen)rareDetail.close();album.open=false;if(!window.QuizShared.openGift(id)){album.open=true;}}
-    function openRare(src,item){rareHeading.textContent=item[4].product;rareLarge.replaceChildren();src.paint(rareLarge,item);rareBrag.onclick=()=>brag(item[2]);rareBrag.hidden=!window.QuizShared?.openGift;rareDetail.showModal();track('rare_gift_album_view',item[2]);}
+    function openRare(src,item){rareHeading.textContent=item[4].product;rareFact.textContent=facts[item[2]]?.[localeIndex]||"";rareFact.style.display=rareFact.textContent?"block":"none";rareLarge.replaceChildren();src.paint(rareLarge,item);rareBrag.onclick=()=>brag(item[2]);rareBrag.hidden=!window.QuizShared?.openGift;rareDetail.showModal();track('rare_gift_album_view',item[2]);}
     // Only a newly collected rare item opens this confirmation. Nothing is
     // posted without the existing community form and the player's consent.
     let rareAcquired=null,acquiredTimer=0;
@@ -936,8 +970,14 @@
           const heading=document.createElement('strong');
           const caption=deep&&lang==='es'?place.textContent:item[4].place;
           heading.textContent=caption+' · '+item[4].product;
-          info.replaceChildren(heading,facts[id]?.[localeIndex] || item[3]);
-          postcard={id,...item[4],place:caption,product:product.textContent,fact:facts[id]?.[localeIndex] || item[3]};
+          const fact=facts[id]?.[localeIndex] || item[3];
+          if(id.startsWith('papu-')){
+            const lines=document.createElement('span');
+            lines.className='papuFact';
+            lines.textContent=fact;
+            info.replaceChildren(heading,lines);
+          }else info.replaceChildren(heading,fact);
+          postcard={id,...item[4],place:caption,product:product.textContent,fact:fact.replace('\n',['en','es','ko'].includes(lang)?' ':'')};
           cardButton.hidden=false;bragButton.hidden=!window.QuizShared?.openGift;
           track('gift_album_item_view',id);
           const keepVisible=()=>{
