@@ -3313,18 +3313,20 @@ b.addEventListener('click',function(){
 
 <script>(function(){
 const $=id=>document.getElementById(id),title=$('deepTitle'),panel=$('deepPanel'),art=$('deepTitleArt'),badge=$('deepBadge');
-const original=art.src,sailor="./sailor.webp";const qipao="./qipao.webp",lookbackArt="./lookback.webp",aoDaiBlack="./ao-dai-black.webp";
-const wardrobes=[original,lookbackArt,qipao,sailor,aoDaiBlack],wardrobeNames=["아오자이","아오자이 옆모습","치파오","세일러복",window.deepMotion?.aoDaiTitle()||"꽃 자수 검은 아오자이"];const purchased=panel.dataset.paid==='true';
+const original=art.src,sailor="./sailor.webp";const qipao="./qipao.webp",lookbackArt="./lookback.webp",aoDaiBlack="./ao-dai-black.webp",aoDaiBlackSide="./ao-dai-black-lookback.webp";
+const blackSideNames={ja:'花刺繍の黒アオザイ（横向き）',en:'Black embroidered Ao dai (side view)',ko:'꽃 자수 검은 아오자이 (옆모습)','zh-TW':'花卉刺繡黑色奧黛（側面）','zh-CN':'花卉刺绣黑色奥黛（侧面）',es:'Áo dài negro bordado (vista lateral)'};
+const blackSideName=blackSideNames[new URLSearchParams(location.search).get("lang")||document.documentElement.lang]||blackSideNames.en;
+const wardrobes=[original,lookbackArt,qipao,sailor,aoDaiBlack,aoDaiBlackSide],wardrobeNames=["아오자이","아오자이 옆모습","치파오","세일러복",window.deepMotion?.aoDaiTitle()||"꽃 자수 검은 아오자이",blackSideName];const purchased=panel.dataset.paid==='true';
 const secretPoses=[
   {src:'./whale.webp',name:'고래와 앉아 있기'},
   {src:'./salute.webp',name:'세일러복을 입고 윙크하며 경례하기'}
 ];
 let secret=null,wardrobeIndex=0,voice=false;
-const isLookback=()=>!secret&&wardrobes[wardrobeIndex]===lookbackArt;
+const isLookback=()=>!secret&&[lookbackArt,aoDaiBlackSide].includes(wardrobes[wardrobeIndex]);
 function titleChoices(){
   const sailorReady=purchased&&window.deepMotion?.sailorUnlocked();
   const outfits=[0,1];
-  if(window.deepMotion?.aoDaiUnlocked())outfits.push(4);
+  if(window.deepMotion?.aoDaiUnlocked())outfits.push(4,5);
   if(purchased)outfits.push(2);
   if(sailorReady)outfits.push(3);
   return {outfits,rare:sailorReady?secretPoses:secretPoses.slice(0,1)};
@@ -3366,7 +3368,7 @@ const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',isLookback());
-  wink.style.visibility=secret||wardrobes[wardrobeIndex]===aoDaiBlack?'hidden':'visible';
+  wink.style.visibility=secret||[aoDaiBlack,aoDaiBlackSide].includes(wardrobes[wardrobeIndex])?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(secret){secret=null;stopVoice();applyWardrobe()}});
