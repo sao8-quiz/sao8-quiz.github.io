@@ -1,0 +1,13 @@
+.papu-remove{display:grid;gap:1em;text-align:left;line-height:1.55}
+.papu-remove section h3,.papu-remove p{margin:0}
+.papu-remove section h3{color:#ffdf94;font-size:1.06em}
+.papu-remove .save-warning{background:#553821;color:#fff1c7;padding:.75em;border-radius:.6em;border:1px solid #cd985d}
+.papu-address{display:flex;flex-wrap:wrap;gap:.45em;margin-top:.5em}
+.papu-address input,.papu-address button{width:auto;min-width:0;border:1px solid #bfa569;border-radius:.55em;padding:.65em;font:inherit;font-size:.88em;flex:1 1 auto;user-select:text}
+.papu-address input{width:9em;background:#042624;color:white}
+.papu-address button{background:#ffda88;color:#102d28;font-weight:bold}
+#papu-remove{background:#0a3937;color:#fff1dc;border:1px solid #d8a884}
+#remove-guide{max-width:min(90vw,460px);max-height:86dvh;box-sizing:border-box;border-radius:16px;border:1px solid #d8a884;background:#093733;color:white;padding:0 18px 18px}
+#remove-guide::backdrop{background:#001814cc}
+#remove-guide form{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#093733;padding:12px 0}
+#remove-guide form button{width:auto;padding:4px 12px}
