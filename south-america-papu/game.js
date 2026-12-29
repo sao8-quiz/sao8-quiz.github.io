@@ -64,6 +64,7 @@ function title(){
   <div id="hello">${act('diary',`<span class="portrait"><img src="papu/basic.webp" alt=""></span><span><b>${t('diary')}</b>${message}</span>`,'message panel')}
   ${act('hide','×','dismiss panel',`aria-label="${t('close')}"`)}</div>
   ${[[13,23],[67,18],[17,30],[49,34],[10,36],[94,57],[55,64],[60,74],[90,22],[8,53],[94,35],[81,29]].map(([x,y],i)=>`<span class="glint" aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${i%3+1.7}cqw;animation-delay:-${i*.73}s">✦</span>`).join('')}</div>`;
+  syncPapuInstall();
   screenArea.querySelector('select').onchange=e=>{s.lang=lang=Number(e.target.value);save();title()};
 }
 function panel(k,body,cls=''){
@@ -303,7 +304,7 @@ function startMode(m){
 function action(k){
   const [op,val]=k.split('-');if(op!=='guess'&&op!=='skip'&&op!=='sound')fx();
   switch(op){
-    case 'install':showPapuInstall();break;
+    case 'install':startPapuInstall();break;
     case 'home':title();break;
     case 'start':s.round?play():choose();break;
     case 'close':popup.close();break;

@@ -7,35 +7,69 @@ const installCopy=[
  ['앱 설치','설치됨','게임 주소 복사','복사됨','⋮ → 전송, 저장, 공유 → 페이지를 앱으로 설치.','… → 앱 → 이 사이트를 앱으로 설치.','바탕 화면에 아이콘이 없나요?','아래 주소를 입력하고 파푸 메뉴에서 바탕 화면 바로가기를 만드세요.','공유 → 홈 화면에 추가 → 추가. 웹 앱으로 열기가 있으면 켜세요.','⋮ → 홈 화면에 추가 → 설치 또는 바로가기 만들기.','삭제 방법','PC는 앱 메뉴에서 제거하고 휴대폰은 아이콘을 길게 눌러 삭제하세요. 기록이 사라질 수 있습니다.','아래 브라우저별 안내를 확인하세요.'],
  ['Instalar la aplicación','Aplicación instalada','Copiar URL del juego','Copiada','⋮ → Enviar, guardar y compartir → Instalar página como aplicación.','… → Aplicaciones → Instalar este sitio como una aplicación.','¿Falta el icono en el escritorio?','Escribe la dirección indicada y crea un acceso directo desde el menú de Papu.','Compartir → Añadir a pantalla de inicio → Añadir. Activa Abrir como app web si aparece.','⋮ → Añadir a pantalla de inicio → Instalar o Crear acceso directo.','Desinstalar','Usa el menú de la aplicación en el PC o mantén pulsado el icono en el móvil. Podrías perder tu progreso.','Sigue las instrucciones de tu navegador.']
 ];
-let papuPrompt=null,papuInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const papuDesktop=!(navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1));
+const pcLabels=['PCにインストール','Install on PC','安裝到電腦','安装到电脑','PC에 설치','Instalar en PC'];
+const moreLabels=['インストール方法','Instructions','安裝方式','安装方式','설치 방법','Cómo instalar'];
+const pageLabels=['専用インストールページを開く','Open install page','開啟安裝頁面','打开安装页面','설치 페이지 열기','Abrir página de instalación'];
+const readyLabels=['準備ができました。上のボタンを押してください。','Ready. Press the button above.','準備好了，請按上方按鈕。','准备好了，请按上方按钮。','준비되었습니다. 위 버튼을 누르세요.','Listo. Pulsa el botón de arriba.'];
+const waitLabels=['確認画面が開かないときは、専用ページか下の手順をお試しください。','If no prompt opens, try the install page or instructions below.','若未顯示提示，請開啟安裝頁面或查看下方說明。','若未显示提示，请打开安装页面或查看下方说明。','창이 뜨지 않으면 설치 페이지나 아래 안내를 이용하세요.','Si no aparece el aviso, usa la página de instalación o las instrucciones.'];
+const cancelledLabels=['インストールをキャンセルしました。','Installation cancelled.','已取消安裝。','已取消安装。','설치를 취소했습니다.','Instalación cancelada.'];
+const dedicated=document.documentElement.hasAttribute('data-installer');
+let papuPrompt=null,papuBusy=false,papuInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const installLang=()=>dedicated?0:lang;
 function syncPapuInstall(){
- const b=document.getElementById('papu-install');
- if(!b)return;
- b.disabled=papuInstalled;
- b.textContent=installCopy[lang][papuInstalled?1:0]
+ const tile=document.querySelector('[data-do="install"]'),b=document.getElementById('papu-install');
+ if(!tile&&!b)return;
+ const l=installLang(),a=installCopy[l];
+ if(tile&&papuDesktop)tile.textContent=papuInstalled?a[1]:pcLabels[l];
+ if(tile)tile.disabled=papuBusy;
+ if(b){
+  b.disabled=papuInstalled||papuBusy;
+  b.textContent=papuInstalled?a[1]:papuDesktop?'💻 '+pcLabels[l]:a[0];
+  const note=document.getElementById('install-note');
+  if(note)note.textContent=papuInstalled?a[1]:papuPrompt?readyLabels[l]:dedicated||!papuDesktop?a[12]:waitLabels[l];
+ }
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();papuPrompt=e;syncPapuInstall()});
 window.addEventListener('appinstalled',()=>{papuInstalled=true;papuPrompt=null;syncPapuInstall()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn);
+async function startPapuInstall(){
+ if(papuBusy)return;
+ if(papuInstalled||!papuPrompt){
+  if(!dedicated&&!document.getElementById('papu-install')?.closest('dialog[open]'))showPapuInstall();
+  else {syncPapuInstall();const details=document.getElementById('papu-help');if(details)details.open=true}
+  return
+ }
+ const request=papuPrompt;
+ papuPrompt=null;papuBusy=true;
+ let cancelled=false,failed=false;
+ try{
+  const result=request.prompt();
+  syncPapuInstall();
+  await result;
+  cancelled=(await request.userChoice).outcome==='dismissed';
+ }catch{failed=true}
+ finally{papuBusy=false;syncPapuInstall()}
+ if(!papuInstalled&&(cancelled||failed)){
+  if(!dedicated&&!document.getElementById('papu-install')?.closest('dialog[open]'))showPapuInstall();
+  const note=document.getElementById('install-note');
+  if(note&&cancelled)note.textContent=cancelledLabels[installLang()];
+ }
+}
 function showPapuInstall(){
  const a=installCopy[lang],url='https://sao8-quiz.github.io/south-america-papu/';
  const pc='<section><h3>Windows · Chrome</h3><p>'+a[4]+'</p></section><section><h3>Windows · Edge</h3><p>'+a[5]+'</p></section><section><h3>'+a[6]+'</h3><p>'+a[7]+'</p><p style="user-select:text">Chrome → <code>chrome://apps</code><br>Edge → <code>edge://apps</code></p></section>';
  const mobile='<section><h3>iPhone / iPad · Safari</h3><p>'+a[8]+'</p></section><section><h3>Android · Chrome</h3><p>'+a[9]+'</p></section>';
- const touch=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent);
- panel('install','<div style="display:flex;align-items:center;gap:3cqw"><img width="64" height="64" style="border-radius:18%" src="papu-192.png" alt=""><b>'+document.title+'</b></div><button class="btn warm" id="papu-install"></button><p role="status" id="install-note" hidden></p>'+(touch?mobile+pc:pc+mobile)+'<button id="copy-game" class="btn">'+a[2]+'</button><input readonly hidden aria-label="URL" value="'+url+'"><details><summary>'+a[10]+'</summary><p class="note">'+a[11]+'</p></details>');
+ const link=papuDesktop&&!papuInstalled?'<a class="btn" href="./install.html" target="_blank" rel="noopener">'+pageLabels[lang]+'</a>':'';
+ panel('install','<div style="display:flex;align-items:center;gap:3cqw"><img width="64" height="64" style="border-radius:18%" src="papu-192.png" alt=""><b>'+document.title+'</b></div><button class="btn warm" id="papu-install"></button><p role="status" id="install-note"></p>'+link+'<details id="papu-help" '+(!papuDesktop?'open':'')+'><summary>'+moreLabels[lang]+'</summary>'+(papuDesktop?pc+mobile:mobile+pc)+'</details><button id="copy-game" class="btn">'+a[2]+'</button><input readonly hidden aria-label="URL" value="'+url+'"><details><summary>'+a[10]+'</summary><p class="note">'+a[11]+'</p></details>');
  syncPapuInstall();
- const note=popup.querySelector('#install-note');
- popup.querySelector('#papu-install').onclick=async()=>{
-  const e=papuPrompt;
-  note.hidden=true;
-  if(e){
-   papuPrompt=null;
-   try{await e.prompt();if((await e.userChoice).outcome==='accepted')return}catch{}
-  }
-  note.textContent=a[12];note.hidden=false;
- };
+ popup.querySelector('#papu-install').onclick=startPapuInstall;
  popup.querySelector('#copy-game').onclick=async e=>{
   const b=e.currentTarget;
   try{await navigator.clipboard.writeText(url);b.textContent=a[3]}catch{const input=b.nextElementSibling;input.hidden=false;input.select()}
  }
+}
+if(dedicated){
+ document.getElementById('papu-install').onclick=startPapuInstall;
+ syncPapuInstall()
 }
