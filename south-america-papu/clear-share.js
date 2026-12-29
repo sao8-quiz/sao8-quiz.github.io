@@ -64,7 +64,7 @@
   // USA and Japan originally tracked mistakes but not elapsed time. Track new
   // quiz runs only, without altering the game's saved progress or other apps.
   const timedEdition=path==='usa-muse'||path==='japan-sana';
-  const specialEdition=path==='europe-rock'||path==='south-america-papu'||timedEdition;
+  const specialEdition=path!=='south-america-papu'&&(path==='europe-rock'||timedEdition);
   const museTimingKey=path==='japan-sana'?'sana_clear_timing_v1':'muse_clear_timing_v1';
   let museTiming={runs:{},bests:{}}, museRunning=null, museClock=0, museLastSave='';
   if(timedEdition) {

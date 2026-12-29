@@ -8,7 +8,7 @@
 #deepActor span{display:block;position:absolute;inset:0;pointer-events:none}
 #deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830)}
 #deepActor .sprite{background:url('./actor-poses.webp') no-repeat;background-size:400% 300%}
-#deepActor[data-pose=idle] .sprite{background:transparent url('./actor.webp') no-repeat center bottom/132% auto}
+#deepActor[data-pose=idle] .sprite{background:transparent url('./papu/basic.webp') no-repeat center bottom/132% auto}
 #deepActor[data-pose=seated] .sprite{transform-origin:center bottom;scale:1.2;background:url("./actor-seated.webp") center bottom/contain no-repeat}
 #deepActor[data-pose=breather] .sprite{background:url("./actor-breather.webp") center bottom/contain no-repeat}
 #deepActor[data-pose=lotus] .sprite{background:transparent url('./actor-lotus.webp') no-repeat center bottom/contain}
@@ -51,7 +51,7 @@
 #deepLooks button:disabled small{color:#77532e}
 #deepLooks button:disabled span{filter:saturate(.58)}
 #deepLooks span{display:block;width:min(100%,95px,11vh);aspect-ratio:1;background:url('./actor-travel.webp') no-repeat 0 0/400% 300%}
-#deepLooks [data-look=auto] span{background:url('./actor.webp') center bottom/contain no-repeat}
+#deepLooks [data-look=auto] span{background:url('./papu/basic.webp') center bottom/contain no-repeat}
 #deepLooks [data-look=lotus] span{background:url('./actor-lotus.webp') center bottom/contain no-repeat}
 #deepLooks [data-look=sailor] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-sailor.webp') 0 0/300% 300% no-repeat}
 #deepLooks [data-look=sailor]:is(:disabled,[data-locked]) span{filter:brightness(0) opacity(.35)}
@@ -353,7 +353,7 @@
   }
   #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .figure::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:url('./actor.webp') no-repeat center bottom/132% auto;
+    background:url('./papu/basic.webp') no-repeat center bottom/132% auto;
     clip-path:polygon(16% 38%,26.5% 38%,28% 41%,30% 40%,31% 41%,30% 44%,29.3% 45.3%,26% 47.5%,16% 45%);
     transform-origin:27.5% 46%;
     animation:deepWave 19s ease-in-out infinite;
