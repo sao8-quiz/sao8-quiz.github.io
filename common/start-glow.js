@@ -63,7 +63,7 @@
   const source = document.currentScript;
   if (!source || !document.getElementById("completeCard") || !document.querySelector("#sanaStart,#museStart,#rockStart,#deepStart")) return;
   const script = document.createElement("script");
-  script.src = new URL(document.getElementById("deepStart") && document.documentElement.lang==='ko' ? "../asia-deep/clear-share.ko.js?v=1" : document.getElementById("deepStart") ? "character-clear-share.js?v=8" : document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
+  script.src = new URL(location.pathname.split('/')[1]==='south-america-papu'?'../south-america-papu/clear-share.js?v=1':document.getElementById("deepStart") && document.documentElement.lang==='ko' ? "../asia-deep/clear-share.ko.js?v=1" : document.getElementById("deepStart") ? "character-clear-share.js?v=8" : document.getElementById("sanaStart") ? "character-clear-share.js?v=7" : document.getElementById("museStart") ? "character-clear-share.js?v=6" : document.getElementById("rockStart") ? "character-clear-share.js?v=5" : "character-clear-share.js?v=4", source.src).href;
   document.head.appendChild(script);
 })();
 
@@ -434,14 +434,14 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(!tw)return;
   const script=document.createElement('script');
-  script.src=new URL('character-tw.js?v=3',document.currentScript.src).href;
+  script.src=new URL('character-tw.js?v=papu1',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
 
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=4';
+ script.src='../common/title-preferences.js?v=papu1';
  document.head.appendChild(script);
 })();
 
@@ -452,6 +452,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   "japan-sana": "サナちゃん 日本地図クイズ",
   "usa-muse": "ミューちゃん 全米地図クイズ",
   "europe-rock": "ロックちゃん 欧州地図クイズ",
+  "south-america-papu": "パプちゃん 南米地図クイズ",
   "asia-deep": "ディープちゃん アジア地図クイズ"
 }[location.pathname.split('/')[1]];
  if(!name)return;

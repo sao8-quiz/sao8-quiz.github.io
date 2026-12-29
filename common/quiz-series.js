@@ -18,7 +18,8 @@ window.mountQuizSeries = function(button, host = null) {
     ['usa-muse','ミューちゃん','Mu','繆'],
     ['japan-sana','サナちゃん','Sana','紗奈'],
     ['europe-rock','ロックちゃん','Rock','洛克'],
-    ['asia-deep','ディープちゃん','Deep','蒂普']
+    ['asia-deep','ディープちゃん','Deep','蒂普'],
+    ['south-america-papu','パプちゃん','Papu','帕普']
   ];
   const style = document.createElement('style');
   style.textContent = `
@@ -201,7 +202,7 @@ window.mountQuizSeries = function(button, host = null) {
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));
       }
-    }else if(group==='characters') journey.forEach((g,i)=>g[0]!==current&&row(g[0],g[lang+1],study[i][lang+1]+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
+    }else if(group==='characters') journey.forEach((g,i)=>g[0]!==current&&row(g[0],g[lang+1],(i===4?tr('南米','South America','南美洲'):study[i][lang+1])+tr('（マルチリンガル版）',' (Multilingual Edition)','（多語版）')));
     else {
       row('tokyo',tr('東京都地図クイズ（62市区町村）','Tokyo Map Quiz (Japanese)','東京都地圖測驗（日文）'),null,'');
       row('saitama',tr('埼玉県地図クイズ（63市町村）','Saitama Map Quiz (Japanese)','埼玉縣地圖測驗（日文）'),null,'');

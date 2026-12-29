@@ -1,23 +1,17 @@
-const cacheName='south-america-papu-v1';
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{
- const req=e.request;
- if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)||req.headers.has('range'))return;
- e.respondWith((async()=>{
-  try{
-   const res=await fetch(req);
-   if(res.ok&&res.type==='basic'){
-    const copy=res.clone();
-    try{await (await caches.open(cacheName)).put(req,copy)}catch{}
-   }
-   return res;
-  }catch(err){
-   const cache=await caches.open(cacheName);
-   const hit=await cache.match(req);
-   if(hit)return hit;
-   if(req.mode==='navigate')return await cache.match('./')||await cache.match('./index.html')||Response.error();
-   throw err
+importScripts('../common/quiz-update.js');
+const CACHE='south-america-papu-v126';const ASSETS=["./","./AR.svg","./BO.svg","./BR.svg","./CL.svg","./CO.svg","./EC.svg","./GF.svg","./GY.svg","./PE.svg","./PY.svg","./SR.svg","./UY.svg","./VE.svg","./actor.css","./actor.en.js","./actor.js","./actor.ko.js","./adventure/balloon.gif","./adventure/balloon.webp","./adventure/capy.gif","./adventure/capy.webp","./adventure/condor.gif","./adventure/condor.webp","./adventure/dolphin.gif","./adventure/dolphin.webp","./adventure/jeep.gif","./adventure/jeep.webp","./adventure/llama.gif","./adventure/llama.webp","./adventure/macaw.gif","./adventure/macaw.webp","./adventure/raft.gif","./adventure/raft.webp","./adventure/sloth.gif","./adventure/sloth.webp","./adventure/sunbird.gif","./adventure/sunbird.webp","./adventure/zip.gif","./adventure/zip.webp","./clear-share.js","./clear-share.ko.js","./deep-night.js","./en.html","./flags-license.txt","./font-license.txt","./guide-ui.en.js","./guide-ui.js","./guide-ui.ko.js","./hero.webp","./icon-192.png","./index.html","./install.html","./items/AR.webp","./items/AR2.webp","./items/BO.webp","./items/BO2.webp","./items/BR.webp","./items/BR2.webp","./items/BR3.webp","./items/CL.webp","./items/CL2.webp","./items/CO.webp","./items/CO2.webp","./items/EC.webp","./items/EC2.webp","./items/GF.webp","./items/GF2.webp","./items/GY.webp","./items/GY2.webp","./items/PE.webp","./items/PE2.webp","./items/PY.webp","./items/PY2.webp","./items/SR.webp","./items/SR2.webp","./items/UY.webp","./items/UY2.webp","./items/VE.webp","./items/VE2.webp","./items/compass.webp","./items/journal.webp","./items/medal.webp","./ko.html","./local/AR.gif","./local/AR.webp","./local/BO.gif","./local/BO.webp","./local/BR.gif","./local/BR.webp","./local/CL.gif","./local/CL.webp","./local/CO.gif","./local/CO.webp","./local/EC.gif","./local/EC.webp","./local/GF.gif","./local/GF.webp","./local/GY.gif","./local/GY.webp","./local/PE.gif","./local/PE.webp","./local/PY.gif","./local/PY.webp","./local/SR.gif","./local/SR.webp","./local/UY.gif","./local/UY.webp","./local/VE.gif","./local/VE.webp","./papu/basic.webp","./papu/campfire-still.webp","./papu/campfire.gif","./papu/cheek.webp","./papu/hang.webp","./papu/jump.webp","./papu/nap.webp","./papu/peace.webp","./papu/research.webp","./papu-180.png","./papu-192.png","./papu-512.png","./papu.css","./papu.ico","./papu.webmanifest","./postcard.js","./postcard.webp","./quiz-correct.ko.js","./quiz-series.ko.js","./rio-day.webp","./rio-night.webp","./secret-trip.js","./title-badge.webp","./title.woff","./wave-title.svg"];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(ASSETS.map(url=>cache.add(url)))).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('south-america-papu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',event=>{
+  // Let the browser handle media byte ranges and HTTP caching directly.
+  // CacheStorage cannot store 206 Partial Content responses, and a full
+  // offline response must not be substituted for a requested video range.
+  const mediaUrl = new URL(event.request.url);
+  if (mediaUrl.origin === self.location.origin &&
+      mediaUrl.pathname === new URL('./deep-office.mp4', self.location.href).pathname) return;
+  const key = quizUpdateKey(event.request);
+  if (key) {
+    event.respondWith(latestQuizFile(event, key, CACHE));
+    return;
   }
- })())
-});
+  const req=event.request;const url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin||!url.pathname.startsWith(new URL('./',self.location.href).pathname))return;event.respondWith(fetch(req,{cache:'no-cache'}).then(res=>{if(res.ok){const copy=res.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(req,copy)));}return res;}).catch(async()=>{const hit=await caches.match(req);if(hit)return hit;if(req.mode==='navigate')return caches.match('./index.html');return Response.error();}));});

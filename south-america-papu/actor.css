@@ -1,0 +1,434 @@
+#deepActor {
+  position:absolute; bottom:6%; left:1%; width:min(23%,142px); aspect-ratio:4/5;
+  padding:0; border:0; background:none; box-shadow:none; z-index:3;
+  touch-action:none; cursor:grab; -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent; transform:none;
+}
+#deepActor:active{cursor:grabbing}
+#deepActor span{display:block;position:absolute;inset:0;pointer-events:none}
+#deepActor .figure{transform-origin:50% 98%;filter:drop-shadow(0 2px 2px #17335830)}
+#deepActor .sprite{background:url('./actor-poses.webp') no-repeat;background-size:400% 300%}
+#deepActor[data-pose=idle] .sprite{background:transparent url('./actor.webp') no-repeat center bottom/132% auto}
+#deepActor[data-pose=seated] .sprite{transform-origin:center bottom;scale:1.2;background:url("./actor-seated.webp") center bottom/contain no-repeat}
+#deepActor[data-pose=breather] .sprite{background:url("./actor-breather.webp") center bottom/contain no-repeat}
+#deepActor[data-pose=lotus] .sprite{background:transparent url('./actor-lotus.webp') no-repeat center bottom/contain}
+#deepActor.hat:not([data-pose=lotus]) .sprite::after{
+  content:'';position:absolute;width:107%;height:32%;left:-3.5%;top:-10%;
+  background:url('./nonla.webp') center bottom/100% auto no-repeat;transform:rotate(-5deg)
+}
+#deepActor.hat[data-pose=think] .sprite::after{transform:rotate(-15deg);left:-7%}
+#deepActor.hat[data-pose=walk] .sprite::after{left:4%;top:-9%}
+#deepActor[data-pose=held] .figure{transform-origin:50% 10%;animation:deepSwing .62s ease-in-out infinite alternate}
+#deepActor[data-pose=walk] .figure{animation:deepStep .21s ease-in-out infinite}
+#deepActor.traveling[data-pose=walk] .figure{animation-duration:calc(.21s / var(--trip-speed,1))}
+#deepActor i{position:absolute;left:40%;top:15%;pointer-events:none;font:700 clamp(15px,3vh,26px)/1 sans-serif;color:#ffbb10;text-shadow:0 1px 2px #8a4700,0 0 3px white}
+@keyframes deepStep{50%{transform:translateY(-5%)}}
+@keyframes deepSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){#deepActor .figure,.deep-medal{animation:none!important}}
+#deepActor.leaving{transform-origin:50% 95%}
+#deepActor.traveling,#deepActor.leaving{pointer-events:none}
+#deepActor[data-pose=visit] .sprite{background-image:url('./actor-travel.webp');width:125%;left:-12.5%}
+#deepActor .destination{position:absolute;top:103%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 6px;background:#102859ec;border:1px solid #ffda85;color:white;font:700 clamp(10px,1.5vh,14px)/1.3 system-ui;border-radius:10px}
+#deepActor .destination:empty{display:none}
+
+/* In-game wardrobe */
+#deepGift:empty{display:none}
+#deepGift:not(:empty){position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:45;pointer-events:none;background:#122f62;color:#ffedb6;border:1px solid #efbb52;border-radius:20px;padding:7px 15px;font-size:.87rem;white-space:nowrap}
+#deepCloset{width:min(94vw,470px);max-height:90vh;max-height:90dvh;box-sizing:border-box;padding:0;border:1px solid #bb8a42;border-radius:18px;color:#102953;background:#f2f6fc;box-shadow:0 16px 60px #00153655}
+#deepCloset[open]{display:flex;flex-direction:column}
+#deepCloset::backdrop{background:#071a3da6}
+#deepCloset header{background:linear-gradient(120deg,#103e76,#101e47);color:white;display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:2px solid #ebc46c;text-align:left}
+#deepCloset h2{font-size:clamp(14px,4.4vw,19px);margin:0 0 3px;color:white}
+#deepWinCount{color:#ffe09b;font-size:13px}
+#deepCloset form button{background:#ffffff16;border:1px solid #ffffff70;color:white;border-radius:50%;height:34px;width:34px;font:24px/1 system-ui;padding:0;cursor:pointer}
+#deepCloset p{margin:0;padding:8px 12px 11px;font-size:12px;text-align:center}
+#deepLooks{overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:7px}
+#deepLooks button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;border-radius:12px;color:#16315d;border:1px solid #c9d8e9;background:white;padding:6px 1px;gap:3px;cursor:pointer;white-space:normal;opacity:1}
+#deepLooks button[aria-pressed=true]{border-color:#2063bb;background:#dfedff;box-shadow:inset 0 0 0 1px #2063bb}
+#deepLooks strong{font-size:clamp(11px,3.3vw,14px);line-height:1.25}
+#deepLooks small{font-size:clamp(9px,2.8vw,12px);color:#115aa9;font-weight:700}
+#deepLooks button:disabled{background:#f8fafc;cursor:default;color:#445978}
+#deepLooks button:disabled small{color:#77532e}
+#deepLooks button:disabled span{filter:saturate(.58)}
+#deepLooks span{display:block;width:min(100%,95px,11vh);aspect-ratio:1;background:url('./actor-travel.webp') no-repeat 0 0/400% 300%}
+#deepLooks [data-look=auto] span{background:url('./actor.webp') center bottom/contain no-repeat}
+#deepLooks [data-look=lotus] span{background:url('./actor-lotus.webp') center bottom/contain no-repeat}
+#deepLooks [data-look=sailor] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-sailor.webp') 0 0/300% 300% no-repeat}
+#deepLooks [data-look=sailor]:is(:disabled,[data-locked]) span{filter:brightness(0) opacity(.35)}
+#deepActor[data-outfit=sailor] .sprite{background:url('./actor-sailor.webp') no-repeat 0 0/300% 300%}
+
+/* The two rows contain the ao dai and sailor poses. */
+#deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]){aspect-ratio:384/300;width:min(28%,175px)}
+#deepActor:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background:url('./actor-rest.webp') 0 0/300% 200% no-repeat}
+#deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]) .sprite{background-position-y:100%}
+/* Scale the sailor's idle and correct-answer poses and tap area together, anchored at the feet. */
+#deepActor[data-outfit=sailor]:is([data-result=win],[data-pose=idle],[data-pose=sleep],[data-pose=think]:not(.leaving),[data-idle]){
+  width:min(27.6%,170.4px);left:calc(1% - min(2.3%,14.2px))
+}
+#deepActor[data-look=sailor]:is([data-pose=kick],[data-pose=yawn],[data-pose=nap]){
+  width:min(33.6%,210px)
+}
+#deepActor[data-pose=kick] .sprite{animation:deepFeet .86s steps(1) infinite}
+#deepActor[data-pose=nap] .sprite{background-position-x:100%}
+#deepActor .zzz{display:none;pointer-events:none}
+#deepActor:is([data-pose=nap],[data-pose=sleep]) .zzz{display:flex;align-items:end;gap:2px;position:absolute;bottom:57%;left:24%;color:#244e98;text-shadow:0 0 3px white,0 0 3px white;font:bold clamp(12px,2vh,20px)/1 system-ui;transform:rotate(-18deg)}
+#deepActor[data-pose=sleep] .zzz{bottom:102%}
+.zzz b{animation:deepZ 3s both infinite}
+.zzz b:nth-child(2){font-size:1.22em;animation-delay:.38s}
+.zzz b:nth-child(3){font-size:1.48em;animation-delay:.76s}
+@keyframes deepZ{0%,77%,100%{opacity:0;transform:translateY(0)}15%,55%{opacity:1}76%{transform:translateY(-45%)}}
+@keyframes deepFeet{50%{background-position-x:50%}}
+@media(prefers-reduced-motion:reduce){#deepActor .sprite,.zzz b{animation:none!important}}
+
+/* Auto-tour presenter: both drawings share the same baseline. */
+#deepActor.presenting{left:max(-2%,-12px);width:min(31%,204px);aspect-ratio:37/41;bottom:7%;cursor:pointer;touch-action:manipulation}
+#deepActor.presenting:not([data-pose=guide]) .figure{inset:0 5.68%}
+#deepActor[data-pose=guide] .sprite{background:url('./actor-guide.webp') left bottom/200% 100% no-repeat;animation:guideTurn 14s step-end infinite}
+/* Use the same 720x410 coordinates and pose offset for both layers. */
+#deepActor[data-pose=guide] .sprite::before{
+  content:'';position:absolute;inset:0;
+  background-image:url('./guide-smile.svg');background-repeat:no-repeat;
+  background-size:inherit;background-position:inherit;
+  animation:guideTalk 1.8s step-end infinite
+}
+@keyframes guideTurn{50%{background-position-x:100%}}
+@keyframes guideTalk{0%,24%,48%,72%{opacity:0}14%,37%,62%,92%{opacity:1}}
+#deepActor.paused[data-pose=guide] .sprite{animation:none;background-position-x:100%}
+#deepActor.paused[data-pose=guide] .sprite::before{animation:none;opacity:1}
+#deepActor[data-pose=guide] .figure{animation:none}
+
+/* Scale all bouquet frames together while preserving their foot alignment. */
+#deepActor:is([data-pose=lotus],[data-outfit=lotus]) .figure{transform-origin:center bottom;scale:1.1}
+#deepActor[data-pose=lotus] .sprite{background-size:100% auto}
+#deepActor[data-outfit=lotus][data-result=win] .sprite,
+#deepActor.traveling[data-pose=lotus][data-travel-frame=smile] .sprite{
+  inset:auto auto 0 -8%;width:117%;height:117%
+}
+#deepActor[data-outfit=lotus][data-result=miss] .sprite{
+  inset:auto auto 0 -5%;width:110%;height:110%
+}
+
+/* The two result sheets follow the same cell order as actor-travel. */
+#deepActor[data-outfit=travel] .sprite{width:125%;left:-12.5%;background-image:url('./actor-win.webp')}
+#deepActor[data-outfit=travel][data-result=miss] .sprite{background-image:url('./actor-miss.webp')}
+#deepActor[data-outfit=lotus] .sprite{background:url('./actor-lotus-results.webp') no-repeat 0 0/200% 100%}
+
+#deepActor.traveling[data-pose=visit][data-travel-frame=action] .sprite{background-image:url('./actor-action.webp')}
+#deepActor.traveling[data-pose=visit][data-travel-frame=smile] .sprite{background-image:url('./actor-win.webp')}
+#deepActor.traveling[data-pose=lotus][data-travel-frame=smile] .sprite{background:url('./actor-lotus-results.webp') no-repeat left bottom/200% 100%}
+
+/* Keep the whale cuddle distinct from sleeping. */
+#deepActor[data-idle=hug] .zzz{display:none}
+#deepActor[data-pose=yawn] .sprite::before{
+  content:'';position:absolute;inset:0;
+  background:url('./yawn.svg') left top/100% 200% no-repeat;
+}
+#deepActor[data-look=sailor][data-pose=yawn] .sprite::before{background-position-y:100%}
+
+
+.deepWhale{position:absolute;pointer-events:none;z-index:2;width:min(14%,86px);aspect-ratio:120/88}
+.deepWhale span,.deepWhale i,.deepWhale span::before,.deepWhale span::after{content:"";position:absolute;inset:0}
+/* The waterline stays level while the toy bobs and dives behind it. */
+.whaleSurface{animation:deepWaterline var(--swim) both}
+.whaleSurface::before{background:url('./plush.svg') center/contain no-repeat;animation:deepDive var(--swim) ease-in-out both,deepPaddle .78s ease-in-out infinite alternate}
+.deepWhale .whaleSurf{inset:53% -24% auto;aspect-ratio:180/44;background:url('./surf.svg') center/contain no-repeat;animation:deepSurf var(--swim) both,deepChop .39s ease-in-out alternate infinite}
+.deepWhale .whaleSurf::before,.deepWhale .whaleSurf::after{
+  inset:12% auto auto 12%;width:6%;aspect-ratio:1;border-radius:60% 45%;background:#42caff;
+  box-shadow:-.32em .15em 0 -.08em #19aee7;animation:deepSpray .65s linear infinite
+}
+.deepWhale .whaleSurf::after{left:84%;animation-delay:-.33s;scale:-1 1}
+.deepWhale i{left:62%;top:56%;width:14%;aspect-ratio:1;bottom:auto;background:#cdf6ff;border:1px solid #339bda;border-radius:50%;animation:deepBubble 1s 7.25s both}
+.deepWhale i:nth-child(2){left:40%;width:10%;animation-delay:7.47s}
+.deepWhale i:nth-child(3){left:77%;width:8%;animation-delay:7.64s}
+@keyframes deepWaterline{
+  0%,7.6%,97%,100%{clip-path:inset(0)}
+  8.5%,93%{clip-path:inset(0 0 33%)}
+}
+@keyframes deepSurf{
+  0%,7.6%,97%,100%{opacity:0}
+  8.5%,93%{opacity:1}
+}
+@keyframes deepChop{from{transform:translate(-2%,6%) scaleX(.94)}to{transform:translate(2%,-8%) scaleX(1.04)}}
+@keyframes deepSpray{
+  0%{transform:translate(0,0) scale(.4);opacity:0}
+  40%{transform:translate(-90%,-230%);opacity:1}
+  100%{transform:translate(-210%,40%) scale(.45);opacity:0}
+}
+@keyframes deepBubble{0%,100%{opacity:0}25%{opacity:1}100%{transform:translate(90%,-540%)}}
+@keyframes deepPaddle{from{translate:0 -5%;rotate:-4deg}to{translate:0 2%;rotate:3deg}}
+@keyframes deepDive{
+  0%,20%,29%,40%,54%,65%,76%,82%,94%,100%{transform:none}
+  23%,26%,44%,51%,67%,73%,85%,90%{transform:translateY(76%) rotate(24deg)}
+  53%,75%{transform:translateY(-9%) rotate(-10deg)}
+}
+.deepWhale{animation:submerge var(--swim) both}
+@keyframes submerge{
+  0%,44%,51%,67%,73%,100%{opacity:1}
+  46%,50%,68%,72%{opacity:0}
+}
+.deepWhale .whaleSpout{
+  inset:auto auto 82% 1%;width:114%;aspect-ratio:1;background:url('./spout.svg') center/contain no-repeat;
+  transform-origin:50% 100%;animation:deepSpout var(--swim) both,deepPaddle .78s ease-in-out infinite alternate
+}
+@keyframes deepSpout{
+  0%,10%,20%,53%,65%,100%{transform:scale(.1,0);opacity:0}
+  12%,55%{transform:scale(.72,1.05);opacity:1}
+  14%,58%{transform:scale(1,1.12);opacity:1}
+  17%,61%{transform:scale(1.08,.95);opacity:1}
+  18%,63%{transform:scale(1.2,.75);opacity:1}
+}
+.deepWhale .whaleSpout::before,.deepWhale .whaleSpout::after{
+  inset:22% auto auto 35%;width:10%;height:13%;border-radius:50%;background:#21aceb;
+  box-shadow:4px -5px #7bdfff,-3px 6px #4ac6fa;animation:spoutDrops .86s linear infinite
+}
+.deepWhale .whaleSpout::after{left:55%;scale:-1 1;animation-delay:-.43s}
+@keyframes spoutDrops{
+  0%{transform:translate(0,0);opacity:0}
+  27%{transform:translate(-210%,-180%);opacity:1}
+  57%{transform:translate(-430%,-30%);opacity:.9}
+  100%{transform:translate(-570%,540%) scale(.45);opacity:0}
+}
+
+/* Props are visible only during a country stop. */
+#deepActor[data-scene=steppe]::before,
+#deepActor[data-scene=fan] .figure::after,
+#deepActor[data-scene=launch]::before{
+  content:"";position:absolute;aspect-ratio:1;pointer-events:none;
+  background:url('./travel-scenes.svg') no-repeat 0 0/300% 100%;
+  filter:drop-shadow(0 1px 1px #18244a38)
+}
+#deepActor[data-scene=steppe]::before{left:66%;width:64%;top:40%}
+#deepActor[data-scene=steppe] .sprite{animation:steppeGallop calc(.46s / var(--trip-speed,1)) ease-in-out 8}
+@keyframes steppeGallop{0%,100%{transform:none}40%{transform:translateY(-7%) rotate(-4deg)}80%{transform:rotate(3deg)}}
+#deepActor[data-scene=steppe] .figure::after{
+  content:"";position:absolute;left:74%;top:91%;width:14%;height:7%;border-radius:50%;
+  background:#e3ac64;box-shadow:7px -3px 0 #f4cca0,-5px 1px 0 #efbc7b;
+  animation:steppeDust calc(.46s / var(--trip-speed,1)) ease-out 8 both
+}
+@keyframes steppeDust{from{transform:scale(.3)}to{transform:translate(240%,-105%) scale(1.5);opacity:0}}
+#deepActor[data-scene=fan] .figure::after{
+  background-position:50% 0;left:-8%;top:10%;width:50%;transform-origin:50% 90%;
+  animation:seoulFan calc(3.9s / var(--trip-speed,1)) both
+}
+@keyframes seoulFan{
+  0%,10%,35%,43%,66%,100%{opacity:0;transform:rotate(-60deg) scaleX(.06)}
+  16%,49%{opacity:1;transform:rotate(-65deg)}
+  30%,60%{opacity:1;transform:rotate(-32deg)}
+}
+#deepActor[data-scene=launch]::before{
+  background-position:100% 0;left:-44%;width:48%;bottom:10%;
+  animation:steppeLaunch calc(3.5s / var(--trip-speed,1)) both
+}
+@keyframes steppeLaunch{
+  0%,20%{transform:none}
+  24%,29%{transform:translateX(-3%)}
+  26%,31%{transform:translateX(3%)}
+  64%{transform:translateY(-146%);opacity:1}
+  90%,100%{transform:translate(30%,-211%) scale(.32) rotate(16deg);opacity:0}
+}
+#deepActor[data-scene=launch]::after{
+  content:"";position:absolute;bottom:8%;left:-26%;background:white;border-radius:50%;
+  width:14%;height:10%;box-shadow:7px 1px 0 #aec6df,-7px 1px 0 #cedae7,0 -5px 0 #edf6ff;
+  animation:launchCloud calc(1.6s / var(--trip-speed,1)) calc(1s / var(--trip-speed,1)) both
+}
+@keyframes launchCloud{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:0;transform:scale(2)}}
+#deepActor[data-scene=tea] .figure::after{
+  content:"";position:absolute;left:27%;top:44%;width:35%;aspect-ratio:100/76;
+  background:url('./ceylon.svg') center/contain no-repeat;transform-origin:20% 55%;
+  animation:ceylonSip calc(3.9s / var(--trip-speed,1)) both
+}
+@keyframes ceylonSip{
+  0%,34%,79%,100%{transform:scale(.2);opacity:0}
+  40%,75%{transform:none;opacity:1}
+  52%,65%{transform:translate(4%,-26%) rotate(-13deg);opacity:1}
+}
+#deepActor[data-scene=tea] .figure::before{
+  content:"";position:absolute;left:49%;top:32%;width:6%;height:10%;
+  border-left:2px solid white;border-radius:50%;z-index:1;filter:drop-shadow(0 0 1px #876349);
+  animation:teaSteam calc(.8s / var(--trip-speed,1)) calc(1.45s / var(--trip-speed,1)) 2 both
+}
+@keyframes teaSteam{0%,100%{opacity:0}35%{opacity:1}100%{transform:translate(65%,-120%) rotate(20deg)}}
+
+/* The whale passes in front of her hands before the first splash. */
+.deepWhale{z-index:4}
+.deepWhale::after{
+  content:"";position:absolute;inset:0 -30% 35%;background:url('./surf.svg') center/100% 100% no-repeat;
+  transform-origin:center bottom;animation:releaseSplash .52s 1.39s both
+}
+@keyframes releaseSplash{
+  0%,100%{opacity:0;transform:scale(.6,.1)}
+  30%{opacity:1;transform:scale(1,1.2)}
+  65%{opacity:.8;transform:scale(1.16,.5)}
+}
+
+/* Country-specific activities are scoped to the stop, never to quiz answers. */
+#deepActor[data-scene=yoga] .figure::before,
+#deepActor[data-scene=elephant]::before,
+#deepActor[data-scene=elephant]::after,
+#deepActor[data-scene=lotusBoat]::after,
+#deepActor[data-scene=reef]::after{
+  content:"";position:absolute;inset:0 -12.5%;background:center/contain no-repeat;pointer-events:none
+}
+#deepActor[data-scene=taichi] .sprite{background-image:url('./actor-taichi.webp')}
+#deepActor[data-scene=yoga] .figure::before{background-image:url('./yoga.svg')}
+#deepActor[data-scene=yoga] .sprite{clip-path:polygon(0 0,100% 0,100% 62%,72% 61%,65% 67%,40% 65%,34% 60%,0 60%)}
+#deepActor[data-scene=yoga] .figure{animation:treeBalance calc(4.1s / var(--trip-speed,1)) ease-in-out both}
+@keyframes treeBalance{0%,25%,100%{transform:none}45%{transform:rotate(6deg)}55%{transform:rotate(-8deg)}65%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+#deepActor[data-scene=elephant]::before{
+  inset:auto auto 0 -44%;width:65%;aspect-ratio:1;background-image:url('./elephant.svg');animation:trunkUp calc(3.9s / var(--trip-speed,1)) both
+}
+@keyframes trunkUp{0%,100%{transform:translateX(20%);opacity:0}20%,88%{opacity:1;transform:none}38%,50%{transform:rotate(-12deg)}}
+#deepActor[data-scene=elephant]::after{
+  inset:15% auto auto 9%;width:51%;height:58%;border-top:5px solid #45bdff;border-left:4px solid #6edaf8;
+  border-radius:55% 70% 0 0;filter:drop-shadow(0 2px white);animation:waterArc calc(1.15s / var(--trip-speed,1)) calc(1s / var(--trip-speed,1)) both
+}
+@keyframes waterArc{
+  0%{clip-path:inset(100% 90% 0 0)}35%{clip-path:inset(0 45% 0 0)}55%{clip-path:inset(0);opacity:1}
+  100%{clip-path:inset(0 0 0 80%);opacity:0;transform:translateY(20%)}
+}
+#deepActor[data-scene=lotusBoat]::after{
+  inset:52% auto auto 12%;width:40%;aspect-ratio:1.25;background-image:url('./lotus-float.svg');
+  animation:floatLotus calc(3.9s / var(--trip-speed,1)) ease-in-out both
+}
+@keyframes floatLotus{
+  0%,12%{opacity:0;transform:scale(.5)}
+  35%{opacity:1;transform:translate(-59%,-25%) rotate(-12deg)}
+  55%{transform:translate(-105%,98%)}
+  85%{opacity:1;transform:translate(-147%,86%)}
+  100%{opacity:0;transform:translate(-155%,96%)}
+}
+#deepActor[data-scene=reef]::after{
+  inset:auto auto 3% -39%;width:65%;aspect-ratio:120/88;background-image:url('./plush.svg');
+  animation:reefFriend calc(3.9s / var(--trip-speed,1)) ease-in-out both
+}
+@keyframes reefFriend{
+  0%,100%{opacity:0;transform:translate(85%,15%)}
+  23%,72%{opacity:1;transform:translate(0,-39%) rotate(-13deg)}
+  42%{transform:translate(35%,7%) rotate(10deg)}
+}
+
+#deepActor[data-idle=dance] .figure:has(canvas) .sprite{visibility:hidden}
+#deepActor .figure canvas{position:absolute;left:-12.5%;bottom:0;width:125%;height:auto;pointer-events:none}
+
+.deepSecret{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border-radius:14px}
+#deepActor.inSecret{visibility:hidden}
+#deepCloset nav{display:flex;gap:5px;padding:9px 10px 0}
+#deepCloset nav button{flex:1 0 auto;background:white;color:#144880;border:1px solid #b0cce4;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer}
+#deepCloset nav button[aria-pressed=true]{background:#174b87;color:white}
+#deepCloset [hidden]{display:none}
+#deepBook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;overflow:auto;overscroll-behavior:contain}
+#deepBook h3{grid-column:1/-1;font-size:15px;margin:4px 0;text-align:left;color:#164279}
+#deepBook h3:nth-of-type(2){color:#88521a}
+#deepBook button{padding:6px 2px;border-radius:10px;border:1px solid #b7cfe2;background:white;color:#174578;cursor:pointer;white-space:normal;font-weight:bold;line-height:1.25}
+#deepBook button:disabled{background:#e7eef7;color:#566e8d;opacity:1;cursor:default}
+#deepBook button:nth-last-child(-n+3){border-color:#d8aa56;background:#fff6e2;color:#815222}
+#deepBook span{display:grid;place-items:center;margin:auto;width:min(100%,86px,10vh);aspect-ratio:1;background-size:400% 300%;font-size:29px}
+#deepBook small{font-size:12px}
+
+/* Match the 680 × 640 ao dai sprite exactly, including its horizontal crop. */
+#deepActor[data-look=auto][data-pose=idle] .sprite::before{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:url('./actor-blink.svg') no-repeat center bottom/132% auto;
+}
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle=bow]) .sprite::before{
+    animation:deepBlink 6.2s infinite linear;
+  }
+}
+@keyframes deepBlink{0%,48%,52%,100%{opacity:0}49%,51%{opacity:1}}
+#deepActor[data-look=auto][data-idle=bow] .sprite::before{opacity:1}
+#deepActor.presenting.leaving[data-pose=think] .sprite::before{
+  content:"";position:absolute;inset:0;background:url('./actor-glance.svg') center/100% 100% no-repeat;
+}
+
+/* The raised palm pivots at the wrist. Keep the sleeve and body still. */
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .sprite{
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 47.8%,24.2% 47.8%,26.3% 46.7%,29.3% 44.9%,31% 40%,26% 38.3%,0 38.3%);
+  }
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .figure::before{
+    content:"";position:absolute;left:25%;top:38%;width:7%;height:11%;
+    background:linear-gradient(105deg,#504b88,#151742 66%);
+    clip-path:polygon(28% 0,100% 0,100% 100%,0 100%,42% 78%);
+  }
+  #deepActor[data-look=auto][data-pose=idle]:not([data-idle]) .figure::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:url('./actor.webp') no-repeat center bottom/132% auto;
+    clip-path:polygon(16% 38%,26.5% 38%,28% 41%,30% 40%,31% 41%,30% 44%,29.3% 45.3%,26% 47.5%,16% 45%);
+    transform-origin:27.5% 46%;
+    animation:deepWave 19s ease-in-out infinite;
+  }
+}
+@keyframes deepWave{
+  0%,58%,70%,100%{transform:rotate(0)}
+  61%,67%{transform:rotate(13deg)}
+  64%{transform:rotate(-6deg)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-breathing] .figure{
+    transform-origin:center bottom;
+    animation:deepBreathe 5.2s ease-in-out infinite;
+  }
+}
+@keyframes deepBreathe{
+  0%,94%,100%{transform:skewX(0deg) scaleY(1)}
+  41%{transform:skewX(-.24deg) scaleY(1.009)}
+}
+
+/* Both layers use the same framing so the wink stays aligned at any size. */
+#deepActor[data-pose=lookback] .sprite{
+  background:url('./actor-lookback.webp') center bottom/auto 100% no-repeat;
+}
+#deepActor[data-breathing][data-pose=lookback] .figure{
+  animation:deepLookbackBreath 6s ease-in-out infinite;
+}
+#deepActor[data-pose=lookback] .sprite::before{
+  content:"";position:absolute;inset:0;
+  background:url('./actor-lookback-wink.svg') center bottom/auto 100% no-repeat;
+  animation:deepLookbackWink 3.2s linear both;
+}
+@keyframes deepLookbackBreath{45%{transform:scaleY(1.003)}}
+@keyframes deepLookbackWink{0%,39%,58%,100%{opacity:0}42%,55%{opacity:1}}
+/* Lock mark on the secret costume while it is still locked. */
+#deepLooks [data-look=sailor]:is(:disabled,[data-locked])::after{content:"\1F512";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,32px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none}
+
+/* Tapping the locked secret costume gives a short, blurred peek at it. */
+#deepLooks button[data-locked]{background:#f8fafc;color:#445978;cursor:pointer}
+#deepLooks button[data-locked] small{color:#77532e}
+#deepLooks [data-look=sailor].peek[data-locked] span{animation:deepPeek 1.6s ease-in-out}
+#deepLooks [data-look=sailor].peek[data-locked]::after{animation:deepPeekLock 1.6s ease-in-out}
+@keyframes deepPeek{0%,100%{filter:brightness(0) opacity(.35)}30%,70%{filter:blur(2.5px) brightness(1) opacity(.95)}}
+@keyframes deepPeekLock{0%,100%{opacity:1}30%,70%{opacity:.25}}
+
+#deepActor .figure .sprite.hair-ready{background-image:none;isolation:isolate}
+#deepActor .figure canvas.idle-hair{inset:0;width:100%;height:100%;z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+  #deepActor[data-breathing]:not([data-pose=lookback]) .figure{
+    animation:deepBreathe 5.2s ease-in-out infinite,deepTwitch 8.4s ease-in-out infinite;
+  }
+}
+@keyframes deepTwitch{
+  0%,22%,30%,72%,83%,100%{rotate:0deg;scale:1}
+  24%,76%{rotate:-.7deg;scale:1.006 .987}
+  26%,79%{rotate:.4deg;scale:.998 1.009}
+  28%{rotate:-.2deg;scale:1 .997}
+}
+
+#deepLooks [data-look=qipao] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-qipao.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=qipao] .sprite{background:url('./actor-qipao.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=qipao][data-q-extra] .sprite{background-image:url('./actor-qipao-extra.webp')}
+#deepActor[data-outfit=qipao][data-pose=nap] .zzz{bottom:84%;left:10%}
+#deepActor[data-outfit=sailor][data-sailor-extra] .sprite{background-image:url('./actor-sailor-extra.webp')}
+#deepActor[data-outfit=sailor][data-sailor-extra]{width:min(27.6%,170.4px);left:calc(1% - min(2.3%,14.2px))}
+#deepActor[data-pose=whaleNap] .sprite{translate:0 14%}
+
+/* Full-map clear reward: independent from paid qipao. */
+#deepLooks [data-look=aoDaiBlack] span{width:min(79%,76px,8.8vh);aspect-ratio:4/5;background:url('./actor-ao-dai-black.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=aoDaiBlack] .sprite{background:url('./actor-ao-dai-black.webp') 0 0/300% 300% no-repeat}
+#deepActor[data-outfit=aoDaiBlack][data-ao-rest]{aspect-ratio:8/5;width:min(31%,196px)}
+#deepActor[data-outfit=aoDaiBlack][data-ao-rest] .sprite{background:url('./actor-ao-dai-black-extra.webp') 0 0/200% 100% no-repeat;animation:none}
+#deepActor[data-outfit=aoDaiBlack][data-pose=kick] .figure{animation:aoDaiRestSway 1.15s ease-in-out infinite}
+#deepActor[data-outfit=aoDaiBlack][data-pose=nap] .zzz{bottom:84%;left:10%}
+@keyframes aoDaiRestSway{50%{transform:rotate(.65deg) translateY(-1%)}}
+#deepLooks :is([data-look=aoDaiBlack],[data-look=qipao]):disabled::after{content:'\1F512';position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);font-size:clamp(18px,5vw,26px);pointer-events:none}

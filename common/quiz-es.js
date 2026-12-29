@@ -2,7 +2,7 @@
 'use strict';
 const {i,rows,topics,game,words}=window.quizSpanish;
 const $=id=>document.getElementById(id);
-const hero=['Mu','Sana','Rock','Deep'][i];
+const hero=location.pathname.split('/')[1]==='south-america-papu'?'Papu':['Mu','Sana','Rock','Deep'][i];
 const character=!!document.querySelector('.muse-en-title,.sana-en-title,.rock-en-title,.deep-en-title');
 const dict=Object.assign(Object.create(null),{
  "Start": "Jugar",

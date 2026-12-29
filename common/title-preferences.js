@@ -7,18 +7,18 @@
   const area={"usa-muse":"usa","japan-sana":"japan","europe-rock":"europe","usa":"usa","japan":"japan","europe-hybrid":"europe","asia-hybrid":"asia"}[base];
   const locale=new URLSearchParams(location.search).get('lang');
   const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
-  const supported=!!area||base==='asia-deep';
+  const supported=!!area||['asia-deep','south-america-papu'].includes(base);
   const spanish=supported&&locale==='es'&&location.pathname.endsWith('/en.html');
   if(spanish&&!document.querySelector('script[data-quiz-es]')){
-   for(const id of ['es-'+(area||'asia'),'quiz-es']){
+   for(const id of [base==='south-america-papu'?'es-papu':'es-'+(area||'asia'),'quiz-es']){
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizEs=id;
-    script.src='../common/'+id+'.js?v=1';
+    script.src='../common/'+id+'.js?v=papu1';
     document.head.append(script);
    }
   }
-  const deep=base==='asia-deep';
+  const deep=['asia-deep','south-america-papu'].includes(base);
   const cn=(area||deep)&&locale==='zh-CN'&&!/\/(en|ko)\.html$/.test(location.pathname);
   if(cn&&!document.querySelector('script[data-quiz-cn]')){
    // Use the same Chinese translations and game model for both writing systems.

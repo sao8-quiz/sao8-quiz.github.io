@@ -189,5 +189,5 @@
   window.__quizSharedLoading=true;
   const base=new URL('../common/',document.currentScript.src);
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('shared-records.css?v=2',base).href;document.head.append(css);
-  const js=document.createElement('script');js.src=new URL('shared-records.js?v=2',base).href;js.async=true;document.head.append(js);
+  const js=document.createElement('script');js.src=new URL('shared-records.js?v=papu1',base).href;js.async=true;document.head.append(js);
 })();

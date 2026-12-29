@@ -1,5 +1,5 @@
 // Stable album numbers, postmarks and English captions.
-const entries={
+const entries={"papu-CO":[365,"Colombia","Black-and-white woven hat"],"papu-CO-travel":[366,"Colombia","Emerald crystal"],"papu-VE":[367,"Venezuela","Macaw feather pin"],"papu-VE-travel":[368,"Venezuela","Arepa"],"papu-GY":[369,"Guyana","Giant water lily ornament"],"papu-GY-travel":[370,"Guyana","Kaieteur Falls postcard"],"papu-SR":[371,"Suriname","Painted wooden canoe"],"papu-SR-travel":[372,"Suriname","Paramaribo wooden house model"],"papu-GF":[373,"French Guiana","Green sea turtle figurine"],"papu-GF-travel":[374,"French Guiana","Space rocket model"],"papu-EC":[375,"Ecuador","Blue-footed booby plush"],"papu-EC-travel":[376,"Ecuador","Equator monument model"],"papu-PE":[377,"Peru","Alpaca plush"],"papu-PE-travel":[378,"Peru","Machu Picchu model"],"papu-BR":[379,"Brazil","Toucan keychain"],"papu-BR-travel":[380,"Brazil","Pandeiro"],"papu-BR-coffee":[381,"Brazil","Brazilian coffee"],"papu-BO":[382,"Bolivia","Striped chullo hat"],"papu-BO-travel":[383,"Bolivia","Salar de Uyuni postcard"],"papu-PY":[384,"Paraguay","Ñandutí lace doily"],"papu-PY-travel":[385,"Paraguay","Chipá cheese bread"],"papu-CL":[386,"Chile","Lapis lazuli star pendant"],"papu-CL-travel":[387,"Chile","Moai replica"],"papu-AR":[388,"Argentina","Mate gourd"],"papu-AR-travel":[389,"Argentina","Bandoneon"],"papu-UY":[390,"Uruguay","Dulce de leche alfajor"],"papu-UY-travel":[391,"Uruguay","Soccer ball"],
  "rock-008-travel":[174,"Albania","Two-headed eagle"],
  "rock-020-travel":[175,"Andorra","Skis"],
  "rock-031-travel":[176,"Azerbaijan","Pomegranate"],
@@ -339,7 +339,7 @@ async function render(d,lang,t){
  }else{
   const key=d.id.split('-')[0],cols={sana:8,rock:7,deep:5}[key];
   const sanaTravel=key==='sana' && d.i>=47;
-  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.tile?d.tile.sheet:sanaTravel?'../common/sana-travel.webp':tokyo?'edo-kiriko.webp':key+'-art.webp')]);
+  const [base,pic]=await Promise.all([load('postcard.webp'),load(d.art|| (d.tile?d.tile.sheet:sanaTravel?'../common/sana-travel.webp':tokyo?'edo-kiriko.webp':key+'-art.webp'))]);
   c.drawImage(base,0,0,1536,1024);
   if(tokyo){
    c.drawImage(pic,0,0,791,909,0,0,791,909);
@@ -353,7 +353,7 @@ async function render(d,lang,t){
    }else if(sanaTravel){
      const cell=pic.width/7,slot=d.i-47;
      c.drawImage(pic,slot%7*cell,Math.floor(slot/7)*cell,cell,cell,141,270,536,536);
-   }else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
+   }else if(d.art)c.drawImage(pic,141,270,536,536);else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
    c.restore()
   }
   cancelStamp(c,city,n);

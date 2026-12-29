@@ -3581,14 +3581,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
-<script data-deep-album src="../common/trial-boost.js?v=rare2-nav1"></script>
-<script src="../common/sana-gifts.js?v=rare2" async></script>
+<script data-deep-album src="../common/trial-boost.js?v=papu1"></script>
+<script src="../common/papu-gifts.js"></script><script src="../common/sana-gifts.js?v=rare2" async></script>
 <script src="../common/muse-gifts.js?v=rare2" async></script>
 <script src="../common/rock-gifts.js?v=rare2" async></script>
 <script>
 /* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
-  var FRIENDS=[
+  var FRIENDS=[{k:"papu",name:"パプちゃん",area:"南米",img:"../south-america-papu/papu-192.png",url:"https://sao8-quiz.github.io/south-america-papu/",gifts:[],lines:[["パプちゃんと行く！","南米地図クイズ"]]},
     {k:"sana",name:"サナちゃん",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",gifts:[["おにぎり作ったよ🍙","ひとつどうぞ！","🍙","サナの手作りおにぎり"],["京都のおだんご🍡","おみやげにどうぞ！","🍡","京都のおだんご"],["こいのぼりだよ🎏","空を泳がせてね！","🎏","こいのぼり"],["愛媛のみかん🍊","あまくておいしいよ！","🍊","愛媛のみかん"],["静岡のお茶🍵","ひと息つこ！","🍵","静岡のお茶"]],lines:[
       ["サナが来たよ🌸","次は日本一周しよ！"],["京都でおだんご🍡","いっしょに食べない？"],["北海道は雪まつり⛄","見に行こうよ！"],
       ["沖縄の青い海🐠","いっしょに泳ご！"],["富士山のぼろう🗻","てっぺんで初日の出！"],["47都道府県、言える？","サナと勝負しよ！"],
@@ -3627,7 +3627,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   var cur=null;
   function hide(){ clearTimeout(hideTimer); if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
   function schedule(ms){ clearTimeout(timer); timer=setTimeout(visit, ms); }
-  function giftCatalog(key){
+  function giftCatalog(key){if(key==="papu")return window.PapuGifts;
       if(key==="rock") return window.RockGifts;
       if(key==="muse") return window.MuseGifts;
       if(key==="sana") return window.SanaGifts;
@@ -3750,7 +3750,7 @@ var go=function(){setTimeout(function(){var b=document.getElementById("deepStart
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
 <script src="./deep-night.js?v=3"></script>
-<script src="../common/series-shortcut.js?v=9"></script>
+<script src="../common/series-shortcut.js?v=papu1"></script>
 <script src="../common/start-glow.js?v=11"></script>
 <script src="./deep-purchase-preview.js?v=2"></script>
 <script id="quiz-record-title-rows">

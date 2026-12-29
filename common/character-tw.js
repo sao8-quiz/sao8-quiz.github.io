@@ -742,11 +742,12 @@ const k=['muse','rock','deep'].findIndex(x=>$(x+'Title'));
 if(k<0)return;
 const cn=!!window.quizHans;
 const display=window.quizHans||(text=>text);
-const rows=editions[k], hero=['繆','洛克','蒂普'][k],area=['美國50州','歐洲','亞洲'][k];
+const papu=location.pathname.split('/')[1]==='south-america-papu';
+const rows=papu?[["コロンビア","哥倫比亞","ボゴタ","波哥大","","","在南美洲西北角，太平洋和加勒比海兩邊都有海岸。","Colombia"],["ベネズエラ","委內瑞拉","カラカス","卡拉卡斯","","","從哥倫比亞沿加勒比海岸往東找。","Venezuela"],["ガイアナ","蓋亞那","ジョージタウン","喬治城","","","東北海岸並排的三個小區域中，找最西邊的那個。","Guyana"],["スリナム","蘇利南","パラマリボ","巴拉馬利波","","","東北海岸並排的三個小區域中，找中間的那個。","Suriname"],["フランス領ギアナ","法屬圭亞那","カイエンヌ","開雲","","","東北海岸並排的三個小區域中，找最東邊的那個。","French Guiana"],["エクアドル","厄瓜多","キト","基多","","","在太平洋沿岸，找夾在哥倫比亞和秘魯之間的小國。","Ecuador"],["ペルー","秘魯","リマ","利馬","","","沿著厄瓜多和智利之間的太平洋海岸找。","Peru"],["ブラジル","巴西","ブラジリア","巴西利亞","","","南美洲最大的國家，輪廓向東突出一大塊。","Brazil"],["ボリビア","玻利維亞","スクレ","蘇克雷","","","南美洲的兩個內陸國中，找北邊那個。","Bolivia"],["パラグアイ","巴拉圭","アスンシオン","亞松森","","","南美洲的兩個內陸國中，找南邊那個。","Paraguay"],["チリ","智利","サンティアゴ","聖地牙哥","","","找沿著南美洲西南海岸南北延伸的狹長國家。","Chile"],["アルゼンチン","阿根廷","ブエノスアイレス","布宜諾斯艾利斯","","","在智利東邊，沿著大西洋海岸越往南越窄。","Argentina"],["ウルグアイ","烏拉圭","モンテビデオ","蒙特維多","","","在大西洋沿岸，找巴西與阿根廷之間的小國。","Uruguay"]]:editions[k], hero=papu?'帕普':['繆','洛克','蒂普'][k],area=papu?'南美洲':['美國50州','歐洲','亞洲'][k];
 document.documentElement.lang=cn?'zh-CN':'zh-TW';
 document.title='跟著'+hero+'旅行！'+area+'地圖測驗';
 const art=document.querySelector('.muse-splash,.rock-splash,.deep-art')||$('rockSplashMenu')?.parentElement;
-if(art){
+if(art&&!papu){
  const plaque=document.createElement('div');
  plaque.id='twQuizLogo';
  plaque.style.cssText='position:absolute;pointer-events:none;z-index:3;box-sizing:border-box;display:grid;place-content:center;text-align:center;color:#fff2bb;border:double .85cqw #ffcb72;box-shadow:0 0 0 .35cqw #321638,0 1cqw 1.8cqw #12002988,inset 0 0 1.8cqw #12031b;border-radius:48% 48% 30% 30%/35% 35% 24% 24%;font:900 7.4cqw/1.07 "PingFang TC","Microsoft JhengHei",sans-serif;text-shadow:0 .5cqw .2cqw #130920;background:radial-gradient(ellipse,'+['#295a99,#102458','#6b3287,#2e103d','#16476b,#10173e'][k]+');'+['top:6%;height:20%;left:14%;width:72%','top:9.4%;height:19.5%;left:12%;width:76%','top:12%;height:18%;left:14%;width:72%'][k];

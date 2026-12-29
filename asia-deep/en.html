@@ -3897,14 +3897,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
-<script data-deep-album src="../common/trial-boost.js?v=rare2-nav1"></script>
-<script src="../common/sana-gifts.js?v=rare2" async></script>
+<script data-deep-album src="../common/trial-boost.js?v=papu1"></script>
+<script src="../common/papu-gifts.js"></script><script src="../common/sana-gifts.js?v=rare2" async></script>
 <script src="../common/muse-gifts.js?v=rare2" async></script>
 <script src="../common/rock-gifts.js?v=rare2" async></script>
 <script>
 /* 他シリーズの友達が、タイトル画面で待っているとローテーションで遊びに来る */
 (function(){
-  var FRIENDS=[
+  var FRIENDS=[{k:"papu",name:"Papu",area:"South America",img:"../south-america-papu/papu-192.png",url:"https://sao8-quiz.github.io/south-america-papu/",gifts:[],lines:[["Explore with Papu!","South America Map Quiz"]]},
     {k:"sana",name:"Sana",img:"./series-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/en.html",gifts:[["I made rice balls🍙","Have one!","🍙","Sana's homemade rice ball"],["Kyoto dango🍡","A gift for you!","🍡","Kyoto dango"],["A carp streamer🎏","Let it swim in the sky!","🎏","Carp streamer"],["Ehime mikan🍊","Sweet and tasty!","🍊","Ehime mikan orange"],["Shizuoka green tea🍵","Take a break!","🍵","Shizuoka green tea"]],lines:[
       ["Sana's here🌸","Let's tour Japan next!"],["Dango in Kyoto🍡","Want to share some?"],["Hokkaido Snow Festival⛄","Let's go see it!"],
       ["Okinawa's blue sea🐠","Let's swim together!"],["Let's climb Mt. Fuji🗻","First sunrise at the top!"],["Can you name all 47?","Challenge Sana!"],
@@ -3943,7 +3943,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   var cur=null;
   function hide(){ clearTimeout(hideTimer); if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
   function schedule(ms){ clearTimeout(timer); timer=setTimeout(visit, ms); }
-  function giftCatalog(key){
+  function giftCatalog(key){if(key==="papu")return window.PapuGifts;
       if(key==="rock") return window.RockGifts;
       if(key==="muse") return window.MuseGifts;
       if(key==="sana") return window.SanaGifts;
@@ -4066,7 +4066,7 @@ var go=function(){setTimeout(function(){var b=document.getElementById("deepStart
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
 <script src="./deep-night.js?v=3"></script>
-<script src="../common/series-shortcut.js?v=9"></script>
+<script src="../common/series-shortcut.js?v=papu1"></script>
 <script src="../common/start-glow.js?v=11"></script>
 <script src="./deep-purchase-preview.js?v=2"></script>
 <script id="quiz-record-title-rows">

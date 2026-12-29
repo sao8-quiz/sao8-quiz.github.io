@@ -49,11 +49,13 @@
   }
   // Deep has its own title, visitors and purchase flow. Only install the album here.
   if(document.currentScript?.hasAttribute('data-deep-album')){
-    C={site:'asia-deep',titleSel:'#deepTitle',friendKeys:['sana','muse','rock']};
+    const papu=location.pathname.split('/')[1]==='south-america-papu';
+    C={site:papu?'south-america-papu':'asia-deep',titleSel:'#deepTitle',friendKeys:papu?['sana','muse','rock','deep']:['sana','muse','rock','papu']};
     EN=location.pathname.endsWith('/en.html');
     window.deepGiftAlbum=giftAlbum;
     return;
   }
+  if(['usa-muse','japan-sana','europe-rock'].includes(C.site)&&Array.isArray(C.friendKeys)&&!C.friendKeys.includes('papu')) C.friendKeys=[...C.friendKeys,'papu'];
   var TB = window.TB = {};
   var SEMI_LIMIT = C.semiLimit || 5;
   var lastKey = "";
@@ -123,7 +125,7 @@
   var EN = window.SAO8_LANG === "en";
 
   /* 英語版（window.SAO8_LANG="en"）で使う、友達の名前・セリフ・おみやげ。飛び先も英語版（en.html）。 */
-  TB.FRIENDS_EN = {
+  TB.FRIENDS_EN = {papu:{k:"papu",name:"Papu",area:"South America",img:"../south-america-papu/papu-192.png",url:"https://sao8-quiz.github.io/south-america-papu/",gifts:[],lines:[["Explore with Papu!","South America Map Quiz"]]},
     muse: {name:"Mu",area:"US 50 States",
       gifts:[["Have a burger🍔","A taste of America!","🍔","an American burger"],["NY hot dog🌭","A street-food classic!","🌭","a New York hot dog"],["Donut for you🍩","Snack time!","🍩","an American donut"],["Catch! Go long🏈","It's a football!","🏈","an American football"],["Arizona cactus🌵","A little souvenir!","🌵","an Arizona cactus"]],
       lines:[["Hi! It's Mu🇺🇸","How about the USA?"],["Surf in California🏄","Wanna come?"],["NYC at night🗽","Let's see it together!"],["Grand Canyon🏜","It's sooo big!"],["Hula in Hawaii🌺","I'll teach you!"],["Can you name all 50?","Race you!"],["Texas BBQ🤠","The meat's ready!"],["Aurora in Alaska✨","Wanna go see?"],["Rocket in Florida🚀","Let's watch the launch!"],["Chicago pizza🍕","Thick and yummy!"],["Hi, {host}!","Let's go to America🇺🇸"],["{host}, let's swim","in the Hawaiian sea!"],["Look, {host}!","The Statue of Liberty🗽"]]},
@@ -243,7 +245,7 @@
   }
 
   function giftAlbum(art, catalog) {
-    const deep=C.site==='asia-deep';
+    const deep=['asia-deep','south-america-papu'].includes(C.site);
     const profile=art.querySelector(deep?'#deepAbout':'#titleProfile');
     if(!profile) return;
     const lang=new URLSearchParams(location.search).get('lang') || (EN?'en':'ja');
@@ -802,7 +804,7 @@
       if(!postcard)return;
       cardButton.disabled=true;
       try{
-        const mod=deep ? await import('../asia-deep/postcard.js?v=travel352') : rock ? await import('../europe-rock/postcard.js?v=travel352') : sana ? await import('../japan-sana/postcard.js?v=travel352') : await import('../usa-muse/postcard.js?v=dynamic-count');
+        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=1') : deep ? await import('../asia-deep/postcard.js?v=papu1') : rock ? await import('../europe-rock/postcard.js?v=papu1') : sana ? await import('../japan-sana/postcard.js?v=papu1') : await import('../usa-muse/postcard.js?v=papu1');
         if(!album.open || !postcard || document.getElementById('muCardDialog'))return;
         const selected=postcard;
         const ready=mod.openCard(selected,lang,cardButton);
@@ -851,7 +853,7 @@
     function drawRare(){
       readRare();rareGrid.replaceChildren();
       let total=0;
-      for(const sender of C.friendKeys){
+      for(const sender of C.friendKeys){if(sender==="papu")continue;
         const src=catalog(sender),items=src?.rareItems||[],owned=items.filter(g=>rareIds.includes(g[2])).length,ready=rareUnlocked(sender);
         total+=owned;
         const group=document.createElement('section');group.className='muRareGroup';
@@ -874,7 +876,7 @@
         }
         group.append(slots);rareGrid.append(group);
       }
-      find('output').textContent=total+' / '+(C.friendKeys.length*3);
+      find('output').textContent=total+' / '+(C.friendKeys.filter(k=>k!=='papu').length*3);
       find('small').textContent=rareVolatile?temporary:'';
       info.textContent=rt[2];
     }
@@ -980,7 +982,7 @@
       ids.unshift(id);
       try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){volatile=true;}
       if(C.site==='usa-muse'&&!volatile){try{window.MusePlayHistory?.refreshBadges?.(ids.length-1);}catch(e){}}
-      if(!volatile&&['japan-sana','europe-rock','asia-deep'].includes(C.site)){try{window.SeriesBadges?.refresh?.();}catch(e){}}
+      if(!volatile&&['japan-sana','europe-rock','asia-deep','south-america-papu'].includes(C.site)){try{window.SeriesBadges?.refresh?.();}catch(e){}}
       if(album.open)draw();
       if(control.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
         control.animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],{duration:550});
@@ -1010,7 +1012,7 @@
       buy.addEventListener("click", function(){ TB.track("trial_title_buy", "title"); });
     }
     if (!FR().length) return;
-    ["sana","muse","rock","deep"].forEach(function(key){
+    ["sana","muse","rock","deep","papu"].forEach(function(key){
       if (!(C.friendKeys||[]).includes(key)) return;
       var catalog=document.createElement("script");
       catalog.src="../common/"+key+"-gifts.js?v=rare2";
@@ -1037,7 +1039,7 @@
     function hide(){ clearTimeout(hideT); if (!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
     function schedule(ms){ clearTimeout(timer); timer = setTimeout(visit, ms); }
     function hidden(){ return title.hidden || getComputedStyle(title).display === "none" || document.hidden; }
-    function giftCatalog(key){
+    function giftCatalog(key){if(key==="papu")return window.PapuGifts;
       if(key==="deep") return window.DeepGifts;
       if(key==="rock") return window.RockGifts;
       if(key==="muse") return window.MuseGifts;
@@ -1167,7 +1169,7 @@
   }
 
   /* ---------- shared friend data ---------- */
-  TB.FRIENDS = {
+  TB.FRIENDS = {papu:{k:"papu",name:"パプちゃん",area:"南米",img:"../south-america-papu/papu-192.png",url:"https://sao8-quiz.github.io/south-america-papu/",gifts:[],lines:[["パプちゃんと行く！","南米地図クイズ"]]},
     sana: {k:"sana",name:"サナちゃん",area:"日本47都道府県",img:"../common/friend-sana.webp",url:"https://sao8-quiz.github.io/japan-sana/",
       gifts:[["おにぎり作ったよ🍙","ひとつどうぞ！","🍙","サナの手作りおにぎり"],["京都のおだんご🍡","おみやげにどうぞ！","🍡","京都のおだんご"],["こいのぼりだよ🎏","空を泳がせてね！","🎏","こいのぼり"],["愛媛のみかん🍊","あまくておいしいよ！","🍊","愛媛のみかん"],["静岡のお茶🍵","ひと息つこ！","🍵","静岡のお茶"]],
       lines:[["サナが来たよ🌸","次は日本一周しよ！"],["京都でおだんご🍡","いっしょに食べない？"],["北海道は雪まつり⛄","見に行こうよ！"],["沖縄の青い海🐠","いっしょに泳ご！"],["富士山のぼろう🗻","てっぺんで初日の出！"],["47都道府県、言える？","サナと勝負しよ！"],["大阪でたこ焼き🐙","食べくらべしよ！"],["温泉めぐりしない？♨️","草津に別府に…"],["東京タワーから🗼","日本地図を見下ろそう"],["金魚すくい得意だよ🎏","お祭りに行こう！"],["{host}ー！🌸","日本に遊びに行こ！"],["{host}、ねえ","お花見しようよ🌸"],["{host}も","いっしょに温泉♨️"]]},
@@ -1236,10 +1238,10 @@
 /* Muse-based pin collection: the three companion character games only. */
 (function(){
   const site=location.pathname.split('/')[1];
-  if(!['japan-sana','europe-rock','asia-deep'].includes(site)||document.getElementById('seriesBadgeScript'))return;
+  if(!['japan-sana','europe-rock','asia-deep','south-america-papu'].includes(site)||document.getElementById('seriesBadgeScript'))return;
   const base=new URL('.',document.currentScript?.src||location.origin+'/common/trial-boost.js');
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('series-badges.css?v=3',base).href;
   css.id='seriesBadgeStyle';document.head.append(css);
-  const js=document.createElement('script');js.id='seriesBadgeScript';js.src=new URL('series-badges.js?v=3',base).href;js.async=true;
+  const js=document.createElement('script');js.id='seriesBadgeScript';js.src=new URL('series-badges.js?v=papu1',base).href;js.async=true;
   document.head.append(js);
 })();
