@@ -1,0 +1,15 @@
+{
+ "id":"./",
+ "name":"パプちゃんと行く！南米地図クイズ",
+ "short_name":"パプちゃん 南米地図クイズ",
+ "lang":"ja",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "theme_color":"#032c29",
+ "background_color":"#032c29",
+ "icons":[
+  {"src":"./papu-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"./papu-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+ ]
+}

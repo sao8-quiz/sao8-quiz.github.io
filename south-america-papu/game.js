@@ -91,7 +91,6 @@ function info(k){
     about:art+`<p>${t('profile')}</p>${act('diary',t('diary'))}`,
     help:`<p>${t('helpMsg')}</p><p>${t('collectHint')}</p><p>${t('goal')}</p><p class="note">${t('geo')}</p>${act('atlas',t('atlas'))}<div class="credits">Natural Earth · <a target="_blank" href="flags-license.txt">flag-icons</a> · <a target="_blank" href="font-license.txt">Noto Serif</a></div>`,
     buy:art+`<p>${t('trialMsg')}</p>${act('start',t('start'),'btn warm')}`,
-    install:`<p>${t('addMsg')}</p>`,
     rio:`<div class="rioArt"></div><p>${t('bay')}</p>${act('diary',t('diary'))}`,
     diary:art+story()+act('adventure',t('adventure'),'btn warm')+`<div class="chapters">${Array.from({length:stage()},(_,i)=>`<p>${j('stage'+i)}</p>`).join('')}</div>${act('collection',t('collection').replace('\n','')+'　'+s.bag.length+'/'+SOUVENIR_IDS.length)}`,
     medal:item('medal','large')+story()+act('collection',t('collection').replace('\n',''))
@@ -304,6 +303,7 @@ function startMode(m){
 function action(k){
   const [op,val]=k.split('-');if(op!=='guess'&&op!=='skip'&&op!=='sound')fx();
   switch(op){
+    case 'install':showPapuInstall();break;
     case 'home':title();break;
     case 'start':s.round?play():choose();break;
     case 'close':popup.close();break;
