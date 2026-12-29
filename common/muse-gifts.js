@@ -113,7 +113,7 @@
     rows.push(row);
   }
   const bourbon=new URL("muse-bourbon.webp",document.currentScript.src).href;
-  const locale=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de)$/,'en') || (/en\.html$/.test(location.pathname)?'en':'ja');
+  const locale=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de|it|id|vi)$/,'en') || (/en\.html$/.test(location.pathname)?'en':'ja');
   const items=rows.map(([id,jp,item,en,food,sp,es,ko,kItem,tw,tItem,cn,cItem],i)=>{
     const labels={
       ja:[jp+'州からお届け！',item+'だよ♪','ミューちゃんのおみやげ：'+jp+'州・'+item,'片づける'],

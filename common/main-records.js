@@ -131,7 +131,7 @@ window.mainRecords = (() => {
   const count={japan:47,usa:50,europe:49,asia:30}[game];
   const key='learning_records_'+game+'_v1', stateKey='main_records_'+game+'_v1';
   const locales=['ja','en','zh-TW','zh-CN','ko','es'];
-  const locale=()=>{const q=new URLSearchParams(location.search).get('lang');return ['pt-BR','fr','de'].includes(q)?'en':locales.includes(q)?q:locales.includes(document.documentElement.lang)?document.documentElement.lang:'ja';};
+  const locale=()=>{const q=new URLSearchParams(location.search).get('lang');return ['pt-BR','fr','de','it','id','vi'].includes(q)?'en':locales.includes(q)?q:locales.includes(document.documentElement.lang)?document.documentElement.lang:'ja';};
   const tr=(...words)=>words[locales.indexOf(locale())]||words[1]||words[0];
   const labels={
     record:['学習記録','Learning records','學習紀錄','学习记录','학습 기록','Registro de estudio'],

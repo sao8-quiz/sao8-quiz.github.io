@@ -8,14 +8,14 @@
   const locale=new URLSearchParams(location.search).get('lang');
   const korean=!!area&&locale==='ko'&&location.pathname.endsWith('/en.html');
   const supported=!!area||['asia-deep','south-america-papu'].includes(base);
-  const extra={'pt-BR':'Português (Brasil)',fr:'Français',de:'Deutsch'};
+  const extra={'pt-BR':'Português (Brasil)',fr:'Français',de:'Deutsch',it:'Italiano',id:'Bahasa Indonesia',vi:'Tiếng Việt'};
   const added=supported&&Object.hasOwn(extra,locale)&&location.pathname.endsWith('/en.html');
   if(added&&!document.querySelector('script[data-quiz-locale]')){
    for(const id of ['locale-'+locale,'quiz-locale']){
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizLocale=id;
-    script.src='../common/'+id+'.js?v=1';
+    script.src='../common/'+id+'.js?v=2';
     document.head.append(script);
    }
   }
@@ -54,7 +54,7 @@
     if(!added&&!spanish&&!cn&&locale!=='zh-TW'&&!korean&&!(deep&&document.documentElement.lang==='ko'))return;
     for(const a of document.querySelectorAll('.us-switch,#mapLangSwitch')){
      if(spanish||added){
-      const next={es:'pt-BR','pt-BR':'fr',fr:'de',de:'ja'}[locale];
+      const next={es:'pt-BR','pt-BR':'fr',fr:'de',de:'it',it:'id',id:'vi',vi:'ja'}[locale];
       const target=new URL(next==='ja'?'./':'en.html?lang='+next,location.href);
       if(base!=='usa-muse')target.searchParams.set('play','1');
       a.href=target.href;a.lang=a.hreflang=next;a.title=extra[next]||'日本語';
@@ -104,8 +104,8 @@
   if(deep||area){names['zh-CN']='简体中文';names.ko='한국어'}
   if(supported)Object.assign(names,{es:'Español'},extra);
   const choices=legacy?['ja','zh-TW']:Object.keys(names);
-  const flags={'pt-BR':'🇧🇷',fr:'🇫🇷',de:'🇩🇪',es:'🇪🇸','zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
-  const label={'pt-BR':'Idioma',fr:'Langue',de:'Sprache',es:'Idioma','zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
+  const flags={'pt-BR':'🇧🇷',fr:'🇫🇷',de:'🇩🇪',it:'🇮🇹',id:'🇮🇩',vi:'🇻🇳',es:'🇪🇸','zh-CN':'🇨🇳',ko:'🇰🇷',ja:'🇯🇵',en:'🇺🇸','zh-TW':'🇹🇼'};
+  const label={'pt-BR':'Idioma',fr:'Langue',de:'Sprache',it:'Lingua',id:'Bahasa',vi:'Ngôn ngữ',es:'Idioma','zh-CN':'语言',ko:'언어',ja:'言語',en:'Language','zh-TW':'語言'}[current];
   let stack=link.parentElement;
   if(legacy){
    const head=document.querySelector('.header'), old=document.getElementById('themeBtn');
@@ -166,7 +166,7 @@
   box.title=label;
   const visible=document.createElement('bdi');
   visible.setAttribute('aria-hidden','true');
-  visible.textContent='🌐 '+(current==='pt-BR'?'PT-BR':names[current]);
+  visible.textContent='🌐 '+(current==='pt-BR'?'PT-BR':current==='id'?'Indonesia':names[current]);
   if(added)box.style.setProperty('font-size','min(2.25cqw,14px)','important');
   const select=document.createElement('select');
   select.id='quizLanguage';

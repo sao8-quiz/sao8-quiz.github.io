@@ -248,7 +248,7 @@
     const deep=['asia-deep','south-america-papu'].includes(C.site);
     const profile=art.querySelector(deep?'#deepAbout':'#titleProfile');
     if(!profile) return;
-    const lang=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de)$/,'en') || (/ko\.html$/.test(location.pathname)?'ko':EN?'en':'ja');
+    const lang=(new URLSearchParams(location.search).get('lang')||'').replace(/^(pt-BR|fr|de|it|id|vi)$/,'en') || (/ko\.html$/.test(location.pathname)?'ko':EN?'en':'ja');
     const [label,hint,close,temporary]=({
       ja:['お土産コレクション','説明を読んで×で片づけると、ここに並ぶよ。','閉じる','この画面を開いている間だけ記録します'],
       en:['Gift collection','Tap a gift to read about it, then tap × to collect it.','Close','Saved only until this page closes'],

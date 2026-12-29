@@ -243,7 +243,7 @@
     schedule();
   }
   setupEagle();
-  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es','pt-BR','fr','de'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
+  if(params.has('play')) history.replaceState(null,'',location.pathname+(['zh-TW','zh-CN','es','pt-BR','fr','de','it','id','vi'].includes(params.get('lang'))?'?lang='+params.get('lang'):params.get('lang')==='ko'&&en?'?lang=ko':''));
   const help=t([
     null, // Render the language instructions in the active locale.
     ['地図から州を当てよう','赤く光る州を見て、下の3枚から名前を選びます。正解すると緑色に変わります。州をタップして名前を確認してみましょう。'],
