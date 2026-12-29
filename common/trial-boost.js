@@ -891,7 +891,7 @@
       const parent=opener.closest('dialog');
       opener.disabled=true;
       try{
-        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=gold1') : deep ? await import('../asia-deep/postcard.js?v=gold1') : rock ? await import('../europe-rock/postcard.js?v=gold1') : sana ? await import('../japan-sana/postcard.js?v=gold1') : await import('../usa-muse/postcard.js?v=gold1');
+        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=shared1') : deep ? await import('../asia-deep/postcard.js?v=shared1') : rock ? await import('../europe-rock/postcard.js?v=shared1') : sana ? await import('../japan-sana/postcard.js?v=shared1') : await import('../usa-muse/postcard.js?v=shared1');
         if(!opener.isConnected||document.getElementById('muCardDialog'))return;
         if(parent?!parent.open:(!album.open||postcard!==selected))return;
         const ready=mod.openCard(selected,lang,opener);
