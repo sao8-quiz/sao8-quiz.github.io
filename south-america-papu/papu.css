@@ -13,15 +13,15 @@
 #deepActor#deepActor[data-pose=visit] .sprite{background:url(./papu/peace.webp) center bottom/contain no-repeat!important}
 
 @font-face{font-family:Papu;src:url(title.woff) format('woff');font-weight:700;font-display:swap}
-.crest{position:absolute;width:90%;height:34cqw;top:16.9%;left:5%;background:url(wave-title.svg) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3cae)}
-.deep-art .papu-heading{margin:0;position:absolute;top:17.75%;width:100%;display:grid;justify-items:center;line-height:1;pointer-events:none;font-family:Papu,"Yu Mincho",serif}
+.crest{position:absolute;width:94%;height:20.25%;top:12.15%;left:3%;background:url(wave-title.svg) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3cae)}
+.deep-art .papu-heading{margin:0;position:absolute;top:13.45%;width:100%;display:grid;justify-items:center;line-height:1;pointer-events:none;font-family:Papu,"Yu Mincho",serif}
 .deep-art .papu-heading span{display:block;position:relative;white-space:nowrap;text-align:center}
 .deep-art .papu-heading .by{font-size:5.1cqw;line-height:1.2;letter-spacing:.025em;padding-left:.85em;color:#fff4ce;paint-order:stroke fill;-webkit-text-stroke:.85cqw #271005;text-shadow:0 .65cqw .4cqw #1e0801,0 0 2cqw #ffc25a}
-.deep-art .papu-heading .metal{font-size:10.55cqw;line-height:.98;letter-spacing:.025em;color:#ffd361;-webkit-text-stroke:1.22cqw #3c1105;paint-order:stroke fill;text-shadow:0 .6cqw #812f09,0 1cqw .4cqw #130800,0 0 1.9cqw #ffc754;transform:scaleX(1.09)}
+.deep-art .papu-heading .metal{font-size:11.2cqw;line-height:1;letter-spacing:.025em;color:#ffd361;-webkit-text-stroke:1.22cqw #3c1105;paint-order:stroke fill;text-shadow:0 .6cqw #812f09,0 1cqw .4cqw #130800,0 0 1.9cqw #ffc754;transform:scaleX(1.09)}
 .deep-art .papu-heading .metal:after{content:attr(data-name);position:absolute;inset:0;background:linear-gradient(#fffdea 10%,#fff9ad 38%,#ffe172 51%,#ffb32f 75%,#ffdf62 88%);color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.28cqw #ffd563;text-shadow:none;paint-order:stroke fill}
-.deep-art .papu-heading .region{font-size:10.4cqw;letter-spacing:.11em;padding-left:.11em}
+.deep-art .papu-heading .region{font-size:11.5cqw;letter-spacing:.11em;padding-left:.11em}
 .deep-art .papu-heading .region:after{padding-left:.11em}
-#deepTitle .deep-art #deepTitleArt{height:61.6%!important;width:44%!important;right:2.4%!important;bottom:3.6%!important;object-position:center bottom}
+#deepTitle .deep-art #deepTitleArt{height:65.4%!important;width:48%!important;right:1.2%!important;bottom:3.6%!important;object-position:center bottom}
 #deepTitle .deep-en-title,#deepTitle .deep-ko-title{display:none!important}
 html[lang^=en] #deepTitle .papu-heading .metal{font-size:7.6cqw}
 html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp)}
