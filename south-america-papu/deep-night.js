@@ -132,3 +132,88 @@
   system.addEventListener('change',sync);
   sync();
 })();
+
+// Daytime visitor. Coordinates are fractions of the title art, not the window.
+(()=>{
+  const title=document.getElementById('deepTitle'), stage=title?.querySelector('.deep-art');
+  if(!stage||stage.querySelector('.papu-hummer'))return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const bird=document.createElement('button');
+  bird.type='button';bird.className='papu-hummer';bird.hidden=true;
+  bird.style.cssText='position:absolute;z-index:2;left:0;top:0;width:16%;aspect-ratio:1;min-width:44px;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 2px 2px #00243888)';
+  bird.innerHTML=`<svg viewBox="0 0 140 140" width="100%" aria-hidden="true" style="display:block;overflow:visible">
+    <defs>
+      <linearGradient id="papuPlume" x2=".3" y2="1"><stop stop-color="#fffbc0"/><stop offset=".22" stop-color="var(--a)"/><stop offset=".62" stop-color="var(--b)"/><stop offset="1" stop-color="var(--c)"/></linearGradient>
+      <linearGradient id="papuFlight" x2="1" y2=".3"><stop stop-color="var(--a)"/><stop offset=".52" stop-color="var(--b)"/><stop offset="1" stop-color="var(--c)"/></linearGradient>
+      <g id="papuWing" stroke="#142944" stroke-width="1.3" stroke-linejoin="round">
+        <path fill="url(#papuFlight)" d="M79 78 Q75 40 132 7 Q129 27 118 39 L123 37 Q118 51 105 59 L111 58 Q97 78 79 78Z"/>
+        <path fill="none" stroke="#fffece" opacity=".64" d="M81 71Q93 42 129 12 M85 70Q97 54 118 39 M88 70L105 59"/>
+      </g>
+    </defs>
+    <g class="flight">
+      <use href="#papuWing" opacity=".7" class="far"/>
+      <g stroke="#112843" stroke-width="1.6" stroke-linejoin="round">
+        <path fill="url(#papuFlight)" d="M86 90Q107 107 131 111L114 114L127 126Q100 118 83 95Z"/>
+        <path fill="url(#papuPlume)" d="M46 69C37 47 68 41 76 59Q82 68 104 104Q62 103 52 81Z"/>
+        <path fill="#fff7c2" stroke="none" d="M51 70Q63 76 77 61Q65 84 94 101Q60 98 51 70Z"/>
+        <path fill="#ee335d" stroke="none" d="M47 68Q58 70 68 65L57 84Q49 79 47 68"/>
+        <path fill="#132340" d="M49 62Q27 59 2 64L49 66Z"/>
+        <circle cx="57" cy="59" r="5.6" fill="#061129" stroke="#fff9d6"/>
+        <circle cx="55.4" cy="57" r="2" fill="white" stroke="none"/>
+      </g>
+      <use href="#papuWing" class="near"/>
+    </g>
+    <path class="spark" fill="#fffad0" stroke="#ffb417" d="M28 26L31 38 41 41 31 44 28 56 25 44 15 41 25 38Z M108 75L110 82 117 84 110 86 108 94 106 86 99 84 106 82Z"/>
+  </svg>`;
+  stage.append(bird);
+  const flight=bird.querySelector('.flight'),spark=bird.querySelector('.spark');
+  const wings=['far','near'].map(k=>bird.querySelector('.'+k));
+  const route=[[0,-.1,.12],[1.3,.37,.075],[2,.53,.09],[3.2,.92,.21],[4,.94,.36],[5,.84,.49],[5.9,.657,.461],[8.9,.657,.461],[9.7,.79,.54],[10.7,.94,.42],[11.8,1.14,.15]];
+  let timer,frame,start,exit,x,y;
+  function active(){return !title.hidden&&!document.hidden&&!reduced.matches&&!title.classList.contains('deep-night')}
+  function stop(){
+    clearTimeout(timer);cancelAnimationFrame(frame);timer=frame=exit=null;bird.hidden=true;
+  }
+  function schedule(){
+    if(!active()){stop();return}
+    if(timer||frame)return;
+    timer=setTimeout(()=>{
+      timer=null;if(!active())return;
+      const gold=Math.random()<.05;
+      const palette=gold?['#fff376','#ffa311','#a44104']:['#96ff74','#00b5a6','#263eac'];
+      palette.forEach((v,i)=>bird.style.setProperty('--'+'abc'[i],v));
+      spark.style.display=gold?'':'none';
+      const lang=document.documentElement.lang.split('-')[0];
+      bird.setAttribute('aria-label',({ja:(gold?'金色の':'')+'ハチドリを飛ばす',ko:'벌새 날려 보내기',zh:'讓蜂鳥飛走',es:'Hacer volar al colibrí'})[lang]||'Send the hummingbird flying');
+      start=performance.now();frame=requestAnimationFrame(draw);
+    },20000+Math.random()*20000);
+  }
+  function draw(now){
+    const t=Math.max(0,(now-start)/1000);
+    if(!active()||t>=11.8||(exit&&now-exit.time>=700)){stop();schedule();return}
+    if(exit){
+      const u=Math.max(0,(now-exit.time)/700);
+      x=exit.x+(1.15-exit.x)*u;y=exit.y-(exit.y+.2)*u*u;
+    }else{
+      const i=route.findIndex(p=>p[0]>t),a=route[i-1],b=route[i];
+      const u=(t-a[0])/(b[0]-a[0]),s=u*u*(3-2*u);
+      x=a[1]+(b[1]-a[1])*s+.008*Math.sin(t*6);
+      y=a[2]+(b[2]-a[2])*s+.005*Math.sin(t*9);
+    }
+    bird.hidden=false;
+    bird.style.transform='translate('+x*stage.clientWidth+'px,'+y*stage.clientHeight+'px) translate(-50%,-50%)';
+    const right=exit||t<3.95||t>8.9;
+    flight.setAttribute('transform',(right?'translate(140 0) scale(-1 1) ':'')+'rotate('+(exit?27:6*Math.sin(5*t))+' 70 70)');
+    wings.forEach((wing,i)=>{
+      const beat=Math.sin(2*Math.PI*13*t+i*.8);
+      wing.setAttribute('transform','translate(79 76) rotate('+((i?18:-23)+beat*30)+') scale(1 '+(.6-.48*beat)+') translate(-79 -76)');
+    });
+    spark.style.opacity=.55+.45*Math.sin(t*10);
+    frame=requestAnimationFrame(draw);
+  }
+  bird.onclick=e=>{e.stopPropagation();if(!bird.hidden&&!exit)exit={time:performance.now(),x,y}};
+  new MutationObserver(schedule).observe(title,{attributes:true,attributeFilter:['class','hidden']});
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);
+  schedule();
+})();
