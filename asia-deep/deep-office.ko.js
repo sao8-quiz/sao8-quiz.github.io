@@ -11,12 +11,7 @@
   launch.innerHTML = '<video muted playsinline preload="none" poster="deep-office.webp?v=3" aria-hidden="true"></video><span aria-hidden="true">▶</span>';
   launch.style.cssText = 'display:flex;flex-direction:column;padding:0;aspect-ratio:auto;height:auto';
   launch.querySelector('span').style.cssText = 'position:static;width:100%;height:16px;aspect-ratio:auto;border-radius:0;font-size:10px';
-  const movies = {
-    office: {url:'deep-office.mp4?v=6', poster:'deep-office.webp?v=3', size:735146, blobUrl:'', promise:null},
-    ocean: {url:'deep-ocean.mp4?v=7', poster:'deep-ocean.webp?v=7', size:3899042, blobUrl:'', promise:null}
-  };
-  let activeMovie='office';
-  const isPaid = () => profile.dataset.paid === 'true';
+  const videoUrl = 'deep-office.mp4?v=6';
   const preview = launch.querySelector('video');
   preview.style.cssText = 'height:auto;aspect-ratio:3/2;object-fit:contain';
   const modal = document.createElement('dialog');
@@ -37,13 +32,7 @@
     button.style.cssText = 'padding:0;width:44px;height:44px;font:20px system-ui';
   }
   modal.append(bar);
-  const footer = document.createElement('div');
-  footer.className='office-continue';
-  const nextButton=document.createElement('button');
-  nextButton.type='button';
-  footer.append(nextButton);
-  modal.append(footer);
-  player.style.maxHeight = 'calc(94dvh - 164px)';
+  player.style.maxHeight = 'calc(94dvh - 112px)';
   player.style.objectFit = 'contain';
   modal.style.overflowY = 'auto';
   const zh = document.documentElement.lang.startsWith('zh');
@@ -55,35 +44,26 @@
     lang.startsWith('es') ? ['Cargando vídeo…','Pulsa reproducir de nuevo','Recargando vídeo…'] :
     lang.startsWith('en') ? ['Loading video…','Press play to retry','Recovering playback…'] :
     ['動画を読み込み中…','再生ボタンで再試行','再生を復旧中…'];
-  const words = lang.startsWith('ko') ? ['구매판에서 계속 보기','계속 보기','첫 영상으로','고래와 바닷속 여행','딥과 고래가 바닷속에서 함께 헤엄치며 가까이 다가옵니다.'] :
-    lang.startsWith('zh') ? ['購買版觀看續集','觀看續集','返回第一段影片','與小鯨魚的海底之旅','與小鯨魚一起在海底游泳的 Deep。'] :
-    lang.startsWith('es') ? ['Ver continuación en la versión de pago','Ver continuación','Primer vídeo','Un viaje bajo el mar con la ballena','Deep y la ballena nadan juntas hacia la cámara.'] :
-    lang.startsWith('en') ? ['Watch the sequel in the full version','Watch the sequel','Back to the first video','Undersea journey with Whale','Deep and her whale friend swim toward the camera.'] :
-    ['購入版で続きを見る','続きを見る','最初の動画に戻る','くじらちゃんと海の旅','ディープちゃんとくじらちゃんが海の中で遊びながらこちらへ泳いできます。'];
-  const officeDescription=player.getAttribute('aria-label');
-  function renderNext() {
-    nextButton.textContent = (activeMovie==='ocean' ? '◀ '+words[2] : (isPaid()?words[1]:words[0])+' ▶');
-  }
   const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
-  // Download each whole movie exactly once, before playback. The paid movie
-  // is never requested by the app unless a purchase has been unlocked.
-  function loadVideo(kind) {
-    if (kind==='ocean' && !isPaid()) return Promise.reject(Error('Purchase required'));
-    const movie=movies[kind];
-    if (movie.blobUrl) return Promise.resolve(movie.blobUrl);
-    if (movie.promise) return movie.promise;
+  // The whole 735 KB movie is downloaded once, before playback. Both video
+  // elements share this in-memory file instead of making HTTP range requests.
+  let sourceUrl = '', sourcePromise = null;
+  function loadVideo() {
+    if (sourceUrl) return Promise.resolve(sourceUrl);
+    if (sourcePromise) return sourcePromise;
     const controller = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),20000);
-    movie.promise=fetch(movie.url,{cache:'no-store',signal:controller.signal})
+    sourcePromise = fetch(videoUrl,{cache:'no-store',signal:controller.signal})
       .then(response=>{
         if (response.status !== 200) throw Error('Video download failed: '+response.status);
         return response.blob();
       }).then(blob=>{
-        if (blob.size !== movie.size) throw Error('Incomplete video download');
-        movie.blobUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
-        return movie.blobUrl;
-      }).finally(()=>{ clearTimeout(timeout); movie.promise=null; });
-    return movie.promise;
+        // Do not play a truncated response or an HTML failover page.
+        if (blob.size !== 735146) throw Error('Incomplete video download');
+        sourceUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
+        return sourceUrl;
+      }).finally(()=>{ clearTimeout(timeout); sourcePromise=null; });
+    return sourcePromise;
   }
   let loading = false, message = '', wantsPlay = false, generation = 0;
   let watchdog = null, lastTime = 0, lastProgress = 0, recoveries = 0;
@@ -106,7 +86,7 @@
   function display(status) { message=status; render(); progress(); }
   function resetWatch() { lastTime=player.currentTime; lastProgress=Date.now(); }
   function playCurrent() {
-    if (!modal.open || !wantsPlay || !movies[activeMovie].blobUrl) return;
+    if (!modal.open || !wantsPlay || !sourceUrl) return;
     const token=generation;
     resetWatch();
     player.play().catch(()=>{
@@ -125,7 +105,6 @@
   function startPlayer(reset) {
     wantsPlay=true; recoveries=0; generation++;
     const token=generation;
-    const movie=movies[activeMovie];
     function ready(url) {
       if (!modal.open || token!==generation) return;
       loading=false;
@@ -135,9 +114,9 @@
       if (player.error) reloadAt(player.currentTime);
       else playCurrent();
     }
-    if (movie.blobUrl) { ready(movie.blobUrl); return; }
+    if (sourceUrl) { ready(sourceUrl); return; }
     loading=true; display(messages[0]);
-    loadVideo(activeMovie).then(ready).catch(()=>{
+    loadVideo().then(ready).catch(()=>{
       if (token!==generation || !modal.open) return;
       loading=false; wantsPlay=false; display(messages[1]);
     });
@@ -186,11 +165,10 @@
       preview.pause();
       return;
     }
-    const sourceUrl=movies.office.blobUrl;
     if (!sourceUrl) {
       // Start downloading as soon as the profile opens. If the network fails,
       // retain the poster and allow the explicit play button to retry.
-      loadVideo('office').then(()=>sync()).catch(()=>{});
+      loadVideo().then(()=>sync()).catch(()=>{});
       return;
     }
     if (!previewSession) {
@@ -204,36 +182,8 @@
   }
   new MutationObserver(sync).observe(profile,{childList:true,attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',()=>{resetWatch();sync();});
-  function setMovie(kind) {
-    if (kind==='ocean' && !isPaid()) return false;
-    if (kind!==activeMovie) {
-      wantsPlay=false; generation++; player.pause();
-      activeMovie=kind;
-      player.removeAttribute('src');
-      player.poster=movies[kind].poster;
-      player.load();
-    }
-    const label=kind==='ocean'?words[3]:title;
-    modal.querySelector('strong').textContent=label;
-    modal.setAttribute('aria-label',label);
-    player.setAttribute('aria-label',kind==='ocean'?words[4]:officeDescription);
-    renderNext();
-    return true;
-  }
-  nextButton.onclick=()=>{
-    if (activeMovie==='ocean') {
-      if (setMovie('office')) startPlayer(true);
-    } else if (isPaid()) {
-      if (setMovie('ocean')) startPlayer(true);
-    } else {
-      // Reuse the game's existing purchase information, never auto-purchase.
-      modal.close();
-      document.querySelector('#deepTitle [data-guide="purchase"]')?.click();
-    }
-  };
   launch.onclick=()=>{
     preview.pause();
-    setMovie('office');
     modal.showModal();
     if (watchdog!==null) clearInterval(watchdog);
     watchdog=setInterval(monitor,750);
@@ -251,6 +201,5 @@
     if (watchdog!==null) {clearInterval(watchdog);watchdog=null;}
     player.pause(); sync(); launch.focus({preventScroll:true});
   };
-  renderNext();
   sync();
 })();
