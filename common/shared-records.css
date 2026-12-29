@@ -110,3 +110,6 @@
 #muSharedDialog .qs-answer{padding:9px 11px;border-radius:7px;background:#ecc05c15;border-left:3px solid #f3cf78;white-space:pre-wrap;overflow-wrap:anywhere}
 #muSharedDialog .qs-state,#muSharedDialog .qs-answer strong{color:#ffdf95;font-size:13px}
 #muSharedDialog .qs-answer small{color:#cad9f0}
+#muSharedDialog .qs-mod-actions:not(:empty){display:flex;gap:7px;margin:9px 0 0;flex-wrap:wrap}
+#muSharedDialog .qs-mod-actions button{flex:1 1 105px;min-width:0;overflow-wrap:anywhere}
+#muSharedDialog .qs-mod-actions .qs-delete{color:#ffd6d6;border-color:#e58a87;background:#592938}
