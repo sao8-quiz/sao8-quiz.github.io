@@ -264,7 +264,130 @@ function setTopic(which){
  comment.required=which!=='gift'&&topic!=='feedback';
  commentLabel.textContent=comment.required?topicWords()[6]:T('comment');
 }
-function card(r){let box=el('article','mu-share-card'),top=el('div','mu-share-card-top'),name=clean(r.nickname)||T('anon'),av=el('span','mu-share-avatar',countryFlag(r.country)||'🌐'),meta=el('div','mu-share-meta');av.style.fontSize='22px';av.setAttribute('aria-hidden','true');av.title=countryName(r.country)||T('unspecified');meta.append(el('div','mu-share-name',name+(countryName(r.country)?' · '+countryName(r.country):'')),el('div','mu-share-date',date(r.created_at)));top.append(av,meta);if(r.gift_id){const g=giftData(r.gift_id);box.classList.add('qs-gift-card');if(g.rare)box.classList.add('qs-rare-card');top.append(el('strong','qs-gift-badge',g.rare?'✦ '+T('rareGift'):T('gift')));let link=el('a','qs-game-link',N(r.game));link.href=url(r.game);box.append(top,link,giftDisplay(r.gift_id));if(r.comment)box.append(el('p','mu-share-comment',r.comment));return box;}top.append(el('strong','mu-share-card-score',accuracy(r)+'%'));let link=el('a','qs-game-link',N(r.game));link.href=url(r.game);let tags=el('div','mu-share-tags');if(topics.includes(r.topic))tags.append(el('span','qs-topic-label',topicLabel(r.topic)));for(const t of [M(r.mode),r.answered+'/'+r.total+' '+T(r.done?'clear':'ongoing'),T('responses')+' '+(r.correct+r.wrong),duration(r.ms),'🏅 '+r.medals+' '+T('medal')])tags.append(el('span','',t));box.append(top,link,tags);if(r.comment)box.append(el('p','mu-share-comment',r.comment));return box;}
+const replyLabels={
+ ja:['作者','未対応','確認中','対応予定','対応済み','作者ログイン'],
+ en:['Developer','Open','Under review','Planned','Resolved','Developer login'],
+ 'zh-TW':['作者','待處理','確認中','預計處理','已處理','作者登入'],
+ 'zh-CN':['作者','待处理','确认中','计划处理','已处理','作者登录'],
+ ko:['개발자','미처리','검토 중','처리 예정','처리 완료','개발자 로그인'],
+ es:['Autor','Pendiente','En revisión','Previsto','Resuelto','Acceso del autor'],
+ 'pt-BR':['Autor','Pendente','Em análise','Planejado','Resolvido','Acesso do autor'],
+ fr:['Auteur','En attente','En cours d’examen','Prévu','Résolu','Connexion auteur'],
+ de:['Entwickler','Offen','In Prüfung','Geplant','Erledigt','Entwickler-Login'],
+ it:['Autore','In attesa','In esame','In programma','Risolto','Accesso autore'],
+ id:['Pengembang','Terbuka','Ditinjau','Direncanakan','Selesai','Masuk pengembang'],
+ vi:['Tác giả','Chưa xử lý','Đang xem xét','Đã lên kế hoạch','Đã xử lý','Đăng nhập tác giả']
+};
+const states=['open','review','planned','done'], dots=['⚪','🔵','🟡','🟢'];
+function labels(){
+ const l=new URLSearchParams(location.search).get('lang')||doc.documentElement.lang;
+ return Object.hasOwn(replyLabels,l)?replyLabels[l]:replyLabels[locales[locale()]]||replyLabels.en;
+}
+const authBase=new URL(api).origin+'/auth/v1/';
+let authorToken='',authorTimer,authorPanel;
+async function sendAuthor(url,data,token=''){
+ const res=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+ headers:{...headers,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
+ if(!res.ok)throw Object.assign(Error('request'),{status:res.status});
+ return res.status===204?{}:res.json();
+}
+function leaveAuthor(note=''){
+ const old=authorToken;authorToken='';clearTimeout(authorTimer);
+ if(old)sendAuthor(authBase+'logout?scope=local',{},old).catch(()=>{});
+ renderLogin(note);
+ if(dialog.open&&currentView==='list')refresh();
+}
+function renderLogin(note=''){
+ const msg=el('div','mu-share-small',note);msg.setAttribute('role','status');
+ authorPanel.replaceChildren();
+ if(authorToken){
+  authorPanel.append(button('👑 sao8 · ログアウト',()=>leaveAuthor()),msg);return;
+ }
+ const entry=button(labels()[5],()=>{form.hidden=!form.hidden;if(!form.hidden)email.focus()});
+ const form=el('form','qs-owner-form');form.hidden=true;
+ const email=el('input');email.type='email';email.required=true;email.autocomplete='email';
+ const code=el('input');code.type='password';code.autocomplete='one-time-code';code.required=true;
+ const verify=field('確認コード、またはメール内の確認リンクを開かずにコピーして貼り付け',code);
+ const start=button('確認メールを送る',()=>{});start.type='submit';
+ const back=button('戻る',()=>renderLogin());
+ form.append(field('作者用メールアドレス',email),start,back);
+ authorPanel.append(entry,form,msg);
+ form.onsubmit=async e=>{
+  e.preventDefault();if(start.disabled)return;
+  start.disabled=back.disabled=true;msg.textContent='確認中…';
+  const address=email.value.trim().toLowerCase();
+  try{
+   if(!code.isConnected){
+    email.readOnly=true;
+    await sendAuthor(api+'?author=email',{email:address});
+    form.insertBefore(verify,start);start.textContent='ログイン';code.focus();
+    msg.textContent='登録済みの作者アドレスにのみ送信します。メールをご確認ください。リンクは他の人に渡さないでください。';return;
+   }
+   const raw=code.value.trim();code.value='';
+   let data={email:address,token:raw,type:'email'};
+   if(!/^\d{6,10}$/.test(raw)){
+    const u=new URL(raw);
+    if(u.origin!==new URL(api).origin||u.pathname!=='/auth/v1/verify'||!['signup','magiclink','email'].includes(u.searchParams.get('type'))||!u.searchParams.get('token'))throw Error();
+    data={type:'email',token_hash:u.searchParams.get('token')};
+   }
+   const session=await sendAuthor(authBase+'verify',data);
+   const token=session.access_token;
+   if(!token)throw Error();
+   try{
+    if(!(await sendAuthor(api+'?author=login',{},token)).author||!form.isConnected||!dialog.open)throw Error();
+   }catch(err){sendAuthor(authBase+'logout?scope=local',{},token).catch(()=>{});throw err}
+   authorToken=token;authorTimer=setTimeout(()=>leaveAuthor('ログインの有効期限が切れました。'),Math.min(3600,session.expires_in||3600)*1000);
+   renderLogin();refresh();
+  }catch(err){
+   if(!code.isConnected)email.readOnly=false;
+   msg.textContent=err.status===429?'送信制限中です。時間をおいてください。':code.isConnected?'ログインできません。作者のメールと最新の確認コードまたはリンクをご確認ください。':'送信できません。メールアドレスと送信設定をご確認ください。';
+  }finally{start.disabled=back.disabled=false}
+ };
+}
+function authorSection(box,r){
+ if(!['request','bug'].includes(r.topic)||!r.thread_id)return;
+ const area=el('div','qs-owner'),words=labels();
+ box.append(area);
+ function paint(){
+  const i=Math.max(0,states.indexOf(r.author_state));
+  area.replaceChildren(el('strong','qs-state',dots[i]+' '+words[i+1]));
+  if(r.author_reply){
+   const answer=el('div','qs-answer');
+   answer.append(el('strong','','👑 '+words[0]+' sao8'),el('div','',r.author_reply));
+   if(r.author_updated_at)answer.append(el('small','',date(r.author_updated_at)));
+   area.append(answer);
+  }
+  if(authorToken)area.append(button('返信・対応状況を編集',edit));
+ }
+ function edit(){
+  const token=authorToken;if(!token)return;
+  const form=el('form','qs-owner-form'),state=el('select'),text=el('textarea');
+  states.forEach((s,i)=>{const opt=el('option','',dots[i]+' '+words[i+1]);opt.value=s;state.append(opt)});
+  state.value=r.author_state;text.rows=4;text.maxLength=400;text.value=r.author_reply||'';
+  const save=button('公開して保存',()=>{},'mu-share-btn primary');save.type='submit';
+  const cancel=button('キャンセル',paint),info=el('div','mu-share-small');info.setAttribute('role','status');
+  form.append(field('対応状況',state),field('作者の返信（400文字まで・全員に公開）',text));
+  if(r.author_reply)form.append(button('返信を空にする',()=>{text.value='';text.focus()}));
+  form.append(save,cancel,info);area.replaceChildren(form);
+  form.onsubmit=async e=>{
+   e.preventDefault();if(save.disabled||token!==authorToken)return;
+   const message=text.value.trim();
+   if(!message&&r.author_reply&&!confirm('返信を削除して対応状況を保存しますか？'))return;
+   const controls=Array.from(form.elements);controls.forEach(x=>x.disabled=true);
+   try{
+    const result=await sendAuthor(api+'?author=save',{thread:r.thread_id,version:r.author_version,state:state.value,message},token);
+    if(result.thread_id!==r.thread_id)throw Error();
+    Object.assign(r,result);paint();
+   }catch(err){
+    if([401,403].includes(err.status)&&token===authorToken)leaveAuthor('再ログインしてください。');
+    info.textContent=err.status===409?'投稿が変更されました。返信を控えてから一覧を更新してください。':'保存できません。再度お試しください。';
+   }finally{controls.forEach(x=>x.disabled=false)}
+  };
+ }
+ paint();
+}
+
+function card(r){let box=el('article','mu-share-card'),top=el('div','mu-share-card-top'),name=clean(r.nickname)||T('anon'),av=el('span','mu-share-avatar',countryFlag(r.country)||'🌐'),meta=el('div','mu-share-meta');av.style.fontSize='22px';av.setAttribute('aria-hidden','true');av.title=countryName(r.country)||T('unspecified');meta.append(el('div','mu-share-name',name+(countryName(r.country)?' · '+countryName(r.country):'')),el('div','mu-share-date',date(r.created_at)));top.append(av,meta);if(r.gift_id){const g=giftData(r.gift_id);box.classList.add('qs-gift-card');if(g.rare)box.classList.add('qs-rare-card');top.append(el('strong','qs-gift-badge',g.rare?'✦ '+T('rareGift'):T('gift')));let link=el('a','qs-game-link',N(r.game));link.href=url(r.game);box.append(top,link,giftDisplay(r.gift_id));if(r.comment)box.append(el('p','mu-share-comment',r.comment));return box;}top.append(el('strong','mu-share-card-score',accuracy(r)+'%'));let link=el('a','qs-game-link',N(r.game));link.href=url(r.game);let tags=el('div','mu-share-tags');if(topics.includes(r.topic))tags.append(el('span','qs-topic-label',topicLabel(r.topic)));for(const t of [M(r.mode),r.answered+'/'+r.total+' '+T(r.done?'clear':'ongoing'),T('responses')+' '+(r.correct+r.wrong),duration(r.ms),'🏅 '+r.medals+' '+T('medal')])tags.append(el('span','',t));box.append(top,link,tags);if(r.comment)box.append(el('p','mu-share-comment',r.comment));authorSection(box,r);return box;}
 function modeOptions(){let g=gameFilter.value,prior=modeFilter.value;modeFilter.replaceChildren();for(const m of ['all',...(g==='all'?Object.keys(MODES):GAMES[g].modes)]){let o=el('option','',m==='all'?T('allMode'):M(m));o.value=m;modeFilter.append(o);}if([...modeFilter.options].some(o=>o.value===prior))modeFilter.value=prior;}
 async function refresh(){let n=++seq;list.replaceChildren(el('div','mu-share-empty',T('loading')));try{let items=await get(gameFilter.value,modeFilter.value,typeFilter.value);if(n!==seq)return;list.replaceChildren(...items.map(card));if(!items.length)list.append(el('div','mu-share-empty',T('empty')));}catch{if(n===seq)list.replaceChildren(el('div','mu-share-empty',T('error')));}}
 function enable(){if(!submit)return;submit.disabled=busy||(comment.required&&!clean(comment.value))||!consent.checked||(currentView==='gift'?!canGift(giftSelection):!eligible(active,game)||submitted(active));}
@@ -298,10 +421,11 @@ function build(){if(dialog)return;
   refresh();
  };
  const typeField=field(topicWords()[0],typeFilter);typeField.classList.add('qs-type-filter');filters.append(typeField,field(T('game'),gameFilter),field(T('mode'),modeFilter));list=el('div','mu-share-list');list.setAttribute('aria-live','polite');listView.append(filters,button(T('refresh'),refresh,'mu-share-btn qs-refresh'),list,el('p','mu-share-small',T('giftUnverified')));
+ authorPanel=el('div','qs-login');listView.append(authorPanel);renderLogin();
  formView=el('section','mu-share-view');let form=el('form','mu-share-form');score=el('div','mu-share-scorebox');nick=el('input');nick.type='text';nick.maxLength=16;nick.autocomplete='off';country=el('select');country.id='muSharedCountry';const unspecified=el('option','',T('unspecified'));unspecified.value='';country.append(unspecified);for(const c of Object.keys(COUNTRY_NAMES).sort((a,b)=>countryName(a).localeCompare(countryName(b),locales[locale()]))){const o=el('option','',countryLabel(c));o.value=c;country.append(o);}comment=el('textarea');comment.rows=3;comment.maxLength=80;countText=el('div','mu-share-count','0 / 80');comment.oninput=()=>{countText.textContent=Array.from(comment.value).length+' / 80';enable();};consent=el('input');consent.type='checkbox';consent.onchange=enable;let c=el('label','mu-share-consent');consentText=el('span','',T('consent'));c.append(consent,consentText);submit=el('button','mu-share-btn primary',T('submit'));submit.type='submit';status=el('div','mu-share-status');status.setAttribute('role','status');const commentField=field(T('comment'),comment);commentLabel=commentField.firstElementChild;form.append(topicField(),score,field(T('nickname'),nick),field(T('country'),country),commentField,countText,el('p','mu-share-safety',T('safety')),c,submit,status);
  form.onsubmit=async e=>{e.preventDefault();const gift=currentView==='gift',selected=giftSelection,record=active;if(busy||(comment.required&&!clean(comment.value))||!consent.checked||(gift?!canGift(selected):!eligible(record,game)||submitted(record)))return;let n=clean(nick.value),m=clean(comment.value);if(Array.from(n).length>16||Array.from(m).length>80||!safe(n)||!safe(m)){status.textContent=T('invalid');return;}busy=true;enable();try{if(gift){await postGift(selected,n,m,country.value);markGift(selected);}else{await post(record,n,m,country.value);mark(record);}nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=T('pending');busy=false;topic='feedback';view('list');}catch(e){if(e.message==='giftDuplicate')markGift(selected);else if(e.message==='duplicate')mark(record);status.textContent=T(WORDS[e.message]?e.message:'error');}finally{busy=false;enable();}};
  formView.append(form,button(T('back'),()=>view('list')));banner=el('div','mu-share-banner',T('banner'));banner.setAttribute('aria-live','polite');scroll.append(banner,actions,listView,formView);inner.append(head,scroll);dialog.append(inner);doc.body.append(dialog);
- dialog.addEventListener('close',()=>{const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
+ dialog.addEventListener('close',()=>{if(!authorToken)renderLogin();const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
 }
 function open(which='list',record=null,from=null,preferred=''){build();if(busy)return;topic='feedback';active=eligible(record,game)?record:latest();origin=from;nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=T('banner');if(!dialog.open)dialog.showModal();view(which,preferred);}
 function openGift(id){if(isLearning||busy)return false;open('gift',null,null,id);return true;}

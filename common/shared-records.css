@@ -100,3 +100,13 @@
 #muSharedDialog .mu-share-banner[hidden]{display:none}
 #muSharedDialog .mu-share-actions button[hidden]{display:none!important}
 #muSharedDialog .mu-share-actions .mu-share-btn{min-width:0;overflow-wrap:anywhere;white-space:normal}
+
+#muSharedDialog .qs-owner,#muSharedDialog .qs-login{border-top:1px solid #f3d18a55;margin-top:9px;padding-top:8px;display:grid;gap:7px;min-width:0}
+#muSharedDialog .qs-login>button{justify-self:end;min-height:32px;font-size:12px;color:#ffe4ac}
+#muSharedDialog .qs-owner-form:not([hidden]){display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#muSharedDialog .qs-owner-form[hidden]{display:none!important}
+#muSharedDialog .qs-owner-form>*:not(button),#muSharedDialog .qs-owner-form button:nth-last-child(4){grid-column:1/-1}
+#muSharedDialog .qs-owner-form input{width:100%;min-width:0;box-sizing:border-box;border-radius:8px;padding:10px;background:#0b244a;color:white;font:16px system-ui;border:1px solid #9caed780}
+#muSharedDialog .qs-answer{padding:9px 11px;border-radius:7px;background:#ecc05c15;border-left:3px solid #f3cf78;white-space:pre-wrap;overflow-wrap:anywhere}
+#muSharedDialog .qs-state,#muSharedDialog .qs-answer strong{color:#ffdf95;font-size:13px}
+#muSharedDialog .qs-answer small{color:#cad9f0}
