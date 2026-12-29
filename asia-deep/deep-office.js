@@ -13,7 +13,7 @@
   launch.querySelector('span').style.cssText = 'position:static;width:100%;height:16px;aspect-ratio:auto;border-radius:0;font-size:10px';
   const movies = {
     office: {url:'deep-office.mp4?v=6', poster:'deep-office.webp?v=3', size:735146, blobUrl:'', promise:null},
-    ocean: {url:'deep-ocean.mp4?v=5', poster:'deep-ocean.webp?v=5', size:3413395, blobUrl:'', promise:null}
+    ocean: {url:'deep-ocean.mp4?v=6', poster:'deep-ocean.webp?v=6', size:3520780, blobUrl:'', promise:null}
   };
   let activeMovie='office';
   const isPaid = () => profile.dataset.paid === 'true';
