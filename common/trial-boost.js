@@ -769,7 +769,7 @@
       ['一般伴手禮','稀有伴手禮','收集另外四位好友的金色伴手禮！','購買完整版解鎖','可以取得','準備中','未解鎖','收集完成'],
       ['普通伴手礼','稀有伴手礼','收集另外四位好友的金色伴手礼！','购买完整版解锁','可以获取','准备中','未解锁','收集完成']
     ][localeIndex];
-    // Stable card order, independent of visitor order or the order of collection.
+    // Global postcard numbers R01–R15. Append only. Never filter by the local album's visitors.
     const goldCards={
       "muse-rare-liberty":["Golden Statue of Liberty","/common/rare-series-gifts.webp",3,0],
       "muse-rare-rocket":["Golden Rocket","/common/rare-series-gifts.webp",3,1],
@@ -787,7 +787,7 @@
       "papu-rare-alpaca":["Golden Alpaca","/common/papu-rare-alpaca.svg",1,0],
       "papu-rare-inti":["Golden Inca Sun God","/common/papu-rare-inti.svg",1,0]
     };
-    const goldIds=Object.keys(goldCards).filter(id=>C.friendKeys.includes(id.split('-')[0]));
+    const goldIds=Object.keys(goldCards);
     function goldCard(item){
       const id=item[2],index=goldIds.indexOf(id);
       if(index<0)return null;
