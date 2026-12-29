@@ -1,3 +1,14 @@
+// Use the same purchase validation as the title dialog before the quiz starts.
+// The title page has already removed the PDF fragment from the address bar.
+(()=>{
+ const key='sao8_rock_pending_code';
+ let code;
+ try { code=sessionStorage.getItem(key); } catch { return; }
+ if(!code || typeof tryUnlock!=='function' || typeof hasRockPurchase!=='function')return;
+ try { sessionStorage.removeItem(key); } catch { return; }
+ if(!hasRockPurchase())tryUnlock(code,null);
+})();
+
 // Reuse the closet artwork. Previewing them never changes the player's pose or unlocks.
 (()=>{
  const guide=document.getElementById('purchaseGuide');
