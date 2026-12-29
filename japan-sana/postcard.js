@@ -332,7 +332,7 @@ function cancelStamp(c,city,n){
  c.restore()
 }
 async function render(d,lang,t){
- const [number,city,en]=entries[d.id],n=String(number).padStart(3,'0');
+ const [number,city,en]=d.rareEntry||entries[d.id],n=String(number).padStart(3,'0');
  const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=1024;
  const c=canvas.getContext('2d');c.imageSmoothingQuality='high';canvas.lang=lang;
  {
@@ -354,6 +354,13 @@ async function render(d,lang,t){
    else c.drawImage(pic,d.i%cols*tile,Math.floor(d.i/cols)*tile,tile,tile,141,270,536,536);
    c.restore()
   }
+  if(d.rare){
+    c.save();c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle='#754006';c.beginPath();c.roundRect(207,155,404,69,34);c.fill();
+    c.lineWidth=4;c.strokeStyle='#efbd53';c.stroke();
+    label(c,'✦  GOLD  COLLECTION  ✦',409,190,29,365,'#ffe691',700);
+    c.restore();
+  }
   cancelStamp(c,city,n);
   c.textBaseline='top';
   label(c,d.place,806,296,48,401);
@@ -363,9 +370,9 @@ async function render(d,lang,t){
   paragraph(c,d.fact,807,606,653,185,44,4,500);
   c.save();c.translate(1356,820);c.rotate(-.05);c.textAlign='right';
   const origin=d.place.replace(/^アメリカ・/,'');
-  const sign=lang==='ja'?origin+'から、サナより':t[1];
+  const sign=!d.rare&&lang==='ja'?origin+'から、サナより':t[1];
   label(c,sign,0,0,46,494,navy,500);label(c,'♡',68,-7,58,60,red);c.restore();
-  label(c,'No. '+n+' / '+Object.keys(entries).length,87,928,34,380);
+  label(c,'No. '+n+' / '+(d.total||Object.keys(entries).length),87,928,34,380);
   c.textAlign='right';label(c,t[2],1449,928,32,945);
  }
  const blob=await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error('PNG')),'image/png'));
@@ -445,7 +452,7 @@ export async function openCard(d,lang,opener){
  try{dialog.showModal()}catch(e){dialog.remove();throw e}
  const path=['en','es','ko'].includes(lang)?'en.html':'';
  const url='https://sao8-quiz.github.io/japan-sana/'+path+(lang==='ja'?'':'?lang='+encodeURIComponent(lang));
- const text=t[3]+' ✈️\n'+d.place+' · '+d.product+'\n'+d.fact+'\n'+t[4];
+ const text=t[3]+(d.rare?' ✦ '+d.rareEntry[0]:'')+' ✈️\n'+d.place+' · '+d.product+'\n'+d.fact+'\n'+t[4];
  const message=text+'\n'+url;
  try{
   const {blob,name}=await render(d,lang,t);

@@ -271,6 +271,19 @@
     const tapHint = ['お土産をタップすると、豆知識が読めるよ。','Tap a gift to learn about it.','Toca un recuerdo para descubrir un dato curioso.','선물을 누르면 재미있는 이야기를 볼 수 있어요.','點選伴手禮，看看背後的小知識。','点击伴手礼，了解相关小知识。'][localeIndex];
     const sana=C.site==='japan-sana',rock=C.site==='europe-rock';
     const facts = {
+      "muse-rare-liberty": ["自由の女神はフランスからの贈り物。\n右手のたいまつは自由の光を表すよ。","France gave the statue to the US.\nHer torch shines for liberty.","Francia regaló la estatua a EE. UU.\nLa antorcha simboliza la libertad.","프랑스가 미국에 선물한 여신상이에요.\n횃불은 자유의 빛을 상징해요.","自由女神像是法國送給美國的禮物。\n她手中的火炬象徵自由之光。","自由女神像是法国送给美国的礼物。\n她手中的火炬象征自由之光。"],
+      "muse-rare-rocket": ["燃やしたガスを勢いよく後ろへ噴き出すと、\n反作用でロケットが前に進むんだ。","Hot gas shoots out of the engine.\nThe reaction pushes the rocket forward.","Los gases salen a gran velocidad.\nLa reacción impulsa el cohete.","뜨거운 기체를 뒤로 뿜으면\n반작용으로 로켓이 앞으로 나아가요.","引擎向後噴出高速氣體，\n反作用力推動火箭前進。","引擎向后喷出高速气体，\n反作用力推动火箭前进。"],
+      "muse-rare-eagle": ["白い頭と尾が目印のハクトウワシ。\nアメリカの国章にも描かれているよ。","Look for the white head and tail.\nThis eagle appears on the US Great Seal.","Tiene la cabeza y la cola blancas.\nAparece en el Gran Sello de EE. UU.","흰 머리와 꼬리가 특징이에요.\n미국 국장에도 이 독수리가 있어요.","白頭海鵰的頭和尾巴都是白色。\n美國國徽上也能看到牠。","白头海雕的头和尾巴都是白色。\n美国国徽上也能看到牠。"],
+      "sana-rare-fuji": ["富士山は噴火を繰り返して育った火山。\n溶岩や火山灰が幾重にも重なっているよ。","Mount Fuji grew through eruptions.\nLava and ash built it up in layers.","El Fuji creció con cada erupción.\nLo forman capas de lava y ceniza.","후지산은 거듭된 분화로 자랐어요.\n용암과 화산재가 층층이 쌓였어요.","富士山經歷多次噴發，\n熔岩與火山灰層層堆積成山。","富士山经历多次喷发，\n熔岩与火山灰层层堆积成山。"],
+      "sana-rare-cat": ["前足を上げて福を招く縁起物だよ。\nお店ではお客さんを招く願いも込めるんだ。","A raised paw beckons good fortune.\nShopkeepers hope it draws customers too.","Su pata levantada atrae la suerte.\nEn las tiendas invita a entrar.","앞발을 들어 복을 불러요.\n가게에서는 손님도 부른다고 해요.","招財貓舉起前掌迎接好運，\n店家也盼牠能招來客人。","招财猫举起前掌迎接好运，\n店家也盼牠能招来客人。"],
+      "sana-rare-castle": ["日本の城で見かける扇形の石垣。\n下は緩やかで、上ほど急になるよ。","Some castle walls curve like a fan.\nThey grow steeper near the top.","Algunos muros se curvan como un abanico.\nLa pendiente aumenta hacia arriba.","부채꼴로 휜 성의 돌담은\n위로 갈수록 가팔라져요.","有些日本城堡的石牆彎如扇面，\n底部平緩，越往上越陡。","有些日本城堡的石墙弯如扇面，\n底部平缓，越往上越陡。"],
+      "rock-rare-eiffel": ["1889年のパリ万博のために建てられたよ。\n鉄の部材をリベットでつないだ塔なんだ。","Built for the 1889 Paris World’s Fair,\nits iron parts are joined by rivets.","Nació para la Exposición de París de 1889.\nLos remaches unen sus piezas de hierro.","1889년 파리 만국 박람회를 위해\n철 부재를 리벳으로 이어 세웠어요.","這座塔為1889年巴黎世界博覽會而建，\n鐵件之間用鉚釘連接。","这座塔为1889年巴黎世界博览会而建，\n铁件之间用铆钉连接。"],
+      "rock-rare-crown": ["王冠に宝石を留める技法のひとつが爪留め。\n小さな金属の爪で石の縁を押さえるよ。","One way to set gems is with prongs.\nTiny metal tips grip the stone’s edge.","Las gemas se pueden engastar con garras.\nSus puntas sujetan el borde de la piedra.","왕관에 보석을 고정하는 방법 중 하나는\n작은 금속 발로 돌의 가장자리를 잡는 거예요.","王冠上的寶石可以用爪鑲法固定。\n細小的金屬爪扣住寶石邊緣。","王冠上的宝石可以用爪镶法固定。\n细小的金属爪扣住宝石边缘。"],
+      "rock-rare-rose": ["イングランドのテューダー家の紋章は、\n赤いバラの中に白いバラを重ねた形だよ。","England’s Tudor rose joins two roses,\na white flower inside a red one.","La rosa Tudor de Inglaterra combina\nuna rosa blanca dentro de otra roja.","잉글랜드 튜더 왕가의 문장은\n붉은 장미 안에 흰 장미를 겹친 모양이에요.","英格蘭都鐸王朝的玫瑰徽記，\n是在紅玫瑰中央疊上一朵白玫瑰。","英格兰都铎王朝的玫瑰徽记，\n是在红玫瑰中央叠上一朵白玫瑰。"],
+      "deep-rare-whale": ["クジラは海で暮らす哺乳類だよ。\n頭の上の鼻の穴を水面に出して息をするんだ。","Whales are mammals that live at sea.\nThey breathe through blowholes on top.","Las ballenas son mamíferos marinos.\nRespiran por orificios sobre la cabeza.","고래는 바다에 사는 포유류예요.\n머리 위의 숨구멍으로 숨을 쉬어요.","鯨魚是生活在海裡的哺乳類，\n靠頭頂的呼吸孔在水面換氣。","鲸鱼是生活在海里的哺乳类，\n靠头顶的呼吸孔在水面换气。"],
+      "deep-rare-lotus": ["ハスの葉には細かな突起がびっしり。\n雨粒が丸くなって、汚れと一緒に転がるよ。","Tiny bumps cover lotus leaves.\nRaindrops roll off, taking dirt with them.","La hoja del loto tiene diminutos relieves.\nLas gotas ruedan y arrastran el polvo.","연잎에는 작은 돌기가 많아요.\n빗방울이 굴러가며 먼지도 씻어 내요.","蓮葉表面布滿細小突起，\n雨水凝成圓珠，滾動時帶走灰塵。","莲叶表面布满细小突起，\n雨水凝成圆珠，滚动时带走灰尘。"],
+      "deep-rare-temple": ["金色に輝くお寺の装飾には、\n金を薄く打ち延ばした金箔も使われるよ。","Some temples shine with gold leaf.\nArtisans hammer gold into thin sheets.","Algunos templos brillan con pan de oro.\nSe bate el oro hasta formar finas láminas.","금빛 사원 장식에는\n금을 얇게 두드려 만든 금박도 쓰여요.","有些寺廟用金箔裝飾。\n工匠反覆捶打黃金，製成薄片。","有些寺庙用金箔装饰。\n工匠反复捶打黄金，制成薄片。"],
+
       "papu-CO": ["セヌーの人々が伝えてきた帽子だよ。\n草の繊維を白と黒に編み、渦巻きに縫うんだ。", "Zenú artisans braid dark and pale fibres.\nThey sew the braid into a spiral.", "El pueblo zenú trenza fibras claras y oscuras.\nLuego cose la trenza en espiral.", "세누족은 밝고 어두운 풀 섬유를 땋아\n나선형으로 돌려 가며 꿰매요.", "塞努人將深淺兩色的草纖維編成帶子，\n再沿著螺旋縫成一頂帽子。", "塞努人将深浅两色的草纤维编成带子，\n再沿着螺旋缝成一顶帽子。"],
       "papu-CO-travel": ["ムソの鉱山で採れる緑の宝石だよ。\n原石の色やひびを見て、磨く形を決めるんだ。", "Muzo is famous for green emeralds.\nCutters study each stone before shaping it.", "Muzo es famoso por sus esmeraldas.\nEl tallador estudia la piedra antes de cortarla.", "무소 광산은 에메랄드로 유명해요.\n원석의 빛깔과 균열을 보고 모양을 정해요.", "穆索以盛產祖母綠聞名。\n工匠依原石的顏色和裂紋決定切法。", "穆索以盛产祖母绿闻名。\n工匠依原石的颜色和裂纹决定切法。"],
       "papu-VE": ["コンゴウインコの羽の青は、色素の青じゃないよ。\n羽の細かな構造が青い光を散らすんだ。", "A macaw’s blue comes from tiny structures.\nThey scatter blue light in the feathers.", "El azul del guacamayo no viene de un pigmento.\nLa estructura de la pluma dispersa la luz azul.", "금강앵무의 파란색은 색소가 아니에요.\n깃털의 미세한 구조가 푸른빛을 흩뜨려요.", "金剛鸚鵡的藍色並非來自藍色色素。\n羽毛的細微結構會散射藍光。", "金刚鹦鹉的蓝色并非来自蓝色色素。\n羽毛的细微结构会散射蓝光。"],
@@ -716,6 +729,8 @@
     #muRareDetail{width:min(84vw,340px);max-width:90vw;border:1.5px solid #e9bd69;border-radius:15px;background:radial-gradient(ellipse at 50% 25%,#46496a,#0e2241 70%);color:#ffe9af;padding:18px;text-align:center;box-shadow:0 0 30px #eab44355}
     #muGiftPanel .papuFact,#muRareDetail .papuFact{display:block;white-space:pre-line;text-wrap:wrap;line-height:1.48;font-size:clamp(11px,3.05cqw,20px)}
     #muRareDetail .papuFact{font-size:clamp(11px,3.25vw,15px);margin:10px auto 0}
+    #muRareDetail,#muRareAcquired{max-height:90dvh;overflow:auto}
+    #muRareDetail button.muGoldCard,#muRareAcquired button.muGoldCard{background:#ffedb8;color:#302108;line-height:1.35}
     #muRareDetail::backdrop{background:#000a}
     #muRareDetail h2{font:800 19px/1.4 system-ui;margin:0 0 12px}
     #muRareDetail .muRareLarge{display:block;width:min(200px,57vw);aspect-ratio:1;position:relative;margin:0 auto;filter:drop-shadow(0 0 12px #e7b03d88)}
@@ -754,6 +769,36 @@
       ['一般伴手禮','稀有伴手禮','收集另外四位好友的金色伴手禮！','購買完整版解鎖','可以取得','準備中','未解鎖','收集完成'],
       ['普通伴手礼','稀有伴手礼','收集另外四位好友的金色伴手礼！','购买完整版解锁','可以获取','准备中','未解锁','收集完成']
     ][localeIndex];
+    // Stable card order, independent of visitor order or the order of collection.
+    const goldCards={
+      "muse-rare-liberty":["Golden Statue of Liberty","/common/rare-series-gifts.webp",3,0],
+      "muse-rare-rocket":["Golden Rocket","/common/rare-series-gifts.webp",3,1],
+      "muse-rare-eagle":["Golden Bald Eagle","/common/rare-series-gifts.webp",3,2],
+      "sana-rare-fuji":["Golden Mount Fuji","/common/rare-series-gifts.webp",3,3],
+      "sana-rare-cat":["Golden Lucky Cat","/common/rare-series-gifts.webp",3,4],
+      "sana-rare-castle":["Golden Japanese Castle","/common/rare-series-gifts.webp",3,5],
+      "rock-rare-eiffel":["Golden Eiffel Tower","/common/rare-series-gifts.webp",3,6],
+      "rock-rare-crown":["Golden Royal Crown","/common/rare-series-gifts.webp",3,7],
+      "rock-rare-rose":["Golden Rose","/common/rare-series-gifts.webp",3,8],
+      "deep-rare-whale":["Golden Whale","/common/rare-deep-gifts.webp",2,0],
+      "deep-rare-lotus":["Golden Lotus","/common/rare-deep-gifts.webp",2,1],
+      "deep-rare-temple":["Golden Temple","/common/rare-deep-gifts.webp",2,2],
+      "papu-rare-hummingbird":["Golden Hummingbird","/common/papu-rare-hummingbird.svg",1,0],
+      "papu-rare-alpaca":["Golden Alpaca","/common/papu-rare-alpaca.svg",1,0],
+      "papu-rare-inti":["Golden Inca Sun God","/common/papu-rare-inti.svg",1,0]
+    };
+    const goldIds=Object.keys(goldCards).filter(id=>C.friendKeys.includes(id.split('-')[0]));
+    function goldCard(item){
+      const id=item[2],index=goldIds.indexOf(id);
+      if(index<0)return null;
+      const [en,sheet,cols,slot]=goldCards[id];
+      const sender=id.split('-')[0];
+      const city={muse:'USA',sana:'Japan',rock:'Europe',deep:'Asia',papu:'South America'}[sender];
+      const fact=facts[id][localeIndex].replace('\n',['en','es','ko'].includes(lang)?' ':'');
+      const n='R'+String(index+1).padStart(2,'0');
+      return {id,rare:true,place:rareNames[sender][localeIndex],product:item[4].product,
+        fact,rareEntry:[n,city,en],total:goldIds.length,tile:{sheet,cols,slot}};
+    }
     const rareNames={
       papu:['パプちゃん','Papu','Papu','파푸','帕普','帕普'],
       muse:['ミューちゃん','Mu','Mu','뮤','繆','缪'],
@@ -775,9 +820,11 @@
     const bragLabel=['🎁 お土産自慢を投稿','🎁 Share a souvenir','🎁 Compartir recuerdo','🎁 기념품 자랑','🎁 分享伴手禮','🎁 分享伴手礼'][localeIndex];
     const rareBrag=document.createElement('button');rareBrag.type='button';rareBrag.textContent=bragLabel;rareBrag.className='muGiftBrag';
     const rareFact=document.createElement('span');rareFact.className='papuFact';
-    rareDetail.append(rareHeading,rareLarge,rareFact,rareBrag,rareDismiss);album.append(rareDetail);
+    const rareCard=document.createElement('button');
+    rareCard.type='button';rareCard.className='muGoldCard';rareCard.setAttribute('aria-haspopup','dialog');
+    rareDetail.append(rareHeading,rareLarge,rareFact,rareBrag,rareCard,rareDismiss);album.append(rareDetail);
     function brag(id){if(!window.QuizShared?.openGift)return;const wasOpen=rareDetail.open;if(wasOpen)rareDetail.close();album.open=false;if(!window.QuizShared.openGift(id)){album.open=true;}}
-    function openRare(src,item){rareHeading.textContent=item[4].product;rareFact.textContent=facts[item[2]]?.[localeIndex]||"";rareFact.style.display=rareFact.textContent?"block":"none";rareLarge.replaceChildren();src.paint(rareLarge,item);rareBrag.onclick=()=>brag(item[2]);rareBrag.hidden=!window.QuizShared?.openGift;rareDetail.showModal();track('rare_gift_album_view',item[2]);}
+    function openRare(src,item){rareCard.onclick=()=>showCard(goldCard(item),rareCard);rareHeading.textContent=item[4].product;rareFact.textContent=facts[item[2]]?.[localeIndex]||"";rareFact.style.display=rareFact.textContent?"block":"none";rareLarge.replaceChildren();src.paint(rareLarge,item);rareBrag.onclick=()=>brag(item[2]);rareBrag.hidden=!window.QuizShared?.openGift;rareDetail.showModal();track('rare_gift_album_view',item[2]);}
     // Only a newly collected rare item opens this confirmation. Nothing is
     // posted without the existing community form and the player's consent.
     let rareAcquired=null,acquiredTimer=0;
@@ -815,7 +862,9 @@
           if(!window.QuizShared.openGift(item[2]))rareAcquired.showModal();
         };
         later.onclick=()=>rareAcquired.close();
-        rareAcquired.replaceChildren(h,pic,name,donor,share,later);
+        const card=rareCard.cloneNode(true);
+        card.disabled=false;card.onclick=()=>showCard(goldCard(item),card);
+        rareAcquired.replaceChildren(h,pic,name,donor,share,card,later);
         rareAcquired.showModal();
       },300);
     }
@@ -831,18 +880,21 @@
     const cardButton=document.createElement('button');
     cardButton.id='muCardOpen';cardButton.type='button';cardButton.hidden=true;
     cardButton.textContent=['💌 ポストカードにしてXに投稿','💌 Share as a postcard on X','💌 Compartir como postal en X','💌 엽서로 만들어 X에 게시','💌 製作明信片並分享到 X','💌 制作明信片并分享到 X'][localeIndex];
+    rareCard.textContent=cardButton.textContent;
     cardButton.setAttribute('aria-haspopup','dialog');
     const bragButton=document.createElement('button');bragButton.id='muGiftBrag';bragButton.type='button';bragButton.hidden=true;bragButton.textContent=bragLabel;bragButton.className='muGiftBrag';bragButton.setAttribute('aria-haspopup','dialog');bragButton.onclick=()=>{if(postcard)brag(postcard.id);};
     find('output').after(bragButton,cardButton);
     let postcard=null;
-    cardButton.onclick=async()=>{
-      if(!postcard)return;
-      cardButton.disabled=true;
+    cardButton.onclick=()=>showCard(postcard,cardButton);
+    async function showCard(selected,opener){
+      if(!selected||opener.disabled)return;
+      const parent=opener.closest('dialog');
+      opener.disabled=true;
       try{
-        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=album2') : deep ? await import('../asia-deep/postcard.js?v=album2') : rock ? await import('../europe-rock/postcard.js?v=album2') : sana ? await import('../japan-sana/postcard.js?v=album2') : await import('../usa-muse/postcard.js?v=album2');
-        if(!album.open || !postcard || document.getElementById('muCardDialog'))return;
-        const selected=postcard;
-        const ready=mod.openCard(selected,lang,cardButton);
+        const mod=C.site==='south-america-papu' ? await import('../south-america-papu/postcard.js?v=gold1') : deep ? await import('../asia-deep/postcard.js?v=gold1') : rock ? await import('../europe-rock/postcard.js?v=gold1') : sana ? await import('../japan-sana/postcard.js?v=gold1') : await import('../usa-muse/postcard.js?v=gold1');
+        if(!opener.isConnected||document.getElementById('muCardDialog'))return;
+        if(parent?!parent.open:(!album.open||postcard!==selected))return;
+        const ready=mod.openCard(selected,lang,opener);
         const dialog=document.getElementById('muCardDialog');
         await ready;
         // An error or early dismissal leaves no visible postcard.
@@ -854,8 +906,9 @@
         if(image.complete)shown();
         else image.addEventListener('load',shown,{once:true});
       }catch(error){
-        info.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
-      }finally{cardButton.disabled=false;}
+        const status=parent?.querySelector('p,.papuFact')||info;
+        status.textContent=['読み込めませんでした。もう一度お試しください。','Could not load. Please retry.','Error de carga. Vuelve a intentarlo.','다시 시도해 주세요.','載入失敗，請重試。','加载失败，请重试。'][localeIndex];
+      }finally{opener.disabled=false;}
     };
     let control=trigger;
     if(deep){
