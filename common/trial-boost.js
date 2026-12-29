@@ -35,8 +35,7 @@
 (function(){
   var C = window.TB_CONFIG || {};
   // Match the existing source game's purchase entitlement (same origin/browser).
-  // Papu remains unavailable until its purchase hash is configured.
-  const rareEntitlements={"papu":["sao8_south_america_papu_unlock",null],"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
+  const rareEntitlements={"papu":["sao8_south_america_papu_unlock","108b0603bad3ab426fa02f82e77868ed186755fcc64a299c3aa4bd8a653807d9"],"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
   function rareUnlocked(sender){
     const entry=Object.prototype.hasOwnProperty.call(rareEntitlements,sender)?rareEntitlements[sender]:null;
     if(!entry?.[1])return false;

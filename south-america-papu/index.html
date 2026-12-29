@@ -1639,7 +1639,7 @@ var JAPAN_OVERLAY_DATA = null;
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
 var TRIAL_BUILD = true;
-var UNLOCK_KEY = "sao8_south_america_papu_unlock", UNLOCK_HASH = "0000000000000000000000000000000000000000000000000000000000000000";
+var UNLOCK_KEY = "sao8_south_america_papu_unlock", UNLOCK_HASH = "108b0603bad3ab426fa02f82e77868ed186755fcc64a299c3aa4bd8a653807d9";
 try { if (localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH) TRIAL_BUILD = false; } catch(e) {}
 document.getElementById('deepTrialBadge').hidden = !TRIAL_BUILD;
 document.getElementById('deepBadge').hidden = TRIAL_BUILD;
@@ -1667,7 +1667,6 @@ document.addEventListener('click', event => {
 function tryUnlock(code, msgEl){
   code = String(code||"").replace(/[０-９]/g,function(d){ return String.fromCharCode(d.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,"");
   if (!code) return;
-  if (/^0+$/.test(UNLOCK_HASH)) { if(msgEl) msgEl.textContent="パプちゃん版の解除コードは準備中です。"; return; }
   if (!(window.crypto && crypto.subtle)) { if (msgEl) msgEl.textContent = "このブラウザでは確認できません"; return; }
   crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function(b){
     var hh = Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
