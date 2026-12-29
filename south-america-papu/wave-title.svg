@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 348" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sea" x2="0" y2="1">
+    <stop stop-color="#228889"/><stop offset=".16" stop-color="#064951"/><stop offset=".46" stop-color="#032b3c"/><stop offset=".83" stop-color="#074455"/><stop offset="1" stop-color="#186b71"/>
+  </linearGradient>
+  <linearGradient id="brass" x2="0.17" y2="1">
+    <stop stop-color="#fcdd75"/><stop offset=".18" stop-color="#fff1a5"/><stop offset=".27" stop-color="#d6832b"/><stop offset=".46" stop-color="#f2a540"/><stop offset=".67" stop-color="#fff0a3"/><stop offset=".81" stop-color="#ffcc55"/><stop offset="1" stop-color="#a76721"/>
+  </linearGradient>
+  <path id="outline" d="M450 13 Q300 12 207 39 Q181 45 174 72 C161 104 87 79 72 129 Q45 125 28 152 Q64 151 55 187 C42 232 68 270 113 268 C148 304 213 289 251 298 Q369 300 450 328 Q531 300 649 298 C687 289 752 304 787 268 C832 270 858 232 845 187 Q836 151 872 152 Q855 125 828 129 C813 79 739 104 726 72 Q719 45 693 39 Q600 12 450 13Z"/>
+  <g id="scroll" fill="none" stroke="url(#brass)" stroke-linecap="round">
+    <path d="M211 80 C152 122 120 84 128 56 C134 38 156 43 155 56 C154 69 136 64 143 55 M163 99 C99 103 87 78 62 98 Q45 111 53 129 Q25 101 8 134" stroke-width="5"/>
+    <path d="M133 87 Q96 56 66 64 Q78 86 133 87 M115 80 Q90 46 99 29 Q121 42 115 80" fill="url(#brass)" stroke-width="2"/>
+    <path d="M192 117 Q131 161 68 150 Q121 171 160 151 Q181 141 192 117" fill="url(#brass)" stroke-width="1"/>
+    <path d="M165 144 C119 194 55 126 15 201 C69 161 114 215 165 144Z" fill="url(#brass)" stroke-width="2"/>
+    <path d="M134 176 C91 226 7 171 26 238 C34 269 66 249 57 232 C51 220 39 229 46 236" stroke-width="6"/>
+    <path d="M91 271 Q39 278 20 258 Q39 299 118 286 C204 272 190 333 145 318 Q125 308 142 299 Q153 296 154 305 M177 297 Q205 323 267 314 Q295 310 334 320" stroke-width="5"/>
+    <path d="M97 235 L104 246 L97 257 L90 246Z" fill="#fff1a3"/>
+  </g>
+ </defs>
+ <use href="#outline" fill="url(#sea)" stroke="#653b1d" stroke-width="11"/>
+ <use href="#outline" fill="none" stroke="url(#brass)" stroke-width="7"/>
+ <use href="#outline" fill="none" stroke="#ffe79e" stroke-opacity=".62" stroke-width="2" transform="translate(450 173) scale(.979 .945) translate(-450 -173)"/>
+ <use href="#scroll"/><use href="#scroll" transform="translate(900) scale(-1 1)"/>
+ <path d="M358 313 Q423 318 450 336 Q477 318 542 313 Q476 313 450 324 Q424 313 358 313Z" fill="url(#brass)"/>
+ <path d="M450 306L463 324L450 342L437 324Z" fill="#13aaa6" stroke="url(#brass)" stroke-width="5"/>
+</svg>
