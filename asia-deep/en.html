@@ -3766,6 +3766,7 @@ const secretPoses=[
   {src:'./salute.webp',name:'Winking salute in sailor uniform'}
 ];
 let secret=null,wardrobeIndex=0,voice=false;
+let tapsSinceSeat=0,lastSeat=null;
 const isLookback=()=>!secret&&[lookbackArt,aoDaiBlackSide].includes(wardrobes[wardrobeIndex]);
 function titleChoices(){
   const sailorReady=purchased&&window.deepMotion?.sailorUnlocked();
@@ -3774,13 +3775,14 @@ function titleChoices(){
   if(purchased)outfits.push(2);
   if(sailorReady)outfits.push(3);
   const rare=secretPoses.slice(0,sailorReady?2:1);
-  if(purchased){
+  const seats=[];
+  {
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
     const seated=({ja:'お座り',ko:'앉은 자세',es:'sentada','zh-TW':'坐姿','zh-CN':'坐姿'})[lang]||'seated';
-    rare.push({src:'./ao-dai-seat.webp',name:wardrobeNames[0]+' · '+seated});
-    if(outfits.includes(4))rare.push({src:'./ao-dai-black-seat.webp',name:wardrobeNames[4]+' · '+seated});
+    seats.push({seat:true,src:'./ao-dai-seat.webp',name:wardrobeNames[0]+' · '+seated});
+    if(outfits.includes(4))seats.push({seat:true,src:'./ao-dai-black-seat.webp',name:wardrobeNames[4]+' · '+seated});
   }
-  return {outfits,rare};
+  return {outfits,rare,seats};
 }
 function syncDeepLook(){
   const current=window.deepMotion?.currentLook();
@@ -3801,7 +3803,7 @@ function playVoice(){
   stopVoice();
   if(!voice||title.hidden||document.hidden)return;
   const laugh=trialBadge.hidden&&(isLookback()||wardrobes[wardrobeIndex]===qipao);
-  clip.src=secret?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
+  clip.src=secret&&(purchased||!secret.seat)?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
   clip.play().catch(()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
@@ -3834,8 +3836,18 @@ function applyWardrobe(){
   trialBadge.setAttribute('aria-pressed',String(isLookback()));
 }
 badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
-  const {outfits,rare}=titleChoices();
-  secret=purchased&&!secret&&Math.random()<.04?rare[Math.floor(Math.random()*rare.length)]:null;
+  const {outfits,rare,seats}=titleChoices();
+  tapsSinceSeat++;
+  const roll=secret?1:Math.random();
+  // Reserve the tenth tap for a seat even after a long run of ordinary poses.
+  if(!secret&&(roll<.10||tapsSinceSeat>=10)){
+    const preferBlack=lastSeat===null?wardrobeIndex===4||wardrobeIndex===5:lastSeat===0;
+    lastSeat=preferBlack&&seats.length>1?1:0;
+    secret=seats[lastSeat];
+    tapsSinceSeat=0;
+  }else{
+    secret=purchased&&tapsSinceSeat<9&&roll>=.10&&roll<.14?rare[Math.floor(Math.random()*rare.length)]:null;
+  }
   if(!secret)wardrobeIndex=outfits[(outfits.indexOf(wardrobeIndex)+1)%outfits.length];
   applyWardrobe();
   playVoice();
