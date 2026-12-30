@@ -3387,7 +3387,7 @@ let lookingBack=false,voice=false;
 const andesArt=new URL('./papu/andes.webp',original).href;
 let seated=false;
 const seatArt=['explorer','andes'].map(key=>new URL('./papu/'+key+'-sit.webp',original).href);
-const tangoArt=new URL('./papu/tango.webp',original).href;
+const tangoArt=new URL('./papu/tango.webp?v=2',original).href;
 const wearsTango=()=>window.deepMotion?.currentLook()==='tango';
 const wearsAndes=()=>window.deepMotion?.currentLook()==='andes';
 const dressButton=document.getElementById('deepDress');
