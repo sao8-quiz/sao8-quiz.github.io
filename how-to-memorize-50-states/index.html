@@ -5,11 +5,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2HFKTQ0J86');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to Memorize the 50 States | Tips, Regions List and Free Map Quiz</title>
-<meta name="description" content="Easy tips to learn all 50 US states on the map, grouped into 9 regions of 3 to 8 states. Practice each region with a free map quiz in your browser — no sign-up.">
+<title>How to Memorize All 50 States | Free Map Quiz and Memory Game</title>
+<meta name="description" content="Learn all 50 US states on a map in groups of 3 to 8. Start with a three-state quiz, try a states and capitals memory game, then test yourself on the full map.">
 <link rel="canonical" href="https://sao8-quiz.github.io/how-to-memorize-50-states/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="sao8 Map Quiz">
-<meta property="og:title" content="How to Memorize the 50 States | Tips, Regions List and Free Map Quiz"><meta property="og:description" content="Easy tips to learn all 50 US states on the map, grouped into 9 regions of 3 to 8 states. Practice each region with a free map quiz in your browser — no sign-up.">
+<meta property="og:title" content="How to Memorize All 50 States | Free Map Quiz and Memory Game"><meta property="og:description" content="Learn all 50 US states on a map in groups of 3 to 8. Start with a three-state quiz, try a states and capitals memory game, then test yourself on the full map.">
 <meta property="og:url" content="https://sao8-quiz.github.io/how-to-memorize-50-states/"><meta property="og:image" content="https://sao8-quiz.github.io/img/usa-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -31,15 +31,30 @@ a{color:var(--accent)}
 .cta a.sub{background:var(--card);color:var(--accent);border:1px solid var(--line)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
 .box ul,.box ol{margin:4px 0;padding-left:1.3em}
-table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{background:#f3ecdf;font-size:13px;color:var(--sub);white-space:nowrap}
-td:first-child{font-weight:700;min-width:6.5em}
-td:last-child:has(a){white-space:nowrap}
-.memo td:nth-child(2){white-space:nowrap}
-@media (max-width:560px){th,td{padding:8px 8px;font-size:14px}}
-.tbl{overflow-x:auto}
+
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin:20px 0;font-size:15px}
+a{text-underline-offset:3px}
+h2{scroll-margin-top:16px;text-wrap:balance}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.practice section{display:flex;flex-direction:column;margin:0}
+.practice h3{margin:0;color:var(--blue)}
+.practice p{font-size:15px;margin:5px 0 12px}
+.practice a{margin-top:auto;font-weight:700}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+#memory{border-top:4px solid var(--blue)}
+#memory select,#memory button{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:9px;min-height:44px;padding:6px 10px;max-width:100%}
+#memory select{width:100%;margin:4px 0 10px}
+#memory button{cursor:pointer;font-weight:600}
+#memory button:hover:enabled{border-color:var(--blue)}
+#memory button[aria-pressed=true]{background:var(--blue);color:white}
+#memory button:disabled{color:#226345;background:#eaf6ec;cursor:default}
+#board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#board div{display:flex;gap:8px;flex-direction:column;min-width:0}
+#board button{flex:1;overflow-wrap:anywhere;line-height:1.35}
+#feedback{font-weight:600;color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:560px){.practice{grid-template-columns:1fr}.box{padding:12px}#board button{font-size:15px}}
 footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub)}
 </style>
 </head>
@@ -47,38 +62,137 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <div class="wrap">
 <header>
 <a class="brand" href="../usa-en/">sao8 MAP QUIZ</a>
-<h1>How to Memorize the 50 States</h1>
-<p>Fifty states is a lot to learn at once. Split them into regions and you only need 3 to 8 at a time. Then test yourself with a free map quiz.</p>
+<h1>How to Memorize All 50 States on a Map</h1>
+<p>Start with three states. Find New York, Pennsylvania and New Jersey on a map, cover the labels, then point to each one from memory. Once you can do that in any order, add a neighboring group.</p>
+<ul class="cta"><li><a href="../usa-en/?region=MA">Try the 3-state map quiz</a></li><li><a class="sub" href="#memory">Play the memory game</a></li></ul>
 </header>
 <main>
-<ul class="cta"><li><a href="../usa-en/">Try the free US States Map Quiz</a></li></ul>
-<h2>Tips that work</h2>
+<nav aria-label="Study guide"><a href="#regions">All 9 regions</a><a href="#pairs">Tricky pairs</a><a href="#capitals">State capitals</a><a href="#quiz">Full map quiz</a></nav>
+<h2>What’s the easiest way to memorize US states?</h2>
+<p>Pick a landmark you can find without a label. For the first three states, use the Atlantic coast and the Great Lakes. Here’s a five-minute practice round.</p>
 <div class="box"><ol>
-<li><strong>Start with the corners and the giants.</strong> Washington in the northwest, California in the southwest, Florida in the southeast, Maine in the northeast. Add Texas and Alaska and you have the frame of the map.</li>
-<li><strong>Split the map into regions.</strong> The US Census Bureau groups the 50 states into 9 divisions of 3 to 8 states each. Learn one division at a time — the table below uses these divisions.</li>
-<li><strong>Learn the square states as a column.</strong> From north to south: North Dakota, South Dakota, Nebraska, Kansas, Oklahoma, Texas.</li>
-<li><strong>Zoom in on the small eastern states.</strong> The six New England states are tiny on a full map. Practice that division on its own until it sticks.</li>
-<li><strong>Link states to things you know.</strong> Sports teams, movies, national parks, family trips — a familiar name makes a state much harder to forget.</li>
-<li><strong>Test yourself, don't just read.</strong> A few short quiz rounds a day beat staring at a map. Missed states come back until you get them right.</li>
-</ol></div>
-<h2>The 50 states by region</h2>
-<p>Tap "Play this region" to start a quiz with only that region's states.</p>
-<div class="tbl"><table><tr><th>Region</th><th>States</th><th>Quiz</th></tr><tr><td>New England (6)</td><td>Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont</td><td><a href="../usa-en/?region=NE">Play this region</a></td></tr><tr><td>Mid-Atlantic (3)</td><td>New Jersey, New York, Pennsylvania</td><td><a href="../usa-en/?region=MA">Play this region</a></td></tr><tr><td>East North Central (5)</td><td>Illinois, Indiana, Michigan, Ohio, Wisconsin</td><td><a href="../usa-en/?region=ENC">Play this region</a></td></tr><tr><td>West North Central (7)</td><td>Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, South Dakota</td><td><a href="../usa-en/?region=WNC">Play this region</a></td></tr><tr><td>South Atlantic (8)</td><td>Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia</td><td><a href="../usa-en/?region=SA">Play this region</a></td></tr><tr><td>East South Central (4)</td><td>Alabama, Kentucky, Mississippi, Tennessee</td><td><a href="../usa-en/?region=ESC">Play this region</a></td></tr><tr><td>West South Central (4)</td><td>Arkansas, Louisiana, Oklahoma, Texas</td><td><a href="../usa-en/?region=WSC">Play this region</a></td></tr><tr><td>Mountain (8)</td><td>Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming</td><td><a href="../usa-en/?region=MTN">Play this region</a></td></tr><tr><td>Pacific (5)</td><td>Alaska, California, Hawaii, Oregon, Washington</td><td><a href="../usa-en/?region=PAC">Play this region</a></td></tr></table></div>
-<p>Washington, D.C. is a federal district, not a state, so it is not one of the 50.</p>
-<h2>Commonly mixed-up states</h2>
-<div class="box"><ul>
-<li><strong>Vermont and New Hampshire:</strong> Vermont is on the west, New Hampshire on the east (with the coastline).</li>
-<li><strong>Mississippi and Alabama:</strong> Mississippi is on the west, Alabama on the east.</li>
-<li><strong>Wyoming and Colorado:</strong> both are rectangles — Wyoming is north, Colorado is south.</li>
-<li><strong>Iowa, Ohio and Idaho:</strong> similar names, far apart. Idaho is in the northwest, Iowa in the middle, Ohio toward the east.</li>
-<li><strong>Washington State and Washington, D.C.:</strong> the state is on the Pacific coast; D.C. is on the East Coast.</li>
-</ul></div>
-<h2>What the quiz can do</h2>
-<p>US States Map Quiz highlights a state and you pick its name from three choices. Free modes include random order, region by region, silhouettes, state flags, a "find the state on the map" level and an auto tour. Every state comes with fun facts, and the capital is shown in hints. It runs in your browser on phone or PC — no app, no sign-up.</p>
-<ul class="cta"><li><a href="../usa-en/">Start the quiz</a></li><li><a class="sub" href="../usa-en/?mode=flag">Try the state flag quiz</a></li><li><a class="sub" href="../usa-en/?mode=silhouette">Guess the silhouette</a></li></ul>
+<li><strong>Trace the borders for one minute.</strong> Find New York between the Great Lakes and the Atlantic. Pennsylvania sits just south of most of New York. New Jersey hugs the coast east of Pennsylvania.</li>
+<li><strong>Hide the names for two minutes.</strong> In the <a href="../usa-en/?region=MA">Mid-Atlantic quiz</a>, read the state name and tap its location. Say one clue aloud before each tap.</li>
+<li><strong>Reverse the question for two minutes.</strong> Point to a state and name it. If you miss one, name a neighbor and try again. Tomorrow, start with the same three before looking at the labels.</li>
+</ol>
+<details><summary>Quick check: Which of the three borders both Ohio and New Jersey?</summary><p>Pennsylvania. Ohio lies to its west and New Jersey to its east. Trace that line again with the names covered.</p></details></div>
+<h2 id="regions">Learn the 50 states with a map quiz by region</h2>
+<p>These nine groups follow the US Census divisions. Each quiz covers 3 to 8 states. Start with the Mid-Atlantic, add New England, then work west. After two groups, mix them up by asking a friend to name a state from either group.</p>
+<div class="practice">
+<section class="box"><h3>New England (6)</h3><p>Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont</p><details><summary>Map clue</summary><p>Maine touches just one other US state, New Hampshire. Look west of New Hampshire for Vermont.</p></details><a href="../usa-en/?region=NE">Quiz me on New England</a></section>
+<section class="box"><h3>Mid-Atlantic (3)</h3><p>New Jersey, New York, Pennsylvania</p><details><summary>Map clue</summary><p>Trace the Delaware River between Pennsylvania and New Jersey, then look north for New York.</p></details><a href="../usa-en/?region=MA">Quiz me on Mid-Atlantic</a></section>
+<section class="box"><h3>East North Central (5)</h3><p>Illinois, Indiana, Michigan, Ohio, Wisconsin</p><details><summary>Map clue</summary><p>Follow the southern edge of the Great Lakes from Illinois through Indiana to Ohio.</p></details><a href="../usa-en/?region=ENC">Quiz me on East North Central</a></section>
+<section class="box"><h3>West North Central (7)</h3><p>Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, South Dakota</p><details><summary>Map clue</summary><p>Read the central column from north to south: North Dakota, South Dakota, Nebraska, Kansas.</p></details><a href="../usa-en/?region=WNC">Quiz me on West North Central</a></section>
+<section class="box"><h3>South Atlantic (8)</h3><p>Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia</p><details><summary>Map clue</summary><p>Trace the Atlantic coast from Delaware to Florida. West Virginia sits inland, west of Virginia.</p></details><a href="../usa-en/?region=SA">Quiz me on South Atlantic</a></section>
+<section class="box"><h3>East South Central (4)</h3><p>Alabama, Kentucky, Mississippi, Tennessee</p><details><summary>Map clue</summary><p>Kentucky and Tennessee form two long bands above Mississippi and Alabama.</p></details><a href="../usa-en/?region=ESC">Quiz me on East South Central</a></section>
+<section class="box"><h3>West South Central (4)</h3><p>Arkansas, Louisiana, Oklahoma, Texas</p><details><summary>Map clue</summary><p>Texas sits south of Oklahoma. To their east, Arkansas sits above Louisiana.</p></details><a href="../usa-en/?region=WSC">Quiz me on West South Central</a></section>
+<section class="box"><h3>Mountain (8)</h3><p>Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming</p><details><summary>Map clue</summary><p>Find the Four Corners. Utah and Colorado are above Arizona and New Mexico.</p></details><a href="../usa-en/?region=MTN">Quiz me on Mountain</a></section>
+<section class="box"><h3>Pacific (5)</h3><p>Alaska, California, Hawaii, Oregon, Washington</p><details><summary>Map clue</summary><p>Follow the coast from Washington through Oregon to California. Remember Alaska and Hawaii in the map insets.</p></details><a href="../usa-en/?region=PAC">Quiz me on Pacific</a></section>
+</div>
+<p>Washington, D.C. is a federal district and does not count toward the 50 states.</p>
+<h2 id="pairs">How to tell similar states apart</h2>
+<div class="box">
+<details><summary>Which is farther north, Wyoming or Colorado?</summary><p>Wyoming. Colorado’s northern edge meets Wyoming, and its southern edge meets New Mexico.</p></details>
+<details><summary>Which comes first going east, Mississippi or Alabama?</summary><p>Mississippi. Follow the Mississippi River along its western border, then move one state east to Alabama.</p></details>
+<details><summary>How do I remember Idaho, Iowa and Ohio?</summary><p>Go west to east: Idaho borders Canada, Iowa lies between the Missouri and Mississippi rivers, and Ohio touches Lake Erie.</p></details>
+<details><summary>Where are Washington State and Washington, D.C.?</summary><p>Washington State borders the Pacific Ocean and Canada. Washington, D.C. sits on the Potomac River between Maryland and Virginia.</p></details>
+</div>
+<h2 id="capitals">How to memorize US states and capitals together</h2>
+<p>Use the same three states, this time with their capitals. Picture a trip down the Hudson River from <strong>Albany, New York</strong>. Then switch rivers. <strong>Trenton, New Jersey</strong> is on the Delaware, and <strong>Harrisburg, Pennsylvania</strong> is on the Susquehanna.</p>
+<p>Cover the capital column in the <a href="../50-states-and-capitals/">list of all 50 states and capitals</a> and name each capital. Then cover the states and work backward. If you keep guessing New York City, practice “Albany → New York” before trying “New York → Albany” again.</p>
+<section class="box" id="memory" aria-labelledby="game-name">
+<h2 id="game-name" style="margin-top:4px">US states memory game</h2>
+<p>Choose a state, then its capital. Try to match every pair without a miss. Switch regions to practice all 50.</p>
+<noscript><p>Enable JavaScript to match pairs here, or use the list above to practice on paper.</p></noscript>
+<div id="controls" hidden>
+<label for="group">Practice region</label><select id="group"></select>
+<div id="board"><div id="states"><strong>States</strong></div><div id="cities"><strong>Capitals</strong></div></div>
+<p id="feedback" role="status"></p>
+<button type="button" id="reset">Shuffle and replay</button>
+</div></section>
+<script>
+(() => {
+  const regions = [["New England", [["Connecticut", "Hartford"], ["Maine", "Augusta"], ["Massachusetts", "Boston"], ["New Hampshire", "Concord"], ["Rhode Island", "Providence"], ["Vermont", "Montpelier"]]],
+    ["Mid-Atlantic", [["New Jersey", "Trenton"], ["New York", "Albany"], ["Pennsylvania", "Harrisburg"]]],
+    ["East North Central", [["Illinois", "Springfield"], ["Indiana", "Indianapolis"], ["Michigan", "Lansing"], ["Ohio", "Columbus"], ["Wisconsin", "Madison"]]],
+    ["West North Central", [["Iowa", "Des Moines"], ["Kansas", "Topeka"], ["Minnesota", "Saint Paul"], ["Missouri", "Jefferson City"], ["Nebraska", "Lincoln"], ["North Dakota", "Bismarck"], ["South Dakota", "Pierre"]]],
+    ["South Atlantic", [["Delaware", "Dover"], ["Florida", "Tallahassee"], ["Georgia", "Atlanta"], ["Maryland", "Annapolis"], ["North Carolina", "Raleigh"], ["South Carolina", "Columbia"], ["Virginia", "Richmond"], ["West Virginia", "Charleston"]]],
+    ["East South Central", [["Alabama", "Montgomery"], ["Kentucky", "Frankfort"], ["Mississippi", "Jackson"], ["Tennessee", "Nashville"]]],
+    ["West South Central", [["Arkansas", "Little Rock"], ["Louisiana", "Baton Rouge"], ["Oklahoma", "Oklahoma City"], ["Texas", "Austin"]]],
+    ["Mountain", [["Arizona", "Phoenix"], ["Colorado", "Denver"], ["Idaho", "Boise"], ["Montana", "Helena"], ["Nevada", "Carson City"], ["New Mexico", "Santa Fe"], ["Utah", "Salt Lake City"], ["Wyoming", "Cheyenne"]]],
+    ["Pacific", [["Alaska", "Juneau"], ["California", "Sacramento"], ["Hawaii", "Honolulu"], ["Oregon", "Salem"], ["Washington", "Olympia"]]]];
+  const group = document.getElementById('group');
+  const feedback = document.getElementById('feedback');
+  const states = document.getElementById('states');
+  const cities = document.getElementById('cities');
+  const reset = document.getElementById('reset');
+  regions.forEach(([name], i) => group.add(new Option(name, i)));
+  group.value = '1';
+  function start() {
+    const pairs = regions[group.value][1];
+    const shuffled = pairs.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    if (shuffled.every((p, i) => p === pairs[i])) shuffled.push(shuffled.shift());
+    let selected, matches = 0, misses = 0;
+    for (const col of [states, cities]) col.querySelectorAll('button').forEach(b => b.remove());
+    feedback.textContent = 'Choose a state to begin.';
+    function button(col, text) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      col.append(b);
+      return b;
+    }
+    for (const [state, capital] of pairs) {
+      const b = button(states, state);
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => {
+        selected?.button.setAttribute('aria-pressed', 'false');
+        selected = {button: b, capital};
+        b.setAttribute('aria-pressed', 'true');
+        feedback.textContent = 'What is the capital of ' + state + '?';
+      };
+    }
+    for (const [, capital] of shuffled) {
+      const b = button(cities, capital);
+      b.onclick = () => {
+        if (!selected) {
+          feedback.textContent = 'Choose a state first.';
+          return;
+        }
+        const state = selected.button.textContent;
+        if (selected.capital !== capital) {
+          misses++;
+          feedback.textContent = 'Try again. ' + capital + ' is the capital of ' +
+            pairs.find(pair => pair[1] === capital)[0] + '.';
+          return;
+        }
+        selected.button.setAttribute('aria-pressed', 'false');
+        selected.button.disabled = b.disabled = true;
+        selected = null;
+        matches++;
+        feedback.textContent = state + ' — ' + capital + '. ' + matches + ' of ' +
+          pairs.length + ' matched.' + (matches === pairs.length ? ' All done! Misses: ' + misses : '');
+        (states.querySelector('button:enabled') || reset).focus({preventScroll:true});
+      };
+    }
+  }
+  group.onchange = reset.onclick = start;
+  start();
+  document.getElementById('controls').hidden = false;
+})();
+</script>
+<p><a href="../usa-en/?mode=capital">Try the state capitals quiz on a map</a></p>
+<h2 id="quiz">Can you find all 50 states on a blank map?</h2>
+<p>Use the free US states map quiz in two directions. In Random mode, name the highlighted state from three choices. In Level 1, read the name and tap the state. Keep a short list of misses and revisit those regions tomorrow.</p>
+<ul class="cta"><li><a href="../usa-en/">Name the highlighted state</a></li><li><a class="sub" href="../usa-en/?mode=reverseEasy">Find a state on the map</a></li><li><a class="sub" href="../usa-en/?mode=flag">Try state flags</a></li><li><a class="sub" href="../usa-en/?mode=silhouette">Guess the silhouette</a></li></ul>
+
 <h2>More about the US states</h2>
 <div class="box"><ul>
-<li><a href="../how-to-memorize-50-states/">How to memorize the 50 states</a> (learn the map region by region)</li>
+
 <li><a href="../50-states-and-capitals/">50 states and capitals list</a></li>
 <li><a href="../state-abbreviations/">State abbreviations list</a> (CA, NY, TX ...)</li>
 <li><a href="../state-nicknames/">State nicknames list</a></li>
