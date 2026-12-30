@@ -503,6 +503,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepTitle{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:#06113b;z-index:1000;overflow:hidden}
 .deep-art{position:relative;width:min(100vw,56.3dvh);aspect-ratio:941/1672;container-type:inline-size;isolation:isolate;background:#071445}
+#deepTitle .deep-art:has(#deepTitleArt[src$="-seat.webp"]) #deepBadge{inset:68% 1% auto auto!important;width:15%!important;height:auto!important}
 .deep-art>img{position:absolute;width:100%;height:100%;inset:0;object-fit:fill;pointer-events:none}
 .deep-menu{position:absolute;left:3.5%;right:50%;top:35.1%;height:41.1%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.45fr 1.45fr repeat(4,1fr);gap:1.2cqw .85cqw;z-index:2}
 .deep-menu button{min-width:0;min-height:0;border:1.5px solid #edc576;border-radius:7px;background:linear-gradient(#10496b,#071a47 65%,#073950);color:#fff2d2;text-shadow:0 1px 3px #010923;font:800 clamp(8px,2.85cqw,21px)/1.12 system-ui,sans-serif;padding:1px;box-shadow:inset 0 0 0 1px #73582e,0 2px 4px #0009;cursor:pointer;touch-action:manipulation;white-space:nowrap}
@@ -3330,7 +3331,14 @@ function titleChoices(){
   if(window.deepMotion?.aoDaiUnlocked())outfits.push(4,5);
   if(purchased)outfits.push(2);
   if(sailorReady)outfits.push(3);
-  return {outfits,rare:sailorReady?secretPoses:secretPoses.slice(0,1)};
+  const rare=secretPoses.slice(0,sailorReady?2:1);
+  if(purchased){
+    const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
+    const seated=({ja:'お座り',ko:'앉은 자세',es:'sentada','zh-TW':'坐姿','zh-CN':'坐姿'})[lang]||'seated';
+    rare.push({src:'./ao-dai-seat.webp',name:wardrobeNames[0]+' · '+seated});
+    if(outfits.includes(4))rare.push({src:'./ao-dai-black-seat.webp',name:wardrobeNames[4]+' · '+seated});
+  }
+  return {outfits,rare};
 }
 function syncDeepLook(){
   const current=window.deepMotion?.currentLook();
