@@ -753,7 +753,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 
 </style>
 <style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="./papu.css?v=139"></head>
+<link rel="stylesheet" href="./papu.css?v=140"></head>
 <body class="deep-title-open">
 <template id="profileStoryText"><p>I found an old journal by the sea in Rio. The cover says “Find the Sun Medal!”</p><p>My magnifying glass revealed tiny writing: “Collect a souvenir from every one of the 13 destinations.”</p></template>
 <div id="deepTitle"><div class="deep-art"><div class="crest"></div><h1 class="papu-heading"><span class="by">Explore with Papu!</span><span class="region metal" data-name="South America">South America</span><span class="quiz metal" data-name="Map Quiz">Map Quiz</span></h1><img id="deepTitleArt" alt="South America Map Quiz with Papu" src="./hero.webp">
@@ -3187,17 +3187,16 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
 syncDeepLook();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 
-const papuPerks={"ja":["購入版の特典","タンゴドレス","アンデス衣装","探検服から深紅のタンゴドレスへ！","購入後すぐに着替えられます。","アンデス衣装は体験版でも全13か国・地域クリアで獲得！","着替えは本編のハンガーから","全モードで遊べます"],"en":["Full version perks","Tango dress","Andean outfit","From explorer to tango dancer!","Wear the red dress as soon as you unlock the full version.","Finish all 13 countries and territories to earn the Andean outfit, even in the trial.","Change with the hanger in the game","All modes included"],"ko":["정식판 혜택","탱고 드레스","안데스 의상","탐험복에서 붉은 탱고 드레스로!","구매 즉시 갈아입을 수 있어요.","안데스 의상은 체험판에서도 13개 국가·지역을 모두 클리어하면 받아요!","게임 속 옷걸이에서 갈아입기","모든 모드 이용 가능"],"es":["Ventajas de compra","Vestido de tango","Traje andino","¡De exploradora a bailarina de tango!","Estrena el vestido rojo al desbloquear la versión completa.","Consigue el traje andino al completar los 13 países y territorios, incluso en la demo.","Cámbiate con la percha del juego","Todos los modos incluidos"],"zh-TW":["購買完整版的特典","探戈舞裙","安地斯服飾","從探險服換上深紅探戈舞裙！","購買後就能立即換裝。","體驗版也能在通關全部13個國家及地區後獲得安地斯服飾！","點選遊戲中的衣架換裝","開放所有模式"],"zh-CN":["完整版特典","探戈舞裙","安第斯服饰","从探险服换上深红探戈舞裙！","购买后即可换装。","体验版也能在通关全部13个国家及地区后获得安第斯服饰！","点击游戏中的衣架换装","开放所有模式"]};
+const papuPerks={"ja":["購入版の特典","タンゴドレス","シークレット","探検服から深紅のタンゴドレスへ！","購入後すぐに着替えられます。","全13か国・地域クリアでアンデス衣装を獲得！","着替えは本編のハンガーから","全モードで遊べます","近日公開","体験版のクリア報酬"],"en":["Full version perks","Tango dress","Secret","From explorer to tango dancer!","Wear the red dress as soon as you unlock the full version.","Finish all 13 countries and territories to earn the Andean outfit, even in the trial.","Change with the hanger in the game","All modes included","Coming soon","Trial reward"],"ko":["정식판 혜택","탱고 드레스","시크릿","탐험복에서 붉은 탱고 드레스로!","구매 즉시 갈아입을 수 있어요.","안데스 의상은 체험판에서도 13개 국가·지역을 모두 클리어하면 받아요!","게임 속 옷걸이에서 갈아입기","모든 모드 이용 가능","공개 예정","체험판 클리어 보상"],"es":["Ventajas de compra","Vestido de tango","Secreto","¡De exploradora a bailarina de tango!","Estrena el vestido rojo al desbloquear la versión completa.","Consigue el traje andino al completar los 13 países y territorios, incluso en la demo.","Cámbiate con la percha del juego","Todos los modos incluidos","Próximamente","Premio de la demo"],"zh-TW":["購買完整版的特典","探戈舞裙","神祕服飾","從探險服換上深紅探戈舞裙！","購買後就能立即換裝。","體驗版也能在通關全部13個國家及地區後獲得安地斯服飾！","點選遊戲中的衣架換裝","開放所有模式","敬請期待","體驗版通關獎勵"],"zh-CN":["完整版特典","探戈舞裙","神秘服饰","从探险服换上深红探戈舞裙！","购买后即可换装。","体验版也能在通关全部13个国家及地区后获得安第斯服饰！","点击游戏中的衣架换装","开放所有模式","敬请期待","体验版通关奖励"]};
 const perk=papuPerks[new URLSearchParams(location.search).get('lang')]||papuPerks.en;
 const content={
 purchase:`<div class="papu-guide" tabindex="0" aria-label="${perk[0]}">
 <h2>${perk[0]}</h2>
 <div class="papu-cards">
-  <figure><div><img src="./papu/tango.webp?v=2" alt=""></div><figcaption>${perk[1]}</figcaption></figure>
-  <figure class="papu-andes-card mystery"><div><img src="./papu/andes.webp" alt=""></div><figcaption>${perk[2]}</figcaption></figure>
+  <figure><div><img src="./papu/tango-mini.webp" alt=""></div><figcaption>${perk[1]}</figcaption></figure>
+  <figure class="mystery"><div><img src="./papu/secret-mini.webp" alt=""></div><figcaption>${perk[2]}<small>${perk[8]}</small></figcaption></figure>
 </div>
 <p class="papu-copy"><strong>${perk[3]}</strong>${perk[4]}</p>
-<p class="papu-copy">${perk[5]}</p>
 <p class="papu-tip">${dressButton.querySelector('svg').outerHTML}${perk[6]}</p>
 <h2>Full version ¥300</h2>
 <p class="deep-price-note">One-time purchase · no extra charges</p>
@@ -3207,6 +3206,7 @@ purchase:`<div class="papu-guide" tabindex="0" aria-label="${perk[0]}">
   <li>Find your 6-digit code in the PDF.</li>
   <li>${purchased?'This device is already unlocked.':'Enter it with “Unlock”.'}</li>
 </ol>
+<aside class="papu-trial-gift"><strong>${perk[9]}</strong><br>${perk[5]}</aside>
 </div>
 <div class="deep-actions">
   <a id="deepShop" aria-disabled="true" tabindex="-1" style="pointer-events:none" href="${panel.dataset.shop}" target="_blank" rel="noopener noreferrer">Coming soon</a>
@@ -3223,7 +3223,7 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="Close">×</button>'+content[key];if(key==='purchase')panel.querySelector('.papu-andes-card').classList.toggle('mystery',!window.deepMotion?.andesUnlocked?.());panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if(key==='help')bindDeepReset();};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="Close">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if(key==='help')bindDeepReset();};
 function bindDeepReset(){
   const labels={"ja": ["完全リセット", "学習記録・設定と、集めたお土産がすべて消えます。購入版の解放状態は残ります。"], "en": ["Full reset", "All learning records, settings and collected souvenirs will be erased. Your purchase stays unlocked."], "es": ["Restablecer todo", "Se borrarán el progreso, los ajustes y todos los recuerdos. La compra seguirá activa."], "ko": ["전체 초기화", "학습 기록, 설정과 모은 선물이 모두 삭제됩니다. 구매 내역은 유지됩니다."], "zh-TW": ["完全重設", "將清除所有學習紀錄、設定與收集的伴手禮。已購買的解鎖狀態會保留。"], "zh-CN": ["完全重置", "将清除所有学习记录、设置与收集的伴手礼。已购买的解锁状态会保留。"]};
   const [label,note]=labels[new URLSearchParams(location.search).get('lang')]||labels.en;
