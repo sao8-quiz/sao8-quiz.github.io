@@ -3075,6 +3075,8 @@ const original=art.src, lookbackArt=new URL('./papu-lookback.webp',original).hre
 const purchased=panel.dataset.paid==="true";
 let lookingBack=false,voice=false;
 const andesArt=new URL('./papu/andes.webp',original).href;
+let seated=false;
+const seatArt=['explorer','andes'].map(key=>new URL('./papu/'+key+'-sit.webp',original).href);
 const wearsAndes=()=>window.deepMotion?.currentLook()==='andes';
 const dressButton=document.getElementById('deepDress');
 const titleDress=dressButton.cloneNode(true);
@@ -3084,6 +3086,7 @@ titleDress.onclick=()=>dressButton.click();
 title.querySelector('.deep-art').append(titleDress);
 document.getElementById('deepCloset').addEventListener('close',()=>{if(!title.hidden)syncDeepLook()});
 function syncDeepLook(){
+  seated=false;
   titleDress.hidden=!window.deepMotion?.andesUnlocked?.();
   lookingBack=false;
   applyWardrobe();
@@ -3113,23 +3116,32 @@ const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookingBack);
-  wink.style.visibility=wearsAndes()?'hidden':'visible';
+  wink.style.visibility=seated||wearsAndes()?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
-art.addEventListener('error',()=>{if(lookingBack)syncDeepLook()});
+art.addEventListener('error',()=>{if(seated||lookingBack)syncDeepLook()});
 function applyWardrobe(){
   wink.style.visibility='hidden';
-  art.src=wearsAndes()?andesArt:lookingBack?lookbackArt:original;
+  art.classList.toggle('rare-seat',seated);
+  art.src=seated?seatArt[Number(wearsAndes())]:wearsAndes()?andesArt:lookingBack?lookbackArt:original;
   art.classList.toggle('andes',wearsAndes());
   if(art.complete&&art.naturalWidth)alignWink();
   poseTap.hidden=false;
   badge.setAttribute('aria-label',poseTap.getAttribute('aria-label'));
   for(const button of [poseTap,badge,trialBadge]){
-    button.setAttribute('aria-pressed',String(lookingBack));
+    button.setAttribute('aria-pressed',String(seated||lookingBack));
   }
 }
 badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
   const motion=window.deepMotion;
+  // Insert one rare pose without changing the saved outfit or advancing the cycle.
+  if(!seated&&Math.random()<0.10){
+    seated=true;
+    applyWardrobe();
+    playVoice();
+    return;
+  }
+  seated=false;
   if(wearsAndes()){
     motion.selectLook('auto');
     lookingBack=false;

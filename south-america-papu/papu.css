@@ -137,3 +137,12 @@ html body #deepTitle .deep-art .deep-menu{
 body.deep-title-open #deepCloset[open]{visibility:visible;pointer-events:auto}
 body.deep-title-open #deepCloset nav{display:none}
 #deepLooks{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Square seated portraits share a baseline and leave the menu interactive. */
+#deepTitle .deep-art #deepTitleArt.rare-seat{
+  width:91%!important;height:61%!important;right:-5%!important;bottom:8%!important;
+  filter:drop-shadow(0 .65cqw .55cqw #08112166)
+}
+#deepTitle .deep-art:has(#deepTitleArt.rare-seat) :is(#deepTrialBadge,#deepBadge){
+  inset:69% 1% auto auto!important;width:15%!important;height:auto!important;
+}
