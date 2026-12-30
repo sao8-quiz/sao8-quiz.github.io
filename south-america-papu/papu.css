@@ -112,3 +112,14 @@ html body #deepTitle .deep-art .deep-menu{
 @media(prefers-reduced-motion:reduce){
   #deepActor#deepActor[data-pose=campfire] .sprite{background-image:url(./papu/campfire-still.webp)!important}
 }
+
+/* Show keyboard focus around the silhouette, not the rectangular tap area. */
+@supports selector(:has(*)){
+  #deepTitle #deepPoseTap:focus-visible{outline:none}
+  #deepTitle .deep-art:has(#deepPoseTap:focus-visible) #deepTitleArt{
+    filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffcb54);
+  }
+}
+@media (forced-colors:active){
+  #deepTitle #deepPoseTap:focus-visible{outline:2px solid Highlight}
+}
