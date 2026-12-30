@@ -113,3 +113,7 @@
 #muSharedDialog .qs-mod-actions:not(:empty){display:flex;gap:7px;margin:9px 0 0;flex-wrap:wrap}
 #muSharedDialog .qs-mod-actions button{flex:1 1 105px;min-width:0;overflow-wrap:anywhere}
 #muSharedDialog .qs-mod-actions .qs-delete{color:#ffd6d6;border-color:#e58a87;background:#592938}
+
+/* Reserve space for the same souvenir artwork as the public record card. */
+.qs-title-latest.qs-latest-gift{padding-left:13cqw;min-height:13cqw}
+.qs-title-latest>.qs-gift-art{position:absolute;left:1.4cqw;top:50%;transform:translateY(-50%);width:10cqw;height:10cqw;pointer-events:none}
