@@ -25,22 +25,25 @@
     #deepTitle.deep-night .deep-evening{display:block}
     #deepTitle.deep-night .deep-menu button:not(.start):not(.deep-buy-trial){background:linear-gradient(#142e57,#060f33);border-color:#937b56;color:#ffedca}
     #deepTitle.deep-night .deep-menu .start{border-color:#ffe4a4;box-shadow:inset 0 1px #ffda7e,0 0 2.8cqw #ffcd6040}
-    .deep-evening:not(.fx-ready) .mq-lanterns{display:none}
+    .rio-fireworks{display:none;pointer-events:none}
     #deepTitle .deep-evening:not(.fx-ready) :is(.deep-sparkle,.deep-glimmer){animation:none;opacity:.72}
-    @media(prefers-reduced-motion:reduce){.mq-lanterns{display:none}}
     @media(prefers-reduced-motion:no-preference){
-      /* Coordinates use the title SVG's 800 x 1421 viewBox. Two paths drift behind the menu, the others pass beside the face. */
-      .mq-lanterns .paper{opacity:0;animation:mqRise 35s linear var(--launch) infinite}
-      @keyframes mqRise{
-        0%{opacity:0;transform:translate(var(--foot),1340px) scale(.88)}
-        3%{opacity:1}
-        9%{transform:translate(var(--hem),1240px) rotate(-5deg) scale(1.1)}
-        23%{transform:translate(var(--lane),1000px) rotate(5deg)}
-        39%{transform:translate(var(--mid,448px),720px) rotate(-5deg)}
-        55%{transform:translate(var(--exit,var(--lane)),445px) rotate(4deg) scale(.92)}
-        70%{transform:translate(var(--sky),195px) rotate(-6deg) scale(.8)}
-        75%{opacity:1}
-        82%,100%{opacity:0;transform:translate(var(--end),18px) rotate(4deg) scale(.52)}
+      .deep-evening.fx-ready .rio-fireworks{display:inline}
+      .rio-fireworks path{fill:none;stroke-linecap:round;opacity:0;stroke-dasharray:23 125;
+        animation:rioBloom 24s linear var(--delay) infinite}
+      .rio-fireworks .rocket{animation-name:rioRocket;stroke-dasharray:14 125}
+      @keyframes rioRocket{
+        0%{opacity:0;stroke-dashoffset:14}
+        .6%{opacity:1}
+        3%{opacity:1;stroke-dashoffset:-93}
+        3.3%,100%{opacity:0;stroke-dashoffset:-101}
+      }
+      @keyframes rioBloom{
+        0%,3%{opacity:0;stroke-dashoffset:23}
+        3.4%{opacity:1;stroke-dashoffset:11}
+        5%{opacity:1;stroke-dashoffset:-44}
+        7%{opacity:.85;stroke-dashoffset:-76}
+        10.5%,100%{opacity:0;stroke-dashoffset:-101}
       }
       #deepTitle .deep-sparkle{animation:deepStarlight 4.7s ease-in-out infinite alternate}
       #deepTitle .deep-glimmer{animation:deepStarlight 2.9s ease-in-out -1.3s infinite alternate}
@@ -48,6 +51,16 @@
     }
   `;
   document.head.append(style);
+  // Keep the bursts above the lettering and clear of the moon and cable car.
+  function firework(x,y,r,color,delay){
+    let trails='';
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16, length=r*(i%2 ? .58 : 1);
+      const dx=Math.cos(a)*length,dy=Math.sin(a)*length;
+      trails+='<path pathLength="100" stroke="'+(i%2 ? '#fff4ba' : color)+'" stroke-width="'+(i%2 ? 2 : 3)+'" d="M0 0 Q'+dx*.68+' '+dy*.68+' '+dx+' '+(dy+length*.24)+'"/>';
+    }
+    return '<g transform="translate('+x+' '+y+')" style="--delay:'+delay+'s"><path class="rocket" pathLength="100" stroke="#ffdf8a" stroke-width="2.6" d="M-14 '+(228-y)+' Q-2 48 0 0"/>'+trails+'</g>';
+  }
   art.insertAdjacentHTML('afterend',`<svg xmlns="http://www.w3.org/2000/svg" class="deep-evening" viewBox="0 0 800 1421" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
   <!-- Rio night artwork already contains the sky, crescent and mountain silhouette. -->
@@ -58,19 +71,10 @@
 <g fill="url(#deepGold)" class="deep-glimmer">
   <circle cx="119" cy="94" r="10"/><circle cx="297" cy="24" r="8"/><circle cx="460" cy="128" r="9"/>
 </g>
-<defs><linearGradient id="mqPaper" x2="0" y2="1"><stop stop-color="#eb5024"/><stop offset=".66" stop-color="#ffb436"/><stop offset="1" stop-color="#ffed99"/></linearGradient></defs>
-<g class="mq-lanterns">
-  <defs><g id="deepPaper" transform="scale(1.25)">
-    <circle r="33" fill="url(#deepGold)" opacity=".6"/>
-    <path d="M-8 11L-12-9Q-12-17 0-17T12-9L8 11Q0 15-8 11Z" fill="url(#mqPaper)" stroke="#ffe396"/>
-    <path d="M-4-15L-3 11M4-15L3 11" stroke="#ffeda2" opacity=".52"/>
-    <ellipse cy="11" rx="8" ry="2.8" fill="#c24716" stroke="#ffd569"/><path d="M0 12Q-5 12 1 4Q5 12 0 12" fill="#fff7bf"/>
-  </g></defs>
-  <g class="paper" style="--launch:0s;--foot:523px;--hem:431px;--lane:336px;--mid:269px;--exit:299px;--sky:267px;--end:285px"><use href="#deepPaper" transform="scale(1)"/></g>
-  <g class="paper" style="--launch:7s;--foot:669px;--hem:717px;--lane:500px;--sky:446px;--end:464px"><use href="#deepPaper" transform="scale(0.85)"/></g>
-  <g class="paper" style="--launch:14s;--foot:482px;--hem:337px;--lane:192px;--mid:115px;--exit:157px;--sky:181px;--end:199px"><use href="#deepPaper" transform="scale(0.78)"/></g>
-  <g class="paper" style="--launch:21s;--foot:634px;--hem:697px;--lane:490px;--sky:380px;--end:398px"><use href="#deepPaper" transform="scale(1)"/></g>
-  <g class="paper" style="--launch:28s;--foot:545px;--hem:487px;--lane:471px;--sky:315px;--end:333px"><use href="#deepPaper" transform="scale(0.72)"/></g>
+<g class="rio-fireworks">
+  ${firework(407,67,61,'#ffd253',0)}
+  ${firework(582,106,46,'#66ffec',8)}
+  ${firework(187,96,40,'#ff98be',16)}
 </g>
 </svg>`);
   const toggle=document.createElement('button');
