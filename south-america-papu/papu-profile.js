@@ -4,7 +4,7 @@ window.papuProfile = function(fallback){
   "ja": [
     "パプちゃん",
     "7人目のエージェントAI",
-    "南米担当の調査員",
+    "南米担当の研究員",
     "森のイラストを拡大・縮小",
     "こんにちは、パプです！　あっ、ちょっと待って。今、手帳にとまった青いチョウ、見えました？",
     "得意なのは**ネット検索と裏付け調査**。調べたことは自分の目でも確かめたくて、カメラと虫眼鏡を持って旅に出ました。",
@@ -23,7 +23,7 @@ window.papuProfile = function(fallback){
   "en": [
     "Papu",
     "Agent AI No. 7",
-    "South America investigator",
+    "South America researcher",
     "Enlarge or shrink the forest picture",
     "Hi, I’m Papu! Wait a second. Did you see that blue butterfly land on my notebook?",
     "I’m good at **web searches and fact-checking**. I wanted to see things for myself, so I packed a camera and a magnifying glass.",
@@ -42,7 +42,7 @@ window.papuProfile = function(fallback){
   "ko": [
     "파푸",
     "일곱 번째 에이전트 AI",
-    "남미 담당 조사원",
+    "남미 담당 연구원",
     "숲 그림 확대 및 축소",
     "안녕하세요, 파푸예요! 잠깐만요. 방금 제 수첩에 앉은 파란 나비 보셨어요?",
     "특기는 **인터넷 검색과 사실 확인**이에요. 직접 눈으로 확인하고 싶어서 카메라와 돋보기를 들고 여행을 떠났어요.",
@@ -80,7 +80,7 @@ window.papuProfile = function(fallback){
   "zh-TW": [
     "帕普",
     "第7位 AI 特工",
-    "南美洲調查員",
+    "南美洲研究員",
     "放大或縮小森林插圖",
     "你好，我是帕普！等等，你看到剛才停在我筆記本上的藍色蝴蝶了嗎？",
     "我最擅長**上網搜尋和查證資料**。為了親眼確認，我帶著相機和放大鏡出發了。",
@@ -99,7 +99,7 @@ window.papuProfile = function(fallback){
   "zh-CN": [
     "帕普",
     "第7位 AI 特工",
-    "南美洲调查员",
+    "南美洲研究员",
     "放大或缩小森林插图",
     "你好，我是帕普！等等，你看到刚才停在我笔记本上的蓝色蝴蝶了吗？",
     "我最擅长**上网搜索和核实资料**。为了亲眼确认，我带着相机和放大镜出发了。",
