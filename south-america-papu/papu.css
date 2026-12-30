@@ -127,7 +127,6 @@ html body #deepTitle .deep-art .deep-menu{
 /* All 13 destinations, including trial play. */
 #deepLooks [data-look=andes] span{background:url(./papu/andes.webp) center/contain no-repeat!important}
 #deepActor#deepActor[data-look=andes][data-papu-frame] .sprite{background-image:url(./papu/andes-actions.webp)!important}
-#deepTitle .deep-art #deepTitleArt.andes{width:51%!important;right:0!important;height:64%!important}
 #deepTitle #papuTitleDress:not([hidden]){
   display:grid;place-items:center;position:absolute;z-index:5;right:3%;top:9.2%;
   width:clamp(36px,8cqw,54px);aspect-ratio:1;padding:0;border-radius:50%;
