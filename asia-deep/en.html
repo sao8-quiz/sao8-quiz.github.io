@@ -3781,8 +3781,8 @@ function titleChoices(){
   {
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
     const seated=({ja:'お座り',ko:'앉은 자세',es:'sentada','zh-TW':'坐姿','zh-CN':'坐姿'})[lang]||'seated';
-    seats.push({seat:true,src:'./ao-dai-seat.webp?v=130',name:wardrobeNames[0]+' · '+seated});
-    if(outfits.includes(4))seats.push({seat:true,src:'./ao-dai-black-seat.webp?v=130',name:wardrobeNames[4]+' · '+seated});
+    seats.push({seat:true,src:'./ao-dai-seat.webp?v=131',name:wardrobeNames[0]+' · '+seated});
+    if(outfits.includes(4))seats.push({seat:true,src:'./ao-dai-black-seat.webp?v=131',name:wardrobeNames[4]+' · '+seated});
   }
   return {outfits,rare,seats};
 }
