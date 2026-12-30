@@ -54,22 +54,28 @@
   const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
   // The whole movie is downloaded once, before playback. Both video
   // elements share this in-memory file instead of making HTTP range requests.
-  let sourceUrl = '', sourcePromise = null;
-  function loadVideo() {
+  const officeUrl='deep-office.mp4?v=6';
+  let activeUrl=videoUrl;
+  const sources=new Map(), pending=new Map();
+  function loadVideo(url=videoUrl) {
+    const sourceUrl=sources.get(url);
+    let sourcePromise=pending.get(url);
     if (sourceUrl) return Promise.resolve(sourceUrl);
     if (sourcePromise) return sourcePromise;
     const controller = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),20000);
-    sourcePromise = fetch(videoUrl,{cache:'no-store',signal:controller.signal})
+    sourcePromise = fetch(url,{cache:'no-store',signal:controller.signal})
       .then(response=>{
         if (response.status !== 200) throw Error('Video download failed: '+response.status);
         return response.blob();
       }).then(blob=>{
         // Do not play a truncated response or an HTML failover page.
-        if (blob.size !== (paid ? 2854193 : 735146)) throw Error('Incomplete video download');
-        sourceUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
+        if (blob.size !== (url!==officeUrl ? 2854193 : 735146)) throw Error('Incomplete video download');
+        const sourceUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
+        sources.set(url,sourceUrl);
         return sourceUrl;
-      }).finally(()=>{ clearTimeout(timeout); sourcePromise=null; });
+      }).finally(()=>{ clearTimeout(timeout); pending.delete(url); });
+    pending.set(url,sourcePromise);
     return sourcePromise;
   }
   let loading = false, message = '', wantsPlay = false, generation = 0;
@@ -93,7 +99,7 @@
   function display(status) { message=status; render(); progress(); }
   function resetWatch() { lastTime=player.currentTime; lastProgress=Date.now(); }
   function playCurrent() {
-    if (!modal.open || !wantsPlay || !sourceUrl) return;
+    if (!modal.open || !wantsPlay || !sources.has(activeUrl)) return;
     const token=generation;
     resetWatch();
     player.play().catch(()=>{
@@ -121,9 +127,10 @@
       if (player.error) reloadAt(player.currentTime);
       else playCurrent();
     }
+    const sourceUrl=sources.get(activeUrl);
     if (sourceUrl) { ready(sourceUrl); return; }
     loading=true; display(messages[0]);
-    loadVideo().then(ready).catch(()=>{
+    loadVideo(activeUrl).then(ready).catch(()=>{
       if (token!==generation || !modal.open) return;
       loading=false; wantsPlay=false; display(messages[1]);
     });
@@ -212,6 +219,7 @@
       preview.pause();
       return;
     }
+    const sourceUrl=sources.get(videoUrl);
     if (!sourceUrl) {
       // Start downloading as soon as the profile opens. If the network fails,
       // retain the poster and allow the explicit play button to retry.
@@ -229,14 +237,55 @@
   }
   new MutationObserver(sync).observe(profile,{childList:true,attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',()=>{resetWatch();sync();});
+  let resetChoice=()=>{};
   launch.onclick=()=>{
+    activeUrl=videoUrl;
+    resetChoice();
     preview.pause();
     modal.showModal();
     if (watchdog!==null) clearInterval(watchdog);
     watchdog=setInterval(monitor,750);
     startPlayer(true);
   };
-  const close=modal.querySelector('button');
+  if (paid) {
+    const names = ({ja:['海中編','お仕事編'],ko:['바닷속','일하는 딥'],zh:['海中篇','工作篇'],fr:['Sous la mer','Au travail'],es:['Bajo el mar','Trabajo'],pt:['No mar','Trabalho'],de:['Im Meer','Bei der Arbeit'],it:['In mare','Al lavoro'],id:['Di laut','Bekerja'],vi:['Dưới biển','Làm việc']})[(window.SAO8_LANG || lang).split('-')[0]] || ['Underwater','At work'];
+    const group=modal.querySelector('strong');
+    group.textContent='';
+    group.style.cssText='display:flex;gap:6px;flex:1;min-width:0;margin-right:6px';
+    const choices=names.map((name,index)=>{
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.textContent=name;
+      btn.style.cssText='flex:1;width:auto;height:auto;min-height:42px;border:1px solid #efc777;border-radius:9px;font:bold clamp(13px,3.6vw,17px) system-ui;padding:5px';
+      btn.onclick=()=>{
+        const url=index ? officeUrl : videoUrl;
+        if (url===activeUrl) return;
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        activeUrl=url;
+        refreshChoice();
+        startPlayer(true);
+      };
+      group.append(btn);
+      return btn;
+    });
+    function refreshChoice(){
+      const sea=activeUrl===videoUrl;
+      choices.forEach((btn,i)=>{
+        const selected=i===(sea?0:1);
+        btn.setAttribute('aria-pressed',String(selected));
+        btn.style.background=selected?'linear-gradient(#fff0b4,#e9b54f)':'#123766';
+        btn.style.color=selected?'#392441':'#ffe39e';
+      });
+      player.poster=sea?'deep-smile.webp':'deep-office.webp?v=3';
+      player.setAttribute('aria-label',sea?title:names[1]);
+      modal.setAttribute('aria-label',sea?title:names[1]);
+    }
+    resetChoice=refreshChoice;
+    refreshChoice();
+  }
+  const close=modal.querySelector('div > button');
   close.setAttribute('aria-label',en?'Close video':'動画を閉じる');
   close.onclick=()=>modal.close();
   modal.onclick=e=>{
