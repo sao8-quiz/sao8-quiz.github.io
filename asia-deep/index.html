@@ -503,7 +503,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 #deepTitle{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:#06113b;z-index:1000;overflow:hidden}
 .deep-art{position:relative;width:min(100vw,56.3dvh);aspect-ratio:941/1672;container-type:inline-size;isolation:isolate;background:#071445}
-#deepTitle .deep-art:has(#deepTitleArt[src$="-seat.webp"]) :is(#deepBadge,#deepTrialBadge){inset:68% 1% auto auto!important;width:15%!important;height:auto!important}
+#deepTitle .deep-art:has(#deepTitleArt[src*="-seat.webp"]) :is(#deepBadge,#deepTrialBadge){inset:68% 1% auto auto!important;width:15%!important;height:auto!important}
 .deep-art>img{position:absolute;width:100%;height:100%;inset:0;object-fit:fill;pointer-events:none}
 .deep-menu{position:absolute;left:3.5%;right:50%;top:35.1%;height:41.1%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.45fr 1.45fr repeat(4,1fr);gap:1.2cqw .85cqw;z-index:2}
 .deep-menu button{min-width:0;min-height:0;border:1.5px solid #edc576;border-radius:7px;background:linear-gradient(#10496b,#071a47 65%,#073950);color:#fff2d2;text-shadow:0 1px 3px #010923;font:800 clamp(8px,2.85cqw,21px)/1.12 system-ui,sans-serif;padding:1px;box-shadow:inset 0 0 0 1px #73582e,0 2px 4px #0009;cursor:pointer;touch-action:manipulation;white-space:nowrap}
@@ -667,7 +667,9 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu button[aria-expanded="true"] .deep-caret{transform:rotate(90deg)}
 @keyframes deepLinkPop{from{opacity:0;transform:scale(.82) translateX(-5px)}to{opacity:1;transform:scale(1) translateX(0)}}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
-</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./deep-app.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=12"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
+</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepTitle #deepPoseTap:focus{outline:none}
+#deepTitle #deepPoseTap:focus-visible::after{content:"↻";position:absolute;right:3%;top:4%;display:grid;place-items:center;width:8cqw;aspect-ratio:1;border:2px solid #ffeca4;border-radius:50%;background:#102750;color:white;font:700 5cqw/1 system-ui}
+@media(forced-colors:active){#deepTitle #deepPoseTap:focus-visible{outline:2px solid Highlight}}</style><link rel="manifest" href="./deep-app.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="アジア地図クイズ"><script src="./guide-ui.js?v=12"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
 <link rel="stylesheet" href="deep-office.css?v=1">
 <script defer src="deep-office.js?v=6"></script>
@@ -3463,8 +3465,8 @@ function titleChoices(){
   {
     const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
     const seated=({ja:'お座り',ko:'앉은 자세',es:'sentada','zh-TW':'坐姿','zh-CN':'坐姿'})[lang]||'seated';
-    seats.push({seat:true,src:'./ao-dai-seat.webp',name:wardrobeNames[0]+' · '+seated});
-    if(outfits.includes(4))seats.push({seat:true,src:'./ao-dai-black-seat.webp',name:wardrobeNames[4]+' · '+seated});
+    seats.push({seat:true,src:'./ao-dai-seat.webp?v=130',name:wardrobeNames[0]+' · '+seated});
+    if(outfits.includes(4))seats.push({seat:true,src:'./ao-dai-black-seat.webp?v=130',name:wardrobeNames[4]+' · '+seated});
   }
   return {outfits,rare,seats};
 }
