@@ -776,6 +776,10 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 /* Keep Papu above the success label even between answers. */
 .map-stage > #deepActor#deepActor{left:auto!important;right:clamp(4px,1.2%,9px)!important;bottom:34px!important}
 </style>
+<style>
+.papu-island-feature{display:flex;align-items:center;justify-content:center;gap:.5em;font-size:.89em;line-height:1.25;margin-top:3px}
+.papu-island-feature img{width:clamp(32px,6svh,56px);height:clamp(32px,6svh,56px);object-fit:contain;flex:none}
+</style>
 </head>
 <body class="deep-title-open">
 <template id="profileStoryText" data-more="Read more ▽" data-less="Show less △" data-locked="Read more (full version only)"><p>Find the Sun Medal</p><p>That was on the cover, but the pages were blank. Under my magnifying glass, tiny letters appeared in a corner. “Collect souvenirs from all 13 destinations.”</p><p>At the end of our trip we laid the souvenirs around the book. As the sun set, a perfect golden circle appeared on the page!</p><p>It was the light from my magnifying glass. I grabbed my camera and caught your smile in the photo, too.</p><p>Can I put that photo on the first page? It’s our Sun Medal.</p></template>
@@ -1394,7 +1398,7 @@ var JAPAN_OVERLAY_DATA = null;
  }
  document.querySelectorAll('.papu-heading span').forEach((el,i)=>{el.textContent=labels[i];el.dataset.name=labels[i]})
 })();</script>
-<script src="./papu-facts.js"></script>
+<script src="./papu-facts.js?v=2"></script>
 <script>
 if(window.papuFacts){
   TRIVIA_DATA=papuFacts.data;
@@ -1518,7 +1522,7 @@ document.querySelectorAll('#mapZoomLayer [data-caption]').forEach(el=>{
 if(window.papuFacts){
   TOUR_CATEGORIES.splice(-3,0,...['EC','CL'].map((code,i)=>({
     title:'🏝️ '+islandText[i]+' · '+islandText[i+3],codes:[code],
-    sentence:TRIVIA_DATA[code][i?2:8]
+    islandGift:code,sentence:TRIVIA_DATA[code][10]||TRIVIA_DATA[code][i?2:8]
   })));
 }
 var REGION_MODES = ["reverseEasy","reverseBlock","reverseMid","reverse"];
@@ -1728,7 +1732,7 @@ function renderEncyclopedia(){
     }
     els.encyList.appendChild(row);
   });
-  if(window.papuFacts?.ui) papuFacts.put(els.encySummary,"🌎 "+found+" / 13  ·  📖 "+totalItems+" / 130"); else els.encySummary.textContent = found + " / " + ALL_CODES.length + " places · " + totalItems + " / 80 facts found";
+  if(window.papuFacts?.ui) papuFacts.put(els.encySummary,"🌎 "+found+" / 13  ·  📖 "+totalItems+" / "+papuFactTotal); else els.encySummary.textContent = found + " / " + ALL_CODES.length + " places · " + totalItems + " / 80 facts found";
 }
 var ENCY_PREVIEW_LIMIT = 3;
 function applyEncyPreview(){
@@ -2143,7 +2147,7 @@ function onMapTap(evt){
   var pool = isRegionFiltered(game.mode) ? filteredRegionCodes() : ALL_CODES;
   var islandCode=evt.target?.closest?.(".papu-inset")?.getAttribute("data-isle");
   if(islandCode){
-    if(pool.includes(islandCode))handleReverseTap(islandCode);
+    if(pool.includes(islandCode))handleReverseTap(islandCode,true);
     return;
   }
   var code = nearestTinyLocatorCode(pt.x, pt.y, pool);
@@ -2489,7 +2493,7 @@ function handleAnswer(code, isCorrect){
   afterAnswerUI(info, isCorrect, false);
 }
 
-function handleReverseTap(tappedCode){
+function handleReverseTap(tappedCode,fromIsland){
   window.quizLanguagePlayed?.();
   var correctCode = game.current;
   var correct = tappedCode === correctCode;
@@ -2504,7 +2508,7 @@ function handleReverseTap(tappedCode){
     window.quizCorrect?.ripple?.(els.zoomLayer, CAPITAL_XY[correctCode]);
     playCorrectSound(game.streak);
     weakness[correctCode] = 0; saveWeakness();
-    afterAnswerUI(DATA[correctCode], true, true);
+    afterAnswerUI(DATA[correctCode], true, true, fromIsland);
   } else {
     window.deepMotion?.answer(false,0);
     playWrongSound();
@@ -2534,7 +2538,7 @@ function handleReverseTap(tappedCode){
   }
 }
 
-function afterAnswerUI(info, isCorrect, isReverse){
+function afterAnswerUI(info, isCorrect, isReverse, fromIsland){
   accrueRoundTime();
   window.QuizPlayHistory?.answer(game,info.code,isCorrect,Object.keys(game.answered).length>=game.total);
   persistCurrent();
@@ -2544,7 +2548,7 @@ function afterAnswerUI(info, isCorrect, isReverse){
   els.metaText.textContent = info.name + " · " + info.region + " · Capital: " + info.capital;
   var facts = TRIVIA_DATA[info.code];
   if(facts && facts.length){
-    var pickedFact = facts[Math.floor(Math.random()*facts.length)];
+    var pickedFact = fromIsland && window.papuFacts?.pickIsland ? papuFacts.pickIsland(info.code) : facts[Math.floor(Math.random()*facts.length)];
     if(window.papuFacts) papuFacts.put(els.factText,pickedFact); else els.factText.textContent = pickedFact;
     recordEncyclopedia(info.code, pickedFact);
   } else {
@@ -2838,6 +2842,7 @@ function renderAutoTourSlide(){
   if(window.papuFacts) metaLabel = papuFacts.meta(cat);
   els.metaText.textContent = metaLabel + " (" + ((autoTourIdx % TOUR_CATEGORIES.length) + 1) + " / " + TOUR_CATEGORIES.length + ")";
   if(window.papuFacts) papuFacts.put(els.factText,sentence); else els.factText.textContent = sentence;
+  if(cat.islandGift) window.papuFacts?.souvenir?.(els.factText,cat.islandGift);
   els.nextBtn.classList.remove("show");
   // 隣の国をオレンジで表示（「隣接する国」のスライドのみ）＋国名ラベル（1〜10ヶ国のスライド）
   var labelCodes = null;
