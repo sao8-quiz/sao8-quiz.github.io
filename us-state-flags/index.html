@@ -6,10 +6,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US State Flag Quiz – Can You Name All 50 Flags?</title>
-<meta name="description" content="Try five tricky flag pairs, then play the free US state flag quiz for all 50 states. Get instant feedback and study every flag in the illustrated A–Z chart.">
+<meta name="description" content="Try the US state flag quiz with 5 free questions a day. Unlock unlimited play with the full version, compare similar flags and study all 50 states in the A–Z chart.">
 <link rel="canonical" href="https://sao8-quiz.github.io/us-state-flags/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="sao8 Map Quiz">
-<meta property="og:title" content="US State Flag Quiz – Can You Name All 50 Flags?"><meta property="og:description" content="Try five tricky flag pairs, then play the free US state flag quiz for all 50 states. Get instant feedback and study every flag in the illustrated A–Z chart.">
+<meta property="og:title" content="US State Flag Quiz – Can You Name All 50 Flags?"><meta property="og:description" content="Try the US state flag quiz with 5 free questions a day. Unlock unlimited play with the full version, compare similar flags and study all 50 states in the A–Z chart.">
 <meta property="og:url" content="https://sao8-quiz.github.io/us-state-flags/"><meta property="og:image" content="https://sao8-quiz.github.io/img/usa-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -42,20 +42,6 @@ td:last-child:has(a){white-space:nowrap}
 .tbl{overflow-x:auto}
 footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub)}
 .flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.flags figure{margin:0;text-align:center;font-size:13px;line-height:1.3}.flags img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--card);border:1px solid var(--line);border-radius:6px}
-[hidden]{display:none!important}
-#practice{margin:22px 0;border-top:4px solid var(--accent);padding:16px clamp(12px,4vw,28px)}
-#practice h2{border:0;padding:0;margin:0;font-size:20px}
-#status{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 8px}
-#sample{display:block;width:100%;height:clamp(125px,24vw,180px);object-fit:contain;margin:14px auto}
-#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#practice button{font:inherit;font-size:16px;line-height:1.35;font-weight:700;min-height:48px;border-radius:12px;padding:8px;cursor:pointer}
-#answers button{border:1px solid #95afbe;color:#234962;background:#f1f7fb}
-#answers button:enabled:hover{background:#dceef8}
-#answers button:disabled{cursor:default;color:#675f57;background:#f6f3ef;border-color:#ddd3c2}
-#answers button.right{color:#125234;background:#def4e7;border-color:#448362}
-#next{background:var(--accent);color:white;border:0;width:100%}
-#practice button:focus-visible{outline:3px solid #286ca0;outline-offset:3px}
-#feedback:empty{margin:0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
 .pair figure{margin:0;line-height:1.5}
 .pair img{display:block;object-fit:contain;width:100%;height:clamp(80px,20vw,135px);margin-bottom:8px}
@@ -65,21 +51,12 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <body>
 <div class="wrap">
 <header>
-<a class="brand" href="../usa-en/">sao8 MAP QUIZ</a>
+<a class="brand" href="../usa/en.html">sao8 MAP QUIZ</a>
 <h1>US State Flag Quiz</h1>
-<p>Can you identify all 50 US state flags? Warm up with five pairs of flags below or jump straight to the full quiz. No sign-up required.</p>
-<ul class="cta"><li><a href="../usa-en/?mode=flag">Play all 50 flags →</a></li><li><a class="sub" href="#chart">Study the A–Z chart</a></li></ul>
+<p>Which state flies this flag? Pick one of three answers and place each flag you get right on the map. Try <strong>5 free questions per day</strong> or buy the full version for unlimited play.</p>
+<ul class="cta"><li><a href="../usa/en.html?mode=flag&amp;play=1">Start the state flag quiz →</a></li><li><a class="sub" href="#chart">Study the A–Z chart</a></li></ul>
 </header>
 <main>
-<section class="box" id="practice" aria-labelledby="prompt" hidden>
-<p id="status"></p>
-<h2 id="prompt" tabindex="-1">Which state does this flag belong to?</h2>
-<img id="sample" alt="">
-<div id="answers"></div>
-<p id="feedback" aria-live="polite"></p>
-<button type="button" id="next" hidden>Next flag →</button>
-</section>
-<noscript><p>Enable JavaScript for the five-question warm-up, or study the flags below.</p></noscript>
 <h2 id="pairs">How to tell similar state flags apart</h2>
 <p>Compare each pair side by side. Start with the outline, then check the stars, lettering and seals.</p>
 <div class="pair">
@@ -128,8 +105,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <p>For a quick state flag test, cover the names under each row and say the states aloud. Check your answers before moving to the next row.</p>
 <div class="flags"><figure><img src="../img/flags/al.svg" alt="Flag of Alabama" loading="lazy" width="150" height="100"><figcaption>Alabama</figcaption></figure><figure><img src="../img/flags/ak.svg" alt="Flag of Alaska" loading="lazy" width="150" height="100"><figcaption>Alaska</figcaption></figure><figure><img src="../img/flags/az.svg" alt="Flag of Arizona" loading="lazy" width="150" height="100"><figcaption>Arizona</figcaption></figure><figure><img src="../img/flags/ar.svg" alt="Flag of Arkansas" loading="lazy" width="150" height="100"><figcaption>Arkansas</figcaption></figure><figure><img src="../img/flags/ca.svg" alt="Flag of California" loading="lazy" width="150" height="100"><figcaption>California</figcaption></figure><figure><img src="../img/flags/co.svg" alt="Flag of Colorado" loading="lazy" width="150" height="100"><figcaption>Colorado</figcaption></figure><figure><img src="../img/flags/ct.svg" alt="Flag of Connecticut" loading="lazy" width="150" height="100"><figcaption>Connecticut</figcaption></figure><figure><img src="../img/flags/de.svg" alt="Flag of Delaware" loading="lazy" width="150" height="100"><figcaption>Delaware</figcaption></figure><figure><img src="../img/flags/fl.svg" alt="Flag of Florida" loading="lazy" width="150" height="100"><figcaption>Florida</figcaption></figure><figure><img src="../img/flags/ga.svg" alt="Flag of Georgia" loading="lazy" width="150" height="100"><figcaption>Georgia</figcaption></figure><figure><img src="../img/flags/hi.svg" alt="Flag of Hawaii" loading="lazy" width="150" height="100"><figcaption>Hawaii</figcaption></figure><figure><img src="../img/flags/id.svg" alt="Flag of Idaho" loading="lazy" width="150" height="100"><figcaption>Idaho</figcaption></figure><figure><img src="../img/flags/il.svg" alt="Flag of Illinois" loading="lazy" width="150" height="100"><figcaption>Illinois</figcaption></figure><figure><img src="../img/flags/in.svg" alt="Flag of Indiana" loading="lazy" width="150" height="100"><figcaption>Indiana</figcaption></figure><figure><img src="../img/flags/ia.svg" alt="Flag of Iowa" loading="lazy" width="150" height="100"><figcaption>Iowa</figcaption></figure><figure><img src="../img/flags/ks.svg" alt="Flag of Kansas" loading="lazy" width="150" height="100"><figcaption>Kansas</figcaption></figure><figure><img src="../img/flags/ky.svg" alt="Flag of Kentucky" loading="lazy" width="150" height="100"><figcaption>Kentucky</figcaption></figure><figure><img src="../img/flags/la.svg" alt="Flag of Louisiana" loading="lazy" width="150" height="100"><figcaption>Louisiana</figcaption></figure><figure><img src="../img/flags/me.svg" alt="Flag of Maine" loading="lazy" width="150" height="100"><figcaption>Maine</figcaption></figure><figure><img src="../img/flags/md.svg" alt="Flag of Maryland" loading="lazy" width="150" height="100"><figcaption>Maryland</figcaption></figure><figure><img src="../img/flags/ma.svg" alt="Flag of Massachusetts" loading="lazy" width="150" height="100"><figcaption>Massachusetts</figcaption></figure><figure><img src="../img/flags/mi.svg" alt="Flag of Michigan" loading="lazy" width="150" height="100"><figcaption>Michigan</figcaption></figure><figure><img src="../img/flags/mn.svg" alt="Flag of Minnesota" loading="lazy" width="150" height="100"><figcaption>Minnesota</figcaption></figure><figure><img src="../img/flags/ms.svg" alt="Flag of Mississippi" loading="lazy" width="150" height="100"><figcaption>Mississippi</figcaption></figure><figure><img src="../img/flags/mo.svg" alt="Flag of Missouri" loading="lazy" width="150" height="100"><figcaption>Missouri</figcaption></figure><figure><img src="../img/flags/mt.svg" alt="Flag of Montana" loading="lazy" width="150" height="100"><figcaption>Montana</figcaption></figure><figure><img src="../img/flags/ne.svg" alt="Flag of Nebraska" loading="lazy" width="150" height="100"><figcaption>Nebraska</figcaption></figure><figure><img src="../img/flags/nv.svg" alt="Flag of Nevada" loading="lazy" width="150" height="100"><figcaption>Nevada</figcaption></figure><figure><img src="../img/flags/nh.svg" alt="Flag of New Hampshire" loading="lazy" width="150" height="100"><figcaption>New Hampshire</figcaption></figure><figure><img src="../img/flags/nj.svg" alt="Flag of New Jersey" loading="lazy" width="150" height="100"><figcaption>New Jersey</figcaption></figure><figure><img src="../img/flags/nm.svg" alt="Flag of New Mexico" loading="lazy" width="150" height="100"><figcaption>New Mexico</figcaption></figure><figure><img src="../img/flags/ny.svg" alt="Flag of New York" loading="lazy" width="150" height="100"><figcaption>New York</figcaption></figure><figure><img src="../img/flags/nc.svg" alt="Flag of North Carolina" loading="lazy" width="150" height="100"><figcaption>North Carolina</figcaption></figure><figure><img src="../img/flags/nd.svg" alt="Flag of North Dakota" loading="lazy" width="150" height="100"><figcaption>North Dakota</figcaption></figure><figure><img src="../img/flags/oh.svg" alt="Flag of Ohio" loading="lazy" width="150" height="100"><figcaption>Ohio</figcaption></figure><figure><img src="../img/flags/ok.svg" alt="Flag of Oklahoma" loading="lazy" width="150" height="100"><figcaption>Oklahoma</figcaption></figure><figure><img src="../img/flags/or.svg" alt="Flag of Oregon" loading="lazy" width="150" height="100"><figcaption>Oregon</figcaption></figure><figure><img src="../img/flags/pa.svg" alt="Flag of Pennsylvania" loading="lazy" width="150" height="100"><figcaption>Pennsylvania</figcaption></figure><figure><img src="../img/flags/ri.svg" alt="Flag of Rhode Island" loading="lazy" width="150" height="100"><figcaption>Rhode Island</figcaption></figure><figure><img src="../img/flags/sc.svg" alt="Flag of South Carolina" loading="lazy" width="150" height="100"><figcaption>South Carolina</figcaption></figure><figure><img src="../img/flags/sd.svg" alt="Flag of South Dakota" loading="lazy" width="150" height="100"><figcaption>South Dakota</figcaption></figure><figure><img src="../img/flags/tn.svg" alt="Flag of Tennessee" loading="lazy" width="150" height="100"><figcaption>Tennessee</figcaption></figure><figure><img src="../img/flags/tx.svg" alt="Flag of Texas" loading="lazy" width="150" height="100"><figcaption>Texas</figcaption></figure><figure><img src="../img/flags/ut.svg" alt="Flag of Utah" loading="lazy" width="150" height="100"><figcaption>Utah</figcaption></figure><figure><img src="../img/flags/vt.svg" alt="Flag of Vermont" loading="lazy" width="150" height="100"><figcaption>Vermont</figcaption></figure><figure><img src="../img/flags/va.svg" alt="Flag of Virginia" loading="lazy" width="150" height="100"><figcaption>Virginia</figcaption></figure><figure><img src="../img/flags/wa.svg" alt="Flag of Washington" loading="lazy" width="150" height="100"><figcaption>Washington</figcaption></figure><figure><img src="../img/flags/wv.svg" alt="Flag of West Virginia" loading="lazy" width="150" height="100"><figcaption>West Virginia</figcaption></figure><figure><img src="../img/flags/wi.svg" alt="Flag of Wisconsin" loading="lazy" width="150" height="100"><figcaption>Wisconsin</figcaption></figure><figure><img src="../img/flags/wy.svg" alt="Flag of Wyoming" loading="lazy" width="150" height="100"><figcaption>Wyoming</figcaption></figure></div>
 <h2>Practice with the flag quiz</h2>
-<p>In the full quiz, choose the state from three answers. Each correct answer places a flag on the US map so you can see which states you still need to find.</p>
-<ul class="cta"><li><a href="../usa-en/?mode=flag">Play the state flag quiz</a></li><li><a class="sub" href="../usa-en/">Map quiz</a></li></ul>
+<p>Used your five questions for today? Come back tomorrow for five more, or get the full version to keep playing without a daily limit.</p>
+<ul class="cta"><li><a href="../usa/en.html?mode=flag&amp;play=1">Play the state flag quiz</a></li><li><a class="sub" href="https://sao8.booth.pm/items/9489192" rel="noopener">Get unlimited play on BOOTH</a></li><li><a class="sub" href="../usa/en.html">Map quiz</a></li></ul>
 <h2>More about the US states</h2>
 <div class="box"><ul>
 <li><a href="../how-to-memorize-50-states/">How to memorize the 50 states</a> (learn the map region by region)</li>
@@ -137,67 +114,10 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <li><a href="../state-abbreviations/">State abbreviations list</a> (CA, NY, TX ...)</li>
 <li><a href="../state-nicknames/">State nicknames list</a></li>
 <li><a href="#pairs">Review the five flag pairs</a></li>
-<li><a href="../usa-en/">US States Map Quiz</a> (free, no sign-up)</li>
+<li><a href="../usa/en.html">US States Map Quiz</a> (includes a free trial)</li>
 </ul></div>
 </main>
-<footer><p><a href="../usa-en/">US States Map Quiz</a>　/　Full version: <a href="https://sao8.booth.pm/items/9258613" rel="noopener">sao8 on BOOTH</a></p><p>© sao8</p></footer>
+<footer><p><a href="../usa/en.html">US States Map Quiz</a>　/　Full version: <a href="https://sao8.booth.pm/items/9489192" rel="noopener">sao8 on BOOTH</a></p><p>© sao8</p></footer>
 </div>
-<script>
-(() => {
-  const byId = id => document.getElementById(id);
-  const answers = byId('answers'), sample = byId('sample'), next = byId('next');
-  const pairs = Array.from(document.querySelectorAll('.pair'), pair =>
-    Array.from(pair.querySelectorAll('figure'), figure => ({
-      name: figure.querySelector('strong').textContent,
-      image: figure.querySelector('img').src,
-      clue: figure.querySelector('figcaption').lastChild.textContent.trim()
-    }))
-  );
-  let index = 0, score = 0, round = 0;
-  const first = pairs.map(() => Math.floor(Math.random() * 2));
-
-  function showFlag() {
-    const pair = pairs[index];
-    const correct = pair[(first[index] + round) % 2];
-    byId('status').textContent = 'Warm-up · ' + (index + 1) + ' of ' + pairs.length + ' · Score ' + score;
-    byId('feedback').textContent = '';
-    sample.alt = correct.clue;
-    sample.src = correct.image;
-    answers.replaceChildren();
-    next.hidden = true;
-    for (const option of pair) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = option.name;
-      button.onclick = () => {
-        const hit = option === correct;
-        if (hit) score++;
-        for (const choice of answers.children) {
-          choice.disabled = true;
-          choice.classList.toggle('right', choice.textContent === correct.name);
-        }
-        const last = index === pairs.length - 1;
-        const result = (hit ? 'Correct! ' : 'The answer is ') + correct.name + '. ';
-        byId('feedback').textContent = result + correct.clue;
-        byId('status').textContent = (last ? 'Final score' : 'Score') + ' · ' + score + ' / ' + (index + 1);
-        next.textContent = last ? 'Try the other five flags' : 'Next flag →';
-        next.hidden = false;
-        next.focus({preventScroll:true});
-      };
-      answers.append(button);
-    }
-  }
-  next.onclick = () => {
-    if (++index === pairs.length) {
-      index = score = 0;
-      round++;
-    }
-    showFlag();
-    byId('prompt').focus({preventScroll:true});
-  };
-  showFlag();
-  byId('practice').hidden = false;
-})();
-</script>
 </body>
 </html>
