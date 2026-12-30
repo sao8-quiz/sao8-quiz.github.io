@@ -757,7 +757,13 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 
 </style>
 <style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="./papu.css?v=143"></head>
+<link rel="stylesheet" href="./papu.css?v=143"><style>
+#feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
+#feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
+#feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
+@media(max-width:600px){#feedback:not(.is-tour) #factText:has([data-papu]){max-width:22em}}
+</style>
+</head>
 <body class="deep-title-open">
 <template id="profileStoryText" data-more="Read more ▽" data-less="Show less △" data-locked="Read more (full version only)"><p>Find the Sun Medal</p><p>That was on the cover, but the pages were blank. Under my magnifying glass, tiny letters appeared in a corner. “Collect souvenirs from all 13 destinations.”</p><p>At the end of our trip we laid the souvenirs around the book. As the sun set, a perfect golden circle appeared on the page!</p><p>It was the light from my magnifying glass. I grabbed my camera and caught your smile in the photo, too.</p><p>Can I put that photo on the first page? It’s our Sun Medal.</p></template>
 <div id="deepTitle"><div class="deep-art"><div class="crest"></div><h1 class="papu-heading"><span class="by">Explore with Papu!</span><span class="region metal" data-name="South America">South America</span><span class="quiz metal" data-name="Map Quiz">Map Quiz</span></h1><img id="deepTitleArt" alt="South America Map Quiz with Papu" src="./hero.webp">
@@ -1356,6 +1362,13 @@ var JAPAN_OVERLAY_DATA = null;
  }
  document.querySelectorAll('.papu-heading span').forEach((el,i)=>{el.textContent=labels[i];el.dataset.name=labels[i]})
 })();</script>
+<script src="./papu-facts.js"></script>
+<script>
+if(window.papuFacts){
+  TRIVIA_DATA=papuFacts.data;
+  var papuFactTotal=Object.values(TRIVIA_DATA).flat().length;
+}
+</script>
 <script>(function(){
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
@@ -1430,7 +1443,7 @@ var TRIAL_LOCK_INFO = {
   reverseBlock: ["Find Lv.2", "See a country's name and find it among a few countries in the same region. The next step after Lv.1."],
   reverseMid: ["Find Lv.3", "No hints — find it anywhere on the map. Wrong taps are fine; keep trying."],
   reverse: ["Find Lv.4", "No hints and only one tap. Get them all right and you know the map of South America perfectly."],
-  ency: ["Fact book", "Facts about every country you answer correctly are collected here — 80 in all. Try to complete them with Papu."],
+  ency: window.papuFacts?.ui ? papuFacts.ui.slice(21,23) : ["Fact book", "Facts about every country you answer correctly are collected here — 80 in all. Try to complete them with Papu."],
   flag: ["Flags", "The full version lets you try every flag of the 13 countries and areas, and you'll learn to tell look-alike flags apart. In the free trial you get 5 more tomorrow.", "🔒 More flag questions in the full version (free trial: 5 a day)"],
   silhouette: ["Silhouette", "The full version lets you try every country's shape. Once you know countries by shape, maps get much easier to read. In the free trial you get 5 more tomorrow.", "🔒 More shape questions in the full version (free trial: 5 a day)"]
 };
@@ -1460,6 +1473,7 @@ var REGIONS = ["North","West","East","South"];
 (function(){const l=new URLSearchParams(location.search).get('lang'),names={"zh-TW":["北部","西部","東部","南部"],"zh-CN":["北部","西部","东部","南部"],"es":["Norte","Oeste","Este","Sur"]}[l];
 if(Array.isArray(names))REGIONS=names;
 TOUR_CATEGORIES.forEach((t,i)=>{t.title=REGIONS[i];t.codes.forEach(k=>COUNTRY_DATA[k].region=REGIONS[i]);t.tip=t.codes.map(k=>COUNTRY_DATA[k].name).join(' · ')})})();
+if(window.papuFacts) TOUR_CATEGORIES=papuFacts.tour(COUNTRY_DATA);
 var REGION_MODES = ["reverseEasy","reverseBlock","reverseMid","reverse"];
 var VIEW_W = 1400, VIEW_H = 1098;
 // build.jsの#baseZoomLayerの拡大率と同じ値（2026-11-09追加、首都マーカーのはみ出し
@@ -1604,6 +1618,7 @@ function updatePlayStreak(){
 // ---------- 豆知識図鑑 (encyclopedia) ----------
 // プレイ中に実際に表示された豆知識だけを記録していく。未プレイの国の豆知識は見せない。
 function loadEncyclopedia(){
+  if(window.papuFacts)return papuFacts.read(load);
   var enc = load("papu_saq_encyclopedia_v1_en", {});
   Object.keys(enc).forEach(function(code){
     var previous = PREVIOUS_TRIVIA[code];
@@ -1615,7 +1630,7 @@ function loadEncyclopedia(){
   });
   return enc;
 }
-function saveEncyclopedia(enc){ save("papu_saq_encyclopedia_v1_en", enc); }
+function saveEncyclopedia(enc){ if(window.papuFacts)return save("papu_saq_encyclopedia_v2",papuFacts.pack(enc)); save("papu_saq_encyclopedia_v1_en", enc); }
 function recordEncyclopedia(code, fact){
   var enc = loadEncyclopedia();
   if(!enc[code]) enc[code] = { capital: false, facts: [] };
@@ -1657,7 +1672,7 @@ function renderEncyclopedia(){
       }
       facts.forEach(function(f){
         var li = document.createElement("li");
-        li.textContent = f;
+        if(window.papuFacts) papuFacts.put(li,f); else li.textContent = f;
         ul.appendChild(li);
       });
       body.appendChild(ul);
@@ -1666,7 +1681,7 @@ function renderEncyclopedia(){
     }
     els.encyList.appendChild(row);
   });
-  els.encySummary.textContent = found + " / " + ALL_CODES.length + " places · " + totalItems + " / 80 facts found";
+  if(window.papuFacts?.ui) papuFacts.put(els.encySummary,"🌎 "+found+" / 13  ·  📖 "+totalItems+" / 130"); else els.encySummary.textContent = found + " / " + ALL_CODES.length + " places · " + totalItems + " / 80 facts found";
 }
 var ENCY_PREVIEW_LIMIT = 3;
 function applyEncyPreview(){
@@ -1682,6 +1697,7 @@ function applyEncyPreview(){
   var banner = document.createElement("div");
   banner.className = "ency-trial-banner";
   banner.innerHTML = '<p>🔒 In the free trial you can read up to 3 of the facts you\'ve found.<br>The full version (¥300, one-time purchase) lets you read every fact you find and aim to collect all 80.</p><a class="trial-next-btn" target="_blank" rel="noopener">See the full version</a>';
+  if(window.papuFacts?.ui) papuFacts.put(banner.querySelector("p"),"🔒 "+papuFacts.ui[23]);
   var a = banner.querySelector("a"); a.href = BOOTH_URL;
   a.addEventListener("click", function(){ trackTrial("trial_buy_click", "ency_preview"); });
   els.encyList.insertBefore(banner, els.encyList.firstChild);
@@ -2473,7 +2489,7 @@ function afterAnswerUI(info, isCorrect, isReverse){
   var facts = TRIVIA_DATA[info.code];
   if(facts && facts.length){
     var pickedFact = facts[Math.floor(Math.random()*facts.length)];
-    els.factText.textContent = pickedFact;
+    if(window.papuFacts) papuFacts.put(els.factText,pickedFact); else els.factText.textContent = pickedFact;
     recordEncyclopedia(info.code, pickedFact);
   } else {
     els.factText.textContent = "";
@@ -2751,7 +2767,7 @@ function renderAutoTourSlide(){
     metaLabel = cat.codes.length + (cat.codes.length === 1 ? " place" : " places");
   } else {
     cat.codes.forEach(function(c){ pathEls[c] && pathEls[c].classList.add("tour-highlight"); });
-    animateZoomTo(cat.codes, cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
+    animateZoomTo(cat.showNeighbors ? cat.codes.concat(ADJ[cat.codes[0]]) : cat.codes, !cat.showNeighbors && cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
     var sortedCodes = cat.codes.slice().sort(function(a,b){ return DATA[a].name.localeCompare(DATA[b].name, "ja"); });
     var namesList = sortedCodes.map(function(c){ var d = DATA[c]; return d ? d.name : c; }).join(", ");
     // cat.sentence があれば（1カ国だけの単発スポットライト系カテゴリなど、
@@ -2762,9 +2778,10 @@ function renderAutoTourSlide(){
   }
   els.feedback.classList.remove("is-correct", "is-wrong");
   els.feedback.classList.add("is-tour", "show");
-  els.verdictText.textContent = cat.title;
+  if(window.papuFacts) papuFacts.put(els.verdictText,cat.title); else els.verdictText.textContent = cat.title;
+  if(window.papuFacts) metaLabel = papuFacts.meta(cat);
   els.metaText.textContent = metaLabel + " (" + ((autoTourIdx % TOUR_CATEGORIES.length) + 1) + " / " + TOUR_CATEGORIES.length + ")";
-  els.factText.textContent = sentence;
+  if(window.papuFacts) papuFacts.put(els.factText,sentence); else els.factText.textContent = sentence;
   els.nextBtn.classList.remove("show");
   // 隣の国をオレンジで表示（「隣接する国」のスライドのみ）＋国名ラベル（1〜10ヶ国のスライド）
   var labelCodes = null;
@@ -2872,6 +2889,7 @@ function openTourIndex(){
     var b = document.createElement("button");
     b.className = "tour-index-item" + (i === cur ? " current" : "");
     b.textContent = (i + 1) + ". " + cat.title;
+    if(window.papuFacts) papuFacts.put(b,b.textContent);
     b.addEventListener("click", function(){
       els.tourIndexOverlay.classList.remove("show");
       autoTourIdx = i;

@@ -763,7 +763,13 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 #deepTitle #deepFresh span{font-size:clamp(10px,3.6cqw,20px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:0}
 
 </style>
-<link rel="stylesheet" href="./papu.css?v=143"></head>
+<link rel="stylesheet" href="./papu.css?v=143"><style>
+#feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
+#feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
+#feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
+@media(max-width:600px){#feedback:not(.is-tour) #factText:has([data-papu]){max-width:22em}}
+</style>
+</head>
 <body class="deep-title-open">
 <template id="profileStoryText" data-more="続きを読む ▽" data-less="折りたたむ △" data-locked="続きを読む（購入版限定）"><p>太陽のメダルを探せ</p><p>表紙にはそう書いてあるのに、中は真っ白。虫眼鏡でのぞくと、隅に小さく「13か国・地域のお土産を集めよ」とありました。</p><p>旅の終わりに、集めたお土産を手帳のまわりに並べてみたんです。夕日が差したとたん、金色のまんまるな光が白いページに！</p><p>光のもとは、私の虫眼鏡。慌ててカメラを構えたら、あなたの笑顔も写っていました。</p><p>この写真、手帳の最初のページに貼ってもいいですか？　私たちの「太陽のメダル」として。</p></template>
 <div id="deepTitle"><div class="deep-art"><div class="crest"></div><h1 class="papu-heading"><span class="by">パプちゃんと行く！</span><span class="region metal" data-name="南米">南米</span><span class="quiz metal" data-name="地図クイズ">地図クイズ</span></h1><img id="deepTitleArt" alt="パプちゃんと行く！南米地図クイズ" src="./hero.webp">
@@ -1656,6 +1662,13 @@ var JAPAN_OVERLAY_DATA = null;
  }
  document.querySelectorAll('.papu-heading span').forEach((el,i)=>{el.textContent=labels[i];el.dataset.name=labels[i]})
 })();</script>
+<script src="./papu-facts.js"></script>
+<script>
+if(window.papuFacts){
+  TRIVIA_DATA=papuFacts.data;
+  var papuFactTotal=Object.values(TRIVIA_DATA).flat().length;
+}
+</script>
 <script>(function(){
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
@@ -1730,7 +1743,7 @@ var TRIAL_LOCK_INFO = {
   reverseBlock: ["逆引き Lv.2", "国名を見て、同じ地域の数か国の中から場所を探します。Lv.1の次のステップです。"],
   reverseMid: ["逆引き Lv.3", "ヒントなしで、地図全体から国を探します。まちがえても何度でもやり直せます。"],
   reverse: ["逆引き Lv.4", "ヒントなし・タップは1回きりの上級編。全問正解できたら、南米の地図はもう完璧です。"],
-  ency: ["豆知識図鑑", "正解した国の豆知識が図鑑にたまっていきます。全" + papuFactTotal + "件、パプちゃんと一緒にコンプリートを目指せます。"],
+  ency: window.papuFacts?.ui ? papuFacts.ui.slice(21,23) : ["豆知識図鑑", "正解した国の豆知識が図鑑にたまっていきます。全" + papuFactTotal + "件、パプちゃんと一緒にコンプリートを目指せます。"],
   flag: ["国旗", "購入版なら、13の国・地域すべての国旗に挑戦できます。似ている国旗の見分け方も、くり返すうちに自然と身につきます。体験版は、また明日5問遊べます。", "🔒 国旗クイズの続きは購入版で（体験版は1日5問まで）"],
   silhouette: ["シルエット", "購入版なら、13の国・地域すべての形に挑戦できます。形で国がわかるようになると、地図がぐっと読みやすくなります。体験版は、また明日5問遊べます。", "🔒 シルエットクイズの続きは購入版で（体験版は1日5問まで）"]
 };
@@ -1760,6 +1773,7 @@ var REGIONS = ["北部","西部","東部","南部"];
 (function(){const l=new URLSearchParams(location.search).get('lang'),names={"zh-TW":["北部","西部","東部","南部"],"zh-CN":["北部","西部","东部","南部"],"es":["Norte","Oeste","Este","Sur"]}[l];
 if(Array.isArray(names))REGIONS=names;
 TOUR_CATEGORIES.forEach((t,i)=>{t.title=REGIONS[i];t.codes.forEach(k=>COUNTRY_DATA[k].region=REGIONS[i]);t.tip=t.codes.map(k=>COUNTRY_DATA[k].name).join(' · ')})})();
+if(window.papuFacts) TOUR_CATEGORIES=papuFacts.tour(COUNTRY_DATA);
 var REGION_MODES = ["reverseEasy","reverseBlock","reverseMid","reverse"];
 var VIEW_W = 1400, VIEW_H = 1098;
 // build.jsの#baseZoomLayerの拡大率と同じ値（2026-11-09追加、首都マーカーのはみ出し
@@ -1904,6 +1918,7 @@ function updatePlayStreak(){
 // ---------- 豆知識図鑑 (encyclopedia) ----------
 // プレイ中に実際に表示された豆知識だけを記録していく。未プレイの国の豆知識は見せない。
 function loadEncyclopedia(){
+  if(window.papuFacts)return papuFacts.read(load);
   var enc = load("papu_saq_encyclopedia_v1", {});
   Object.keys(enc).forEach(function(code){
     var previous = PREVIOUS_TRIVIA[code];
@@ -1915,7 +1930,7 @@ function loadEncyclopedia(){
   });
   return enc;
 }
-function saveEncyclopedia(enc){ save("papu_saq_encyclopedia_v1", enc); }
+function saveEncyclopedia(enc){ if(window.papuFacts)return save("papu_saq_encyclopedia_v2",papuFacts.pack(enc)); save("papu_saq_encyclopedia_v1", enc); }
 function recordEncyclopedia(code, fact){
   var enc = loadEncyclopedia();
   if(!enc[code]) enc[code] = { capital: false, facts: [] };
@@ -1957,7 +1972,7 @@ function renderEncyclopedia(){
       }
       facts.forEach(function(f){
         var li = document.createElement("li");
-        li.textContent = f;
+        if(window.papuFacts) papuFacts.put(li,f); else li.textContent = f;
         ul.appendChild(li);
       });
       body.appendChild(ul);
@@ -1966,7 +1981,7 @@ function renderEncyclopedia(){
     }
     els.encyList.appendChild(row);
   });
-  els.encySummary.textContent = found + " / " + ALL_CODES.length + "か国・地域・" + totalItems + " / " + papuFactTotal + "件の豆知識を発見";
+  if(window.papuFacts?.ui) papuFacts.put(els.encySummary,"🌎 "+found+" / 13  ·  📖 "+totalItems+" / 130"); else els.encySummary.textContent = found + " / " + ALL_CODES.length + "か国・地域・" + totalItems + " / " + papuFactTotal + "件の豆知識を発見";
 }
 var ENCY_PREVIEW_LIMIT = 3;
 function applyEncyPreview(){
@@ -1982,6 +1997,7 @@ function applyEncyPreview(){
   var banner = document.createElement("div");
   banner.className = "ency-trial-banner";
   banner.innerHTML = '<p>🔒 体験版で読めるのは、見つけた豆知識のうち3件までです。<br>購入版（300円・買い切り）なら、見つけた豆知識をすべて読めて、全' + papuFactTotal + '件のコンプリートを目指せます。</p><a class="trial-next-btn" target="_blank" rel="noopener">購入版を見る</a>';
+  if(window.papuFacts?.ui) papuFacts.put(banner.querySelector("p"),"🔒 "+papuFacts.ui[23]);
   var a = banner.querySelector("a"); a.href = BOOTH_URL;
   a.addEventListener("click", function(){ trackTrial("trial_buy_click", "ency_preview"); });
   els.encyList.insertBefore(banner, els.encyList.firstChild);
@@ -2773,7 +2789,7 @@ function afterAnswerUI(info, isCorrect, isReverse){
   var facts = TRIVIA_DATA[info.code];
   if(facts && facts.length){
     var pickedFact = facts[Math.floor(Math.random()*facts.length)];
-    els.factText.textContent = pickedFact;
+    if(window.papuFacts) papuFacts.put(els.factText,pickedFact); else els.factText.textContent = pickedFact;
     recordEncyclopedia(info.code, pickedFact);
   } else {
     els.factText.textContent = "";
@@ -3051,7 +3067,7 @@ function renderAutoTourSlide(){
     metaLabel = cat.codes.length + "ヶ国";
   } else {
     cat.codes.forEach(function(c){ pathEls[c] && pathEls[c].classList.add("tour-highlight"); });
-    animateZoomTo(cat.codes, cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
+    animateZoomTo(cat.showNeighbors ? cat.codes.concat(ADJ[cat.codes[0]]) : cat.codes, !cat.showNeighbors && cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
     var sortedCodes = cat.codes.slice().sort(function(a,b){ return DATA[a].name.localeCompare(DATA[b].name, "ja"); });
     var namesList = sortedCodes.map(function(c){ var d = DATA[c]; return d ? (d.name + "（" + d.romaji + "）") : c; }).join("・");
     // cat.sentence があれば（1カ国だけの単発スポットライト系カテゴリなど、
@@ -3062,9 +3078,10 @@ function renderAutoTourSlide(){
   }
   els.feedback.classList.remove("is-correct", "is-wrong");
   els.feedback.classList.add("is-tour", "show");
-  els.verdictText.textContent = cat.title;
+  if(window.papuFacts) papuFacts.put(els.verdictText,cat.title); else els.verdictText.textContent = cat.title;
+  if(window.papuFacts) metaLabel = papuFacts.meta(cat);
   els.metaText.textContent = metaLabel + " (" + ((autoTourIdx % TOUR_CATEGORIES.length) + 1) + " / " + TOUR_CATEGORIES.length + ")";
-  els.factText.textContent = sentence;
+  if(window.papuFacts) papuFacts.put(els.factText,sentence); else els.factText.textContent = sentence;
   els.nextBtn.classList.remove("show");
   // 隣の国をオレンジで表示（「隣接する国」のスライドのみ）＋国名ラベル（1〜10ヶ国のスライド）
   var labelCodes = null;
@@ -3172,6 +3189,7 @@ function openTourIndex(){
     var b = document.createElement("button");
     b.className = "tour-index-item" + (i === cur ? " current" : "");
     b.textContent = (i + 1) + ". " + cat.title;
+    if(window.papuFacts) papuFacts.put(b,b.textContent);
     b.addEventListener("click", function(){
       els.tourIndexOverlay.classList.remove("show");
       autoTourIdx = i;

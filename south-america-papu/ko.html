@@ -737,7 +737,13 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 #deepTitle #quizPlayRecordBtn span{font-size:clamp(9px,3.05cqw,17px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:-.02em}
 #deepTitle #deepFresh span{font-size:clamp(10px,3.6cqw,20px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:0}
 
-</style><style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style></head>
+</style><style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style><style>
+#feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
+#feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
+#feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
+@media(max-width:600px){#feedback:not(.is-tour) #factText:has([data-papu]){max-width:22em}}
+</style>
+</head>
 <body class="deep-title-open">
 <template id="profileStoryText" data-more="더 읽기 ▽" data-less="접기 △" data-locked="더 읽기 (정식판 전용)"><p>태양의 메달을 찾아라</p><p>표지에는 그렇게 적혀 있었지만 속은 백지였어요. 돋보기로 보니 귀퉁이에 작은 글씨가 보였어요. “13개 국가와 지역의 기념품을 모아라.”</p><p>여행 마지막 날 수첩 주위에 기념품을 놓았어요. 노을이 비치자 종이 위에 동그란 금빛이 나타났어요!</p><p>제 돋보기에서 나온 빛이었어요. 얼른 사진을 찍었는데 당신의 미소도 함께 담겼어요.</p><p>수첩 첫 장에 이 사진을 붙여도 될까요? 우리만의 태양의 메달로요.</p></template>
 <div id="deepTitle"><div class="deep-art"><div class="crest"></div><h1 class="papu-heading"><span class="by">파푸와 함께 떠나요!</span><span class="region metal" data-name="남아메리카">남아메리카</span><span class="quiz metal" data-name="지도 퀴즈">지도 퀴즈</span></h1><img id="deepTitleArt" alt="파푸와 함께하는 남미 지도 퀴즈" src="./hero.webp">
@@ -1334,6 +1340,13 @@ var JAPAN_OVERLAY_DATA = null;
  }
  document.querySelectorAll('.papu-heading span').forEach((el,i)=>{el.textContent=labels[i];el.dataset.name=labels[i]})
 })();</script>
+<script src="./papu-facts.js"></script>
+<script>
+if(window.papuFacts){
+  TRIVIA_DATA=papuFacts.data;
+  var papuFactTotal=Object.values(TRIVIA_DATA).flat().length;
+}
+</script>
 <script>(function(){
 "use strict";
 // ---------- 体験版/購入版ビルド分岐 ----------
@@ -1408,7 +1421,7 @@ var TRIAL_LOCK_INFO = {
   reverseBlock: ["찾기 Lv.2", "같은 지역의 후보 중에서 이름에 맞는 나라를 찾아요."],
   reverseMid: ["찾기 Lv.3", "힌트 없이 지도 전체에서 찾아요. 틀려도 다시 도전할 수 있어요."],
   reverse: ["찾기 Lv.4", "힌트 없이 한 번만 누를 수 있어요. 전부 맞히면 남미 지도 전문가!"],
-  ency: ["도감", "정답을 맞힐 때마다 도감에 지식이 쌓여요. 파푸와 함께 80개를 모두 모아 보세요."],
+  ency: window.papuFacts?.ui ? papuFacts.ui.slice(21,23) : ["도감", "정답을 맞힐 때마다 도감에 지식이 쌓여요. 파푸와 함께 80개를 모두 모아 보세요."],
   flag: ["국기", "정식판에서는 13개 국가와 지역의 깃발을 모두 익힐 수 있어요. 체험판에서는 내일 다섯 문제를 더 풀 수 있어요.", "🔒 정식판에서 국기 퀴즈 계속하기 (체험판은 하루 5문제)"],
   silhouette: ["윤곽", "정식판에서는 모든 나라의 윤곽을 익힐 수 있어요. 체험판에서는 내일 다섯 문제를 더 풀 수 있어요.", "🔒 정식판에서 윤곽 퀴즈 계속하기 (체험판은 하루 5문제)"]
 };
@@ -1439,6 +1452,7 @@ var REGIONS = ["북부","서부","동부","남부"];
 (function(){const l=new URLSearchParams(location.search).get('lang'),names={"zh-TW":["北部","西部","東部","南部"],"zh-CN":["北部","西部","东部","南部"],"es":["Norte","Oeste","Este","Sur"]}[l];
 if(Array.isArray(names))REGIONS=names;
 TOUR_CATEGORIES.forEach((t,i)=>{t.title=REGIONS[i];t.codes.forEach(k=>COUNTRY_DATA[k].region=REGIONS[i]);t.tip=t.codes.map(k=>COUNTRY_DATA[k].name).join(' · ')})})();
+if(window.papuFacts) TOUR_CATEGORIES=papuFacts.tour(COUNTRY_DATA);
 var REGION_MODES = ["reverseEasy","reverseBlock","reverseMid","reverse"];
 var VIEW_W = 1400, VIEW_H = 1098;
 // build.jsの#baseZoomLayerの拡大率と同じ値（2026-11-09追加、首都マーカーのはみ出し
@@ -1582,6 +1596,7 @@ function updatePlayStreak(){
 // ---------- 豆知識図鑑 (encyclopedia) ----------
 // プレイ中に実際に表示された豆知識だけを記録していく。未プレイの国の豆知識は見せない。
 function loadEncyclopedia(){
+  if(window.papuFacts)return papuFacts.read(load);
   var enc = load("papu_saq_encyclopedia_v1_ko", {});
   Object.keys(enc).forEach(function(code){
     var previous = PREVIOUS_TRIVIA[code];
@@ -1593,7 +1608,7 @@ function loadEncyclopedia(){
   });
   return enc;
 }
-function saveEncyclopedia(enc){ save("papu_saq_encyclopedia_v1_ko", enc); }
+function saveEncyclopedia(enc){ if(window.papuFacts)return save("papu_saq_encyclopedia_v2",papuFacts.pack(enc)); save("papu_saq_encyclopedia_v1_ko", enc); }
 function recordEncyclopedia(code, fact){
   var enc = loadEncyclopedia();
   if(!enc[code]) enc[code] = { capital: false, facts: [] };
@@ -1635,7 +1650,7 @@ function renderEncyclopedia(){
       }
       facts.forEach(function(f){
         var li = document.createElement("li");
-        li.textContent = f;
+        if(window.papuFacts) papuFacts.put(li,f); else li.textContent = f;
         ul.appendChild(li);
       });
       body.appendChild(ul);
@@ -1644,7 +1659,7 @@ function renderEncyclopedia(){
     }
     els.encyList.appendChild(row);
   });
-  els.encySummary.textContent = found + " / " + ALL_CODES.length + "개 국가·지역 · " + totalItems + " / 80개 발견";
+  if(window.papuFacts?.ui) papuFacts.put(els.encySummary,"🌎 "+found+" / 13  ·  📖 "+totalItems+" / 130"); else els.encySummary.textContent = found + " / " + ALL_CODES.length + "개 국가·지역 · " + totalItems + " / 80개 발견";
 }
 var ENCY_PREVIEW_LIMIT = 3;
 function applyEncyPreview(){
@@ -1660,6 +1675,7 @@ function applyEncyPreview(){
   var banner = document.createElement("div");
   banner.className = "ency-trial-banner";
   banner.innerHTML = '<p>🔒 체험판에서는 발견한 지식을 3개까지 읽을 수 있어요.<br>정식판(300엔, 1회 구매)에서는 발견한 지식을 모두 읽고 80개를 모을 수 있어요.</p><a class="trial-next-btn" target="_blank" rel="noopener">정식판 보기</a>';
+  if(window.papuFacts?.ui) papuFacts.put(banner.querySelector("p"),"🔒 "+papuFacts.ui[23]);
   var a = banner.querySelector("a"); a.href = BOOTH_URL;
   a.addEventListener("click", function(){ trackTrial("trial_buy_click", "ency_preview"); });
   els.encyList.insertBefore(banner, els.encyList.firstChild);
@@ -2445,7 +2461,7 @@ function afterAnswerUI(info, isCorrect, isReverse){window.QuizPlayHistory?.answe
   var facts = TRIVIA_DATA[info.code];
   if(facts && facts.length){
     var pickedFact = facts[Math.floor(Math.random()*facts.length)];
-    els.factText.textContent = pickedFact;
+    if(window.papuFacts) papuFacts.put(els.factText,pickedFact); else els.factText.textContent = pickedFact;
     recordEncyclopedia(info.code, pickedFact);
   } else {
     els.factText.textContent = "";
@@ -2725,7 +2741,7 @@ function renderAutoTourSlide(){
     metaLabel = cat.codes.length + (cat.codes.length === 1 ? "곳" : "곳");
   } else {
     cat.codes.forEach(function(c){ pathEls[c] && pathEls[c].classList.add("tour-highlight"); });
-    animateZoomTo(cat.codes, cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
+    animateZoomTo(cat.showNeighbors ? cat.codes.concat(ADJ[cat.codes[0]]) : cat.codes, !cat.showNeighbors && cat.codes.length === 1 ? adaptivePadForCodes(cat.codes) : 40);
     var sortedCodes = cat.codes.slice().sort(function(a,b){ return DATA[a].name.localeCompare(DATA[b].name, "ko"); });
     var namesList = sortedCodes.map(function(c){ var d = DATA[c]; return d ? d.name : c; }).join(", ");
     // cat.sentence があれば（1カ国だけの単発スポットライト系カテゴリなど、
@@ -2736,9 +2752,10 @@ function renderAutoTourSlide(){
   }
   els.feedback.classList.remove("is-correct", "is-wrong");
   els.feedback.classList.add("is-tour", "show");
-  els.verdictText.textContent = cat.title;
+  if(window.papuFacts) papuFacts.put(els.verdictText,cat.title); else els.verdictText.textContent = cat.title;
+  if(window.papuFacts) metaLabel = papuFacts.meta(cat);
   els.metaText.textContent = metaLabel + " (" + ((autoTourIdx % TOUR_CATEGORIES.length) + 1) + " / " + TOUR_CATEGORIES.length + ")";
-  els.factText.textContent = sentence;
+  if(window.papuFacts) papuFacts.put(els.factText,sentence); else els.factText.textContent = sentence;
   els.nextBtn.classList.remove("show");
   // 隣の国をオレンジで表示（「隣接する国」のスライドのみ）＋国名ラベル（1〜10ヶ国のスライド）
   var labelCodes = null;
@@ -2846,6 +2863,7 @@ function openTourIndex(){
     var b = document.createElement("button");
     b.className = "tour-index-item" + (i === cur ? " current" : "");
     b.textContent = (i + 1) + ". " + cat.title;
+    if(window.papuFacts) papuFacts.put(b,b.textContent);
     b.addEventListener("click", function(){
       els.tourIndexOverlay.classList.remove("show");
       autoTourIdx = i;
