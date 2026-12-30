@@ -3407,7 +3407,8 @@ voiceButton.onclick=()=>{
 const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
-  wink.style.visibility=lookingBack?'hidden':'visible';
+  wink.classList.toggle('lookback',lookingBack);
+  wink.style.visibility='visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(lookingBack)syncDeepLook()});
