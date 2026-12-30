@@ -34,3 +34,8 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 .trip-label{font:bold 19px sans-serif;text-anchor:middle;paint-order:stroke;stroke:#032c29;stroke-width:4;fill:#ffda70}
 @media (min-width:560px){#deepTitle .deep-art{min-height:min(100dvh,190vw)}}
 #deepTitle .deep-menu #muGiftOpen + #deepAbout{grid-column:auto}
+
+/* Reuse the four-tap trial reset over the Rio cable car, above drifting bubbles. */
+#deepTitle .deep-art > #deepMerlion{
+  left:8%;top:2.5%;width:13%;height:7.5%;z-index:3;
+}
