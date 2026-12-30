@@ -13,8 +13,8 @@
 #deepActor#deepActor[data-pose=visit] .sprite{background:url(./papu/peace.webp) center bottom/contain no-repeat!important}
 
 @font-face{font-family:Papu;src:url(title.woff) format('woff');font-weight:700;font-display:swap}
-.crest{position:absolute;width:94%;height:20.25%;top:12.15%;left:3%;background:url(wave-title.svg?v=glass1) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3c55)}
-.deep-art .papu-heading{margin:0;position:absolute;top:13.45%;width:100%;display:grid;justify-items:center;line-height:1;pointer-events:none;font-family:Papu,"Yu Mincho",serif}
+.crest{position:absolute;width:94%;height:20.25%;top:9.65%;left:3%;background:url(wave-title.svg?v=glass1) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .55cqw .55cqw #022e3c55)}
+.deep-art .papu-heading{margin:0;position:absolute;top:10.95%;width:100%;display:grid;justify-items:center;line-height:1;pointer-events:none;font-family:Papu,"Yu Mincho",serif}
 .deep-art .papu-heading span{display:block;position:relative;white-space:nowrap;text-align:center}
 .deep-art .papu-heading .by{font-size:5.1cqw;line-height:1.2;letter-spacing:.025em;padding-left:.85em;color:#fff4ce;paint-order:stroke fill;-webkit-text-stroke:.85cqw #271005;text-shadow:0 .65cqw .4cqw #1e0801,0 0 2cqw #ffc25a}
 .deep-art .papu-heading .metal{font-size:11.2cqw;line-height:1;letter-spacing:.025em;color:#ffd361;-webkit-text-stroke:1.22cqw #3c1105;paint-order:stroke fill;text-shadow:0 .6cqw #812f09,0 1cqw .4cqw #130800,0 0 1.9cqw #ffc754;transform:scaleX(1.09)}
@@ -49,9 +49,23 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
     z-index:-1;
     pointer-events:none;
     background:inherit;
-    transform:translateY(3.5%);
-    clip-path:inset(0 0 3.5%);
-    -webkit-mask-image:radial-gradient(ellipse 26% 16% at 0 80%, black 79%, transparent 84%);
-    mask-image:radial-gradient(ellipse 26% 16% at 0 80%, black 79%, transparent 84%);
+    transform:translateY(11.4%);
+    clip-path:inset(0 0 11.4%);
+    -webkit-mask-image:radial-gradient(ellipse 26% 19% at 0 75%, black 79%, transparent 84%);
+    mask-image:radial-gradient(ellipse 26% 19% at 0 75%, black 79%, transparent 84%);
   }
+}
+
+/* Sana proportions: large Start, taller record/reset row, four paired rows. */
+html body #deepTitle .deep-art .deep-menu{
+  top:32.3%;height:42.3%;
+  grid-template-rows:1.9fr 1.3fr repeat(4,minmax(0,1fr))!important;
+  gap:1.25cqw .95cqw;
+}
+#deepTitle .deep-art .deep-menu :is([data-guide="purchase"],#deepSeriesToggle){
+  margin-top:.85cqw;
+}
+#deepTitle .deep-art #deepFriend{
+  left:3.5%!important;width:46.5%!important;top:76.3%!important;
+  height:8%;padding:1cqw 1.8cqw;
 }
