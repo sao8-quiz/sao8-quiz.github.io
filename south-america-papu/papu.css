@@ -161,3 +161,31 @@ body.deep-title-open #deepCloset nav{display:none}
   inset:82.5% .6% auto auto!important;width:20%!important;height:auto!important;
   z-index:4;
 }
+
+/* Keep the purchase controls reachable while the costume guide scrolls. */
+#deepTitle #deepPanel[data-key="purchase"]{
+  inset:32.3% 1.6% auto 51.5%;height:64%;max-height:64%;padding:1.65cqw;
+  overflow:hidden;background:linear-gradient(150deg,#123f6b,#0b254b 48%,#081738);
+  border:1.5px solid #f0c87f;border-radius:1.6cqw;font:650 2.72cqw/1.43 system-ui;
+}
+#deepPanel[data-key="purchase"] .deep-close{z-index:1;padding:0;width:4.6cqw;height:4.6cqw;line-height:1}
+#deepPanel[data-key="purchase"] .papu-guide{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cea25c #071a37;padding-right:.65cqw}
+#deepPanel[data-key="purchase"] .papu-guide h2{font-size:3.45cqw;line-height:1.2;text-wrap:balance;margin:0 0 1.25cqw;padding:0 4cqw}
+.papu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
+.papu-cards figure{margin:0;overflow:hidden;border:1px solid #f3d397;border-radius:1.2cqw;background:#ffedc1;display:flex;flex-direction:column}
+.papu-cards figure div{position:relative;aspect-ratio:2/3;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff8de,#ffc493 75%,#db855b)}
+.papu-cards img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;filter:drop-shadow(0 2px 4px #41203b45)}
+.papu-cards figure:first-child img{transform:scale(1.5);transform-origin:50% 3%}
+.papu-cards figure+figure div{background:radial-gradient(ellipse,#f1ac70,#6e3761 55%,#271c4a)}
+.papu-cards figure+figure img{transform:scale(.91)}
+.papu-cards .mystery img{filter:brightness(0) opacity(.88)}
+.papu-cards .mystery div:after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:900 12cqw Georgia,serif;color:#ffdd86;text-shadow:0 0 2cqw #ffb55a}
+.papu-cards .mystery div:before{content:"✦";position:absolute;right:6%;top:5%;color:#ffe495;text-shadow:-15cqw 21cqw #ffdd94}
+.papu-cards figcaption{color:#521e25;font-size:2.24cqw;font-weight:850;text-align:center;padding:.65cqw 0;margin:auto 0;overflow-wrap:anywhere}
+#deepPanel[data-key="purchase"] .papu-copy{text-align:center;text-wrap:balance;font-size:2.65cqw;line-height:1.36;margin:.85cqw 0}
+.papu-copy strong{color:#ffe19a;display:block;font-size:1.08em}
+#deepPanel[data-key="purchase"] .papu-tip{text-align:center;color:#ffdc8a;font-size:2.4cqw;padding:.7cqw 0 1.15cqw;border-bottom:1px solid #ebca8866}
+.papu-tip svg{display:inline-block;vertical-align:middle;height:3.7cqw;width:3.7cqw;background:#174f77;color:white;border:1px solid #edcd87;border-radius:50%;margin-right:.5cqw}
+#deepPanel[data-key="purchase"] .deep-actions{flex:none;gap:1cqw;padding-top:1.2cqw}
+#deepPanel[data-key="purchase"] .deep-actions>*{padding:1.15cqw .3cqw;font-size:3cqw}
+#deepPanel[data-key="purchase"] #deepShop{background:linear-gradient(#ffe8a3,#e9af53);color:#4b270d}

@@ -660,7 +660,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 <style id="en-fit-css">#deepTitle .deep-en-title{position:absolute;left:19.129%;top:11.969%;width:62.274%;height:auto;z-index:2;pointer-events:none}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="ko"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}@media (max-width:370px){.header .title>span:first-child{font-size:.86em;letter-spacing:-.02em}}</style>
 <script src="./quiz-correct.ko.js?v=1"></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
-<style>#deepTitle .deep-art{container-type:inline-size}#deepTitle .deep-en-title{box-sizing:border-box;display:grid;place-content:center;text-align:center;background:linear-gradient(155deg,#153669,#09537c);border:.65cqw solid #f5d083;border-radius:5cqw;color:#fff;font:1000 9cqw/1.06 system-ui;letter-spacing:-.05em;text-shadow:0 .55cqw #071f4a;height:19.7%;top:11.5%;left:17%;width:66%}#deepTitle .deep-en-title small{font:800 4.2cqw/1.5 system-ui;color:#ffe3a1}#deepPanel,.choice,.mode-btn,#feedback{word-break:keep-all;overflow-wrap:anywhere}#deepTitle .deep-menu button{letter-spacing:-.035em}#deepTitle .deep-menu small{white-space:nowrap}.choice{line-height:1.18} @media(max-width:520px){.mode-btn{padding-inline:3px!important}.choice{font-size:clamp(12px,3.7vw,16px)}}</style><link rel="alternate" hreflang="ko" href="https://sao8-quiz.github.io/south-america-papu/ko.html"><link rel="stylesheet" href="./papu.css"><style id="quiz-play-record-css">
+<style>#deepTitle .deep-art{container-type:inline-size}#deepTitle .deep-en-title{box-sizing:border-box;display:grid;place-content:center;text-align:center;background:linear-gradient(155deg,#153669,#09537c);border:.65cqw solid #f5d083;border-radius:5cqw;color:#fff;font:1000 9cqw/1.06 system-ui;letter-spacing:-.05em;text-shadow:0 .55cqw #071f4a;height:19.7%;top:11.5%;left:17%;width:66%}#deepTitle .deep-en-title small{font:800 4.2cqw/1.5 system-ui;color:#ffe3a1}#deepPanel,.choice,.mode-btn,#feedback{word-break:keep-all;overflow-wrap:anywhere}#deepTitle .deep-menu button{letter-spacing:-.035em}#deepTitle .deep-menu small{white-space:nowrap}.choice{line-height:1.18} @media(max-width:520px){.mode-btn{padding-inline:3px!important}.choice{font-size:clamp(12px,3.7vw,16px)}}</style><link rel="alternate" hreflang="ko" href="https://sao8-quiz.github.io/south-america-papu/ko.html"><link rel="stylesheet" href="./papu.css?v=139"><style id="quiz-play-record-css">
 #quizRecordDialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:min(90dvh,760px);padding:0;border:2px solid #e9bb62;border-radius:15px;background:linear-gradient(170deg,#183d78,#091c45);color:#fff2cf;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 18px 60px #01091ed9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 #quizRecordDialog::backdrop{background:#01091dbb}
 #quizRecordDialog .record-inner{padding:15px 14px 19px}
@@ -3161,18 +3161,29 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
 syncDeepLook();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 
+const papuPerks={"ja":["購入版の特典","タンゴドレス","アンデス衣装","探検服から深紅のタンゴドレスへ！","購入後すぐに着替えられます。","アンデス衣装は体験版でも全13か国・地域クリアで獲得！","着替えは本編のハンガーから","全モードで遊べます"],"en":["Full version perks","Tango dress","Andean outfit","From explorer to tango dancer!","Wear the red dress as soon as you unlock the full version.","Finish all 13 countries and territories to earn the Andean outfit, even in the trial.","Change with the hanger in the game","All modes included"],"ko":["정식판 혜택","탱고 드레스","안데스 의상","탐험복에서 붉은 탱고 드레스로!","구매 즉시 갈아입을 수 있어요.","안데스 의상은 체험판에서도 13개 국가·지역을 모두 클리어하면 받아요!","게임 속 옷걸이에서 갈아입기","모든 모드 이용 가능"],"es":["Ventajas de compra","Vestido de tango","Traje andino","¡De exploradora a bailarina de tango!","Estrena el vestido rojo al desbloquear la versión completa.","Consigue el traje andino al completar los 13 países y territorios, incluso en la demo.","Cámbiate con la percha del juego","Todos los modos incluidos"],"zh-TW":["購買完整版的特典","探戈舞裙","安地斯服飾","從探險服換上深紅探戈舞裙！","購買後就能立即換裝。","體驗版也能在通關全部13個國家及地區後獲得安地斯服飾！","點選遊戲中的衣架換裝","開放所有模式"],"zh-CN":["完整版特典","探戈舞裙","安第斯服饰","从探险服换上深红探戈舞裙！","购买后即可换装。","体验版也能在通关全部13个国家及地区后获得安第斯服饰！","点击游戏中的衣架换装","开放所有模式"]};
+const perk=papuPerks[new URLSearchParams(location.search).get('lang')]||papuPerks.ko;
 const content={
-purchase:`<h2>정식판 ¥300</h2>
+purchase:`<div class="papu-guide" tabindex="0" aria-label="${perk[0]}">
+<h2>${perk[0]}</h2>
+<div class="papu-cards">
+  <figure><div><img src="./papu/tango.webp?v=2" alt=""></div><figcaption>${perk[1]}</figcaption></figure>
+  <figure class="papu-andes-card mystery"><div><img src="./papu/andes.webp" alt=""></div><figcaption>${perk[2]}</figcaption></figure>
+</div>
+<p class="papu-copy"><strong>${perk[3]}</strong>${perk[4]}</p>
+<p class="papu-copy">${perk[5]}</p>
+<p class="papu-tip">${dressButton.querySelector('svg').outerHTML}${perk[6]}</p>
+<h2>정식판 ¥300</h2>
 <p class="deep-price-note">한 번만 구매하면 추가 요금이 없어요</p>
+<p class="papu-copy"><strong>${perk[7]}</strong></p>
 <ol class="deep-steps">
   <li>BOOTH에서 구매하세요.</li>
   <li>PDF에서 6자리 코드를 확인하세요.</li>
   <li>${purchased?'이 기기는 이미 잠금이 해제됐어요.':'‘잠금 해제’를 눌러 코드를 입력하세요.'}</li>
-  <li><strong>정식판 혜택</strong><br>모든 모드와 음성<br>구매 즉시 탱고 드레스 해제</li>
 </ol>
-<p hidden class="deep-secret-note">옷을 갈아입다 보면 가끔<br><strong>비밀 포즈가 나타나요!</strong></p>
+</div>
 <div class="deep-actions">
-  <a id="deepShop" aria-disabled="true" tabindex="-1" style="pointer-events:none" href="${panel.dataset.shop}" target="_blank" rel="noopener noreferrer">BOOTH에서 구매 ›</a>
+  <a id="deepShop" aria-disabled="true" tabindex="-1" style="pointer-events:none" href="${panel.dataset.shop}" target="_blank" rel="noopener noreferrer">판매 준비 중</a>
   <button id="deepUnlock" aria-haspopup="dialog" ${purchased?'disabled':''}>${purchased?'✓ 해제 완료':'🔒 잠금 해제'}</button>
 </div>`,
 about:`<div class="deep-intro"><img src="./papu-192.png" alt=""><h2>파푸</h2></div><div class="deep-bio"><p>조사를 좋아하는 파푸와 함께 남미를 탐험해요!</p></div>`,
@@ -3186,7 +3197,7 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="닫기">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('딥 버전의 모든 기록과 설정을 삭제할까요?')){try{for(const k of Object.keys(localStorage))if(k.startsWith('papu_')||k==='sao8_south_america_papu_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="닫기">×</button>'+content[key];if(key==='purchase')panel.querySelector('.papu-andes-card').classList.toggle('mystery',!window.deepMotion?.andesUnlocked?.());panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('딥 버전의 모든 기록과 설정을 삭제할까요?')){try{for(const k of Object.keys(localStorage))if(k.startsWith('papu_')||k==='sao8_south_america_papu_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
 const guideButtons=Array.from(document.querySelectorAll('[data-guide=help],[data-guide=install],[data-guide=about],[data-guide=purchase]'));new MutationObserver(()=>{for(const b of guideButtons)b.setAttribute('aria-expanded',String(!panel.hidden&&b.dataset.guide===panel.dataset.key));}).observe(panel,{attributes:true,attributeFilter:['hidden','data-key']});document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('[data-guide],#deepUnlockDialog'))panel.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialog').open){if(currentPop){const b=pops[currentPop].button;closePop();b.focus()}else panel.hidden=true}});
 })();
