@@ -193,3 +193,24 @@ body.deep-title-open #deepCloset nav{display:none}
 .papu-cards figcaption small{display:block;font-size:.78em;color:#794020}
 .papu-trial-gift{border-top:1px solid #ebca8866;margin-top:1.5cqw;padding:1.2cqw .5cqw;text-align:center;font-size:2.45cqw}
 .papu-trial-gift strong{color:#ffde8c}
+
+/* Papu's field notebook */
+#deepTitle #deepPanel[data-key="about"]{
+  z-index:15;top:auto;bottom:29%;max-height:68%;padding:3cqw 3.3cqw;
+  font:550 clamp(13px,3.45cqw,24px)/1.58 system-ui;box-sizing:border-box;
+  scrollbar-color:#cba564 #0b2542;scrollbar-width:thin;
+}
+#deepPanel[data-key="about"] .deep-close{position:absolute;right:1cqw;top:1cqw;margin:0;width:6cqw;height:6cqw;line-height:1;padding:0}
+#deepPanel .papu-id{display:grid;align-items:center;grid-template-columns:14cqw minmax(0,1fr) 31cqw;gap:1.8cqw;padding:0 5cqw 2.5cqw 0;border-bottom:1px solid #edc57688}
+#deepPanel .papu-face{box-sizing:border-box;width:100%;border-radius:50%;border:2px solid #edc576}
+#deepPanel .papu-id h2{font-size:4.2cqw;line-height:1.25;margin:0 0 .65cqw;text-align:left;color:#ffe098}
+#deepPanel .papu-id small{font-size:2.52cqw;line-height:1.55;display:block;color:#d3edff;overflow-wrap:anywhere}
+#deepPanel button.papu-photo{overflow:hidden;position:relative;display:block;box-sizing:border-box;border-radius:1.4cqw;padding:0;margin:0;background:#102c39;border:1px solid #f4d283;box-shadow:0 .5cqw 1.3cqw #00112588}
+#deepPanel .papu-photo img{display:block;width:100%;aspect-ratio:680/380}
+#deepPanel .papu-photo span{position:absolute;right:0;bottom:0;line-height:1;background:#052335db;color:white;padding:.4cqw .8cqw;border-radius:.9cqw 0 0;font-size:3.6cqw}
+#deepPanel .papu-id.expanded{grid-template-columns:14cqw 1fr;padding-right:0}
+#deepPanel .papu-id.expanded button{grid-column:1/-1}
+#deepPanel .papu-id.expanded small{font-size:2.85cqw}
+#deepPanel[data-key="about"] .deep-bio p,#deepPanel[data-key="about"] details.profile-story p{margin:.6em 0}
+#deepPanel[data-key="about"] .deep-bio p:last-child{color:#ffdfa6}
+#deepPanel[data-key="about"] .profile-story{box-sizing:border-box}
