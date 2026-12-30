@@ -50,31 +50,13 @@
   document.head.append(style);
   art.insertAdjacentHTML('afterend',`<svg xmlns="http://www.w3.org/2000/svg" class="deep-evening" viewBox="0 0 800 1421" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
-  <linearGradient id="deepEdge"><stop offset=".06" stop-color="white" stop-opacity="0"/><stop offset=".21" stop-color="white"/></linearGradient><mask id="deepPalms"><rect width="800" height="220" fill="url(#deepEdge)"/></mask>
-  <linearGradient id="deepTwilight" x2="0" y2="1">
-    <stop stop-color="#03082c" stop-opacity=".97"/><stop offset=".52" stop-color="#0d1955" stop-opacity=".93"/><stop offset=".85" stop-color="#263570" stop-opacity=".81"/><stop offset="1" stop-color="#543e88" stop-opacity=".56"/>
-  </linearGradient>
-  <linearGradient id="deepShade" x2="0" y2="1">
-    <stop stop-color="#020730" stop-opacity=".29"/><stop offset=".73" stop-color="#070836" stop-opacity=".17"/><stop offset="1" stop-color="#070836" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="deepHalo"><stop stop-color="#fff1be" stop-opacity=".63"/><stop offset=".43" stop-color="#d0e9ff" stop-opacity=".22"/><stop offset="1" stop-color="#79b3ff" stop-opacity="0"/></radialGradient>
+  <!-- Rio night artwork already contains the sky, crescent and mountain silhouette. -->
   <radialGradient id="deepGold"><stop stop-color="#fffede"/><stop offset=".19" stop-color="#ffdb73" stop-opacity=".8"/><stop offset="1" stop-color="#ffad27" stop-opacity="0"/></radialGradient>
   <path id="deepTwinkle" d="M0-8L1.5-1.5 7 0 1.5 1.5 0 8-1.5 1.5-7 0-1.5-1.5Z" fill="#fff7ca"/>
 </defs>
-<rect width="800" height="275" fill="url(#deepShade)"/>
-<g mask="url(#deepPalms)" fill="url(#deepTwilight)">
- <path d="M46 100L78 48 100 39 132 19 154 13 185 12H329Q378 16 398 54Q425 15 470 12H689L720 38 743 59 775 80 782 99 753 84 719 88 700 96 723 112 703 105 677 110 704 124 699 147 690 125 675 122 662 134 664 149 648 157 647 74Q693 55 624 55L613 59 580 61 518 67 476 81Q469 94 500 90L496 145 485 138 484 125 477 119 469 123 468 130 463 132 461 109 444 106 441 130 437 110 426 104 414 109 414 120 402 115 396 116 395 141 375 155 358 149 348 138 321 136 304 146 297 102 291 92 284 113 281 139 270 125 245 132 233 110 223 66 217 58 214 30 209 15 204 30 201 55 193 72 187 112 176 121 159 135 150 120 146 90 139 80 132 93 129 133 115 134 110 114 104 99 99 128 80 104 57 120Z"/>
- <path d="M531 89L550 86 551 156 539 162Z M585 81L603 78 605 156 594 159Z"/>
-</g>
-<circle cx="333" cy="69" r="64" fill="url(#deepHalo)"/>
-<path fill="#fff3c5" d="M343 44A26 26 0 1 0 358 78A23 23 0 0 1 343 44Z"/>
-<g fill="#d8f5ff">
-<circle cx="172" cy="42" r="1.25"/><circle cx="153" cy="65" r="1.7"/><circle cx="243" cy="56" r="2.15"/><circle cx="267" cy="39" r="1.25"/><circle cx="290" cy="70" r="1.7"/><circle cx="311" cy="27" r="2.15"/><circle cx="299" cy="101" r="1.25"/><circle cx="355" cy="111" r="1.7"/><circle cx="375" cy="71" r="2.15"/><circle cx="409" cy="78" r="1.25"/><circle cx="423" cy="56" r="1.7"/><circle cx="454" cy="31" r="2.15"/><circle cx="469" cy="92" r="1.25"/><circle cx="491" cy="46" r="1.7"/><circle cx="543" cy="32" r="2.15"/><circle cx="592" cy="48" r="1.25"/><circle cx="620" cy="25" r="1.7"/><circle cx="241" cy="102" r="2.15"/><circle cx="260" cy="83" r="1.25"/><circle cx="383" cy="101" r="1.7"/><circle cx="160" cy="101" r="2.15"/><circle cx="452" cy="83" r="1.25"/><circle cx="102" cy="75" r="1.7"/>
-</g>
-<g class="deep-sparkle"><use href="#deepTwinkle" x="179" y="76"/><use href="#deepTwinkle" x="247" y="35"/><use href="#deepTwinkle" x="269" y="111"/><use href="#deepTwinkle" x="372" y="48"/><use href="#deepTwinkle" x="425" y="92"/><use href="#deepTwinkle" x="515" y="43"/><use href="#deepTwinkle" x="209" y="21"/><use href="#deepTwinkle" x="98" y="197"/><use href="#deepTwinkle" x="674" y="193"/><use href="#deepTwinkle" x="411" y="480"/><use href="#deepTwinkle" x="767" y="453"/><use href="#deepTwinkle" x="483" y="690"/><use href="#deepTwinkle" x="424" y="988"/><use href="#deepTwinkle" x="92" y="1194"/><use href="#deepTwinkle" x="351" y="1292"/><use href="#deepTwinkle" x="752" y="1150"/></g>
+<g class="deep-sparkle"><use href="#deepTwinkle" x="179" y="76"/><use href="#deepTwinkle" x="372" y="48"/><use href="#deepTwinkle" x="425" y="92"/><use href="#deepTwinkle" x="98" y="197"/><use href="#deepTwinkle" x="674" y="193"/><use href="#deepTwinkle" x="411" y="480"/><use href="#deepTwinkle" x="767" y="453"/><use href="#deepTwinkle" x="483" y="690"/><use href="#deepTwinkle" x="424" y="988"/><use href="#deepTwinkle" x="92" y="1194"/><use href="#deepTwinkle" x="351" y="1292"/><use href="#deepTwinkle" x="752" y="1150"/></g>
 <g fill="url(#deepGold)" class="deep-glimmer">
-<circle cx="208" cy="24" r="17"/><circle cx="137" cy="91" r="10"/><circle cx="291" cy="100" r="8"/><circle cx="77" cy="169" r="20"/><circle cx="218" cy="163" r="18"/><circle cx="243" cy="153" r="14"/><circle cx="337" cy="171" r="13"/><circle cx="608" cy="170" r="10"/><circle cx="736" cy="182" r="15"/><circle cx="51" cy="180" r="12"/>
-<ellipse cx="143" cy="207" rx="5" ry="18"/><ellipse cx="116" cy="214" rx="4" ry="22"/><ellipse cx="192" cy="205" rx="4" ry="13"/><ellipse cx="731" cy="212" rx="4" ry="13"/>
+  <circle cx="119" cy="94" r="10"/><circle cx="297" cy="24" r="8"/><circle cx="460" cy="128" r="9"/>
 </g>
 <defs><linearGradient id="mqPaper" x2="0" y2="1"><stop stop-color="#eb5024"/><stop offset=".66" stop-color="#ffb436"/><stop offset="1" stop-color="#ffed99"/></linearGradient></defs>
 <g class="mq-lanterns">
