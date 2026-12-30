@@ -133,6 +133,7 @@ function sanaResetNotice(){
   function tennyoSelected(){return paid&&app?.isTennyo?.();}
   function mikoSelected(){return !!(paid&&app&&app.isMiko&&app.isMiko());}
   const seated=$('sanaTitleSeated');
+  if(seated)seated.src=new URL('title-maid-seated.webp?v=5',document.baseURI).href;
   const sparkler=$('sanaTitleSparkler'), fire=$('sanaFire');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const rareChance=.08;
