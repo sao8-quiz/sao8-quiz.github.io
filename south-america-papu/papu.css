@@ -39,3 +39,19 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 #deepTitle .deep-art > #deepMerlion{
   left:8%;top:2.5%;width:13%;height:7.5%;z-index:3;
 }
+
+/* Lower the macaw and its perch below the menu in both Rio scenes. */
+@supports (mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent)) {
+  #deepTitle .deep-art::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:inherit;
+    transform:translateY(3.5%);
+    clip-path:inset(0 0 3.5%);
+    -webkit-mask-image:radial-gradient(ellipse 26% 16% at 0 80%, black 79%, transparent 84%);
+    mask-image:radial-gradient(ellipse 26% 16% at 0 80%, black 79%, transparent 84%);
+  }
+}
