@@ -68,6 +68,8 @@
   };
   const andesText=andesLabels[qLang]||andesLabels.en;
   looks.push({key:'andes',name:andesText[0],min:Infinity});
+  const tangoNames={ja:'タンゴドレス',en:'Tango dress',ko:'탱고 드레스',es:'Vestido de tango','zh-TW':'探戈舞裙','zh-CN':'探戈舞裙'};
+  looks.push({key:'tango',name:tangoNames[qLang]||tangoNames.en,min:Infinity});
   let andesCleared=false;
   function unlockAndes(){
     if(andesCleared)return false;
@@ -79,7 +81,7 @@
   let wins=0,paid=false,cleared=false,aoDaiCleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('papu_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('papu_'+k,String(v))}catch{}}
-  function available(item){if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function available(item){if(item.key==='tango')return paid;if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
   function selectLook(key){
     const item=looks.find(entry=>entry.key===key);
     if(!item||!available(item))return false;
@@ -136,7 +138,7 @@
       if(item.cell!=null)pic.style.backgroundPosition=atlasPosition(item.cell);
       name.textContent=special&&btn.disabled?secretName:item.name;
       hint.textContent=selected?'✓ Wearing':!btn.disabled?'Wear':special?sailorHint:(item.min-wins)+' more to go';
-      if(item.key==='qipao')hint.textContent=qText[selected?3:paid?2:1];
+      if(item.key==='qipao'||item.key==='tango')hint.textContent=qText[selected?3:paid?2:1];
       if(item.key==='aoDaiBlack')hint.textContent=aoText[selected?3:aoDaiCleared?2:1];
       if(item.key==='andes')hint.textContent=andesCleared?qText[selected?3:2]:andesText[1];
       btn.append(pic,name,hint);
@@ -318,7 +320,7 @@
     actor.removeAttribute('data-q-extra');
     actor.removeAttribute('data-ao-rest');
     delete actor.dataset.sailorExtra;
-    if(look.key==='andes'&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
+    if((look.key==='andes'||look.key==='tango')&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
       actor.dataset.pose=name;
       actor.dataset.papuFrame='';
       actor.classList.remove('hat');
@@ -753,7 +755,7 @@
     if(!active())return;
     actor.dataset.breathing="";
     startHair();
-    if((look.key==='auto'||look.key==='andes')&&!reduced.matches){
+    if((look.key==='auto'||(look.key==='andes'||look.key==='tango'))&&!reduced.matches){
       // Reuse the actor's cancellable timers so an answer or a drag takes priority.
       function still(name){
         pose(name,false);
@@ -968,7 +970,7 @@
       burst('!',2);
       return;
     }
-    if(presenting||look.key==='auto'||look.key==='andes'){
+    if(presenting||look.key==='auto'||(look.key==='andes'||look.key==='tango')){
       if(taps.length===1){
         const pool=['bow','wave','blush','kiss','photo','wink','thumb','lookback'].filter(p=>p!==lastTap);
         lastTap=pool[Math.floor(Math.random()*pool.length)];
@@ -1089,7 +1091,7 @@
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
-    selectLook,currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
+    tangoUnlocked:()=>paid,selectLook,currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };
   sync();

@@ -136,7 +136,7 @@ html body #deepTitle .deep-art .deep-menu{
 #papuTitleDress svg{width:70%;height:70%;pointer-events:none}
 body.deep-title-open #deepCloset[open]{visibility:visible;pointer-events:auto}
 body.deep-title-open #deepCloset nav{display:none}
-#deepLooks{grid-template-columns:repeat(2,minmax(0,1fr))}
+#deepLooks{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* Square seated portraits share a baseline and leave the menu interactive. */
 #deepTitle .deep-art #deepTitleArt.rare-seat{
@@ -146,3 +146,7 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepTitle .deep-art:has(#deepTitleArt.rare-seat) :is(#deepTrialBadge,#deepBadge){
   inset:69% 1% auto auto!important;width:15%!important;height:auto!important;
 }
+
+#deepLooks [data-look=tango] span{background:url(./papu/tango.webp) center/contain no-repeat!important}
+#deepActor#deepActor[data-look=tango][data-papu-frame] .sprite{background-image:url(./papu/tango-actions.webp)!important}
+#deepTitle .deep-art #deepTitleArt.tango{height:65%!important;right:-4%!important}
