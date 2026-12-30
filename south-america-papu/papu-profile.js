@@ -130,12 +130,12 @@ window.papuProfile = function(fallback){
     <img class="papu-face" src="./papu-192.png" alt="">
     <div><h2>${name}</h2><small>${number}<br>${role}<br>${origin}</small></div>
     <button class="papu-photo" type="button" aria-haspopup="dialog" data-locale="${locale}" aria-label="${zoom}">
-      <video muted playsinline loop preload="none" poster="./papu/desktop-lab.webp" aria-hidden="true" style="display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2"></video><span style="display:block;position:static;width:100%;padding:0;font-size:11px;line-height:16px;background:#082338" aria-hidden="true">▶</span>
+      <video muted playsinline loop preload="none" poster="./papu/desktop-lab.webp?v=2" aria-hidden="true" style="display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2"></video><span style="display:block;position:static;width:100%;padding:0;font-size:11px;line-height:16px;background:#082338" aria-hidden="true">▶</span>
     </button>
   </div><div class="deep-bio">${paragraphs(words.slice(4,9))}</div>`;
 };
 (()=>{
-  const url='./papu/papu-lab.mp4?v=3';
+  const url='./papu/papu-lab.mp4?v=4';
   const selector='#deepPanel .papu-photo';
   let modal;
   function sync(){
@@ -168,7 +168,7 @@ window.papuProfile = function(fallback){
     player.playsInline=true;
     player.controls=true;
     player.muted=false;
-    player.poster='./papu/desktop-lab.webp';
+    player.poster='./papu/desktop-lab.webp?v=2';
     player.src=url;
     const close=document.createElement('button');
     close.type='button';
