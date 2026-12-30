@@ -135,7 +135,7 @@ window.papuProfile = function(fallback){
   </div><div class="deep-bio">${paragraphs(words.slice(4,9))}</div>`;
 };
 (()=>{
-  const url='./papu/papu-lab.mp4?v=2';
+  const url='./papu/papu-lab.mp4?v=3';
   const selector='#deepPanel .papu-photo';
   let modal;
   function sync(){
