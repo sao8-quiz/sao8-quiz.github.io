@@ -58,18 +58,37 @@
 };
   const [secretName,sailorHint]=sailorLabels[qLang]||sailorLabels.en;
   const looks=[["auto","탐험가",0]].map(([key,name,min,cell])=>({key,name,min,cell}));
+  const andesLabels={
+    ja:['アンデスの民族衣装','体験版でも全13か国・地域クリアで獲得','🎁 アンデスの民族衣装を獲得！ タイトルのハンガーから着替えよう。'],
+    en:['Andean outfit','Finish all 13 countries and territories, even in the trial','🎁 Andean outfit unlocked! Use the hanger on the title screen.'],
+    ko:['안데스 전통 의상','체험판에서도 13개 국가·지역 클리어 시 획득','🎁 안데스 의상 획득! 타이틀 화면의 옷걸이를 눌러 보세요.'],
+    es:['Traje andino','Completa los 13 países y territorios, incluso en la demo','🎁 ¡Traje andino desbloqueado! Usa la percha de la pantalla de inicio.'],
+    'zh-TW':['安地斯傳統服飾','體驗版也能通關全部13個國家及地區獲得','🎁 獲得安地斯傳統服飾！點選標題畫面的衣架換裝。'],
+    'zh-CN':['安第斯传统服饰','体验版也能通关全部13个国家及地区获得','🎁 获得安第斯传统服饰！点击标题画面的衣架换装。']
+  };
+  const andesText=andesLabels[qLang]||andesLabels.en;
+  looks.push({key:'andes',name:andesText[0],min:Infinity});
+  let andesCleared=false;
+  function unlockAndes(){
+    if(andesCleared)return false;
+    andesCleared=true;
+    saveLook('andes_clear',1);
+    return true;
+  }
   const sailorFrames={idle:0,jump:1,cry:2,wink:3,think:4,shock:5,sleep:6,point:7,blush:8,kiss:8,held:5};
   let wins=0,paid=false,cleared=false,aoDaiCleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('papu_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('papu_'+k,String(v))}catch{}}
-  function available(item){if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function available(item){if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
   function setupCloset(isPaid,prior,priorFullClear=false){
     paid=isPaid;
     const stored=read('wins');
     wins=stored===null?prior:Number(stored)||0;
     if(stored===null)saveLook('wins',wins);
     cleared=read('sailor_clear')==='1';
-    aoDaiCleared=read('ao_dai_black_clear')==='1'||priorFullClear;
+    andesCleared=read('andes_clear')==='1';
+    if(priorFullClear)unlockAndes();
+    aoDaiCleared=read('ao_dai_black_clear')==='1';
     if(aoDaiCleared)saveLook('ao_dai_black_clear',1);
     const saved=read('look');
     look=looks.find(item=>item.key===saved&&available(item))||looks[0];
@@ -112,6 +131,7 @@
       hint.textContent=selected?'✓ 착용 중':!btn.disabled?'입기':special?sailorHint:(item.min-wins)+'문제 더 맞히면 열려요';
       if(item.key==='qipao')hint.textContent=qText[selected?3:paid?2:1];
       if(item.key==='aoDaiBlack')hint.textContent=aoText[selected?3:aoDaiCleared?2:1];
+      if(item.key==='andes')hint.textContent=andesCleared?qText[selected?3:2]:andesText[1];
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
       btn.onclick=()=>{
@@ -281,7 +301,7 @@
     stopHair();
     delete actor.dataset.breathing;
     delete actor.dataset.papuFrame;
-    actor.dataset.look=presenting?'auto':look.key;
+    actor.dataset.look=look.key;
     if(presenting){hat=false;result=false}
     delete actor.dataset.scene;
     delete actor.dataset.idle;
@@ -291,6 +311,13 @@
     actor.removeAttribute('data-q-extra');
     actor.removeAttribute('data-ao-rest');
     delete actor.dataset.sailorExtra;
+    if(look.key==='andes'&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
+      actor.dataset.pose=name;
+      actor.dataset.papuFrame='';
+      actor.classList.remove('hat');
+      papuFrame(({held:16,think:14,nap:11,sleep:11,kick:14,seated:14,breather:11,guide:3})[name]??17);
+      return;
+    }
     if(Object.hasOwn(papuFrames,name)){
       actor.dataset.pose=name;
       actor.dataset.papuFrame='';
@@ -719,7 +746,7 @@
     if(!active())return;
     actor.dataset.breathing="";
     startHair();
-    if(look.key==='auto'&&!reduced.matches){
+    if((look.key==='auto'||look.key==='andes')&&!reduced.matches){
       // Reuse the actor's cancellable timers so an answer or a drag takes priority.
       function still(name){
         pose(name,false);
@@ -934,7 +961,7 @@
       burst('!',2);
       return;
     }
-    if(presenting||look.key==='auto'){
+    if(presenting||look.key==='auto'||look.key==='andes'){
       if(taps.length===1){
         const pool=['bow','wave','blush','kiss','photo','wink','thumb','lookback'].filter(p=>p!==lastTap);
         lastTap=pool[Math.floor(Math.random()*pool.length)];
@@ -1054,7 +1081,7 @@
       taps=[];
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
-    answer,setupCloset,unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
+    answer,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
     currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };
