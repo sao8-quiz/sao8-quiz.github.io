@@ -117,7 +117,9 @@ window.papuProfile = function(fallback){
   ]
 };
   const lang=new URLSearchParams(location.search).get('lang');
-  const words=Object.hasOwn(copy,lang)?copy[lang]:copy[fallback];
+  const locale=Object.hasOwn(copy,lang)?lang:fallback;
+  const words=copy[locale];
+  const origin={ja:'出身地　米国',en:'From the United States',ko:'출신지　미국',es:'De Estados Unidos','zh-TW':'來自美國','zh-CN':'来自美国'}[locale];
   const [name,number,role,zoom]=words;
   const paragraphs=lines=>lines.map(line=>'<p>'+line.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('');
   const story=document.getElementById('profileStoryText');
@@ -125,7 +127,7 @@ window.papuProfile = function(fallback){
   story.innerHTML=paragraphs(words.slice(9,14));
   return `<div class="papu-id">
     <img class="papu-face" src="./papu-192.png" alt="">
-    <div><h2>${name}</h2><small>${number}<br>${role}</small></div>
+    <div><h2>${name}</h2><small>${number}<br>${role}<br>${origin}</small></div>
     <button class="papu-photo" type="button" aria-expanded="false" aria-label="${zoom}">
       <img src="./papu/field-notes.webp" alt="${zoom}"><span aria-hidden="true">⤢</span>
     </button>
