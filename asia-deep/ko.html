@@ -3362,7 +3362,7 @@ function playVoice(){
   stopVoice();
   if(!voice||title.hidden||document.hidden)return;
   const laugh=trialBadge.hidden&&(isLookback()||wardrobes[wardrobeIndex]===qipao);
-  clip.src=secret&&(purchased||!secret.seat)?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
+  clip.src=secret&&purchased?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
   clip.play().catch(()=>{});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
@@ -3405,7 +3405,7 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
     secret=seats[lastSeat];
     tapsSinceSeat=0;
   }else{
-    secret=purchased&&tapsSinceSeat<9&&roll>=.10&&roll<.14?rare[Math.floor(Math.random()*rare.length)]:null;
+    secret=tapsSinceSeat<9&&roll>=.10&&roll<.14?rare[Math.floor(Math.random()*rare.length)]:null;
   }
   if(!secret)wardrobeIndex=outfits[(outfits.indexOf(wardrobeIndex)+1)%outfits.length];
   applyWardrobe();playVoice();
