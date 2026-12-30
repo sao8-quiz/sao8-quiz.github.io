@@ -129,30 +129,61 @@ window.papuProfile = function(fallback){
   return `<div class="papu-id">
     <img class="papu-face" src="./papu-192.png" alt="">
     <div><h2>${name}</h2><small>${number}<br>${role}<br>${origin}</small></div>
-    <button class="papu-photo" type="button" aria-expanded="false" aria-label="${zoom}">
-      <img src="./papu/desktop-lab.webp" alt="${zoom}"><span aria-hidden="true">▶</span>
+    <button class="papu-photo" type="button" aria-haspopup="dialog" data-locale="${locale}" aria-label="${zoom}">
+      <video muted playsinline loop preload="none" poster="./papu/desktop-lab.webp" aria-hidden="true" style="display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2"></video><span style="display:block;position:static;width:100%;padding:0;font-size:11px;line-height:16px;background:#082338" aria-hidden="true">▶</span>
     </button>
   </div><div class="deep-bio">${paragraphs(words.slice(4,9))}</div>`;
 };
-document.addEventListener('click',event=>{
-  const photo=event.target.closest('#deepPanel .papu-photo');
-  if(!photo)return;
-  const expanded=photo.getAttribute('aria-expanded')!=='true';
-  photo.setAttribute('aria-expanded',String(expanded));
-  photo.parentElement.classList.toggle('expanded',expanded);
-  photo.querySelector('span').textContent=expanded?'−':'▶';
-  const previous=photo.querySelector('video');
-  if(previous){previous.pause();previous.remove()}
-  if(!expanded)return;
-  const clip=document.createElement('video');
-  clip.muted=true;
-  clip.loop=true;
-  clip.playsInline=true;
-  clip.setAttribute('aria-hidden','true');
-  clip.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden';
-  clip.addEventListener('playing',()=>clip.style.visibility='visible');
-  clip.addEventListener('error',()=>clip.remove());
-  clip.src='./papu/papu-lab.mp4';
-  photo.insertBefore(clip,photo.querySelector('span'));
-  clip.play().catch(()=>clip.remove());
-});
+(()=>{
+  const url='./papu/papu-lab.mp4?v=2';
+  const selector='#deepPanel .papu-photo';
+  let modal;
+  function sync(){
+    const preview=document.querySelector(selector+' video');
+    if(!preview)return;
+    if(document.hidden||modal?.open||!preview.getClientRects().length||matchMedia('(prefers-reduced-motion: reduce)').matches){
+      preview.pause();return;
+    }
+    preview.muted=true;
+    if(!preview.src)preview.src=url;
+    preview.play().catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',sync);
+  function init(){
+    const panel=document.getElementById('deepPanel');
+    if(!panel)return;
+    new MutationObserver(sync).observe(panel,{childList:true,attributes:true,attributeFilter:['hidden','data-key','class'],subtree:true});
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  document.addEventListener('click',event=>{
+    const photo=event.target.closest(selector);
+    if(!photo||modal?.open)return;
+    const dialog=document.createElement('dialog');
+    modal=dialog;
+    dialog.setAttribute('aria-label',photo.getAttribute('aria-label'));
+    dialog.style.cssText='box-sizing:border-box;padding:0;margin:auto;background:#06172a;border:1px solid #dfbe75;border-radius:14px;overflow:hidden;width:min(96vw,126dvh,960px);max-width:96vw;max-height:96dvh;color:white;box-shadow:0 0 0 150vmax #020816c9';
+    const player=document.createElement('video');
+    player.style.cssText='width:100%;aspect-ratio:3/2;display:block;object-fit:contain;background:#000;max-height:94dvh';
+    player.playsInline=true;
+    player.controls=true;
+    player.muted=false;
+    player.poster='./papu/desktop-lab.webp';
+    player.src=url;
+    const close=document.createElement('button');
+    close.type='button';
+    close.setAttribute('aria-label',({ja:'動画を閉じる',en:'Close video',es:'Cerrar vídeo',ko:'영상 닫기','zh-CN':'关闭视频','zh-TW':'關閉影片'})[photo.dataset.locale]);
+    close.textContent='×';
+    close.style.cssText='position:absolute;right:7px;top:7px;z-index:2;border:1px solid #ffe098;border-radius:50%;background:#081e39de;color:#ffe098;cursor:pointer;width:42px;height:42px;font-size:25px';
+    dialog.append(player,close);
+    document.body.append(dialog);
+    close.onclick=()=>dialog.close();
+    dialog.onclick=e=>{e.stopPropagation();if(e.target===dialog)dialog.close()};
+    dialog.onclose=()=>{
+      player.pause();dialog.remove();modal=null;
+      photo.focus({preventScroll:true});sync();
+    };
+    dialog.showModal();sync();
+    player.play().catch(()=>{ /* Native controls remain available. */ });
+  });
+})();
