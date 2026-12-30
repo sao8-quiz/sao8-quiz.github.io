@@ -80,6 +80,13 @@
   function read(k){try{return localStorage.getItem('papu_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('papu_'+k,String(v))}catch{}}
   function available(item){if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function selectLook(key){
+    const item=looks.find(entry=>entry.key===key);
+    if(!item||!available(item))return false;
+    look=item;
+    saveLook('look',look.key);
+    return true;
+  }
   function setupCloset(isPaid,prior,priorFullClear=false){
     paid=isPaid;
     const stored=read('wins');
@@ -143,7 +150,7 @@
           }
           return;
         }
-        look=item;saveLook('look',look.key);
+        selectLook(item.key);
         if(actor.hidden){actor.hidden=false;saveLook('actor_visible',true)}
         closet.close();
       };
@@ -1082,7 +1089,7 @@
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
     answer,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
-    currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
+    selectLook,currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };
   sync();
