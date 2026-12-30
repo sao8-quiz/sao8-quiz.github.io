@@ -196,7 +196,7 @@ body.deep-title-open #deepCloset nav{display:none}
 
 /* Papu's field notebook */
 #deepTitle #deepPanel[data-key="about"]{
-  z-index:15;top:auto;bottom:29%;max-height:68%;padding:3cqw 3.3cqw;
+  z-index:15;top:auto;bottom:32.7%;max-height:64.3%;padding:3cqw 3.3cqw;
   font:550 clamp(13px,3.45cqw,24px)/1.58 system-ui;box-sizing:border-box;
   scrollbar-color:#cba564 #0b2542;scrollbar-width:thin;
 }
