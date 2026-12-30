@@ -73,8 +73,11 @@
 </g>
 <g class="rio-fireworks">
   ${firework(407,67,61,'#ffd253',0)}
-  ${firework(582,106,46,'#66ffec',8)}
-  ${firework(187,96,40,'#ff98be',16)}
+  <!-- Matching delays launch the left and right bursts together. -->
+  ${firework(187,96,40,'#ff98be',6)}
+  ${firework(582,106,46,'#66ffec',6)}
+  ${firework(407,67,61,'#ff98be',12)}
+  ${firework(582,106,46,'#ffd253',18)}
 </g>
 </svg>`);
   const toggle=document.createElement('button');
