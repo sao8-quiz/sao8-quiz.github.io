@@ -149,4 +149,15 @@ body.deep-title-open #deepCloset nav{display:none}
 
 #deepLooks [data-look=tango] span{background:url(./papu/tango.webp) center/contain no-repeat!important}
 #deepActor#deepActor[data-look=tango][data-papu-frame] .sprite{background-image:url(./papu/tango-actions.webp)!important}
-#deepTitle .deep-art #deepTitleArt.tango{height:65%!important;right:-4%!important}
+/* Keep the open hand above the edge of the menu without intercepting taps. */
+#deepTitle .deep-art #deepTitleArt.tango{
+  width:53.5%!important;height:65%!important;right:0!important;
+  object-position:center top;z-index:3;pointer-events:none;
+}
+#deepTitle .deep-art:has(#deepTitleArt.tango) #deepSeriesToggle{
+  padding-inline-end:3.5cqw!important;
+}
+#deepTitle .deep-art:has(#deepTitleArt:not(.rare-seat)) #deepBadge{
+  inset:82.5% .6% auto auto!important;width:20%!important;height:auto!important;
+  z-index:4;
+}
