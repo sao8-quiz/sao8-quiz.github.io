@@ -85,6 +85,7 @@
     vi:['Công chúa Mặt Trời Inca','Váy bướm Morpho','Bản đầy đủ · Đảo ngược','Đúng cả 13, không sai']
   };
   const prize=prizes[qLang]||prizes.en;
+  const midGoal=({ja:'全13か国・地域クリア（ミスOK）',en:'Clear all 13 (mistakes allowed)',ko:'13개 전 지역 클리어 (오답 허용)','zh-TW':'完成全部13題（可答錯）','zh-CN':'完成全部13题（可答错）',es:'Completa los 13 (se permiten errores)',pt:'Complete os 13 (erros permitidos)',fr:'Terminez les 13 (erreurs permises)',de:'Alle 13 lösen (Fehler erlaubt)',it:'Completa tutti e 13 (errori ammessi)',id:'Selesaikan semua 13 (boleh salah)',vi:'Hoàn thành cả 13 (được phép sai)'})[qLang]||'Clear all 13 (mistakes allowed)';
   const earned=new Set();
   looks.push({key:'inca',name:prize[0],level:3,min:Infinity},{key:'morpho',name:prize[1],level:4,min:Infinity});
   function earnDress(mode){
@@ -173,7 +174,7 @@
         if(btn.disabled){
           name.textContent=secretName+' '+(item.level-2);
           pic.textContent='?';
-          hint.textContent=prize[2]+' Lv.'+item.level+'\n'+prize[3];
+          hint.textContent=prize[2]+' Lv.'+item.level+'\n'+(item.level===3?midGoal:prize[3]);
         }else hint.textContent=qText[selected?3:2];
       }
       btn.append(pic,name,hint);
