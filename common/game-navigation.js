@@ -3,7 +3,7 @@
 (() => {
   const games = new Set([
     'japan', 'usa', 'asia', 'europe', 'asia-hybrid', 'europe-hybrid',
-    'japan-sana', 'usa-muse', 'asia-deep', 'europe-rock',
+    'japan-sana', 'usa-muse', 'asia-deep', 'europe-rock', 'south-america-papu',
     'africa', 'middle-east', 'south-america', 'sengoku',
     'aichi', 'akita', 'chiba', 'kanagawa', 'saitama', 'tokyo'
   ]);

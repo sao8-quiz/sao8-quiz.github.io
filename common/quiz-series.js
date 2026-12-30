@@ -121,7 +121,15 @@ window.mountQuizSeries = function(button, host = null) {
     :is(#museTitle #museSeries,#sanaTitle #sanaSeries,#rockTitle #rockSeries,#deepTitle) [data-series-page][aria-expanded="true"] [aria-hidden="true"] {transform:none}
   `;
   let page=0;
-  function row(dir,name,area,suffix=tr('','en.html',cn?'?lang=zh-CN':'?lang=zh-TW')){
+  function seriesSuffix(dir){
+    const selected=new URLSearchParams(location.search).get('lang');
+    const code=selected || (/\/ko\.html$/.test(location.pathname)?'ko':document.documentElement.lang);
+    if(code==='ko')return ['asia-deep','south-america-papu'].includes(dir)?'ko.html':'en.html?lang=ko';
+    if(['es','pt-BR','fr','de','it','id','vi'].includes(code))return 'en.html?lang='+code;
+    if(code==='zh-TW'||code==='zh-CN')return '?lang='+code;
+    return tr('','en.html',cn?'?lang=zh-CN':'?lang=zh-TW');
+  }
+  function row(dir,name,area,suffix=seriesSuffix(dir)){
     const link=document.createElement('a');
     link.href='../'+dir+'/'+suffix;
     link.target='_blank'; link.rel='noopener noreferrer';
