@@ -378,5 +378,6 @@ export const entries = {
   "papu-AR": [376, "Argentina", "Mate gourd"],
   "papu-AR-travel": [377, "Argentina", "Bandoneon"],
   "papu-UY": [378, "Uruguay", "Dulce de leche alfajor"],
-  "papu-UY-travel": [379, "Uruguay", "Soccer ball"]
+  "papu-UY-travel": [379, "Uruguay", "Soccer ball"],
+  "papu-EC-morpho": [380, "Ecuador", "Blue morpho specimen"]
 };

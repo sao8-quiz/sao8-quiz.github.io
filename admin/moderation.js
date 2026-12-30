@@ -29,7 +29,7 @@
  }catch(e){logout(e.message);}finally{busy=false;$('signIn').disabled=false;if(session&&!$('desk').hidden)render();}}
  function flag(c){return /^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))+' ':'';}
  function formatTime(date){try{return new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tokyo'}).format(new Date(date));}catch{return '';}}
- let giftNames={};fetch('/common/gift-catalog.json?v=1').then(r=>r.ok?r.json():{}).then(d=>{giftNames=d;render();}).catch(()=>{});
+ let giftNames={};fetch('/common/gift-catalog.json?v=papu3').then(r=>r.ok?r.json():{}).then(d=>{giftNames=d;render();}).catch(()=>{});
  function render(){const p=$('posts');p.replaceChildren();if(!rows.length){p.append(el('div','empty','該当する投稿はありません。'));return;}
  for(const row of rows){const card=el('article','post'),top=el('div','post-top'),meta=el('div');meta.append(el('div','post-name',flag(row.country)+(row.nickname||'旅人')),el('div','date',formatTime(row.created_at)));
  const label=row.status==='published'?'公開中':row.status==='rejected'?'非公開':'承認待ち';top.append(meta,el('span','badge '+(row.status==='rejected'?'hiddenpost':row.status==='pending'?'pendingpost':''),label));card.append(top);
