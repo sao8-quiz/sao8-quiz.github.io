@@ -21,7 +21,7 @@
 .deep-art .papu-heading .metal:after{content:attr(data-name);position:absolute;inset:0;background:linear-gradient(#fffdea 10%,#fff9ad 38%,#ffe172 51%,#ffb32f 75%,#ffdf62 88%);color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.28cqw #ffd563;text-shadow:none;paint-order:stroke fill}
 .deep-art .papu-heading .region{font-size:11.5cqw;letter-spacing:.11em;padding-left:.11em}
 .deep-art .papu-heading .region:after{padding-left:.11em}
-#deepTitle .deep-art #deepTitleArt{height:66.4%!important;width:64%!important;right:-7.5%!important;bottom:3%!important;object-position:center bottom}
+#deepTitle .deep-art #deepTitleArt{height:66.4%!important;width:64%!important;right:-5%!important;bottom:3%!important;object-position:center bottom}
 #deepTitle .deep-en-title,#deepTitle .deep-ko-title{display:none!important}
 html[lang^=en] #deepTitle .papu-heading .metal{font-size:7.6cqw}
 html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp)}
