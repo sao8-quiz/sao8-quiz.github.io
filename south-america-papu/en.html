@@ -3092,14 +3092,11 @@ b.addEventListener('click',function(){
 
 <script>(function(){
 const $=id=>document.getElementById(id),title=$('deepTitle'),panel=$('deepPanel'),art=$('deepTitleArt'),badge=$('deepBadge');
-const original=art.src,qipao=null,sailor=null,lookbackArt=null,aoDaiBlack=null,aoDaiBlackSide=null;const purchased=panel.dataset.paid==="true";const wardrobes=[original],wardrobeNames=["Explorer"];let secret=null,wardrobeIndex=0,voice=false;
-const isLookback=()=>!secret&&[lookbackArt,aoDaiBlackSide].includes(wardrobes[wardrobeIndex]);
-function titleChoices(){return {outfits:[0],rare:[]}}
+const original=art.src, lookbackArt=new URL('./papu-lookback.webp',original).href;
+const purchased=panel.dataset.paid==="true";
+let lookingBack=false,voice=false;
 function syncDeepLook(){
-  const current=window.deepMotion?.currentLook();
-  const selected=current==='aoDaiBlack'?4:current==='sailor'?3:current==='qipao'?2:0;
-  wardrobeIndex=titleChoices().outfits.includes(selected)?selected:0;
-  secret=null;
+  lookingBack=false;
   applyWardrobe();
 }
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -3126,24 +3123,22 @@ voiceButton.onclick=()=>{
 const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
-  wink.classList.toggle('lookback',isLookback());
-  wink.style.visibility=secret||[aoDaiBlack,aoDaiBlackSide].includes(wardrobes[wardrobeIndex])?'hidden':'visible';
+  wink.style.visibility=lookingBack?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
-art.addEventListener('error',()=>{if(secret){secret=null;stopVoice();applyWardrobe()}});
+art.addEventListener('error',()=>{if(lookingBack)syncDeepLook()});
 function applyWardrobe(){
   wink.style.visibility='hidden';
-  art.src=secret?secret.src:wardrobes[wardrobeIndex];
+  art.src=lookingBack?lookbackArt:original;
   if(art.complete&&art.naturalWidth)alignWink();
-  badge.setAttribute('aria-label','Switch outfit: now '+(secret?secret.name:wardrobeNames[wardrobeIndex]));
   poseTap.hidden=false;
-  poseTap.setAttribute('aria-pressed',String(isLookback()));
-  trialBadge.setAttribute('aria-pressed',String(isLookback()));
+  badge.setAttribute('aria-label',poseTap.getAttribute('aria-label'));
+  for(const button of [poseTap,badge,trialBadge]){
+    button.setAttribute('aria-pressed',String(lookingBack));
+  }
 }
 badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
-  const {outfits,rare}=titleChoices();
-  secret=purchased&&!secret&&Math.random()<.04?rare[Math.floor(Math.random()*rare.length)]:null;
-  if(!secret)wardrobeIndex=outfits[(outfits.indexOf(wardrobeIndex)+1)%outfits.length];
+  lookingBack=!lookingBack;
   applyWardrobe();
   playVoice();
 };
