@@ -259,7 +259,15 @@
   }
   const sailorExtra={walk:0,smileWave:3,whaleNap:4,held:5,whaleReady:6,whaleLift:7,whaleHug:8};
   let sailorArt;
+  // Papu's five-column atlas. The last row also includes the original poses.
+  const papuFrames={wave:0,yawn:1,shock:2,point:3,blush:4,kiss:5,cry:6,trophy:7,
+    walk:8,smile:11,bow:12,lookback:13,photo:14,thumb:15,leap:16,idle:17,wink:18,jump:19};
+  function papuFrame(i){
+    sprite.style.setProperty('--papu-position',((i%5)*25)+'% '+(Math.floor(i/5)*100/3)+'%');
+  }
   function walkFrame(step){
+    if(actor.dataset.pose==='walk'){papuFrame([8,9,10,9][step%4]);return}
+
     if(actor.dataset.outfit==='sailor'){
       sprite.style.backgroundPosition=atlasPosition([0,1,2,1][step%4],3);
       return;
@@ -272,6 +280,7 @@
     sprite.style.removeProperty('--papu-stop');delete actor.dataset.papuStop;
     stopHair();
     delete actor.dataset.breathing;
+    delete actor.dataset.papuFrame;
     actor.dataset.look=presenting?'auto':look.key;
     if(presenting){hat=false;result=false}
     delete actor.dataset.scene;
@@ -282,6 +291,14 @@
     actor.removeAttribute('data-q-extra');
     actor.removeAttribute('data-ao-rest');
     delete actor.dataset.sailorExtra;
+    if(Object.hasOwn(papuFrames,name)){
+      actor.dataset.pose=name;
+      actor.dataset.papuFrame='';
+      actor.classList.remove('hat');
+      if(result)actor.dataset.result=name==='cry'?'miss':'win';
+      papuFrame(papuFrames[name]);
+      return;
+    }
     if(!presenting&&look.key==='sailor'){
       if(!sailorArt){sailorArt=new Image();sailorArt.src='./actor-sailor-extra.webp';}
       const key=({seated:'whaleNap',breather:'whaleReady'})[name]||name;
@@ -702,15 +719,26 @@
     if(!active())return;
     actor.dataset.breathing="";
     startHair();
-    if(look.key==="auto"&&homePose==="idle"&&!reduced.matches){
-      // Queue the next idle action only after the full look-back pose.
-      later(15000+Math.random()*1500,()=>{
-        actor.dataset.pose="lookback";startHair();
-        later(30000,()=>{
-          actor.dataset.pose="idle";startHair();
-          later(Math.max(2000,nextJourneyAt-performance.now()),chooseActivity);
-        });
+    if(look.key==='auto'&&!reduced.matches){
+      // Reuse the actor's cancellable timers so an answer or a drag takes priority.
+      function still(name){
+        pose(name,false);
+        actor.dataset.breathing='';
+      }
+      later(3700,()=>{
+        pose('wave',false);
+        animate(['none','rotate(-6deg)','rotate(4deg)','none'],600,2);
+        later(1350,()=>still('idle'));
       });
+      later(9200,()=>{
+        pose('think',false);
+        later(1400,()=>{pose('photo',false);later(420,()=>burst('✦',2))});
+        later(2700,()=>still('idle'));
+      });
+      later(15500,()=>still('lookback'));
+      later(21200,()=>still('idle'));
+      later(24500,()=>{pose('smile',false);later(1150,()=>still('idle'))});
+      later(30000,()=>later(canTravel?Math.max(200,nextJourneyAt-performance.now()):200,chooseActivity));
       return;
     }
     if(look.key==='sailor'&&!reduced.matches){
@@ -836,7 +864,18 @@
   }
   function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
     cancel();pose(name,southeast,result);
-    if(name==='cry')animate(['none','translateX(-4%) rotate(-4deg)','translateX(4%) rotate(4deg)','none'],350,4);
+    if(name==='trophy'){
+      burst('★',7);
+      animate(['none','translateY(-18%) rotate(-6deg)','translateY(0)','translateY(-11%) rotate(6deg)','none'],1100);
+      later(1200,()=>burst('✦',4));
+    }else if(name==='leap'){
+      animate(['none','translateY(3%)','translateY(-30%) rotate(-8deg)','none'],680);
+      burst('★',5);
+      later(710,()=>pose('thumb',false,true));
+    }else if(name==='photo'){
+      animate(['none','rotate(-5deg)','none'],470);
+      later(480,()=>burst('✦',3));
+    }else if(name==='cry')animate(['none','translateX(-4%) rotate(-4deg)','translateX(4%) rotate(4deg)','none'],350,4);
     else if(name==='jump'||name==='shock'){
       animate(['none','translateY(3%)','translateY('+(big?-36:-21)+'%)','none'],580,big?3:1);
       if(name==='jump')burst('★',big?7:3);
@@ -851,13 +890,11 @@
     taps=[];
     if(!active()||actor.classList.contains('leaving'))return;
     if(!correct){react('cry',2100,{result:true});return}
-    if(streak%10===0){react('jump',2300,{big:true,result:true});return}
-    if(streak%5===0){
-      react(isAoDai()?'twirl':'wink',1900,{result:true});
-      animate(['none','translateY(-18%) rotate(-14deg)','translateY(-6%) rotate(12deg)','none'],680,2);
-      burst('★',5);return;
-    }
-    react(['jump','wink','point','jump'][(streak%5)-1],1550,{result:true});
+    if(streak>0&&streak%10===0){react('trophy',2350,{result:true});return}
+    if(streak>0&&streak%5===0){react('leap',1850,{result:true});return}
+    const wins=['jump','wink','point','thumb','jump','blush','kiss','leap'];
+    const n=Math.max(0,(streak||1)-1);
+    react(wins[(n%5)+4*(Math.floor(n/5)%2)],1550,{result:true});
   }
   function cryAndLeave(){
     const delay=950, fade=850, wait=5000+Math.random()*5000;
@@ -897,11 +934,12 @@
       burst('!',2);
       return;
     }
-    if(presenting||(look.key==='auto'&&!southeast)){
+    if(presenting||look.key==='auto'){
       if(taps.length===1){
-        cancel();pose('idle',false);actor.dataset.idle='bow';
-        animate(['none','translateY(3%) rotate(5deg) scaleY(.94)','translateY(3%) rotate(5deg) scaleY(.94)','none'],650);
-        burst('♥',3);later(730,rest);
+        const pool=['bow','wave','blush','kiss','photo','wink','thumb','lookback'].filter(p=>p!==lastTap);
+        lastTap=pool[Math.floor(Math.random()*pool.length)];
+        react(lastTap,1400);
+        if(lastTap==='bow'||lastTap==='wave')burst('♥',2);
       }else if(taps.length===2){
         react('wink',1150);burst('★',3);
       }else{
@@ -1018,7 +1056,7 @@
     },
     answer,setupCloset,unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
     currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
-    clear(){reverseMap=false;canTravel=false;if(active())react('jump',2600,{big:true,result:true})}
+    clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };
   sync();
 })();
