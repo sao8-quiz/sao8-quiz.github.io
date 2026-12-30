@@ -2,7 +2,9 @@
   const profile = document.getElementById('deepPanel');
   if (!profile) return;
   const en = document.documentElement.lang.startsWith('en');
-  const title = en ? 'Deep at work' : 'お仕事中のディープちゃん';
+  const paid = profile.dataset.paid === 'true';
+  const movieTitle = ({ja:'ディープちゃんとくじらちゃん',ko:'딥과 고래 친구',zh:'小迪与鲸鱼朋友',es:'Deep y su amiga la ballena',pt:'Deep e sua amiga baleia',fr:'Deep et la baleine',de:'Deep und der Wal',it:'Deep e la balena',id:'Deep dan paus',vi:'Deep và bạn cá voi'})[document.documentElement.lang.split('-')[0]] || 'Deep and her whale friend';
+  const title = paid ? movieTitle : en ? 'Deep at work' : 'お仕事中のディープちゃん';
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'office-preview';
@@ -11,7 +13,7 @@
   launch.innerHTML = '<video muted playsinline preload="none" poster="deep-office.webp?v=3" aria-hidden="true"></video><span aria-hidden="true">▶</span>';
   launch.style.cssText = 'display:flex;flex-direction:column;padding:0;aspect-ratio:auto;height:auto';
   launch.querySelector('span').style.cssText = 'position:static;width:100%;height:16px;aspect-ratio:auto;border-radius:0;font-size:10px';
-  const videoUrl = 'deep-office.mp4?v=6';
+  const videoUrl = paid ? 'deep-smile.mp4' : 'deep-office.mp4?v=6';
   const preview = launch.querySelector('video');
   preview.style.cssText = 'height:auto;aspect-ratio:3/2;object-fit:contain';
   const modal = document.createElement('dialog');
@@ -21,6 +23,11 @@
   modal.querySelector('strong').textContent=title;
   const player = modal.querySelector('video');
   player.setAttribute("aria-label",en ? "Deep calculates travel expenses and waves as her whale friend disappears into the sky and peeks back in from the right, now enormous." : "ディープちゃんが旅費を計算し、空に一度消えてから窓の右端から大きな顔をのぞかせたくじらちゃんに手を振ります。");
+  if (paid) {
+    launch.setAttribute('aria-label', '▶ ' + title);
+    player.setAttribute('aria-label', title);
+    preview.poster = player.poster = 'deep-smile.webp';
+  }
   // Keep the transport outside the picture, including when paused on iOS.
   const bar = document.createElement('div');
   bar.style.cssText = 'display:flex;align-items:center;gap:6px;padding:4px 8px;font:13px system-ui';
@@ -45,7 +52,7 @@
     lang.startsWith('en') ? ['Loading video…','Press play to retry','Recovering playback…'] :
     ['動画を読み込み中…','再生ボタンで再試行','再生を復旧中…'];
   const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
-  // The whole 735 KB movie is downloaded once, before playback. Both video
+  // The whole movie is downloaded once, before playback. Both video
   // elements share this in-memory file instead of making HTTP range requests.
   let sourceUrl = '', sourcePromise = null;
   function loadVideo() {
@@ -59,7 +66,7 @@
         return response.blob();
       }).then(blob=>{
         // Do not play a truncated response or an HTML failover page.
-        if (blob.size !== 735146) throw Error('Incomplete video download');
+        if (blob.size !== (paid ? 2854193 : 735146)) throw Error('Incomplete video download');
         sourceUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
         return sourceUrl;
       }).finally(()=>{ clearTimeout(timeout); sourcePromise=null; });
