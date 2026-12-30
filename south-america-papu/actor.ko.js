@@ -70,6 +70,29 @@
   looks.push({key:'andes',name:andesText[0],min:Infinity});
   const tangoNames={ja:'タンゴドレス',en:'Tango dress',ko:'탱고 드레스',es:'Vestido de tango','zh-TW':'探戈舞裙','zh-CN':'探戈舞裙'};
   looks.push({key:'tango',name:tangoNames[qLang]||tangoNames.en,min:Infinity});
+  const prizes={
+    ja:['インカの太陽姫','モルフォ蝶のドレス','購入版・逆引き','全13か国・地域をノーミス'],
+    en:['Inca Sun Princess','Blue Morpho Dress','Full version · Reverse','All 13 without mistakes'],
+    ko:['잉카의 태양 공주','모르포나비 드레스','구매판 · 역방향','13개 전 지역 무오답'],
+    'zh-TW':['印加太陽公主','藍閃蝶禮服','購買版・反查','全部13個國家和地區零失誤'],
+    'zh-CN':['印加太阳公主','蓝闪蝶礼服','购买版・反查','全部13个国家和地区零失误'],
+    es:['Princesa inca del Sol','Vestido de mariposa morfo','Versión completa · Inverso','Los 13 sin errores'],
+    pt:['Princesa do Sol inca','Vestido de borboleta-morfo','Versão completa · Inverso','Todos os 13 sem erros'],
+    fr:['Princesse du Soleil inca','Robe morpho bleu','Version complète · Inversé','Les 13 sans erreur'],
+    de:['Inka-Sonnenprinzessin','Morphofalter-Kleid','Vollversion · Umkehrquiz','Alle 13 fehlerfrei'],
+    it:['Principessa del Sole inca','Abito farfalla morfo','Completa · Inverso','Tutti e 13 senza errori'],
+    id:['Putri Matahari Inka','Gaun kupu-kupu morfo','Versi penuh · Terbalik','Semua 13 tanpa salah'],
+    vi:['Công chúa Mặt Trời Inca','Váy bướm Morpho','Bản đầy đủ · Đảo ngược','Đúng cả 13, không sai']
+  };
+  const prize=prizes[qLang]||prizes.en;
+  const earned=new Set();
+  looks.push({key:'inca',name:prize[0],level:3,min:Infinity},{key:'morpho',name:prize[1],level:4,min:Infinity});
+  function earnDress(mode){
+    const key=mode==='reverseMid'?'inca':mode==='reverse'?'morpho':null;
+    if(!paid||!key||earned.has(key))return '';
+    earned.add(key);saveLook(key+'_clear',1);
+    return looks.find(item=>item.key===key).name;
+  }
   let andesCleared=false;
   function unlockAndes(){
     if(andesCleared)return false;
@@ -81,7 +104,7 @@
   let wins=0,paid=false,cleared=false,aoDaiCleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('papu_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('papu_'+k,String(v))}catch{}}
-  function available(item){if(item.key==='tango')return paid;if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function available(item){if(item.level)return paid&&earned.has(item.key);if(item.key==='tango')return paid;if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
   function selectLook(key){
     const item=looks.find(entry=>entry.key===key);
     if(!item||!available(item))return false;
@@ -91,6 +114,11 @@
   }
   function setupCloset(isPaid,prior,priorFullClear=false){
     paid=isPaid;
+    for(const key of ['inca','morpho'])if(read(key+'_clear')==='1')earned.add(key);
+    if(paid)try{
+      const best=JSON.parse(localStorage.getItem('papu_wq_best_v1')||'{}');
+      for(const mode of ['reverseMid','reverse'])if(Number.isFinite(best[mode])&&best[mode]>=0)earnDress(mode);
+    }catch{}
     const stored=read('wins');
     wins=stored===null?prior:Number(stored)||0;
     if(stored===null)saveLook('wins',wins);
@@ -141,6 +169,13 @@
       if(item.key==='qipao'||item.key==='tango')hint.textContent=qText[selected?3:paid?2:1];
       if(item.key==='aoDaiBlack')hint.textContent=aoText[selected?3:aoDaiCleared?2:1];
       if(item.key==='andes')hint.textContent=andesCleared?qText[selected?3:2]:andesText[1];
+      if(item.level){
+        if(btn.disabled){
+          name.textContent=secretName+' '+(item.level-2);
+          pic.textContent='?';
+          hint.textContent=prize[2]+' Lv.'+item.level+'\n'+prize[3];
+        }else hint.textContent=qText[selected?3:2];
+      }
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
       btn.onclick=()=>{
@@ -320,7 +355,7 @@
     actor.removeAttribute('data-q-extra');
     actor.removeAttribute('data-ao-rest');
     delete actor.dataset.sailorExtra;
-    if((look.key==='andes'||look.key==='tango')&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
+    if((look.key==='andes'||look.key==='tango'||look.level)&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
       actor.dataset.pose=name;
       actor.dataset.papuFrame='';
       actor.classList.remove('hat');
@@ -755,7 +790,7 @@
     if(!active())return;
     actor.dataset.breathing="";
     startHair();
-    if((look.key==='auto'||(look.key==='andes'||look.key==='tango'))&&!reduced.matches){
+    if((look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.level))&&!reduced.matches){
       // Reuse the actor's cancellable timers so an answer or a drag takes priority.
       function still(name){
         pose(name,false);
@@ -961,6 +996,7 @@
     }
   }
   function tap(){
+    if(look.key==='morpho')window.papuFlutter?.(actor);
     const now=performance.now();
     taps=taps.filter(t=>now-t<=2000);taps.push(now);
     window.deepPlayAvatarTapSound?.(taps.length);
@@ -970,7 +1006,7 @@
       burst('!',2);
       return;
     }
-    if(presenting||look.key==='auto'||(look.key==='andes'||look.key==='tango')){
+    if(presenting||look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.level)){
       if(taps.length===1){
         const pool=['bow','wave','blush','kiss','photo','wink','thumb','lookback'].filter(p=>p!==lastTap);
         lastTap=pool[Math.floor(Math.random()*pool.length)];
@@ -1090,7 +1126,7 @@
       taps=[];
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
-    answer,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
+    answer,earnDress,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
     tangoUnlocked:()=>paid,selectLook,currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };
