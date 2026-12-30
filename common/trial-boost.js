@@ -137,7 +137,27 @@
   }
   if(['usa-muse','japan-sana','europe-rock'].includes(C.site)&&Array.isArray(C.friendKeys)&&!C.friendKeys.includes('papu')) C.friendKeys=[...C.friendKeys,'papu'];
   var TB = window.TB = {};
-  var SEMI_LIMIT = C.semiLimit || 5;
+  function semiLimit(mode){
+    return (C.semiLimits && C.semiLimits[mode]) || C.semiLimit || 5;
+  }
+  TB.dailyText = function(mode){
+    const n = semiLimit(mode);
+    const messages = {
+      ja: [`体験版は1日${n}問まで`, "本日分は終了です。明日また遊べます。購入版は回数制限がありません。"],
+      en: [`${n} free questions per day`, "You’ve reached today’s limit. Come back tomorrow or unlock unlimited play."],
+      "zh-TW": [`每天免費 ${n} 題`, "已達今日上限。明天可繼續遊玩，購買完整版即可不限次數遊玩。"],
+      "zh-CN": [`每天免费 ${n} 题`, "已达到今日上限。明天可继续游戏，购买完整版即可不限次数游玩。"],
+      ko: [`하루 ${n}문제 무료`, "오늘의 문제를 모두 풀었어요. 내일 다시 도전하거나 정식판으로 무제한 이용하세요."],
+      es: [`${n} preguntas gratis al día`, "Has alcanzado el límite de hoy. Vuelve mañana o compra la versión completa para jugar sin límites."],
+      "pt-BR": [`${n} perguntas grátis por dia`, "Você atingiu o limite de hoje. Volte amanhã ou compre a versão completa para jogar sem limites."],
+      fr: [`${n} questions gratuites par jour`, "Limite atteinte pour aujourd’hui. Revenez demain ou achetez la version complète pour jouer sans limite."],
+      de: [`${n} kostenlose Fragen pro Tag`, "Du hast das Tageslimit erreicht. Spiel morgen weiter oder hol dir die Vollversion für unbegrenztes Spielen."],
+      it: [`${n} domande gratuite al giorno`, "Hai raggiunto il limite di oggi. Torna domani o acquista la versione completa per giocare senza limiti."],
+      id: [`${n} soal gratis per hari`, "Batas hari ini sudah tercapai. Kembali besok atau beli versi lengkap untuk bermain tanpa batas."],
+      vi: [`${n} câu hỏi miễn phí mỗi ngày`, "Bạn đã đạt giới hạn hôm nay. Hãy quay lại vào ngày mai hoặc mua bản đầy đủ để chơi không giới hạn."]
+    };
+    return messages[document.documentElement.lang] || messages.en;
+  };
   var lastKey = "";
   function FR(){ return (C.friendKeys||[]).map(function(k){
     var f = TB.FRIENDS[k]; var e = window.SAO8_LANG === "en" && TB.FRIENDS_EN && TB.FRIENDS_EN[k];
@@ -228,6 +248,10 @@
     if (!box) return;
     if (!box.dataset.tbOrig) box.dataset.tbOrig = box.innerHTML;
     var info = (C.lockInfo || {})[key];
+    if (C.semiLimits && TB.isSemi(key)) {
+      const [label, detail] = TB.dailyText(key);
+      info = [key, detail, "🔒 " + label];
+    }
     if (!info) { box.innerHTML = box.dataset.tbOrig; return; }
     var title = info[2] || (EN ? "🔒 “" + info[0] + "” is a full-version feature" : "🔒「" + info[0] + "」は購入版の機能です");
     box.innerHTML = '<span class="tb-lock-title"></span><span class="tb-lock-desc"></span>' +
@@ -244,7 +268,7 @@
   function today(){ var d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
   function count(mode){ try { var v = JSON.parse(localStorage.getItem(C.semiPrefix+mode)||"null"); return (v && v.d === today()) ? (v.n||0) : 0; } catch(e){ return 0; } }
   TB.isSemi = function(mode){ return trial() && (C.semiModes||[]).indexOf(mode) !== -1; };
-  TB.semiBlocked = function(mode){ return TB.isSemi(mode) && count(mode) >= SEMI_LIMIT; };
+  TB.semiBlocked = function(mode){ return TB.isSemi(mode) && count(mode) >= semiLimit(mode); };
   TB.semiBump = function(mode){
     try { localStorage.setItem(C.semiPrefix+mode, JSON.stringify({ d: today(), n: count(mode)+1 })); } catch(e){}
     syncSemi();
@@ -253,8 +277,9 @@
     document.querySelectorAll(".mode-btn[data-mode]").forEach(function(b){
       var m = b.getAttribute("data-mode"); if (!TB.isSemi(m)) return;
       if (!b.querySelector(".tb-semi-lock")) {
-        var gl = document.createElement("span"); gl.className = "tb-semi-lock"; gl.setAttribute("aria-label", (EN ? "Free trial: " + SEMI_LIMIT + " questions a day" : "体験版は1日" + SEMI_LIMIT + "問まで"));
+        var gl = document.createElement("span"); gl.className = "tb-semi-lock"; gl.setAttribute("aria-label", (EN ? "Free trial: " + semiLimit(m) + " questions a day" : "体験版は1日" + semiLimit(m) + "問まで"));
         gl.innerHTML = '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#2e9e5b" stroke-width="2"/><rect x="2" y="7.5" width="12" height="9.5" rx="2" fill="#34b36a"/><circle cx="8" cy="12" r="1.5" fill="#fff"/></svg>';
+        if (C.semiLimits) gl.setAttribute("aria-label", TB.dailyText(m)[0]);
         b.classList.add("tb-semi-host"); b.appendChild(gl);
       }
       b.classList.toggle("tb-semi-used", TB.semiBlocked(m));
