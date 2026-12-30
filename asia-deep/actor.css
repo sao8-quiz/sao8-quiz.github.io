@@ -433,31 +433,39 @@
 @keyframes aoDaiRestSway{50%{transform:rotate(.65deg) translateY(-1%)}}
 #deepLooks :is([data-look=aoDaiBlack],[data-look=qipao]):disabled::after{content:'\1F512';position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);font-size:clamp(18px,5vw,26px);pointer-events:none}
 
-/* White ao dai portraits are baked into the title. Keep the frame fixed;
+/* Ao dai portraits are baked into the title. Keep the frame fixed;
    fill the uncovered strip from the opposite side of the same backdrop. */
 #deepTitle .deep-art:has(> #deepTitleArt[src$="/title.webp"]){--ao-art:url("./title.webp")}
 #deepTitle .deep-art:has(> #deepTitleArt[src$="/lookback.webp"]){--ao-art:url("./lookback.webp")}
-#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"])){
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"],[src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"])){
   background-image:var(--ao-art);
   background-size:100% 100%;
   --ao-shift:-2%;
 }
-#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"]))::before{
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"],[src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"]))::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,transparent 76%,#0d1a47 83%,#081336 100%),var(--ao-art) center/100% 100%;
   transform:scaleX(-1);
   clip-path:polygon(16.578% 31.718%, 5.526% 32.017%, 0% 43.387%, 0% 68.821%, 8.183% 82.466%, 8.82% 86.834%, 12.115% 88.929%, 12.646% 92.759%, 17.747% 93.956%, 20.298% 95.691%, 25.186% 95.631%, 25.186% 78.396%, 16.578% 62.238%);
 }
-#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"])) > #deepTitleArt{
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"],[src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"])) > #deepTitleArt{
   clip-path:polygon(49.947% 34.411%, 60.361% 33.393%, 64.506% 31.718%, 69.607% 30.94%, 73.645% 30.521%, 81.615% 30.221%, 91.923% 30.521%, 96.174% 32.914%, 98.406% 50.269%, 98.406% 52.364%, 98.831% 53.262%, 98.831% 54.219%, 98.406% 54.997%, 98.406% 56.673%, 97.662% 71.813%, 91.286% 82.885%, 90.967% 85.338%, 91.18% 86.954%, 88.523% 87.732%, 87.673% 88.27%, 87.46% 90.365%, 87.354% 92.16%, 86.61% 92.519%, 80.34% 93.357%, 79.277% 95.512%, 75.133% 95.931%, 68.013% 96.17%, 50.478% 93.357%);
   transform:translateX(var(--ao-shift));
 }
-#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"])) > #deepWink{
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"],[src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"])) > #deepWink{
   left:var(--ao-shift);
 }
-#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"])) > #deepPoseTap{
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/title.webp"],[src$="/lookback.webp"],[src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"])) > #deepPoseTap{
   left:54%;right:5%;
 }
 #deepTitle .deep-art:has(> #deepTitleArt[src$="/lookback.webp"]) > #deepTitleArt{
   clip-path:polygon(49.947% 34.411%, 60.361% 33.393%, 64.506% 31.718%, 69.607% 30.94%, 73.645% 30.521%, 81.615% 30.221%, 91.923% 30.521%, 96.174% 32.914%, 97.981% 50.269%, 97.981% 56.673%, 97.662% 71.813%, 91.286% 82.885%, 90.542% 84.68%, 90.648% 85.697%, 87.566% 86.954%, 85.335% 87.971%, 82.784% 90.664%, 81.296% 93.118%, 80.34% 93.357%, 79.277% 95.512%, 75.133% 95.931%, 68.013% 96.17%, 50.478% 93.357%);
+}
+#deepTitle .deep-art:has(> #deepTitleArt[src$="/ao-dai-black.webp"]){--ao-art:url("./ao-dai-black.webp")}
+#deepTitle .deep-art:has(> #deepTitleArt[src$="/ao-dai-black-lookback.webp"]){--ao-art:url("./ao-dai-black-lookback.webp")}
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"]))::before{
+  clip-path:polygon(16.578% 31.718%, 5.526% 32.017%, 0% 43.387%, 0% 68.821%, 8.183% 82.466%, 8.395% 86.655%, 11.796% 87.672%, 11.796% 90.724%, 15.409% 92.519%, 17.747% 93.956%, 20.298% 95.691%, 25.186% 95.631%, 25.186% 78.396%, 16.578% 62.238%);
+}
+#deepTitle .deep-art:has(> #deepTitleArt:is([src$="/ao-dai-black.webp"],[src$="/ao-dai-black-lookback.webp"])) > #deepTitleArt{
+  clip-path:polygon(49.947% 34.411%, 60.361% 33.393%, 64.506% 31.718%, 69.607% 30.94%, 73.645% 30.521%, 81.615% 30.221%, 91.923% 30.521%, 96.174% 32.914%, 98.406% 49.372%, 98.406% 69.719%, 90.861% 82.585%, 90.861% 85.697%, 85.547% 88.211%, 83.528% 92.16%, 80.765% 93.357%, 79.277% 95.512%, 68.013% 96.17%, 58.448% 95.99%, 50.478% 92.16%);
 }
