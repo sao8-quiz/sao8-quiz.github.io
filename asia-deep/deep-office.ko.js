@@ -159,6 +159,46 @@
   render();
   progress();
   document.body.append(modal);
+  // Offer the existing purchase guide only after the trial clip finishes.
+  if (!paid) {
+    const labels = {
+      ja:'続きを見る（購入版）', en:'Watch more (full version)', ko:'이어서 보기 (구매판)',
+      'zh-TW':'繼續觀看（購買版）','zh-CN':'继续观看（购买版）',es:'Ver más (versión completa)',
+      pt:'Ver mais (versão completa)',fr:'Voir la suite (version complète)',de:'Weitersehen (Vollversion)',
+      it:'Continua a guardare (versione completa)',id:'Tonton selanjutnya (versi lengkap)',vi:'Xem tiếp (bản đầy đủ)'
+    };
+    function offer() {
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='deep-video-more';
+      const locale=window.SAO8_LANG || document.documentElement.lang;
+      btn.textContent=labels[locale] || labels[locale.split('-')[0]] || labels.en;
+      btn.style.cssText='position:static;display:block;box-sizing:border-box;width:92%;height:auto;min-height:44px;margin:8px auto;padding:9px 10px;border:1px solid #ffe39e;border-radius:10px;background:linear-gradient(#fff0b4,#e9b54f);color:#392441;font:bold clamp(14px,3.7vw,19px)/1.35 system-ui;cursor:pointer;white-space:normal';
+      btn.onclick=e=>{
+        e.stopPropagation();
+        const guide=document.querySelector('.deep-menu [data-guide="purchase"]');
+        if (!guide) return;
+        if (modal.open) modal.close();
+        guide.click();
+        guide.focus({preventScroll:true});
+      };
+      return btn;
+    }
+    const next=offer(), inline=offer();
+    preview.addEventListener('ended',()=>{
+      const header=profile.querySelector('.deep-intro');
+      if (header && !profile.hidden && !modal.open) header.after(inline);
+    });
+    preview.addEventListener('play',()=>inline.remove());
+    player.addEventListener('ended',()=>{
+      if (!modal.open) return;
+      modal.append(next);
+      modal.scrollTop=modal.scrollHeight;
+    });
+    player.addEventListener('play',()=>next.remove());
+    player.addEventListener('seeking',()=>{if(!player.ended) next.remove();});
+    modal.addEventListener('close',()=>next.remove());
+  }
   let previewSession = false;
   function sync() {
     const header = profile.querySelector('.deep-intro');
@@ -206,7 +246,7 @@
   modal.onclose=()=>{
     wantsPlay=false; generation++; loading=false; message='';
     if (watchdog!==null) {clearInterval(watchdog);watchdog=null;}
-    player.pause(); sync(); launch.focus({preventScroll:true});
+    player.pause(); sync(); if(launch.isConnected) launch.focus({preventScroll:true});
   };
   sync();
 })();
