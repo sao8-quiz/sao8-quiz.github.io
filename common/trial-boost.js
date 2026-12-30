@@ -34,6 +34,85 @@
    ページ内の処理から TB.lock / TB.isSemi / TB.semiBump / TB.semiBlocked / TB.complete / TB.encyPreview を呼ぶ。 */
 (function(){
   var C = window.TB_CONFIG || {};
+  // Each pair is a two-line title message. The first four visitors come to Rio.
+  function papuVisitors(friends) {
+    const home = {'japan-sana':'sana','usa-muse':'muse','europe-rock':'rock','asia-deep':'deep','south-america-papu':'papu'}[C.site];
+    if (!home) return friends;
+    const lang = new URLSearchParams(location.search).get('lang') ||
+      (/ko\.html$/.test(location.pathname)?'ko':/en\.html$/.test(location.pathname)||window.SAO8_LANG==='en'?'en':'ja');
+    const messages = {
+      ja: [
+        'パプちゃん、春だよ🌸|桜と富士山を撮ろう！/お弁当できたよ🍙|探検に持ってってね/パプちゃんの手帳に|もみじを挟んだよ🍁',
+        'パプちゃん、見て！|ハワイで虹が二本🌈/カメラの準備はOK？|アラスカのオーロラだよ/パプちゃん、半分こ！|ベリーのパイだよ🥧',
+        'パプちゃん、パリで|夜景を撮らない？📷/古城の隠し扉だよ🏰|虫眼鏡の出番だね！/パプちゃんの帽子に|アルプスの雪だよ❄️',
+        'パプちゃん、今夜は|ランタンを飛ばそう🏮/虫眼鏡を貸して🔍|茶葉に小さな虫が！/パプちゃん、朝だよ！|遺跡で日の出を見よう',
+        'サナちゃん、見て！|リオの花火だよ🎆/桜色のイルカを📷|アマゾンで撮ったよ！/サナちゃん、一緒に|アルパカに会おう🦙',
+        'ミューズちゃん、リオで|サンバを踊ろう🎶/カメラを向けたら📷|オオハシもポーズ！/ミューズちゃん、空が|塩湖に映ってるよ✨',
+        'ロックちゃん、次は|マチュピチュへ！⛰️/古い手帳を開いたら|宝の地図が出たよ🗺️/ロックちゃん、聴いて|南米のタンゴだよ🎶',
+        'ディープちゃん、一緒に|金のハチドリを探そう！/赤道をまたいで📷|記念写真を撮ろう！/ディープちゃん、見て！|青い足の鳥が踊ってる'
+      ],
+      en: [
+        'Spring, Papu! 🌸|Let’s snap Mt Fuji!/Lunch is ready 🍙|For your trek, Papu!/Check your notes!|A maple leaf 🍁',
+        'Papu, look! 🌈|Two bows in Hawaii!/Camera ready? 📷|Alaska’s lights!/Half for you, Papu!|Berry pie 🥧',
+        'Papu, Paris? 📷|Let’s shoot at night!/A secret door 🏰|Get your lens, Papu!/Snow on your hat!|From the Alps ❄️',
+        'Papu, tonight 🏮|Let’s fly lanterns!/Lend me your lens!|A bug in my tea! 🔍/Wake up, Papu!|Dawn at the ruins!',
+        'Sana, look! 🎆|Fireworks in Rio!/A pink dolphin!|I got a photo 📷/Come on, Sana!|Meet an alpaca 🦙',
+        'Muse, samba? 🎶|Dance with me in Rio!/A toucan posed!|I got the shot 📷/Look down, Muse!|Sky on the salt flat!',
+        'Rock, next stop…|Machu Picchu! ⛰️/My old journal hid|a treasure map 🗺️/Listen, Rock! 🎶|Tango in Buenos Aires!',
+        'Deep, let’s find|the gold hummingbird!/Equator photo? 📷|One foot each side!/Look, Deep!|Blue feet dancing!'
+      ],
+      ko: [
+        '파푸야, 봄이야🌸|벚꽃과 후지산을 찍자!/도시락 쌌어🍙|탐험 갈 때 가져가!/파푸의 수첩에|단풍잎을 끼웠어🍁',
+        '파푸야, 저기 봐🌈|하와이의 쌍무지개야!/카메라 준비해📷|알래스카 오로라야!/파푸야, 반씩 먹자|베리 파이야🥧',
+        '파푸야, 파리에서|야경을 찍자📷/성에 비밀 문이 있어🏰|돋보기로 살펴보자!/파푸 모자에 내린 건|알프스의 눈이야❄️',
+        '파푸야, 오늘 밤은|풍등을 날리자🏮/돋보기 좀 빌려줘🔍|찻잎에 벌레가 있어!/파푸야, 일어나!|유적에서 해를 보자',
+        '사나야, 저기 봐!|리우 불꽃놀이야🎆/분홍 돌고래를📷|아마존에서 찍었어!/사나야, 같이 가자|알파카 만나러🦙',
+        '뮤즈야, 리우에서|삼바를 추자🎶/카메라를 보더니📷|왕부리가 포즈를 잡아!/뮤즈야, 소금 호수에|하늘이 비쳐✨',
+        '록아, 다음은|마추픽추야⛰️/낡은 수첩에서|보물 지도를 찾았어🗺️/록아, 들어 봐🎶|부에노스아이레스의 탱고!',
+        '딥아, 나랑 같이|황금 벌새를 찾자!/적도에 걸터서서|기념사진 찍자📷/딥아, 저기 봐!|파란 발의 새가 춤춰!'
+      ],
+      es: [
+        '¡Papu, mira! 🌸|¡Foto del Fuji!/Tu almuerzo 🍙|¡Para la aventura!/En tu diario hay|una hoja de arce 🍁',
+        '¡Mira, Papu! 🌈|¡Doble arco en Hawái!/¡La cámara! 📷|¡Auroras en Alaska!/¡Mitad para ti!|Tarta de bayas 🥧',
+        '¿París, Papu? 📷|¡Fotos nocturnas!/¡Puerta secreta!|¡Trae la lupa! 🔍/¡En tu sombrero!|Nieve alpina ❄️',
+        'Papu, esta noche|¡lancemos faroles!🏮/¡Tu lupa, Papu!|¡Un bicho en el té!/¡Arriba, Papu!|Amanece en las ruinas',
+        '¡Mira, Sana! 🎆|¡Fuegos en Río!/¡Un delfín rosa!|¡Lo fotografié! 📷/¡Ven, Sana!|Hay alpacas 🦙',
+        '¡Samba, Muse! 🎶|¡Bailemos en Río!/¡El tucán posó!|¡Tengo la foto! 📷/¡Mira, Muse!|El cielo en el salar',
+        '¡Rock, vamos a|Machu Picchu! ⛰️/¡En mi diario hay|un mapa del tesoro!🗺️/¡Escucha, Rock!|Tango porteño 🎶',
+        '¡Deep, busquemos|el colibrí de oro!/¡Foto en la línea|del ecuador! 📷/¡Mira, Deep!|¡Bailan patas azules!'
+      ],
+      'zh-TW': [
+        '帕普，春天來了🌸|來拍櫻花和富士山吧！/便當做好了🍙|探險時帶著吧！/帕普的筆記本裡|藏了一片楓葉🍁',
+        '帕普，快看🌈|夏威夷的雙彩虹！/相機準備好了嗎？|阿拉斯加的極光！/帕普，一人一半！|莓果派來囉🥧',
+        '帕普，來巴黎|拍夜景吧📷/古堡的暗門🏰|拿出放大鏡吧！/帕普的帽子上|有阿爾卑斯山的雪❄️',
+        '帕普，今晚一起|放天燈吧🏮/借我放大鏡🔍|茶葉上有小蟲！/帕普，起床囉！|去遺跡看日出吧',
+        '莎娜，快看！|里約的煙火🎆/粉紅海豚📷|我在亞馬遜拍到了！/莎娜，一起去|看羊駝吧🦙',
+        '繆思，來里約|跳森巴舞吧🎶/我一舉起相機📷|巨嘴鳥就擺好姿勢！/繆思，快看！|鹽湖映著天空✨',
+        '洛克，下一站|馬丘比丘⛰️/翻開舊筆記本|發現了藏寶圖🗺️/洛克，聽聽看！|布宜諾斯艾利斯的探戈🎶',
+        '迪普，一起去|找黃金蜂鳥吧！/跨過赤道📷|拍張紀念照吧！/迪普，快看！|藍腳的鳥在跳舞！'
+      ],
+      'zh-CN': [
+        '帕普，春天来了🌸|来拍樱花和富士山吧！/便当做好了🍙|探险时带上吧！/帕普的笔记本里|夹了一片枫叶🍁',
+        '帕普，快看🌈|夏威夷的双彩虹！/相机准备好了吗？|阿拉斯加的极光！/帕普，一人一半！|莓果派来啦🥧',
+        '帕普，来巴黎|拍夜景吧📷/古堡的暗门🏰|拿出放大镜吧！/帕普的帽子上|有阿尔卑斯山的雪❄️',
+        '帕普，今晚一起|放天灯吧🏮/借我放大镜🔍|茶叶上有小虫！/帕普，起床啦！|去遗迹看日出吧',
+        '莎娜，快看！|里约的烟花🎆/粉红海豚📷|我在亚马孙拍到了！/莎娜，一起去|看羊驼吧🦙',
+        '缪斯，来里约|跳桑巴舞吧🎶/我一举起相机📷|巨嘴鸟就摆好姿势！/缪斯，快看！|盐湖映着天空✨',
+        '洛克，下一站|马丘比丘⛰️/翻开旧笔记本|发现了藏宝图🗺️/洛克，听听看！|布宜诺斯艾利斯的探戈🎶',
+        '迪普，一起去|找黄金蜂鸟吧！/跨过赤道📷|拍张纪念照吧！/迪普，快看！|蓝脚的鸟在跳舞！'
+      ]
+    };
+    const routes = ['sana','muse','rock','deep'];
+    return friends.map(f=>{
+      const incoming=home==='papu';
+      const i=routes.indexOf(incoming?f.k:home);
+      if(i<0 || (!incoming && f.k!=='papu')) return f;
+      const extra=(Array.isArray(messages[lang])?messages[lang]:messages.en)[incoming?i:i+4].split('/').map(line=>line.split('|'));
+      const previous=incoming && f.k!=='deep' ? f.lines : [];
+      return {...f,lines:extra.concat(previous)};
+    });
+  }
+
   // Match the existing source game's purchase entitlement (same origin/browser).
   const rareEntitlements={"papu":["sao8_south_america_papu_unlock","108b0603bad3ab426fa02f82e77868ed186755fcc64a299c3aa4bd8a653807d9"],"muse":["sao8_usamuse_unlock","073e50cab2a45694c504edef1ce66fedde827a68f3160d22bcfa28ccb2d351d2"],"sana":["sao8_japansana_unlock","e128caffbdeb8823f3064df048a2dee0fc084d17c4a7931cb537856a01b95ca8"],"rock":["sao8_europe_rock_unlock","7c58ab42dfc325d6ec9f16100e223c6efb22d510295d50800facb81736a57ee5"],"deep":["sao8_asia_deep_unlock","1a59b062139ecfcfd81ffa1c2ec1e7a87f5a83651946ba493034b047b4fd29fb"]};
   function rareUnlocked(sender){
@@ -53,6 +132,7 @@
     C={site:papu?'south-america-papu':'asia-deep',titleSel:'#deepTitle',friendKeys:papu?['sana','muse','rock','deep']:['sana','muse','rock','papu']};
     EN=location.pathname.endsWith('/en.html');
     window.deepGiftAlbum=giftAlbum;
+    window.papuVisitors=papuVisitors;
     return;
   }
   if(['usa-muse','japan-sana','europe-rock'].includes(C.site)&&Array.isArray(C.friendKeys)&&!C.friendKeys.includes('papu')) C.friendKeys=[...C.friendKeys,'papu'];
@@ -1134,7 +1214,7 @@
     var album = ['usa-muse','japan-sana','europe-rock'].includes(C.site) ? giftAlbum(art,giftCatalog) : null;
     var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
-    var order = FR().slice(); var s0 = Math.floor(Math.random()*order.length);
+    var order = papuVisitors(FR()); var s0 = Math.floor(Math.random()*order.length);
     order = order.slice(s0).concat(order.slice(0, s0));
     if (force) { var fi = order.map(function(x){return x.k;}).indexOf(force); if (fi > 0) order = order.slice(fi).concat(order.slice(0, fi)); }
     var box = document.createElement("div"); box.id = "tbFriend"; box.setAttribute("role","complementary"); box.setAttribute("aria-label", EN ? "A friend from another map quiz" : "他シリーズの友達");

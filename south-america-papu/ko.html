@@ -3188,7 +3188,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   var art=document.querySelector("#deepTitle .deep-art"), title=document.getElementById("deepTitle"); if(!art||!title) return;
   var force=(location.search.match(/[?&]friend=(\w+)/)||[])[1];
   if(/[?&]gift=1/.test(location.search)) GIFT_RATE=1;
-  var order=FRIENDS.slice(); var start=Math.floor(Math.random()*order.length);
+  var order=window.papuVisitors ? window.papuVisitors(FRIENDS) : FRIENDS.slice(); var start=Math.floor(Math.random()*order.length);
   order=order.slice(start).concat(order.slice(0,start));
   if(force){ var fi=order.map(function(x){return x.k;}).indexOf(force); if(fi>0) order=order.slice(fi).concat(order.slice(0,fi)); }
   var turn=0, lastLine={}, timer=null, hideTimer=null;
