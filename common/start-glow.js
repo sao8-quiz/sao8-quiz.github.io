@@ -462,3 +462,114 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   meta.content=name;
  }
 })();
+
+/* Open the character's own wardrobe from the title, below the language selector. */
+(()=>{
+  function mount(){
+    const config={
+      'japan-sana':['sana','sanaHanger','sanaCloset'],
+      'usa-muse':['muse','hanger','closet'],
+      'europe-rock':['rock','rockDress','rockWardrobeDialog'],
+      'asia-deep':['deep','deepDress','deepCloset']
+    }[location.pathname.split('/')[1]];
+    if(!config)return;
+    const [who,sourceId,dialogId]=config;
+    const byId=id=>document.getElementById(id);
+    const title=byId(who+'Title'),source=byId(sourceId),dialog=byId(dialogId);
+    const stage=title?.querySelector('.'+(who==='deep'?'deep-art':who+'-splash'));
+    if(!stage||!source||!dialog||byId('quizTitleDress'))return;
+    const button=document.createElement('button');
+    button.id='quizTitleDress';
+    button.type='button';
+    button.title=source.title||source.getAttribute('aria-label')||'着せ替え';
+    button.setAttribute('aria-label',source.getAttribute('aria-label')||button.title);
+    button.setAttribute('aria-controls',dialog.id);
+    button.setAttribute('aria-haspopup','dialog');
+    button.append(source.querySelector('svg').cloneNode(true));
+    const style=document.createElement('style');
+    style.textContent=`
+      #quizTitleDress{
+        position:absolute;z-index:7;right:3%;top:9.2%;display:grid;place-items:center;
+        box-sizing:border-box;width:clamp(36px,8cqw,54px);height:auto;aspect-ratio:1;
+        padding:0;margin:0;border-radius:50%;border:1px solid #ecd393;
+        background:linear-gradient(#195576,#091d42);color:#fff0c8;
+        cursor:pointer;touch-action:manipulation;box-shadow:0 2px 5px #0006
+      }
+      #quizTitleDress svg{width:70%;height:70%;pointer-events:none}
+      #quizTitleDress:focus-visible{outline:3px solid white;outline-offset:2px}
+      #quizTitleDress:active{filter:brightness(1.25)}
+      dialog[data-title-wardrobe][open]{visibility:visible!important;pointer-events:auto!important}
+    `;
+    document.head.append(style);
+    stage.append(button);
+
+    // Rock normally attaches the wardrobe handlers only after entering a quiz.
+    function firstRockMenu(){
+      const options=['Black','Purple','Maid'].map(key=>byId('rockWardrobe'+key));
+      const paid=hasRockPurchase();
+      const allowed=[true,paid,paid&&rockWardrobe.maidClear];
+      const selected=rockTitleMaidSelected()?2:rockTitlePurpleSelected()?1:0;
+      const controls=new AbortController();
+      const action=options[0].textContent;
+      const original=options.map(item=>[item.textContent,item.disabled]);
+      const listen=(el,fn)=>el.addEventListener('click',fn,{signal:controls.signal});
+      options.forEach((item,i)=>{
+        item.disabled=!allowed[i];
+        if(!allowed[i])return;
+        item.textContent=(selected===i?'✓ ':'')+action;
+        listen(item,()=>{
+          try{localStorage.setItem('rockCostume',String(i))}catch{}
+          dialog.close();
+        });
+      });
+      listen(byId('rockWardrobeClose'),()=>dialog.close());
+      dialog.addEventListener('close',()=>{
+        controls.abort();
+        options.forEach((item,i)=>{[item.textContent,item.disabled]=original[i]});
+      },{once:true});
+      dialog.showModal();
+    }
+    button.addEventListener('click',event=>{
+      event.stopPropagation();
+      if(dialog.open||title.hidden)return;
+      const details=who==='muse'?byId('suitList')?.closest('details'):null;
+      const wasOpen=details?.open;
+      if(details)details.open=true;
+      dialog.dataset.titleWardrobe='';
+      if(who==='rock'&&!window.rockGameInitialized){
+        firstRockMenu();
+      }else{
+        source.click();
+        // Sana registers its native wardrobe on first resume. Return before paint.
+        if(who==='sana'&&!dialog.open){
+          byId('sanaStart').click();
+          if(title.hidden)byId('sanaTitleBack').click();
+          source.click();
+        }
+      }
+      if(!dialog.open){delete dialog.dataset.titleWardrobe;if(details)details.open=wasOpen;return}
+      // A modal inside a display:none game panel needs a visible parent.
+      let marker;
+      if(!dialog.getClientRects().length){
+        marker=document.createComment('wardrobe');
+        dialog.before(marker);
+        document.body.append(dialog);
+        if(!dialog.open)dialog.showModal();
+      }
+      if(details)details.scrollIntoView({block:'nearest'});
+      dialog.addEventListener('close',()=>{
+        if(marker)marker.replaceWith(dialog);
+        delete dialog.dataset.titleWardrobe;
+        if(details)details.open=wasOpen;
+        if(title.hidden)return;
+        if(who==='rock'){resetRockTitleDefault();updateRockTitlePurchase()}
+        if(who==='sana')window.sanaTitleController.show();
+        if(who==='muse')window.museTitleController.show();
+        if(who==='deep')byId('deepBack').click();
+        button.focus({preventScroll:true});
+      },{once:true});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+  else mount();
+})();
