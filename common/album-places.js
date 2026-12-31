@@ -35,6 +35,10 @@ window.albumPlaces = {
     [
       "ニューヨーク・自由の女神",
       "フランスからアメリカに贈られた自由の女神は、1886年に除幕されました。\n右手のたいまつは、世界を照らす自由の光を表しています。\n1984年に世界文化遺産に登録されました。"
+    ],
+    [
+      "イタリア・ヴェネツィア",
+      "100を超える島々からなる水の都、ヴェネツィア。\n運河を行き交うゴンドラは伝統的な手こぎ舟です。\n1987年に周辺の潟とともに世界文化遺産に登録されました。"
     ]
   ],
   "en": [
@@ -73,6 +77,10 @@ window.albumPlaces = {
     [
       "New York · Statue of Liberty",
       "A gift from France to the United States, the statue was unveiled in 1886.\nThe torch in her right hand represents liberty lighting the world.\nUNESCO listed the statue as a World Heritage Site in 1984."
+    ],
+    [
+      "Italy · Venice",
+      "Venice is built on more than 100 islands.\nGondolas are traditional boats rowed along its canals.\nVenice and its lagoon joined the UNESCO World Heritage List in 1987."
     ]
   ],
   "ko": [
@@ -111,6 +119,10 @@ window.albumPlaces = {
     [
       "뉴욕 · 자유의 여신상",
       "프랑스가 미국에 선물한 자유의 여신상은 1886년에 공개됐어요.\n오른손의 횃불은 세상을 밝히는 자유의 빛을 상징해요.\n1984년 유네스코 세계문화유산에 등재됐어요."
+    ],
+    [
+      "이탈리아 · 베네치아",
+      "베네치아는 100개가 넘는 섬으로 이루어진 물의 도시예요.\n운하를 오가는 곤돌라는 노를 저어 움직이는 전통 배예요.\n1987년 주변 석호와 함께 유네스코 세계문화유산에 등재됐어요."
     ]
   ],
   "zh-TW": [
@@ -149,6 +161,10 @@ window.albumPlaces = {
     [
       "紐約・自由女神像",
       "法國贈給美國的自由女神像於1886年揭幕。\n女神右手的火炬象徵照亮世界的自由之光。\n1984年列入世界文化遺產。"
+    ],
+    [
+      "義大利・威尼斯",
+      "水都威尼斯由一百多座島嶼組成。\n穿梭運河的貢多拉是傳統的手划船。\n威尼斯及其潟湖於1987年列入世界文化遺產。"
     ]
   ],
   "zh-CN": [
@@ -187,6 +203,10 @@ window.albumPlaces = {
     [
       "纽约・自由女神像",
       "法国赠给美国的自由女神像于1886年揭幕。\n女神右手的火炬象征照亮世界的自由之光。\n1984年列入世界文化遗产。"
+    ],
+    [
+      "意大利・威尼斯",
+      "水城威尼斯由一百多座岛屿组成。\n穿梭运河的贡多拉是传统的手划船。\n威尼斯及其潟湖于1987年列入世界文化遗产。"
     ]
   ],
   "es": [
@@ -225,6 +245,10 @@ window.albumPlaces = {
     [
       "Nueva York · Estatua de la Libertad",
       "La estatua, regalo de Francia a Estados Unidos, se inauguró en 1886.\nLa antorcha de su mano derecha simboliza la libertad que ilumina el mundo.\nEs Patrimonio Mundial de la UNESCO desde 1984."
+    ],
+    [
+      "Italia · Venecia",
+      "Venecia se alza sobre más de cien islas.\nLas góndolas son embarcaciones tradicionales de remo que recorren sus canales.\nVenecia y su laguna son Patrimonio Mundial de la UNESCO desde 1987."
     ]
   ],
   "pt-BR": [
@@ -263,6 +287,10 @@ window.albumPlaces = {
     [
       "Nova York · Estátua da Liberdade",
       "A estátua, presente da França aos Estados Unidos, foi inaugurada em 1886.\nA tocha na mão direita simboliza a liberdade iluminando o mundo.\nÉ Patrimônio Mundial da UNESCO desde 1984."
+    ],
+    [
+      "Itália · Veneza",
+      "Veneza foi construída sobre mais de cem ilhas.\nAs gôndolas são barcos tradicionais a remo que percorrem os canais.\nVeneza e sua lagoa são Patrimônio Mundial da UNESCO desde 1987."
     ]
   ],
   "fr": [
@@ -301,6 +329,10 @@ window.albumPlaces = {
     [
       "New York · Statue de la Liberté",
       "Offerte par la France aux États-Unis, la statue a été inaugurée en 1886.\nLe flambeau dans sa main droite symbolise la liberté éclairant le monde.\nElle est inscrite au patrimoine mondial de l’UNESCO depuis 1984."
+    ],
+    [
+      "Italie · Venise",
+      "Venise s’étend sur plus de cent îles.\nLes gondoles qui sillonnent ses canaux sont des barques traditionnelles à rame.\nVenise et sa lagune sont inscrites au patrimoine mondial de l’UNESCO depuis 1987."
     ]
   ],
   "de": [
@@ -339,6 +371,10 @@ window.albumPlaces = {
     [
       "New York · Freiheitsstatue",
       "Die Statue war ein Geschenk Frankreichs an die USA und wurde 1886 eingeweiht.\nDie Fackel in ihrer rechten Hand steht für die Freiheit, die die Welt erhellt.\nSeit 1984 gehört die Statue zum UNESCO-Weltkulturerbe."
+    ],
+    [
+      "Italien · Venedig",
+      "Venedig erstreckt sich über mehr als hundert Inseln.\nAuf den Kanälen fahren Gondeln, die traditionellen venezianischen Ruderboote.\nVenedig und seine Lagune gehören seit 1987 zum UNESCO-Weltkulturerbe."
     ]
   ],
   "it": [
@@ -377,6 +413,10 @@ window.albumPlaces = {
     [
       "New York · Statua della Libertà",
       "La statua, dono della Francia agli Stati Uniti, fu inaugurata nel 1886.\nLa fiaccola nella mano destra simboleggia la libertà che illumina il mondo.\nDal 1984 è patrimonio mondiale dell’UNESCO."
+    ],
+    [
+      "Italia · Venezia",
+      "Venezia sorge su più di cento isole.\nLe gondole che percorrono i canali sono tradizionali imbarcazioni a remi.\nVenezia e la sua laguna sono patrimonio mondiale dell’UNESCO dal 1987."
     ]
   ],
   "id": [
@@ -415,6 +455,10 @@ window.albumPlaces = {
     [
       "New York · Patung Liberty",
       "Patung hadiah dari Prancis untuk Amerika Serikat ini diresmikan pada 1886.\nObor di tangan kanannya melambangkan kebebasan yang menerangi dunia.\nPatung ini menjadi Situs Warisan Dunia UNESCO pada 1984."
+    ],
+    [
+      "Italia · Venesia",
+      "Venesia dibangun di atas lebih dari seratus pulau.\nGondola adalah perahu dayung tradisional yang menyusuri kanal-kanalnya.\nVenesia dan lagunanya menjadi Situs Warisan Dunia UNESCO pada 1987."
     ]
   ],
   "vi": [
@@ -453,6 +497,10 @@ window.albumPlaces = {
     [
       "New York · Tượng Nữ thần Tự do",
       "Bức tượng là món quà của Pháp dành cho Hoa Kỳ, được khánh thành năm 1886.\nNgọn đuốc trên tay phải tượng trưng cho ánh sáng tự do soi khắp thế giới.\nUNESCO công nhận bức tượng là Di sản Thế giới năm 1984."
+    ],
+    [
+      "Ý · Venice",
+      "Venice trải rộng trên hơn 100 hòn đảo.\nGondola là loại thuyền chèo truyền thống trên những con kênh ở đây.\nNăm 1987, UNESCO công nhận Venice và đầm phá bao quanh là Di sản Thế giới."
     ]
   ]
 };

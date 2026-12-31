@@ -34,8 +34,10 @@
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape' && !list.hidden){toggle(false);button.focus();}
   });
-  const label=window.mountTravelPlayer({button,trips:[trip],locale,list});
+  const [veniceName,veniceCaption]=(window.albumPlaces[locale]||window.albumPlaces.en)[9];
+  const venice={name:veniceName,caption:()=>veniceCaption,poster:'rock-venice.webp',src:'rock-venice.mp4'};
+  const label=window.mountTravelPlayer({button,trips:[venice,trip],locale,list});
   heading.textContent=button.firstElementChild.textContent=label;
-  const nameElement=list.querySelector('.trip strong');
-  nameElement.textContent=trip.shortName;
+  venice.card.querySelector('strong').textContent=veniceName.split(/ *[・·] */).pop();
+  trip.card.querySelector('strong').textContent=trip.shortName;
 })();
