@@ -466,6 +466,14 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
 /* Open the character's own wardrobe from the title, below the language selector. */
 (()=>{
   function mount(){
+    // Older localized Papu titles still toggle hidden when refreshing the outfit.
+    const papu=document.getElementById('papuTitleDress');
+    if(papu){
+      const reveal=()=>{if(papu.hidden)papu.hidden=false};
+      reveal();
+      new MutationObserver(reveal).observe(papu,{attributes:true,attributeFilter:['hidden']});
+      return;
+    }
     const config={
       'japan-sana':['sana','sanaHanger','sanaCloset'],
       'usa-muse':['muse','hanger','closet'],
@@ -556,7 +564,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
         document.body.append(dialog);
         if(!dialog.open)dialog.showModal();
       }
-      if(details)details.scrollIntoView({block:'nearest'});
+      if(details)requestAnimationFrame(()=>{if(dialog.open)details.scrollIntoView({block:'start'})});
       dialog.addEventListener('close',()=>{
         if(marker)marker.replaceWith(dialog);
         delete dialog.dataset.titleWardrobe;
@@ -572,4 +580,84 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
   else mount();
+})();
+
+/* Costume cards use each quiz's own map artwork. */
+(()=>{
+  const game=location.pathname.split('/')[1];
+  const css={
+    'japan-sana':`
+      #sanaCloset{width:min(96vw,490px);padding:12px}
+      #sanaLookList{gap:6px}
+      #sanaLookList .sana-look{display:flex;flex-direction:column;grid-column:auto;align-items:center;justify-content:start;text-align:center;gap:4px;padding:6px 2px;font-size:clamp(11px,3vw,14px);overflow-wrap:anywhere;min-width:0}
+      #sanaLookList .sana-look img{width:100%;height:clamp(70px,12svh,112px);object-fit:contain}
+      #sanaLookList .sana-check{font-size:clamp(10px,2.7vw,12px);line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+      #sanaLookList .miko-mystery{align-self:center;max-width:95%;margin:auto 0 0}
+    `,
+    'europe-rock':`
+      #rockWardrobeDialog[open]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(96vw,490px);padding:10px}
+      #rockWardrobeDialog h2,#rockWardrobeClose{grid-column:1/-1}
+      #rockWardrobeDialog .rock-wardrobe-row{display:flex;flex-direction:column;gap:4px;text-align:center;margin:0;min-width:0;padding:6px 2px;overflow-wrap:anywhere}
+      #rockWardrobeDialog .rock-wardrobe-row img{object-fit:contain;object-position:center;height:clamp(70px,12svh,112px)}
+      #rockWardrobeDialog .rock-wardrobe-row>div{display:flex;flex:1;flex-direction:column;width:100%}
+      #rockWardrobeDialog strong{font-size:clamp(11px,3vw,14px)}
+      #rockWardrobeDialog .rock-wardrobe-status{font-size:clamp(10px,2.7vw,12px)}
+      #rockWardrobeDialog .rock-wardrobe-row button{margin-top:auto;padding:5px 1px;white-space:normal}
+    `,
+    'asia-deep':`
+      #deepLooks>button{justify-content:flex-start;text-align:center;min-width:0;overflow-wrap:anywhere}
+      #deepLooks>button>span{flex-shrink:0}
+      #deepLooks>button>strong{white-space:normal}
+    `,
+    'usa-muse':`
+      #closet{width:min(96vw,490px);padding:12px;box-sizing:border-box}
+      #suitList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px}
+      #suitList button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;margin:0;padding:6px 2px;border:1px solid var(--line,#a5b8c9);background:var(--surface-2,#eef6ff);color:var(--ink,#16315d);font-size:clamp(11px,3vw,14px);white-space:normal;overflow-wrap:anywhere}
+      #suitList button[aria-pressed=true]{background:#dfedff;color:#16315d;box-shadow:inset 0 0 0 2px #2063bb}
+      #suitList button:disabled{opacity:1;cursor:default}
+      #suitList button:disabled svg{filter:saturate(.55)}
+      #suitList button>svg{display:block;width:100%;height:clamp(70px,11svh,102px);pointer-events:none}
+      #suitList small{font-size:clamp(10px,2.7vw,12px);line-height:1.4}
+      #suitList button:last-child:nth-child(7){grid-column:2}
+    `
+  }[game];
+  if(!css)return;
+  const style=document.createElement('style');
+  style.textContent=css;
+  document.head.append(style);
+  if(game!=='usa-muse')return;
+  const list=document.getElementById('suitList');
+  if(!list)return;
+  const ns='http://www.w3.org/2000/svg';
+  const cells=[-1,1,0,6,4,5,-2];
+  function portraits(){
+    Array.from(list.children).forEach((button,i)=>{
+      const cell=cells[i];
+      if(cell==null||button.querySelector('svg'))return;
+      const src=document.getElementById(cell===-1?'yaySheet':cell===-2?'museCheerSuit':'localPic');
+      if(!src)return;
+      const svg=document.createElementNS(ns,'svg'),pic=document.createElementNS(ns,'image');
+      const w=cell===-1?2172:cell===-2?206:1254;
+      const h=cell===-1?724:cell===-2?212:1254;
+      svg.setAttribute('viewBox',cell===-1?'1547 0 471 724':cell===-2?'0 0 206 212':[(cell%3)*418,Math.floor(cell/3)*418,418,418].join(' '));
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+      pic.setAttribute('width',w);pic.setAttribute('height',h);
+      pic.setAttribute('href',src.getAttribute('href'));
+      svg.append(pic);
+      // Clip to the selected cell even in a non-square card.
+      const frame=document.createElementNS(ns,'svg');
+      frame.setAttribute('viewBox',svg.getAttribute('viewBox'));
+      frame.setAttribute('aria-hidden','true');
+      const [x,y,width,height]=svg.getAttribute('viewBox').split(' ');
+      for(const [k,v] of Object.entries({x,y,width,height,overflow:'hidden'}))svg.setAttribute(k,v);
+      frame.append(svg);
+      const [name,...hint]=button.textContent.split('　');
+      const label=document.createElement('span');label.textContent=name;
+      button.replaceChildren(frame,label);
+      if(hint.length){const small=document.createElement('small');small.textContent=hint.join('　');button.append(small)}
+    });
+  }
+  new MutationObserver(portraits).observe(list,{childList:true});
+  portraits();
 })();
