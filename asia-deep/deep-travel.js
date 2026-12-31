@@ -84,18 +84,18 @@
   back.setAttribute('aria-label',label);
   document.body.append(dialog);
   const messages={
-    ja:['サナちゃんの日本地図クイズの購入版を、このブラウザでアンロックすると観られます。レアお土産の獲得は不要です。','動画を読み込み中…','動画を開けませんでした。もう一度お試しください。'],
-    en:['Unlock the full version of Sana’s Japan map quiz in this browser to watch. No rare souvenir is required.','Loading…','Unable to play. Please try again.'],
-    ko:['이 브라우저에서 사나의 일본 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요. 희귀 기념품은 필요 없어요.','불러오는 중…','다시 시도해 주세요.'],
-    'zh-TW':['在此瀏覽器解鎖 Sana 的日本地圖測驗完整版即可觀看，無需取得稀有紀念品。','載入中…','無法播放，請重試。'],
-    'zh-CN':['在此浏览器解锁 Sana 的日本地图测验完整版即可观看，无需获得稀有纪念品。','加载中…','无法播放，请重试。'],
-    es:['Desbloquea la versión completa del juego de mapas de Japón de Sana en este navegador. No necesitas un recuerdo raro.','Cargando…','No se puede reproducir. Inténtalo de nuevo.'],
-    'pt-BR':['Desbloqueie a versão completa do quiz do Japão da Sana neste navegador. Não é preciso ter uma lembrança rara.','Carregando…','Tente novamente.'],
-    fr:['Débloquez la version complète du quiz du Japon de Sana dans ce navigateur. Aucun souvenir rare requis.','Chargement…','Veuillez réessayer.'],
-    de:['Schalte Sanas Japan-Quiz in diesem Browser als Vollversion frei. Du brauchst kein seltenes Souvenir.','Lädt…','Bitte erneut versuchen.'],
-    it:['Sblocca la versione completa del quiz sul Giappone di Sana in questo browser. Non serve un souvenir raro.','Caricamento…','Riprova.'],
-    id:['Buka versi lengkap kuis peta Jepang Sana di browser ini. Tidak perlu suvenir langka.','Memuat…','Silakan coba lagi.'],
-    vi:['Mở khóa bản đầy đủ trò đố bản đồ Nhật Bản của Sana trong trình duyệt này. Không cần có quà lưu niệm hiếm.','Đang tải…','Vui lòng thử lại.']
+    ja:['サナちゃんの日本地図クイズの購入版を、このブラウザでアンロックすると観られます。','動画を読み込み中…','動画を開けませんでした。もう一度お試しください。'],
+    en:['Unlock the full version of Sana’s Japan map quiz in this browser to watch.','Loading…','Unable to play. Please try again.'],
+    ko:['이 브라우저에서 사나의 일본 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.','불러오는 중…','다시 시도해 주세요.'],
+    'zh-TW':['在此瀏覽器解鎖 Sana 的日本地圖測驗完整版即可觀看。','載入中…','無法播放，請重試。'],
+    'zh-CN':['在此浏览器解锁 Sana 的日本地图测验完整版即可观看。','加载中…','无法播放，请重试。'],
+    es:['Desbloquea la versión completa del juego de mapas de Japón de Sana en este navegador.','Cargando…','No se puede reproducir. Inténtalo de nuevo.'],
+    'pt-BR':['Desbloqueie a versão completa do quiz do Japão da Sana neste navegador.','Carregando…','Tente novamente.'],
+    fr:['Débloquez la version complète du quiz du Japon de Sana dans ce navigateur.','Chargement…','Veuillez réessayer.'],
+    de:['Schalte Sanas Japan-Quiz in diesem Browser als Vollversion frei.','Lädt…','Bitte erneut versuchen.'],
+    it:['Sblocca la versione completa del quiz sul Giappone di Sana in questo browser.','Caricamento…','Riprova.'],
+    id:['Buka versi lengkap kuis peta Jepang Sana di browser ini.','Memuat…','Silakan coba lagi.'],
+    vi:['Mở khóa bản đầy đủ trò đố bản đồ Nhật Bản của Sana trong trình duyệt này.','Đang tải…','Vui lòng thử lại.']
   };
   const [lockedText,loadingText,errorText]=messages[locale] || messages.en;
   const unlocked=()=>window.deepRareUnlocked?.('sana')===true;
