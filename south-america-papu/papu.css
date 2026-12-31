@@ -37,7 +37,7 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 #deepActor#deepActor[data-pose=campfire] .sprite{background-image:url(./papu/campfire.gif)!important}
 #deepActor#deepActor[data-papu-stop] .sprite{background-image:var(--papu-stop)!important}
 /* Use the same standing chibi frame as the map (row 4, column 3). */
-#deepLooks button[data-look] span{
+#deepLooks button[data-look]:not(:is([data-look=inca],[data-look=morpho]):disabled) span{
   width:min(80%,76px,8.8vh);aspect-ratio:4/5;
   background:var(--papu-portrait) 50% 100% / 500% 400% no-repeat!important;
 }
