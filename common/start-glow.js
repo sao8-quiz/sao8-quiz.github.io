@@ -434,7 +434,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(!tw)return;
   const script=document.createElement('script');
-  script.src=new URL('character-tw.js?v=tour3',document.currentScript.src).href;
+  script.src=new URL('character-tw.js?v=tour4',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
 

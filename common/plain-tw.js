@@ -820,8 +820,8 @@ const pattern=new RegExp(Object.keys(parts).sort((a,b)=>b.length-a.length).map(x
 const has=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
 function translate(v){
  const text=translateChinese(v);
- if(!cn)return text;
- return display(text).replace(/(\d+)ヶ国/g,k===2?'$1个国家和地区':'$1个国家').replace('大きさ比較','面积比较');
+ if(!cn)return text.replace(/(\d+)ヶ国/g,k===2?'$1個國家和地區':'$1個國家').replace('大きさ比較','面積比較');
+ return display(text).replace(/(\d+)ヶ国/g,k===2?'$1个国家和地区':'$1个国家').replace('大きさ比较','面积比较');
 }
 function translateChinese(v){
  const t=v.trim();
