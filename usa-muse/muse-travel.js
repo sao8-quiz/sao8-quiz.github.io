@@ -34,7 +34,9 @@
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape' && !list.hidden){toggle(false);button.focus();}
   });
-  const label=window.mountTravelPlayer({button,trips:[trip],locale,list});
+  const [libertyName,libertyCaption]=(window.albumPlaces[locale]||window.albumPlaces.en)[8];
+  const liberty={name:libertyName,caption:()=>libertyCaption,poster:'muse-liberty.webp',src:'muse-liberty.mp4'};
+  const label=window.mountTravelPlayer({button,trips:[liberty,trip],locale,list});
   const help={
     ja:'旅動画から行き先を選ぶと、ミューちゃんの旅を楽しめます。',
     en:'Choose a destination in Travel videos to travel with Mu.',
@@ -56,6 +58,6 @@
   updateHelp();
   document.addEventListener('DOMContentLoaded',updateHelp,{once:true});
   heading.textContent=button.firstElementChild.textContent=label;
-  const nameElement=list.querySelector('.trip strong');
+  const nameElement=trip.card.querySelector('strong');
   nameElement.textContent=trip.shortName;
 })();

@@ -31,6 +31,10 @@ window.albumPlaces = {
     [
       "広島・厳島神社",
       "浴衣で巡る宮島の厳島神社。\n満潮になると、朱塗りの社殿が海に浮かぶように見えます。\n1996年に世界文化遺産に登録されました。"
+    ],
+    [
+      "ニューヨーク・自由の女神",
+      "フランスからアメリカに贈られた自由の女神は、1886年に除幕されました。\n右手のたいまつは、世界を照らす自由の光を表しています。\n1984年に世界文化遺産に登録されました。"
     ]
   ],
   "en": [
@@ -65,6 +69,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Itsukushima Shrine",
       "Sana and Deep explore Miyajima in yukata.\nAt high tide, the shrine’s vermilion halls seem to float on the sea.\nUNESCO listed the shrine as a World Heritage Site in 1996."
+    ],
+    [
+      "New York · Statue of Liberty",
+      "A gift from France to the United States, the statue was unveiled in 1886.\nThe torch in her right hand represents liberty lighting the world.\nUNESCO listed the statue as a World Heritage Site in 1984."
     ]
   ],
   "ko": [
@@ -99,6 +107,10 @@ window.albumPlaces = {
     [
       "히로시마 · 이쓰쿠시마 신사",
       "유카타를 입고 미야지마를 둘러보는 두 사람.\n밀물 때는 붉은 신전이 바다에 떠 있는 듯해요.\n1996년 유네스코 세계문화유산에 등재되었어요."
+    ],
+    [
+      "뉴욕 · 자유의 여신상",
+      "프랑스가 미국에 선물한 자유의 여신상은 1886년에 공개됐어요.\n오른손의 횃불은 세상을 밝히는 자유의 빛을 상징해요.\n1984년 유네스코 세계문화유산에 등재됐어요."
     ]
   ],
   "zh-TW": [
@@ -133,6 +145,10 @@ window.albumPlaces = {
     [
       "廣島・嚴島神社",
       "兩人穿著浴衣漫遊宮島。\n漲潮時，朱紅色的神殿彷彿漂浮在海面上。\n嚴島神社於1996年列入世界文化遺產。"
+    ],
+    [
+      "紐約・自由女神像",
+      "法國贈給美國的自由女神像於1886年揭幕。\n女神右手的火炬象徵照亮世界的自由之光。\n1984年列入世界文化遺產。"
     ]
   ],
   "zh-CN": [
@@ -167,6 +183,10 @@ window.albumPlaces = {
     [
       "广岛・严岛神社",
       "两人穿着浴衣漫游宫岛。\n涨潮时，朱红色的神殿仿佛漂浮在海面上。\n严岛神社于1996年列入世界文化遗产。"
+    ],
+    [
+      "纽约・自由女神像",
+      "法国赠给美国的自由女神像于1886年揭幕。\n女神右手的火炬象征照亮世界的自由之光。\n1984年列入世界文化遗产。"
     ]
   ],
   "es": [
@@ -201,6 +221,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Santuario de Itsukushima",
       "Sana y Deep recorren Miyajima en yukata.\nCon la marea alta, los edificios bermellón parecen flotar sobre el mar.\nEl santuario es Patrimonio Mundial de la UNESCO desde 1996."
+    ],
+    [
+      "Nueva York · Estatua de la Libertad",
+      "La estatua, regalo de Francia a Estados Unidos, se inauguró en 1886.\nLa antorcha de su mano derecha simboliza la libertad que ilumina el mundo.\nEs Patrimonio Mundial de la UNESCO desde 1984."
     ]
   ],
   "pt-BR": [
@@ -235,6 +259,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Santuário de Itsukushima",
       "Sana e Deep passeiam de yukata por Miyajima.\nNa maré alta, os edifícios vermelhos parecem flutuar no mar.\nO santuário é Patrimônio Mundial da UNESCO desde 1996."
+    ],
+    [
+      "Nova York · Estátua da Liberdade",
+      "A estátua, presente da França aos Estados Unidos, foi inaugurada em 1886.\nA tocha na mão direita simboliza a liberdade iluminando o mundo.\nÉ Patrimônio Mundial da UNESCO desde 1984."
     ]
   ],
   "fr": [
@@ -269,6 +297,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Sanctuaire d’Itsukushima",
       "Sana et Deep visitent Miyajima en yukata.\nÀ marée haute, les bâtiments vermillon semblent flotter sur la mer.\nLe sanctuaire est inscrit au patrimoine mondial de l’UNESCO depuis 1996."
+    ],
+    [
+      "New York · Statue de la Liberté",
+      "Offerte par la France aux États-Unis, la statue a été inaugurée en 1886.\nLe flambeau dans sa main droite symbolise la liberté éclairant le monde.\nElle est inscrite au patrimoine mondial de l’UNESCO depuis 1984."
     ]
   ],
   "de": [
@@ -303,6 +335,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Itsukushima-Schrein",
       "Sana und Deep erkunden Miyajima im Yukata.\nBei Flut scheinen die zinnoberroten Hallen auf dem Meer zu schweben.\nSeit 1996 zählt der Schrein zum UNESCO-Weltkulturerbe."
+    ],
+    [
+      "New York · Freiheitsstatue",
+      "Die Statue war ein Geschenk Frankreichs an die USA und wurde 1886 eingeweiht.\nDie Fackel in ihrer rechten Hand steht für die Freiheit, die die Welt erhellt.\nSeit 1984 gehört die Statue zum UNESCO-Weltkulturerbe."
     ]
   ],
   "it": [
@@ -337,6 +373,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Santuario di Itsukushima",
       "Sana e Deep visitano Miyajima in yukata.\nCon l’alta marea gli edifici vermigli sembrano galleggiare sul mare.\nIl santuario è patrimonio mondiale dell’UNESCO dal 1996."
+    ],
+    [
+      "New York · Statua della Libertà",
+      "La statua, dono della Francia agli Stati Uniti, fu inaugurata nel 1886.\nLa fiaccola nella mano destra simboleggia la libertà che illumina il mondo.\nDal 1984 è patrimonio mondiale dell’UNESCO."
     ]
   ],
   "id": [
@@ -371,6 +411,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Kuil Itsukushima",
       "Sana dan Deep menjelajahi Miyajima dengan mengenakan yukata.\nSaat air pasang, bangunan merah kuil tampak terapung di laut.\nKuil ini menjadi Situs Warisan Dunia UNESCO pada 1996."
+    ],
+    [
+      "New York · Patung Liberty",
+      "Patung hadiah dari Prancis untuk Amerika Serikat ini diresmikan pada 1886.\nObor di tangan kanannya melambangkan kebebasan yang menerangi dunia.\nPatung ini menjadi Situs Warisan Dunia UNESCO pada 1984."
     ]
   ],
   "vi": [
@@ -405,6 +449,10 @@ window.albumPlaces = {
     [
       "Hiroshima · Đền Itsukushima",
       "Sana và Deep mặc yukata dạo quanh Miyajima.\nKhi thủy triều lên, những điện thờ đỏ son như nổi trên biển.\nUNESCO ghi danh ngôi đền là Di sản Thế giới năm 1996."
+    ],
+    [
+      "New York · Tượng Nữ thần Tự do",
+      "Bức tượng là món quà của Pháp dành cho Hoa Kỳ, được khánh thành năm 1886.\nNgọn đuốc trên tay phải tượng trưng cho ánh sáng tự do soi khắp thế giới.\nUNESCO công nhận bức tượng là Di sản Thế giới năm 1984."
     ]
   ]
 };
