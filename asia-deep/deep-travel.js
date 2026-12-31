@@ -52,12 +52,16 @@
   dialog.id='deepTravelPicker';
   dialog.setAttribute('aria-labelledby','deepTravelHeading');
   dialog.innerHTML=`
-    <header><button type="button" hidden>←</button><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
-    <section class="trips"></section>
+    <header><button type="button">←</button><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
     <video controls playsinline hidden preload="none" aria-describedby="deepTravelNote"></video>
     <p id="deepTravelNote" hidden></p>`;
   const [back,heading,close]=dialog.querySelector('header').children;
-  const list=dialog.querySelector('.trips');
+  const list=document.getElementById('deepTravelPanel');
+  const listTitle=document.createElement('strong');
+  listTitle.className='travel-heading';
+  listTitle.textContent=label;
+  list.append(listTitle);
+  let selectedCard;
   const video=dialog.querySelector('video');
   const note=dialog.querySelector('p');
   close.setAttribute('aria-label',closeLabel);
@@ -68,25 +72,20 @@
     video.removeAttribute('src');
     video.load();
   }
-  function showList(){
-    heading.textContent=label;
-    list.hidden=false;
-    video.hidden=note.hidden=back.hidden=true;
-    dialog.scrollTop=0;
-  }
   for (const trip of trips){
     const card=document.createElement('button');
     card.type='button';
-    card.className='trip';
-    card.innerHTML='<img loading="lazy" alt="" width="900" height="600"><span><b></b><small>▶ 0:10</small></span>';
+    card.className='deep-pop-card trip';
+    card.setAttribute('aria-haspopup','dialog');
+    card.innerHTML='<img loading="lazy" alt="" width="900" height="600"><span class="deep-pop-name"><strong></strong><small>▶ 0:10</small></span>';
     card.querySelector('img').src=trip.poster;
-    card.querySelector('b').textContent=trip.name;
+    card.querySelector('strong').textContent=trip.name.replace('・','・\u200b');
     list.append(card);
     card.onclick=()=>{
       heading.textContent=trip.name;
-      list.hidden=true;
-      back.hidden=false;
-      back.onclick=()=>{stop();showList();card.focus();};
+      selectedCard=card;
+      button.click(); // Close the shared title popover before opening the player.
+      dialog.showModal();
       note.textContent=trip.caption();
       note.hidden=!note.textContent;
       video.hidden=false;
@@ -98,8 +97,15 @@
       video.play().catch(()=>{}); // Native controls remain available.
     };
   }
-  button.onclick=()=>{showList();dialog.showModal();list.firstElementChild.focus();};
+  back.onclick=()=>dialog.close('back');
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
-  dialog.onclose=()=>{stop();button.focus({preventScroll:true});};
+  dialog.onclose=()=>{
+    stop();
+    if(dialog.returnValue==='back'){
+      dialog.returnValue='';
+      button.click();
+      selectedCard.focus({preventScroll:true});
+    }else button.focus({preventScroll:true});
+  };
 })();
