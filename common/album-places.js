@@ -27,6 +27,10 @@ window.albumPlaces = {
     [
       "富士山・河口湖",
       "標高3,776メートルの富士山は日本一高い山。\n風の穏やかな朝、河口湖の湖面に「逆さ富士」が映ることがあります。\n富士山は2013年に世界文化遺産に登録されました。"
+    ],
+    [
+      "広島・厳島神社",
+      "浴衣で巡る宮島の厳島神社。\n満潮になると、朱塗りの社殿が海に浮かぶように見えます。\n1996年に世界文化遺産に登録されました。"
     ]
   ],
   "en": [
@@ -57,6 +61,10 @@ window.albumPlaces = {
     [
       "Mount Fuji · Lake Kawaguchi",
       "At 3,776 metres, Mount Fuji is Japan’s highest peak. On calm mornings, its reflection in Lake Kawaguchi is known as Sakasa Fuji, or “upside-down Fuji”. Fujisan became a UNESCO World Cultural Heritage site in 2013."
+    ],
+    [
+      "Hiroshima · Itsukushima Shrine",
+      "Sana and Deep explore Miyajima in yukata.\nAt high tide, the shrine’s vermilion halls seem to float on the sea.\nUNESCO listed the shrine as a World Heritage Site in 1996."
     ]
   ],
   "ko": [
@@ -87,6 +95,10 @@ window.albumPlaces = {
     [
       "후지산 · 가와구치호",
       "해발 3,776m의 후지산은 일본에서 가장 높은 산이에요. 바람이 잔잔한 아침에는 가와구치호에 거꾸로 비친 후지산을 볼 수 있어요. 2013년 유네스코 세계문화유산에 등재됐어요."
+    ],
+    [
+      "히로시마 · 이쓰쿠시마 신사",
+      "유카타를 입고 미야지마를 둘러보는 두 사람.\n밀물 때는 붉은 신전이 바다에 떠 있는 듯해요.\n1996년 유네스코 세계문화유산에 등재되었어요."
     ]
   ],
   "zh-TW": [
@@ -117,6 +129,10 @@ window.albumPlaces = {
     [
       "富士山・河口湖",
       "富士山海拔3,776公尺，是日本最高峰。\n清晨風平浪靜時，河口湖有時會映出「逆富士」。\n富士山於2013年列入世界文化遺產。"
+    ],
+    [
+      "廣島・嚴島神社",
+      "兩人穿著浴衣漫遊宮島。\n漲潮時，朱紅色的神殿彷彿漂浮在海面上。\n嚴島神社於1996年列入世界文化遺產。"
     ]
   ],
   "zh-CN": [
@@ -147,6 +163,10 @@ window.albumPlaces = {
     [
       "富士山・河口湖",
       "富士山海拔3,776米，是日本最高峰。\n清晨风平浪静时，河口湖有时会映出“逆富士”。\n富士山于2013年列入世界文化遗产。"
+    ],
+    [
+      "广岛・严岛神社",
+      "两人穿着浴衣漫游宫岛。\n涨潮时，朱红色的神殿仿佛漂浮在海面上。\n严岛神社于1996年列入世界文化遗产。"
     ]
   ],
   "es": [
@@ -177,6 +197,10 @@ window.albumPlaces = {
     [
       "Monte Fuji · Lago Kawaguchi",
       "Con 3.776 m, el Fuji es la montaña más alta de Japón. En las mañanas tranquilas se refleja en el lago Kawaguchi. En 2013 fue inscrito en la Lista del Patrimonio Mundial como bien cultural."
+    ],
+    [
+      "Hiroshima · Santuario de Itsukushima",
+      "Sana y Deep recorren Miyajima en yukata.\nCon la marea alta, los edificios bermellón parecen flotar sobre el mar.\nEl santuario es Patrimonio Mundial de la UNESCO desde 1996."
     ]
   ],
   "pt-BR": [
@@ -207,6 +231,10 @@ window.albumPlaces = {
     [
       "Monte Fuji · Lago Kawaguchi",
       "Com 3.776 m, o Fuji é a montanha mais alta do Japão. Nas manhãs sem vento, é possível ver seu reflexo no lago Kawaguchi. Em 2013, foi reconhecido como Patrimônio Cultural da Humanidade."
+    ],
+    [
+      "Hiroshima · Santuário de Itsukushima",
+      "Sana e Deep passeiam de yukata por Miyajima.\nNa maré alta, os edifícios vermelhos parecem flutuar no mar.\nO santuário é Patrimônio Mundial da UNESCO desde 1996."
     ]
   ],
   "fr": [
@@ -237,6 +265,10 @@ window.albumPlaces = {
     [
       "Mont Fuji · Lac Kawaguchi",
       "Le mont Fuji culmine à 3 776 m, le point le plus élevé du Japon. Par temps calme, il se reflète le matin dans le lac Kawaguchi. En 2013, il a été inscrit au patrimoine mondial de l’UNESCO comme bien culturel."
+    ],
+    [
+      "Hiroshima · Sanctuaire d’Itsukushima",
+      "Sana et Deep visitent Miyajima en yukata.\nÀ marée haute, les bâtiments vermillon semblent flotter sur la mer.\nLe sanctuaire est inscrit au patrimoine mondial de l’UNESCO depuis 1996."
     ]
   ],
   "de": [
@@ -267,6 +299,10 @@ window.albumPlaces = {
     [
       "Fuji · Kawaguchi-See",
       "Mit 3.776 m ist der Fuji Japans höchster Berg. An windstillen Morgen spiegelt er sich im Kawaguchi-See. Seit 2013 gehört er zum UNESCO-Weltkulturerbe."
+    ],
+    [
+      "Hiroshima · Itsukushima-Schrein",
+      "Sana und Deep erkunden Miyajima im Yukata.\nBei Flut scheinen die zinnoberroten Hallen auf dem Meer zu schweben.\nSeit 1996 zählt der Schrein zum UNESCO-Weltkulturerbe."
     ]
   ],
   "it": [
@@ -297,6 +333,10 @@ window.albumPlaces = {
     [
       "Monte Fuji · Lago Kawaguchi",
       "Con i suoi 3.776 m, il Fuji è la vetta più alta del Giappone. Nelle mattine senza vento si specchia nel lago Kawaguchi. Dal 2013 è patrimonio culturale mondiale dell’UNESCO."
+    ],
+    [
+      "Hiroshima · Santuario di Itsukushima",
+      "Sana e Deep visitano Miyajima in yukata.\nCon l’alta marea gli edifici vermigli sembrano galleggiare sul mare.\nIl santuario è patrimonio mondiale dell’UNESCO dal 1996."
     ]
   ],
   "id": [
@@ -327,6 +367,10 @@ window.albumPlaces = {
     [
       "Gunung Fuji · Danau Kawaguchi",
       "Dengan ketinggian 3.776 m, Fuji adalah gunung tertinggi di Jepang. Pada pagi yang tenang, bayangannya tampak di Danau Kawaguchi. Fuji menjadi Situs Warisan Budaya Dunia UNESCO pada 2013."
+    ],
+    [
+      "Hiroshima · Kuil Itsukushima",
+      "Sana dan Deep menjelajahi Miyajima dengan mengenakan yukata.\nSaat air pasang, bangunan merah kuil tampak terapung di laut.\nKuil ini menjadi Situs Warisan Dunia UNESCO pada 1996."
     ]
   ],
   "vi": [
@@ -357,6 +401,10 @@ window.albumPlaces = {
     [
       "Núi Phú Sĩ · Hồ Kawaguchi",
       "Cao 3.776 m, Phú Sĩ là ngọn núi cao nhất Nhật Bản. Vào những sáng lặng gió, núi in bóng trên hồ Kawaguchi. Năm 2013, núi Phú Sĩ được UNESCO công nhận là Di sản Văn hóa Thế giới."
+    ],
+    [
+      "Hiroshima · Đền Itsukushima",
+      "Sana và Deep mặc yukata dạo quanh Miyajima.\nKhi thủy triều lên, những điện thờ đỏ son như nổi trên biển.\nUNESCO ghi danh ngôi đền là Di sản Thế giới năm 1996."
     ]
   ]
 };

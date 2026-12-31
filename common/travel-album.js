@@ -16,7 +16,7 @@
   const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
   const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
   const [title,short,hint,watch,added,error,close]=copy[lang];
-  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji'];
+  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima'];
   // Lossless, unrotated stills. Protected originals use the same entitlement
   // as the corresponding movie. Only acquired photos persist in IndexedDB.
   const sourceDir=new URL('album-originals/',document.currentScript.src);
@@ -24,6 +24,7 @@
     'deep-kyoto':'sao8_japansana_unlock',
     'muse-canyon':'sao8_asia_deep_unlock',
     'rock-mont':'sao8_asia_deep_unlock',
+    'sana-itsukushima':'sao8_asia_deep_unlock',
     'papu-machu':'sao8_asia_deep_unlock'
   };
   async function original(id){

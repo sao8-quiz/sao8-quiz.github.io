@@ -16,7 +16,7 @@
     'vi':["Pháp · Mont-Saint-Michel", "Rock dẫn Deep đến Mont-Saint-Michel. Khi triều cường lên cao, biển bao quanh đảo. Đảo và vịnh được UNESCO công nhận là Di sản văn hóa thế giới năm 1979.", "Để xem, hãy mở khóa bản đầy đủ trò đố bản đồ châu Á của Deep trong trình duyệt này.", "Đến trò đố bản đồ châu Á của Deep"]
   };
   const [name,caption,lock,linkLabel]=mont[locale] || mont.en;
-  const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'rock-mont.webp',src:'rock-mont.bin',
+  const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'rock-mont.webp',src:'rock-mont.bin?v=soft1',
     friend:'deep',game:'asia-deep',key:'sao8_asia_deep_unlock',position:'travel_mont_saint_michel'};
   const list=document.getElementById('rockTravelPanel');
   const title=button.closest('#rockTitle');

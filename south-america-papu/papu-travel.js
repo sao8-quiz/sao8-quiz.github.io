@@ -16,7 +16,7 @@
     'vi':["Peru · Machu Picchu", "Papu đưa Deep đến Machu Picchu ở Peru. Người Inca xây dựng thành phố này ở độ cao khoảng 2.430 mét. Năm 1983, UNESCO công nhận nơi đây là Di sản thế giới hỗn hợp về văn hóa và thiên nhiên.", "Để xem, hãy mở khóa bản đầy đủ trò đố bản đồ châu Á của Deep trong trình duyệt này.", "Đến trò đố bản đồ châu Á của Deep"]
   };
   const [name,caption,lock,linkLabel]=machu[locale] || machu.en;
-  const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'papu-machu.webp',src:'papu-machu.bin',
+  const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'papu-machu.webp',src:'papu-machu.bin?v=soft1',
     friend:'deep',game:'asia-deep',key:'sao8_asia_deep_unlock',position:'travel_machu_picchu'};
   const list=document.getElementById('deepTravelPanel');
   const heading=document.createElement('strong');
