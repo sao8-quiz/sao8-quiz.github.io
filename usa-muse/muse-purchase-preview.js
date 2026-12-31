@@ -15,7 +15,7 @@
     "限定ポーズ",
     "全50州クリアで\nチア衣装を解放！",
     "ハンガーで着替えよう！",
-    "全モード・全ボイス付き",
+    "全モードを解放",
     "購入版バッジを押すと\nまれに限定ポーズが登場！"
   ],
   "en": [
@@ -24,7 +24,7 @@
     "Secret poses",
     "Clear all 50 states to unlock the cheer outfit!",
     "Use the hanger in the game to change.",
-    "All modes and voices",
+    "All modes",
     "Tap the full version badge for a chance to see a secret pose!"
   ],
   "zh-TW": [
@@ -33,7 +33,7 @@
     "限定姿勢",
     "通關全50州即可解鎖啦啦隊服！",
     "點選遊戲中的衣架換裝！",
-    "所有模式與語音",
+    "所有模式",
     "點選完整版徽章，有機會看到隱藏姿勢！"
   ],
   "zh-CN": [
@@ -42,7 +42,7 @@
     "限定姿势",
     "通关全部50州即可解锁啦啦队服！",
     "点击游戏中的衣架换装！",
-    "所有模式和语音",
+    "所有模式",
     "点击完整版徽章，有机会看到隐藏姿势！"
   ],
   "ko": [
@@ -51,7 +51,7 @@
     "한정 포즈",
     "50개 주를 모두 클리어하면 치어리더복이 열려요!",
     "게임 속 옷걸이를 눌러 갈아입으세요!",
-    "모든 모드와 음성",
+    "모든 모드",
     "정식판 배지를 누르면 가끔 비밀 포즈가 나타나요!"
   ],
   "es": [
@@ -60,7 +60,7 @@
     "Poses secretas",
     "¡Completa los 50 estados para desbloquear el traje de animadora!",
     "Usa la percha del juego para cambiarte.",
-    "Todos los modos y voces",
+    "Todos los modos",
     "Toca la insignia de la versión completa y quizá veas una pose secreta."
   ]
 };

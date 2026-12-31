@@ -173,4 +173,5 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
       selectedCard.focus({preventScroll:true});
     }else button.focus({preventScroll:true});
   };
+  return label;
 };

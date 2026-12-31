@@ -18,5 +18,44 @@
   const [name,caption,lock,linkLabel]=canyon[locale] || canyon.en;
   const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'muse-canyon.webp',src:'muse-canyon.bin',
     friend:'deep',game:'asia-deep',key:'sao8_asia_deep_unlock',position:'travel_grand_canyon'};
-  window.mountTravelPlayer({button,trips:[trip],locale});
+  const list=document.getElementById('museTravelPanel');
+  const title=button.closest('#museTitle');
+  const heading=document.createElement('strong');
+  list.append(heading);
+  function toggle(open){
+    if(open) title.querySelectorAll('details[open]').forEach(menu=>menu.open=false);
+    list.hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+  }
+  button.addEventListener('click',()=>toggle(list.hidden));
+  document.addEventListener('click',event=>{
+    if(!list.hidden && !button.contains(event.target) && !list.contains(event.target)) toggle(false);
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !list.hidden){toggle(false);button.focus();}
+  });
+  const label=window.mountTravelPlayer({button,trips:[trip],locale,list});
+  const help={
+    ja:'旅動画から行き先を選ぶと、ミューちゃんの旅を楽しめます。',
+    en:'Choose a destination in Travel videos to travel with Mu.',
+    ko:'여행 영상에서 목적지를 선택하고 뮤와 함께 떠나 보세요.',
+    'zh-TW':'在旅行影片中選擇目的地，跟著 Mu 去旅行。',
+    'zh-CN':'在旅行视频中选择目的地，跟着 Mu 去旅行。',
+    es:'Elige un destino en Vídeos de viaje para viajar con Mu.',
+    'pt-BR':'Escolha um destino em Vídeos de viagem para viajar com Mu.',
+    fr:'Choisissez une destination dans Vidéos de voyage pour voyager avec Mu.',
+    de:'Wähle unter Reisevideos ein Ziel und reise mit Mu.',
+    it:'Scegli una meta in Video di viaggio per viaggiare con Mu.',
+    id:'Pilih tujuan di Video wisata untuk bepergian bersama Mu.',
+    vi:'Chọn điểm đến trong Video du lịch để cùng Mu đi du lịch.'
+  };
+  function updateHelp(){
+    const note=document.querySelector('[data-muse-travel-help]');
+    if(note) note.textContent=help[locale] || help.en;
+  }
+  updateHelp();
+  document.addEventListener('DOMContentLoaded',updateHelp,{once:true});
+  heading.textContent=button.firstElementChild.textContent=label;
+  const nameElement=list.querySelector('.trip strong');
+  nameElement.textContent=trip.shortName;
 })();
