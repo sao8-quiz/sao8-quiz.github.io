@@ -307,7 +307,7 @@ body.deep-title-open #deepCloset nav{display:none}
 }
 
 /* Match the standing Andes artwork and lift just the open hand over the menu. */
-#deepTitle .deep-art:has(> #deepTitleArt.andes:not(.rare-seat))::after{
+#deepTitle .deep-art:has(> #deepTitleArt.andes[src$="/andes.webp"]:not(.rare-seat))::after{
   content:"";position:absolute;inset:auto -3% 3% auto;width:64%;height:66.4%;
   background:url(./papu/andes.webp) center bottom / contain no-repeat;
   clip-path:inset(17% 74% 66% 0);z-index:3;pointer-events:none;

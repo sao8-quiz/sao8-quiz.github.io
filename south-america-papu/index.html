@@ -784,7 +784,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 #deepTitle #deepFresh span{font-size:clamp(10px,3.6cqw,20px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:0}
 
 </style>
-<link rel="stylesheet" href="./papu.css?v=rio1"><style>
+<link rel="stylesheet" href="./papu.css?v=andes2"><style>
 #feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
 #feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
 #feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
@@ -3590,7 +3590,7 @@ function applyWardrobe(){
   art.classList.toggle('carnival',current==='carnival');
   art.classList.toggle('morpho',current==='morpho');
   art.classList.toggle('inca',current==='inca');
-  art.src=current==='carnival'||current==='morpho'||current==='inca'?'./papu/'+current+'.webp':wearsTango()?tangoArt:seated?seatArt[Number(wearsAndes())]:wearsAndes()?andesArt:lookingBack?lookbackArt:original;
+  art.src=current==='carnival'||current==='morpho'||current==='inca'?'./papu/'+current+'.webp':wearsTango()?tangoArt:seated?seatArt[Number(wearsAndes())]:wearsAndes()?(lookingBack?'./papu/andes-lookback.webp':andesArt):lookingBack?lookbackArt:original;
   art.classList.toggle('andes',wearsAndes());
   if(art.complete&&art.naturalWidth)alignWink();
   poseTap.hidden=false;
@@ -3609,7 +3609,9 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
     return;
   }
   seated=false;
-  if(wearsTango()||wearsAndes()){
+  if(wearsAndes()&&!lookingBack){
+    lookingBack=true;
+  }else if(wearsTango()||wearsAndes()){
     const order=['andes','tango','carnival','inca','morpho'];
     if(motion.currentLook()==='morpho')window.papuFlutter?.(art);
     if(!order.slice(order.indexOf(motion.currentLook())+1).some(key=>motion.selectLook(key)))motion.selectLook('auto');
