@@ -70,6 +70,27 @@
   looks.push({key:'andes',name:andesText[0],min:Infinity});
   const tangoNames={ja:'タンゴドレス',en:'Tango dress',ko:'탱고 드레스',es:'Vestido de tango','zh-TW':'探戈舞裙','zh-CN':'探戈舞裙'};
   looks.push({key:'tango',name:tangoNames[qLang]||tangoNames.en,min:Infinity});
+  const carnivalText=({
+    ja:['リオのカーニバル','購入版で全13問クリア（ミスOK）'],
+    en:['Rio Carnival','Full version: finish all 13, mistakes allowed'],
+    'zh-TW':['里約嘉年華','購買版完成全部13題（可答錯）'],
+    'zh-CN':['里约狂欢节','购买版完成全部13题（可答错）'],
+    ko:['리우 카니발','구매판에서 13문제 완료 (오답 허용)'],
+    es:['Carnaval de Río','Versión completa: termina las 13, se permiten errores'],
+    pt:['Carnaval do Rio','Versão completa: conclua as 13, erros permitidos'],
+    fr:['Carnaval de Rio','Version complète : terminez les 13, erreurs permises'],
+    de:['Karneval in Rio','Vollversion: alle 13 abschließen, Fehler erlaubt'],
+    it:['Carnevale di Rio','Versione completa: completa tutte e 13, errori ammessi'],
+    id:['Karnaval Rio','Versi penuh: selesaikan 13 soal, boleh salah'],
+    vi:['Lễ hội Rio','Bản đầy đủ: hoàn thành 13 câu, được phép sai']
+  })[qLang.split('-')[0]==='pt'?'pt':qLang]||['Rio Carnival','Full version: finish all 13, mistakes allowed'];
+  looks.push({key:'carnival',name:carnivalText[0],min:Infinity});
+  function unlockCarnival(){
+    if(!paid||earned.has('carnival'))return '';
+    earned.add('carnival');
+    saveLook('carnival_clear',1);
+    return carnivalText[0];
+  }
   const prizes={
     ja:['インカの太陽姫','モルフォ蝶のドレス','購入版・逆引き','全13か国・地域をノーミス'],
     en:['Inca Sun Princess','Blue Morpho Dress','Full version · Reverse','All 13 without mistakes'],
@@ -105,7 +126,7 @@
   let wins=0,paid=false,cleared=false,aoDaiCleared=false,look=looks[0],giftTimer;
   function read(k){try{return localStorage.getItem('papu_'+k)}catch{return null}}
   function saveLook(k,v){try{localStorage.setItem('papu_'+k,String(v))}catch{}}
-  function available(item){if(item.level)return paid&&earned.has(item.key);if(item.key==='tango')return paid;if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
+  function available(item){if(item.level||item.key==='carnival')return paid&&earned.has(item.key);if(item.key==='tango')return paid;if(item.key==='andes')return andesCleared;if(item.key==='aoDaiBlack')return aoDaiCleared;if(item.key==='qipao')return paid;return item.key==='sailor'?paid&&cleared:wins>=item.min}
   function selectLook(key){
     const item=looks.find(entry=>entry.key===key);
     if(!item||!available(item))return false;
@@ -115,7 +136,7 @@
   }
   function setupCloset(isPaid,prior,priorFullClear=false){
     paid=isPaid;
-    for(const key of ['inca','morpho'])if(read(key+'_clear')==='1')earned.add(key);
+    for(const key of ['inca','morpho','carnival'])if(read(key+'_clear')==='1')earned.add(key);
     if(paid)try{
       const best=JSON.parse(localStorage.getItem('papu_wq_best_v1')||'{}');
       for(const mode of ['reverseMid','reverse'])if(Number.isFinite(best[mode])&&best[mode]>=0)earnDress(mode);
@@ -169,6 +190,7 @@
       hint.textContent=selected?'✓ 착용 중':!btn.disabled?'입기':special?sailorHint:(item.min-wins)+'문제 더 맞히면 열려요';
       if(item.key==='qipao'||item.key==='tango')hint.textContent=qText[selected?3:paid?2:1];
       if(item.key==='aoDaiBlack')hint.textContent=aoText[selected?3:aoDaiCleared?2:1];
+      if(item.key==='carnival')hint.textContent=btn.disabled?carnivalText[1]:qText[selected?3:2];
       if(item.key==='andes')hint.textContent=andesCleared?qText[selected?3:2]:andesText[1];
       if(item.level){
         if(btn.disabled){
@@ -356,7 +378,7 @@
     actor.removeAttribute('data-q-extra');
     actor.removeAttribute('data-ao-rest');
     delete actor.dataset.sailorExtra;
-    if((look.key==='andes'||look.key==='tango'||look.level)&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
+    if((look.key==='andes'||look.key==='tango'||look.key==='carnival'||look.level)&&name!=='visit'&&!Object.hasOwn(papuFrames,name)){
       actor.dataset.pose=name;
       actor.dataset.papuFrame='';
       actor.classList.remove('hat');
@@ -791,7 +813,7 @@
     if(!active())return;
     actor.dataset.breathing="";
     startHair();
-    if((look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.level))&&!reduced.matches){
+    if((look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.key==='carnival'||look.level))&&!reduced.matches){
       // Reuse the actor's cancellable timers so an answer or a drag takes priority.
       function still(name){
         pose(name,false);
@@ -1007,7 +1029,7 @@
       burst('!',2);
       return;
     }
-    if(presenting||look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.level)){
+    if(presenting||look.key==='auto'||(look.key==='andes'||look.key==='tango'||look.key==='carnival'||look.level)){
       if(taps.length===1){
         const pool=['bow','wave','blush','kiss','photo','wink','thumb','lookback'].filter(p=>p!==lastTap);
         lastTap=pool[Math.floor(Math.random()*pool.length)];
@@ -1127,7 +1149,7 @@
       taps=[];
       if(tour||wasPresenting||!actor.classList.contains("leaving"))rest();
     },
-    answer,earnDress,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
+    answer,earnDress,unlockCarnival,setupCloset,unlockAndes,andesUnlocked:()=>andesCleared,andesReward:()=>andesText[2],unlockSailor,unlockAoDai,aoDaiUnlocked:()=>aoDaiCleared,aoDaiTitle:()=>aoText[0],aoDaiReward:()=>aoText[4],
     tangoUnlocked:()=>paid,selectLook,currentLook:()=>look.key,sailorUnlocked:()=>paid&&cleared,
     clear(){reverseMap=false;canTravel=false;if(active())react('trophy',2600,{big:true,result:true})}
   };

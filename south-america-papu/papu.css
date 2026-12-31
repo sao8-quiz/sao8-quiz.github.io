@@ -224,7 +224,12 @@ body.deep-title-open #deepCloset nav{display:none}
 /* Keep the two goals together on the second row. */
 #deepCloset #deepLooks{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:max-content;min-height:0}
 #deepLooks>button{grid-column:span 2;min-width:0}
-#deepLooks>button:is([data-look=inca],[data-look=morpho]){grid-column:span 3}
+#deepLooks>button[data-look=carnival]{--papu-portrait:url(./papu/carnival-actions.webp)}
+#deepLooks>button:is([data-look=carnival],[data-look=inca],[data-look=morpho]){grid-column:span 2;overflow-wrap:anywhere}
+#deepLooks>button{justify-content:flex-start}
+#deepLooks>button strong{white-space:normal}
+#deepActor#deepActor[data-look=carnival][data-papu-frame] .sprite{background-image:url(./papu/carnival-actions.webp)!important}
+#deepTitle .deep-art #deepTitleArt.carnival{width:54%!important;right:0!important;height:65%!important;bottom:3%!important;object-position:center bottom!important}
 #deepLooks [data-look=inca] span{--papu-portrait:url(./papu/inca-actions.webp)}
 #deepLooks [data-look=morpho] span{--papu-portrait:url(./papu/morpho-actions.webp)}
 /* Locked outfits show only the outline of the standing chibi. */
