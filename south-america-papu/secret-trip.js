@@ -41,7 +41,7 @@ function flyAcross(svg,k,auto){
  stopAdventure();
  const actor=auto?svg.querySelector('#papu-actor'):null;
  const el=document.createElementNS('http://www.w3.org/2000/svg','image');
- const w={condor:180,balloon:158,zip:154,llama:146,jeep:164,raft:159,capy:172,macaw:179,sloth:176,dolphin:197,sunbird:207}[k];
+ const w={condor:180,balloon:158,zip:231,llama:146,jeep:164,raft:159,capy:172,macaw:179,sloth:176,dolphin:197,sunbird:207}[k];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  el.setAttribute('href','adventure/'+k+(reduced?'.webp':'.gif'));
  el.setAttribute('width',w);el.setAttribute('height',w);
