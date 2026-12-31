@@ -29,48 +29,77 @@
     'pt-BR':'Baía de Hạ Long, Vietnã',fr:'Baie d’Hạ Long, Vietnam',de:'Hạ-Long-Bucht, Vietnam',
     it:'Baia di Hạ Long, Vietnam',id:'Teluk Hạ Long, Vietnam',vi:'Vịnh Hạ Long, Việt Nam'
   };
-  const place=destinations[locale] || destinations.en;
+  const festival={
+    ja:['タイ・チェンマイ','タイ北部のイーペン祭りでは、紙のランタン「コムローイ」を夜空に放ちます。不運や悩みを手放し、家族の健康や幸せを願う人もいます。'],
+    en:['Chiang Mai, Thailand','At the Yi Peng festival in northern Thailand, people release paper lanterns called khom loi into the night sky. Some let go of worries and bad luck and wish for health and happiness for their families.'],
+    ko:['태국 치앙마이','태국 북부의 이펭 축제에서는 종이 풍등 ‘콤로이’를 밤하늘에 띄워요. 걱정과 불운을 떠나보내고 가족의 건강과 행복을 비는 사람도 있어요.'],
+    'zh-TW':['泰國・清邁','泰北的伊蓬節期間，人們將稱為「Khom Loi」的紙天燈放上夜空。有人藉此送走煩惱和厄運，祈願家人健康幸福。'],
+    'zh-CN':['泰国·清迈','泰国北部的伊蓬节期间，人们把叫作“Khom Loi”的纸天灯放上夜空。有人借此送走烦恼和厄运，祈愿家人健康幸福。'],
+    es:['Chiang Mai, Tailandia','En la fiesta de Yi Peng, en el norte de Tailandia, se sueltan faroles de papel llamados khom loi. Hay quienes dejan atrás las preocupaciones y la mala suerte y piden salud y felicidad para su familia.'],
+    'pt-BR':['Chiang Mai, Tailândia','No festival Yi Peng, no norte da Tailândia, as pessoas soltam lanternas de papel chamadas khom loi. Algumas deixam para trás as preocupações e o azar e pedem saúde e felicidade para a família.'],
+    fr:['Chiang Mai, Thaïlande','Au festival de Yi Peng, dans le nord de la Thaïlande, on lâche des lanternes en papier appelées khom loi. Certains laissent ainsi partir leurs soucis et la malchance et souhaitent santé et bonheur à leurs proches.'],
+    de:['Chiang Mai, Thailand','Beim Yi-Peng-Fest in Nordthailand steigen Papierlaternen namens Khom Loi in den Nachthimmel. Manche Menschen lassen damit Sorgen und Pech ziehen und wünschen ihren Familien Gesundheit und Glück.'],
+    it:['Chiang Mai, Thailandia','Durante la festa di Yi Peng, nel nord della Thailandia, si fanno volare lanterne di carta chiamate khom loi. C’è chi lascia andare le preoccupazioni e la sfortuna e augura salute e felicità alla propria famiglia.'],
+    id:['Chiang Mai, Thailand','Saat festival Yi Peng di Thailand utara, orang-orang menerbangkan lentera kertas bernama khom loi. Ada yang melepas kekhawatiran dan kesialan sambil memohon kesehatan dan kebahagiaan bagi keluarga.'],
+    vi:['Chiang Mai, Thái Lan','Trong lễ hội Yi Peng ở miền Bắc Thái Lan, người dân thả đèn trời bằng giấy gọi là khom loi. Có người gửi theo đèn những lo âu và vận rủi, cầu chúc gia đình mạnh khỏe, hạnh phúc.']
+  };
+  const [chiangMai,description]=festival[locale] || festival.en;
+  const trips=[
+    {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=2',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
+    {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4',caption:()=>description}
+  ];
   const dialog=document.createElement('dialog');
   dialog.id='deepTravelPicker';
   dialog.setAttribute('aria-labelledby','deepTravelHeading');
   dialog.innerHTML=`
-    <header><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
-    <button class="trip" type="button"><img loading="lazy" alt="" width="900" height="600" src="deep-halong.webp?v=2"><span><b></b><small>▶ 0:10</small></span></button>
+    <header><button type="button" hidden>←</button><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
+    <section class="trips"></section>
     <video controls playsinline hidden preload="none" aria-describedby="deepTravelNote"></video>
     <p id="deepTravelNote" hidden></p>`;
-  const close=dialog.querySelector('header button');
-  const trip=dialog.querySelector('.trip');
+  const [back,heading,close]=dialog.querySelector('header').children;
+  const list=dialog.querySelector('.trips');
   const video=dialog.querySelector('video');
   const note=dialog.querySelector('p');
-  const heading=dialog.querySelector('strong');
-  trip.querySelector('b').textContent=place;
   close.setAttribute('aria-label',closeLabel);
-  video.setAttribute('aria-label',place);
+  back.setAttribute('aria-label',label);
   document.body.append(dialog);
-  button.onclick=()=>{
-    heading.textContent=label;
-    trip.hidden=false;
-    video.hidden=note.hidden=true;
-    dialog.showModal();
-    trip.focus();
-  };
-  trip.onclick=()=>{
-    heading.textContent=place;
-    trip.hidden=true;
-    note.textContent=document.getElementById('deep-halong-caption')?.textContent || '';
-    note.hidden=!note.textContent;
-    video.hidden=false;
-    video.poster='deep-halong.webp?v=2';
-    video.src='deep-halong.mp4?v=2';
-    video.focus();
-    video.play().catch(()=>{}); // Native controls remain available.
-  };
-  close.onclick=()=>dialog.close();
-  dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
-  dialog.onclose=()=>{
+  function stop(){
     video.pause();
     video.removeAttribute('src');
     video.load();
-    button.focus({preventScroll:true});
-  };
+  }
+  function showList(){
+    heading.textContent=label;
+    list.hidden=false;
+    video.hidden=note.hidden=back.hidden=true;
+    dialog.scrollTop=0;
+  }
+  for (const trip of trips){
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='trip';
+    card.innerHTML='<img loading="lazy" alt="" width="900" height="600"><span><b></b><small>▶ 0:10</small></span>';
+    card.querySelector('img').src=trip.poster;
+    card.querySelector('b').textContent=trip.name;
+    list.append(card);
+    card.onclick=()=>{
+      heading.textContent=trip.name;
+      list.hidden=true;
+      back.hidden=false;
+      back.onclick=()=>{stop();showList();card.focus();};
+      note.textContent=trip.caption();
+      note.hidden=!note.textContent;
+      video.hidden=false;
+      video.setAttribute('aria-label',trip.name);
+      video.poster=trip.poster;
+      video.src=trip.src;
+      video.focus({preventScroll:true});
+      dialog.scrollTop=0;
+      video.play().catch(()=>{}); // Native controls remain available.
+    };
+  }
+  button.onclick=()=>{showList();dialog.showModal();list.firstElementChild.focus();};
+  close.onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
+  dialog.onclose=()=>{stop();button.focus({preventScroll:true});};
 })();
