@@ -24,6 +24,20 @@
     id:['Sebelumnya','Berikutnya'],vi:['Ảnh trước','Ảnh sau']
   }[lang];
   const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki'];
+  // The event name identifies the trip even without custom dimensions in GA4.
+  function track(action,id,params={}){
+    if(location.hostname!=='sao8-quiz.github.io' || window.top!==window)return;
+    const tag='G-2HFKTQ0J86';
+    if(window['ga-disable-'+tag] || (id && !ids.includes(id)))return;
+    try{if(localStorage.getItem('sao8_own_visit')==='1')return}catch{}
+    try{
+      const suffix=id?'_'+id.replaceAll('-','_'):'';
+      window.gtag?.('event','travel_'+action+suffix,{
+        send_to:tag, game_id:location.pathname.split('/')[1].replace(/-en$/,''),
+        game_language:lang, ...(id?{trip_id:id}:{}), ...params
+      });
+    }catch{} // Analytics must never interrupt playback or storage.
+  }
   // Lossless, unrotated stills. Protected originals use the same entitlement
   // as the corresponding movie. Only acquired photos persist in IndexedDB.
   const sourceDir=new URL('album-originals/',document.currentScript.src);
@@ -148,6 +162,7 @@
     const go=el(tripButton?'button':'a',watch+' ▶','ta-watch');
     if(tripButton)go.onclick=()=>{dialog.close();if(tripButton.getAttribute('aria-expanded')!=='true')tripButton.click()};
     else go.href='../asia-deep/'+(lang==='ja'?'':lang==='ko'?'ko.html':'en.html?lang='+lang);
+    go.addEventListener('click',()=>track('album_watch'));
     gallery.append(grid,info,go);
     detail=el('div',null,'ta-detail');
     detail.hidden=true;
@@ -159,6 +174,8 @@
     dialog.oncancel=e=>{if(!detail.hidden){e.preventDefault();back.click()}};
     dialog.onclose=()=>{current.remove();if(current===dialog){cleanup();opener?.focus({preventScroll:true})}};
     dialog.showModal();
+    track('album_open',null,{album_entry:origin===tripButton?'menu':
+      origin.classList.contains('ta-notice')?'video':origin.classList.contains('ta-series')?'series':'icon'});
     function update(){
       store().then(rows=>{
         if(!current.open)return;
@@ -178,14 +195,15 @@
         photoButton.ariaLabel=title;
         caption.setAttribute('aria-live','polite');
         let index;
-        function show(i,animate=false){
+        function show(i,method){
           index=(i+slides.length)%slides.length;
           position.textContent=(index+1)+' / '+slides.length;
-          slides[index](animate);
+          slides[index](method==='grid');
+          track('album_view',items[index].id,{album_method:method,photo_count:items.length});
           current.scrollTop=0;
         }
-        prev.onclick=()=>show(index-1);
-        next.onclick=()=>show(index+1);
+        prev.onclick=()=>show(index-1,'previous');
+        next.onclick=()=>show(index+1,'next');
         let start=null,dragged=false;
         photoButton.onpointerdown=e=>{
           if(!e.isPrimary || e.button!==0){
@@ -211,7 +229,7 @@
           start=null;
           if(Math.hypot(dx,dy)>10)dragged=true;
           if(slides.length>1 && Math.abs(dx)>=40 && Math.abs(dx)>1.5*Math.abs(dy)){
-            show(index+(dx<0?1:-1));
+            show(index+(dx<0?1:-1),e.pointerType==='mouse'?'drag':'swipe');
           }
         };
         // Prevent horizontal flings from swallowing the next tap.
@@ -227,7 +245,7 @@
           if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
           e.preventDefault();
           e.stopPropagation();
-          show(index+(e.key==='ArrowLeft'?-1:1));
+          show(index+(e.key==='ArrowLeft'?-1:1),'keyboard');
         };
         for(const [i,item] of items.entries()){
           const [name,description]=places?.[ids.indexOf(item.id)] || [item.name,""];
@@ -275,7 +293,7 @@
             const scroll=current.scrollTop;
             gallery.hidden=true;back.hidden=detail.hidden=false;
             detail.replaceChildren(photoButton,controls,caption);
-            show(i,true);
+            show(i,'grid');
             back.focus({preventScroll:true});
             caption.onclick=back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
@@ -318,15 +336,31 @@
     notice.setAttribute('aria-live','polite');
     video.after(notice);
     notice.onclick=()=>openAlbum(notice);
-    let pending,backup;
-    video.addEventListener('emptied',()=>{notice.hidden=true;pending=backup=null});
+    let pending,backup,run;
+    // played is cumulative across replays. Track gaps separately for each run.
+    video.addEventListener('seeking',()=>{
+      if(run)run.seeking=true;
+    });
+    video.addEventListener('seeked',()=>{
+      if(!run)return;
+      run.skipped+=Math.max(0,video.currentTime-run.position);
+      run.position=video.currentTime;
+      run.seeking=false;
+    });
+    video.addEventListener('emptied',()=>{notice.hidden=true;pending=backup=run=null});
     video.addEventListener('playing',()=>{
       const id=video.dataset.tripId;
-      if(!ids.includes(id) || pending)return;
+      if(!ids.includes(id))return;
+      if(!run || run.id!==id){
+        run={id,position:video.currentTime,skipped:video.currentTime,seeking:false};
+        track('video_start',id);
+      }
+      if(pending)return;
       pending=store().then(rows=>rows.find(r=>r.id===id && r.original)?.blob || original(id)).catch(()=>null);
     });
     // Keep a level frame in memory in case the still cannot be downloaded.
     video.addEventListener('timeupdate',()=>{
+      if(run && !run.seeking && !video.seeking)run.position=video.currentTime;
       if(backup || video.seeking || video.currentTime<8.05 || video.currentTime>8.39)return;
       const canvas=el('canvas');
       canvas.width=video.videoWidth;canvas.height=video.videoHeight;
@@ -337,18 +371,23 @@
     video.addEventListener('ended',async()=>{
       const src=video.currentSrc;
       const id=video.dataset.tripId;
-      if(!ids.includes(id)||!video.ended)return;
+      if(!run || run.id!==id || !video.ended)return;
+      const watched=run;
+      run=null;
       // A seek straight to the last frame does not count as watching the film.
       let seconds=0;
       for(let i=0;i<video.played.length;i++)seconds+=video.played.end(i)-video.played.start(i);
       if(seconds<video.duration-.25)return;
+      if(watched.skipped<=.25)track('video_complete',id);
       let message;
       try{
         const time=Date.now(),name=video.getAttribute('aria-label'),fallback=backup;
         const master=await pending;
         const blob=master || await fallback;
         if(!blob)throw Error();
-        message=await store({id,blob,name,time,level:true,original:!!master})?added:title;
+        const saved=await store({id,blob,name,time,level:true,original:!!master});
+        if(saved)track('album_save',id);
+        message=saved?added:title;
       }catch{message=error}
       if(video.currentSrc===src&&video.ended){
         notice.textContent='📷 '+message+' ›';notice.hidden=false;
