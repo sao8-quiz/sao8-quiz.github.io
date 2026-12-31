@@ -178,7 +178,7 @@
         photoButton.ariaLabel=title;
         caption.setAttribute('aria-live','polite');
         let index;
-        function show(i,animate=true){
+        function show(i,animate=false){
           index=(i+slides.length)%slides.length;
           position.textContent=(index+1)+' / '+slides.length;
           slides[index](animate);
@@ -211,7 +211,7 @@
           start=null;
           if(Math.hypot(dx,dy)>10)dragged=true;
           if(slides.length>1 && Math.abs(dx)>=40 && Math.abs(dx)>1.5*Math.abs(dy)){
-            show(index+(dx<0?1:-1),false);
+            show(index+(dx<0?1:-1));
           }
         };
         // Prevent horizontal flings from swallowing the next tap.
@@ -275,7 +275,7 @@
             const scroll=current.scrollTop;
             gallery.hidden=true;back.hidden=detail.hidden=false;
             detail.replaceChildren(photoButton,controls,caption);
-            show(i);
+            show(i,true);
             back.focus({preventScroll:true});
             caption.onclick=back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
