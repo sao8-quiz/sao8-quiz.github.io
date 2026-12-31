@@ -60,9 +60,9 @@
   };
   const [kyotoName,kyotoNote]=kyoto[locale] || kyoto.en;
   const trips=[
-    {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=2',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
-    {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4',caption:()=>description},
-    {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin',friend:'sana',game:'japan-sana',key:'sao8_japansana_unlock',position:'travel_kyoto',caption:()=>kyotoNote},
+    {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=3',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
+    {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4?v=2',caption:()=>description},
+    {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin?v=2',friend:'sana',game:'japan-sana',key:'sao8_japansana_unlock',position:'travel_kyoto',caption:()=>kyotoNote},
   ];
   const list=document.getElementById('deepTravelPanel');
   const listTitle=document.createElement('strong');

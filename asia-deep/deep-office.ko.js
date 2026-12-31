@@ -56,8 +56,8 @@
   // The whole movie is downloaded once, before playback. Both video
   // elements share this in-memory file instead of making HTTP range requests.
   const officeUrl='deep-office.mp4?v=6';
-  const vacationUrl='deep-halong.mp4?v=2';
-  const movieSizes=new Map([[officeUrl,735146],['deep-smile.mp4',2854193],[vacationUrl,4277844]]);
+  const vacationUrl='deep-halong.mp4?v=3';
+  const movieSizes=new Map([[officeUrl,735146],['deep-smile.mp4',2854193],[vacationUrl,5119908]]);
   let activeUrl=videoUrl;
   const sources=new Map(), pending=new Map();
   function loadVideo(url=videoUrl) {
