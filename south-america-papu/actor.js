@@ -56,10 +56,7 @@
         "Versión completa: acierta las 30 a la primera en Buscar Niv. 3 (todas las regiones)."
     ]
 };
-  const [secretName,sailorHint]=sailorLabels[qLang]||[({
-    pt:'Traje secreto',fr:'Tenue secrète',de:'Geheimes Outfit',it:'Abito segreto',id:'Kostum rahasia',vi:'Trang phục bí mật'
-  })[qLang.split('-')[0]]||sailorLabels.en[0],sailorLabels.en[1]];
-  const secretNumbers={carnival:1,inca:2,morpho:3};
+  const [secretName,sailorHint]=sailorLabels[qLang]||sailorLabels.en;
   const looks=[["auto","探検服",0]].map(([key,name,min,cell])=>({key,name,min,cell}));
   const andesLabels={
     ja:['アンデスの民族衣装','体験版でも全13か国・地域クリアで獲得','🎁 アンデスの民族衣装を獲得！ タイトルのハンガーから着替えよう。'],
@@ -197,13 +194,10 @@
       if(item.key==='andes')hint.textContent=andesCleared?qText[selected?3:2]:andesText[1];
       if(item.level){
         if(btn.disabled){
+          name.textContent=secretName+' '+(item.level-2);
           pic.textContent='?';
           hint.textContent=prize[2]+' Lv.'+item.level+'\n'+(item.level===3?midGoal:prize[3]);
         }else hint.textContent=qText[selected?3:2];
-      }
-      if(btn.disabled && secretNumbers[item.key]){
-        name.textContent=secretName+' '+secretNumbers[item.key];
-        if(item.key==='carnival')name.append(document.createElement('br'),item.name);
       }
       btn.append(pic,name,hint);
       if(special&&btn.disabled){btn.disabled=false;btn.dataset.locked='1'}
