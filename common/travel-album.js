@@ -17,6 +17,46 @@
   const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
   const [title,short,hint,watch,added,error,close]=copy[lang];
   const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu'];
+  // The film's final frame contains a 3° tilted print. Older saves may
+  // already be straight, so check for its cream border before correcting.
+  function drawLevel(photo,width,height){
+    const frame=el('canvas');
+    frame.width=width;frame.height=height;
+    const ctx=frame.getContext('2d');
+    ctx.translate(width/2,height/2);
+    ctx.rotate(-Math.PI/60);
+    ctx.drawImage(photo,-width/2,-height/2,width,height);
+    return frame;
+  }
+  function hasPrint(photo){
+    const sample=drawLevel(photo,324,216);
+    const pixels=sample.getContext('2d').getImageData(0,0,324,216).data;
+    // Sample both long edges of the 1340 × 926 print scaled to 82%.
+    for(const y of [15,199]){
+      let hits=0;
+      for(let x=32;x<292;x+=5){
+        const i=(324*y+x)*4;
+        if(pixels[i]>235 && pixels[i+1]>226 && pixels[i+2]>210)hits++;
+      }
+      if(hits<45)return false;
+    }
+    return true;
+  }
+  async function straighten(photo,framed){
+    if(await framed){
+      if(!photo.isConnected)return;
+      const frame=drawLevel(photo,1296,864);
+      const upright=el('canvas');
+      upright.width=1056;upright.height=704;
+      upright.getContext('2d').drawImage(frame,120,73,1056,704,0,0,1056,704);
+      photo.src=upright.toDataURL('image/png');
+    }
+    await photo.decode();
+    if(!photo.isConnected)return;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      photo.animate([{transform:'rotate(3deg) scale(.82)'},{transform:'none'}],{duration:320,easing:'ease-out'});
+    }
+  }
   const places=window.albumPlaces?.[lang];
   function store(photo){
     return new Promise((resolve,reject)=>{
@@ -86,12 +126,24 @@
           urls.push(url);
           const btn=el('button'),img=el('img'),date=el('time',new Date(item.time).toLocaleDateString(lang));
           img.src=url;img.alt='';
-          btn.append(img,el('strong',name),date);
+          const thumb=el('span',null,'ta-thumb');
+          thumb.append(img);
+          const framed=img.decode().then(()=>hasPrint(img)).catch(()=>null);
+          framed.then(value=>{
+            if(value===false){
+              thumb.classList.add('ta-flat');
+              thumb.style.backgroundImage='url("'+url+'")';
+            }
+          });
+          btn.append(thumb,el('strong',name),date);
           grid.append(btn);
           btn.onclick=()=>{
             const scroll=dialog.scrollTop;
             gallery.hidden=true;back.hidden=detail.hidden=false;
-            detail.replaceChildren(img.cloneNode(),el('strong',name),date.cloneNode(true),el('div',description));
+            const photo=img.cloneNode();
+            photo.alt=name;
+            detail.replaceChildren(photo,el('strong',name),date.cloneNode(true),el('div',description));
+            straighten(photo,framed).catch(()=>{}); // Keep the original if decoding fails.
             back.focus();dialog.scrollTop=0;
             back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
