@@ -202,8 +202,8 @@ window.papuProfile = function(fallback){
         });
         dialog.setAttribute('aria-label',labels[index]);
         player.setAttribute('aria-label',labels[index]);
-        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos.webp';
-        player.src=index?url:'./papu/galapagos.mp4';
+        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-clay.webp';
+        player.src=index?url:'./papu/galapagos-clay.mp4';
       }
       dialog.append(bar);select(0);
     }
