@@ -17,7 +17,7 @@
   };
   const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
   const [label,help,closeLabel]=translations[locale] || translations.en;
-  button.textContent='▶ '+label;
+  button.querySelector('.travel-label').textContent=label;
   button.style.fontSize=label.length>11?'2.7cqw':'';
   document.querySelector('[data-guide="help"]').addEventListener('click',()=>{
     const note=document.querySelector('#deepPanel [data-deep-travel-help]');
