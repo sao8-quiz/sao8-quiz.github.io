@@ -156,7 +156,7 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepLooks [data-look=tango] span{--papu-portrait:url(./papu/tango-actions.webp)}
 #deepActor#deepActor[data-look=tango][data-papu-frame] .sprite{background-image:url(./papu/tango-actions.webp)!important}
 /* Keep the open hand above the edge of the menu without intercepting taps. */
-#deepTitle .deep-art #deepWink.tango,
+#deepTitle .deep-art #deepWink:is(.tango,.inca,.morpho),
 #deepTitle .deep-art #deepTitleArt.tango{
   width:64%!important;height:65.4%!important;right:-3.6%!important;bottom:3.5%!important;
   object-position:center top;z-index:3;pointer-events:none;
@@ -256,6 +256,7 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepTitle .papu-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 #deepTitle .papu-cards .mystery img{filter:brightness(0) opacity(.85)}
 #deepTitle .papu-cards .mystery div:after{font-size:8cqw}
+#deepTitle .deep-art #deepWink:is(.inca,.morpho),
 #deepTitle .deep-art #deepTitleArt:is(.inca,.morpho){right:-2%!important}
 #deepTitleArt.morpho,#deepActor[data-look=morpho] .figure{filter:drop-shadow(0 0 5px #65defb99)}
 :is(.deep-night,html[data-theme=dark]) :is(#deepTitleArt.morpho,#deepActor[data-look=morpho] .figure){filter:drop-shadow(0 0 6px #64faff) drop-shadow(0 0 12px #166cff)}
@@ -329,3 +330,9 @@ body.deep-title-open #deepCloset nav{display:none}
   background-position:center bottom;z-index:3;
 }
 #deepTitle .deep-art #deepWink.carnival.lookback{background-image:url(./papu/carnival-back-wink.webp)}
+
+#deepTitle .deep-art #deepWink:is(.inca,.morpho){background-position:center top}
+#deepTitle .deep-art #deepWink.inca{background-image:url(./papu/inca-front-wink.webp)}
+#deepTitle .deep-art #deepWink.inca.lookback{background-image:url(./papu/inca-back-wink.webp)}
+#deepTitle .deep-art #deepWink.morpho{background-image:url(./papu/morpho-front-wink.webp)}
+#deepTitle .deep-art #deepWink.morpho.lookback{background-image:url(./papu/morpho-back-wink.webp)}

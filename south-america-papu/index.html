@@ -784,7 +784,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 #deepTitle #deepFresh span{font-size:clamp(10px,3.6cqw,20px)!important;line-height:1.08!important;white-space:nowrap!important;overflow-wrap:normal;letter-spacing:0}
 
 </style>
-<link rel="stylesheet" href="./papu.css?v=rioWink1"><style>
+<link rel="stylesheet" href="./papu.css?v=secretWink1"><style>
 #feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
 #feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
 #feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
@@ -3582,7 +3582,9 @@ function alignWink(){
   const outfit=window.deepMotion?.currentLook();
   wink.classList.toggle('tango',outfit==='tango');
   wink.classList.toggle('carnival',outfit==='carnival');
-  wink.style.visibility=seated||outfit==='inca'||outfit==='morpho'?'hidden':'visible';
+  wink.classList.toggle('inca',outfit==='inca');
+  wink.classList.toggle('morpho',outfit==='morpho');
+  wink.style.visibility=seated?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(seated||lookingBack)syncDeepLook()});
@@ -3594,7 +3596,11 @@ function applyWardrobe(){
   art.classList.toggle('carnival',current==='carnival');
   art.classList.toggle('morpho',current==='morpho');
   art.classList.toggle('inca',current==='inca');
-  art.src=current==='carnival'&&lookingBack?'./papu/carnival-lookback.webp':current==='carnival'||current==='morpho'||current==='inca'?'./papu/'+current+'.webp':current==='tango'?(lookingBack?'./papu/tango-lookback.webp':tangoArt):seated?seatArt[Number(wearsAndes())]:wearsAndes()?(lookingBack?'./papu/andes-lookback.webp':andesArt):lookingBack?lookbackArt:original;
+  if(seated)art.src=seatArt[Number(wearsAndes())];
+  else if(['andes','tango','carnival','inca','morpho'].includes(current)){
+    if(lookingBack)art.src='./papu/'+current+'-lookback.webp';
+    else art.src=current==='tango'?tangoArt:current==='andes'?andesArt:'./papu/'+current+'.webp';
+  }else art.src=lookingBack?lookbackArt:original;
   art.classList.toggle('andes',wearsAndes());
   if(art.complete&&art.naturalWidth)alignWink();
   poseTap.hidden=false;
@@ -3613,7 +3619,7 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
     return;
   }
   seated=false;
-  if(!lookingBack&&['andes','tango','carnival'].includes(motion?.currentLook())){
+  if(!lookingBack&&(wearsAndes()||wearsTango())){
     lookingBack=true;
   }else if(wearsTango()||wearsAndes()){
     const order=['andes','tango','carnival','inca','morpho'];
