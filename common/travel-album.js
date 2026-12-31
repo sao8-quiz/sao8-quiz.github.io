@@ -82,7 +82,7 @@
     }
     return true;
   }
-  async function straighten(photo,framed){
+  async function straighten(photo,framed,animate){
     if(await framed){
       if(!photo.isConnected)return;
       const frame=drawLevel(photo,1296,864);
@@ -91,6 +91,7 @@
       upright.getContext('2d').drawImage(frame,120,73,1056,704,0,0,1056,704);
       photo.src=upright.toDataURL('image/png');
     }
+    if(!animate)return;
     await photo.decode();
     if(!photo.isConnected)return;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -177,10 +178,10 @@
         photoButton.ariaLabel=title;
         caption.setAttribute('aria-live','polite');
         let index;
-        function show(i){
+        function show(i,animate=true){
           index=(i+slides.length)%slides.length;
           position.textContent=(index+1)+' / '+slides.length;
-          slides[index]();
+          slides[index](animate);
           current.scrollTop=0;
         }
         prev.onclick=()=>show(index-1);
@@ -210,7 +211,7 @@
           start=null;
           if(Math.hypot(dx,dy)>10)dragged=true;
           if(slides.length>1 && Math.abs(dx)>=40 && Math.abs(dx)>1.5*Math.abs(dy)){
-            show(index+(dx<0?1:-1));
+            show(index+(dx<0?1:-1),false);
           }
         };
         // Prevent horizontal flings from swallowing the next tap.
@@ -261,14 +262,14 @@
           }
           btn.append(thumb,el('strong',name),date);
           grid.append(btn);
-          slides.push(()=>{
+          slides.push(animate=>{
             detail.dataset.trip=item.id;
             const photo=img.cloneNode();
             photo.alt=name;
             photo.draggable=false;
             photoButton.replaceChildren(photo);
             caption.replaceChildren(el('strong',name),date.cloneNode(true),el('span',description));
-            straighten(photo,framed).catch(()=>{}); // Keep the original if decoding fails.
+            straighten(photo,framed,animate).catch(()=>{}); // Keep the original if decoding fails.
           });
           btn.onclick=()=>{
             const scroll=current.scrollTop;
