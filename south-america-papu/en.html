@@ -757,7 +757,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 
 </style>
 <style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="./papu.css?v=andes3"><style>
+<link rel="stylesheet" href="./papu.css?v=tangoWink1"><style>
 #feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
 #feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
 #feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
@@ -3250,7 +3250,9 @@ const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookingBack);
   wink.classList.toggle('andes',wearsAndes());
-  wink.style.visibility=seated||wearsTango()?'hidden':'visible';
+  const tango=window.deepMotion?.currentLook()==='tango';
+  wink.classList.toggle('tango',tango);
+  wink.style.visibility=seated||(wearsTango()&&!tango)?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(seated||lookingBack)syncDeepLook()});

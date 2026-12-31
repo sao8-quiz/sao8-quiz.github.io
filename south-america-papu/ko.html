@@ -664,7 +664,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 <style id="en-fit-css">#deepTitle .deep-en-title{position:absolute;left:19.129%;top:11.969%;width:62.274%;height:auto;z-index:2;pointer-events:none}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="ko"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}@media (max-width:370px){.header .title>span:first-child{font-size:.86em;letter-spacing:-.02em}}</style>
 <script src="./quiz-correct.ko.js?v=1"></script>
 <script defer src="../common/quiz-miss.js?v=1"></script>
-<style>#deepTitle .deep-art{container-type:inline-size}#deepTitle .deep-en-title{box-sizing:border-box;display:grid;place-content:center;text-align:center;background:linear-gradient(155deg,#153669,#09537c);border:.65cqw solid #f5d083;border-radius:5cqw;color:#fff;font:1000 9cqw/1.06 system-ui;letter-spacing:-.05em;text-shadow:0 .55cqw #071f4a;height:19.7%;top:11.5%;left:17%;width:66%}#deepTitle .deep-en-title small{font:800 4.2cqw/1.5 system-ui;color:#ffe3a1}#deepPanel,.choice,.mode-btn,#feedback{word-break:keep-all;overflow-wrap:anywhere}#deepTitle .deep-menu button{letter-spacing:-.035em}#deepTitle .deep-menu small{white-space:nowrap}.choice{line-height:1.18} @media(max-width:520px){.mode-btn{padding-inline:3px!important}.choice{font-size:clamp(12px,3.7vw,16px)}}</style><link rel="stylesheet" href="./papu.css?v=andes3"><style id="quiz-play-record-css">
+<style>#deepTitle .deep-art{container-type:inline-size}#deepTitle .deep-en-title{box-sizing:border-box;display:grid;place-content:center;text-align:center;background:linear-gradient(155deg,#153669,#09537c);border:.65cqw solid #f5d083;border-radius:5cqw;color:#fff;font:1000 9cqw/1.06 system-ui;letter-spacing:-.05em;text-shadow:0 .55cqw #071f4a;height:19.7%;top:11.5%;left:17%;width:66%}#deepTitle .deep-en-title small{font:800 4.2cqw/1.5 system-ui;color:#ffe3a1}#deepPanel,.choice,.mode-btn,#feedback{word-break:keep-all;overflow-wrap:anywhere}#deepTitle .deep-menu button{letter-spacing:-.035em}#deepTitle .deep-menu small{white-space:nowrap}.choice{line-height:1.18} @media(max-width:520px){.mode-btn{padding-inline:3px!important}.choice{font-size:clamp(12px,3.7vw,16px)}}</style><link rel="stylesheet" href="./papu.css?v=tangoWink1"><style id="quiz-play-record-css">
 #quizRecordDialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:min(90dvh,760px);padding:0;border:2px solid #e9bb62;border-radius:15px;background:linear-gradient(170deg,#183d78,#091c45);color:#fff2cf;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 18px 60px #01091ed9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 #quizRecordDialog::backdrop{background:#01091dbb}
 #quizRecordDialog .record-inner{padding:15px 14px 19px}
@@ -3224,7 +3224,9 @@ const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookingBack);
   wink.classList.toggle('andes',wearsAndes());
-  wink.style.visibility=seated||wearsTango()?'hidden':'visible';
+  const tango=window.deepMotion?.currentLook()==='tango';
+  wink.classList.toggle('tango',tango);
+  wink.style.visibility=seated||(wearsTango()&&!tango)?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(seated||lookingBack)syncDeepLook()});
