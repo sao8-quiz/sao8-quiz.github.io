@@ -59,10 +59,26 @@
     vi:['Kyoto · Kiyomizu-dera','Sana dẫn Deep tham quan chùa Kiyomizu-dera. Chính điện với sân khấu gỗ được xây lại năm 1633. Năm 1994, chùa được công nhận là Di sản thế giới cùng các di tích của cố đô Kyoto.']
   };
   const [kyotoName,kyotoNote]=kyoto[locale] || kyoto.en;
+  const canyon={
+    'ja':["アメリカ・グランドキャニオン", "ミューちゃんと訪れたグランドキャニオン。\nコロラド川が長い年月をかけて削り出した大峡谷。\nグランドキャニオン国立公園は1979年に世界自然遺産に登録。", "ミューちゃんの全米50州地図クイズの購入版を、このブラウザでアンロックすると観られます。", "ミューちゃんの\n全米50州地図クイズへ"],
+    'en':["USA · Grand Canyon", "Mu shows Deep the Grand Canyon. The Colorado River carved it over millions of years. Grand Canyon National Park became a UNESCO World Heritage Site in 1979.", "Unlock the full version of Mu’s US 50 States Map Quiz in this browser to watch.", "Go to Mu’s US 50 States Map Quiz"],
+    'ko':["미국 · 그랜드 캐니언", "뮤와 함께 찾은 그랜드 캐니언. 콜로라도강이 수백만 년에 걸쳐 깎아 만든 협곡이에요. 그랜드 캐니언 국립공원은 1979년 세계자연유산에 등재됐어요.", "이 브라우저에서 뮤의 미국 50개 주 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.", "뮤의 미국 50개 주 지도 퀴즈로 이동"],
+    'zh-TW':["美國・大峽谷", "跟著 Mu 遊覽美國大峽谷。科羅拉多河歷經數百萬年沖刷出這座峽谷。大峽谷國家公園於 1979 年列入世界自然遺產。", "在此瀏覽器解鎖 Mu 的美國 50 州地圖測驗完整版即可觀看。", "前往 Mu 的美國 50 州地圖測驗"],
+    'zh-CN':["美国・大峡谷", "跟着 Mu 游览美国大峡谷。科罗拉多河历经数百万年冲刷出这座峡谷。大峡谷国家公园于 1979 年列入世界自然遗产。", "在此浏览器解锁 Mu 的美国 50 州地图测验完整版即可观看。", "前往 Mu 的美国 50 州地图测验"],
+    'es':["EE. UU. · Gran Cañón", "Mu le muestra el Gran Cañón a Deep. El río Colorado lo excavó durante millones de años. El parque nacional es Patrimonio Mundial desde 1979.", "Desbloquea la versión completa del quiz de los 50 estados de EE. UU. de Mu en este navegador para ver el vídeo.", "Ir al quiz de los 50 estados de Mu"],
+    'pt-BR':["EUA · Grand Canyon", "Mu mostra o Grand Canyon a Deep. O rio Colorado esculpiu o cânion ao longo de milhões de anos. O parque nacional é Patrimônio Mundial desde 1979.", "Para assistir, desbloqueie a versão completa do quiz dos 50 estados dos EUA da Mu neste navegador.", "Ir para o quiz dos 50 estados da Mu"],
+    'fr':["États-Unis · Grand Canyon", "Mu fait découvrir le Grand Canyon à Deep. Le Colorado a creusé ce canyon pendant des millions d’années. Le parc national est inscrit au patrimoine mondial depuis 1979.", "Pour voir la vidéo, débloquez la version complète du quiz de Mu sur les 50 États américains dans ce navigateur.", "Accéder au quiz de Mu sur les 50 États"],
+    'de':["USA · Grand Canyon", "Mu zeigt Deep den Grand Canyon. Der Colorado River grub die Schlucht über Millionen von Jahren in den Fels. Der Nationalpark gehört seit 1979 zum Weltnaturerbe.", "Schalte Mus Quiz zu den 50 US-Bundesstaaten in diesem Browser als Vollversion frei, um das Video anzusehen.", "Zu Mus Quiz über die 50 US-Bundesstaaten"],
+    'it':["USA · Grand Canyon", "Mu mostra il Grand Canyon a Deep. Il fiume Colorado lo ha scavato in milioni di anni. Il parco nazionale è Patrimonio dell’Umanità dal 1979.", "Per vedere il video, sblocca in questo browser la versione completa del quiz di Mu sui 50 stati americani.", "Vai al quiz di Mu sui 50 stati americani"],
+    'id':["AS · Grand Canyon", "Mu mengajak Deep ke Grand Canyon. Sungai Colorado mengikis batuan selama jutaan tahun hingga terbentuk ngarai ini. Taman nasional ini menjadi Situs Warisan Dunia pada 1979.", "Untuk menonton, buka versi lengkap kuis peta 50 negara bagian AS bersama Mu di browser ini.", "Buka kuis 50 negara bagian AS bersama Mu"],
+    'vi':["Hoa Kỳ · Grand Canyon", "Mu đưa Deep đến Grand Canyon. Sông Colorado đã tạo nên hẻm núi này qua hàng triệu năm xói mòn. Vườn quốc gia Grand Canyon được công nhận là Di sản thiên nhiên thế giới năm 1979.", "Để xem, hãy mở khóa bản đầy đủ trò đố bản đồ 50 tiểu bang Hoa Kỳ của Mu trong trình duyệt này.", "Đến trò đố 50 tiểu bang Hoa Kỳ của Mu"]
+  };
+  const [canyonName,canyonNote,canyonLock,canyonLabel]=canyon[locale] || canyon.en;
   const trips=[
     {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=2',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
     {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4',caption:()=>description},
-    {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin',requiresSana:true,caption:()=>kyotoNote}
+    {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin',friend:'sana',game:'japan-sana',key:'sao8_japansana_unlock',position:'travel_kyoto',caption:()=>kyotoNote},
+    {name:canyonName,poster:'deep-canyon.webp',src:'deep-canyon.bin',friend:'muse',game:'usa-muse',key:'sao8_usamuse_unlock',position:'travel_grand_canyon',caption:()=>canyonNote}
   ];
   const dialog=document.createElement('dialog');
   dialog.id='deepTravelPicker';
@@ -71,8 +87,8 @@
     <header><button type="button">←</button><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
     <video controls playsinline hidden preload="none" aria-describedby="deepTravelNote"></video>
     <p id="deepTravelNote" hidden></p>
-    <a id="deepTravelSana" class="deep-pop-card" data-game="sana" data-game-position="travel_kyoto" target="_blank" rel="noopener" hidden>
-      <img src="./series-sana.webp" width="52" height="52" alt="">
+    <a id="deepTravelFriend" class="deep-pop-card" target="_blank" rel="noopener" hidden>
+      <img width="52" height="52" alt="">
       <strong></strong><span aria-hidden="true">▶</span>
     </a>`;
   const [back,heading,close]=dialog.querySelector('header').children;
@@ -110,45 +126,54 @@
     it:'Vai al quiz di Sana sul Giappone', id:'Buka kuis peta Jepang Sana',
     vi:'Đến trò đố bản đồ Nhật Bản của Sana'
   };
-  const sanaLink=dialog.querySelector('#deepTravelSana');
+  const friendLink=dialog.querySelector('#deepTravelFriend');
   const lang=Object.hasOwn(sanaLabels,locale)?locale:'en';
-  sanaLink.querySelector('strong').textContent=sanaLabels[lang];
-  const destination=new URL(['ja','zh-TW','zh-CN'].includes(lang)?'../japan-sana/':'../japan-sana/en.html',location.href);
-  if(lang!=='ja' && lang!=='en') destination.searchParams.set('lang',lang);
-  sanaLink.href=destination.href;
-  const unlocked=()=>window.deepRareUnlocked?.('sana')===true;
-  let request,objectURL,kyotoCard;
+  let request,objectURL;
+  const unlocked=trip=>window.deepRareUnlocked?.(trip.friend)===true;
+  function showLock(trip){
+    stop();
+    video.hidden=true;
+    note.hidden=false;
+    const muse=trip.friend==='muse';
+    note.textContent='🔒 '+(muse?canyonLock:lockedText);
+    friendLink.dataset.game=trip.friend;
+    friendLink.dataset.gamePosition=trip.position;
+    friendLink.querySelector('strong').textContent=muse?canyonLabel:sanaLabels[lang];
+    friendLink.querySelector('img').src='./series-'+trip.friend+'.webp';
+    const suffix=['ja','zh-TW','zh-CN'].includes(lang)?'':'en.html';
+    const destination=new URL('../'+trip.game+'/'+suffix,location.href);
+    if(lang!=='ja' && lang!=='en') destination.searchParams.set('lang',lang);
+    friendLink.href=destination.href;
+    friendLink.hidden=false;
+  }
   function refresh(){
-    const allowed=unlocked();
-    kyotoCard.querySelector('small').textContent=allowed?'▶ 0:10':'🔒 0:10';
-    const onKyoto=dialog.open && selectedCard===kyotoCard;
-    const justUnlocked=onKyoto && allowed && !sanaLink.hidden;
-    sanaLink.hidden=!onKyoto || allowed;
-    if(justUnlocked) return loadKyoto(trips.find(trip=>trip.requiresSana));
-    if(onKyoto && !allowed){
-      stop();
-      video.hidden=true;
-      note.hidden=false;
-      note.textContent='🔒 '+lockedText;
+    for(const trip of trips){
+      if(!trip.friend) continue;
+      const allowed=unlocked(trip);
+      trip.card.querySelector('small').textContent=allowed?'▶ 0:10':'🔒 0:10';
+      if(!dialog.open || selectedCard!==trip.card) continue;
+      if(!allowed && friendLink.hidden) showLock(trip);
+      else if(allowed && !friendLink.hidden) loadExclusive(trip);
     }
   }
-  // Static hosting: protect against direct MP4 playback, not a server-side entitlement check.
-  async function loadKyoto(trip){
-    if(!unlocked()) return refresh();
+  // Static hosting: the same local entitlement check as rare souvenirs.
+  async function loadExclusive(trip){
+    if(!unlocked(trip)) return showLock(trip);
+    friendLink.hidden=true;
     const controller=request=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
     try {
       video.hidden=true;
       note.hidden=false;
       note.textContent=loadingText;
-      const value=localStorage.getItem('sao8_japansana_unlock');
+      const value=localStorage.getItem(trip.key);
       const key=await crypto.subtle.importKey('raw',Uint8Array.from(value.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
       const response=await fetch(trip.src,{signal:controller.signal});
       if(!response.ok) throw Error('Video unavailable');
       const bytes=await response.arrayBuffer();
       const movie=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
       if(!dialog.open || request!==controller) return;
-      if(!unlocked()){refresh();return;}
+      if(!unlocked(trip)){refresh();return;}
       objectURL=URL.createObjectURL(new Blob([movie],{type:'video/mp4'}));
       play(trip,objectURL);
     }catch{
@@ -183,7 +208,13 @@
     card.innerHTML='<img loading="lazy" alt="" width="900" height="600"><span class="deep-pop-name"><strong></strong><small>▶ 0:10</small></span>';
     card.querySelector('img').src=trip.poster;
     card.querySelector('strong').textContent=trip.name.replace('・','・\u200b');
-    if(trip.requiresSana) kyotoCard=card;
+    if(trip.friend==='muse' && lang==='ja'){
+      const title=card.querySelector('strong');
+      title.textContent='アメリカ';
+      title.append(document.createElement('br'),'グランドキャニオン');
+      title.style.fontSize='min(2.95cqw,18px)';
+    }
+    trip.card=card;
     list.append(card);
     card.onclick=()=>{
       heading.textContent=trip.name;
@@ -191,7 +222,7 @@
       button.click(); // Close the shared title popover before opening the player.
       dialog.showModal();
       dialog.scrollTop=0;
-      if(trip.requiresSana) loadKyoto(trip);
+      if(trip.friend) loadExclusive(trip);
       else play(trip,trip.src);
     };
   }
@@ -203,7 +234,7 @@
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
   dialog.onclose=()=>{
-    sanaLink.hidden=true;
+    friendLink.hidden=true;
     stop();
     if(dialog.returnValue==='back'){
       dialog.returnValue='';
