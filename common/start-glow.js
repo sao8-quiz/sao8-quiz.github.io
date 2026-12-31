@@ -441,7 +441,7 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=papu1';
+ script.src='../common/title-preferences.js?v=papu2';
  document.head.appendChild(script);
 })();
 

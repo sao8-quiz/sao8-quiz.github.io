@@ -787,6 +787,7 @@
  }
 };
  const table=areas[location.pathname.split('/')[1].split('-')[0]];
+ if(!table)return;
  const notes=new Map(Object.values(table).map(([name,note])=>[window.quizHans(name),window.quizHans(note)]));
  window.cnTopic=(value,node)=>{
   if(!value)return;

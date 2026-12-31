@@ -33,7 +33,9 @@
   const cn=(area||deep)&&locale==='zh-CN'&&!/\/(en|ko)\.html$/.test(location.pathname);
   if(cn&&!document.querySelector('script[data-quiz-cn]')){
    // Use the same Chinese translations and game model for both writing systems.
-   const modules=['common/quiz-cn','common/cn-tours'];
+   const modules=['common/quiz-cn'];
+   // Papu supplies its own localized tour and country facts in papu-facts.js.
+   if(base!=='south-america-papu')modules.push('common/cn-tours');
    if(base==='japan-sana')modules.push('japan-sana/sana-tw');
    else if(deep||/-muse$|-rock$/.test(base))modules.push('common/character-tw');
    else{
