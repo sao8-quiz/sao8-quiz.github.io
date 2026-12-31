@@ -16,6 +16,13 @@
   const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
   const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
   const [title,short,hint,watch,added,error,close]=copy[lang];
+  const [prevLabel,nextLabel]={
+    ja:['前へ','次へ'],en:['Previous','Next'],ko:['이전','다음'],
+    'zh-CN':['上一张','下一张'],'zh-TW':['上一張','下一張'],
+    es:['Anterior','Siguiente'],'pt-BR':['Anterior','Próxima'],
+    fr:['Précédente','Suivante'],de:['Zurück','Weiter'],it:['Precedente','Successiva'],
+    id:['Sebelumnya','Berikutnya'],vi:['Ảnh trước','Ảnh sau']
+  }[lang];
   const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki'];
   // Lossless, unrotated stills. Protected originals use the same entitlement
   // as the corresponding movie. Only acquired photos persist in IndexedDB.
@@ -159,7 +166,33 @@
         cleanup();
         count.textContent=items.length+' / '+ids.length;
         grid.replaceChildren();
-        for(const item of items){
+        const slides=[];
+        const photoButton=el('button',null,'ta-photo-back');
+        const caption=el('button',null,'ta-caption-back');
+        const controls=el('div',null,'ta-controls');
+        const prev=el('button','◀ '+prevLabel),next=el('button',nextLabel+' ▶');
+        const position=el('span');
+        controls.append(prev,position,next);
+        controls.hidden=items.length<2;
+        photoButton.ariaLabel=title;
+        caption.setAttribute('aria-live','polite');
+        let index;
+        function show(i){
+          index=(i+slides.length)%slides.length;
+          position.textContent=(index+1)+' / '+slides.length;
+          slides[index]();
+          current.scrollTop=0;
+        }
+        prev.onclick=()=>show(index-1);
+        next.onclick=()=>show(index+1);
+        current.onkeydown=e=>{
+          if(detail.hidden || slides.length<2 || e.altKey || e.ctrlKey || e.metaKey)return;
+          if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
+          e.preventDefault();
+          e.stopPropagation();
+          show(index+(e.key==='ArrowLeft'?-1:1));
+        };
+        for(const [i,item] of items.entries()){
           const [name,description]=places?.[ids.indexOf(item.id)] || [item.name,""];
           const btn=el('button'),img=el('img'),date=el('time',new Date(item.time).toLocaleDateString(lang));
           const thumb=el('span',null,'ta-thumb');
@@ -192,19 +225,21 @@
           }
           btn.append(thumb,el('strong',name),date);
           grid.append(btn);
-          btn.onclick=()=>{
-            const scroll=dialog.scrollTop;
-            gallery.hidden=true;back.hidden=detail.hidden=false;
+          slides.push(()=>{
             detail.dataset.trip=item.id;
             const photo=img.cloneNode();
             photo.alt=name;
-            const photoButton=el('button',null,'ta-photo-back');
-            photoButton.ariaLabel=title;
-            photoButton.append(photo);
-            detail.replaceChildren(photoButton,el('strong',name),date.cloneNode(true),el('div',description));
+            photoButton.replaceChildren(photo);
+            caption.replaceChildren(el('strong',name),date.cloneNode(true),el('span',description));
             straighten(photo,framed).catch(()=>{}); // Keep the original if decoding fails.
-            back.focus();dialog.scrollTop=0;
-            photoButton.onclick=back.onclick=()=>{
+          });
+          btn.onclick=()=>{
+            const scroll=current.scrollTop;
+            gallery.hidden=true;back.hidden=detail.hidden=false;
+            detail.replaceChildren(photoButton,controls,caption);
+            show(i);
+            back.focus({preventScroll:true});
+            caption.onclick=photoButton.onclick=back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
               detail.replaceChildren();btn.focus({preventScroll:true});dialog.scrollTop=scroll;
             };
