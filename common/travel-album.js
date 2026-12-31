@@ -185,6 +185,42 @@
         }
         prev.onclick=()=>show(index-1);
         next.onclick=()=>show(index+1);
+        let start=null,dragged=false;
+        photoButton.onpointerdown=e=>{
+          if(!e.isPrimary || e.button!==0){
+            start=null;
+            dragged=true;
+            return;
+          }
+          dragged=false;
+          start={id:e.pointerId,x:e.clientX,y:e.clientY};
+          photoButton.setPointerCapture(e.pointerId);
+        };
+        photoButton.onpointermove=e=>{
+          if(start?.id===e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)dragged=true;
+        };
+        photoButton.onpointercancel=photoButton.onlostpointercapture=e=>{
+          if(start?.id!==e.pointerId)return;
+          start=null;
+          dragged=true;
+        };
+        photoButton.onpointerup=e=>{
+          if(start?.id!==e.pointerId)return;
+          const dx=e.clientX-start.x,dy=e.clientY-start.y;
+          start=null;
+          if(Math.hypot(dx,dy)>10)dragged=true;
+          if(slides.length>1 && Math.abs(dx)>=40 && Math.abs(dx)>1.5*Math.abs(dy)){
+            show(index+(dx<0?1:-1));
+          }
+        };
+        // Prevent horizontal flings from swallowing the next tap.
+        photoButton.addEventListener('touchmove',e=>{
+          if(!start || e.touches.length!==1 || !e.cancelable)return;
+          const {clientX,clientY}=e.touches[0];
+          if(Math.abs(clientX-start.x)>1.5*Math.abs(clientY-start.y))e.preventDefault();
+        },{passive:false});
+        // Ignore the click after a drag, but allow keyboard activation.
+        photoButton.onclick=e=>{if(!dragged || e.detail===0)back.click()};
         current.onkeydown=e=>{
           if(detail.hidden || slides.length<2 || e.altKey || e.ctrlKey || e.metaKey)return;
           if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
@@ -229,6 +265,7 @@
             detail.dataset.trip=item.id;
             const photo=img.cloneNode();
             photo.alt=name;
+            photo.draggable=false;
             photoButton.replaceChildren(photo);
             caption.replaceChildren(el('strong',name),date.cloneNode(true),el('span',description));
             straighten(photo,framed).catch(()=>{}); // Keep the original if decoding fails.
@@ -239,7 +276,7 @@
             detail.replaceChildren(photoButton,controls,caption);
             show(i);
             back.focus({preventScroll:true});
-            caption.onclick=photoButton.onclick=back.onclick=()=>{
+            caption.onclick=back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
               detail.replaceChildren();btn.focus({preventScroll:true});dialog.scrollTop=scroll;
             };

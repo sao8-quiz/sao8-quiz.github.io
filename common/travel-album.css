@@ -20,7 +20,7 @@
 #travelAlbum .ta-controls button:active{background:#edb95b}
 #travelAlbum .ta-controls span{flex:none;font-variant-numeric:tabular-nums;font-size:14px}
 #travelAlbum .ta-caption-back{width:100%;padding:10px 0 20px;text-align:center;cursor:zoom-out;line-height:1.5}
-#travelAlbum .ta-photo-back{width:min(100%,90dvh);margin:0 auto 8px;cursor:zoom-out}
+#travelAlbum .ta-photo-back{width:min(100%,90dvh);margin:0 auto 8px;cursor:zoom-out;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 #travelAlbum .ta-detail img{max-height:60dvh;margin:0}
 #travelAlbum .ta-detail strong{font-size:1.15em}
 #travelAlbum .ta-caption-back span{display:block;white-space:pre-line;text-wrap:pretty;color:white;font-weight:500;text-align:start;margin:12px auto 0;padding:0 16px;max-width:34em}
