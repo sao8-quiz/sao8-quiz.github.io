@@ -5,7 +5,7 @@ window.quizTourCopy = {
     "🌊 States on the Atlantic Ocean": ["🌊 Costa do Atlântico", null],
     "🌊 States on the Gulf of Mexico": ["🌊 Golfo do México", null],
     "🌊 States with a coastline": ["🌊 Estados litorâneos", null],
-    "💧 States on the Great Lakes": ["💧 Grandes Lagos", null],
+    "💧 States on the Great Lakes": ["💧 Grandes Lagos", "Para lembrar: as iniciais dos nomes dos cinco Grandes Lagos em inglês formam a palavra HOMES (Huron, Ontario, Michigan, Erie e Superior)."],
     "🏔️ Landlocked states": ["🏔️ Estados sem litoral", null],
     "🏔️ Doubly landlocked states (no coastal neighbors)": ["🏔️ Sem vizinhos litorâneos", null],
     "🏔️ Triply landlocked states": ["🏔️ Três estados até o litoral", null],
@@ -96,5 +96,7 @@ window.quizTourCopy = {
     "Landlocked countries": ["Países sem litoral", null],
     "Least densely populated": ["Menor densidade populacional", null],
     "🇯🇵 Compared with Japan": ["Comparado com o Japão", "Veja o Japão e a Europa na mesma escala. A área do Japão é de cerca de 378 mil km², ou 146 mil milhas quadradas."],
+    "🇺🇸 Compared with the USA": ["Comparado com os EUA", "O mapa mostra os 48 estados contíguos dos Estados Unidos na mesma escala da Europa. Juntos, eles ocupam cerca de 7,66 milhões de km² (2,96 milhões de milhas quadradas), sem contar o Alasca e o Havaí."],
+    "Largest country": ["O maior país", "A Rússia é o maior país do mundo. Seu território se estende pela Europa e pela Ásia e ocupa cerca de 17,1 milhões de km² (6,6 milhões de milhas quadradas), mais de um décimo das terras emersas do planeta."],
   },
 };

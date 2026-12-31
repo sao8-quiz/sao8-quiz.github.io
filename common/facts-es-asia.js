@@ -1,7 +1,7 @@
 // Source text is shared across editions; positions and region order can differ.
 (()=>{
  const byText={
- "In 2006 the capital moved from Yangon to Naypyidaw, a brand-new city built for the purpose.": "En 2006, la capital se trasladó de Yangon a Naypyidaw, una ciudad completamente nueva construida para tal fin.",
+ "In 2006, Myanmar moved its capital from Yangon to the newly built city of Naypyidaw.": "En 2006, Birmania trasladó su capital de Rangún a Naipyidó, una ciudad construida expresamente para ese fin.",
  "Its old name was Burma; in 1989 the English name was changed to Myanmar.": "Su antiguo nombre era Birmania; en 1989 el nombre en inglés se cambió a Myanmar.",
  "The old royal city of Bagan has thousands of Buddhist temples and pagodas and is a World Heritage Site.": "La antigua ciudad real de Bagan tiene miles de templos y pagodas budistas y es Patrimonio de la Humanidad.",
  "Theravada Buddhism is widely practiced, and boys take part in shinbyu, a ceremony where they become novice monks for a while.": "El budismo Theravada se practica ampliamente y los niños participan en shinbyu, una ceremonia en la que se convierten en monjes novicios por un tiempo.",
@@ -65,8 +65,8 @@
  "The Great Wall is a series of walls thousands of kilometers long and a World Heritage Site.": "La Gran Muralla es una serie de murallas de miles de kilómetros de largo y Patrimonio de la Humanidad.",
  "It is home to the giant panda, which lives mainly in the mountains of Sichuan and nearby areas.": "Es el hogar del panda gigante, que vive principalmente en las montañas de Sichuan y zonas cercanas.",
  "Though the country is very wide from east to west, it uses just one time zone: Beijing Time.": "Aunque el país es muy amplio de este a oeste, utiliza sólo una zona horaria: la hora de Beijing.",
- "It has one of the most World Heritage Sites in the world, level with Italy, including the First Emperor's tomb and the Terracotta Army.": "Tiene uno de los sitios más declarados Patrimonio de la Humanidad del mundo, al nivel de Italia, incluida la tumba del Primer Emperador y el Ejército de Terracota.",
- "The 632-meter Shanghai Tower has a twisted shape that reduces the force of the wind.": "La Torre de Shanghai de 632 metros tiene una forma retorcida que reduce la fuerza del viento.",
+ "China and Italy have some of the highest numbers of UNESCO World Heritage Sites. One of China’s sites is the tomb complex of the first Qin emperor, famous for its Terracotta Army.": "China e Italia figuran entre los países con más sitios inscritos en la Lista del Patrimonio Mundial. En China destaca el mausoleo del primer emperador Qin, con su ejército de terracota.",
+ "The 632-meter Shanghai Tower has a twisted shape that reduces the force of the wind.": "La forma en espiral de la Torre de Shanghái, de 632 metros de altura, reduce el impacto del viento.",
  "It is the world's largest producer of rice, wheat and tea.": "Es el mayor productor mundial de arroz, trigo y té.",
  "It is the home of Chinese dishes loved around the world, such as dumplings, xiaolongbao and mapo tofu.": "Es el hogar de platos chinos amados en todo el mundo, como las albóndigas, el xiaolongbao y el mapo tofu.",
  "Shaoxing wine from Zhejiang is made from glutinous rice; Moutai from Guizhou is made from sorghum.": "El vino Shaoxing de Zhejiang se elabora con arroz glutinoso; El Moutai de Guizhou se elabora con sorgo.",
@@ -422,10 +422,10 @@
  "The five stars on the flag stand for five ideals: democracy, peace, progress, justice and equality.": "Las cinco estrellas de la bandera representan cinco ideales: democracia, paz, progreso, justicia e igualdad.",
  "Some of the giant 'supertrees' at Gardens by the Bay generate electricity from sunlight.": "Algunos de los 'superárboles' gigantes de Gardens by the Bay generan electricidad a partir de la luz solar.",
  "It is a long S-shaped country; at its narrowest point it is only about 50 km from the coast to the Lao border.": "Es un país alargado en forma de S; en su punto más estrecho hay sólo unos 50 km desde la costa hasta la frontera con Laos.",
- "Pho is a flat rice noodle soup: with beef it's pho bo, with chicken it's pho ga.": "Pho es una sopa de fideos de arroz plano: con carne de res es pho bo, con pollo es pho ga.",
+ "Phở is a soup made with flat rice noodles. The beef version is called phở bò and the chicken version phở gà.": "Pho es una sopa de fideos de arroz plano: con carne de res es pho bo, con pollo es pho ga.",
  "Ha Long Bay in the north, with countless rock islands rising from the sea, is a World Heritage Site.": "La bahía de Ha Long, en el norte, con innumerables islas rocosas que se elevan desde el mar, es Patrimonio de la Humanidad.",
  "It is the world's second largest coffee producer, after Brazil.": "Es el segundo productor de café del mundo, después de Brasil.",
- "Hoi An Ancient Town, an old port town, is also a World Heritage Site.": "La ciudad antigua de Hoi An, una antigua ciudad portuaria, también es Patrimonio de la Humanidad.",
+ "The historic trading port of Hoi An is a UNESCO World Heritage Site.": "El casco histórico de Hội An, antiguo puerto comercial, es Patrimonio de la Humanidad.",
  "Landmark 81 in Ho Chi Minh City is about 461 meters tall, designed to look like a bundle of bamboo.": "El hito 81 en la ciudad de Ho Chi Minh tiene unos 461 metros de altura y está diseñado para parecerse a un haz de bambú.",
  "It is the world's largest producer and exporter of black pepper.": "Es el mayor productor y exportador de pimienta negra del mundo.",
  "Fresh spring rolls (goi cuon), wrapped in rice paper, are a Vietnamese specialty.": "Los rollitos de primavera frescos (goi cuon), envueltos en papel de arroz, son una especialidad vietnamita.",

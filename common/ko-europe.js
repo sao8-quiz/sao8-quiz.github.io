@@ -404,7 +404,7 @@ window.quizKorean = {
   "Austria, Serbia and Turkey share third place, each with 8 land neighbours.": "오스트리아, 세르비아, 튀르키예의 이웃 나라를 세어 보세요.",
   "21 countries use the euro. Bulgaria joined in January 2026, so only six of the 27 EU members still have their own currency: Denmark, Sweden, Poland, Czechia, Hungary and Romania.": "불가리아를 포함해 21개국이 유로를 사용하는 유로존에 속해요.",
   "Within the Schengen Area you can cross borders without passport checks. Iceland, Norway and Switzerland are members even though they are not in the EU. Ireland keeps its own border rules, and Cyprus has not fully joined yet. Romania and Bulgaria became full members, land borders included, in January 2025.": "솅겐 지역에서는 일반적으로 회원국 사이를 오갈 때 국경 검문을 받지 않아요.",
-  "Russia is the largest, at about 17.1 million km² (6.6 million sq mi) – more than a tenth of all the land on Earth and the biggest country in the world. Most of it lies in Asia.": "러시아는 유럽과 아시아에 걸친 세계 최대 면적의 나라예요.",
+  "Russia is the world’s largest country. It spans Europe and Asia and covers about 17.1 million km² (6.6 million square miles), more than a tenth of Earth’s land area.": "러시아는 유럽과 아시아에 걸친 세계 최대 면적의 나라예요.",
   "Vatican City is the smallest, at about 0.44 km² (0.17 sq mi) – the smallest country in the world. Next come Monaco (about 2 km²), San Marino (about 61 km²), Liechtenstein (about 160 km²) and Malta (about 316 km²).": "로마 안에 있는 바티칸 시국이 가장 작아요.",
   "Russia has the largest population, about 140 million people. Most of them live in the European part, in the west.": "러시아는 이 지도에 나오는 국가 중 인구가 가장 많아요.",
   "Vatican City has only about 800 residents – the smallest population of any country. Next come San Marino (about 34,000), and Liechtenstein and Monaco (about 39,000 each).": "바티칸 시국은 인구가 약 800명뿐이에요.",

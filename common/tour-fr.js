@@ -5,7 +5,7 @@ window.quizTourCopy = {
     "🌊 States on the Atlantic Ocean": ["🌊 Côte atlantique", null],
     "🌊 States on the Gulf of Mexico": ["🌊 Golfe du Mexique", null],
     "🌊 States with a coastline": ["🌊 États côtiers", null],
-    "💧 States on the Great Lakes": ["💧 Grands Lacs", null],
+    "💧 States on the Great Lakes": ["💧 Grands Lacs", "Astuce pour retenir : les initiales des noms anglais des cinq Grands Lacs forment le mot HOMES (Huron, Ontario, Michigan, Erie et Superior)."],
     "🏔️ Landlocked states": ["🏔️ États sans littoral", null],
     "🏔️ Doubly landlocked states (no coastal neighbors)": ["🏔️ Aucun voisin côtier", null],
     "🏔️ Triply landlocked states": ["🏔️ Trois États à traverser avant la côte", null],
@@ -89,6 +89,7 @@ window.quizTourCopy = {
     "🎨 Four-color map, pattern 3": ["🎨 Carte en quatre couleurs 3", "Quatre couleurs suffisent pour distinguer les régions qui partagent une frontière."],
     "🏔️ Landlocked countries": ["Pays sans littoral", null],
     "📏 Top 3 by area": ["Les trois plus grands par superficie", null],
+    "🚗 Drive on the left, like Japan": ["Circulation à gauche, comme au Japon", "Au Bangladesh, au Bhoutan, à Brunei, en Inde, en Indonésie, en Malaisie, aux Maldives, au Népal, au Pakistan, à Singapour, au Sri Lanka, en Thaïlande et au Timor oriental, on roule à gauche comme au Japon. En Chine, en Corée du Sud, à Taïwan, au Vietnam, aux Philippines et au Myanmar, on roule à droite."],
   },
   europe: {
     "🎨 Four colours – pattern 1": ["🎨 Carte en quatre couleurs 1", "Quatre couleurs suffisent pour distinguer les régions qui partagent une frontière."],
@@ -96,5 +97,7 @@ window.quizTourCopy = {
     "🎨 Four colours – pattern 3": ["🎨 Carte en quatre couleurs 3", "Quatre couleurs suffisent pour distinguer les régions qui partagent une frontière."],
     "Landlocked countries": ["Pays sans littoral", null],
     "🇯🇵 Compared with Japan": ["Comparé au Japon", "Voici le Japon à la même échelle que l’Europe. Sa superficie est d’environ 378 000 km², soit 146 000 milles carrés."],
+    "Largest country": ["Plus grand pays", "La Russie est le plus grand pays du monde. À cheval sur l’Europe et l’Asie, elle couvre environ 17,1 millions de km² (6,6 millions de milles carrés), soit plus d’un dixième des terres émergées."],
+    "🇺🇸 Compared with the USA": ["Comparaison avec les États-Unis", "Voici les 48 États contigus des États-Unis à la même échelle que l’Europe. Ils couvrent environ 7,66 millions de km², sans l’Alaska ni Hawaï."],
   },
 };

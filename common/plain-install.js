@@ -426,6 +426,6 @@
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=quality2';
+ script.src='../common/title-preferences.js?v=natural1';
  document.head.appendChild(script);
 })();

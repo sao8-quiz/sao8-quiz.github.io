@@ -5,7 +5,7 @@ window.quizTourCopy = {
     "🌊 States on the Atlantic Ocean": ["🌊 Atlantikküste", null],
     "🌊 States on the Gulf of Mexico": ["🌊 Golf von Mexiko", null],
     "🌊 States with a coastline": ["🌊 Küstenstaaten", null],
-    "💧 States on the Great Lakes": ["💧 Große Seen", null],
+    "💧 States on the Great Lakes": ["💧 Große Seen", "Merkhilfe: Die Anfangsbuchstaben der englischen Namen der fünf Großen Seen ergeben HOMES (Huron, Ontario, Michigan, Erie, Superior)."],
     "🏔️ Landlocked states": ["🏔️ Binnenstaaten", null],
     "🏔️ Doubly landlocked states (no coastal neighbors)": ["🏔️ Keine Küstenstaaten als Nachbarn", null],
     "🏔️ Triply landlocked states": ["🏔️ Drei Staaten bis zur Küste", null],
@@ -88,11 +88,14 @@ window.quizTourCopy = {
     "🎨 Four-color map, pattern 2": ["🎨 Vierfarbenkarte 2", "Vier Farben reichen aus, damit Gebiete mit einer gemeinsamen Grenze unterschiedliche Farben haben."],
     "🎨 Four-color map, pattern 3": ["🎨 Vierfarbenkarte 3", "Vier Farben reichen aus, damit Gebiete mit einer gemeinsamen Grenze unterschiedliche Farben haben."],
     "🏔️ Landlocked countries": ["Binnenstaaten", null],
+    "⚓ Countries on the Strait of Malacca": ["Länder an der Straße von Malakka", "Die Straße von Malakka liegt zwischen der Malaiischen Halbinsel und Sumatra. Sie verbindet die Küstenregionen von Indonesien, Malaysia und Singapur und zählt zu den meistbefahrenen Seewegen der Welt. Auch Öltanker auf dem Weg nach Ostasien passieren sie."],
   },
   europe: {
     "🎨 Four colours – pattern 1": ["🎨 Vierfarbenkarte 1", "Vier Farben reichen aus, damit Gebiete mit einer gemeinsamen Grenze unterschiedliche Farben haben."],
     "🎨 Four colours – pattern 2": ["🎨 Vierfarbenkarte 2", "Vier Farben reichen aus, damit Gebiete mit einer gemeinsamen Grenze unterschiedliche Farben haben."],
     "🎨 Four colours – pattern 3": ["🎨 Vierfarbenkarte 3", "Vier Farben reichen aus, damit Gebiete mit einer gemeinsamen Grenze unterschiedliche Farben haben."],
     "Landlocked countries": ["Binnenstaaten", null],
+    "Largest country": ["Größtes Land", "Russland ist mit rund 17,1 Millionen km² das größte Land der Welt. Es erstreckt sich über Europa und Asien und nimmt mehr als ein Zehntel der Landfläche der Erde ein."],
+    "🇺🇸 Compared with the USA": ["Vergleich mit den USA", "Vergleiche die 48 zusammenhängenden US-Bundesstaaten im selben Maßstab mit Europa. Ohne Alaska und Hawaii beträgt ihre Fläche rund 7,66 Millionen km² (2,96 Millionen Quadratmeilen)."],
   },
 };
