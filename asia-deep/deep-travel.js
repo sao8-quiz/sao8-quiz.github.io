@@ -30,23 +30,39 @@
     it:'Baia di Hạ Long, Vietnam',id:'Teluk Hạ Long, Vietnam',vi:'Vịnh Hạ Long, Việt Nam'
   };
   const festival={
-    ja:['タイ・チェンマイ','タイ北部のイーペン祭りでは、紙のランタン「コムローイ」を夜空に放ちます。不運や悩みを手放し、家族の健康や幸せを願う人もいます。'],
-    en:['Chiang Mai, Thailand','At the Yi Peng festival in northern Thailand, people release paper lanterns called khom loi into the night sky. Some let go of worries and bad luck and wish for health and happiness for their families.'],
-    ko:['태국 치앙마이','태국 북부의 이펭 축제에서는 종이 풍등 ‘콤로이’를 밤하늘에 띄워요. 걱정과 불운을 떠나보내고 가족의 건강과 행복을 비는 사람도 있어요.'],
-    'zh-TW':['泰國・清邁','泰北的伊蓬節期間，人們將稱為「Khom Loi」的紙天燈放上夜空。有人藉此送走煩惱和厄運，祈願家人健康幸福。'],
-    'zh-CN':['泰国·清迈','泰国北部的伊蓬节期间，人们把叫作“Khom Loi”的纸天灯放上夜空。有人借此送走烦恼和厄运，祈愿家人健康幸福。'],
-    es:['Chiang Mai, Tailandia','En la fiesta de Yi Peng, en el norte de Tailandia, se sueltan faroles de papel llamados khom loi. Hay quienes dejan atrás las preocupaciones y la mala suerte y piden salud y felicidad para su familia.'],
-    'pt-BR':['Chiang Mai, Tailândia','No festival Yi Peng, no norte da Tailândia, as pessoas soltam lanternas de papel chamadas khom loi. Algumas deixam para trás as preocupações e o azar e pedem saúde e felicidade para a família.'],
-    fr:['Chiang Mai, Thaïlande','Au festival de Yi Peng, dans le nord de la Thaïlande, on lâche des lanternes en papier appelées khom loi. Certains laissent ainsi partir leurs soucis et la malchance et souhaitent santé et bonheur à leurs proches.'],
-    de:['Chiang Mai, Thailand','Beim Yi-Peng-Fest in Nordthailand steigen Papierlaternen namens Khom Loi in den Nachthimmel. Manche Menschen lassen damit Sorgen und Pech ziehen und wünschen ihren Familien Gesundheit und Glück.'],
-    it:['Chiang Mai, Thailandia','Durante la festa di Yi Peng, nel nord della Thailandia, si fanno volare lanterne di carta chiamate khom loi. C’è chi lascia andare le preoccupazioni e la sfortuna e augura salute e felicità alla propria famiglia.'],
-    id:['Chiang Mai, Thailand','Saat festival Yi Peng di Thailand utara, orang-orang menerbangkan lentera kertas bernama khom loi. Ada yang melepas kekhawatiran dan kesialan sambil memohon kesehatan dan kebahagiaan bagi keluarga.'],
-    vi:['Chiang Mai, Thái Lan','Trong lễ hội Yi Peng ở miền Bắc Thái Lan, người dân thả đèn trời bằng giấy gọi là khom loi. Có người gửi theo đèn những lo âu và vận rủi, cầu chúc gia đình mạnh khỏe, hạnh phúc.']
+    ja:['タイ・チェンマイ','タイ北部のイーペン祭りの夜、\n紙の灯籠「コムローイ」を空に放ちます。\n悩みを手放し、家族の幸せを願います。'],
+    en:['Chiang Mai, Thailand','At Yi Peng, paper lanterns called khom loi rise into the night. People let go of worries and wish their families health and happiness.'],
+    ko:['태국 치앙마이','태국 북부 이펭 축제 때는 종이 풍등 ‘콤로이’를 띄워요. 걱정을 떠나보내며 가족의 건강과 행복을 빌어요.'],
+    'zh-TW':['泰國・清邁','泰北伊蓬節的夜晚，人們放飛稱為「Khom Loi」的紙天燈，送走煩惱，祈願家人健康幸福。'],
+    'zh-CN':['泰国·清迈','泰北伊蓬节的夜晚，人们放飞叫作“Khom Loi”的纸天灯，送走烦恼，祈愿家人健康幸福。'],
+    es:['Chiang Mai, Tailandia','En Yi Peng se sueltan faroles de papel llamados khom loi para dejar atrás las penas y pedir salud y felicidad para la familia.'],
+    'pt-BR':['Chiang Mai, Tailândia','No Yi Peng, as pessoas soltam lanternas de papel chamadas khom loi para levar as preocupações e pedir saúde e alegria para a família.'],
+    fr:['Chiang Mai, Thaïlande','À Yi Peng, on lâche des lanternes en papier, les khom loi, pour oublier ses soucis et souhaiter santé et bonheur à ses proches.'],
+    de:['Chiang Mai, Thailand','Beim Yi-Peng-Fest lässt man Papierlaternen namens Khom Loi steigen, lässt Sorgen los und wünscht der Familie Gesundheit und Glück.'],
+    it:['Chiang Mai, Thailandia','A Yi Peng si liberano lanterne di carta chiamate khom loi per lasciare andare le preoccupazioni e augurare salute e felicità ai propri cari.'],
+    id:['Chiang Mai, Thailand','Saat Yi Peng, orang menerbangkan lentera kertas khom loi untuk melepas beban dan mendoakan kesehatan serta kebahagiaan keluarga.'],
+    vi:['Chiang Mai, Thái Lan','Vào lễ Yi Peng, người dân thả đèn trời bằng giấy gọi là khom loi để gửi đi lo âu và cầu sức khỏe, hạnh phúc cho gia đình.']
   };
   const [chiangMai,description]=festival[locale] || festival.en;
+  const kyoto={
+    ja:['京都・清水寺','サナちゃんと訪れた春の清水寺。\n舞台のある本堂は1633年に再建。\n1994年に世界文化遺産に登録。'],
+    en:['Kyoto · Kiyomizu-dera','Sana shows Deep around Kiyomizu-dera. Its main hall with the famous wooden stage was rebuilt in 1633. The temple joined the UNESCO World Heritage List in 1994 as part of the Historic Monuments of Ancient Kyoto.'],
+    ko:['교토 기요미즈데라','사나가 딥에게 기요미즈데라를 소개해요. 나무 무대가 있는 본당은 1633년에 다시 지었어요. 1994년 ‘고도 교토의 문화재’의 일부로 세계유산에 등재됐어요.'],
+    'zh-TW':['京都・清水寺','Sana帶小迪遊覽清水寺。設有木造舞臺的本堂於1633年重建。1994年，清水寺作為「古都京都的文化財」之一列入世界遺產。'],
+    'zh-CN':['京都·清水寺','Sana带小迪游览清水寺。设有木制舞台的正殿于1633年重建。1994年，清水寺作为“古都京都的文化遗产”之一列入世界遗产。'],
+    es:['Kioto · Kiyomizu-dera','Sana guía a Deep por Kiyomizu-dera. El salón principal y su terraza de madera se reconstruyeron en 1633. El templo forma parte del Patrimonio Mundial de la antigua Kioto desde 1994.'],
+    'pt-BR':['Quioto · Kiyomizu-dera','Sana mostra o Kiyomizu-dera a Deep. O salão principal com seu terraço de madeira foi reconstruído em 1633. O templo integra o Patrimônio Mundial da antiga Quioto desde 1994.'],
+    fr:['Kyoto · Kiyomizu-dera','Sana fait découvrir le Kiyomizu-dera à Deep. Le pavillon principal et sa terrasse en bois ont été reconstruits en 1633. Le temple est inscrit au patrimoine mondial avec les monuments de l’ancienne Kyoto depuis 1994.'],
+    de:['Kyoto · Kiyomizu-dera','Sana zeigt Deep den Kiyomizu-dera. Die Haupthalle mit ihrer Holzterrasse wurde 1633 wieder aufgebaut. Seit 1994 zählt der Tempel mit anderen Denkmälern des alten Kyoto zum Welterbe.'],
+    it:['Kyoto · Kiyomizu-dera','Sana accompagna Deep al Kiyomizu-dera. La sala principale con la terrazza in legno fu ricostruita nel 1633. Dal 1994 il tempio fa parte del patrimonio mondiale con i monumenti dell’antica Kyoto.'],
+    id:['Kyoto · Kiyomizu-dera','Sana mengajak Deep berkeliling Kiyomizu-dera. Aula utama dengan panggung kayunya dibangun kembali pada 1633. Sejak 1994, kuil ini menjadi bagian dari Warisan Dunia bersama monumen Kyoto kuno.'],
+    vi:['Kyoto · Kiyomizu-dera','Sana dẫn Deep tham quan chùa Kiyomizu-dera. Chính điện với sân khấu gỗ được xây lại năm 1633. Năm 1994, chùa được công nhận là Di sản thế giới cùng các di tích của cố đô Kyoto.']
+  };
+  const [kyotoName,kyotoNote]=kyoto[locale] || kyoto.en;
   const trips=[
     {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=2',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
-    {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4',caption:()=>description}
+    {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4',caption:()=>description},
+    {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin',requiresSana:true,caption:()=>kyotoNote}
   ];
   const dialog=document.createElement('dialog');
   dialog.id='deepTravelPicker';
@@ -67,10 +83,76 @@
   close.setAttribute('aria-label',closeLabel);
   back.setAttribute('aria-label',label);
   document.body.append(dialog);
+  const messages={
+    ja:['サナちゃんの日本地図クイズの購入版を、このブラウザでアンロックすると観られます。レアお土産の獲得は不要です。','動画を読み込み中…','動画を開けませんでした。もう一度お試しください。'],
+    en:['Unlock the full version of Sana’s Japan map quiz in this browser to watch. No rare souvenir is required.','Loading…','Unable to play. Please try again.'],
+    ko:['이 브라우저에서 사나의 일본 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요. 희귀 기념품은 필요 없어요.','불러오는 중…','다시 시도해 주세요.'],
+    'zh-TW':['在此瀏覽器解鎖 Sana 的日本地圖測驗完整版即可觀看，無需取得稀有紀念品。','載入中…','無法播放，請重試。'],
+    'zh-CN':['在此浏览器解锁 Sana 的日本地图测验完整版即可观看，无需获得稀有纪念品。','加载中…','无法播放，请重试。'],
+    es:['Desbloquea la versión completa del juego de mapas de Japón de Sana en este navegador. No necesitas un recuerdo raro.','Cargando…','No se puede reproducir. Inténtalo de nuevo.'],
+    'pt-BR':['Desbloqueie a versão completa do quiz do Japão da Sana neste navegador. Não é preciso ter uma lembrança rara.','Carregando…','Tente novamente.'],
+    fr:['Débloquez la version complète du quiz du Japon de Sana dans ce navigateur. Aucun souvenir rare requis.','Chargement…','Veuillez réessayer.'],
+    de:['Schalte Sanas Japan-Quiz in diesem Browser als Vollversion frei. Du brauchst kein seltenes Souvenir.','Lädt…','Bitte erneut versuchen.'],
+    it:['Sblocca la versione completa del quiz sul Giappone di Sana in questo browser. Non serve un souvenir raro.','Caricamento…','Riprova.'],
+    id:['Buka versi lengkap kuis peta Jepang Sana di browser ini. Tidak perlu suvenir langka.','Memuat…','Silakan coba lagi.'],
+    vi:['Mở khóa bản đầy đủ trò đố bản đồ Nhật Bản của Sana trong trình duyệt này. Không cần có quà lưu niệm hiếm.','Đang tải…','Vui lòng thử lại.']
+  };
+  const [lockedText,loadingText,errorText]=messages[locale] || messages.en;
+  const unlocked=()=>window.deepRareUnlocked?.('sana')===true;
+  let request,objectURL,kyotoCard;
+  function refresh(){
+    const allowed=unlocked();
+    kyotoCard.querySelector('small').textContent=allowed?'▶ 0:10':'🔒 0:10';
+    if(dialog.open && selectedCard===kyotoCard && !allowed){
+      stop();
+      video.hidden=true;
+      note.hidden=false;
+      note.textContent='🔒 '+lockedText;
+    }
+  }
+  // Static hosting: protect against direct MP4 playback, not a server-side entitlement check.
+  async function loadKyoto(trip){
+    refresh();
+    if(!unlocked()) return;
+    const controller=request=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),30000);
+    try {
+      video.hidden=true;
+      note.hidden=false;
+      note.textContent=loadingText;
+      const value=localStorage.getItem('sao8_japansana_unlock');
+      const key=await crypto.subtle.importKey('raw',Uint8Array.from(value.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+      const response=await fetch(trip.src,{signal:controller.signal});
+      if(!response.ok) throw Error('Video unavailable');
+      const bytes=await response.arrayBuffer();
+      const movie=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+      if(!dialog.open || request!==controller) return;
+      if(!unlocked()){refresh();return;}
+      objectURL=URL.createObjectURL(new Blob([movie],{type:'video/mp4'}));
+      play(trip,objectURL);
+    }catch{
+      if(request===controller && dialog.open) note.textContent=errorText;
+    }finally{clearTimeout(timer);}
+  }
   function stop(){
+    request?.abort();
+    request=null;
     video.pause();
     video.removeAttribute('src');
     video.load();
+    if(objectURL) URL.revokeObjectURL(objectURL);
+    objectURL=null;
+  }
+  function play(trip,src){
+    note.textContent=trip.caption();
+    note.hidden=!note.textContent;
+    video.hidden=false;
+    video.setAttribute('aria-label',trip.name);
+    video.poster=trip.poster;
+    video.src=src;
+    video.focus({preventScroll:true});
+    dialog.scrollTop=0;
+    video.play().catch(()=>{}); // Native controls remain available.
   }
   for (const trip of trips){
     const card=document.createElement('button');
@@ -80,23 +162,22 @@
     card.innerHTML='<img loading="lazy" alt="" width="900" height="600"><span class="deep-pop-name"><strong></strong><small>▶ 0:10</small></span>';
     card.querySelector('img').src=trip.poster;
     card.querySelector('strong').textContent=trip.name.replace('・','・\u200b');
+    if(trip.requiresSana) kyotoCard=card;
     list.append(card);
     card.onclick=()=>{
       heading.textContent=trip.name;
       selectedCard=card;
       button.click(); // Close the shared title popover before opening the player.
       dialog.showModal();
-      note.textContent=trip.caption();
-      note.hidden=!note.textContent;
-      video.hidden=false;
-      video.setAttribute('aria-label',trip.name);
-      video.poster=trip.poster;
-      video.src=trip.src;
-      video.focus({preventScroll:true});
       dialog.scrollTop=0;
-      video.play().catch(()=>{}); // Native controls remain available.
+      if(trip.requiresSana) loadKyoto(trip);
+      else play(trip,trip.src);
     };
   }
+  refresh();
+  button.addEventListener('click',refresh);
+  for(const event of ['storage','pageshow','focus']) window.addEventListener(event,refresh);
+  document.addEventListener('visibilitychange',refresh);
   back.onclick=()=>dialog.close('back');
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog) dialog.close();};

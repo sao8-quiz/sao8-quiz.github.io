@@ -1,5 +1,6 @@
 // Title purchase links only. Japan Sana already tracks this event in its HTML.
 (function () {
+  if(document.currentScript?.hasAttribute('data-rare-only')) return;
   const game = location.pathname.split('/')[1];
   const buttons = {
     'usa-muse': '#purchaseGuidePanel a.purchase-guide-buy',
@@ -120,6 +121,10 @@
     if(!entry?.[1])return false;
     try{return localStorage.getItem(entry[0])===entry[1];}catch(e){return false;}
   }
+  if(document.currentScript?.hasAttribute('data-deep-album') || document.currentScript?.hasAttribute('data-rare-only')){
+    window.deepRareUnlocked=rareUnlocked;
+  }
+  if(document.currentScript?.hasAttribute('data-rare-only')) return;
   function rarePick(sender,normal,src,album,onGround){
     if(!sender||!C.friendKeys?.includes(sender.k)||!album||!src?.rareItems?.length||!rareUnlocked(sender.k))return normal;
     const pool=album.missingRare(src.rareItems).filter(g=>!onGround.includes(g[2]));
@@ -1407,6 +1412,7 @@
 
 /* Mobile main map controls. The US games have separate zoom styles. */
 ;(() => {
+  if(document.currentScript?.hasAttribute('data-rare-only')) return;
   const game = location.pathname.split('/')[1];
   if (!['japan-sana', 'japan', 'japan-en', 'asia-deep', 'asia-hybrid', 'europe-rock', 'europe-hybrid'].includes(game)) return;
   const style = document.createElement('style');
@@ -1454,6 +1460,7 @@
 
 /* Muse-based pin collection: the three companion character games only. */
 (function(){
+  if(document.currentScript?.hasAttribute('data-rare-only')) return;
   const site=location.pathname.split('/')[1];
   if(!['japan-sana','europe-rock','asia-deep','south-america-papu'].includes(site)||document.getElementById('seriesBadgeScript'))return;
   const base=new URL('.',document.currentScript?.src||location.origin+'/common/trial-boost.js');

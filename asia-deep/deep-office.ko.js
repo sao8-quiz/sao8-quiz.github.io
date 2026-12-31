@@ -279,25 +279,25 @@
     const locationNote=document.createElement('p');
     if (!paid) {
       const descriptions={
-        ja:'ベトナム北部の世界遺産、ハロン湾（Hạ Long Bay）をイメージしています。夕暮れの海と、石灰岩の島々が特徴です。',
-        en:'Inspired by Hạ Long Bay, a World Heritage site in northern Vietnam. Limestone islands rise from the sea in the evening light.',
-        ko:'베트남 북부의 세계유산인 하롱베이(Hạ Long Bay)를 그렸어요. 노을이 물든 바다 위로 석회암 섬들이 솟아 있어요.',
-        'zh-tw':'靈感來自越南北部的世界遺產下龍灣（Hạ Long Bay）。夕陽映照著海面和一座座石灰岩島嶼。',
-        'zh-cn':'灵感来自越南北部的世界遗产下龙湾（Hạ Long Bay）。夕阳映照着海面和一座座石灰岩岛屿。',
-        fr:'Cette scène évoque la baie d’Hạ Long, au nord du Vietnam, inscrite au patrimoine mondial. Au crépuscule, les îles calcaires se détachent sur la mer.',
-        es:'La escena se inspira en la bahía de Hạ Long, Patrimonio Mundial en el norte de Vietnam. Al atardecer, las islas de piedra caliza se recortan sobre el mar.',
-        pt:'A cena retrata a baía de Hạ Long, Patrimônio Mundial no norte do Vietnã. Ao entardecer, as ilhas de calcário se destacam no mar.',
-        de:'Vorbild für diese Szene ist die Hạ-Long-Bucht im Norden Vietnams, die zum Welterbe gehört. Im Abendlicht ragen Kalksteininseln aus dem Meer.',
-        it:'La scena si ispira alla baia di Hạ Long, patrimonio mondiale nel nord del Vietnam. Al tramonto, le isole calcaree si stagliano sul mare.',
-        id:'Pemandangan ini terinspirasi oleh Teluk Hạ Long, situs Warisan Dunia di Vietnam utara. Pulau-pulau batu kapur menjulang dari laut saat senja.',
-        vi:'Khung cảnh lấy cảm hứng từ vịnh Hạ Long, di sản thế giới ở miền Bắc Việt Nam. Những đảo đá vôi nhô lên giữa mặt biển lúc hoàng hôn.'
+        "ja": "ハロン湾は1994年に世界自然遺産に登録。\n海にそびえるのは石灰岩の島々。\n雨水が岩を溶かして洞窟ができました。",
+        "en": "Hạ Long Bay became a UNESCO World Heritage site in 1994. Over time, rainwater carved caves into its limestone islands.",
+        "ko": "하롱베이는 1994년 세계자연유산에 등재됐어요. 오랜 세월 빗물이 섬의 석회암을 녹여 동굴을 만들었어요.",
+        "zh-tw": "下龍灣於1994年列入世界自然遺產。海上聳立的島嶼由石灰岩構成，雨水經年累月溶蝕岩石，形成了洞穴。",
+        "zh-cn": "下龙湾于1994年列入世界自然遗产。海上耸立的岛屿由石灰岩构成，雨水经年累月溶蚀岩石，形成了洞穴。",
+        "es": "La bahía de Hạ Long es Patrimonio Mundial desde 1994. Con el tiempo, la lluvia abrió cuevas en sus islas de piedra caliza.",
+        "pt": "A baía de Hạ Long é Patrimônio Mundial desde 1994. Com o tempo, a chuva abriu cavernas nas ilhas de calcário.",
+        "fr": "La baie d’Hạ Long est inscrite au patrimoine mondial depuis 1994. La pluie a peu à peu creusé des grottes dans ses îles calcaires.",
+        "de": "Die Hạ-Long-Bucht ist seit 1994 Weltnaturerbe. Regenwasser löste Kalkstein aus den Inseln. So entstanden Höhlen.",
+        "it": "La baia di Hạ Long è patrimonio mondiale dal 1994. Con il tempo la pioggia ha scavato grotte nelle sue isole calcaree.",
+        "id": "Teluk Hạ Long menjadi Warisan Dunia UNESCO pada 1994. Air hujan perlahan membentuk gua di pulau-pulau kapurnya.",
+        "vi": "Vịnh Hạ Long là Di sản thiên nhiên thế giới từ năm 1994. Qua thời gian, nước mưa hòa tan đá vôi trên các đảo, tạo nên hang động."
       };
       const locale=lang;
       locationNote.id='deep-halong-caption';
       locationNote.lang=locale;
       locationNote.textContent=descriptions[locale] || descriptions[locale.split('-')[0]] ||
         (locale.startsWith('zh') ? descriptions['zh-tw'] : descriptions.en);
-      locationNote.style.cssText='margin:0 14px 12px;padding-top:9px;border-top:1px solid #ffdf9640;color:#fff2cf;font:clamp(13px,3.5vw,16px)/1.6 system-ui;text-align:start;text-wrap:pretty';
+      locationNote.style.cssText='margin:0 14px 12px;padding-top:9px;border-top:1px solid #ffdf9640;color:#fff2cf;font:clamp(13px,3.5vw,16px)/1.6 system-ui;text-align:start;white-space:pre-line;text-wrap:pretty';
       bar.after(locationNote);
     }
     const urls=paid ? [videoUrl,officeUrl] : [officeUrl,vacationUrl];
