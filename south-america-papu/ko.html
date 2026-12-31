@@ -761,6 +761,10 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 .papu-island-feature{display:flex;align-items:center;justify-content:center;gap:.5em;font-size:.89em;line-height:1.25;margin-top:3px}
 .papu-island-feature img{width:clamp(32px,6svh,56px);height:clamp(32px,6svh,56px);object-fit:contain;flex:none}
 </style>
+<link rel="stylesheet" href="../common/travel-player.css?v=1">
+<link rel="stylesheet" href="../asia-deep/deep-travel.css?v=7">
+<script defer src="../common/travel-player.js?v=2"></script>
+<script defer src="./papu-travel.js?v=1"></script>
 </head>
 <body class="deep-title-open">
 <template id="profileStoryText" data-more="더 읽기 ▽" data-less="접기 △" data-locked="더 읽기 (정식판 전용)"><p>태양의 메달을 찾아라</p><p>표지에는 그렇게 적혀 있었지만 속은 백지였어요. 돋보기로 보니 귀퉁이에 작은 글씨가 보였어요. “13개 국가와 지역의 기념품을 모아라.”</p><p>여행 마지막 날 수첩 주위에 기념품을 놓았어요. 노을이 비치자 종이 위에 동그란 금빛이 나타났어요!</p><p>제 돋보기에서 나온 빛이었어요. 얼른 사진을 찍었는데 당신의 미소도 함께 담겼어요.</p><p>수첩 첫 장에 이 사진을 붙여도 될까요? 우리만의 태양의 메달로요.</p></template>
@@ -788,7 +792,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 <a class="lang-switch" id="langSwitch" href="./" hreflang="ja" lang="ja">🌐 日本語</a>
 <div class="deep-menu">
 <button class="major start" id="deepStart" type="button">게임 시작<small>새 게임 · 이어하기</small></button><button id="quizPlayRecordBtn" type="button" aria-haspopup="dialog"><span>플레이 기록<br>숙련도 지도</span></button><button id="deepFresh" type="button">처음부터<small>기록을 남기고 다시 시작</small></button>
-<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">정식판 <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">¥300</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">다른 시리즈 <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">게임 방법 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">공식 링크 <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">설치 방법 <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" disabled aria-pressed="false">🔇 음성 끔</button>
+<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">정식판 <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">¥300</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">다른 시리즈 <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">게임 방법 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">공식 링크 <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">설치 방법 <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="travel" id="deepTravel" aria-expanded="false" aria-controls="deepTravelPanel"><span></span> <span class="deep-caret" aria-hidden="true">▶</span></button>
 <button type="button" id="deepAbout" data-guide="about" aria-controls="deepPanel" aria-expanded="false">딥 소개 <span class="deep-caret" aria-hidden="true">▶</span></button></div><button id="deepPoseTap" type="button" aria-label="파푸의 자세와 의상 바꾸기" aria-pressed="false"></button>
     <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="체험판에서 정면과 뒤돌아보기 전환" aria-pressed="false" hidden>
       <svg class="deep-trial-seal" aria-hidden="true" viewBox="0 0 100 100">
@@ -836,7 +840,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
     <button type="submit">잠금 해제</button>
   </form>
 </dialog>
-<section id="deepPanel" hidden aria-label="안내"></section><nav id="deepSeriesPanel" class="deep-pop deep-pop-series" aria-label="다른 시리즈" hidden><a class="deep-pop-card" data-game="muse" href="https://sao8-quiz.github.io/usa-muse/en.html" target="_blank" rel="noopener noreferrer" aria-label="뮤와 함께하는 미국 50개 주 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">🇺🇸</span><span class="deep-pop-name"><strong>뮤</strong><small>미국 50개 주 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-muse.webp"></a><a class="deep-pop-card" data-game="sana" href="https://sao8-quiz.github.io/japan-sana/en.html" target="_blank" rel="noopener noreferrer" aria-label="사나와 함께하는 일본 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">🇯🇵</span><span class="deep-pop-name"><strong>사나</strong><small>일본 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-sana.webp"></a><a class="deep-pop-card" data-game="rock" href="https://sao8-quiz.github.io/europe-rock/en.html" target="_blank" rel="noopener noreferrer" aria-label="록과 함께하는 유럽 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">EU</span><span class="deep-pop-name"><strong>록</strong><small>유럽 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-rock.webp"></a></nav><nav id="deepOfficialPanel" class="deep-pop deep-pop-official" aria-label="공식 링크" hidden><a class="deep-pop-card" href="https://www.pixiv.net/users/130608902" target="_blank" rel="noopener noreferrer">pixiv<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://sao8.booth.pm/items/9586512" target="_blank" rel="noopener noreferrer">BOOTH<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://x.com/sao830ih" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer">note<span aria-hidden="true">›</span></a></nav></div></div>
+<section id="deepPanel" hidden aria-label="안내"></section><nav id="deepTravelPanel" class="deep-pop" aria-labelledby="deepTravel" hidden></nav><nav id="deepSeriesPanel" class="deep-pop deep-pop-series" aria-label="다른 시리즈" hidden><a class="deep-pop-card" data-game="muse" href="https://sao8-quiz.github.io/usa-muse/en.html" target="_blank" rel="noopener noreferrer" aria-label="뮤와 함께하는 미국 50개 주 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">🇺🇸</span><span class="deep-pop-name"><strong>뮤</strong><small>미국 50개 주 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-muse.webp"></a><a class="deep-pop-card" data-game="sana" href="https://sao8-quiz.github.io/japan-sana/en.html" target="_blank" rel="noopener noreferrer" aria-label="사나와 함께하는 일본 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">🇯🇵</span><span class="deep-pop-name"><strong>사나</strong><small>일본 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-sana.webp"></a><a class="deep-pop-card" data-game="rock" href="https://sao8-quiz.github.io/europe-rock/en.html" target="_blank" rel="noopener noreferrer" aria-label="록과 함께하는 유럽 지도 퀴즈"><span class="deep-pop-flag" aria-hidden="true">EU</span><span class="deep-pop-name"><strong>록</strong><small>유럽 지도 퀴즈</small></span><img class="deep-pop-avatar" alt="" width="112" height="112" src="../asia-deep/series-rock.webp"></a></nav><nav id="deepOfficialPanel" class="deep-pop deep-pop-official" aria-label="공식 링크" hidden><a class="deep-pop-card" href="https://www.pixiv.net/users/130608902" target="_blank" rel="noopener noreferrer">pixiv<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://sao8.booth.pm/items/9586512" target="_blank" rel="noopener noreferrer">BOOTH<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://x.com/sao830ih" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">›</span></a><a class="deep-pop-card" href="https://note.com/alert_okapi4712" target="_blank" rel="noopener noreferrer">note<span aria-hidden="true">›</span></a></nav></div></div>
 <div class="wrap" id="wrap">
   <div class="header">
     <div class="title">
@@ -3179,7 +3183,7 @@ b.addEventListener('click',function(){
 const $=id=>document.getElementById(id),title=$('deepTitle'),panel=$('deepPanel'),art=$('deepTitleArt'),badge=$('deepBadge');
 const original=art.src, lookbackArt=new URL('./papu-lookback.webp',original).href;
 const purchased=panel.dataset.paid==="true";
-let lookingBack=false,voice=false;
+let lookingBack=false;
 const andesArt=new URL('./papu/andes.webp',original).href;
 let seated=false;
 const seatArt=['explorer','andes'].map(key=>new URL('./papu/'+key+'-sit.webp',original).href);
@@ -3200,26 +3204,10 @@ function syncDeepLook(){
   applyWardrobe();
 }
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const voiceButton=$('deepVoice'), clip=new Audio(), wink=$('deepWink');
-voice=false;
-function syncVoice(){
-  voiceButton.setAttribute('aria-pressed',String(voice));
-  voiceButton.textContent=voice?'🔊 음성 켬':'🔇 음성 끔';
-}
-function stopVoice(){clip.pause();}
-function playVoice(){}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
-window.addEventListener('pagehide',stopVoice);
-syncVoice();
+const wink=$('deepWink');
 function showTitle(){syncDeepLook();closePop();window.deepPause?.();title.hidden=false;document.body.classList.add('deep-title-open');panel.hidden=true;}
-function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh);stopVoice()}
+function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh)}
 $('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>start(true);$('deepBack').onclick=showTitle;
-voiceButton.onclick=()=>{
-  voice=!voice;
-  set('papu_title_voice',voice?'on':'off');
-  syncVoice();
-  if(voice)playVoice();else stopVoice();
-};
 const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
@@ -3261,7 +3249,7 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
   if(!seated&&!wearsTango()&&Math.random()<0.10){
     seated=true;
     applyWardrobe();
-    playVoice();
+
     return;
   }
   seated=false;
@@ -3280,7 +3268,7 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
     lookingBack=!lookingBack;
   }
   applyWardrobe();
-  playVoice();
+
 };
 syncDeepLook();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
@@ -3317,7 +3305,7 @@ about:window.papuProfile?.('ko')||`<div class="deep-intro"><img src="./papu-192.
 help:window.deepGuideHelp,
 install:window.deepGuideInstall
 };
-const pops={series:{button:$('deepSeriesToggle'),nav:$('deepSeriesPanel'),origin:.27},official:{button:$('deepOfficialToggle'),nav:$('deepOfficialPanel'),origin:.785}};
+const pops={travel:{button:$('deepTravel'),nav:$('deepTravelPanel'),origin:.5},series:{button:$('deepSeriesToggle'),nav:$('deepSeriesPanel'),origin:.27},official:{button:$('deepOfficialToggle'),nav:$('deepOfficialPanel'),origin:.785}};
 let currentPop=null;
 function closePop(){for(const o of Object.values(pops)){o.nav.hidden=true;o.button.setAttribute('aria-expanded','false')}currentPop=null}
 function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundingClientRect(),b=o.button.getBoundingClientRect(),h=o.nav.getBoundingClientRect().height;if(!artBox.height||!h)return;const center=b.top+b.height/2-artBox.top;const top=Math.max(artBox.height*.04,Math.min(center-h*o.origin,artBox.height*.95-h));o.nav.style.top=(100*top/artBox.height)+'%';o.nav.style.setProperty('--arrow-pos',Math.max(10,Math.min(90,100*(center-top)/h))+'%')}
@@ -3334,7 +3322,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialo
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(console.warn));
 })();
 </script>
-<script data-deep-album src="../common/trial-boost.js?v=papu1"></script>
+<script data-deep-album src="../common/trial-boost.js?v=papuTravel1"></script>
 <script src="../common/deep-gifts.js"></script><script src="../common/sana-gifts.js?v=rare2" async></script>
 <script src="../common/muse-gifts.js?v=rare2" async></script>
 <script src="../common/rock-gifts.js?v=rare2" async></script>
