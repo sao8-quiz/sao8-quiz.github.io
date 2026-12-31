@@ -141,6 +141,7 @@ html body #deepTitle .deep-art .deep-menu{
 #papuTitleDress svg{width:70%;height:70%;pointer-events:none}
 body.deep-title-open #deepCloset[open]{visibility:visible;pointer-events:auto}
 body.deep-title-open #deepCloset nav{display:none}
+#deepCloset > #deepBook[hidden] + p{display:none}
 #deepLooks{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* Square seated portraits share a baseline and leave the menu interactive. */
