@@ -16,7 +16,8 @@
 #travelAlbum .ta-info{font-size:14px;font-weight:500;color:#dce9ff;margin:16px auto;max-width:34em;text-wrap:balance}
 #travelAlbum .ta-watch,#quizSeriesBox .ta-series,#deepTravelPicker .ta-notice{background:linear-gradient(#ffefbc,#efbd65);color:#172443;font:800 15px/1.4 system-ui;border-radius:10px;text-decoration:none;margin:auto;padding:9px 16px;width:fit-content;cursor:pointer}
 #travelAlbum .ta-detail{padding-bottom:20px}
-#travelAlbum .ta-detail img{max-height:60dvh}
+#travelAlbum .ta-photo-back{width:min(100%,90dvh);margin:0 auto 8px;cursor:zoom-out}
+#travelAlbum .ta-detail img{max-height:60dvh;margin:0}
 #travelAlbum .ta-detail strong{font-size:1.15em}
 #travelAlbum .ta-detail div{white-space:pre-line;text-wrap:pretty;color:white;font-weight:500;text-align:start;margin:12px auto 0;padding:0 16px;max-width:34em}
 #quizSeriesBox .ta-series{display:block;position:static;transform:none;box-sizing:border-box;width:100%;height:auto;min-height:32px;padding:5px 2px;font-size:clamp(11px,4cqw,16px);white-space:normal;border:0}

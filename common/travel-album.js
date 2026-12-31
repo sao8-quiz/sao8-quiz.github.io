@@ -198,10 +198,13 @@
             detail.dataset.trip=item.id;
             const photo=img.cloneNode();
             photo.alt=name;
-            detail.replaceChildren(photo,el('strong',name),date.cloneNode(true),el('div',description));
+            const photoButton=el('button',null,'ta-photo-back');
+            photoButton.ariaLabel=title;
+            photoButton.append(photo);
+            detail.replaceChildren(photoButton,el('strong',name),date.cloneNode(true),el('div',description));
             straighten(photo,framed).catch(()=>{}); // Keep the original if decoding fails.
             back.focus();dialog.scrollTop=0;
-            back.onclick=()=>{
+            photoButton.onclick=back.onclick=()=>{
               gallery.hidden=false;back.hidden=detail.hidden=true;
               detail.replaceChildren();btn.focus({preventScroll:true});dialog.scrollTop=scroll;
             };
