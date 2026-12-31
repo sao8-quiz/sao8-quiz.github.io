@@ -71,6 +71,7 @@
   // One first accepted answer per loaded game, including direct language URLs.
   let played = false;
   window.quizLanguagePlayed = () => {
+    window.quizPwaAnswered?.();
     if (played || !codes.has(current())) return;
     played = true;
     send('play', current());
