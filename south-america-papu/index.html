@@ -3533,13 +3533,12 @@ const wearsAndes=()=>window.deepMotion?.currentLook()==='andes';
 const dressButton=document.getElementById('deepDress');
 const titleDress=dressButton.cloneNode(true);
 titleDress.id='papuTitleDress';
-titleDress.hidden=true;
+titleDress.hidden=false;
 titleDress.onclick=()=>dressButton.click();
 title.querySelector('.deep-art').append(titleDress);
 document.getElementById('deepCloset').addEventListener('close',()=>{if(!title.hidden)syncDeepLook()});
 function syncDeepLook(){
   seated=false;
-  titleDress.hidden=!(window.deepMotion?.andesUnlocked?.()||window.deepMotion?.tangoUnlocked?.());
   lookingBack=false;
   applyWardrobe();
 }
