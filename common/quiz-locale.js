@@ -28,6 +28,12 @@ const place=s=>dict[s]||s;
 function translate(raw){
  if(raw.includes('　')&&raw.trim().includes('　')&&!dict[raw.trim()])return raw.split('　').map(translate).join('　');
  const s=raw.trim().replace(/\s+/g,' ');
+ if((locale==='vi'||locale==='fr') && (region==='usa'||region==='japan') && /^The capital is .+\.$/.test(s)){
+  const label=locale==='fr'
+   ? (region==='usa'?'Capitale de l’État ':'Chef-lieu de la préfecture ')
+   : (region==='usa'?'Thủ phủ bang':'Nơi đặt trụ sở chính quyền địa phương');
+  return raw.replace(s,()=>label+': '+place(s.slice(15,-1))+'.');
+ }
  if(!s||!/[a-z]/i.test(s)||/^(?:https?:|www\.|data:)/i.test(s))return raw;
  if(/^(?:[^a-zA-Z]*)(?:ON|OFF)$/.test(s))return raw.replace(/ON$|OFF$/,place);
  if(/^[^a-zA-Z]+[a-zA-Z]/.test(s)&&!s.startsWith('(')){

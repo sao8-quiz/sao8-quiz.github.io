@@ -70,7 +70,7 @@ window.quizTourCopy = {
     "🗾 Flags showing the map": ["🗾 Mapas nas bandeiras", null],
     "🕊️ Flags shaped like birds": ["🕊️ Aves nas bandeiras", "As letras nos emblemas lembram aves em voo. Tottori → と　Yamaguchi → 山口　Tokushima → とく　Nagasaki → N"],
     "🌸 Flags based on plants": ["🌸 Plantas nas bandeiras", null],
-    "Hokkaido": ["Hokkaido", null],
+    "Hokkaido": ["Hokkaido", "Hokkaido é a maior das 47 províncias do Japão em área. É uma ilha separada de Honshu pelo mar."],
     "Tohoku": ["Tohoku", null],
     "Kanto": ["Kanto", null],
     "Chubu": ["Chubu", null],
@@ -95,5 +95,6 @@ window.quizTourCopy = {
     "🎨 Four colours – pattern 3": ["🎨 Mapa de quatro cores 3", "Quatro cores bastam para que regiões com uma fronteira comum tenham cores diferentes."],
     "Landlocked countries": ["Países sem litoral", null],
     "Least densely populated": ["Menor densidade populacional", null],
+    "🇯🇵 Compared with Japan": ["Comparado com o Japão", "Veja o Japão e a Europa na mesma escala. A área do Japão é de cerca de 378 mil km², ou 146 mil milhas quadradas."],
   },
 };

@@ -886,6 +886,6 @@
  if(dir==='japan'){const tips=document.createElement('script');tips.src='../common/plain-tw-tips.js?v=1';tips.async=false;document.head.append(tips);}
  const script=document.createElement('script');
  script.async=false;
- script.src='../common/plain-tw.js?v=facts1';
+ script.src='../common/plain-tw.js?v=quality1';
  document.head.append(script);
 })();

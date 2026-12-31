@@ -95,5 +95,6 @@ window.quizTourCopy = {
     "🎨 Four colours – pattern 2": ["🎨 Carte en quatre couleurs 2", "Quatre couleurs suffisent pour distinguer les régions qui partagent une frontière."],
     "🎨 Four colours – pattern 3": ["🎨 Carte en quatre couleurs 3", "Quatre couleurs suffisent pour distinguer les régions qui partagent une frontière."],
     "Landlocked countries": ["Pays sans littoral", null],
+    "🇯🇵 Compared with Japan": ["Comparé au Japon", "Voici le Japon à la même échelle que l’Europe. Sa superficie est d’environ 378 000 km², soit 146 000 milles carrés."],
   },
 };

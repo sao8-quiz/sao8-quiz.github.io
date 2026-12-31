@@ -116,7 +116,7 @@ window.quizTourCopy = {
     "Island countries with no land border": ["Isole senza confini terrestri", null],
     "Capital isn't the largest city": ["La capitale non è la città più grande", null],
     "Most World Heritage Sites": ["Più siti del patrimonio mondiale", null],
-    "🇯🇵 Compared with Japan": ["🇯🇵 Confronto con il Giappone", null],
+    "🇯🇵 Compared with Japan": ["🇯🇵 Confronto con il Giappone", "Ecco il Giappone rappresentato alla stessa scala dell’Europa. La sua superficie è di circa 378.000 km², pari a 146.000 miglia quadrate."],
     "🇺🇸 Compared with the USA": ["🇺🇸 Confronto con gli Stati Uniti", null],
     "🎨 Four colours – pattern 1": ["🎨 Mappa a quattro colori 1", "Bastano quattro colori perché le regioni che condividono un confine abbiano colori diversi."],
     "🎨 Four colours – pattern 2": ["🎨 Mappa a quattro colori 2", "Bastano quattro colori perché le regioni che condividono un confine abbiano colori diversi."],
