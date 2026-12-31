@@ -63,9 +63,10 @@ const rendered=new WeakMap();
 const routeLang=()=>location.origin+location.pathname+'?lang='+locale;
 
 function localize(n){
+ if(window.applyTourCopy?.(n))return;
  const p=n.parentElement;
  if(!p||rendered.get(n)===n.data||p.closest(skip))return;
- const value=translate(n.data);
+ const value=translate(n.data).replace(/(\d+) places?\b/g,'$1 '+unit);
  if(value===n.data)return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  if(p.matches('.choice > span:first-child')&&names.includes(n.data.trim())&&!p.querySelector('[data-original-answer]')){

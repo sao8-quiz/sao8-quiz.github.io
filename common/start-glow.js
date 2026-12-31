@@ -434,14 +434,14 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
   }
   if(!tw)return;
   const script=document.createElement('script');
-  script.src=new URL('character-tw.js?v=papu1',document.currentScript.src).href;
+  script.src=new URL('character-tw.js?v=tour3',document.currentScript.src).href;
   document.head.appendChild(script);
 })();
 
 /* Shared two-row title preferences */
 (()=>{
  const script=document.createElement('script');
- script.src='../common/title-preferences.js?v=papu2';
+ script.src='../common/title-preferences.js?v=tour3';
  document.head.appendChild(script);
 })();
 
@@ -493,7 +493,9 @@ if (document.getElementById('sanaTitle') && document.getElementById('sanaStart')
     button.setAttribute('aria-label',source.getAttribute('aria-label')||button.title);
     button.setAttribute('aria-controls',dialog.id);
     button.setAttribute('aria-haspopup','dialog');
-    button.append(source.querySelector('svg').cloneNode(true));
+    const icon=source.querySelector('svg, [aria-hidden=true]');
+    if(icon)button.append(icon.cloneNode(true));
+    else button.textContent='👗';
     const style=document.createElement('style');
     style.textContent=`
       #quizTitleDress{

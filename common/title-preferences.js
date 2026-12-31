@@ -15,7 +15,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizLocale=id;
-    script.src='../common/'+id+'.js?v=2';
+    script.src='../common/'+id+'.js?v=tour3';
     document.head.append(script);
    }
   }
@@ -25,7 +25,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizEs=id;
-    script.src='../common/'+id+'.js?v=papu1';
+    script.src='../common/'+id+'.js?v=tour3';
     document.head.append(script);
    }
   }
@@ -88,7 +88,7 @@
     for(const name of ['ko-'+area,'quiz-ko']){
      const script=document.createElement('script');
      script.async=false;
-     script.src='../common/'+name+(name==='quiz-ko'?'.js?v=2':'.js?v=1');
+     script.src='../common/'+name+(name==='quiz-ko'?'.js?v=tour3':'.js?v=1');
      document.head.append(script);
     }
    }

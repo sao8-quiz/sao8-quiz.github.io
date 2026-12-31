@@ -620,7 +620,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-gamebar button[hidden]{display:none}
 .deep-gamebar img{width:21px;height:21px;border-radius:50%}
 #deepDress{width:32px;padding:0}
-#deepDress span{font-size:17px}
+#deepDress svg{width:22px;height:22px;vertical-align:middle}
 #deepActorToggle{padding-left:4px;min-width:57px}
 #deepActorToggle[aria-pressed=true]{background:#ecf6ff;color:#14508c;border-color:#92bce3}
 #deepActorToggle[aria-pressed=false] img{filter:grayscale(1)}
@@ -815,7 +815,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
       <div class="map-tools">
         <div class="deep-gamebar">
           <a class="map-lang" id="mapLangSwitch" href="./?play=1" hreflang="ja" lang="ja" aria-label="日本語版">JP</a>
-          <button id="deepDress" type="button" aria-label="의상" aria-haspopup="dialog" aria-controls="deepCloset"><span aria-hidden="true">👗</span></button>
+          <button id="deepDress" type="button" aria-label="의상" aria-haspopup="dialog" aria-controls="deepCloset"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path d="M-6 -10a6 6 0 1 1 6 6v4L-19 12H19L0 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
           <button id="deepActorToggle" type="button" aria-label="딥 표시" aria-pressed="true"><img src="./deep-wink-192.png" alt=""><span>ON</span></button>
         </div>
         <button class="icon-btn zoom-toggle" id="zoomToggle" title="확대">🔍</button>
@@ -3547,5 +3547,5 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go,
 </script>
 <script src="./deep-night.js?v=2"></script><script>const deepNightKo=document.getElementById('deepNight');if(deepNightKo){deepNightKo.title='야간 모드';deepNightKo.setAttribute('aria-label','야간 모드')}</script>
 <script src="./quiz-series.ko.js?v=1"></script><script src="../common/series-shortcut.js?v=album1"></script>
-<script src="../common/start-glow.js?v=12"></script>
+<script src="../common/start-glow.js?v=wardrobe13"></script>
 </body></html>

@@ -1160,6 +1160,7 @@ function details(node){
 }
 const skip='script,style,noscript,textarea,.quizLanguageBox,#mapLangSwitch,#langSwitch,.us-switch,.pt-lang,#plainLocale,[data-es-original],.abbr';
 function localize(node){
+ if(window.applyTourCopy?.(node))return;
  const p=node.parentElement;
  if(!p||!/[a-z]/i.test(node.data)||p.closest(skip)||details(node))return;
  if(p.closest('.ency-row-body li')&&!dict[node.data.trim()]&&!/^The capital/.test(node.data))return;

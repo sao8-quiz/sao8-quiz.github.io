@@ -898,6 +898,7 @@ function tip(el){
 const sharedUi="#muSharedDialog,.qs-title-latest";
 const rendered=new WeakMap();
 function processText(node){
+ if(window.applyTourCopy?.(node))return;
  const p=node.parentElement;
  if(!p||p.closest(sharedUi)||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;

@@ -856,13 +856,14 @@ function tip(el){
  return true;
 }
 function processText(node){
+ if(window.applyTourCopy?.(node))return;
  const p=node.parentElement;
  if(!p||p.closest(sharedUi)||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
  let v=node.data;
- if((p.id==='factText'||(p.parentElement?.id==='factText'&&!p.classList.contains('fact-capital')))&&/[ぁ-ん]/.test(v)){
+ if((p.id==='factText'||(p.parentElement?.id==='factText'&&!p.classList.contains('fact-capital')))&&/[ぁ-んァ-ン]/.test(v)){
   const meta=$('metaText')?.textContent||'';
-  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>cn&&k===3&&(meta.startsWith(display(tw))||meta.startsWith(jp))||meta.startsWith((k?jp:en)+'（')||meta.startsWith(display(tw)+'（')||(!k&&v.includes('州都は「'+cap+'」')));
+  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>k===3&&[display(tw),jp].some(name=>meta.startsWith(name))||meta.startsWith((k?jp:en)+'（')||meta.startsWith(display(tw)+'（')||(!k&&v.includes('州都は「'+cap+'」')));
   if(row)v=row[6]+(k?'':' 州首府是'+row[3]+'。');
  }
  const next=(cn&&window.cnTopic?.(node.data,node))||translate(v);
