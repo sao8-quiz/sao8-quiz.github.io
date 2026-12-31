@@ -129,7 +129,7 @@ window.papuProfile = function(fallback){
   return `<div class="papu-id">
     <img class="papu-face" src="./papu-192.png" alt="">
     <div><h2>${name}</h2><small>${number}<br>${role}<br>${origin}</small></div>
-    <button class="papu-photo" type="button" aria-haspopup="dialog" data-locale="${locale}" aria-label="${zoom}">
+    <button class="papu-photo" type="button" aria-haspopup="dialog" data-locale="${locale}" aria-label="${document.getElementById('deepPanel').dataset.paid==='true'?name+' ▶':zoom}">
       <video muted playsinline loop preload="none" poster="./papu/desktop-lab.webp?v=2" aria-hidden="true" style="display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2"></video><span style="display:block;position:static;width:100%;padding:0;font-size:11px;line-height:16px;background:#082338" aria-hidden="true">▶</span>
     </button>
   </div><div class="deep-bio">${paragraphs(words.slice(4,9))}</div>`;
@@ -169,12 +169,44 @@ window.papuProfile = function(fallback){
     player.controls=true;
     player.muted=false;
     player.poster='./papu/desktop-lab.webp?v=2';
-    player.src=url;
+    const paid=document.getElementById('deepPanel').dataset.paid==='true';
+    if(!paid)player.src=url;
     const close=document.createElement('button');
     close.type='button';
     close.setAttribute('aria-label',({ja:'動画を閉じる',en:'Close video',es:'Cerrar vídeo',ko:'영상 닫기','zh-CN':'关闭视频','zh-TW':'關閉影片'})[photo.dataset.locale]);
     close.textContent='×';
     close.style.cssText='position:absolute;right:7px;top:7px;z-index:2;border:1px solid #ffe098;border-radius:50%;background:#081e39de;color:#ffe098;cursor:pointer;width:42px;height:42px;font-size:25px';
+    if(paid){
+      const lang=(new URLSearchParams(location.search).get('lang')||photo.dataset.locale||'ja').split('-')[0];
+      const labels=({ja:['休暇編','お仕事編'],ko:['휴가 편','일하는 파푸'],zh:['休假篇','工作篇'],fr:['En vacances','Au travail'],es:['Vacaciones','Trabajo'],pt:['Férias','Trabalho'],de:['Urlaub','Bei der Arbeit'],it:['Vacanze','Al lavoro'],id:['Liburan','Bekerja'],vi:['Kỳ nghỉ','Làm việc']})[lang]||['Vacation','At work'];
+      const bar=document.createElement('div');
+      bar.style.cssText='display:flex;gap:8px;background:#102d50;padding:7px 56px 7px 12px';
+      player.style.maxHeight='calc(96dvh - 60px)';
+      const buttons=labels.map((label,index)=>{
+        const b=document.createElement('button');
+        b.type='button';b.textContent=label;
+        b.style.cssText='flex:1;min-width:0;width:auto;height:auto;min-height:42px;padding:4px;border-radius:10px;border:1px solid #ebc677;font:bold clamp(13px,3vw,18px) system-ui;cursor:pointer';
+        b.onclick=()=>{
+          if(b.getAttribute('aria-pressed')==='true')return;
+          select(index);
+          player.play().catch(()=>{});
+        };
+        bar.append(b);return b;
+      });
+      function select(index){
+        player.pause();
+        buttons.forEach((b,i)=>{
+          b.setAttribute('aria-pressed',String(index===i));
+          b.style.background=i===index?'linear-gradient(#fff0b4,#e9b54f)':'#123961';
+          b.style.color=i===index?'#3e2334':'#ffe8b2';
+        });
+        dialog.setAttribute('aria-label',labels[index]);
+        player.setAttribute('aria-label',labels[index]);
+        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos.webp';
+        player.src=index?url:'./papu/galapagos.mp4';
+      }
+      dialog.append(bar);select(0);
+    }
     dialog.append(player,close);
     document.body.append(dialog);
     close.onclick=()=>dialog.close();
