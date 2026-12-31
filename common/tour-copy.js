@@ -8,7 +8,7 @@
  if(Object.hasOwn(editions,lang)&&editions[lang].includes(area)){
    const facts=document.createElement('script');
    facts.async=false;
-   facts.src='../common/facts-'+lang+'-'+area+'.js?v=1';
+   facts.src='../common/facts-'+lang+'-'+area+'.js?v=2';
    document.head.append(facts);
  }
  if(!['zh-TW','ko','es','pt-BR','fr','de','it','id','vi'].includes(lang))return;
