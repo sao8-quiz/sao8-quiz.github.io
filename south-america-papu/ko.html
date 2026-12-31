@@ -651,7 +651,7 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 .deep-menu button[aria-expanded="true"] .deep-caret{transform:rotate(90deg)}
 @keyframes deepLinkPop{from{opacity:0;transform:scale(.82) translateX(-5px)}to{opacity:1;transform:scale(1) translateX(0)}}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
-</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./papu.webmanifest"><link rel="apple-touch-icon" href="./papu-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="남미 지도 퀴즈"><script src="./guide-ui.ko.js?v=1"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
+</style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepPoseTap:focus-visible{outline:2px solid #fff1ae;outline-offset:-2px;border-radius:8px}</style><link rel="manifest" href="./papu.webmanifest"><link rel="apple-touch-icon" href="./papu-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="남미 지도 퀴즈"><script src="./guide-ui.ko.js?v=resetLast1"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
 <script src="./papu-profile.js?v=8"></script>
 
@@ -3271,7 +3271,7 @@ purchase:`<div class="papu-guide" tabindex="0" aria-label="${perk[0]}">
   <figure class="mystery"><div><img src="./papu/morpho.webp" alt=""></div><figcaption>${perk[2]} 2<small>Lv.4</small></figcaption></figure>
 </div>
 <p class="papu-copy"><strong>${perk[3]}</strong>${perk[4]}</p>
-<p class="papu-tip">${dressButton.querySelector('svg').outerHTML}${perk[6]}</p>
+<p class="papu-tip">${dressButton.querySelector('svg, span')?.outerHTML || ''}${perk[6]}</p>
 <h2>정식판 ¥300</h2>
 <p class="deep-price-note">한 번만 구매하면 추가 요금이 없어요</p>
 <p class="papu-copy"><strong>${perk[7]}</strong></p>
@@ -3297,7 +3297,7 @@ function positionPop(o){const artBox=title.querySelector('.deep-art').getBoundin
 function togglePop(key){const wasOpen=currentPop===key;closePop();panel.hidden=true;if(wasOpen)return;const o=pops[key];currentPop=key;o.nav.hidden=false;o.button.setAttribute('aria-expanded','true');positionPop(o)}
 window.addEventListener('resize',()=>{if(currentPop)positionPop(pops[currentPop])});
 document.addEventListener('click',e=>{if(!currentPop)return;const o=pops[currentPop];if(!o.nav.contains(e.target)&&!o.button.contains(e.target))closePop()});
-for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="닫기">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('딥 버전의 모든 기록과 설정을 삭제할까요?')){try{for(const k of Object.keys(localStorage))if(k.startsWith('papu_')||k==='sao8_south_america_papu_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
+for(const b of document.querySelectorAll('[data-guide]'))b.onclick=()=>{const key=b.dataset.guide;if(pops[key]){togglePop(key);return}closePop();if(!panel.hidden&&panel.dataset.key===key){panel.hidden=true;return}panel.dataset.key=key;panel.innerHTML='<button class="deep-close" aria-label="닫기">×</button>'+content[key];panel.hidden=false;panel.scrollTop=0;if(key==='about')window.showProfileStory?.(panel,purchased,$('deepUnlockDialog'));panel.querySelector('.deep-close').onclick=()=>panel.hidden=true;if(key==='install'||key==='help')window.deepBindInstall?.();if($('deepFullReset'))$('deepFullReset').onclick=()=>{if(confirm('파푸 버전의 모든 기록과 설정을 삭제할까요?')){try{for(const k of Object.keys(localStorage))if(k.startsWith('papu_')||k==='sao8_south_america_papu_unlock')localStorage.removeItem(k)}catch(e){}location.reload()}}};
 const guideButtons=Array.from(document.querySelectorAll('[data-guide=help],[data-guide=install],[data-guide=about],[data-guide=purchase]'));new MutationObserver(()=>{for(const b of guideButtons)b.setAttribute('aria-expanded',String(!panel.hidden&&b.dataset.guide===panel.dataset.key));}).observe(panel,{attributes:true,attributeFilter:['hidden','data-key']});document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('[data-guide],#deepUnlockDialog'))panel.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('deepUnlockDialog').open){if(currentPop){const b=pops[currentPop].button;closePop();b.focus()}else panel.hidden=true}});
 })();
