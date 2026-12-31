@@ -202,8 +202,8 @@ window.papuProfile = function(fallback){
         });
         dialog.setAttribute('aria-label',labels[index]);
         player.setAttribute('aria-label',labels[index]);
-        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-motion.webp';
-        player.src=index?url:'./papu/galapagos-motion.mp4';
+        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-relaxed.webp';
+        player.src=index?url:'./papu/galapagos-relaxed.mp4';
       }
       dialog.append(bar);select(0);
     }
