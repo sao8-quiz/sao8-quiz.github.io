@@ -360,7 +360,7 @@
       actor.dataset.pose=name;
       actor.dataset.papuFrame='';
       actor.classList.remove('hat');
-      papuFrame(({held:16,think:14,nap:11,sleep:11,kick:14,seated:14,breather:11,guide:3})[name]??17);
+      papuFrame(({held:16,think:14,nap:12,sleep:12,kick:14,seated:14,breather:11,guide:3})[name]??17);
       return;
     }
     if(Object.hasOwn(papuFrames,name)){
@@ -605,6 +605,7 @@
     leg(6);
   }
   function wake(e){
+    if(active())napAfter=performance.now()+30000;
     if(active()&&canTravel)delayJourney();
     if(actor.classList.contains('inSecret')){rest();return}
     if(!active()||gesture||actor.contains(e.target))return;
@@ -777,7 +778,7 @@
     if(!danceCels[frame])danceCels[frame]=danceCel(frame);
     c.drawImage(danceCels[frame],-36,5);
   }
-  let lastActivity=null, napAfter=Infinity, nextJourneyAt=Infinity;
+  let lastActivity=null, napAfter=0, nextJourneyAt=Infinity;
   // Only real input, a new round, resuming play or returning home resets the wait.
   function delayJourney(){
     const seconds=30+Math.floor(Math.random()*31);
@@ -797,10 +798,15 @@
         pose(name,false);
         actor.dataset.breathing='';
       }
+      function idleWink(){
+        // Costume sheets use the winking kiss where frame 18 is a closed-eye smile.
+        still(look.key==='auto'?'wink':'kiss');
+        later(850,()=>still('idle'));
+      }
       later(3700,()=>{
         pose('wave',false);
         animate(['none','rotate(-6deg)','rotate(4deg)','none'],600,2);
-        later(1350,()=>still('idle'));
+        later(1350,idleWink);
       });
       later(9200,()=>{
         pose('think',false);
@@ -808,9 +814,9 @@
         later(2700,()=>still('idle'));
       });
       later(15500,()=>still('lookback'));
-      later(21200,()=>still('idle'));
+      later(21200,idleWink);
       later(24500,()=>{pose('smile',false);later(1150,()=>still('idle'))});
-      later(30000,()=>later(canTravel?Math.max(200,nextJourneyAt-performance.now()):200,chooseActivity));
+      later(30000,idleActivity);
       return;
     }
     if(look.key==='sailor'&&!reduced.matches){
@@ -839,25 +845,25 @@
       };
       later(3000,blink);
     }
-    const quietMs=20000+Math.random()*8000;
-    const untilTrip=nextJourneyAt-performance.now();
-    later(canTravel&&untilTrip>0?Math.max(quietMs,untilTrip):quietMs,chooseActivity);
+    later(30000,idleActivity);
+  }
+
+  function idleActivity(){
+    const remaining=napAfter-performance.now();
+    if(remaining>0){later(remaining+1,idleActivity);return}
+    lastActivity=nap;
+    nap();
   }
 
   function campfire(){pose('campfire',false);later(7400,rest)}
   function chooseActivity(){
     const fullMap=!reduced.matches&&!document.getElementById('worldSvg').classList.contains('zoomed');
-    // Separate 5% ranges keep rare actions rare even after a trip.
+    // Resume exploration after a nap.
     const chance=Math.random();
     const canSwim=fullMap&&canTravel&&(!reverseMap||look.key==='auto');
     if(chance<.05&&canSwim&&lastActivity!==campfire){
       lastActivity=campfire;
       campfire();
-      return;
-    }
-    if(chance>=.05&&chance<.10&&performance.now()>=napAfter&&lastActivity!==nap){
-      lastActivity=nap;
-      nap();
       return;
     }
 
@@ -930,8 +936,7 @@
     pose('yawn',false);
     later(2000,()=>{
       pose(look.key==='sailor'&&Math.random()<.5?'whaleNap':'nap',false);
-      const seconds=30+Math.floor(Math.random()*91);
-      later(seconds*1000,chooseActivity);
+      later(20000,chooseActivity);
     });
   }
   function react(name,hold=1500,{big=false,result=false,finish=rest}={}){
@@ -1100,7 +1105,7 @@
   };
   new MutationObserver(()=>{
     if(title.hidden){
-      napAfter=performance.now()+60000;
+      napAfter=0;
       lastActivity=null;
     }
     sync();
