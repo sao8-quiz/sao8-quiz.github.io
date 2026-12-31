@@ -30,3 +30,8 @@
 #deepTitle button#deepTravel.ta-launch{display:flex!important;align-items:center;justify-content:center;gap:.25em;padding:0!important}
 #deepTitle #deepTravelPanel .ta-tabs strong.travel-heading{color:#14274a;padding:4px 1px;font-size:clamp(10px,2.9cqw,17px)}
 :lang(ja):is(#deepTitle,#sanaTitle,#museTitle,#rockTitle,#plainTitle,#usaHome) :is(#quizPlayRecordBtn,#musePlayRecordBtn,.lr-title-button).qs-three-line-button .qs-title-three-lines{font-size:clamp(9px,2.9cqw,18px)!important;gap:2px!important}
+#travelAlbum .ta-thumb{display:block;overflow:hidden;margin-bottom:8px}
+#travelAlbum .ta-thumb img{margin:0}
+#travelAlbum .ta-flat{position:relative;background-size:cover}
+#travelAlbum .ta-flat::before{content:"";position:absolute;inset:0;background:#261c357a;backdrop-filter:blur(5px)}
+#travelAlbum .ta-flat img{transform:rotate(3deg) scale(.82);outline:3px solid #fff8e9;box-shadow:0 3px #fff8e9}
