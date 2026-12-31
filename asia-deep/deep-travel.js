@@ -70,7 +70,11 @@
   dialog.innerHTML=`
     <header><button type="button">←</button><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
     <video controls playsinline hidden preload="none" aria-describedby="deepTravelNote"></video>
-    <p id="deepTravelNote" hidden></p>`;
+    <p id="deepTravelNote" hidden></p>
+    <a id="deepTravelSana" class="deep-pop-card" data-game="sana" data-game-position="travel_kyoto" target="_blank" rel="noopener" hidden>
+      <img src="./series-sana.webp" width="52" height="52" alt="">
+      <strong></strong><span aria-hidden="true">▶</span>
+    </a>`;
   const [back,heading,close]=dialog.querySelector('header').children;
   const list=document.getElementById('deepTravelPanel');
   const listTitle=document.createElement('strong');
@@ -98,12 +102,30 @@
     vi:['Mở khóa bản đầy đủ trò đố bản đồ Nhật Bản của Sana trong trình duyệt này.','Đang tải…','Vui lòng thử lại.']
   };
   const [lockedText,loadingText,errorText]=messages[locale] || messages.en;
+  const sanaLabels={
+    ja:'サナちゃんの日本地図クイズへ', en:'Go to Sana’s Japan Map Quiz',
+    ko:'사나의 일본 지도 퀴즈로 이동', 'zh-TW':'前往 Sana 的日本地圖測驗', 'zh-CN':'前往 Sana 的日本地图测验',
+    es:'Ir al quiz de Japón de Sana', 'pt-BR':'Ir para o quiz do Japão da Sana',
+    fr:'Accéder au quiz de Sana sur le Japon', de:'Zu Sanas Japan-Quiz',
+    it:'Vai al quiz di Sana sul Giappone', id:'Buka kuis peta Jepang Sana',
+    vi:'Đến trò đố bản đồ Nhật Bản của Sana'
+  };
+  const sanaLink=dialog.querySelector('#deepTravelSana');
+  const lang=Object.hasOwn(sanaLabels,locale)?locale:'en';
+  sanaLink.querySelector('strong').textContent=sanaLabels[lang];
+  const destination=new URL(['ja','zh-TW','zh-CN'].includes(lang)?'../japan-sana/':'../japan-sana/en.html',location.href);
+  if(lang!=='ja' && lang!=='en') destination.searchParams.set('lang',lang);
+  sanaLink.href=destination.href;
   const unlocked=()=>window.deepRareUnlocked?.('sana')===true;
   let request,objectURL,kyotoCard;
   function refresh(){
     const allowed=unlocked();
     kyotoCard.querySelector('small').textContent=allowed?'▶ 0:10':'🔒 0:10';
-    if(dialog.open && selectedCard===kyotoCard && !allowed){
+    const onKyoto=dialog.open && selectedCard===kyotoCard;
+    const justUnlocked=onKyoto && allowed && !sanaLink.hidden;
+    sanaLink.hidden=!onKyoto || allowed;
+    if(justUnlocked) return loadKyoto(trips.find(trip=>trip.requiresSana));
+    if(onKyoto && !allowed){
       stop();
       video.hidden=true;
       note.hidden=false;
@@ -112,8 +134,7 @@
   }
   // Static hosting: protect against direct MP4 playback, not a server-side entitlement check.
   async function loadKyoto(trip){
-    refresh();
-    if(!unlocked()) return;
+    if(!unlocked()) return refresh();
     const controller=request=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
     try {
@@ -182,6 +203,7 @@
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog) dialog.close();};
   dialog.onclose=()=>{
+    sanaLink.hidden=true;
     stop();
     if(dialog.returnValue==='back'){
       dialog.returnValue='';
