@@ -266,3 +266,26 @@ body.deep-title-open #deepCloset nav{display:none}
 @keyframes papuDrift{from{transform:translate(-.4em,1.2em) rotate(-25deg)}50%{transform:translate(.7em,-.4em) rotate(15deg)}to{transform:translate(-1em,-2em) rotate(-15deg)}}
 @keyframes papuFlap{to{transform:scaleX(.32)}}
 @media(prefers-reduced-motion:reduce){.papu-flight{display:none}}
+
+/* Keep the Rio plumes behind the body throughout the pose animation. */
+#deepLooks#deepLooks button[data-look=carnival] span{
+  position:relative;overflow:visible;width:min(67%,76px,8.8vh);
+  background:none!important;
+}
+#deepLooks#deepLooks button[data-look=carnival] span::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--papu-portrait) 50% 100% / 500% 400% no-repeat;
+}
+#deepActor#deepActor[data-look=carnival][data-papu-frame] .figure{
+  isolation:isolate;overflow:visible;
+}
+#deepActor#deepActor[data-look=carnival][data-papu-frame] .figure::before,
+#deepLooks#deepLooks button[data-look=carnival] span::before{
+  content:"";position:absolute;pointer-events:none;
+  inset:10% auto auto -23%;width:146%;height:72%;
+  background:transparent url(./papu/rio-feathers.webp) center / 100% 100% no-repeat;
+}
+#deepActor#deepActor[data-look=carnival][data-papu-frame] .figure::before{z-index:-1}
+.map-stage > #deepActor#deepActor[data-look=carnival][data-papu-frame]:not(.traveling,.presenting){
+  right:min(6.5%,40px)!important;
+}
