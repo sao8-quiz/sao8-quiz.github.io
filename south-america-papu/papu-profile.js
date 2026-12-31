@@ -202,8 +202,8 @@ window.papuProfile = function(fallback){
         });
         dialog.setAttribute('aria-label',labels[index]);
         player.setAttribute('aria-label',labels[index]);
-        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-sunset.webp';
-        player.src=index?url:'./papu/galapagos-sunset.mp4';
+        player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-wide10.webp';
+        player.src=index?url:'./papu/galapagos-wide10.mp4';
       }
       dialog.append(bar);select(0);
     }
