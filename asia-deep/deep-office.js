@@ -248,7 +248,7 @@
     startPlayer(true);
   };
   if (paid) {
-    const names = ({ja:['海中編','お仕事編'],ko:['바닷속','일하는 딥'],zh:['海中篇','工作篇'],fr:['Sous la mer','Au travail'],es:['Bajo el mar','Trabajo'],pt:['No mar','Trabalho'],de:['Im Meer','Bei der Arbeit'],it:['In mare','Al lavoro'],id:['Di laut','Bekerja'],vi:['Dưới biển','Làm việc']})[(window.SAO8_LANG || lang).split('-')[0]] || ['Underwater','At work'];
+    const names = ({ja:['休暇編','お仕事編'],ko:['휴가 편','일하는 딥'],zh:['休假篇','工作篇'],fr:['En vacances','Au travail'],es:['Vacaciones','Trabajo'],pt:['Férias','Trabalho'],de:['Urlaub','Bei der Arbeit'],it:['Vacanze','Al lavoro'],id:['Liburan','Bekerja'],vi:['Kỳ nghỉ','Làm việc']})[(window.SAO8_LANG || lang).split('-')[0]] || ['Vacation','At work'];
     const group=modal.querySelector('strong');
     group.textContent='';
     group.style.cssText='display:flex;gap:6px;flex:1;min-width:0;margin-right:6px';
