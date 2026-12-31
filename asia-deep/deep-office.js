@@ -45,7 +45,8 @@
   const zh = document.documentElement.lang.startsWith('zh');
   const label = (ja, english, chinese) => en ? english : zh ? chinese : ja;
   seek.setAttribute('aria-label', label('再生位置','Seek','播放位置'));
-  const lang = document.documentElement.lang.toLowerCase();
+  const selectedLanguage = new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
+  const lang = selectedLanguage.toLowerCase();
   const messages = lang.startsWith('ko') ? ['동영상 불러오는 중…','재생을 다시 눌러 주세요','다시 불러오는 중…'] :
     lang.startsWith('zh') ? ['正在載入影片…','請再次按下播放鍵','正在重新載入…'] :
     lang.startsWith('es') ? ['Cargando vídeo…','Pulsa reproducir de nuevo','Recargando vídeo…'] :
@@ -181,7 +182,7 @@
       const btn=document.createElement('button');
       btn.type='button';
       btn.className='deep-video-more';
-      const locale=window.SAO8_LANG || document.documentElement.lang;
+      const locale=selectedLanguage;
       btn.textContent=labels[locale] || labels[locale.split('-')[0]] || labels.en;
       btn.style.cssText='position:static;display:block;box-sizing:border-box;width:92%;height:auto;min-height:44px;margin:8px auto;padding:9px 10px;border:1px solid #ffe39e;border-radius:10px;background:linear-gradient(#fff0b4,#e9b54f);color:#392441;font:bold clamp(14px,3.7vw,19px)/1.35 system-ui;cursor:pointer;white-space:normal';
       btn.onclick=e=>{
@@ -270,10 +271,10 @@
     startPlayer(true);
   }
   {
-    const names = ({ja:['休暇編','お仕事編'],ko:['휴가 편','일하는 딥'],zh:['休假篇','工作篇'],fr:['En vacances','Au travail'],es:['Vacaciones','Trabajo'],pt:['Férias','Trabalho'],de:['Urlaub','Bei der Arbeit'],it:['Vacanze','Al lavoro'],id:['Liburan','Bekerja'],vi:['Kỳ nghỉ','Làm việc']})[(window.SAO8_LANG || lang).split('-')[0]] || ['Vacation','At work'];
+    const names = ({ja:['休暇編','お仕事編'],ko:['휴가 편','일하는 딥'],zh:['休假篇','工作篇'],fr:['En vacances','Au travail'],es:['Vacaciones','Trabajo'],pt:['Férias','Trabalho'],de:['Urlaub','Bei der Arbeit'],it:['Vacanze','Al lavoro'],id:['Liburan','Bekerja'],vi:['Kỳ nghỉ','Làm việc']})[lang.split('-')[0]] || ['Vacation','At work'];
     if (!paid) {
       names[0]=names[1];
-      names[1]=({ja:'休暇編',ko:'휴가 편',zh:'休假篇',fr:'En vacances',es:'Vacaciones',pt:'Férias',de:'Urlaub',it:'Vacanze',id:'Liburan',vi:'Kỳ nghỉ'})[(window.SAO8_LANG || lang).split('-')[0]] || 'Vacation';
+      names[1]=({ja:'休暇編',ko:'휴가 편',zh:'休假篇',fr:'En vacances',es:'Vacaciones',pt:'Férias',de:'Urlaub',it:'Vacanze',id:'Liburan',vi:'Kỳ nghỉ'})[lang.split('-')[0]] || 'Vacation';
     }
     const locationNote=document.createElement('p');
     if (!paid) {
@@ -291,7 +292,7 @@
         id:'Pemandangan ini terinspirasi oleh Teluk Hạ Long, situs Warisan Dunia di Vietnam utara. Pulau-pulau batu kapur menjulang dari laut saat senja.',
         vi:'Khung cảnh lấy cảm hứng từ vịnh Hạ Long, di sản thế giới ở miền Bắc Việt Nam. Những đảo đá vôi nhô lên giữa mặt biển lúc hoàng hôn.'
       };
-      const locale=(window.SAO8_LANG || lang).toLowerCase();
+      const locale=lang;
       locationNote.id='deep-halong-caption';
       locationNote.lang=locale;
       locationNote.textContent=descriptions[locale] || descriptions[locale.split('-')[0]] ||

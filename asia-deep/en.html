@@ -673,10 +673,12 @@ body.deep-title-open #wrap{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.deep-pop{animation:none}.deep-caret{transition:none}}
 </style><style>#deepPoseTap{position:absolute;z-index:1;left:56%;right:3%;top:32%;bottom:7%;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}#deepTitle #deepPoseTap:focus{outline:none}
 #deepTitle #deepPoseTap:focus-visible::after{content:"↻";position:absolute;right:3%;top:4%;display:grid;place-items:center;width:8cqw;aspect-ratio:1;border:2px solid #ffeca4;border-radius:50%;background:#102750;color:white;font:700 5cqw/1 system-ui}
-@media(forced-colors:active){#deepTitle #deepPoseTap:focus-visible{outline:2px solid Highlight}}</style><link rel="manifest" href="./manifest.en.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="Asia Map Quiz"><script src="./guide-ui.en.js?v=resetLast1"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
+@media(forced-colors:active){#deepTitle #deepPoseTap:focus-visible{outline:2px solid Highlight}}</style><link rel="manifest" href="./manifest.en.webmanifest"><link rel="apple-touch-icon" href="./deep-wink-192.png"><meta name="theme-color" content="#071445"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="Asia Map Quiz"><script src="./guide-ui.en.js?v=travel1"></script><link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
+<link rel="stylesheet" href="deep-travel.css?v=1">
+<script defer src="deep-travel.js?v=1"></script>
 <link rel="stylesheet" href="deep-office.css?v=1">
-<script defer src="deep-office.js?v=8"></script>
+<script defer src="deep-office.js?v=9"></script>
 <style id="lang-switch-css">
 #deepTitle .lang-switch{position:absolute;z-index:8;top:1.4%;right:3%;display:flex;align-items:center;gap:.25em;padding:.28em .7em;border:1px solid #e7c06a;border-radius:999px;background:linear-gradient(#1c3a8a,#0a1747);color:#fff2d8;font:800 clamp(10px,3cqw,16px)/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px #02081f88;touch-action:manipulation}
 #deepTitle .lang-switch:hover,#deepTitle .lang-switch:active{filter:brightness(1.2)}
@@ -798,7 +800,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 <a class="lang-switch" id="langSwitch" href="./" hreflang="ja" lang="ja">🌐 日本語</a>
 <div class="deep-menu">
 <button class="major start" id="deepStart" type="button">Start<small>New game / continue</small></button><button id="quizPlayRecordBtn" type="button" aria-haspopup="dialog"><span>Play records<br>Mastery map</span></button><button id="deepFresh" type="button" title="Keep records; start over"><span>Start<br>over</span></button>
-<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">Full version <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">¥300</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">Other <wbr>series <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">How to play <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">Official <wbr>links <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">How to <wbr>install <span class="deep-caret" aria-hidden="true">▶</span></button><button id="deepVoice" aria-pressed="false">🔇 Voice OFF</button>
+<button data-guide="purchase" aria-controls="deepPanel" aria-expanded="false"><span class="deep-buy-label">Full version <span class="deep-caret" aria-hidden="true">▶</span><small class="deep-buy-price">¥300</small></span></button><button type="button" data-guide="series" id="deepSeriesToggle" aria-expanded="false" aria-controls="deepSeriesPanel">Other <wbr>series <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="help" aria-expanded="false" aria-controls="deepPanel">How to play <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" data-guide="official" id="deepOfficialToggle" aria-expanded="false" aria-controls="deepOfficialPanel">Official <wbr>links <span class="deep-caret" aria-hidden="true">▶</span></button><button data-guide="install" id="deepInstall" aria-expanded="false" aria-controls="deepPanel">How to <wbr>install <span class="deep-caret" aria-hidden="true">▶</span></button><button type="button" id="deepTravel" aria-haspopup="dialog" aria-controls="deepTravelPicker">▶ Travel videos</button>
 <button type="button" id="deepAbout" data-guide="about" aria-controls="deepPanel" aria-expanded="false">About Deep <span class="deep-caret" aria-hidden="true">▶</span></button></div><button id="deepPoseTap" type="button" aria-label="Switch Deep's look-back pose" aria-pressed="false"></button>
     <button type="button" id="deepTrialBadge" class="deep-trial-badge" aria-label="Free trial: switch between front and look-back poses" aria-pressed="false" hidden>
       <svg class="deep-trial-seal" aria-hidden="true" viewBox="0 0 100 100">
@@ -3771,7 +3773,7 @@ const secretPoses=[
   {src:'./whale.webp',name:'Sitting with Whale'},
   {src:'./salute.webp',name:'Winking salute in sailor uniform'}
 ];
-let secret=null,wardrobeIndex=0,voice=false;
+let secret=null,wardrobeIndex=0;
 let tapsSinceSeat=0,lastSeat=null;
 const isLookback=()=>!secret&&[lookbackArt,aoDaiBlackSide].includes(wardrobes[wardrobeIndex]);
 function titleChoices(){
@@ -3797,33 +3799,10 @@ function syncDeepLook(){
   secret=null;
   applyWardrobe();
 }
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const voiceButton=$('deepVoice'), clip=new Audio(), wink=$('deepWink');
-voice=get('deep_title_voice')==='on';
-function syncVoice(){
-  voiceButton.setAttribute('aria-pressed',String(voice));
-  voiceButton.textContent=voice?'🔊 Voice ON':'🔇 Voice OFF';
-}
-function stopVoice(){clip.pause();}
-function playVoice(){
-  stopVoice();
-  if(!voice||title.hidden||document.hidden)return;
-  const laugh=trialBadge.hidden&&(isLookback()||wardrobes[wardrobeIndex]===qipao);
-  clip.src=secret&&purchased?'./title-voice-secret.mp3':laugh?'./title-voice-laugh.mp3':'./title-voice-shy.mp3';
-  clip.play().catch(()=>{});
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
-window.addEventListener('pagehide',stopVoice);
-syncVoice();
+const wink=$('deepWink');
 function showTitle(){syncDeepLook();closePop();window.deepPause?.();title.hidden=false;document.body.classList.add('deep-title-open');panel.hidden=true;}
-function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh);stopVoice()}
+function start(fresh){closePop();panel.hidden=true;title.hidden=true;document.body.classList.remove('deep-title-open');window.deepEnter?.(fresh)}
 $('deepStart').onclick=()=>start(false);$('deepFresh').onclick=()=>start(true);$('deepBack').onclick=showTitle;
-voiceButton.onclick=()=>{
-  voice=!voice;
-  set('deep_title_voice',voice?'on':'off');
-  syncVoice();
-  if(voice)playVoice();else stopVoice();
-};
 const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
@@ -3831,7 +3810,7 @@ function alignWink(){
   wink.style.visibility=secret||[aoDaiBlack,aoDaiBlackSide].includes(wardrobes[wardrobeIndex])?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
-art.addEventListener('error',()=>{if(secret){secret=null;stopVoice();applyWardrobe()}});
+art.addEventListener('error',()=>{if(secret){secret=null;applyWardrobe()}});
 function applyWardrobe(){
   wink.style.visibility='hidden';
   art.src=secret?secret.src:wardrobes[wardrobeIndex];
@@ -3856,7 +3835,6 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
   }
   if(!secret)wardrobeIndex=outfits[(outfits.indexOf(wardrobeIndex)+1)%outfits.length];
   applyWardrobe();
-  playVoice();
 };
 syncDeepLook();
 const link=(u,t)=>'<a class="deep-link" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
