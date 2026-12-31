@@ -42,6 +42,7 @@
 #deepWinCount{color:#ffe09b;font-size:13px}
 #deepCloset form button{background:#ffffff16;border:1px solid #ffffff70;color:white;border-radius:50%;height:34px;width:34px;font:24px/1 system-ui;padding:0;cursor:pointer}
 #deepCloset p{margin:0;padding:8px 12px 11px;font-size:12px;text-align:center}
+#deepCloset > #deepBook[hidden] + p{display:none}
 #deepLooks{overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:7px}
 #deepLooks button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;border-radius:12px;color:#16315d;border:1px solid #c9d8e9;background:white;padding:6px 1px;gap:3px;cursor:pointer;white-space:normal;opacity:1}
 #deepLooks button[aria-pressed=true]{border-color:#2063bb;background:#dfedff;box-shadow:inset 0 0 0 1px #2063bb}
