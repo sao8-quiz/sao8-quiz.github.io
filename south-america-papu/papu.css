@@ -226,7 +226,21 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepLooks>button:is([data-look=inca],[data-look=morpho]){grid-column:span 3}
 #deepLooks [data-look=inca] span{--papu-portrait:url(./papu/inca-actions.webp)}
 #deepLooks [data-look=morpho] span{--papu-portrait:url(./papu/morpho-actions.webp)}
-#deepLooks button:is([data-look=inca],[data-look=morpho]):disabled span{background:radial-gradient(ellipse,#415789,#0d2249)!important;color:#ffe19c;border-radius:50%;border:2px solid #e6bf74;display:grid;place-items:center;width:min(68px,8vh);font:700 min(44px,5vh) Georgia;filter:none}
+/* Locked outfits show only the outline of the standing chibi. */
+#deepLooks button:is([data-look=inca],[data-look=morpho]):disabled span{
+  width:min(96%,95px,11vh);aspect-ratio:1;position:relative;flex:none;
+  background:radial-gradient(ellipse,#fff0b5,#df9857)!important;
+  border-radius:16%;box-shadow:inset 0 0 0 2px #e6bf74;
+  font-size:0;color:transparent;filter:none;
+}
+#deepLooks button[data-look=morpho]:disabled span{
+  background:radial-gradient(ellipse,#bbf6fc,#7495da)!important;
+}
+#deepLooks button:is([data-look=inca],[data-look=morpho]):disabled span::before{
+  content:"";position:absolute;inset:4% 13.2%;background:#12172f;
+  -webkit-mask:var(--papu-portrait) 50% 100% / 500% 400% no-repeat;
+  mask:var(--papu-portrait) 50% 100% / 500% 400% no-repeat;
+}
 #deepLooks button small{white-space:pre-line;overflow-wrap:anywhere}
 #deepLooks button:is([data-look=inca],[data-look=morpho]) small{font-size:clamp(11px,2.8vw,13px);line-height:1.5}
 #deepActor#deepActor[data-look=inca][data-papu-frame] .sprite{background-image:url(./papu/inca-actions.webp)!important}
