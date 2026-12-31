@@ -56,8 +56,8 @@
   // The whole movie is downloaded once, before playback. Both video
   // elements share this in-memory file instead of making HTTP range requests.
   const officeUrl='deep-office.mp4?v=6';
-  const vacationUrl='deep-halong.mp4';
-  const movieSizes=new Map([[officeUrl,735146],['deep-smile.mp4',2854193],[vacationUrl,4368467]]);
+  const vacationUrl='deep-halong.mp4?v=2';
+  const movieSizes=new Map([[officeUrl,735146],['deep-smile.mp4',2854193],[vacationUrl,4277844]]);
   let activeUrl=videoUrl;
   const sources=new Map(), pending=new Map();
   function loadVideo(url=videoUrl) {
@@ -336,7 +336,7 @@
         btn.style.color=selected?'#392441':'#ffe39e';
       });
       player.poster=activeUrl===officeUrl ? 'deep-office.webp?v=3' :
-        activeUrl===vacationUrl ? 'deep-halong.webp' : 'deep-smile.webp';
+        activeUrl===vacationUrl ? 'deep-halong.webp?v=2' : 'deep-smile.webp';
       const caption=paid && index===0 ? title : names[index];
       player.setAttribute('aria-label',caption);
       modal.setAttribute('aria-label',caption);

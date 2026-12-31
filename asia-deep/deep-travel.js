@@ -35,7 +35,7 @@
   dialog.setAttribute('aria-labelledby','deepTravelHeading');
   dialog.innerHTML=`
     <header><strong id="deepTravelHeading"></strong><button type="button">×</button></header>
-    <button class="trip" type="button"><img loading="lazy" alt="" width="900" height="600" src="deep-halong.webp"><span><b></b><small>▶ 0:10</small></span></button>
+    <button class="trip" type="button"><img loading="lazy" alt="" width="900" height="600" src="deep-halong.webp?v=2"><span><b></b><small>▶ 0:10</small></span></button>
     <video controls playsinline hidden preload="none" aria-describedby="deepTravelNote"></video>
     <p id="deepTravelNote" hidden></p>`;
   const close=dialog.querySelector('header button');
@@ -60,8 +60,8 @@
     note.textContent=document.getElementById('deep-halong-caption')?.textContent || '';
     note.hidden=!note.textContent;
     video.hidden=false;
-    video.poster='deep-halong.webp';
-    video.src='deep-halong.mp4';
+    video.poster='deep-halong.webp?v=2';
+    video.src='deep-halong.mp4?v=2';
     video.focus();
     video.play().catch(()=>{}); // Native controls remain available.
   };
