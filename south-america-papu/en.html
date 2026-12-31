@@ -757,7 +757,7 @@ html body #deepTitle .deep-menu{grid-template-rows:1.45fr repeat(5,minmax(0,1fr)
 
 </style>
 <style id="record-en-fit">#deepTitle #quizPlayRecordBtn span{font-size:clamp(8px,2.55cqw,15px)!important;line-height:1.1!important;letter-spacing:-.03em} #quizRecordDialog .record-tabs button{white-space:normal;overflow-wrap:anywhere} #quizRecordDialog .record-cell span{overflow-wrap:anywhere}</style>
-<link rel="stylesheet" href="./papu.css?v=andes2"><style>
+<link rel="stylesheet" href="./papu.css?v=andes3"><style>
 #feedback #factText,.ency-row-body li,.tour-index-item{overflow-wrap:anywhere}
 #feedback.is-tour #factText{font-size:min(1rem,4.2cqi);line-height:1.42;text-wrap:pretty}
 #feedback:not(.is-tour) #factText:has([data-papu]){font-size:min(.96rem,4.5cqi);line-height:1.45;text-wrap:balance;max-width:38em}
@@ -3249,7 +3249,8 @@ const trialBadge=$('deepTrialBadge');
 const poseTap=$('deepPoseTap');
 function alignWink(){
   wink.classList.toggle('lookback',lookingBack);
-  wink.style.visibility=seated||wearsTango()||wearsAndes()?'hidden':'visible';
+  wink.classList.toggle('andes',wearsAndes());
+  wink.style.visibility=seated||wearsTango()?'hidden':'visible';
 }
 art.addEventListener('load',alignWink);
 art.addEventListener('error',()=>{if(seated||lookingBack)syncDeepLook()});
@@ -3261,7 +3262,7 @@ function applyWardrobe(){
   art.classList.toggle('carnival',current==='carnival');
   art.classList.toggle('morpho',current==='morpho');
   art.classList.toggle('inca',current==='inca');
-  art.src=current==='carnival'||current==='morpho'||current==='inca'?'./papu/'+current+'.webp':wearsTango()?tangoArt:seated?seatArt[Number(wearsAndes())]:wearsAndes()?(lookingBack?'./papu/andes-lookback.webp':andesArt):lookingBack?lookbackArt:original;
+  art.src=current==='carnival'||current==='morpho'||current==='inca'?'./papu/'+current+'.webp':current==='tango'?(lookingBack?'./papu/tango-lookback.webp':tangoArt):seated?seatArt[Number(wearsAndes())]:wearsAndes()?(lookingBack?'./papu/andes-lookback.webp':andesArt):lookingBack?lookbackArt:original;
   art.classList.toggle('andes',wearsAndes());
   if(art.complete&&art.naturalWidth)alignWink();
   poseTap.hidden=false;
@@ -3280,7 +3281,7 @@ badge.onclick=trialBadge.onclick=poseTap.onclick=()=>{
     return;
   }
   seated=false;
-  if(wearsAndes()&&!lookingBack){
+  if(!lookingBack&&(wearsAndes()||motion?.currentLook()==='tango')){
     lookingBack=true;
   }else if(wearsTango()||wearsAndes()){
     const order=['andes','tango','carnival','inca','morpho'];

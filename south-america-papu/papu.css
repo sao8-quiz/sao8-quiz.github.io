@@ -312,3 +312,6 @@ body.deep-title-open #deepCloset nav{display:none}
   background:url(./papu/andes.webp) center bottom / contain no-repeat;
   clip-path:inset(17% 74% 66% 0);z-index:3;pointer-events:none;
 }
+
+#deepTitle .deep-art #deepWink.andes{background-image:url(./papu/andes-front-wink.webp)}
+#deepTitle .deep-art #deepWink.andes.lookback{background-image:url(./papu/andes-back-wink.webp)}
