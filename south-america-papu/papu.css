@@ -230,6 +230,7 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepLooks>button{justify-content:flex-start}
 #deepLooks>button strong{white-space:normal}
 #deepActor#deepActor[data-look=carnival][data-papu-frame] .sprite{background-image:url(./papu/carnival-actions.webp)!important}
+#deepTitle .deep-art #deepWink.carnival,
 #deepTitle .deep-art #deepTitleArt.carnival{width:54%!important;right:0!important;height:65%!important;bottom:3%!important;object-position:center bottom!important}
 #deepLooks [data-look=inca] span{--papu-portrait:url(./papu/inca-actions.webp)}
 #deepLooks [data-look=morpho] span{--papu-portrait:url(./papu/morpho-actions.webp)}
@@ -322,3 +323,9 @@ body.deep-title-open #deepCloset nav{display:none}
   background-position:center top;
 }
 #deepTitle .deep-art #deepWink.tango.lookback{background-image:url(./papu/tango-back-wink.webp)}
+
+#deepTitle .deep-art #deepWink.carnival{
+  background-image:url(./papu/carnival-front-wink.webp);
+  background-position:center bottom;z-index:3;
+}
+#deepTitle .deep-art #deepWink.carnival.lookback{background-image:url(./papu/carnival-back-wink.webp)}
