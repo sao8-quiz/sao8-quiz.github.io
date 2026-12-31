@@ -43,6 +43,10 @@ window.albumPlaces = {
     [
       "ボリビア・ウユニ塩湖",
       "ウユニ塩湖は世界最大の塩原です。\n標高約3,650メートルの高地に広がっています。\n雨季に薄く水が張ると、空を映す「天空の鏡」が現れます。"
+    ],
+    [
+      "ハワイ・ワイキキビーチ",
+      "ワイキキビーチはオアフ島の南岸にあります。\n海辺から見えるダイヤモンドヘッドは、火山の噴火でできました。\nハワイ語では「レアヒ（Lēʻahi）」と呼ばれています。"
     ]
   ],
   "en": [
@@ -89,6 +93,10 @@ window.albumPlaces = {
     [
       "Bolivia · Salar de Uyuni",
       "Salar de Uyuni is the world’s largest salt flat.\nIt lies about 3,650 metres above sea level.\nIn the rainy season, a thin layer of water can turn it into a mirror of the sky."
+    ],
+    [
+      "Hawaiʻi · Waikīkī Beach",
+      "Waikīkī Beach lies on the south shore of Oʻahu.\nThe distinctive ridge you see from the beach is Diamond Head, formed by a volcanic eruption.\nIts Hawaiian name is Lēʻahi."
     ]
   ],
   "ko": [
@@ -135,6 +143,10 @@ window.albumPlaces = {
     [
       "볼리비아 · 우유니 소금사막",
       "우유니는 세계에서 가장 넓은 소금 평원이에요.\n해발 약 3,650미터의 고원에 펼쳐져 있어요.\n우기에 물이 얕게 고이면 하늘을 비추는 거울이 돼요."
+    ],
+    [
+      "하와이 · 와이키키 해변",
+      "와이키키 해변은 오아후섬 남쪽 해안에 있어요.\n해변에서 보이는 다이아몬드 헤드는 화산 폭발로 생겼어요.\n하와이어로는 레아히(Lēʻahi)라고 불러요."
     ]
   ],
   "zh-TW": [
@@ -181,6 +193,10 @@ window.albumPlaces = {
     [
       "玻利維亞・烏尤尼鹽沼",
       "烏尤尼是世界上最大的鹽沼。\n它位於海拔約3,650公尺的高原。\n雨季時，薄薄的積水映照藍天，形成「天空之鏡」。"
+    ],
+    [
+      "夏威夷・威基基海灘",
+      "威基基海灘位於歐胡島南岸。\n從海灘上可以看見鑽石頭山，這座山是由火山噴發形成的。\n當地人用夏威夷語稱它為 Lēʻahi。"
     ]
   ],
   "zh-CN": [
@@ -227,6 +243,10 @@ window.albumPlaces = {
     [
       "玻利维亚・乌尤尼盐沼",
       "乌尤尼是世界上最大的盐沼。\n它位于海拔约3,650米的高原。\n雨季时，薄薄的积水倒映蓝天，形成「天空之镜」。"
+    ],
+    [
+      "夏威夷・威基基海滩",
+      "威基基海滩位于瓦胡岛南岸。\n从海滩上能看到钻石头山，它是火山喷发形成的。\n这座山的夏威夷语名字是 Lēʻahi。"
     ]
   ],
   "es": [
@@ -273,6 +293,10 @@ window.albumPlaces = {
     [
       "Bolivia · Salar de Uyuni",
       "El salar de Uyuni es el más grande del mundo.\nSe extiende a unos 3.650 metros sobre el nivel del mar.\nEn época de lluvias, una fina capa de agua lo convierte en un espejo del cielo."
+    ],
+    [
+      "Hawái · Playa de Waikīkī",
+      "La playa de Waikīkī está en la costa sur de Oʻahu.\nDesde la playa se distingue la silueta de Diamond Head, que se formó durante una erupción volcánica.\nSu nombre en hawaiano es Lēʻahi."
     ]
   ],
   "pt-BR": [
@@ -319,6 +343,10 @@ window.albumPlaces = {
     [
       "Bolívia · Salar de Uyuni",
       "O Salar de Uyuni é o maior deserto de sal do mundo.\nFica a cerca de 3.650 metros de altitude.\nNa estação chuvosa, uma fina camada de água reflete o céu como um espelho."
+    ],
+    [
+      "Havaí · Praia de Waikīkī",
+      "A praia de Waikīkī fica no litoral sul de Oʻahu.\nDa praia, dá para ver o Diamond Head, que se formou durante uma erupção vulcânica.\nEm havaiano, seu nome é Lēʻahi."
     ]
   ],
   "fr": [
@@ -365,6 +393,10 @@ window.albumPlaces = {
     [
       "Bolivie · Salar d’Uyuni",
       "Le salar d’Uyuni est le plus grand désert de sel du monde.\nIl s’étend à environ 3 650 mètres d’altitude.\nÀ la saison des pluies, une fine couche d’eau reflète le ciel comme un miroir."
+    ],
+    [
+      "Hawaï · Plage de Waikīkī",
+      "La plage de Waikīkī se trouve sur la côte sud de l’île d’Oʻahu.\nDepuis la plage, on distingue la silhouette de Diamond Head, né d’une éruption volcanique.\nSon nom hawaïen est Lēʻahi."
     ]
   ],
   "de": [
@@ -411,6 +443,10 @@ window.albumPlaces = {
     [
       "Bolivien · Salar de Uyuni",
       "Der Salar de Uyuni ist die größte Salzpfanne der Welt.\nEr liegt auf etwa 3.650 Metern Höhe.\nIn der Regenzeit spiegelt sich der Himmel in einer dünnen Wasserschicht."
+    ],
+    [
+      "Hawaii · Waikīkī Beach",
+      "Der Strand von Waikīkī liegt an der Südküste von Oʻahu.\nVom Strand aus sieht man den Diamond Head, der bei einem Vulkanausbruch entstand.\nAuf Hawaiisch heißt er Lēʻahi."
     ]
   ],
   "it": [
@@ -457,6 +493,10 @@ window.albumPlaces = {
     [
       "Bolivia · Salar de Uyuni",
       "Il Salar de Uyuni è la più grande distesa di sale del mondo.\nSi trova a circa 3.650 metri di altitudine.\nNella stagione delle piogge, un velo d’acqua riflette il cielo come uno specchio."
+    ],
+    [
+      "Hawaii · Spiaggia di Waikīkī",
+      "La spiaggia di Waikīkī si trova sulla costa meridionale di Oʻahu.\nDalla spiaggia si vede il profilo di Diamond Head, che si è formato durante un’eruzione vulcanica.\nIl suo nome hawaiano è Lēʻahi."
     ]
   ],
   "id": [
@@ -503,6 +543,10 @@ window.albumPlaces = {
     [
       "Bolivia · Salar de Uyuni",
       "Salar de Uyuni adalah dataran garam terluas di dunia.\nLetaknya sekitar 3.650 meter di atas permukaan laut.\nPada musim hujan, lapisan air tipis memantulkan langit seperti cermin."
+    ],
+    [
+      "Hawaii · Pantai Waikīkī",
+      "Pantai Waikīkī berada di pesisir selatan Pulau Oʻahu.\nDari pantai ini terlihat Diamond Head yang terbentuk akibat letusan gunung berapi.\nDalam bahasa Hawaii, namanya Lēʻahi."
     ]
   ],
   "vi": [
@@ -549,6 +593,10 @@ window.albumPlaces = {
     [
       "Bolivia · Salar de Uyuni",
       "Salar de Uyuni là cánh đồng muối lớn nhất thế giới.\nNơi đây nằm ở độ cao khoảng 3.650 mét so với mực nước biển.\nVào mùa mưa, lớp nước mỏng phản chiếu bầu trời như một tấm gương."
+    ],
+    [
+      "Hawaii · Bãi biển Waikīkī",
+      "Bãi biển Waikīkī nằm ở bờ nam đảo Oʻahu.\nTừ bãi biển, bạn có thể nhìn thấy núi Diamond Head hình thành sau một đợt phun trào núi lửa.\nTrong tiếng Hawaii, ngọn núi này có tên là Lēʻahi."
     ]
   ]
 };
