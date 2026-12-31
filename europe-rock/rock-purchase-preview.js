@@ -9,7 +9,7 @@
  if(!hasRockPurchase())tryUnlock(code,null);
 })();
 
-// Reuse the closet artwork. Previewing them never changes the player's pose or unlocks.
+// Use the title portrait for the featured costume. Previewing them never changes the player's pose or unlocks.
 (()=>{
  const guide=document.getElementById('purchaseGuide');
  const panel=document.getElementById('purchaseGuidePanel');
@@ -28,10 +28,9 @@
   es:['Extras de la versión completa','Gótico violeta','Traje de maid','¡El traje violeta se incluye desde el inicio!','Consulta la percha del juego para ver cómo desbloquear los trajes.','Todos los modos y voces','Toca la insignia para ver poses exclusivas.']
  };
  const copy=translations[lang]||translations.ja;
- const purple=document.querySelector('#rockWardrobePurpleStatus')?.closest('.rock-wardrobe-row')?.querySelector('img');
  const maid=document.querySelector('#rockWardrobeMaidStatus')?.closest('.rock-wardrobe-row')?.querySelector('img');
  const price=panel.querySelector('.purchase-guide-price'),sub=panel.querySelector('.purchase-guide-sub');
- if(!purple||!maid||!content||!steps||!order||!unlock||!trigger||!price||!sub)return;
+ if(!maid||!content||!steps||!order||!unlock||!trigger||!price||!sub)return;
  const make=(tag,cls,value)=>{
   const el=document.createElement(tag);
   el.className=cls;
@@ -39,10 +38,11 @@
   return el;
  };
  const gallery=make('div','rock-extras');
- [purple,maid].forEach((source,n)=>{
+ ['./rock-title-purple.webp',maid].forEach((source,n)=>{
   const card=make('figure',n?'rock-Secret':'rock-Purple');
   const photo=make('div','rock-crop');
-  const img=source.cloneNode(false);
+  const img=n?source.cloneNode(false):new Image();
+  if(!n)img.src=source;
   img.alt='';img.draggable=false;
   if(n){
    const mark=make('span','rock-mystery','?');
@@ -87,8 +87,9 @@
  #purchaseGuidePanel figure{margin:0;min-width:0;overflow:hidden;background:#fff0cf;border:1px solid #ffda88;border-radius:1.45cqw}
  #purchaseGuidePanel .rock-crop{position:relative;overflow:hidden;height:30cqw;background:radial-gradient(ellipse,#fff9ec,#f3e3ff 75%,#deb8ec);pointer-events:none}
  #purchaseGuidePanel .rock-crop img{position:absolute;max-width:none;height:auto;display:block}
- #purchaseGuidePanel .rock-Purple img{width:166%;left:-33%;top:-2%}
- #purchaseGuidePanel .rock-Purple .rock-crop:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 76%,#f5e6ff 100%)}
+ #purchaseGuidePanel .rock-Purple .rock-crop{background:#450968}
+ #purchaseGuidePanel .rock-Purple .rock-crop img{width:auto;height:138%;max-height:none;left:50%;top:auto;bottom:0;transform:translateX(-68.5%);clip-path:inset(0 0 0 37%)}
+ #purchaseGuidePanel .rock-Purple .rock-crop:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#45096866,transparent 6%,transparent 96%,#45096855)}
  #purchaseGuidePanel .rock-Secret .rock-crop{background:radial-gradient(ellipse,#ae78c8,#371441 84%)}
  #purchaseGuidePanel .rock-Secret img{width:156%;height:auto;left:-28%;top:0;filter:brightness(0) drop-shadow(0 0 1cqw #ffcc82);opacity:.78}
  #purchaseGuidePanel .rock-mystery{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#ffe69e;font:900 12cqw/1 Georgia,serif;text-shadow:0 0 1.5cqw #b35039}

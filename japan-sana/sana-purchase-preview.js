@@ -1,4 +1,4 @@
-// Reuse the closet artwork. Previewing them never changes the player's pose or unlocks.
+// Use the title portrait for the featured costume. Previewing them never changes the player's pose or unlocks.
 (()=>{
  const guide=document.getElementById('purchaseGuide');
  const panel=document.getElementById('purchaseGuidePanel');
@@ -43,7 +43,7 @@
   img.alt='';
   img.draggable=false;
   const useClosetArt=()=>{
-   const art=id==='Secret'&&window.SanaMiko?SanaMiko.art.idle:window.SANA_MAID_ASSETS?.idle;
+   const art=id==='Maid'?'./title-maid.webp':window.SanaMiko?.art?.idle||window.SANA_MAID_ASSETS?.idle;
    if(!art)return;
    img.src=art;
   };
@@ -107,8 +107,9 @@
  #purchaseGuidePanel figure{margin:0;min-width:0;overflow:hidden;background:#fff0cf;border:1px solid #ffda88;border-radius:1.45cqw}
  #purchaseGuidePanel .sana-crop{position:relative;overflow:hidden;height:30cqw;background:radial-gradient(ellipse,#fff9ec,#fbe4de 75%,#f4c6be);pointer-events:none}
  #purchaseGuidePanel .sana-crop img{position:absolute;max-width:none;height:auto;display:block}
- #purchaseGuidePanel .sana-Maid img{width:149%;left:-24.5%;top:-5%}
- #purchaseGuidePanel .sana-Maid .sana-crop:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 76%,#ffe8de 100%)}
+ #purchaseGuidePanel .sana-Maid .sana-crop{background:#77082c}
+ #purchaseGuidePanel .sana-Maid .sana-crop img{width:auto;height:140%;max-height:none;left:50%;top:auto;bottom:0;transform:translateX(-69.5%);clip-path:inset(0 0 0 39%)}
+ #purchaseGuidePanel .sana-Maid .sana-crop:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#77082c66,transparent 6%,transparent 96%,#77082c55)}
  #purchaseGuidePanel .sana-Secret .sana-crop{background:radial-gradient(ellipse,#ad5780,#4a133f 84%)}
  #purchaseGuidePanel .sana-Secret img{width:100%;height:94%;left:0;top:3%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 1cqw #ffcc82);opacity:.78}
  #purchaseGuidePanel .sana-mystery{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#ffe69e;font:900 12cqw/1 Georgia,serif;text-shadow:0 0 1.5cqw #b35039}

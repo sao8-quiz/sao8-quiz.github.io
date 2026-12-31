@@ -123,8 +123,9 @@
  #purchaseGuidePanel figure{margin:0;min-width:0;overflow:hidden;background:#fff0cf;border:1px solid #ffda88;border-radius:1.45cqw}
  #purchaseGuidePanel .muse-crop{position:relative;overflow:hidden;height:29cqw;background:radial-gradient(ellipse,#fff9ec,#f3e3ff 75%,#deb8ec);pointer-events:none}
  #purchaseGuidePanel .muse-crop img{position:absolute;max-width:none;height:auto;display:block}
- #purchaseGuidePanel .muse-Cheer img{width:190%;left:-88%;top:-59%}
- #purchaseGuidePanel .muse-Cheer .muse-crop:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 76%,#ffefca 100%)}
+ #purchaseGuidePanel .muse-Cheer .muse-crop{background:#08276c}
+ #purchaseGuidePanel .muse-Cheer .muse-crop img{width:auto;height:138%;max-height:none;left:50%;top:auto;bottom:0;transform:translateX(-68.5%);clip-path:inset(0 0 0 37%)}
+ #purchaseGuidePanel .muse-Cheer .muse-crop:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#08276c66,transparent 6%,transparent 96%,#08276c55)}
  #purchaseGuidePanel .muse-Secret .muse-crop{background:radial-gradient(ellipse,#5889dc,#071c4e 84%)}
  #purchaseGuidePanel .muse-Secret img{width:303%;height:auto;left:-101%;top:17%;clip-path:inset(0 33.34% 66.67% 33.34%);filter:brightness(0) drop-shadow(0 0 1cqw #ffcc82);opacity:.78}
  #purchaseGuidePanel .muse-mystery{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#ffe69e;font:900 12cqw/1 Georgia,serif;text-shadow:0 0 1.5cqw #b35039}
