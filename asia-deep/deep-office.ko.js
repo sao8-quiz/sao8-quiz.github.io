@@ -55,6 +55,8 @@
   // The whole movie is downloaded once, before playback. Both video
   // elements share this in-memory file instead of making HTTP range requests.
   const officeUrl='deep-office.mp4?v=6';
+  const vacationUrl='deep-halong.mp4';
+  const movieSizes=new Map([[officeUrl,735146],['deep-smile.mp4',2854193],[vacationUrl,4368467]]);
   let activeUrl=videoUrl;
   const sources=new Map(), pending=new Map();
   function loadVideo(url=videoUrl) {
@@ -70,7 +72,7 @@
         return response.blob();
       }).then(blob=>{
         // Do not play a truncated response or an HTML failover page.
-        if (blob.size !== (url!==officeUrl ? 2854193 : 735146)) throw Error('Incomplete video download');
+        if (blob.size !== movieSizes.get(url)) throw Error('Incomplete video download');
         const sourceUrl=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
         sources.set(url,sourceUrl);
         return sourceUrl;
@@ -166,7 +168,8 @@
   render();
   progress();
   document.body.append(modal);
-  // Offer the existing purchase guide only after the trial clip finishes.
+  // The first trial movie leads to the second, then to the purchase guide.
+  let vacationButton;
   if (!paid) {
     const labels = {
       ja:'続きを見る（購入版）', en:'Watch more (full version)', ko:'이어서 보기 (구매판)',
@@ -191,20 +194,38 @@
       };
       return btn;
     }
-    const next=offer(), inline=offer();
+    function watchVacation() {
+      const btn=offer();
+      btn.textContent='▶ ' + vacationButton.textContent;
+      btn.onclick=e=>{
+        e.stopPropagation();
+        if (!modal.open) openMovie(vacationUrl);
+        else vacationButton.click();
+      };
+      return btn;
+    }
+    const next=offer();
+    let inline, more;
+    function clearMore(){ more?.remove(); next.remove(); }
     preview.addEventListener('ended',()=>{
+      inline=watchVacation();
       const header=profile.querySelector('.deep-intro');
       if (header && !profile.hidden && !modal.open) header.after(inline);
     });
-    preview.addEventListener('play',()=>inline.remove());
+    preview.addEventListener('play',()=>inline?.remove());
     player.addEventListener('ended',()=>{
       if (!modal.open) return;
-      modal.append(next);
+      clearMore();
+      if (activeUrl===officeUrl) {
+        more=watchVacation();
+        modal.append(more);
+      } else modal.append(next);
       modal.scrollTop=modal.scrollHeight;
     });
-    player.addEventListener('play',()=>next.remove());
-    player.addEventListener('seeking',()=>{if(!player.ended) next.remove();});
-    modal.addEventListener('close',()=>next.remove());
+    player.addEventListener('play',clearMore);
+    player.addEventListener('seeking',()=>{if(!player.ended) clearMore();});
+    modal.addEventListener('close',clearMore);
+    player.addEventListener('emptied',clearMore);
   }
   let previewSession = false;
   function sync() {
@@ -238,17 +259,47 @@
   new MutationObserver(sync).observe(profile,{childList:true,attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',()=>{resetWatch();sync();});
   let resetChoice=()=>{};
-  launch.onclick=()=>{
-    activeUrl=videoUrl;
+  launch.onclick=()=>openMovie(videoUrl);
+  function openMovie(url){
+    activeUrl=url;
     resetChoice();
     preview.pause();
     modal.showModal();
     if (watchdog!==null) clearInterval(watchdog);
     watchdog=setInterval(monitor,750);
     startPlayer(true);
-  };
-  if (paid) {
+  }
+  {
     const names = ({ja:['海中編','お仕事編'],ko:['바닷속','일하는 딥'],zh:['海中篇','工作篇'],fr:['Sous la mer','Au travail'],es:['Bajo el mar','Trabajo'],pt:['No mar','Trabalho'],de:['Im Meer','Bei der Arbeit'],it:['In mare','Al lavoro'],id:['Di laut','Bekerja'],vi:['Dưới biển','Làm việc']})[(window.SAO8_LANG || lang).split('-')[0]] || ['Underwater','At work'];
+    if (!paid) {
+      names[0]=names[1];
+      names[1]=({ja:'休暇編',ko:'휴가 편',zh:'休假篇',fr:'En vacances',es:'Vacaciones',pt:'Férias',de:'Urlaub',it:'Vacanze',id:'Liburan',vi:'Kỳ nghỉ'})[(window.SAO8_LANG || lang).split('-')[0]] || 'Vacation';
+    }
+    const locationNote=document.createElement('p');
+    if (!paid) {
+      const descriptions={
+        ja:'ベトナム北部の世界遺産、ハロン湾（Hạ Long Bay）をイメージしています。夕暮れの海と、石灰岩の島々が特徴です。',
+        en:'Inspired by Hạ Long Bay, a World Heritage site in northern Vietnam. Limestone islands rise from the sea in the evening light.',
+        ko:'베트남 북부의 세계유산인 하롱베이(Hạ Long Bay)를 그렸어요. 노을이 물든 바다 위로 석회암 섬들이 솟아 있어요.',
+        'zh-tw':'靈感來自越南北部的世界遺產下龍灣（Hạ Long Bay）。夕陽映照著海面和一座座石灰岩島嶼。',
+        'zh-cn':'灵感来自越南北部的世界遗产下龙湾（Hạ Long Bay）。夕阳映照着海面和一座座石灰岩岛屿。',
+        fr:'Cette scène évoque la baie d’Hạ Long, au nord du Vietnam, inscrite au patrimoine mondial. Au crépuscule, les îles calcaires se détachent sur la mer.',
+        es:'La escena se inspira en la bahía de Hạ Long, Patrimonio Mundial en el norte de Vietnam. Al atardecer, las islas de piedra caliza se recortan sobre el mar.',
+        pt:'A cena retrata a baía de Hạ Long, Patrimônio Mundial no norte do Vietnã. Ao entardecer, as ilhas de calcário se destacam no mar.',
+        de:'Vorbild für diese Szene ist die Hạ-Long-Bucht im Norden Vietnams, die zum Welterbe gehört. Im Abendlicht ragen Kalksteininseln aus dem Meer.',
+        it:'La scena si ispira alla baia di Hạ Long, patrimonio mondiale nel nord del Vietnam. Al tramonto, le isole calcaree si stagliano sul mare.',
+        id:'Pemandangan ini terinspirasi oleh Teluk Hạ Long, situs Warisan Dunia di Vietnam utara. Pulau-pulau batu kapur menjulang dari laut saat senja.',
+        vi:'Khung cảnh lấy cảm hứng từ vịnh Hạ Long, di sản thế giới ở miền Bắc Việt Nam. Những đảo đá vôi nhô lên giữa mặt biển lúc hoàng hôn.'
+      };
+      const locale=(window.SAO8_LANG || lang).toLowerCase();
+      locationNote.id='deep-halong-caption';
+      locationNote.lang=locale;
+      locationNote.textContent=descriptions[locale] || descriptions[locale.split('-')[0]] ||
+        (locale.startsWith('zh') ? descriptions['zh-tw'] : descriptions.en);
+      locationNote.style.cssText='margin:0 14px 12px;padding-top:9px;border-top:1px solid #ffdf9640;color:#fff2cf;font:clamp(13px,3.5vw,16px)/1.6 system-ui;text-align:start;text-wrap:pretty';
+      bar.after(locationNote);
+    }
+    const urls=paid ? [videoUrl,officeUrl] : [officeUrl,vacationUrl];
     const group=modal.querySelector('strong');
     group.textContent='';
     group.style.cssText='display:flex;gap:6px;flex:1;min-width:0;margin-right:6px';
@@ -258,7 +309,7 @@
       btn.textContent=name;
       btn.style.cssText='flex:1;width:auto;height:auto;min-height:42px;border:1px solid #efc777;border-radius:9px;font:bold clamp(13px,3.6vw,17px) system-ui;padding:5px';
       btn.onclick=()=>{
-        const url=index ? officeUrl : videoUrl;
+        const url=urls[index];
         if (url===activeUrl) return;
         player.pause();
         player.removeAttribute('src');
@@ -270,17 +321,24 @@
       group.append(btn);
       return btn;
     });
+    if (!paid) vacationButton=choices[1];
     function refreshChoice(){
-      const sea=activeUrl===videoUrl;
+      const index=urls.indexOf(activeUrl);
+      locationNote.hidden=activeUrl!==vacationUrl;
+      if (locationNote.hidden) player.removeAttribute('aria-describedby');
+      else player.setAttribute('aria-describedby',locationNote.id);
+      modal.scrollTop=0;
       choices.forEach((btn,i)=>{
-        const selected=i===(sea?0:1);
+        const selected=i===index;
         btn.setAttribute('aria-pressed',String(selected));
         btn.style.background=selected?'linear-gradient(#fff0b4,#e9b54f)':'#123766';
         btn.style.color=selected?'#392441':'#ffe39e';
       });
-      player.poster=sea?'deep-smile.webp':'deep-office.webp?v=3';
-      player.setAttribute('aria-label',sea?title:names[1]);
-      modal.setAttribute('aria-label',sea?title:names[1]);
+      player.poster=activeUrl===officeUrl ? 'deep-office.webp?v=3' :
+        activeUrl===vacationUrl ? 'deep-halong.webp' : 'deep-smile.webp';
+      const caption=paid && index===0 ? title : names[index];
+      player.setAttribute('aria-label',caption);
+      modal.setAttribute('aria-label',caption);
     }
     resetChoice=refreshChoice;
     refreshChoice();
