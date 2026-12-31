@@ -15,7 +15,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizLocale=id;
-    script.src='../common/'+id+'.js?v=tour3';
+    script.src='../common/'+id+'.js?v=facts1';
     document.head.append(script);
    }
   }
@@ -25,7 +25,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizEs=id;
-    script.src='../common/'+id+'.js?v=tour3';
+    script.src='../common/'+id+'.js?v=facts1';
     document.head.append(script);
    }
   }
@@ -47,7 +47,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizCn=id;
-    script.src='../'+id+'.js?v=cn1';
+    script.src='../'+id+'.js?v=facts1';
     document.head.append(script);
    }
   }
@@ -88,7 +88,7 @@
     for(const name of ['ko-'+area,'quiz-ko']){
      const script=document.createElement('script');
      script.async=false;
-     script.src='../common/'+name+(name==='quiz-ko'?'.js?v=tour3':'.js?v=1');
+     script.src='../common/'+name+(name==='quiz-ko'?'.js?v=facts1':'.js?v=1');
      document.head.append(script);
     }
    }

@@ -946,20 +946,19 @@ const profile=[
 function details(node){
  const parent=node.parentElement;
  if(i===3||!parent.closest('#factText')||parent.closest('.fact-capital,.is-tour')||!/[A-Za-z]{3}/.test(node.data))return false;
- const meta=$('metaText')?.textContent||'';
- const row=rows.find(r=>[r[1],r[3]].some(n=>meta.startsWith(n+' ·')||meta.startsWith(n+' (')));
- if(!row)return false;
+ const localized=window.quizFactText?.(node.data);
+ if(!localized)return false;
  const wrap=document.createElement('span'),toggle=document.createElement('button');
  wrap.dataset.koOriginal='';
  const original=node.data;
- const note=document.createTextNode(row[5]);
+ const note=document.createTextNode(localized);
  toggle.type='button';
  toggle.style.cssText='background:none;border:0;text-decoration:underline;color:inherit;padding:3px 6px;font-size:12px;cursor:pointer';
  toggle.textContent='영어 원문';
  toggle.onclick=e=>{
   e.stopPropagation();
-  const english=note.data===row[5];
-  note.data=english?original:row[5];
+  const english=note.data===localized;
+  note.data=english?original:localized;
   toggle.textContent=english?'한국어':'영어 원문';
  };
  wrap.append(note,toggle);

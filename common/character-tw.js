@@ -902,13 +902,8 @@ function processText(node){
  const p=node.parentElement;
  if(!p||p.closest(sharedUi)||rendered.get(node)===node.data||p.closest('style,script,noscript,textarea,.quizLanguageBox,.us-switch,#mapLangSwitch,#langSwitch,#twQuizLogo'))return;
  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;
- let v=node.data;
- if(p.id==='factText'&&/[ぁ-ん]/.test(v)){
-  const meta=$('metaText')?.textContent||'';
-  const row=rows.find(([jp,tw,cap,ct,n,nn,f,en])=>meta.startsWith((k?jp:en)+'（')||meta.startsWith(display(tw)+'（')||(!k&&v.includes('州都は「'+cap+'」')));
-  if(row)v=row[6]+(k?'':' 州首府是'+row[3]+'。');
- }
- const next=(cn&&window.cnTopic?.(node.data,node))||translate(v);
+ const fact=p.closest('#factText,.ency-row-body li')&&!p.closest('.is-tour,.fact-capital')&&window.quizFactText?.(node.data);
+ const next=fact||(cn&&window.cnTopic?.(node.data,node))||translate(node.data);
  rendered.set(node,next);
  if(node.data!==next)node.data=next;
 }

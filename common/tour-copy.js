@@ -2,6 +2,15 @@
 (()=>{
  const lang=new URLSearchParams(location.search).get('lang');
  const area=location.pathname.split('/')[1].split('-')[0];
+ // Load before the language scripts, which also use ordered dynamic scripts.
+ // Matching the selected text keeps the underlying fact and saved progress intact.
+ const editions={'zh-CN':['japan','usa','asia','europe'],'zh-TW':['japan','usa','asia','europe'],ko:['japan','usa','europe'],es:['japan','asia','europe']};
+ if(Object.hasOwn(editions,lang)&&editions[lang].includes(area)){
+   const facts=document.createElement('script');
+   facts.async=false;
+   facts.src='../common/facts-'+lang+'-'+area+'.js?v=1';
+   document.head.append(facts);
+ }
  if(!['zh-TW','ko','es','pt-BR','fr','de','it','id','vi'].includes(lang))return;
  const script=document.createElement('script');
  script.async=false;
