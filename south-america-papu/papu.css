@@ -36,7 +36,12 @@ html[data-theme=dark] #deepTitle .deep-art{background-image:url(./rio-night.webp
 #deepActor#deepActor[data-pose=kick] .sprite{background-image:url(./papu/cheek.webp)!important}
 #deepActor#deepActor[data-pose=campfire] .sprite{background-image:url(./papu/campfire.gif)!important}
 #deepActor#deepActor[data-papu-stop] .sprite{background-image:var(--papu-stop)!important}
-#deepLooks [data-look=auto] span{background:url(./papu/basic.webp) center/contain no-repeat!important}
+/* Use the same standing chibi frame as the map (row 4, column 3). */
+#deepLooks button[data-look] span{
+  width:min(80%,76px,8.8vh);aspect-ratio:4/5;
+  background:var(--papu-portrait) 50% 100% / 500% 400% no-repeat!important;
+}
+#deepLooks [data-look=auto] span{--papu-portrait:url(./papu/actions.webp)}
 .trip-label{font:bold 19px sans-serif;text-anchor:middle;paint-order:stroke;stroke:#032c29;stroke-width:4;fill:#ffda70}
 @media (min-width:560px){#deepTitle .deep-art{min-height:min(100dvh,190vw)}}
 #deepTitle .deep-menu #muGiftOpen + #deepAbout{grid-column:auto}
@@ -125,7 +130,7 @@ html body #deepTitle .deep-art .deep-menu{
 }
 
 /* All 13 destinations, including trial play. */
-#deepLooks [data-look=andes] span{background:url(./papu/andes.webp) center/contain no-repeat!important}
+#deepLooks [data-look=andes] span{--papu-portrait:url(./papu/andes-actions.webp)}
 #deepActor#deepActor[data-look=andes][data-papu-frame] .sprite{background-image:url(./papu/andes-actions.webp)!important}
 #deepTitle #papuTitleDress:not([hidden]){
   display:grid;place-items:center;position:absolute;z-index:5;right:3%;top:9.2%;
@@ -147,7 +152,7 @@ body.deep-title-open #deepCloset nav{display:none}
   inset:69% 1% auto auto!important;width:15%!important;height:auto!important;
 }
 
-#deepLooks [data-look=tango] span{background:url(./papu/tango.webp) center/contain no-repeat!important}
+#deepLooks [data-look=tango] span{--papu-portrait:url(./papu/tango-actions.webp)}
 #deepActor#deepActor[data-look=tango][data-papu-frame] .sprite{background-image:url(./papu/tango-actions.webp)!important}
 /* Keep the open hand above the edge of the menu without intercepting taps. */
 #deepTitle .deep-art #deepTitleArt.tango{
@@ -219,8 +224,8 @@ body.deep-title-open #deepCloset nav{display:none}
 #deepCloset #deepLooks{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:max-content;min-height:0}
 #deepLooks>button{grid-column:span 2;min-width:0}
 #deepLooks>button:is([data-look=inca],[data-look=morpho]){grid-column:span 3}
-#deepLooks [data-look=inca] span{background:url(./papu/inca.webp) center/contain no-repeat!important}
-#deepLooks [data-look=morpho] span{background:url(./papu/morpho.webp) center/contain no-repeat!important}
+#deepLooks [data-look=inca] span{--papu-portrait:url(./papu/inca-actions.webp)}
+#deepLooks [data-look=morpho] span{--papu-portrait:url(./papu/morpho-actions.webp)}
 #deepLooks button:is([data-look=inca],[data-look=morpho]):disabled span{background:radial-gradient(ellipse,#415789,#0d2249)!important;color:#ffe19c;border-radius:50%;border:2px solid #e6bf74;display:grid;place-items:center;width:min(68px,8vh);font:700 min(44px,5vh) Georgia;filter:none}
 #deepLooks button small{white-space:pre-line;overflow-wrap:anywhere}
 #deepLooks button:is([data-look=inca],[data-look=morpho]) small{font-size:clamp(11px,2.8vw,13px);line-height:1.5}
