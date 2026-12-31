@@ -278,13 +278,7 @@
       }
     });
   }
-  window.travelAlbum={mount,series:()=>{
-    const album=entry('📷 '+title,'ta-series');
-    if(!tripButton?.classList.contains('sana-trip'))return album;
-    const group=document.createDocumentFragment();
-    group.append(tripButton,album);
-    return group;
-  }};
+  window.travelAlbum={mount,hint,series:()=>entry('📷 '+title,'ta-series')};
   if(!document.querySelector('[id$="TravelPanel"],script[src*="quiz-series.js"],script[src*="series-shortcut.js"]')){
     document.querySelector('.header-controls,.icon-row')?.append(entry('📷','icon-btn ta-icon'));
   }

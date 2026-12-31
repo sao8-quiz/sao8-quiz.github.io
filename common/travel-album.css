@@ -22,11 +22,11 @@
 #quizSeriesBox .ta-series{display:block;position:static;transform:none;box-sizing:border-box;width:100%;height:auto;min-height:32px;padding:5px 2px;font-size:clamp(11px,4cqw,16px);white-space:normal;border:0}
 #deepTravelPicker .ta-notice:not([hidden]){display:block;position:static;max-width:95%;margin:8px auto;font-size:14px;white-space:normal}
 #deepTravelPicker .ta-notice[hidden]{display:none}
-:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;width:100%;border-radius:7px;border:1px solid #e6bf77;overflow:hidden;box-sizing:border-box;margin-bottom:4px}
-:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs>*{display:grid;place-items:center;text-align:center;box-sizing:border-box;position:static;min-width:0;width:100%;padding:5px 1px;height:auto;min-height:32px;line-height:1.15;font:800 clamp(10px,2.9cqw,17px)/1.18 system-ui;white-space:normal;overflow-wrap:anywhere;color:#132850;background:#ffdf98;border:none}
-:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs .ta-tab{cursor:pointer;background:#143963;color:#ffedc4;border-radius:0}
-:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs .ta-tab:hover{background:#265688}
-:is(#deepTitle,#rockTitle,#museTitle) button.ta-launch>span:first-child{white-space:pre;line-height:1.2;display:block;text-align:center}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel,#sanaTravelPanel) .ta-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;width:100%;border-radius:7px;border:1px solid #e6bf77;overflow:hidden;box-sizing:border-box;margin-bottom:4px}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel,#sanaTravelPanel) .ta-tabs>*{display:grid;place-items:center;text-align:center;box-sizing:border-box;position:static;min-width:0;width:100%;padding:5px 1px;height:auto;min-height:32px;line-height:1.15;font:800 clamp(10px,2.9cqw,17px)/1.18 system-ui;white-space:normal;overflow-wrap:anywhere;color:#132850;background:#ffdf98;border:none}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel,#sanaTravelPanel) .ta-tabs .ta-tab{cursor:pointer;background:#143963;color:#ffedc4;border-radius:0}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel,#sanaTravelPanel) .ta-tabs .ta-tab:hover{background:#265688}
+:is(#deepTitle,#rockTitle,#museTitle,#sanaTitle) button.ta-launch>span:first-child{white-space:pre;line-height:1.2;display:block;text-align:center}
 #deepTitle button#deepTravel.ta-launch{display:flex!important;align-items:center;justify-content:center;gap:.25em;padding:0!important}
 #deepTitle #deepTravelPanel .ta-tabs strong.travel-heading{color:#14274a;padding:4px 1px;font-size:clamp(10px,2.9cqw,17px)}
 :lang(ja):is(#deepTitle,#sanaTitle,#museTitle,#rockTitle,#plainTitle,#usaHome) :is(#quizPlayRecordBtn,#musePlayRecordBtn,.lr-title-button).qs-three-line-button .qs-title-three-lines{font-size:clamp(9px,2.9cqw,18px)!important;gap:2px!important}

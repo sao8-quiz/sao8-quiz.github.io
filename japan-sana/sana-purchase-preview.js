@@ -9,12 +9,12 @@
  const trigger=document.getElementById('purchaseGuideToggle');
  const lang=new URLSearchParams(location.search).get('lang')||(location.pathname.endsWith('/en.html')?'en':'ja');
  const translations={
-  ja:['購入版の特典','和風メイド服','秘密のポーズ','バッジでまれに登場！','全モード・全ボイス付き','全国47都道府県クリアで\n和風メイド服を解放！','見返りポーズも楽しめます'],
-  en:['Full version extras','Maid outfit','Secret pose','A rare badge surprise!','All modes and voices','Clear all 47 prefectures to unlock the outfit.','Tap badge to pose.'],
-  'zh-TW':['完整版特典','和風女僕裝','隱藏姿勢','點徽章有機會出現！','所有模式與語音','通關全日本47都道府縣即可解鎖服裝！','點選完整版徽章切換姿勢'],
-  'zh-CN':['完整版特典','和风女仆装','隐藏姿势','点击徽章有机会出现！','所有模式和语音','通关全日本47都道府县即可解锁服装！','点击完整版徽章切换姿势'],
-  ko:['정식판 혜택','메이드복','비밀 포즈','배지를 누르면 가끔 등장!','모든 모드와 음성','전국 47개 도도부현을 클리어하면 의상이 열려요!','배지로 포즈 전환'],
-  es:['Extras de Sana','Traje de maid','Pose secreta','¡A veces al tocar la insignia!','Todos los modos y voces','Completa las 47 prefecturas para desbloquear el traje.','Cambia con la insignia.']
+  ja:['購入版の特典','和風メイド服','秘密のポーズ','バッジでまれに登場！','全モード解放','全国47都道府県クリアで\n和風メイド服を解放！','見返りポーズも楽しめます'],
+  en:['Full version extras','Maid outfit','Secret pose','A rare badge surprise!','All quiz modes','Clear all 47 prefectures to unlock the outfit.','Tap badge to pose.'],
+  'zh-TW':['完整版特典','和風女僕裝','隱藏姿勢','點徽章有機會出現！','所有模式','通關全日本47都道府縣即可解鎖服裝！','點選完整版徽章切換姿勢'],
+  'zh-CN':['完整版特典','和风女仆装','隐藏姿势','点击徽章有机会出现！','所有模式','通关全日本47都道府县即可解锁服装！','点击完整版徽章切换姿势'],
+  ko:['정식판 혜택','메이드복','비밀 포즈','배지를 누르면 가끔 등장!','모든 모드','전국 47개 도도부현을 클리어하면 의상이 열려요!','배지로 포즈 전환'],
+  es:['Extras de Sana','Traje de maid','Pose secreta','¡A veces al tocar la insignia!','Todos los modos','Completa las 47 prefecturas para desbloquear el traje.','Cambia con la insignia.']
  };
  const copy=translations[lang]||translations.ja;
  if(window.SanaMiko){
