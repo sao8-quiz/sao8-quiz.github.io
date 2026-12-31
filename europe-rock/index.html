@@ -684,6 +684,9 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 /* The map is a fixed interactive surface; prevent iOS native pan from cancelling character gestures. */
 @media (pointer:coarse),(max-width:600px){.map-stage,.map-stage svg.worldmap{touch-action:none;-webkit-tap-highlight-color:transparent}}
 </style><script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
+<link rel="stylesheet" href="../common/travel-album.css?v=1">
+<script defer src="../common/album-places.js?v=1"></script>
+<script defer src="../common/travel-album.js?v=1"></script>
 <script defer src="../common/game-navigation.js?v=1"></script>
 <script defer src="../common/pwa-analytics.js?v=1"></script>
 <script defer src="../common/game-language.js?v=2"></script>
@@ -762,7 +765,7 @@ button,select,.mode-row,.tour-controls,.header,.map-stage{ -webkit-user-select:n
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <link rel="stylesheet" href="rock-office.css?v=1">
 <link rel="stylesheet" href="../common/travel-player.css?v=1">
-<script defer src="../common/travel-player.js?v=2"></script>
+<script defer src="../common/travel-player.js?v=album1"></script>
 <link rel="stylesheet" href="rock-travel.css?v=1">
 <script defer src="rock-travel.js?v=1"></script>
 <script defer src="rock-office.js?v=1"></script>
@@ -933,7 +936,7 @@ html body #rockTitle .rock-splash #rockSplashMenu{top:32.5%!important;bottom:49%
 <div class="rock-splash-menu" id="rockSplashMenu" aria-label="ゲーム開始の選択肢">
       <button type="button" class="rock-splash-plaque rock-splash-start" id="rockStart"><span>ゲームスタート</span><small>初回・続きから</small></button>
       
-      <button type="button" class="rock-splash-plaque" id="quizPlayRecordBtn" aria-haspopup="dialog"><span>プレイ記録<br>習熟度マップ</span></button>
+      <button type="button" class="rock-splash-plaque" id="quizPlayRecordBtn" aria-haspopup="dialog"><span>プレイ記録<br>みんなの記録</span></button>
       <button type="button" class="rock-splash-plaque" id="rockFresh" title="記録を残してやり直す"><span>もう一度<br>最初から</span></button>
       <button type="button" class="rock-splash-plaque rock-splash-reset" id="rockFull"><span>完全リセットして<br>最初から</span><small>全記録・設定を消去</small></button>
     </div>
@@ -4573,7 +4576,7 @@ bindRockAvatarToggle();window.rockGameReady=launchRockGame;window.rockGameReady(
 var go=function(){setTimeout(function(){var b=document.getElementById("rockStart");if(b)b.click();},700);};
 if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true});}catch(e){}})();
 </script>
-<script src="../common/series-shortcut.js?v=9"></script>
+<script src="../common/series-shortcut.js?v=album1"></script>
 <script src="../common/start-glow.js?v=11"></script>
 <script src="rock-purchase-preview.js?v=1"></script>
 </body></html>

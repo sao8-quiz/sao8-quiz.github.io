@@ -1,0 +1,163 @@
+(() => {
+  const copy={
+    ja:['旅の思い出アルバム','アルバム','旅動画を最後まで観ると、記念写真がこのブラウザに保存されます。','旅動画を観る','アルバムに追加しました！','アルバムを保存・表示できません。ブラウザの空き容量と保存設定をご確認ください。','閉じる'],
+    en:['Travel memories','Album','Watch a travel video to the end to save a photo in this browser.','Watch travel videos','Added to your album!','Album unavailable. Check browser storage and permissions.','Close'],
+    ko:['여행 추억 앨범','앨범','여행 영상을 끝까지 보면 이 브라우저에 기념사진이 저장돼요.','여행 영상 보기','앨범에 추가했어요!','브라우저 저장 공간과 권한을 확인하세요.','닫기'],
+    'zh-TW':['旅行回憶相簿','相簿','看完旅行影片，紀念照就會存到這個瀏覽器。','觀看旅行影片','已加入相簿！','請檢查瀏覽器的儲存空間與權限。','關閉'],
+    'zh-CN':['旅行回忆相册','相册','看完旅行视频，纪念照就会保存到此浏览器。','观看旅行视频','已加入相册！','请检查浏览器的存储空间与权限。','关闭'],
+    es:['Recuerdos de viaje','Álbum','Mira un vídeo de viaje hasta el final para guardar la foto en este navegador.','Ver vídeos de viaje','¡Foto añadida!','Revisa el espacio y los permisos del navegador.','Cerrar'],
+    'pt-BR':['Memórias de viagem','Álbum','Assista ao vídeo até o fim para salvar a foto neste navegador.','Ver vídeos de viagem','Foto adicionada!','Confira o espaço e as permissões do navegador.','Fechar'],
+    fr:['Souvenirs de voyage','Album','Regardez une vidéo jusqu’au bout pour enregistrer la photo dans ce navigateur.','Voir les vidéos','Photo ajoutée !','Vérifiez le stockage et les autorisations du navigateur.','Fermer'],
+    de:['Reiseerinnerungen','Album','Sieh ein Reisevideo bis zum Ende an, um das Foto in diesem Browser zu speichern.','Reisevideos ansehen','Foto hinzugefügt!','Prüfe Speicherplatz und Browserberechtigungen.','Schließen'],
+    it:['Ricordi di viaggio','Album','Guarda un video fino alla fine per salvare la foto in questo browser.','Guarda i video','Foto aggiunta!','Controlla lo spazio e le autorizzazioni del browser.','Chiudi'],
+    id:['Kenangan perjalanan','Album','Tonton video sampai selesai untuk menyimpan foto di peramban ini.','Tonton video perjalanan','Foto ditambahkan!','Periksa ruang penyimpanan dan izin peramban.','Tutup'],
+    vi:['Kỷ niệm du lịch','Album','Xem hết video du lịch để lưu ảnh trong trình duyệt này.','Xem video du lịch','Đã thêm ảnh!','Kiểm tra dung lượng và quyền lưu trữ của trình duyệt.','Đóng']
+  };
+  const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
+  const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
+  const [title,short,hint,watch,added,error,close]=copy[lang];
+  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu'];
+  const places=window.albumPlaces?.[lang];
+  function store(photo){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('sao8-travel-album',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'id'});
+      req.onerror=req.onblocked=()=>reject();
+      req.onsuccess=()=>{
+        const db=req.result;
+        const tx=db.transaction('photos',photo?'readwrite':'readonly');
+        const photos=tx.objectStore('photos');
+        const query=photo?photos.getKey(photo.id):photos.getAll();
+        if(photo) query.onsuccess=()=>{if(!query.result)photos.add(photo)};
+        tx.oncomplete=()=>resolve(photo?!query.result:query.result);
+        tx.onabort=()=>reject(tx.error);
+        db.close();
+      };
+    });
+  }
+  function el(tag,text,cls){
+    const node=document.createElement(tag);
+    if(text)node.textContent=text;
+    if(cls)node.className=cls;
+    if(tag==='button')node.type='button';
+    return node;
+  }
+  let opener,tripButton,dialog,detail,urls=[];
+  function cleanup(){urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
+  function openAlbum(origin){
+    if(dialog?.open)return;
+    opener=origin;
+    dialog=el('dialog');
+    dialog.id='travelAlbum';
+    dialog.setAttribute('aria-label',title);
+    const head=el('div',null,'ta-head'),end=el('button','×'),back=el('button','←');
+    end.ariaLabel=close;
+    back.ariaLabel=title;
+    back.hidden=true;
+    const count=el('span','…');
+    head.append(back,el('strong',title),count,end);
+    const gallery=el('div',null,'ta-gallery'),grid=el('div',null,'ta-grid');
+    const info=el('div',hint,'ta-info');
+    const go=el(tripButton?'button':'a',watch+' ▶','ta-watch');
+    if(tripButton)go.onclick=()=>{dialog.close();if(tripButton.getAttribute('aria-expanded')!=='true')tripButton.click()};
+    else go.href='../asia-deep/'+(lang==='ja'?'':lang==='ko'?'ko.html':'en.html?lang='+lang);
+    gallery.append(grid,info,go);
+    detail=el('div',null,'ta-detail');
+    detail.hidden=true;
+    dialog.append(head,gallery,detail);
+    document.body.append(dialog);
+    const current=dialog;
+    end.onclick=()=>dialog.close();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+    dialog.oncancel=e=>{if(!detail.hidden){e.preventDefault();back.click()}};
+    dialog.onclose=()=>{current.remove();if(current===dialog){cleanup();opener?.focus({preventScroll:true})}};
+    dialog.showModal();
+    function update(){
+      store().then(rows=>{
+        if(!current.open)return;
+        const items=rows.filter(r=>ids.includes(r.id)).sort((a,b)=>b.time-a.time);
+        if(!detail.hidden)return;
+        cleanup();
+        count.textContent=items.length+' / '+ids.length;
+        grid.replaceChildren();
+        for(const item of items){
+          const [name,description]=places?.[ids.indexOf(item.id)] || [item.name,""];
+          const url=URL.createObjectURL(item.blob);
+          urls.push(url);
+          const btn=el('button'),img=el('img'),date=el('time',new Date(item.time).toLocaleDateString(lang));
+          img.src=url;img.alt='';
+          btn.append(img,el('strong',name),date);
+          grid.append(btn);
+          btn.onclick=()=>{
+            const scroll=dialog.scrollTop;
+            gallery.hidden=true;back.hidden=detail.hidden=false;
+            detail.replaceChildren(img.cloneNode(),el('strong',name),date.cloneNode(true),el('div',description));
+            back.focus();dialog.scrollTop=0;
+            back.onclick=()=>{
+              gallery.hidden=false;back.hidden=detail.hidden=true;
+              detail.replaceChildren();btn.focus({preventScroll:true});dialog.scrollTop=scroll;
+            };
+          };
+        }
+      }).catch(()=>{info.textContent=error;count.textContent='!'});
+    }
+    update();
+    current.refresh=update;
+  }
+  window.addEventListener('focus',()=>{if(dialog?.open)dialog.refresh()});
+  function entry(label,cls){
+    const b=el('button',label,cls);
+    b.title=title;b.setAttribute('aria-label',title);b.setAttribute('aria-haspopup','dialog');
+    b.onclick=()=>openAlbum(b);
+    return b;
+  }
+  function mount(button,list,video){
+    tripButton=button;
+    queueMicrotask(()=>{
+      const label=button.firstElementChild;
+      const second=lang==='ja'?'旅のアルバム':short;
+      button.classList.add('ta-launch');
+      const first=label.textContent;
+      label.textContent=first+'\n'+second;
+      label.style.fontSize=(Math.max(first.length,second.length)>13?'1.94':first.length>8?'2.22':'2.88')+'cqw';
+      button.setAttribute('aria-label',first+' / '+second);
+    });
+    const tabs=el('div',null,'ta-tabs');
+    list.prepend(tabs);
+    const b=entry(short,'ta-tab');
+    tabs.append(tabs.nextElementSibling,b);
+    b.onclick=()=>{button.click();openAlbum(button)};
+    const notice=el('button',null,'ta-notice');
+    notice.hidden=true;
+    notice.setAttribute('aria-live','polite');
+    video.after(notice);
+    notice.onclick=()=>openAlbum(notice);
+    video.addEventListener('emptied',()=>notice.hidden=true);
+    video.addEventListener('play',()=>notice.hidden=true);
+    video.addEventListener('ended',async()=>{
+      const src=video.currentSrc;
+      const id=video.dataset.tripId;
+      if(!ids.includes(id)||!video.ended)return;
+      // A seek straight to the last frame does not count as watching the film.
+      let seconds=0;
+      for(let i=0;i<video.played.length;i++)seconds+=video.played.end(i)-video.played.start(i);
+      if(seconds<video.duration-.25)return;
+      let message;
+      try{
+        const canvas=el('canvas');
+        canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+        canvas.getContext('2d').drawImage(video,0,0);
+        const blob=await new Promise(done=>canvas.toBlob(done,'image/jpeg',.94));
+        if(!blob)throw Error();
+        message=await store({id,blob,name:video.getAttribute('aria-label'),time:Date.now()})?added:title;
+      }catch{message=error}
+      if(video.currentSrc===src&&video.ended){
+        notice.textContent='📷 '+message+' ›';notice.hidden=false;
+      }
+    });
+  }
+  window.travelAlbum={mount,series:()=>entry('📷 '+title,'ta-series')};
+  if(!document.querySelector('[id$="TravelPanel"],script[src*="quiz-series.js"],script[src*="series-shortcut.js"]')){
+    document.querySelector('.header-controls,.icon-row')?.append(entry('📷','icon-btn ta-icon'));
+  }
+})();

@@ -1,0 +1,314 @@
+window.albumPlaces = {
+  "ja": [
+    [
+      "ベトナム・ハロン湾",
+      "ハロン湾は1994年に世界自然遺産に登録。\n海にそびえるのは石灰岩の島々。\n雨水が岩を溶かして洞窟ができました。"
+    ],
+    [
+      "タイ・チェンマイ",
+      "タイ北部のイーペン祭りの夜、\n紙の灯籠「コムローイ」を空に放ちます。\n悩みを手放し、家族の幸せを願います。"
+    ],
+    [
+      "京都・清水寺",
+      "サナちゃんと訪れた春の清水寺。\n舞台のある本堂は1633年に再建。\n1994年に世界文化遺産に登録。"
+    ],
+    [
+      "アメリカ・グランドキャニオン",
+      "ミューちゃんと訪れたグランドキャニオン。\nコロラド川が長い年月をかけて削り出した大峡谷。\nグランドキャニオン国立公園は1979年に世界自然遺産に登録。"
+    ],
+    [
+      "フランス・モンサンミッシェル",
+      "ロックちゃんと訪れたモンサンミッシェル。\n大潮の満潮時には海に囲まれ、島の姿が際立ちます。\n周囲の湾とともに1979年に世界文化遺産に登録。"
+    ],
+    [
+      "ペルー・マチュピチュ",
+      "パプちゃんと訪れたペルーのマチュピチュ。\n標高約2,430メートルに築かれたインカ帝国の天空都市。\n1983年に世界複合遺産に登録されました。"
+    ]
+  ],
+  "en": [
+    [
+      "Hạ Long Bay, Vietnam",
+      "Hạ Long Bay became a UNESCO World Heritage site in 1994. Over time, rainwater carved caves into its limestone islands."
+    ],
+    [
+      "Chiang Mai, Thailand",
+      "At Yi Peng, paper lanterns called khom loi rise into the night. People let go of worries and wish their families health and happiness."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana shows Deep around Kiyomizu-dera. Its main hall with the famous wooden stage was rebuilt in 1633. The temple joined the UNESCO World Heritage List in 1994 as part of the Historic Monuments of Ancient Kyoto."
+    ],
+    [
+      "USA · Grand Canyon",
+      "Mu shows Deep the Grand Canyon. The Colorado River carved it over millions of years. Grand Canyon National Park became a UNESCO World Heritage Site in 1979."
+    ],
+    [
+      "France · Mont-Saint-Michel",
+      "Rock shows Deep Mont-Saint-Michel. At high spring tides, the sea surrounds the island. The island and its bay joined the UNESCO World Heritage List in 1979."
+    ],
+    [
+      "Peru · Machu Picchu",
+      "Papu shows Deep around Machu Picchu in Peru. The Incas built this city about 2,430 metres above sea level. UNESCO listed it in 1983 for both its cultural and natural heritage."
+    ]
+  ],
+  "ko": [
+    [
+      "베트남 하롱베이",
+      "하롱베이는 1994년 세계자연유산에 등재됐어요. 오랜 세월 빗물이 섬의 석회암을 녹여 동굴을 만들었어요."
+    ],
+    [
+      "태국 치앙마이",
+      "태국 북부 이펭 축제 때는 종이 풍등 ‘콤로이’를 띄워요. 걱정을 떠나보내며 가족의 건강과 행복을 빌어요."
+    ],
+    [
+      "교토 기요미즈데라",
+      "사나가 딥에게 기요미즈데라를 소개해요. 나무 무대가 있는 본당은 1633년에 다시 지었어요. 1994년 ‘고도 교토의 문화재’의 일부로 세계유산에 등재됐어요."
+    ],
+    [
+      "미국 · 그랜드 캐니언",
+      "뮤와 함께 찾은 그랜드 캐니언. 콜로라도강이 수백만 년에 걸쳐 깎아 만든 협곡이에요. 그랜드 캐니언 국립공원은 1979년 세계자연유산에 등재됐어요."
+    ],
+    [
+      "프랑스 · 몽생미셸",
+      "록과 함께 찾은 몽생미셸. 사리 때 밀물이 차오르면 바다가 섬을 둘러싸요. 주변 만과 함께 1979년 세계문화유산에 등재됐어요."
+    ],
+    [
+      "페루 · 마추픽추",
+      "파푸와 함께 찾은 페루의 마추픽추. 잉카인들이 해발 약 2,430m에 세운 공중 도시예요. 1983년 세계복합유산으로 등재됐어요."
+    ]
+  ],
+  "zh-TW": [
+    [
+      "越南・下龍灣",
+      "下龍灣於1994年列入世界自然遺產。海上聳立的島嶼由石灰岩構成，雨水經年累月溶蝕岩石，形成了洞穴。"
+    ],
+    [
+      "泰國・清邁",
+      "泰北伊蓬節的夜晚，人們放飛稱為「Khom Loi」的紙天燈，送走煩惱，祈願家人健康幸福。"
+    ],
+    [
+      "京都・清水寺",
+      "Sana帶小迪遊覽清水寺。設有木造舞臺的本堂於1633年重建。1994年，清水寺作為「古都京都的文化財」之一列入世界遺產。"
+    ],
+    [
+      "美國・大峽谷",
+      "跟著 Mu 遊覽美國大峽谷。科羅拉多河歷經數百萬年沖刷出這座峽谷。大峽谷國家公園於 1979 年列入世界自然遺產。"
+    ],
+    [
+      "法國・聖米歇爾山",
+      "跟著洛克遊覽聖米歇爾山。大潮滿潮時，海水環繞整座島。聖米歇爾山與周圍的海灣於 1979 年列入世界文化遺產。"
+    ],
+    [
+      "秘魯・馬丘比丘",
+      "跟著帕普來到秘魯的馬丘比丘。印加人在海拔約 2,430 公尺的山上建起這座天空之城。1983 年，這裡被列為世界文化與自然雙重遺產。"
+    ]
+  ],
+  "zh-CN": [
+    [
+      "越南·下龙湾",
+      "下龙湾于1994年列入世界自然遗产。海上耸立的岛屿由石灰岩构成，雨水经年累月溶蚀岩石，形成了洞穴。"
+    ],
+    [
+      "泰国·清迈",
+      "泰北伊蓬节的夜晚，人们放飞叫作“Khom Loi”的纸天灯，送走烦恼，祈愿家人健康幸福。"
+    ],
+    [
+      "京都·清水寺",
+      "Sana带小迪游览清水寺。设有木制舞台的正殿于1633年重建。1994年，清水寺作为“古都京都的文化遗产”之一列入世界遗产。"
+    ],
+    [
+      "美国・大峡谷",
+      "跟着 Mu 游览美国大峡谷。科罗拉多河历经数百万年冲刷出这座峡谷。大峡谷国家公园于 1979 年列入世界自然遗产。"
+    ],
+    [
+      "法国・圣米歇尔山",
+      "跟着洛克游览圣米歇尔山。大潮涨满时，海水环绕整座岛。圣米歇尔山与周围的海湾于 1979 年列入世界文化遗产。"
+    ],
+    [
+      "秘鲁・马丘比丘",
+      "跟着帕普来到秘鲁的马丘比丘。印加人在海拔约 2,430 米的山上建起这座天空之城。1983 年，这里被列为世界文化与自然双重遗产。"
+    ]
+  ],
+  "es": [
+    [
+      "Bahía de Hạ Long, Vietnam",
+      "La bahía de Hạ Long es Patrimonio Mundial desde 1994. Con el tiempo, la lluvia abrió cuevas en sus islas de piedra caliza."
+    ],
+    [
+      "Chiang Mai, Tailandia",
+      "En Yi Peng se sueltan faroles de papel llamados khom loi para dejar atrás las penas y pedir salud y felicidad para la familia."
+    ],
+    [
+      "Kioto · Kiyomizu-dera",
+      "Sana guía a Deep por Kiyomizu-dera. El salón principal y su terraza de madera se reconstruyeron en 1633. El templo forma parte del Patrimonio Mundial de la antigua Kioto desde 1994."
+    ],
+    [
+      "EE. UU. · Gran Cañón",
+      "Mu le muestra el Gran Cañón a Deep. El río Colorado lo excavó durante millones de años. El parque nacional es Patrimonio Mundial desde 1979."
+    ],
+    [
+      "Francia · Mont-Saint-Michel",
+      "Rock le muestra el Mont-Saint-Michel a Deep. Durante las grandes mareas, el mar rodea la isla. El monte y su bahía son Patrimonio Mundial desde 1979."
+    ],
+    [
+      "Perú · Machu Picchu",
+      "Papu guía a Deep por Machu Picchu, en Perú. Los incas construyeron esta ciudad a unos 2430 metros sobre el nivel del mar. En 1983 la UNESCO la declaró Patrimonio Mundial por su valor cultural y natural."
+    ]
+  ],
+  "pt-BR": [
+    [
+      "Baía de Hạ Long, Vietnã",
+      "A baía de Hạ Long é Patrimônio Mundial desde 1994. Com o tempo, a chuva abriu cavernas nas ilhas de calcário."
+    ],
+    [
+      "Chiang Mai, Tailândia",
+      "No Yi Peng, as pessoas soltam lanternas de papel chamadas khom loi para levar as preocupações e pedir saúde e alegria para a família."
+    ],
+    [
+      "Quioto · Kiyomizu-dera",
+      "Sana mostra o Kiyomizu-dera a Deep. O salão principal com seu terraço de madeira foi reconstruído em 1633. O templo integra o Patrimônio Mundial da antiga Quioto desde 1994."
+    ],
+    [
+      "EUA · Grand Canyon",
+      "Mu mostra o Grand Canyon a Deep. O rio Colorado esculpiu o cânion ao longo de milhões de anos. O parque nacional é Patrimônio Mundial desde 1979."
+    ],
+    [
+      "França · Mont-Saint-Michel",
+      "Rock apresenta o Monte Saint-Michel a Deep. Nas marés mais altas, o mar cerca a ilha. O monte e sua baía são Patrimônio Mundial desde 1979."
+    ],
+    [
+      "Peru · Machu Picchu",
+      "Papu leva Deep a Machu Picchu, no Peru. Os incas construíram a cidade a cerca de 2.430 metros de altitude. Em 1983, a UNESCO a reconheceu como Patrimônio Mundial por seu valor cultural e natural."
+    ]
+  ],
+  "fr": [
+    [
+      "Baie d’Hạ Long, Vietnam",
+      "La baie d’Hạ Long est inscrite au patrimoine mondial depuis 1994. La pluie a peu à peu creusé des grottes dans ses îles calcaires."
+    ],
+    [
+      "Chiang Mai, Thaïlande",
+      "À Yi Peng, on lâche des lanternes en papier, les khom loi, pour oublier ses soucis et souhaiter santé et bonheur à ses proches."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana fait découvrir le Kiyomizu-dera à Deep. Le pavillon principal et sa terrasse en bois ont été reconstruits en 1633. Le temple est inscrit au patrimoine mondial avec les monuments de l’ancienne Kyoto depuis 1994."
+    ],
+    [
+      "États-Unis · Grand Canyon",
+      "Mu fait découvrir le Grand Canyon à Deep. Le Colorado a creusé ce canyon pendant des millions d’années. Le parc national est inscrit au patrimoine mondial depuis 1979."
+    ],
+    [
+      "France · Mont-Saint-Michel",
+      "Rock fait découvrir le Mont-Saint-Michel à Deep. Lors des grandes marées, la mer entoure le Mont. Le Mont et sa baie sont inscrits au patrimoine mondial de l’UNESCO depuis 1979."
+    ],
+    [
+      "Pérou · Machu Picchu",
+      "Papu fait découvrir le Machu Picchu à Deep, au Pérou. Les Incas ont bâti cette cité à environ 2 430 mètres d’altitude. L’UNESCO l’a inscrite en 1983 au patrimoine mondial pour sa richesse culturelle et naturelle."
+    ]
+  ],
+  "de": [
+    [
+      "Hạ-Long-Bucht, Vietnam",
+      "Die Hạ-Long-Bucht ist seit 1994 Weltnaturerbe. Regenwasser löste Kalkstein aus den Inseln. So entstanden Höhlen."
+    ],
+    [
+      "Chiang Mai, Thailand",
+      "Beim Yi-Peng-Fest lässt man Papierlaternen namens Khom Loi steigen, lässt Sorgen los und wünscht der Familie Gesundheit und Glück."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana zeigt Deep den Kiyomizu-dera. Die Haupthalle mit ihrer Holzterrasse wurde 1633 wieder aufgebaut. Seit 1994 zählt der Tempel mit anderen Denkmälern des alten Kyoto zum Welterbe."
+    ],
+    [
+      "USA · Grand Canyon",
+      "Mu zeigt Deep den Grand Canyon. Der Colorado River grub die Schlucht über Millionen von Jahren in den Fels. Der Nationalpark gehört seit 1979 zum Weltnaturerbe."
+    ],
+    [
+      "Frankreich · Mont-Saint-Michel",
+      "Rock zeigt Deep den Mont-Saint-Michel. Bei besonders hoher Flut umgibt das Meer die Insel. Der Mont und seine Bucht gehören seit 1979 zum UNESCO-Weltkulturerbe."
+    ],
+    [
+      "Peru · Machu Picchu",
+      "Papu zeigt Deep Machu Picchu in Peru. Die Inka erbauten die Stadt auf rund 2.430 Metern Höhe. Seit 1983 zählt sie zum Weltkultur- und Weltnaturerbe der UNESCO."
+    ]
+  ],
+  "it": [
+    [
+      "Baia di Hạ Long, Vietnam",
+      "La baia di Hạ Long è patrimonio mondiale dal 1994. Con il tempo la pioggia ha scavato grotte nelle sue isole calcaree."
+    ],
+    [
+      "Chiang Mai, Thailandia",
+      "A Yi Peng si liberano lanterne di carta chiamate khom loi per lasciare andare le preoccupazioni e augurare salute e felicità ai propri cari."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana accompagna Deep al Kiyomizu-dera. La sala principale con la terrazza in legno fu ricostruita nel 1633. Dal 1994 il tempio fa parte del patrimonio mondiale con i monumenti dell’antica Kyoto."
+    ],
+    [
+      "USA · Grand Canyon",
+      "Mu mostra il Grand Canyon a Deep. Il fiume Colorado lo ha scavato in milioni di anni. Il parco nazionale è Patrimonio dell’Umanità dal 1979."
+    ],
+    [
+      "Francia · Mont-Saint-Michel",
+      "Rock mostra Mont-Saint-Michel a Deep. Durante le grandi maree il mare circonda l’isola. Il monte e la sua baia sono Patrimonio dell’Umanità dal 1979."
+    ],
+    [
+      "Perù · Machu Picchu",
+      "Papu accompagna Deep a Machu Picchu, in Perù. Gli Inca costruirono la città a circa 2.430 metri di quota. Nel 1983 l’UNESCO l’ha riconosciuta come patrimonio mondiale culturale e naturale."
+    ]
+  ],
+  "id": [
+    [
+      "Teluk Hạ Long, Vietnam",
+      "Teluk Hạ Long menjadi Warisan Dunia UNESCO pada 1994. Air hujan perlahan membentuk gua di pulau-pulau kapurnya."
+    ],
+    [
+      "Chiang Mai, Thailand",
+      "Saat Yi Peng, orang menerbangkan lentera kertas khom loi untuk melepas beban dan mendoakan kesehatan serta kebahagiaan keluarga."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana mengajak Deep berkeliling Kiyomizu-dera. Aula utama dengan panggung kayunya dibangun kembali pada 1633. Sejak 1994, kuil ini menjadi bagian dari Warisan Dunia bersama monumen Kyoto kuno."
+    ],
+    [
+      "AS · Grand Canyon",
+      "Mu mengajak Deep ke Grand Canyon. Sungai Colorado mengikis batuan selama jutaan tahun hingga terbentuk ngarai ini. Taman nasional ini menjadi Situs Warisan Dunia pada 1979."
+    ],
+    [
+      "Prancis · Mont-Saint-Michel",
+      "Rock mengajak Deep ke Mont-Saint-Michel. Saat pasang besar, laut mengelilingi pulau ini. Pulau dan teluknya menjadi Situs Warisan Dunia UNESCO pada 1979."
+    ],
+    [
+      "Peru · Machu Picchu",
+      "Papu mengajak Deep ke Machu Picchu di Peru. Bangsa Inka membangun kota ini di ketinggian sekitar 2.430 meter. Pada 1983, UNESCO menetapkannya sebagai Situs Warisan Dunia budaya dan alam."
+    ]
+  ],
+  "vi": [
+    [
+      "Vịnh Hạ Long, Việt Nam",
+      "Vịnh Hạ Long là Di sản thiên nhiên thế giới từ năm 1994. Qua thời gian, nước mưa hòa tan đá vôi trên các đảo, tạo nên hang động."
+    ],
+    [
+      "Chiang Mai, Thái Lan",
+      "Vào lễ Yi Peng, người dân thả đèn trời bằng giấy gọi là khom loi để gửi đi lo âu và cầu sức khỏe, hạnh phúc cho gia đình."
+    ],
+    [
+      "Kyoto · Kiyomizu-dera",
+      "Sana dẫn Deep tham quan chùa Kiyomizu-dera. Chính điện với sân khấu gỗ được xây lại năm 1633. Năm 1994, chùa được công nhận là Di sản thế giới cùng các di tích của cố đô Kyoto."
+    ],
+    [
+      "Hoa Kỳ · Grand Canyon",
+      "Mu đưa Deep đến Grand Canyon. Sông Colorado đã tạo nên hẻm núi này qua hàng triệu năm xói mòn. Vườn quốc gia Grand Canyon được công nhận là Di sản thiên nhiên thế giới năm 1979."
+    ],
+    [
+      "Pháp · Mont-Saint-Michel",
+      "Rock dẫn Deep đến Mont-Saint-Michel. Khi triều cường lên cao, biển bao quanh đảo. Đảo và vịnh được UNESCO công nhận là Di sản văn hóa thế giới năm 1979."
+    ],
+    [
+      "Peru · Machu Picchu",
+      "Papu đưa Deep đến Machu Picchu ở Peru. Người Inca xây dựng thành phố này ở độ cao khoảng 2.430 mét. Năm 1983, UNESCO công nhận nơi đây là Di sản thế giới hỗn hợp về văn hóa và thiên nhiên."
+    ]
+  ]
+};

@@ -583,7 +583,7 @@ let observed=null,clearButton,titleObserved=null;
 function labelTitle(){
  const b=doc.querySelector(isLearning?'.lr-title-button':game==='usa-muse'?'#musePlayRecordBtn':'#quizPlayRecordBtn');
  if(!b)return false;
- const words=[T(isLearning?'study':'play'),T('mastery'),T('open')];
+ const words=[T(isLearning?'study':'play'),T('open')];
  if(!b.querySelector('.qs-title-three-lines')){
   const wrap=el('span','qs-title-three-lines');for(const word of words)wrap.append(el('span','',word));b.replaceChildren(wrap);b.classList.add('qs-three-line-button');
  }

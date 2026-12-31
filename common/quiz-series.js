@@ -206,6 +206,7 @@ window.mountQuizSeries = function(button, host = null) {
       heading.replaceChildren(name,' ',count);
     }
     box.setAttribute('aria-label',heading.textContent);box.replaceChildren(heading);
+    if(window.travelAlbum && !document.querySelector('[id$="TravelPanel"]')) box.append(window.travelAlbum.series());
     if(group==='study'){
       for(const [dir,ja,en,tw] of study)if(dir!==current){
         row(dir,tr(ja+'地図クイズ（マルチリンガル版）',en+' Map Quiz (Multilingual Edition)',tw+'地圖測驗（多語版）'));

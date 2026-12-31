@@ -1,0 +1,32 @@
+#travelAlbum{box-sizing:border-box;width:min(94vw,760px);max-width:none;max-height:90dvh;position:fixed;inset:0;margin:auto;overflow:auto;overscroll-behavior:contain;background:#10294e;color:#ffedc3;border:1px solid #ffd887;border-radius:18px;box-shadow:0 16px 70px #0008;padding:0;text-align:center;font:600 16px/1.5 system-ui,sans-serif}
+#travelAlbum::backdrop{background:#020e24d9}
+#travelAlbum [hidden]{display:none!important}
+#travelAlbum :is(button,a){position:static;display:block;width:auto;height:auto;min-width:0;min-height:0;border:0;margin:0;cursor:pointer;color:inherit;font:inherit;line-height:1.35;white-space:normal;background:none;box-shadow:none;transform:none;padding:0;box-sizing:border-box}
+#travelAlbum :is(button,a):focus-visible{outline:3px solid #78edff;outline-offset:2px}
+#travelAlbum .ta-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b2040;border-bottom:1px solid #eac87a66}
+#travelAlbum .ta-head strong{flex:1;font-size:clamp(15px,4vw,22px)}
+#travelAlbum .ta-head span{background:#ffe0a0;color:#162949;padding:3px 10px;border-radius:20px;font-size:14px;white-space:nowrap}
+#travelAlbum .ta-head button{width:36px;height:36px;border:1px solid;border-radius:50%;font-size:21px;flex:none}
+#travelAlbum .ta-gallery{padding:clamp(12px,3vw,24px)}
+#travelAlbum .ta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(42%,190px),1fr));gap:14px}
+#travelAlbum .ta-grid button{background:#fff9ea;color:#162949;padding:6px 6px 10px;border-radius:4px;box-shadow:0 5px 10px #0005;font-size:clamp(13px,3.4vw,17px);overflow-wrap:anywhere}
+#travelAlbum .ta-grid button:hover{transform:translateY(-2px)}
+#travelAlbum img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:3/2;margin:0 auto 8px}
+#travelAlbum time{display:block;font-size:13px;opacity:.8;font-weight:500;margin-top:3px}
+#travelAlbum .ta-info{font-size:14px;font-weight:500;color:#dce9ff;margin:16px auto;max-width:34em;text-wrap:balance}
+#travelAlbum .ta-watch,#quizSeriesBox .ta-series,#deepTravelPicker .ta-notice{background:linear-gradient(#ffefbc,#efbd65);color:#172443;font:800 15px/1.4 system-ui;border-radius:10px;text-decoration:none;margin:auto;padding:9px 16px;width:fit-content;cursor:pointer}
+#travelAlbum .ta-detail{padding-bottom:20px}
+#travelAlbum .ta-detail img{max-height:60dvh}
+#travelAlbum .ta-detail strong{font-size:1.15em}
+#travelAlbum .ta-detail div{white-space:pre-line;text-wrap:pretty;color:white;font-weight:500;text-align:start;margin:12px auto 0;padding:0 16px;max-width:34em}
+#quizSeriesBox .ta-series{display:block;position:static;transform:none;box-sizing:border-box;width:100%;height:auto;min-height:32px;padding:5px 2px;font-size:clamp(11px,4cqw,16px);white-space:normal;border:0}
+#deepTravelPicker .ta-notice:not([hidden]){display:block;position:static;max-width:95%;margin:8px auto;font-size:14px;white-space:normal}
+#deepTravelPicker .ta-notice[hidden]{display:none}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;width:100%;border-radius:7px;border:1px solid #e6bf77;overflow:hidden;box-sizing:border-box;margin-bottom:4px}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs>*{display:grid;place-items:center;text-align:center;box-sizing:border-box;position:static;min-width:0;width:100%;padding:5px 1px;height:auto;min-height:32px;line-height:1.15;font:800 clamp(10px,2.9cqw,17px)/1.18 system-ui;white-space:normal;overflow-wrap:anywhere;color:#132850;background:#ffdf98;border:none}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs .ta-tab{cursor:pointer;background:#143963;color:#ffedc4;border-radius:0}
+:is(#deepTravelPanel,#museTravelPanel,#rockTravelPanel) .ta-tabs .ta-tab:hover{background:#265688}
+:is(#deepTitle,#rockTitle,#museTitle) button.ta-launch>span:first-child{white-space:pre;line-height:1.2;display:block;text-align:center}
+#deepTitle button#deepTravel.ta-launch{display:flex!important;align-items:center;justify-content:center;gap:.25em;padding:0!important}
+#deepTitle #deepTravelPanel .ta-tabs strong.travel-heading{color:#14274a;padding:4px 1px;font-size:clamp(10px,2.9cqw,17px)}
+:lang(ja):is(#deepTitle,#sanaTitle,#museTitle,#rockTitle,#plainTitle,#usaHome) :is(#quizPlayRecordBtn,#musePlayRecordBtn,.lr-title-button).qs-three-line-button .qs-title-three-lines{font-size:clamp(9px,2.9cqw,18px)!important;gap:2px!important}

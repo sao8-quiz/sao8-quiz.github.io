@@ -125,6 +125,7 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
     video.hidden=false;
     video.setAttribute('aria-label',trip.name);
     video.poster=trip.poster;
+    video.dataset.tripId=trip.src.split('.')[0];
     video.src=src;
     video.focus({preventScroll:true});
     dialog.scrollTop=0;
@@ -173,5 +174,6 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
       selectedCard.focus({preventScroll:true});
     }else button.focus({preventScroll:true});
   };
+  if(list) window.travelAlbum?.mount(button,list,video);
   return label;
 };

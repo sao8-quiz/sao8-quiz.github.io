@@ -7,7 +7,7 @@
   const mount=()=>window.mountQuizSeries(button,host);
   if(window.mountQuizSeries){mount();return;}
   const script=document.createElement('script');
-  script.src=new URL('quiz-series.js?v=papu1',document.currentScript.src).href;
+  script.src=new URL('quiz-series.js?v=album1',document.currentScript.src).href;
   script.onload=mount;
   document.head.append(script);
 })();
@@ -19,5 +19,5 @@
   window.__quizSharedLoading=true;
   const base=new URL('.',document.currentScript.src);
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('shared-records.css?v=mod7dd7f2',base).href;document.head.append(css);
-  const js=document.createElement('script');js.src=new URL('shared-records.js?v=author7d1',base).href;js.async=true;document.head.append(js);
+  const js=document.createElement('script');js.src=new URL('shared-records.js?v=album1',base).href;js.async=true;document.head.append(js);
 })();
