@@ -174,6 +174,6 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
       selectedCard.focus({preventScroll:true});
     }else button.focus({preventScroll:true});
   };
-  if(list) window.travelAlbum?.mount(button,list,video);
+  window.travelAlbum?.mount(button,list,video);
   return label;
 };

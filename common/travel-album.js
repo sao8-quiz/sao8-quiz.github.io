@@ -16,7 +16,7 @@
   const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
   const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
   const [title,short,hint,watch,added,error,close]=copy[lang];
-  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu'];
+  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji'];
   // Lossless, unrotated stills. Protected originals use the same entitlement
   // as the corresponding movie. Only acquired photos persist in IndexedDB.
   const sourceDir=new URL('album-originals/',document.currentScript.src);
@@ -220,20 +220,22 @@
   }
   function mount(button,list,video){
     tripButton=button;
-    queueMicrotask(()=>{
-      const label=button.firstElementChild;
-      const second=lang==='ja'?'旅のアルバム':short;
-      button.classList.add('ta-launch');
-      const first=label.textContent;
-      label.textContent=first+'\n'+second;
-      label.style.fontSize=(Math.max(first.length,second.length)>13?'1.94':first.length>8?'2.22':'2.88')+'cqw';
-      button.setAttribute('aria-label',first+' / '+second);
-    });
-    const tabs=el('div',null,'ta-tabs');
-    list.prepend(tabs);
-    const b=entry(short,'ta-tab');
-    tabs.append(tabs.nextElementSibling,b);
-    b.onclick=()=>{button.click();openAlbum(button)};
+    if(list){
+      queueMicrotask(()=>{
+        const label=button.firstElementChild;
+        const second=lang==='ja'?'旅のアルバム':short;
+        button.classList.add('ta-launch');
+        const first=label.textContent;
+        label.textContent=first+'\n'+second;
+        label.style.fontSize=(Math.max(first.length,second.length)>13?'1.94':first.length>8?'2.22':'2.88')+'cqw';
+        button.setAttribute('aria-label',first+' / '+second);
+      });
+      const tabs=el('div',null,'ta-tabs');
+      list.prepend(tabs);
+      const b=entry(short,'ta-tab');
+      tabs.append(tabs.nextElementSibling,b);
+      b.onclick=()=>{button.click();openAlbum(button)};
+    }
     const notice=el('button',null,'ta-notice');
     notice.hidden=true;
     notice.setAttribute('aria-live','polite');
@@ -276,7 +278,13 @@
       }
     });
   }
-  window.travelAlbum={mount,series:()=>entry('📷 '+title,'ta-series')};
+  window.travelAlbum={mount,series:()=>{
+    const album=entry('📷 '+title,'ta-series');
+    if(!tripButton?.classList.contains('sana-trip'))return album;
+    const group=document.createDocumentFragment();
+    group.append(tripButton,album);
+    return group;
+  }};
   if(!document.querySelector('[id$="TravelPanel"],script[src*="quiz-series.js"],script[src*="series-shortcut.js"]')){
     document.querySelector('.header-controls,.icon-row')?.append(entry('📷','icon-btn ta-icon'));
   }

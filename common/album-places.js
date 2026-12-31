@@ -23,6 +23,10 @@ window.albumPlaces = {
     [
       "ペルー・マチュピチュ",
       "パプちゃんと訪れたペルーのマチュピチュ。\n標高約2,430メートルに築かれたインカ帝国の天空都市。\n1983年に世界複合遺産に登録されました。"
+    ],
+    [
+      "富士山・河口湖",
+      "標高3,776メートルの富士山は日本一高い山。\n風の穏やかな朝、河口湖の湖面に「逆さ富士」が映ることがあります。\n富士山は2013年に世界文化遺産に登録されました。"
     ]
   ],
   "en": [
@@ -49,6 +53,10 @@ window.albumPlaces = {
     [
       "Peru · Machu Picchu",
       "Papu shows Deep around Machu Picchu in Peru. The Incas built this city about 2,430 metres above sea level. UNESCO listed it in 1983 for both its cultural and natural heritage."
+    ],
+    [
+      "Mount Fuji · Lake Kawaguchi",
+      "At 3,776 metres, Mount Fuji is Japan’s highest peak. On calm mornings, its reflection in Lake Kawaguchi is known as Sakasa Fuji, or “upside-down Fuji”. Fujisan became a UNESCO World Cultural Heritage site in 2013."
     ]
   ],
   "ko": [
@@ -75,6 +83,10 @@ window.albumPlaces = {
     [
       "페루 · 마추픽추",
       "파푸와 함께 찾은 페루의 마추픽추. 잉카인들이 해발 약 2,430m에 세운 공중 도시예요. 1983년 세계복합유산으로 등재됐어요."
+    ],
+    [
+      "후지산 · 가와구치호",
+      "해발 3,776m의 후지산은 일본에서 가장 높은 산이에요. 바람이 잔잔한 아침에는 가와구치호에 거꾸로 비친 후지산을 볼 수 있어요. 2013년 유네스코 세계문화유산에 등재됐어요."
     ]
   ],
   "zh-TW": [
@@ -101,6 +113,10 @@ window.albumPlaces = {
     [
       "秘魯・馬丘比丘",
       "跟著帕普來到秘魯的馬丘比丘。印加人在海拔約 2,430 公尺的山上建起這座天空之城。1983 年，這裡被列為世界文化與自然雙重遺產。"
+    ],
+    [
+      "富士山・河口湖",
+      "富士山海拔3,776公尺，是日本最高峰。\n清晨風平浪靜時，河口湖有時會映出「逆富士」。\n富士山於2013年列入世界文化遺產。"
     ]
   ],
   "zh-CN": [
@@ -127,6 +143,10 @@ window.albumPlaces = {
     [
       "秘鲁・马丘比丘",
       "跟着帕普来到秘鲁的马丘比丘。印加人在海拔约 2,430 米的山上建起这座天空之城。1983 年，这里被列为世界文化与自然双重遗产。"
+    ],
+    [
+      "富士山・河口湖",
+      "富士山海拔3,776米，是日本最高峰。\n清晨风平浪静时，河口湖有时会映出“逆富士”。\n富士山于2013年列入世界文化遗产。"
     ]
   ],
   "es": [
@@ -153,6 +173,10 @@ window.albumPlaces = {
     [
       "Perú · Machu Picchu",
       "Papu guía a Deep por Machu Picchu, en Perú. Los incas construyeron esta ciudad a unos 2430 metros sobre el nivel del mar. En 1983 la UNESCO la declaró Patrimonio Mundial por su valor cultural y natural."
+    ],
+    [
+      "Monte Fuji · Lago Kawaguchi",
+      "Con 3.776 m, el Fuji es la montaña más alta de Japón. En las mañanas tranquilas se refleja en el lago Kawaguchi. En 2013 fue inscrito en la Lista del Patrimonio Mundial como bien cultural."
     ]
   ],
   "pt-BR": [
@@ -179,6 +203,10 @@ window.albumPlaces = {
     [
       "Peru · Machu Picchu",
       "Papu leva Deep a Machu Picchu, no Peru. Os incas construíram a cidade a cerca de 2.430 metros de altitude. Em 1983, a UNESCO a reconheceu como Patrimônio Mundial por seu valor cultural e natural."
+    ],
+    [
+      "Monte Fuji · Lago Kawaguchi",
+      "Com 3.776 m, o Fuji é a montanha mais alta do Japão. Nas manhãs sem vento, é possível ver seu reflexo no lago Kawaguchi. Em 2013, foi reconhecido como Patrimônio Cultural da Humanidade."
     ]
   ],
   "fr": [
@@ -205,6 +233,10 @@ window.albumPlaces = {
     [
       "Pérou · Machu Picchu",
       "Papu fait découvrir le Machu Picchu à Deep, au Pérou. Les Incas ont bâti cette cité à environ 2 430 mètres d’altitude. L’UNESCO l’a inscrite en 1983 au patrimoine mondial pour sa richesse culturelle et naturelle."
+    ],
+    [
+      "Mont Fuji · Lac Kawaguchi",
+      "Le mont Fuji culmine à 3 776 m, le point le plus élevé du Japon. Par temps calme, il se reflète le matin dans le lac Kawaguchi. En 2013, il a été inscrit au patrimoine mondial de l’UNESCO comme bien culturel."
     ]
   ],
   "de": [
@@ -231,6 +263,10 @@ window.albumPlaces = {
     [
       "Peru · Machu Picchu",
       "Papu zeigt Deep Machu Picchu in Peru. Die Inka erbauten die Stadt auf rund 2.430 Metern Höhe. Seit 1983 zählt sie zum Weltkultur- und Weltnaturerbe der UNESCO."
+    ],
+    [
+      "Fuji · Kawaguchi-See",
+      "Mit 3.776 m ist der Fuji Japans höchster Berg. An windstillen Morgen spiegelt er sich im Kawaguchi-See. Seit 2013 gehört er zum UNESCO-Weltkulturerbe."
     ]
   ],
   "it": [
@@ -257,6 +293,10 @@ window.albumPlaces = {
     [
       "Perù · Machu Picchu",
       "Papu accompagna Deep a Machu Picchu, in Perù. Gli Inca costruirono la città a circa 2.430 metri di quota. Nel 1983 l’UNESCO l’ha riconosciuta come patrimonio mondiale culturale e naturale."
+    ],
+    [
+      "Monte Fuji · Lago Kawaguchi",
+      "Con i suoi 3.776 m, il Fuji è la vetta più alta del Giappone. Nelle mattine senza vento si specchia nel lago Kawaguchi. Dal 2013 è patrimonio culturale mondiale dell’UNESCO."
     ]
   ],
   "id": [
@@ -283,6 +323,10 @@ window.albumPlaces = {
     [
       "Peru · Machu Picchu",
       "Papu mengajak Deep ke Machu Picchu di Peru. Bangsa Inka membangun kota ini di ketinggian sekitar 2.430 meter. Pada 1983, UNESCO menetapkannya sebagai Situs Warisan Dunia budaya dan alam."
+    ],
+    [
+      "Gunung Fuji · Danau Kawaguchi",
+      "Dengan ketinggian 3.776 m, Fuji adalah gunung tertinggi di Jepang. Pada pagi yang tenang, bayangannya tampak di Danau Kawaguchi. Fuji menjadi Situs Warisan Budaya Dunia UNESCO pada 2013."
     ]
   ],
   "vi": [
@@ -309,6 +353,10 @@ window.albumPlaces = {
     [
       "Peru · Machu Picchu",
       "Papu đưa Deep đến Machu Picchu ở Peru. Người Inca xây dựng thành phố này ở độ cao khoảng 2.430 mét. Năm 1983, UNESCO công nhận nơi đây là Di sản thế giới hỗn hợp về văn hóa và thiên nhiên."
+    ],
+    [
+      "Núi Phú Sĩ · Hồ Kawaguchi",
+      "Cao 3.776 m, Phú Sĩ là ngọn núi cao nhất Nhật Bản. Vào những sáng lặng gió, núi in bóng trên hồ Kawaguchi. Năm 2013, núi Phú Sĩ được UNESCO công nhận là Di sản Văn hóa Thế giới."
     ]
   ]
 };
