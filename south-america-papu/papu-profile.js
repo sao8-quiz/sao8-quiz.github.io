@@ -203,7 +203,7 @@ window.papuProfile = function(fallback){
         dialog.setAttribute('aria-label',labels[index]);
         player.setAttribute('aria-label',labels[index]);
         player.poster=index?'./papu/desktop-lab.webp?v=2':'./papu/galapagos-swim.webp';
-        player.src=index?url:'./papu/galapagos-swim.mp4';
+        player.src=index?url:'./papu/galapagos-beach.mp4';
       }
       dialog.append(bar);select(0);
     }
