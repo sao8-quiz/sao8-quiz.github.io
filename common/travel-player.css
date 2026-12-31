@@ -1,0 +1,13 @@
+#deepTravelPicker{width:min(91vw,680px,110dvh);max-height:92dvh;overflow:auto;padding:0;border:1px solid #edc576;border-radius:16px;background:#0c2751;color:#ffe2a1;font:600 clamp(14px,3.8vw,19px)/1.45 system-ui}
+#deepTravelPicker::backdrop{background:#030f24cd}
+#deepTravelPicker header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px 7px 16px}
+#deepTravelPicker button{cursor:pointer;position:static;background:none;color:inherit;font:inherit;border:0;padding:0}
+#deepTravelPicker header button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid;font-size:24px;line-height:1}
+#deepTravelPicker video:not([hidden]){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;max-height:calc(92dvh - 118px)}
+#deepTravelPicker p{margin:12px 16px;white-space:pre-line;text-align:start;color:#fff2cf;font:400 clamp(13px,3.5vw,16px)/1.6 system-ui}
+#deepTravelPicker button:focus-visible{outline:3px solid white;outline-offset:-3px}
+#deepTravelFriend[hidden]{display:none}
+#deepTravelFriend{margin:12px 16px 16px;padding:7px 14px 7px 8px;gap:12px;border-radius:12px;line-height:1.35;font-size:clamp(14px,3.7vw,19px)}
+#deepTravelFriend img{flex:none;border-radius:9px;object-fit:cover}
+#deepTravelFriend strong{flex:1;white-space:pre-line;overflow-wrap:anywhere}
+#deepTravelFriend span{color:#ffe2a1}

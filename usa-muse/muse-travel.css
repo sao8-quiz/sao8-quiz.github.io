@@ -1,0 +1,10 @@
+#museTitle #museTravel{position:absolute;z-index:7;left:3.5%;top:75.8%;width:46.5%;height:6.8%;display:flex;align-items:center;gap:1.6cqw;padding:.7cqw 1cqw;border:1px solid #edca76;border-radius:1.5cqw;color:#fff4db;background:linear-gradient(#183e83,#081b49);cursor:pointer;text-align:left;font:700 2.85cqw/1.18 system-ui;box-sizing:border-box}
+#museTravel img{height:100%;width:33%;object-fit:cover;border-radius:1cqw}
+#museTravel small{white-space:nowrap;color:#ffdf99;font-size:2.3cqw}
+#museTravel .destination{display:block;font-size:2.52cqw;line-height:1.15;text-wrap:balance}
+#museTravel:hover,#deepTravelFriend:hover{filter:brightness(1.2)}
+#museTitle #tbFriend{top:84.3%!important}
+#deepTravelFriend:not([hidden]){display:flex;align-items:center;color:#fff3d9;text-decoration:none;border:1px solid #d4b46e;background:linear-gradient(135deg,#234774,#142a55)}
+#deepTravelPicker header button[hidden]{display:none}
+#deepTravelHeading{flex:1;text-align:center}
+#deepTravelPicker video[hidden]{display:none}

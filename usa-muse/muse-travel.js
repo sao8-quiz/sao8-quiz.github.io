@@ -1,0 +1,22 @@
+(() => {
+  const button=document.getElementById('museTravel');
+  const locale=new URLSearchParams(location.search).get('lang') || window.SAO8_LANG || document.documentElement.lang;
+  const canyon={
+    'ja':["アメリカ・グランドキャニオン", "ミューちゃんと訪れたグランドキャニオン。\nコロラド川が長い年月をかけて削り出した大峡谷。\nグランドキャニオン国立公園は1979年に世界自然遺産に登録。", "ディープちゃんのアジア地図クイズの購入版を、このブラウザでアンロックすると観られます。", "ディープちゃんの\nアジア地図クイズへ"],
+    'en':["USA · Grand Canyon", "Mu shows Deep the Grand Canyon. The Colorado River carved it over millions of years. Grand Canyon National Park became a UNESCO World Heritage Site in 1979.", "Unlock the full version of Deep’s Asia Map Quiz in this browser to watch.", "Go to Deep’s Asia Map Quiz"],
+    'ko':["미국 · 그랜드 캐니언", "뮤와 함께 찾은 그랜드 캐니언. 콜로라도강이 수백만 년에 걸쳐 깎아 만든 협곡이에요. 그랜드 캐니언 국립공원은 1979년 세계자연유산에 등재됐어요.", "이 브라우저에서 딥의 아시아 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.", "딥의 아시아 지도 퀴즈로 이동"],
+    'zh-TW':["美國・大峽谷", "跟著 Mu 遊覽美國大峽谷。科羅拉多河歷經數百萬年沖刷出這座峽谷。大峽谷國家公園於 1979 年列入世界自然遺產。", "在此瀏覽器解鎖小迪的亞洲地圖測驗完整版即可觀看。", "前往小迪的亞洲地圖測驗"],
+    'zh-CN':["美国・大峡谷", "跟着 Mu 游览美国大峡谷。科罗拉多河历经数百万年冲刷出这座峡谷。大峡谷国家公园于 1979 年列入世界自然遗产。", "在此浏览器解锁小迪的亚洲地图测验完整版即可观看。", "前往小迪的亚洲地图测验"],
+    'es':["EE. UU. · Gran Cañón", "Mu le muestra el Gran Cañón a Deep. El río Colorado lo excavó durante millones de años. El parque nacional es Patrimonio Mundial desde 1979.", "Desbloquea la versión completa del quiz de Asia de Deep en este navegador para ver el vídeo.", "Ir al quiz de Asia de Deep"],
+    'pt-BR':["EUA · Grand Canyon", "Mu mostra o Grand Canyon a Deep. O rio Colorado esculpiu o cânion ao longo de milhões de anos. O parque nacional é Patrimônio Mundial desde 1979.", "Para assistir, desbloqueie a versão completa do quiz da Ásia da Deep neste navegador.", "Ir para o quiz da Ásia da Deep"],
+    'fr':["États-Unis · Grand Canyon", "Mu fait découvrir le Grand Canyon à Deep. Le Colorado a creusé ce canyon pendant des millions d’années. Le parc national est inscrit au patrimoine mondial depuis 1979.", "Pour voir la vidéo, débloquez la version complète du quiz de Deep sur l’Asie dans ce navigateur.", "Accéder au quiz de Deep sur l’Asie"],
+    'de':["USA · Grand Canyon", "Mu zeigt Deep den Grand Canyon. Der Colorado River grub die Schlucht über Millionen von Jahren in den Fels. Der Nationalpark gehört seit 1979 zum Weltnaturerbe.", "Schalte Deeps Asien-Quiz in diesem Browser als Vollversion frei, um das Video anzusehen.", "Zu Deeps Asien-Quiz"],
+    'it':["USA · Grand Canyon", "Mu mostra il Grand Canyon a Deep. Il fiume Colorado lo ha scavato in milioni di anni. Il parco nazionale è Patrimonio dell’Umanità dal 1979.", "Per vedere il video, sblocca in questo browser la versione completa del quiz di Deep sull’Asia.", "Vai al quiz di Deep sull’Asia"],
+    'id':["AS · Grand Canyon", "Mu mengajak Deep ke Grand Canyon. Sungai Colorado mengikis batuan selama jutaan tahun hingga terbentuk ngarai ini. Taman nasional ini menjadi Situs Warisan Dunia pada 1979.", "Untuk menonton, buka versi lengkap kuis peta Asia bersama Deep di browser ini.", "Buka kuis peta Asia bersama Deep"],
+    'vi':["Hoa Kỳ · Grand Canyon", "Mu đưa Deep đến Grand Canyon. Sông Colorado đã tạo nên hẻm núi này qua hàng triệu năm xói mòn. Vườn quốc gia Grand Canyon được công nhận là Di sản thiên nhiên thế giới năm 1979.", "Để xem, hãy mở khóa bản đầy đủ trò đố bản đồ châu Á của Deep trong trình duyệt này.", "Đến trò đố bản đồ châu Á của Deep"]
+  };
+  const [name,caption,lock,linkLabel]=canyon[locale] || canyon.en;
+  const trip={name,shortName:name.split(/ *[・·] */).pop(),caption:()=>caption,lock,linkLabel,poster:'muse-canyon.webp',src:'muse-canyon.bin',
+    friend:'deep',game:'asia-deep',key:'sao8_asia_deep_unlock',position:'travel_grand_canyon'};
+  window.mountTravelPlayer({button,trips:[trip],locale});
+})();

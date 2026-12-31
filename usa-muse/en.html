@@ -174,7 +174,7 @@ html.muse-title-boot .muse-splash-art{position:absolute;inset:0;display:block;wi
 .muse-series-link.series-deep{background:linear-gradient(#175278,#0b204b);border-color:#e5bf70}
 </style>
 <script>window.TB_CONFIG={"site": "usa-muse", "hostName": "Mu", "unlockKey": "sao8_usamuse_unlock", "booth": "https://sao8.booth.pm/items/9401255", "semiModes": ["flag", "silhouette"], "semiLimits": {"flag": 10}, "semiPrefix": "sao8_semi_usa-muse_", "nextKey": "reverseBlock", "nextText": "Next step: Find Lv.2–4. Finding states on the map by name is in the full version.", "lockInfo": {"alpha": ["Learn A–Z", "Go through all 50 states in alphabetical order, one at a time, and learn their neighbors too."], "kana": ["Learn A–Z (Japanese order)", "Go through all 50 states in Japanese order."], "weak": ["Review", "Practice only the states you got wrong. Watch your weak spots shrink."], "capital": ["Capitals quiz", "See a capital and guess its state. Handy for US news and travel."], "reverseBlock": ["Find Lv.2", "See a state's name and find it within its region. The next step after Lv.1."], "reverseMid": ["Find Lv.3", "No hints — find it anywhere on the US map. Wrong taps are fine; keep trying."], "reverse": ["Find Lv.4", "No hints and only one tap. Get them all right and you know all 50 states."], "mastery": ["Mastery map", "See at a glance, by color, which states you know and which you don't."], "ency": ["Fact book", "Facts about every state you answer correctly are collected here."], "flag": ["Flags", "The full version lets you try all 50 state flags. In the free trial you get 10 more tomorrow.", "🔒 More flag questions in the full version (free trial: 10 a day)"], "silhouette": ["Silhouette", "The full version lets you try all 50 shapes. In the free trial you get 5 more tomorrow.", "🔒 More shape questions in the full version (free trial: 5 a day)"]}, "titleSel": "#museTitle", "artSel": "#museTitle .muse-splash", "frameRefSel": ".official-link-trigger", "friendKeys": ["sana", "rock", "deep"], "friendBox": {"left": "4%", "top": "76.5%", "width": "46%"}, "slots": [15, 25, 35], "groundTop": 89, "tipBox": {"left": "4%", "width": "46%", "top": "94%"}};window.TB_CONFIG.openLock=function(k){ if(window.__tbOpenLock) window.__tbOpenLock(k); };</script>
-<script src="../common/trial-boost.js?v=us-flags10-1"></script>
+<script data-travel src="../common/trial-boost.js?v=muTravel1"></script>
 <link rel="stylesheet" href="../common/title-profile.css?v=3">
 <script>
 if ('serviceWorker' in navigator) {
@@ -184,6 +184,10 @@ if ('serviceWorker' in navigator) {
 <link rel="stylesheet" href="../common/profile-story.css?v=1">
 <script src="../common/profile-story.js?v=2"></script>
 <link rel="stylesheet" href="muse-office.css?v=2">
+<link rel="stylesheet" href="../common/travel-player.css?v=1">
+<script defer src="../common/travel-player.js?v=1"></script>
+<link rel="stylesheet" href="muse-travel.css?v=1">
+<script defer src="muse-travel.js?v=1"></script>
 <script defer src="muse-office.js"></script>
 <style id="en-fit-css">#museTitle .muse-en-title{position:absolute;left:18.066%;top:5.266%;width:64.293%;height:auto;z-index:2;pointer-events:none}.mode-btn[data-mode="kana"]{display:none!important}.header .title{flex:none!important;min-width:max-content}@media (max-width:520px){html[lang="en"] .mode-btn{letter-spacing:-.03em!important;font-size:.6rem!important;padding-left:1px!important;padding-right:1px!important}}</style>
 <script src="../common/quiz-correct.js?v=fixed70"></script>
@@ -1691,6 +1695,7 @@ svg.usmap.zoomed{ overflow:hidden; }
       <span class="muse-trial-glint" aria-hidden="true"></span>
       <span class="muse-badge-label">Free trial</span></button>
     <button id="musePaidBadge" class="muse-paid-badge" type="button" aria-label="Switch full-version illustrations" hidden><span class="muse-badge-label">Full</span></button>
+    <button id="museTravel" type="button" aria-haspopup="dialog"><img alt=""><span><strong></strong> <small></small><span class="destination"></span></span></button>
     <button id="museTitleVoice" class="muse-title-voice" type="button" aria-label="Title voice on/off" aria-pressed="false" hidden>🔇 Voice OFF</button>
     <p id="museTitleStatus" role="status" hidden></p>
     <div id="museTitleConfirm" class="muse-title-confirm" role="alertdialog" aria-modal="true" aria-labelledby="museTitleConfirmText" hidden><div class="muse-title-confirm-card"><p id="museTitleConfirmText">Are you sure?<br>All records and settings will be reset.<br>Your full-version unlock is kept.</p><div class="muse-title-confirm-actions"><button id="museTitleCancel" type="button">Cancel</button><button id="museTitleConfirmYes" type="button">Reset</button></div></div></div>

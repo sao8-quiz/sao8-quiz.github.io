@@ -121,7 +121,7 @@
     if(!entry?.[1])return false;
     try{return localStorage.getItem(entry[0])===entry[1];}catch(e){return false;}
   }
-  if(document.currentScript?.hasAttribute('data-deep-album') || document.currentScript?.hasAttribute('data-rare-only')){
+  if(document.currentScript?.hasAttribute('data-travel') || document.currentScript?.hasAttribute('data-deep-album') || document.currentScript?.hasAttribute('data-rare-only')){
     window.deepRareUnlocked=rareUnlocked;
   }
   if(document.currentScript?.hasAttribute('data-rare-only')) return;
