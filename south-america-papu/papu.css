@@ -289,3 +289,19 @@ body.deep-title-open #deepCloset nav{display:none}
 .map-stage > #deepActor#deepActor[data-look=carnival][data-papu-frame]:not(.traveling,.presenting){
   right:min(6.5%,40px)!important;
 }
+
+#deepLooks#deepLooks button[data-look=carnival]:disabled span{
+  width:min(96%,95px,11vh);aspect-ratio:1;flex:none;filter:none;
+  background:radial-gradient(ellipse,#fff7af,#56cdaa)!important;
+  border-radius:16%;box-shadow:inset 0 0 0 2px #e6bf74;
+}
+#deepLooks#deepLooks button[data-look=carnival]:disabled span::before{
+  inset:16% 2% auto;width:96%;height:60%;background:#12172f;
+  -webkit-mask:url(./papu/rio-feathers.webp) center / 100% 100% no-repeat;
+  mask:url(./papu/rio-feathers.webp) center / 100% 100% no-repeat;
+}
+#deepLooks#deepLooks button[data-look=carnival]:disabled span::after{
+  inset:7.5% 16%;background:#12172f;
+  -webkit-mask:var(--papu-portrait) 50% 100% / 500% 400% no-repeat;
+  mask:var(--papu-portrait) 50% 100% / 500% 400% no-repeat;
+}
