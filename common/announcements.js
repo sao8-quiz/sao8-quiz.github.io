@@ -1,0 +1,336 @@
+(()=>{
+'use strict';
+const api='https://reaiafryaxuhdvuoqezn.supabase.co/functions/v1/muse-shared-play',headers={apikey:'sb_publishable_hE5GmxTrSVFB_UCbMrHqiA_1XhJBp-t',Accept:'application/json'};
+const guide={
+ "ja": [
+  "お知らせ",
+  "閉じる",
+  "Chrome または Edge のメニューから、このサイトをアプリとしてインストールするか、ショートカットを作成します。",
+  "Safari の共有メニューから「ホーム画面に追加」→「追加」を選びます。",
+  "Chrome の ⋮ から「ホーム画面に追加」を選び、画面の案内に従います。"
+ ],
+ "en": [
+  "News",
+  "Close",
+  "In the Chrome or Edge menu, install this site as an app or create a shortcut.",
+  "In Safari, tap Share → Add to Home Screen → Add.",
+  "In Chrome, tap ⋮ → Add to Home screen and follow the prompts."
+ ],
+ "zh-TW": [
+  "公告",
+  "關閉",
+  "從 Chrome 或 Edge 選單將這個網站安裝為應用程式，或建立捷徑。",
+  "在 Safari 點選「分享」→「加入主畫面」→「加入」。",
+  "在 Chrome 點選 ⋮ →「加到主畫面」，再依照提示操作。"
+ ],
+ "zh-CN": [
+  "公告",
+  "关闭",
+  "打开 Chrome 或 Edge 菜单，将此网站安装为应用，或创建快捷方式。",
+  "在 Safari 中轻点“分享”→“添加到主屏幕”→“添加”。",
+  "在 Chrome 中点按 ⋮ →“添加到主屏幕”，然后按提示操作。"
+ ],
+ "ko": [
+  "공지사항",
+  "닫기",
+  "Chrome 또는 Edge 메뉴에서 이 사이트를 앱으로 설치하거나 바로가기를 만드세요.",
+  "Safari에서 공유 → 홈 화면에 추가 → 추가를 누르세요.",
+  "Chrome에서 ⋮ → 홈 화면에 추가를 누르고 안내를 따르세요."
+ ],
+ "es": [
+  "Avisos",
+  "Cerrar",
+  "En el menú de Chrome o Edge, instala este sitio como aplicación o crea un acceso directo.",
+  "En Safari, pulsa Compartir → Añadir a pantalla de inicio → Añadir.",
+  "En Chrome, pulsa ⋮ → Añadir a pantalla de inicio y sigue las instrucciones."
+ ],
+ "pt-BR": [
+  "Avisos",
+  "Fechar",
+  "No menu do Chrome ou Edge, instale este site como aplicativo ou crie um atalho.",
+  "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+  "No Chrome, toque em ⋮ → Adicionar à tela inicial e siga as instruções."
+ ],
+ "fr": [
+  "Annonces",
+  "Fermer",
+  "Dans le menu de Chrome ou Edge, installez ce site comme application ou créez un raccourci.",
+  "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+  "Dans Chrome, touchez ⋮ → Ajouter à l’écran d’accueil et suivez les instructions."
+ ],
+ "de": [
+  "Neuigkeiten",
+  "Schließen",
+  "Installiere diese Website über das Menü von Chrome oder Edge als App oder erstelle eine Verknüpfung.",
+  "Tippe in Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen.",
+  "Tippe in Chrome auf ⋮ → Zum Startbildschirm hinzufügen und folge den Anweisungen."
+ ],
+ "it": [
+  "Avvisi",
+  "Chiudi",
+  "Dal menu di Chrome o Edge, installa questo sito come app o crea una scorciatoia.",
+  "In Safari, tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+  "In Chrome, tocca ⋮ → Aggiungi a schermata Home e segui le istruzioni."
+ ],
+ "id": [
+  "Pengumuman",
+  "Tutup",
+  "Di menu Chrome atau Edge, instal situs ini sebagai aplikasi atau buat pintasan.",
+  "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+  "Di Chrome, ketuk ⋮ → Tambahkan ke layar utama, lalu ikuti petunjuknya."
+ ],
+ "vi": [
+  "Thông báo",
+  "Đóng",
+  "Trong trình đơn Chrome hoặc Edge, hãy cài đặt trang web này dưới dạng ứng dụng hoặc tạo lối tắt.",
+  "Trong Safari, chạm vào Chia sẻ → Thêm vào MH chính → Thêm.",
+  "Trong Chrome, chạm vào ⋮ → Thêm vào màn hình chính rồi làm theo hướng dẫn."
+ ]
+};
+const languages=Object.keys(guide);
+const game=location.pathname.split('/')[1].replace(/-en$/,'');
+const locale=()=>languages.find(l=>l.toLowerCase()===(new URLSearchParams(location.search).get('lang')||window.SAO8_LANG||document.documentElement.lang).toLowerCase())||'en';
+function el(tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!=null)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+}
+function button(text,action,cls){
+ const b=el('button',text,cls); b.type='button';b.onclick=action;return b;
+}
+const styles=`
+:host{all:initial;font:15px/1.5 system-ui,sans-serif;color:white}
+:host([hidden]),[hidden]{display:none!important}
+*{box-sizing:border-box;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;padding:9px;border:1px solid #a3bcd2;border-radius:10px;background:white;color:#122e50}
+button{font-weight:700;cursor:pointer;min-height:40px}
+button:disabled{opacity:.5;cursor:default}
+button:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #48dcff;outline-offset:1px}
+.card{display:flex;align-items:center;border:1px solid #f1c16e;background:linear-gradient(115deg,#173e65,#081938);border-radius:14px;box-shadow:0 3px 10px #00133355;overflow:hidden;max-width:510px;margin:auto}
+.card button{background:transparent;border:none;color:white;font-size:14px;line-height:1.3}
+.card button:first-child{text-align:left;flex:1;padding:8px 0 8px 12px}
+.card button:focus-visible{outline-offset:-3px}
+.card strong,header{color:#ffdc91}
+.card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+:host(.hero) .card{height:100%;max-width:none;border:1.5px solid #ffdb8b;border-radius:3.5cqw;background:linear-gradient(150deg,#154965f5,#081e42fa 85%);position:relative;box-shadow:0 1cqw 3cqw #0007}
+:host(.hero) .card button:first-child{min-width:0;height:100%;padding:0 2.8cqw 1cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;font-size:3.85cqw;line-height:1.2}
+:host(.hero) .card strong{display:flex;align-items:center;justify-content:center;background:#091f3ff5;border-bottom:1px solid #f8ce7755;width:calc(100% + 5.6cqw);height:9cqw;flex:none;margin-top:-1px;font-size:3.75cqw;letter-spacing:.05em}
+:host(.hero) .card span{display:-webkit-box;text-wrap:balance;margin:auto 0;-webkit-line-clamp:3}
+:host(.hero) .card .icons{display:flex;width:100%;margin:0 0 1.4cqw;gap:1.5%;justify-content:space-between}
+:host(.hero) .card img{width:9.65%;box-shadow:0 0 0 1px #fff4}
+:host(.hero) .x{position:absolute;top:0;right:0;width:11cqw;height:9cqw;min-height:0;color:#ffde93;font-size:5cqw!important}
+:host(.hero) .card::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ffdc91;transform-origin:left;animation:countdown 8s linear forwards;pointer-events:none}
+@keyframes countdown{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){:host(.hero) .card::after{display:none}}
+:host(.leaving){opacity:0;transition:opacity .45s ease-out;pointer-events:none}
+@media(prefers-reduced-motion:reduce){:host(.leaving){transition:none}}
+.x{width:40px;background:none;border:none;color:inherit;font-size:22px!important;padding:2px}
+dialog{padding:0;width:min(94vw,500px);max-height:90dvh;border:1px solid #f9d184;border-radius:18px;color:#fff;background:#10294c;box-shadow:0 12px 60px #0006}
+dialog::backdrop{background:#021126b8}
+header{padding:6px 10px 6px 18px;display:flex;align-items:center;justify-content:space-between;background:#081e3b;font-size:18px;font-weight:bold}
+section{padding:16px 19px}
+h2{font-size:21px;line-height:1.35;margin:0}
+p{white-space:pre-wrap}
+.icons{display:flex;justify-content:center;gap:1%;margin:19px 0}
+img{width:10%;aspect-ratio:1;border-radius:23%;object-fit:cover}
+aside{background:#e3f3ff;color:#092e55;border-radius:12px;padding:13px}
+aside strong{display:block;margin-bottom:4px}
+.gold{background:linear-gradient(#fff0b7,#ffca65);border-color:#ecbc5f}
+section>.gold{width:100%;margin-top:16px}
+label{display:block;margin:10px 0}
+input,textarea,select{width:100%;font-size:16px;display:block;margin-top:3px}
+textarea{resize:vertical}
+footer{display:flex;flex-wrap:wrap;gap:6px}
+footer button{flex:auto}
+output{display:block;color:#ffde99;margin:10px 0}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+`;
+function shadow(host){
+ const tree=host.attachShadow({mode:'open'});tree.append(el('style',styles));return tree;
+}
+const host=el('div'),banner=el('div');
+host.style.display='contents';document.body.append(host);
+const tree=shadow(host),surface=shadow(banner);
+function modal(label,close,lang){
+ const d=el('dialog'),h=el('header'),content=el('section');
+ d.lang=lang;d.setAttribute('aria-label',label);
+ const x=button('×',()=>d.close(),'x');x.ariaLabel=close;
+ h.append(el('span','📢 '+label),x);d.append(h,content);tree.append(d);
+ d.addEventListener('close',()=>d.remove(),{once:true});
+ return [d,content];
+}
+function iconRow(){
+  const row=el('span',null,'icons');
+  for(const dir of ['usa-muse','japan-sana','europe-rock','asia-deep','south-america-papu','usa','japan','europe-hybrid','asia-hybrid']){
+   const img=el('img');img.alt='';img.src=dir==='usa'?'../common/usa-192.png':'../'+dir+'/icon-192.png';row.append(img);
+  }
+  return row;
+}
+function detail(item,l){
+ const [label,close,...steps]=guide[l], [title,body]=item.copy[l];
+ const [d,c]=modal(label,close,l);
+ c.append(el('h2',title),el('p',body));
+ if(item.kind==='install'){
+  const row=iconRow();
+  const ua=navigator.userAgent;
+  const i=/Android/i.test(ua)?2:/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?1:0;
+  const box=el('aside');box.append(el('strong',['PC · Chrome / Edge','iPhone / iPad · Safari','Android · Chrome'][i]),steps[i]);
+  c.append(row,box);
+ }
+ c.append(button(close,()=>d.close(),'gold'));d.showModal();return d;
+}
+let live,edition,seen,manager,preview,until=0,expires=0,fadeTimer,hideTimer,generation=0;
+function track(name){
+ try{
+  const tag='G-2HFKTQ0J86';
+  if(!window['ga-disable-'+tag]&&localStorage.sao8_own_visit!=='1')window.gtag?.('event','notice_'+name,{send_to:tag,game_id:game,game_language:locale(),notice_edition:edition,notice_kind:live.kind});
+ }catch{}
+}
+const key=()=> 'quiz-news:'+game+':'+edition;
+function quiet(){
+ expires=0;until=Date.now()+7*86400000;banner.hidden=true;
+ try{localStorage.setItem(key(),String(until))}catch{}
+}
+const open=button('',()=>{track('click');detail(live,locale());quiet()});
+open.setAttribute('aria-haspopup','dialog');
+const dismiss=button('×',()=>{track('dismiss');quiet()},'x');
+const card=el('div',null,'card');card.append(open,dismiss);surface.append(card);
+const titles={'usa-muse':'#museTitle','japan-sana':'#sanaTitle','europe-rock':'#rockTitle','asia-deep':'#deepTitle','south-america-papu':'#deepTitle'};
+// The announcement never takes focus or interrupts a title-screen action.
+document.addEventListener('click',event=>{
+ if(!banner.isConnected||banner.hidden||event.composedPath().includes(banner))return;
+ if(event.target.closest?.('button,a,[role=button]')){expires=0;banner.hidden=true}
+},true);
+const learning=['usa','asia-hybrid','japan','europe-hybrid'].includes(game);
+function tick(){
+ const now=Date.now();if(!live||(seen===edition&&now>=expires)){banner.hidden=true;return}const l=locale();
+ const title=document.querySelector(titles[game]||'#plainTitle,#usaHome');
+ const art=title?.querySelector('.muse-splash,.sana-splash,.rock-splash,.deep-art');
+ const hide=()=>{banner.hidden=true};
+ if(!live||document.hidden||now<until||tree.querySelector('dialog[open]')||document.querySelector('dialog[open]'))return hide();
+ if(live.kind==='install'&&(navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches))return hide();
+ if(title||titles[game]||learning){
+  if(!title?.getClientRects().length||title.matches('.pt-hide,[hidden]')||
+    title.querySelector('.qs-title-latest:not([hidden]),#tbFriend.in,#deepFriend.in,.tb-gift-tip,.deep-gift-tip'))return hide();
+ }
+ if(art){
+  const menu=art.querySelector('.deep-menu,.muse-splash-menu,.rock-splash-menu,.sana-splash-menu');
+  if(!menu||!art.clientHeight)return hide();
+  const frame=art.getBoundingClientRect();
+  const top=(menu.getBoundingClientRect().bottom-frame.top)/frame.height*100;
+  if(banner.parentNode!==art){
+   banner.classList.add('hero');
+   banner.style.cssText='position:absolute;z-index:12;inset:auto 3.5% 2%';
+   art.append(banner);
+  }
+  banner.style.top='calc('+top+'% + 2cqw)';
+ }else if(!banner.isConnected){
+  const anchor=document.querySelector('.mode-toggle');
+  if(!title&&anchor){banner.style.cssText='display:block;margin:4px auto;width:96%';anchor.before(banner)}
+  else {banner.style.cssText='position:fixed;top:33vh;left:3%;width:94%;z-index:99999';document.body.append(banner)}
+ }
+ if(banner.lang!==l||banner.dataset.edition!==String(edition)){
+  banner.lang=l;banner.dataset.edition=edition;
+  open.replaceChildren(el('strong','📢 '+guide[l][0]),el('span',live.copy[l][0]));
+  if(art&&live.kind==='install')open.append(iconRow());
+  dismiss.ariaLabel=guide[l][1];
+ }
+ banner.hidden=false;
+ if(seen!==edition&&banner.getClientRects().length){
+  seen=edition;track('view');
+  clearTimeout(fadeTimer);clearTimeout(hideTimer);
+  banner.classList.remove('leaving');
+  expires=Date.now()+8000;
+  fadeTimer=setTimeout(()=>banner.classList.add('leaving'),7550);
+  hideTimer=setTimeout(()=>{banner.hidden=true},8000);
+ }
+}
+function apply(row){
+ generation++;live=row.live;edition=row.edition;until=0;
+ try{until=Number(localStorage.getItem(key()))||0}catch{}
+ tick();
+}
+async function refresh(){
+ const token=++generation;
+ try{
+  const r=await fetch(api+'?notice=1',{headers,credentials:'omit',cache:'no-store'});
+  if(!r.ok)return;
+  const row=await r.json();if(token===generation)apply(row);
+ }catch{}
+}
+async function manage(request){
+ if(manager?.open)return;
+ const [d,c]=modal('お知らせ管理','閉じる','ja');
+ manager=d;d.showModal();tick();
+ const status=el('div','読み込み中…'),form=el('fieldset'),message=el('output');
+ c.append(status,form,message);message.setAttribute('aria-live','polite');
+ let revision,draft,active,dirty=false;
+ const names=['日本語','English','繁體中文','简体中文','한국어','Español','Português (Brasil)','Français','Deutsch','Italiano','Bahasa Indonesia','Tiếng Việt'];
+ function field(label,tag){
+  const wrap=el('label',label),control=el(tag);wrap.append(control);form.append(wrap);return control;
+ }
+ const kind=field('案内の種類','select');
+ kind.add(new Option('通常のお知らせ','message'));kind.add(new Option('ホーム画面への追加手順付き','install'));
+ const language=field('配信言語','select');
+ languages.forEach((l,i)=>language.add(new Option(names[i],l)));
+ const title=field('見出し（100文字まで）','input'),body=field('本文（600文字まで）','textarea');
+ title.maxLength=100;body.maxLength=600;body.rows=5;
+ const footer=el('footer'),count=el('p');
+ form.append(count,footer);
+ const publish=button('全ゲームに配信',()=>submit('publish'),'gold');
+ const stop=button('配信停止',()=>submit('stop'));
+ function update(){
+  let n=0;
+  languages.forEach((l,i)=>{
+   const complete=draft.copy[l].every(t=>t.trim());
+   if(complete)n++;
+   language.options[i].text=(complete?'✓ ':'○ ')+names[i];
+  });
+  count.textContent=n+' / 12 言語 入力済み'+(n<12?'（全言語を入力すると配信できます）':'');
+  publish.disabled=n<12;stop.disabled=!active;
+  status.textContent=active?'配信中 ／ '+active.copy.ja[0]:'現在は配信していません';
+ }
+ function load(){
+  kind.value=draft.kind;
+  const l=language.value;title.lang=body.lang=l;
+  [title.value,body.value]=draft.copy[l];update();
+ }
+ language.onchange=load;
+ title.oninput=body.oninput=kind.onchange=()=>{
+  draft.kind=kind.value;draft.copy[language.value]=[title.value,body.value];dirty=true;message.textContent='未保存の変更があります';update();
+ };
+ function discard(){return !dirty||confirm('未保存の変更を破棄しますか？')}
+ d.oncancel=e=>{if(!discard())e.preventDefault()};
+ d.querySelector('.x').onclick=()=>{if(discard())d.close()};
+ footer.append(button('プレビュー',()=>{preview=detail(draft,language.value)}),
+  button('下書き保存',()=>submit('draft')),publish,stop,
+  button('新規作成',()=>{
+   if(!discard())return;
+   draft={kind:'message',copy:Object.fromEntries(languages.map(l=>[l,['','']]))};
+   dirty=true;language.value='ja';message.textContent='保存すると既存の下書きを置き換えます。配信中の内容は変わりません。';load();
+  }),button('再読み込み',()=>{if(discard())submit('read')}));
+ async function submit(action){
+  if(action==='publish'&&!confirm('全ゲームの配信内容をこの12言語の原稿に切り替えますか？'))return;
+  if(action==='stop'&&!confirm('全ゲームへの配信を停止しますか？'))return;
+  form.disabled=true;message.textContent='通信中…';
+  try{
+   const row=await request({action,revision,...(['publish','draft'].includes(action)?{draft}:{})});
+   if(!d.open)return;
+   revision=row.revision;active=row.live;
+   if(action!=='stop'){draft=structuredClone(row.draft);dirty=false}
+   apply(row);load();form.hidden=false;
+   message.textContent={read:'',draft:'下書きを保存しました。',publish:'配信を開始しました。',stop:'配信を停止しました。'+(dirty?' 編集内容は未保存です。':'')}[action];
+  }catch(e){
+   if(action==='read'&&!draft)status.textContent='読み込めませんでした。閉じてもう一度お試しください。';
+   message.textContent=e.status===409?'別の画面で更新されました。原稿を控えてから再読み込みしてください。':
+   [401,403].includes(e.status)?'作者として再ログインしてください。':'通信に失敗しました。配信状況を再確認してください。';
+  }finally{form.disabled=false}
+ }
+ form.hidden=true;await submit('read');
+}
+window.quizNews={manage,closeManager(){preview?.close();manager?.close()}};
+refresh();setInterval(tick,700);
+setInterval(()=>{if(!document.hidden)refresh()},300000);
+})();

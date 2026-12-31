@@ -472,12 +472,15 @@ function card(r){let box=el('article','mu-share-card'),top=el('div','mu-share-ca
 function modeOptions(){let g=gameFilter.value,prior=modeFilter.value;modeFilter.replaceChildren();for(const m of ['all',...(g==='all'?Object.keys(MODES):GAMES[g].modes)]){let o=el('option','',m==='all'?T('allMode'):M(m));o.value=m;modeFilter.append(o);}if([...modeFilter.options].some(o=>o.value===prior))modeFilter.value=prior;}
 let modBar,modNotice,hiddenList=false,pageOffset=0,resetTeaser=()=>{};
 function resetModeration(){
+ root.quizNews?.closeManager();
  hiddenList=false;pageOffset=0;seq++;
  list.replaceChildren();modBar.replaceChildren();modNotice.textContent='';
 }
 function moderationBar(){
  modBar.replaceChildren();
  if(!authorId)return;
+ const id=authorId;
+ modBar.append(button('📢 お知らせ管理',()=>root.quizNews?.manage(data=>authorized(api+'?author=notice',data,id))));
  for(const [hidden,label] of [[false,'公開中'],[true,'非表示の投稿']]){
   const b=button(label,()=>{hiddenList=hidden;refresh()});
   b.setAttribute('aria-pressed',String(hidden===hiddenList));modBar.append(b);
