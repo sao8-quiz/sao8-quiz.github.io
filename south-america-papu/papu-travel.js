@@ -22,8 +22,11 @@
   const heading=document.createElement('strong');
   heading.className='travel-heading';
   list.append(heading);
-  const label=window.mountTravelPlayer({button,trips:[trip],locale,list});
+  const [uyuniName,uyuniCaption]=(window.albumPlaces[locale]||window.albumPlaces.en)[10];
+  const uyuni={name:uyuniName,caption:()=>uyuniCaption,poster:'papu-uyuni.webp',src:'papu-uyuni.mp4'};
+  const label=window.mountTravelPlayer({button,trips:[uyuni,trip],locale,list});
   heading.textContent=button.firstElementChild.textContent=label;
   if(label.length>11)button.style.fontSize='2.65cqw';
-  list.querySelector('.trip strong').textContent=trip.shortName;
+  uyuni.card.querySelector('strong').textContent=uyuniName.split(/ *[・·] */).pop();
+  trip.card.querySelector('strong').textContent=trip.shortName;
 })();

@@ -39,6 +39,10 @@ window.albumPlaces = {
     [
       "イタリア・ヴェネツィア",
       "100を超える島々からなる水の都、ヴェネツィア。\n運河を行き交うゴンドラは伝統的な手こぎ舟です。\n1987年に周辺の潟とともに世界文化遺産に登録されました。"
+    ],
+    [
+      "ボリビア・ウユニ塩湖",
+      "ウユニ塩湖は世界最大の塩原です。\n標高約3,650メートルの高地に広がっています。\n雨季に薄く水が張ると、空を映す「天空の鏡」が現れます。"
     ]
   ],
   "en": [
@@ -81,6 +85,10 @@ window.albumPlaces = {
     [
       "Italy · Venice",
       "Venice is built on more than 100 islands.\nGondolas are traditional boats rowed along its canals.\nVenice and its lagoon joined the UNESCO World Heritage List in 1987."
+    ],
+    [
+      "Bolivia · Salar de Uyuni",
+      "Salar de Uyuni is the world’s largest salt flat.\nIt lies about 3,650 metres above sea level.\nIn the rainy season, a thin layer of water can turn it into a mirror of the sky."
     ]
   ],
   "ko": [
@@ -123,6 +131,10 @@ window.albumPlaces = {
     [
       "이탈리아 · 베네치아",
       "베네치아는 100개가 넘는 섬으로 이루어진 물의 도시예요.\n운하를 오가는 곤돌라는 노를 저어 움직이는 전통 배예요.\n1987년 주변 석호와 함께 유네스코 세계문화유산에 등재됐어요."
+    ],
+    [
+      "볼리비아 · 우유니 소금사막",
+      "우유니는 세계에서 가장 넓은 소금 평원이에요.\n해발 약 3,650미터의 고원에 펼쳐져 있어요.\n우기에 물이 얕게 고이면 하늘을 비추는 거울이 돼요."
     ]
   ],
   "zh-TW": [
@@ -165,6 +177,10 @@ window.albumPlaces = {
     [
       "義大利・威尼斯",
       "水都威尼斯由一百多座島嶼組成。\n穿梭運河的貢多拉是傳統的手划船。\n威尼斯及其潟湖於1987年列入世界文化遺產。"
+    ],
+    [
+      "玻利維亞・烏尤尼鹽沼",
+      "烏尤尼是世界上最大的鹽沼。\n它位於海拔約3,650公尺的高原。\n雨季時，薄薄的積水映照藍天，形成「天空之鏡」。"
     ]
   ],
   "zh-CN": [
@@ -207,6 +223,10 @@ window.albumPlaces = {
     [
       "意大利・威尼斯",
       "水城威尼斯由一百多座岛屿组成。\n穿梭运河的贡多拉是传统的手划船。\n威尼斯及其潟湖于1987年列入世界文化遗产。"
+    ],
+    [
+      "玻利维亚・乌尤尼盐沼",
+      "乌尤尼是世界上最大的盐沼。\n它位于海拔约3,650米的高原。\n雨季时，薄薄的积水倒映蓝天，形成「天空之镜」。"
     ]
   ],
   "es": [
@@ -249,6 +269,10 @@ window.albumPlaces = {
     [
       "Italia · Venecia",
       "Venecia se alza sobre más de cien islas.\nLas góndolas son embarcaciones tradicionales de remo que recorren sus canales.\nVenecia y su laguna son Patrimonio Mundial de la UNESCO desde 1987."
+    ],
+    [
+      "Bolivia · Salar de Uyuni",
+      "El salar de Uyuni es el más grande del mundo.\nSe extiende a unos 3.650 metros sobre el nivel del mar.\nEn época de lluvias, una fina capa de agua lo convierte en un espejo del cielo."
     ]
   ],
   "pt-BR": [
@@ -291,6 +315,10 @@ window.albumPlaces = {
     [
       "Itália · Veneza",
       "Veneza foi construída sobre mais de cem ilhas.\nAs gôndolas são barcos tradicionais a remo que percorrem os canais.\nVeneza e sua lagoa são Patrimônio Mundial da UNESCO desde 1987."
+    ],
+    [
+      "Bolívia · Salar de Uyuni",
+      "O Salar de Uyuni é o maior deserto de sal do mundo.\nFica a cerca de 3.650 metros de altitude.\nNa estação chuvosa, uma fina camada de água reflete o céu como um espelho."
     ]
   ],
   "fr": [
@@ -333,6 +361,10 @@ window.albumPlaces = {
     [
       "Italie · Venise",
       "Venise s’étend sur plus de cent îles.\nLes gondoles qui sillonnent ses canaux sont des barques traditionnelles à rame.\nVenise et sa lagune sont inscrites au patrimoine mondial de l’UNESCO depuis 1987."
+    ],
+    [
+      "Bolivie · Salar d’Uyuni",
+      "Le salar d’Uyuni est le plus grand désert de sel du monde.\nIl s’étend à environ 3 650 mètres d’altitude.\nÀ la saison des pluies, une fine couche d’eau reflète le ciel comme un miroir."
     ]
   ],
   "de": [
@@ -375,6 +407,10 @@ window.albumPlaces = {
     [
       "Italien · Venedig",
       "Venedig erstreckt sich über mehr als hundert Inseln.\nAuf den Kanälen fahren Gondeln, die traditionellen venezianischen Ruderboote.\nVenedig und seine Lagune gehören seit 1987 zum UNESCO-Weltkulturerbe."
+    ],
+    [
+      "Bolivien · Salar de Uyuni",
+      "Der Salar de Uyuni ist die größte Salzpfanne der Welt.\nEr liegt auf etwa 3.650 Metern Höhe.\nIn der Regenzeit spiegelt sich der Himmel in einer dünnen Wasserschicht."
     ]
   ],
   "it": [
@@ -417,6 +453,10 @@ window.albumPlaces = {
     [
       "Italia · Venezia",
       "Venezia sorge su più di cento isole.\nLe gondole che percorrono i canali sono tradizionali imbarcazioni a remi.\nVenezia e la sua laguna sono patrimonio mondiale dell’UNESCO dal 1987."
+    ],
+    [
+      "Bolivia · Salar de Uyuni",
+      "Il Salar de Uyuni è la più grande distesa di sale del mondo.\nSi trova a circa 3.650 metri di altitudine.\nNella stagione delle piogge, un velo d’acqua riflette il cielo come uno specchio."
     ]
   ],
   "id": [
@@ -459,6 +499,10 @@ window.albumPlaces = {
     [
       "Italia · Venesia",
       "Venesia dibangun di atas lebih dari seratus pulau.\nGondola adalah perahu dayung tradisional yang menyusuri kanal-kanalnya.\nVenesia dan lagunanya menjadi Situs Warisan Dunia UNESCO pada 1987."
+    ],
+    [
+      "Bolivia · Salar de Uyuni",
+      "Salar de Uyuni adalah dataran garam terluas di dunia.\nLetaknya sekitar 3.650 meter di atas permukaan laut.\nPada musim hujan, lapisan air tipis memantulkan langit seperti cermin."
     ]
   ],
   "vi": [
@@ -501,6 +545,10 @@ window.albumPlaces = {
     [
       "Ý · Venice",
       "Venice trải rộng trên hơn 100 hòn đảo.\nGondola là loại thuyền chèo truyền thống trên những con kênh ở đây.\nNăm 1987, UNESCO công nhận Venice và đầm phá bao quanh là Di sản Thế giới."
+    ],
+    [
+      "Bolivia · Salar de Uyuni",
+      "Salar de Uyuni là cánh đồng muối lớn nhất thế giới.\nNơi đây nằm ở độ cao khoảng 3.650 mét so với mực nước biển.\nVào mùa mưa, lớp nước mỏng phản chiếu bầu trời như một tấm gương."
     ]
   ]
 };
