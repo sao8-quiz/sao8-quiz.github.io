@@ -38,10 +38,8 @@ const WORDS={
  nickname:['ニックネーム（任意・16文字）','Nickname (optional, 16 characters)','暱稱（選填，16字）','昵称（选填，16字）','닉네임 (선택, 16자)','Apodo (opcional, 16 caracteres)'],
  anon:['旅人','Traveler','旅人','旅人','여행자','Viajero'],
  comment:['ひとこと（任意・80文字）','Comment (optional, 80 characters)','留言（選填，80字）','留言（选填，80字）','댓글 (선택, 80자)','Comentario (opcional, 80 caracteres)'],
- safety:['本名、住所、学校名、連絡先、SNS IDなどの個人情報は書かないでください。','Do not include real names, addresses, school names, contacts or social handles.','請勿輸入真實姓名、地址、學校名稱、聯絡方式或社群帳號。','请勿输入真实姓名、地址、学校名称、联系方式或社交账号。','실명, 주소, 학교, 연락처, SNS 계정 등 개인정보를 입력하지 마세요.','No incluyas nombres reales, direcciones, escuelas ni contactos.'],
  consent:['この記録とコメントを他のプレイヤーに公開することに同意します。','I agree to publish this record and comment for other players to see.','我同意向其他玩家公開此紀錄及留言。','我同意向其他玩家公开此记录及留言。','다른 플레이어에게 이 기록과 댓글을 공개하는 데 동의합니다.','Acepto publicar este registro y comentario.'],
  submit:['記録を送信する','Submit record','送出紀錄','提交记录','기록 보내기','Enviar registro'],
- pending:['投稿しました！みんなの記録に公開されました。','Posted! Your record is now public.','投稿成功！已公開至大家的紀錄。','投稿成功！已公开至大家的记录。','게시 완료! 모두의 기록에 공개되었습니다.','¡Publicado! Tu registro ya es público.'],
  previous:['10問以上回答すると、途中でも記録・コメントを共有できます。','Answer at least 10 questions to share your record and comment, even before finishing.','作答至少10題，即使尚未完成，也可以分享紀錄及留言。','作答至少10题，即使尚未完成，也可以分享记录及留言。','10문제 이상 답하면 완료 전에도 기록과 댓글을 공유할 수 있습니다.','Responde al menos 10 preguntas para compartir tu registro y comentario, aun sin terminar.'],
  error:['通信できませんでした。時間を置いて再度お試しください。','Connection failed. Try again later.','無法連線，請稍後再試。','无法连接，请稍后再试。','연결에 실패했습니다. 잠시 후 다시 시도하세요.','Error de conexión. Inténtalo más tarde.'],
  duplicate:['このプレイ記録は送信済みです。','This play record has already been submitted.','這次遊玩紀錄已送出。','这次游玩记录已提交。','이미 제출한 기록입니다.','Este registro ya fue enviado.'],
@@ -66,7 +64,25 @@ const number=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const validGame=g=>Object.prototype.hasOwnProperty.call(GAMES,g);
 const str=v=>typeof v==='string'?v:'';
 const clean=v=>str(v).trim().normalize('NFC');
-const safe=s=>!(/(?:https?:|www\.|[\w.%+\-]+@[\w.\-]+\.[a-z]{2,}|(?:\+?\d[\s()\-]*){7,}|[<>]|[\u0000-\u001f\u007f])/iu.test(s));
+const safe=s=>!/[<>\u0000-\u001f\u007f]/u.test(s);
+const postingText={
+ ja:['本名・住所・学校名・連絡先・SNS ID、外部サイトへの誘導、解除コードは書かないでください。','投稿を受け付けました。'],
+ en:['Do not post real names, addresses, schools, contact details, social handles, external links or unlock codes.','Post received.'],
+ 'zh-TW':['請勿填寫真實姓名、地址、學校、聯絡方式、社群帳號、外部連結或解鎖碼。','已收到你的投稿。'],
+ 'zh-CN':['请勿填写真实姓名、地址、学校、联系方式、社交账号、外部链接或解锁码。','已收到你的投稿。'],
+ ko:['실명, 주소, 학교명, 연락처, SNS 아이디, 외부 링크, 잠금 해제 코드는 올리지 마세요.','게시글을 접수했습니다.'],
+ es:['No publiques nombres reales, direcciones, centros escolares, datos de contacto, cuentas de redes sociales, enlaces externos ni códigos de desbloqueo.','Hemos recibido tu publicación.'],
+ 'pt-BR':['Não publique nomes reais, endereços, escolas, contatos, perfis de redes sociais, links externos ou códigos de desbloqueio.','Recebemos sua publicação.'],
+ fr:['Ne publiez pas de nom réel, d’adresse, de nom d’école, de coordonnées, de pseudo sur les réseaux sociaux, de lien externe ou de code de déverrouillage.','Votre message a bien été reçu.'],
+ de:['Bitte keine echten Namen, Adressen, Schulnamen, Kontaktdaten, Social-Media-Profile, externen Links oder Freischaltcodes posten.','Dein Beitrag ist eingegangen.'],
+ it:['Non pubblicare nomi reali, indirizzi, nomi di scuole, contatti, profili social, link esterni o codici di sblocco.','Abbiamo ricevuto il tuo messaggio.'],
+ id:['Jangan bagikan nama asli, alamat, nama sekolah, kontak, akun media sosial, tautan eksternal, atau kode buka kunci.','Kirimanmu sudah diterima.'],
+ vi:['Không đăng tên thật, địa chỉ, tên trường, thông tin liên hệ, tài khoản mạng xã hội, liên kết ngoài hoặc mã mở khóa.','Đã nhận bài đăng của bạn.']
+};
+function postingLabel(index){
+ const l=new URLSearchParams(root.location.search).get('lang')||root.QuizLocale?.locale||doc.documentElement.lang;
+ return (Object.hasOwn(postingText,l)?postingText[l]:postingText[locales[locale()]])[index];
+}
 const accuracy=r=>Math.round(100*r.correct/(r.correct+r.wrong));
 const weakMode=m=>m==='weak'||m==='capitalWeak';
 const validScore=(r,g)=>!!(r&&validGame(g)&&GAMES[g].modes.includes(normalize(r.mode))&&number(r.total,1,GAMES[g].count)&&number(r.answered,0,r.total)&&number(r.correct,0,weakMode(r.mode)?5000:r.answered)&&number(r.wrong,0,5000)&&r.correct+r.wrong>=10&&r.answered<=r.correct+r.wrong&&typeof r.done==='boolean'&&(!r.done||r.answered===r.total)&&number(r.ms,0,86400000));
@@ -105,7 +121,7 @@ function markGift(id){save(giftSentKey,[...new Set([id,...read(giftSentKey,[])])
 function ownedGifts(){if(isLearning||!giftCatalog)return [];const normal=read(game+'.gifts.v1',null);if(!Array.isArray(normal))return [];const rare=read(game+'.rare-gifts.v1',[]);return [...new Set([...normal,...(Array.isArray(rare)?rare:[])])].filter(id=>{const g=giftData(id);return g&&senderGames[g.sender]!==game&&(g.rare?Array.isArray(rare)&&rare.includes(id):normal.includes(id));});}
 function canGift(id){return !!id&&!giftSent(id)&&ownedGifts().includes(id);}
 function publicRow(r){if(!r)return false;if(r.gift_id){const g=giftData(r.gift_id);return !!g&&validGame(r.game)&&!GAMES[r.game].key&&senderGames[g.sender]!==r.game&&r.mode==='souvenir';}return validScore({...r,answered:r.answered??r.total,done:r.done??true},r.game)&&number(r.medals,0,12);}
-async function get(g='all',mode='all',type='all'){const u=new URL(api);u.searchParams.set('game',g);u.searchParams.set('mode',mode);u.searchParams.set('type',type);let r=await fetch(u,{headers,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('error');let d=await r.json(),items=Array.isArray(d.records)?d.records:[];if(items.some(r=>r?.gift_id))await catalog();return items.filter(publicRow).map(r=>({...r,answered:r.answered??r.total,done:r.done??true}));}
+async function get(g='all',mode='all',type='all',mine=false){const u=new URL(api);u.searchParams.set('game',g);u.searchParams.set('mode',mode);u.searchParams.set('type',type);let r=await fetch(u,{headers:mine&&read(clientKey,null)?{...headers,'X-Quiz-Client':clientId()}:headers,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('error');let d=await r.json(),items=Array.isArray(d.records)?d.records:[];if(items.some(r=>r?.gift_id))await catalog();return items.filter(publicRow).map(r=>({...r,answered:r.answered??r.total,done:r.done??true}));}
 async function postGift(id,nick,comment,countryCode){const p={kind:'gift',game,gift_id:id,nickname:nick,comment,country:validCountry(countryCode)?countryCode:null,consent:true,language:apiLang[locale()],client_id:clientId()};const res=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(p)});if(!res.ok)throw Error(res.status===409?'giftDuplicate':res.status===400?'invalid':res.status===429?'limit':'error');const d=await res.json();if(d.status!=='published')throw Error('error');}
 async function post(r,nick,comment,countryCode){const p={id:r.id,game,topic,mode:normalize(r.mode),total:r.total,answered:r.answered,correct:r.correct,wrong:r.wrong,ms:r.ms,done:r.done,partial:false,medals:medals(),nickname:nick,comment,country:validCountry(countryCode)?countryCode:null,consent:true,language:apiLang[locale()],client_id:clientId()};const res=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(p)});if(!res.ok)throw Error(res.status===409?'duplicate':res.status===400?'invalid':res.status===429?'limit':'error');const data=await res.json();if(!['pending','published'].includes(data.status))throw Error('error');}
 const el=(tag,cls,txt)=>{let x=doc.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
@@ -471,10 +487,15 @@ function moderateCard(r){
  const box=card(r);
  if(!authorId||!r.thread_id)return box;
  const token=authorId,hidden=hiddenList,controls=el('div','qs-mod-actions');
+ if(hidden&&r.shadow_reason){
+  const reasons={personal:'個人情報',contact:'連絡先',social:'SNS・外部誘導',link:'外部リンク',code:'解除コードの可能性'};
+  box.append(el('p','mu-share-small','自動非公開 ・ '+(reasons[r.shadow_reason]||'要確認')));
+ }
  if(hidden)box.querySelector('.qs-owner button')?.remove();
  const note=el('div','mu-share-small');note.setAttribute('role','status');
  async function change(action){
   if(token!==authorId||!box.isConnected)return;
+  if(action==='restore'&&r.shadow_reason&&!window.confirm('自動非公開の投稿です。個人情報・外部誘導・解除コードが含まれないことを確認しましたか？'))return;
   const removing=action==='delete';
   const data={thread:r.thread_id,version:r.author_version,from:hidden?'hidden':'published'};
   if(removing){
@@ -518,7 +539,7 @@ async function refresh(offset=0){
    if(!authorId){activate(currentSession());renderLogin();moderationBar()}
    if(d.records.some(r=>r.gift_id))await catalog();
    items=d.records.filter(publicRow);more=d.more;
-  }else items=await get(gameFilter.value,modeFilter.value,typeFilter.value);
+  }else items=await get(gameFilter.value,modeFilter.value,typeFilter.value,true);
   if(n!==seq||token!==authorId)return;
   if(!items.length&&pageOffset&&!more)return refresh(pageOffset-50);
   list.replaceChildren(...items.map(moderateCard));
@@ -572,8 +593,8 @@ function build(){if(dialog)return;
  };
  const typeField=field(topicWords()[0],typeFilter);typeField.classList.add('qs-type-filter');filters.append(typeField,field(T('game'),gameFilter),field(T('mode'),modeFilter));list=el('div','mu-share-list');list.setAttribute('aria-live','polite');modBar=el('div','qs-mod-actions');modNotice=el('div','mu-share-small');modNotice.setAttribute('role','status');listView.append(filters,modBar,modNotice,button(T('refresh'),refresh,'mu-share-btn qs-refresh'),list,el('p','mu-share-small',T('giftUnverified')));
  authorPanel=el('div','qs-login');listView.append(authorPanel);renderLogin();
- formView=el('section','mu-share-view');let form=el('form','mu-share-form');score=el('div','mu-share-scorebox');nick=el('input');nick.type='text';nick.maxLength=16;nick.autocomplete='off';country=el('select');country.id='muSharedCountry';const unspecified=el('option','',T('unspecified'));unspecified.value='';country.append(unspecified);for(const c of Object.keys(COUNTRY_NAMES).sort((a,b)=>countryName(a).localeCompare(countryName(b),locales[locale()]))){const o=el('option','',countryLabel(c));o.value=c;country.append(o);}comment=el('textarea');comment.rows=3;comment.maxLength=80;countText=el('div','mu-share-count','0 / 80');comment.oninput=()=>{countText.textContent=Array.from(comment.value).length+' / 80';enable();};consent=el('input');consent.type='checkbox';consent.onchange=enable;let c=el('label','mu-share-consent');consentText=el('span','',T('consent'));c.append(consent,consentText);submit=el('button','mu-share-btn primary',T('submit'));submit.type='submit';status=el('div','mu-share-status');status.setAttribute('role','status');const commentField=field(T('comment'),comment);commentLabel=commentField.firstElementChild;form.append(topicField(),score,field(T('nickname'),nick),field(T('country'),country),commentField,countText,el('p','mu-share-safety',T('safety')),c,submit,status);
- form.onsubmit=async e=>{e.preventDefault();const gift=currentView==='gift',selected=giftSelection,record=active;if(busy||(comment.required&&!clean(comment.value))||!consent.checked||(gift?!canGift(selected):!eligible(record,game)||submitted(record)))return;let n=clean(nick.value),m=clean(comment.value);if(Array.from(n).length>16||Array.from(m).length>80||!safe(n)||!safe(m)){status.textContent=T('invalid');return;}busy=true;enable();try{if(gift){await postGift(selected,n,m,country.value);markGift(selected);}else{await post(record,n,m,country.value);mark(record);}nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=T('pending');busy=false;topic='feedback';view('list');}catch(e){if(e.message==='giftDuplicate')markGift(selected);else if(e.message==='duplicate')mark(record);status.textContent=T(WORDS[e.message]?e.message:'error');}finally{busy=false;enable();}};
+ formView=el('section','mu-share-view');let form=el('form','mu-share-form');score=el('div','mu-share-scorebox');nick=el('input');nick.type='text';nick.maxLength=16;nick.autocomplete='off';country=el('select');country.id='muSharedCountry';const unspecified=el('option','',T('unspecified'));unspecified.value='';country.append(unspecified);for(const c of Object.keys(COUNTRY_NAMES).sort((a,b)=>countryName(a).localeCompare(countryName(b),locales[locale()]))){const o=el('option','',countryLabel(c));o.value=c;country.append(o);}comment=el('textarea');comment.rows=3;comment.maxLength=80;countText=el('div','mu-share-count','0 / 80');comment.oninput=()=>{countText.textContent=Array.from(comment.value).length+' / 80';enable();};consent=el('input');consent.type='checkbox';consent.onchange=enable;let c=el('label','mu-share-consent');consentText=el('span','',T('consent'));c.append(consent,consentText);submit=el('button','mu-share-btn primary',T('submit'));submit.type='submit';status=el('div','mu-share-status');status.setAttribute('role','status');const commentField=field(T('comment'),comment);commentLabel=commentField.firstElementChild;form.append(topicField(),score,field(T('nickname'),nick),field(T('country'),country),commentField,countText,el('p','mu-share-safety',postingLabel(0)),c,submit,status);
+ form.onsubmit=async e=>{e.preventDefault();const gift=currentView==='gift',selected=giftSelection,record=active;if(busy||(comment.required&&!clean(comment.value))||!consent.checked||(gift?!canGift(selected):!eligible(record,game)||submitted(record)))return;let n=clean(nick.value),m=clean(comment.value);if(Array.from(n).length>16||Array.from(m).length>80||!safe(n)||!safe(m)){status.textContent=T('invalid');return;}busy=true;enable();try{if(gift){await postGift(selected,n,m,country.value);markGift(selected);}else{await post(record,n,m,country.value);mark(record);}nick.value='';country.value='';comment.value='';countText.textContent='0 / 80';consent.checked=false;gameFilter.value='all';typeFilter.value='all';modeOptions();modeFilter.value='all';modeFilter.disabled=false;banner.textContent=postingLabel(1);busy=false;topic='feedback';view('list');}catch(e){if(e.message==='giftDuplicate')markGift(selected);else if(e.message==='duplicate')mark(record);status.textContent=T(WORDS[e.message]?e.message:'error');}finally{busy=false;enable();}};
  formView.append(form,button(T('back'),()=>view('list')));banner=el('div','mu-share-banner',T('banner'));banner.setAttribute('aria-live','polite');scroll.append(banner,actions,listView,formView);inner.append(head,scroll);dialog.append(inner);doc.body.append(dialog);
  dialog.addEventListener('close',()=>{resetModeration();if(!authorId)renderLogin();const d=origin;origin=null;if(d?.isConnected&&!d.open)d.showModal();});
 }

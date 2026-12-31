@@ -628,5 +628,5 @@ window.mainRecords = (() => {
   window.__quizSharedLoading=true;
   const base=new URL('.',document.currentScript.src);
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('shared-records.css?v=mod7dd7f2',base).href;document.head.append(css);
-  const js=document.createElement('script');js.src=new URL('shared-records.js?v=album1',base).href;js.async=true;document.head.append(js);
+  const js=document.createElement('script');js.src=new URL('shared-records.js?v=moderation1',base).href;js.async=true;document.head.append(js);
 })();
