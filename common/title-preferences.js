@@ -15,7 +15,7 @@
     const script=document.createElement('script');
     script.async=false;
     script.dataset.quizLocale=id;
-    script.src='../common/'+id+'.js?v=quality1';
+    script.src='../common/'+id+'.js?v=quality2';
     document.head.append(script);
    }
   }
