@@ -806,6 +806,52 @@
     const seconds=30+Math.floor(Math.random()*31);
     nextJourneyAt=performance.now()+seconds*1000;
   }
+  // Each cue is [time in ms, pose, optional particle, count]. All cues share
+  // the same cancellation path as drag, wardrobe, title and quiz reactions.
+  const routines={
+    dance:{
+      duration:1800,
+      cues:[[0,'wave'],[390,'point','♪',2],[850,'wave'],[1260,'leap','♫',2],[1530,'wink']],
+      moves:[[0,0,0,0],[.12,-6,-5,-9],[.24,-10,0,-5],[.38,-6,-5,7],[.5,0,0,5],[.62,-4,-4,-6],[.7,-5,2,0],[.8,-4,-15,6],[.9,0,1,0],[1,0,0,0]]
+    },
+    shy:{
+      duration:1850,
+      cues:[[0,'lookback'],[580,'blush'],[1130,'kiss','♥',3],[1610,'smile']],
+      moves:[[0,0,0,0],[.23,-4,0,-8],[.42,0,2,5],[.6,0,0,0],[.74,-4,-5,-6],[1,0,0,0]]
+    },
+    encore:{
+      duration:1500,
+      cues:[[0,'smile'],[150,'jump','★',3],[540,'thumb'],[730,'leap','✦',3],[1160,'wink']],
+      moves:[[0,0,0,0],[.1,0,3,0],[.22,-5,-19,-9],[.36,-6,1,0],[.47,-6,3,0],[.61,-3,-26,8],[.77,0,2,0],[.88,0,-2,-3],[1,0,0,0]]
+    },
+    turn:{
+      duration:1850,
+      cues:[[0,'leap','★',3],[365,'lookback'],[735,'jump','✦',5],[1110,'thumb']],
+      moves:[[0,0,0,0],[.09,0,3,0],[.19,-4,-17,-5,.24],[.29,-6,-25,0],[.4,-5,-18,5,.24],[.54,0,2,0],[.64,0,-4,-4],[.78,0,0,0],[1,0,0,0]]
+    },
+    retry:{
+      duration:2000,
+      cues:[[0,'shock'],[360,'cry'],[1110,'thumb'],[1640,'smile']],
+      moves:[[0,0,0,0],[.08,0,-8,0],[.18,0,0,0],[.29,0,3,-6],[.42,0,3,4],[.54,0,4,0],[.64,0,-6,-4],[.75,0,0,0],[1,0,0,0]]
+    }
+  };
+  function perform(name,finish,result){
+    const {duration,cues,moves}=routines[name];
+    for(const [ms,frame,symbol,count] of cues){
+      const play=()=>{
+        pose(frame,false);
+        if(result)actor.dataset.result=result;
+        if(symbol)burst(symbol,count);
+      };
+      if(ms)later(ms,play);else play();
+    }
+    motion=figure.animate(moves.map(([offset,x,y,angle,width=1])=>({
+      offset,transform:'translate('+x+'%,'+y+'%) rotate('+angle+'deg) scaleX('+width+')',
+      easing:'ease-in-out'
+    })),{duration});
+    later(duration,finish);
+  }
+  let nextGreeting='dance';
   function rest(){
     cancel();
     if(presenting){pose('guide',false);return}
@@ -835,7 +881,11 @@
         later(1400,()=>{pose('photo',false);later(420,()=>burst('✦',2))});
         later(2700,()=>still('idle'));
       });
-      later(15500,()=>still('lookback'));
+      later(15500,()=>{
+        const greeting=nextGreeting;
+        nextGreeting=greeting==='dance'?'shy':'dance';
+        perform(greeting,()=>still('lookback'));
+      });
       later(21200,idleWink);
       later(24500,()=>{pose('smile',false);later(1150,()=>still('idle'))});
       later(30000,idleActivity);
@@ -988,6 +1038,13 @@
     if(correct)earn();
     taps=[];
     if(!active()||actor.classList.contains('leaving'))return;
+    if(!reduced.matches&&!presenting){
+      let show;
+      if(!correct)show='retry';
+      else if(streak===3)show='encore';
+      else if(streak%10===5)show='turn';
+      if(show){cancel();perform(show,rest,correct?'win':'miss');return}
+    }
     if(!correct){react('cry',2100,{result:true});return}
     if(streak>0&&streak%10===0){react('trophy',2350,{result:true});return}
     if(streak>0&&streak%5===0){react('leap',1850,{result:true});return}
@@ -1041,7 +1098,8 @@
         react(lastTap,1400);
         if(lastTap==='bow'||lastTap==='wave')burst('♥',2);
       }else if(taps.length===2){
-        react('wink',1150);burst('★',3);
+        if(!presenting&&!reduced.matches){cancel();perform('dance',rest)}
+        else{react('wink',1150);burst('★',3)}
       }else{
         react('shock',1200);burst('!',2);
       }
