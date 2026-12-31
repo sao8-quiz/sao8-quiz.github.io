@@ -17,8 +17,40 @@
   const lang=Object.keys(copy).find(k=>k.toLowerCase()===locale.toLowerCase())||'en';
   const [title,short,hint,watch,added,error,close]=copy[lang];
   const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu'];
-  // The film's final frame contains a 3° tilted print. Older saves may
-  // already be straight, so check for its cream border before correcting.
+  // Lossless, unrotated stills. Protected originals use the same entitlement
+  // as the corresponding movie. Only acquired photos persist in IndexedDB.
+  const sourceDir=new URL('album-originals/',document.currentScript.src);
+  const protectedBy={
+    'deep-kyoto':'sao8_japansana_unlock',
+    'muse-canyon':'sao8_asia_deep_unlock',
+    'rock-mont':'sao8_asia_deep_unlock',
+    'papu-machu':'sao8_asia_deep_unlock'
+  };
+  async function original(id){
+    const keyName=protectedBy[id];
+    const value=keyName && localStorage.getItem(keyName);
+    if(keyName && !value)return null;
+    const url=new URL(id+(keyName?'.bin':'.webp'),sourceDir);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)return null;
+      let bytes=await response.arrayBuffer();
+      if(keyName){
+        const raw=Uint8Array.from(value.match(/../g),x=>parseInt(x,16));
+        const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+        bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+      }
+      const blob=new Blob([bytes],{type:'image/webp'});
+      const test=el('img');
+      test.src=URL.createObjectURL(blob);
+      try{await test.decode()}finally{URL.revokeObjectURL(test.src)}
+      if(test.naturalWidth<1296 || test.naturalWidth*2!==test.naturalHeight*3)return null;
+      return blob;
+    }finally{clearTimeout(timer)}
+  }
+  // Only legacy prints need correction while the original is unavailable.
   function drawLevel(photo,width,height){
     const frame=el('canvas');
     frame.width=width;frame.height=height;
@@ -58,7 +90,7 @@
     }
   }
   const places=window.albumPlaces?.[lang];
-  function store(photo){
+  function store(photo,upgradeOnly=false){
     return new Promise((resolve,reject)=>{
       const req=indexedDB.open('sao8-travel-album',1);
       req.onupgradeneeded=()=>req.result.createObjectStore('photos',{keyPath:'id'});
@@ -67,8 +99,14 @@
         const db=req.result;
         const tx=db.transaction('photos',photo?'readwrite':'readonly');
         const photos=tx.objectStore('photos');
-        const query=photo?photos.getKey(photo.id):photos.getAll();
-        if(photo) query.onsuccess=()=>{if(!query.result)photos.add(photo)};
+        const query=photo?photos.get(photo.id):photos.getAll();
+        if(photo) query.onsuccess=()=>{
+          const old=query.result;
+          if(!old && !upgradeOnly)photos.add(photo);
+          else if(old && !old.original && photo.original){
+            photos.put({...old,blob:photo.blob,original:true,level:true});
+          }
+        };
         tx.oncomplete=()=>resolve(photo?!query.result:query.result);
         tx.onabort=()=>reject(tx.error);
         db.close();
@@ -122,24 +160,41 @@
         grid.replaceChildren();
         for(const item of items){
           const [name,description]=places?.[ids.indexOf(item.id)] || [item.name,""];
-          const url=URL.createObjectURL(item.blob);
-          urls.push(url);
           const btn=el('button'),img=el('img'),date=el('time',new Date(item.time).toLocaleDateString(lang));
-          img.src=url;img.alt='';
           const thumb=el('span',null,'ta-thumb');
+          img.alt='';
           thumb.append(img);
-          const framed=img.decode().then(()=>hasPrint(img)).catch(()=>null);
-          framed.then(value=>{
-            if(value===false){
-              thumb.classList.add('ta-flat');
-              thumb.style.backgroundImage='url("'+url+'")';
-            }
-          });
+          let framed;
+          function display(blob,level){
+            const url=URL.createObjectURL(blob);
+            urls.push(url);
+            img.src=url;
+            framed=level?Promise.resolve(false):img.decode().then(()=>hasPrint(img)).catch(()=>null);
+            framed.then(value=>{
+              if(value===false && img.src===url){
+                thumb.classList.add('ta-flat');
+                thumb.style.backgroundImage='url("'+url+'")';
+              }
+            });
+          }
+          display(item.blob,item.level);
+          if(!item.original){
+            original(item.id).then(async blob=>{
+              if(!blob)return;
+              await store({id:item.id,blob,original:true},true);
+              if(!current.open || !btn.isConnected)return;
+              display(blob,true);
+              if(detail.dataset.trip===item.id && !detail.hidden){
+                detail.querySelector('img').src=img.src;
+              }
+            }).catch(()=>{}); // Offline or re-locked: keep the saved photo.
+          }
           btn.append(thumb,el('strong',name),date);
           grid.append(btn);
           btn.onclick=()=>{
             const scroll=dialog.scrollTop;
             gallery.hidden=true;back.hidden=detail.hidden=false;
+            detail.dataset.trip=item.id;
             const photo=img.cloneNode();
             photo.alt=name;
             detail.replaceChildren(photo,el('strong',name),date.cloneNode(true),el('div',description));
@@ -184,7 +239,21 @@
     notice.setAttribute('aria-live','polite');
     video.after(notice);
     notice.onclick=()=>openAlbum(notice);
-    video.addEventListener('emptied',()=>notice.hidden=true);
+    let pending,backup;
+    video.addEventListener('emptied',()=>{notice.hidden=true;pending=backup=null});
+    video.addEventListener('playing',()=>{
+      const id=video.dataset.tripId;
+      if(!ids.includes(id) || pending)return;
+      pending=store().then(rows=>rows.find(r=>r.id===id && r.original)?.blob || original(id)).catch(()=>null);
+    });
+    // Keep a level frame in memory in case the still cannot be downloaded.
+    video.addEventListener('timeupdate',()=>{
+      if(backup || video.seeking || video.currentTime<8.05 || video.currentTime>8.39)return;
+      const canvas=el('canvas');
+      canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+      canvas.getContext('2d').drawImage(video,0,0);
+      backup=new Promise(done=>canvas.toBlob(done,'image/png'));
+    });
     video.addEventListener('play',()=>notice.hidden=true);
     video.addEventListener('ended',async()=>{
       const src=video.currentSrc;
@@ -196,12 +265,11 @@
       if(seconds<video.duration-.25)return;
       let message;
       try{
-        const canvas=el('canvas');
-        canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-        canvas.getContext('2d').drawImage(video,0,0);
-        const blob=await new Promise(done=>canvas.toBlob(done,'image/jpeg',.94));
+        const time=Date.now(),name=video.getAttribute('aria-label'),fallback=backup;
+        const master=await pending;
+        const blob=master || await fallback;
         if(!blob)throw Error();
-        message=await store({id,blob,name:video.getAttribute('aria-label'),time:Date.now()})?added:title;
+        message=await store({id,blob,name,time,level:true,original:!!master})?added:title;
       }catch{message=error}
       if(video.currentSrc===src&&video.ended){
         notice.textContent='📷 '+message+' ›';notice.hidden=false;

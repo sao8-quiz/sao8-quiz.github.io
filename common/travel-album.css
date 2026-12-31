@@ -34,4 +34,4 @@
 #travelAlbum .ta-thumb img{margin:0}
 #travelAlbum .ta-flat{position:relative;background-size:cover}
 #travelAlbum .ta-flat::before{content:"";position:absolute;inset:0;background:#261c357a;backdrop-filter:blur(5px)}
-#travelAlbum .ta-flat img{transform:rotate(3deg) scale(.82);outline:3px solid #fff8e9;box-shadow:0 3px #fff8e9}
+#travelAlbum .ta-flat img{transform:rotate(3deg) scale(.82);outline:clamp(2px,.65vw,5px) solid #fff8e9;box-shadow:0 4px #fff8e9}
