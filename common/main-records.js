@@ -21,7 +21,7 @@ window.studyLearner = (() => {
     return true;
   }
   // Store stable IDs, independent of language and display name.
-  const animals=Object.freeze('dog cat rabbit panda bear fox koala tiger lion monkey hamster frog pig cow penguin chick owl wolf mouse dragon'.split(' '));
+  const animals=Object.freeze('dog cat rabbit panda bear fox koala tiger lion monkey hamster frog pig cow penguin chick owl wolf mouse dragon alien-green alien-purple alien-pink alien-blue alien-star robot-blue robot-red robot-yellow robot-mint robot-purple'.split(' '));
   const iconKey=letter=>base+'animal.'+letter;
   function icon(letter){
     const index=canUse(letter)?animals.indexOf(read(iconKey(letter))):-1;

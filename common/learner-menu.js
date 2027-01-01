@@ -19,26 +19,26 @@
   const lang=new URLSearchParams(location.search).get('lang')||window.SAO8_LANG||document.documentElement.lang;
   const [title,pattern,edit,save,cancel,close,info,privacy,error]=words[lang]||words.en;
   const animalText={
-    ja:'アイコンを選ぶ|イヌ|ネコ|ウサギ|パンダ|クマ|キツネ|コアラ|トラ|ライオン|サル|ハムスター|カエル|ブタ|ウシ|ペンギン|ヒヨコ|フクロウ|オオカミ|ネズミ|ドラゴン',
-    en:'Choose an icon|Dog|Cat|Rabbit|Panda|Bear|Fox|Koala|Tiger|Lion|Monkey|Hamster|Frog|Pig|Cow|Penguin|Chick|Owl|Wolf|Mouse|Dragon',
-    'zh-TW':'選擇頭像|狗|貓|兔子|貓熊|熊|狐狸|無尾熊|老虎|獅子|猴子|倉鼠|青蛙|豬|乳牛|企鵝|小雞|貓頭鷹|狼|老鼠|龍',
-    'zh-CN':'选择头像|狗|猫|兔子|熊猫|熊|狐狸|考拉|老虎|狮子|猴子|仓鼠|青蛙|猪|奶牛|企鹅|小鸡|猫头鹰|狼|老鼠|龙',
-    ko:'아이콘 선택|강아지|고양이|토끼|판다|곰|여우|코알라|호랑이|사자|원숭이|햄스터|개구리|돼지|젖소|펭귄|병아리|부엉이|늑대|쥐|용',
-    es:'Elige un icono|Perro|Gato|Conejo|Panda|Oso|Zorro|Koala|Tigre|León|Mono|Hámster|Rana|Cerdo|Vaca|Pingüino|Pollito|Búho|Lobo|Ratón|Dragón',
-    'pt-BR':'Escolha um ícone|Cachorro|Gato|Coelho|Panda|Urso|Raposa|Coala|Tigre|Leão|Macaco|Hamster|Sapo|Porco|Vaca|Pinguim|Pintinho|Coruja|Lobo|Rato|Dragão',
-    fr:'Choisir une icône|Chien|Chat|Lapin|Panda|Ours|Renard|Koala|Tigre|Lion|Singe|Hamster|Grenouille|Cochon|Vache|Manchot|Poussin|Hibou|Loup|Souris|Dragon',
-    de:'Symbol auswählen|Hund|Katze|Kaninchen|Panda|Bär|Fuchs|Koala|Tiger|Löwe|Affe|Hamster|Frosch|Schwein|Kuh|Pinguin|Küken|Eule|Wolf|Maus|Drache',
-    it:'Scegli un’icona|Cane|Gatto|Coniglio|Panda|Orso|Volpe|Koala|Tigre|Leone|Scimmia|Criceto|Rana|Maiale|Mucca|Pinguino|Pulcino|Gufo|Lupo|Topo|Drago',
-    id:'Pilih ikon|Anjing|Kucing|Kelinci|Panda|Beruang|Rubah|Koala|Harimau|Singa|Monyet|Hamster|Katak|Babi|Sapi|Penguin|Anak ayam|Burung hantu|Serigala|Tikus|Naga',
-    vi:'Chọn biểu tượng|Chó|Mèo|Thỏ|Gấu trúc|Gấu|Cáo|Gấu túi|Hổ|Sư tử|Khỉ|Chuột hamster|Ếch|Lợn|Bò sữa|Chim cánh cụt|Gà con|Cú mèo|Sói|Chuột|Rồng'
+    ja:'アイコンを選ぶ|イヌ|ネコ|ウサギ|パンダ|クマ|キツネ|コアラ|トラ|ライオン|サル|ハムスター|カエル|ブタ|ウシ|ペンギン|ヒヨコ|フクロウ|オオカミ|ネズミ|ドラゴン|宇宙人 1|宇宙人 2|宇宙人 3|宇宙人 4|宇宙人 5|ロボット 1|ロボット 2|ロボット 3|ロボット 4|ロボット 5',
+    en:'Choose an icon|Dog|Cat|Rabbit|Panda|Bear|Fox|Koala|Tiger|Lion|Monkey|Hamster|Frog|Pig|Cow|Penguin|Chick|Owl|Wolf|Mouse|Dragon|Alien 1|Alien 2|Alien 3|Alien 4|Alien 5|Robot 1|Robot 2|Robot 3|Robot 4|Robot 5',
+    'zh-TW':'選擇頭像|狗|貓|兔子|貓熊|熊|狐狸|無尾熊|老虎|獅子|猴子|倉鼠|青蛙|豬|乳牛|企鵝|小雞|貓頭鷹|狼|老鼠|龍|外星人 1|外星人 2|外星人 3|外星人 4|外星人 5|機器人 1|機器人 2|機器人 3|機器人 4|機器人 5',
+    'zh-CN':'选择头像|狗|猫|兔子|熊猫|熊|狐狸|考拉|老虎|狮子|猴子|仓鼠|青蛙|猪|奶牛|企鹅|小鸡|猫头鹰|狼|老鼠|龙|外星人 1|外星人 2|外星人 3|外星人 4|外星人 5|机器人 1|机器人 2|机器人 3|机器人 4|机器人 5',
+    ko:'아이콘 선택|강아지|고양이|토끼|판다|곰|여우|코알라|호랑이|사자|원숭이|햄스터|개구리|돼지|젖소|펭귄|병아리|부엉이|늑대|쥐|용|외계인 1|외계인 2|외계인 3|외계인 4|외계인 5|로봇 1|로봇 2|로봇 3|로봇 4|로봇 5',
+    es:'Elige un icono|Perro|Gato|Conejo|Panda|Oso|Zorro|Koala|Tigre|León|Mono|Hámster|Rana|Cerdo|Vaca|Pingüino|Pollito|Búho|Lobo|Ratón|Dragón|Extraterrestre 1|Extraterrestre 2|Extraterrestre 3|Extraterrestre 4|Extraterrestre 5|Robot 1|Robot 2|Robot 3|Robot 4|Robot 5',
+    'pt-BR':'Escolha um ícone|Cachorro|Gato|Coelho|Panda|Urso|Raposa|Coala|Tigre|Leão|Macaco|Hamster|Sapo|Porco|Vaca|Pinguim|Pintinho|Coruja|Lobo|Rato|Dragão|Alienígena 1|Alienígena 2|Alienígena 3|Alienígena 4|Alienígena 5|Robô 1|Robô 2|Robô 3|Robô 4|Robô 5',
+    fr:'Choisir une icône|Chien|Chat|Lapin|Panda|Ours|Renard|Koala|Tigre|Lion|Singe|Hamster|Grenouille|Cochon|Vache|Manchot|Poussin|Hibou|Loup|Souris|Dragon|Extraterrestre 1|Extraterrestre 2|Extraterrestre 3|Extraterrestre 4|Extraterrestre 5|Robot 1|Robot 2|Robot 3|Robot 4|Robot 5',
+    de:'Symbol auswählen|Hund|Katze|Kaninchen|Panda|Bär|Fuchs|Koala|Tiger|Löwe|Affe|Hamster|Frosch|Schwein|Kuh|Pinguin|Küken|Eule|Wolf|Maus|Drache|Alien 1|Alien 2|Alien 3|Alien 4|Alien 5|Roboter 1|Roboter 2|Roboter 3|Roboter 4|Roboter 5',
+    it:'Scegli un’icona|Cane|Gatto|Coniglio|Panda|Orso|Volpe|Koala|Tigre|Leone|Scimmia|Criceto|Rana|Maiale|Mucca|Pinguino|Pulcino|Gufo|Lupo|Topo|Drago|Alieno 1|Alieno 2|Alieno 3|Alieno 4|Alieno 5|Robot 1|Robot 2|Robot 3|Robot 4|Robot 5',
+    id:'Pilih ikon|Anjing|Kucing|Kelinci|Panda|Beruang|Rubah|Koala|Harimau|Singa|Monyet|Hamster|Katak|Babi|Sapi|Penguin|Anak ayam|Burung hantu|Serigala|Tikus|Naga|Alien 1|Alien 2|Alien 3|Alien 4|Alien 5|Robot 1|Robot 2|Robot 3|Robot 4|Robot 5',
+    vi:'Chọn biểu tượng|Chó|Mèo|Thỏ|Gấu trúc|Gấu|Cáo|Gấu túi|Hổ|Sư tử|Khỉ|Chuột hamster|Ếch|Lợn|Bò sữa|Chim cánh cụt|Gà con|Cú mèo|Sói|Chuột|Rồng|Người ngoài hành tinh 1|Người ngoài hành tinh 2|Người ngoài hành tinh 3|Người ngoài hành tinh 4|Người ngoài hành tinh 5|Rô-bốt 1|Rô-bốt 2|Rô-bốt 3|Rô-bốt 4|Rô-bốt 5'
   };
   const [choose,...animalLabels]=(animalText[lang]||animalText.en).split('|');
-  const art=new URL('learner-animals.svg?v=1',document.currentScript.src).href;
-  const animalStyle=`.animal{display:block;flex:none;aspect-ratio:1;background:url("${art}") no-repeat;background-size:500% 400%;pointer-events:none}`;
+  const art=new URL('learner-animals.svg?v=2',document.currentScript.src).href;
+  const animalStyle=`.animal{display:block;flex:none;aspect-ratio:1;background:url("${art}") no-repeat;background-size:500% 600%;pointer-events:none}`;
   function face(index){
     const icon=make('b','animal');
     icon.setAttribute('aria-hidden','true');
-    icon.style.backgroundPosition=(index%5*25)+'% '+Math.floor(index/5)*100/3+'%';
+    icon.style.backgroundPosition=(index%5*25)+'% '+Math.floor(index/5)*20+'%';
     return icon;
   }
   const label=id=>profile.name(id)||pattern.replace('%',id);
