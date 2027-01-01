@@ -1,8 +1,46 @@
+// Resolve one immutable learner per page before opening any of the record stores.
+// A keeps the original keys. Switching reloads the quiz so in-memory rounds cannot cross slots.
+window.studyLearner = (() => {
+  const game=document.currentScript.dataset.game;
+  const base='study.learners.'+game+'.';
+  const selected=base+'active';
+  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  const paid=()=>window.hybridPurchase?.full===true &&
+    window.hybridPurchase.keys.some(([k,v])=>read(k)===v);
+  function active(){
+    const choice=read(selected);
+    return paid()&&/^[B-E]$/.test(choice||'')?choice:'A';
+  }
+  const id=active();
+  const key=k=>id==='A'?k:k+':learner:'+id;
+  const canUse=letter=>letter==='A'||(/^[B-E]$/.test(letter)&&paid());
+  function select(letter){
+    if(!canUse(letter))return false;
+    try{localStorage.setItem(selected,letter)}catch{return false}
+    location.reload();
+    return true;
+  }
+  const nameKey=letter=>base+'name.'+letter;
+  function rename(letter,name){
+    if(!canUse(letter))return false;
+    try{
+      if(name)localStorage.setItem(nameKey(letter),name);
+      else localStorage.removeItem(nameKey(letter));
+      return true;
+    }catch{return false}
+  }
+  // An open tab continues writing its own slot. Invalidate it if the purchase is reset.
+  window.addEventListener('storage',e=>{
+    if(window.hybridPurchase?.keys.some(([k])=>k===e.key||e.key===null))location.reload();
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted&&id!==active())location.reload()});
+  return Object.freeze({id,key,canUse,select,rename,name:letter=>read(nameKey(letter))});
+})();
 // The main quiz has its own store, independent of the blank map and user settings.
 window.mainRecords = (() => {
   const game=document.currentScript.dataset.game;
   const en=document.documentElement.lang==='en';
-  const key='main_records_'+game+'_v1';
+  const key=studyLearner.key('main_records_'+game+'_v1');
   const prefixes={
     japan:['jpq_','jpqen_'], usa:['usq_','usqen_'],
     asia:['asia_hybrid_ja_','asia_hybrid_en_'], europe:['eu_hybrid_ja_','eu_hybrid_en_']
@@ -26,6 +64,7 @@ window.mainRecords = (() => {
     try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
   }
   function legacy(prefix) {
+    if(studyLearner.id!=='A')return {get:()=>({}),modes:{},area:'all'};
     const get=name=>read(prefix+name+'_v1')||{};
     let state=get('state');
     if(game==='usa') {
@@ -129,7 +168,7 @@ window.mainRecords = (() => {
   if(!['japan','usa','europe','asia'].includes(game)||!window.mainRecords||window.learningRecords)return;
   const hybrid=game==='europe'||game==='asia';
   const count={japan:47,usa:50,europe:49,asia:30}[game];
-  const key='learning_records_'+game+'_v1', stateKey='main_records_'+game+'_v1';
+  const key=studyLearner.key('learning_records_'+game+'_v1'), stateKey=studyLearner.key('main_records_'+game+'_v1');
   const locales=['ja','en','zh-TW','zh-CN','ko','es'];
   const locale=()=>{const q=new URLSearchParams(location.search).get('lang');return ['pt-BR','fr','de','it','id','vi'].includes(q)?'en':locales.includes(q)?q:locales.includes(document.documentElement.lang)?document.documentElement.lang:'ja';};
   const tr=(...words)=>words[locales.indexOf(locale())]||words[1]||words[0];
@@ -628,5 +667,5 @@ window.mainRecords = (() => {
   window.__quizSharedLoading=true;
   const base=new URL('.',document.currentScript.src);
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('shared-records.css?v=mod7dd7f2',base).href;document.head.append(css);
-  const js=document.createElement('script');js.src=new URL('shared-records.js?v=notice1',base).href;js.async=true;document.head.append(js);
+  const js=document.createElement('script');js.src=new URL('shared-records.js?v=profiles1',base).href;js.async=true;document.head.append(js);
 })();

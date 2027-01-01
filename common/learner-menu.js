@@ -1,0 +1,184 @@
+// Local learning profiles. Display names never enter quiz results, URLs or analytics.
+(() => {
+  const profile=window.studyLearner;
+  if(!profile)return;
+  const words={
+    ja:['学習者の切り替え','%さん','名前を変更','保存','キャンセル','閉じる','購入版なら最大5人まで、学習記録を別々に保存できます。','名前はこのブラウザにだけ保存されます。空欄で元の名前に戻ります。','保存できませんでした。ブラウザの保存設定をご確認ください。'],
+    en:['Switch learner','Learner %','Rename','Save','Cancel','Close','The full version keeps separate records for up to 5 learners.','Names stay in this browser. Leave blank to restore the default.','Could not save. Check your browser storage settings.'],
+    'zh-TW':['切換學習者','學員 %','更改名稱','儲存','取消','關閉','完整版可分別儲存最多 5 位學習者的學習紀錄。','名稱只儲存在這個瀏覽器中。留空即可還原預設名稱。','無法儲存，請檢查瀏覽器的儲存設定。'],
+    'zh-CN':['切换学习者','学员 %','修改名称','保存','取消','关闭','完整版最多可为 5 位学习者分别保存学习记录。','名称仅保存在此浏览器中。留空可恢复默认名称。','无法保存，请检查浏览器的存储设置。'],
+    ko:['학습자 전환','학습자 %','이름 변경','저장','취소','닫기','정식판에서는 최대 5명의 학습 기록을 따로 저장할 수 있어요.','이름은 이 브라우저에만 저장돼요. 비워 두면 기본 이름으로 돌아가요.','저장할 수 없어요. 브라우저 저장 설정을 확인해 주세요.'],
+    es:['Cambiar de estudiante','Estudiante %','Cambiar nombre','Guardar','Cancelar','Cerrar','La versión completa guarda el progreso de hasta 5 estudiantes por separado.','Los nombres solo se guardan en este navegador. Deja el campo vacío para restaurar el nombre original.','No se pudo guardar. Revisa el almacenamiento del navegador.'],
+    'pt-BR':['Trocar de aluno','Aluno %','Alterar nome','Salvar','Cancelar','Fechar','A versão completa salva o progresso de até 5 alunos separadamente.','Os nomes ficam apenas neste navegador. Deixe em branco para restaurar o nome padrão.','Não foi possível salvar. Confira as opções de armazenamento do navegador.'],
+    fr:['Changer de profil','Élève %','Renommer','Enregistrer','Annuler','Fermer','La version complète enregistre séparément les progrès de 5 élèves au maximum.','Les noms restent dans ce navigateur. Laissez le champ vide pour rétablir le nom par défaut.','Enregistrement impossible. Vérifiez les paramètres de stockage du navigateur.'],
+    de:['Profil wechseln','Profil %','Umbenennen','Speichern','Abbrechen','Schließen','Die Vollversion speichert den Lernfortschritt für bis zu 5 Personen getrennt.','Namen bleiben in diesem Browser. Leer lassen, um den Standardnamen wiederherzustellen.','Speichern fehlgeschlagen. Prüfe die Speichereinstellungen des Browsers.'],
+    it:['Cambia profilo','Studente %','Rinomina','Salva','Annulla','Chiudi','La versione completa salva separatamente i progressi di un massimo di 5 studenti.','I nomi restano solo in questo browser. Lascia il campo vuoto per ripristinare il nome originale.','Salvataggio non riuscito. Controlla le impostazioni di archiviazione del browser.'],
+    id:['Ganti pelajar','Pelajar %','Ubah nama','Simpan','Batal','Tutup','Versi lengkap menyimpan kemajuan hingga 5 pelajar secara terpisah.','Nama hanya disimpan di browser ini. Kosongkan untuk kembali ke nama awal.','Gagal menyimpan. Periksa pengaturan penyimpanan browser.'],
+    vi:['Đổi người học','Học viên %','Đổi tên','Lưu','Hủy','Đóng','Bản đầy đủ lưu riêng tiến độ của tối đa 5 người học.','Tên chỉ được lưu trong trình duyệt này. Để trống để khôi phục tên mặc định.','Không lưu được. Hãy kiểm tra cài đặt lưu trữ của trình duyệt.']
+  };
+  const lang=new URLSearchParams(location.search).get('lang')||window.SAO8_LANG||document.documentElement.lang;
+  const [title,pattern,edit,save,cancel,close,info,privacy,error]=words[lang]||words.en;
+  const label=id=>profile.name(id)||pattern.replace('%',id);
+  const make=(tag,cls,text)=>{
+    const el=document.createElement(tag);
+    el.className=cls;
+    if(text!==undefined)el.textContent=text;
+    return el;
+  };
+  const button=(cls,text,action)=>{
+    const b=make('button',cls,text);
+    b.type='button'; b.onclick=action;
+    return b;
+  };
+  function mount(){
+    const start=document.querySelector('#plainTitle .pt-start,#usaHome [data-go="start"]');
+    const stage=start?.closest('.pt-stage,main');
+    if(!stage||stage.querySelector('.learner-switch'))return;
+    const host=make('div','learner-switch');
+    host.style.cssText='position:absolute;z-index:3;display:block;translate:0 -50%';
+    host.translate=false;
+    stage.append(host);
+    const tree=host.attachShadow({mode:'open'});
+    const trigger=button('trigger','',show);
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-expanded','false');
+    trigger.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 26" fill="currentColor"><circle cx="14" cy="7" r="6"/><path d="M3 24v-2a11 8 0 0 1 22 0v2Z"/></svg><span></span><i></i>';
+    tree.append(make('style','',`
+      button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;
+        color:#143b60;background:linear-gradient(#fffef8,#fff1cb);border:1px solid #bf8b39;
+        box-shadow:0 2px 0 #87521d,0 3px 6px #041f3826;cursor:pointer;padding:3px 2px;
+        width:100%;box-sizing:border-box;height:var(--h);border-radius:22%;font:750 var(--f)/1.2 system-ui,sans-serif;touch-action:manipulation}
+      :host([data-night]) button{color:#fff1c5;background:linear-gradient(#294e70,#10233c);box-shadow:0 2px 0 #725333}
+      button:focus-visible{outline:3px solid #17bbd1;outline-offset:2px}
+      svg{height:38%;max-width:64%;color:#187982}
+      :host([data-night]) svg{color:#ffd67e}
+      span{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+      i{border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+    `),trigger);
+    function update(){
+      const name=label(profile.id);
+      trigger.querySelector('span').textContent=profile.name(profile.id)||(lang==='ja'?name:profile.id);
+      trigger.title=name;
+      trigger.setAttribute('aria-label',title+' · '+name);
+      host.toggleAttribute('data-night',document.documentElement.hasAttribute('data-hybrid-night'));
+    }
+    function position(){
+      const frame=stage.getBoundingClientRect(),r=start.getBoundingClientRect();
+      if(!frame.width||!r.width)return;
+      const gap=r.left-frame.left;
+      const width=Math.min(84,gap-4,Math.max(44,gap*.81));
+      host.style.width=width+'px';
+      host.style.left=(gap-width)/2+'px';
+      host.style.top=(r.top-frame.top+r.height/2)+'px';
+      host.style.setProperty('--h',Math.max(44,Math.min(96,r.height-2,width*1.35))+'px');
+      host.style.setProperty('--f',Math.max(10,Math.min(18,(width-6)/3.1))+'px');
+      if(dialog.open)place();
+    }
+    const dialog=make('dialog','learner-dialog');
+    dialog.translate=false;
+    dialog.setAttribute('aria-label',title);
+    dialog.style.cssText='position:fixed;inset:auto;margin:0;padding:0;width:min(310px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border:1px solid #e0b65d;border-radius:16px;background:#fffaf0;color:#163855;box-shadow:0 9px 35px #00132966;box-sizing:border-box';
+    document.body.append(dialog);
+    const box=make('div','');
+    dialog.append(box);
+    const panel=box.attachShadow({mode:'open'});
+    const content=make('div','content');
+    panel.append(make('style','',`
+      *{box-sizing:border-box}
+      .content{font:15px/1.45 system-ui,sans-serif;padding:0 9px 9px;overflow-wrap:anywhere}
+      header,.row,.actions{display:flex;align-items:center;gap:4px}
+      header{background:#173d5e;color:#fff0c5;margin:0 -9px 8px;padding:2px 5px 2px 15px;font-weight:bold}
+      header span,.name,.actions button{flex:1;min-width:0}
+      button,input{font:inherit;color:inherit;border:0;background:transparent}
+      button{cursor:pointer;min-height:42px;min-width:42px;font-weight:650;border-radius:9px}
+      button:focus-visible,input:focus-visible{outline:3px solid #0dadbf;outline-offset:-3px}
+      .x{font-size:22px}
+      .row{margin:3px 0;border-radius:10px}
+      .row.active{background:#d8f1ed;color:#085c56}
+      .name{text-align:left;display:flex;align-items:center;padding:6px 8px;gap:6px;overflow-wrap:anywhere}
+      .mark{flex:0 0 21px;text-align:center}
+      .pencil{font-size:22px;color:#176774}
+      button:disabled{color:#666e76;cursor:default}
+      button:enabled:hover{background:#4ba4b329}
+      p{font-size:14px;margin:8px 3px 2px}
+      .info{padding:10px;background:#ffedbe;border-radius:9px}
+      input{width:100%;padding:10px;background:white;border:1px solid #69869a;border-radius:8px;font-size:16px}
+      .actions{margin-top:12px}
+      .actions button{background:#e7edf2}
+      .actions .save{background:#126e6b;color:white}
+      [role=alert]{color:#ae3227}
+    `),content);
+    function place(){
+      const r=host.getBoundingClientRect(),d=dialog.getBoundingClientRect();
+      dialog.style.left=Math.max(8,Math.min(innerWidth-d.width-8,r.left))+'px';
+      const top=r.bottom+6+d.height<innerHeight-8?r.bottom+6:r.top-d.height-6;
+      dialog.style.top=Math.max(8,Math.min(innerHeight-d.height-8,top))+'px';
+    }
+    function header(text){
+      const h=make('header','');
+      const x=button('x','×',()=>dialog.close());
+      x.setAttribute('aria-label',close);
+      h.append(make('span','',text),x);
+      content.replaceChildren(h);
+    }
+    function fail(){
+      if(content.querySelector('[role=alert]'))return;
+      const msg=make('p','',error);msg.setAttribute('role','alert');content.append(msg);place();
+    }
+    function rename(id){
+      header(edit+' · '+id);
+      const field=make('input','');
+      field.setAttribute('aria-label',edit);
+      field.autocomplete='off';field.maxLength=16;field.spellcheck=false;
+      field.placeholder=pattern.replace('%',id);
+      field.value=profile.name(id)||'';
+      const commit=()=>{
+        if(!profile.rename(id,field.value.trim()))return fail();
+        update();list();
+      };
+      field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)commit()};
+      const actions=make('div','actions');
+      actions.append(button('',cancel,list),button('save',save,commit));
+      content.append(field,make('p','',privacy),actions);
+      place();field.focus();field.select();
+    }
+    function list(){
+      header(title);
+      for(const id of 'ABCDE'){
+        const current=profile.id===id,locked=!profile.canUse(id);
+        const row=make('div',current?'row active':'row');
+        const pick=button('name','',()=>{
+          if(current)dialog.close();
+          else if(!profile.select(id))fail();
+        });
+        pick.disabled=locked;
+        pick.setAttribute('aria-pressed',String(current));
+        const name=locked?pattern.replace('%',id):profile.name(id)?id+' · '+label(id):label(id);
+        pick.append(make('span','mark',locked?'🔒':current?'✓':''),make('span','',name));
+        row.append(pick);
+        if(!locked){
+          const pen=button('pencil','✎',()=>rename(id));
+          pen.setAttribute('aria-label',edit+' · '+name);
+          row.append(pen);
+        }
+        content.append(row);
+      }
+      if(!profile.canUse('B'))content.append(make('p','info',info));
+      if(dialog.open){place();content.querySelector('.active .name')?.focus()}
+    }
+    function show(){
+      list();dialog.showModal();trigger.setAttribute('aria-expanded','true');place();
+      content.querySelector('.active .name')?.focus({preventScroll:true});
+    }
+    dialog.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'));
+    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+    const observer=new ResizeObserver(position);
+    observer.observe(stage);observer.observe(start);
+    document.addEventListener('hybrid-theme-change',update);
+    window.addEventListener('storage',update);
+    update();position();
+  }
+  document.addEventListener('plain-title-open',mount);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();

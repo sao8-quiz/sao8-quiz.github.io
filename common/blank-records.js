@@ -65,7 +65,8 @@ window.openBlankRecords = (() => {
     return result;
   }
   return function open(game,en) {
-    const key='blank_records_'+game+'_v1', keys=legacyKeys[game];
+    const scope=window.studyLearner?.key || (k=>k);
+    const key=scope('blank_records_'+game+'_v1'), keys=legacyKeys[game].map(scope);
     const fields=game==='japan'?japanFields:otherFields;
     const local=s=>Object.fromEntries(Object.entries(s).filter(([k])=>!fields.includes(k)));
     const shared=s=>Object.fromEntries(Object.entries(s).filter(([k])=>fields.includes(k)));

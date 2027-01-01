@@ -99,7 +99,8 @@ let countryDisplay;
 function countryName(c){if(!validCountry(c))return '';try{if(!countryDisplay||countryDisplay.lang!==locale())countryDisplay={lang:locale(),display:new Intl.DisplayNames([root.QuizLocale?.locale||locales[locale()]],{type:'region'})};return countryDisplay.display.of(c)||COUNTRY_NAMES[c];}catch{return COUNTRY_NAMES[c];}}
 const countryFlag=c=>validCountry(c)?String.fromCodePoint(...Array.from(c,ch=>ch.charCodeAt(0)+127397)):'';
 const countryLabel=c=>validCountry(c)?countryFlag(c)+' '+countryName(c):'';
-const key=cfg.key?'learning_records_'+cfg.key+'_v1':game+'.play-history.v1';
+const journalKey='learning_records_'+cfg.key+'_v1';
+const key=isLearning?(root.studyLearner?.key(journalKey)??journalKey):game+'.play-history.v1';
 const oldSent='usa-muse.share-pilot.sent.v1',sentKey='quiz-shared.sent.v2.'+game,clientKey='usa-muse.shared-client.v1',mem={};
 const read=(k,f)=>{try{return JSON.parse(root.localStorage.getItem(k)||'null')??mem[k]??f;}catch{return mem[k]??f;}};
 const save=(k,v)=>{mem[k]=v;try{root.localStorage.setItem(k,JSON.stringify(v));}catch{}};
