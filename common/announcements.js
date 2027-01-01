@@ -210,12 +210,13 @@ const kinds={
  message:'通常のお知らせ',install:'ホーム画面への追加手順付き',album:'旅のアルバム',
  video:'旅動画',gifts:'お土産コレクション',wardrobe:'着せ替え',
  records:'みんなの記録',mastery:'習熟度マップ',
- promo_video:'購入版紹介・旅動画',promo_gifts:'購入版紹介・お土産',promo_friends:'購入版紹介・エージェント友達'
+ promo_video:'購入版紹介・旅動画',promo_gifts:'購入版紹介・お土産',promo_friends:'購入版紹介・エージェント友達',
+ promo_wardrobe:'購入版紹介・衣装',promo_album:'購入版紹介・アルバム',promo_mastery:'購入版紹介・練習',promo_support:'購入版紹介・開発応援'
 };
 const character=!!titles[game];
 const available=new Set(['message','install','album']);
 if(character||learning)for(const k of ['records','mastery'])available.add(k);
-if(character)for(const k of ['video','gifts','wardrobe','promo_video','promo_gifts','promo_friends'])available.add(k);
+if(character)for(const k of ['video','gifts','wardrobe','promo_video','promo_gifts','promo_friends','promo_wardrobe','promo_album','promo_mastery','promo_support'])available.add(k);
 const prefix='quiz-news:'+game+':';
 const lastKey=prefix+'last';
 const usedKey=k=>'quiz-feature:'+(k==='album'?'shared':game)+':'+k;
@@ -280,8 +281,9 @@ function pick(items){
  if(!group.length)return;
  const last=Number(read(promote?lastPromoKey:lastKey));
  const fresh=group.filter(r=>!hasUsed(r.live.kind.replace(/^promo_/,'')));
- const pool=fresh.length?fresh:group;
- const options=pool.length>1?pool.filter(r=>r.id!==last):pool;
+ // Keep every topic in rotation, giving unused features twice the weight.
+ const pool=promote?group.concat(fresh):(fresh.length?fresh:group);
+ const options=pool.some(r=>r.id!==last)?pool.filter(r=>r.id!==last):pool;
  return options[Math.floor(Math.random()*options.length)];
 }
 function tick(){
