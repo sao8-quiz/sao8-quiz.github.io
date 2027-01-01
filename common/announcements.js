@@ -115,6 +115,10 @@ button:hover{filter:brightness(.94)}
 .card button:focus-visible{outline-offset:-3px}
 .card strong,header{color:#ffdc91}
 .card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+:host(.study){position:absolute;top:35.5%;left:10%;width:80%;transform:translateY(-50%);z-index:4}
+:host(.study) .card{max-width:none;border-radius:clamp(12px,2.3cqw,18px)}
+:host(.study) .card button{font-size:clamp(14px,2.1cqw,17px)}
+:host(.study) .card .x{min-width:40px;font-size:20px}
 :host(.hero) .card{height:100%;max-width:none;border:1.5px solid #ffdb8b;border-radius:3.5cqw;background:linear-gradient(150deg,#154965f5,#081e42fa 85%);position:relative;box-shadow:0 1cqw 3cqw #0007}
 :host(.hero) .card button:first-child{min-width:0;height:100%;padding:0 2.8cqw 1cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;font-size:3.85cqw;line-height:1.2}
 :host(.hero) .card strong{display:flex;align-items:center;justify-content:center;background:#091f3ff5;border-bottom:1px solid #f8ce7755;width:calc(100% + 5.6cqw);height:9cqw;flex:none;margin-top:-1px;font-size:3.75cqw;letter-spacing:.05em}
@@ -214,7 +218,8 @@ const kinds={
  promo_wardrobe:'購入版紹介・衣装',promo_album:'購入版紹介・アルバム',promo_mastery:'購入版紹介・練習',promo_support:'購入版紹介・開発応援'
 };
 const character=!!titles[game];
-const available=new Set(['message','install','album']);
+const available=new Set(['message','install']);
+if(!learning)available.add('album');
 if(character||learning)for(const k of ['records','mastery'])available.add(k);
 if(character)for(const k of ['video','gifts','wardrobe','promo_video','promo_gifts','promo_friends','promo_wardrobe','promo_album','promo_mastery','promo_support'])available.add(k);
 const prefix='quiz-news:'+game+':';
@@ -286,6 +291,7 @@ function pick(items){
  const options=pool.some(r=>r.id!==last)?pool.filter(r=>r.id!==last):pool;
  return options[Math.floor(Math.random()*options.length)];
 }
+const studyDelayMs=10000;
 function tick(){
  const now=Date.now();if(!live||(seen===edition&&now>=expires)){banner.hidden=true;return}const l=locale();
  const title=document.querySelector(titles[game]||'#plainTitle,#usaHome');
@@ -297,7 +303,14 @@ function tick(){
   if(!title?.getClientRects().length||title.matches('.pt-hide,[hidden]')||
     (seen!==edition&&title.querySelector('.qs-title-latest:not([hidden]),#tbFriend.in,#deepFriend.in,.tb-gift-tip,.deep-gift-tip')))return hide();
  }
- if(art){
+ if(learning){
+  const stage=title.querySelector('.pt-stage,main');
+  if(performance.now()<studyDelayMs||!stage||stage.querySelector(':scope > .pt-panel:not([hidden]),.pt-about[open]'))return hide();
+  if(banner.parentNode!==stage){
+   banner.classList.add('study');
+   stage.append(banner);
+  }
+ }else if(art){
   const menu=art.querySelector('.deep-menu,.muse-splash-menu,.rock-splash-menu,.sana-splash-menu');
   if(!menu||!art.clientHeight)return hide();
   const frame=art.getBoundingClientRect();
@@ -461,5 +474,6 @@ async function manage(request){
 }
 window.quizNews={manage,used,friendDelay:()=>Math.max(0,expires+3000-Date.now()),closeManager(){preview?.close();manager?.close()}};
 refresh();setInterval(tick,700);
+if(learning)setTimeout(tick,Math.max(0,studyDelayMs-performance.now()));
 setInterval(()=>{if(!document.hidden)refresh()},300000);
 })();
