@@ -67,8 +67,17 @@
 html[data-hybrid-night] #usaHome .eu-land .asia-night{display:inline}
 html[data-hybrid-night] #usaHome .eu-land .asia-day{display:none}
 html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
+/* Dim the scenery before painting the illuminated windows. */
+html[data-hybrid-night] #usaHome .eu-land{filter:none}
+html[data-hybrid-night] #usaHome .asia-scene{filter:brightness(.55) saturate(.78) hue-rotate(12deg)}
 </style>
 <defs>
+ <linearGradient id="asiaLamplight" x2="0" y2="1">
+  <stop stop-color="#ffad37"/><stop offset=".45" stop-color="#fff8be"/><stop offset="1" stop-color="#ffbd47"/>
+ </linearGradient>
+ <radialGradient id="asiaHalo">
+  <stop stop-color="#ffad2e" stop-opacity=".58"/><stop offset="1" stop-color="#ff9e1e" stop-opacity="0"/>
+ </radialGradient>
  <linearGradient id="asiaDusk" x2="0" y2="1"><stop stop-color="#ffc478" stop-opacity="0"/><stop offset=".64" stop-color="#ffbc7d"/><stop offset="1" stop-color="#ffe7a0"/></linearGradient>
  <linearGradient id="asiaGold"><stop stop-color="#b45b23"/><stop offset=".38" stop-color="#ffc24c"/><stop offset=".55" stop-color="#fff196"/><stop offset="1" stop-color="#db8024"/></linearGradient>
  <linearGradient id="asiaWater" x2="0" y2="1"><stop stop-color="#8ecac0"/><stop offset="1" stop-color="#166880"/></linearGradient>
@@ -100,6 +109,7 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
   <path fill="#e49432" d="M-17 4L0-10 17 4Z"/><path fill="#fff2ac" d="M0-7L3-2 0 2-3-2Z"/>
  </g>
 </defs>
+<g class="asia-scene">
 <g class="asia-day"><rect width="480" height="150" fill="url(#asiaDusk)"/>
 <circle class="hybrid-sun" cx="432" cy="83" r="28" fill="#fff4b2"/>
 <path fill="#fff6cf" opacity=".66" d="M374 80H462L428 83ZM399 92H480L438 95ZM0 67H95L47 70Z"/></g>
@@ -112,7 +122,6 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
 <use xlink:href="#asiaChedi" transform="translate(8 82) scale(.56 .8)"/>
 <use xlink:href="#asiaChedi" transform="translate(35 31) scale(.9 1.05)"/>
 <use xlink:href="#asiaHall" transform="translate(34 134) scale(.94 1)"/>
-<g class="asia-night" transform="translate(34 134) scale(.94 1)"><path class="lantern" d="M-4 31V14L0 9 4 14V31ZM-15 22V13L-13.5 11-12 13V22ZM12 22V13L13.5 11 15 13V22Z"/></g>
 <path fill="#174c46" d="M0 148Q8 138 18 156L23 164H54Q59 149 69 154T103 169L104 174H0Z"/>
 <path fill="#d9944b" d="M19 160H51V163H19ZM16 164H54V167H16ZM12 168H57V171H12Z"/>
 <path class="lantern" fill="#ffda7b" opacity=".72" d="M8 176H63L27 180 50 182 14 184 40 187 18 188 54 190 23 193 32 197 11 194 39 191 8 189 25 186 5 183 32 181ZM14 202H47L27 205Z"/>
@@ -131,6 +140,18 @@ html[data-hybrid-night] #usaHome .eu-land .asia-gold{filter:brightness(1.36)}
 <use xlink:href="#asiaPalm" transform="translate(10 201) scale(.64 .48)"/>
 <path fill="#0b4146" d="M0 238Q27 223 43 252Q60 242 94 265T240 289Q387 255 420 260Q457 230 480 237V300H0Z"/>
 <path fill="#102f44" d="M0 260Q41 288 203 297Q422 292 480 254V300H0Z"/>
+</g>
+<g class="asia-night" transform="translate(34 134) scale(.94 1)">
+ <g fill="url(#asiaHalo)">
+  <ellipse cy="19" rx="13" ry="16"/>
+  <ellipse cx="-13.5" cy="17" rx="7" ry="10"/>
+  <ellipse cx="13.5" cy="17" rx="7" ry="10"/>
+ </g>
+ <g fill="url(#asiaLamplight)">
+  <path d="M-4 26V14L0 9 4 14V26Z"/>
+  <path d="M-15 22V13L-13.5 11-12 13V22ZM12 22V13L13.5 11 15 13V22Z"/>
+ </g>
+</g>
 </svg></main>`;
   const compass=home.querySelector('.us-compass');
   compass.onclick=()=>{
