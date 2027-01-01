@@ -209,12 +209,13 @@ const learning=['usa','asia-hybrid','japan','europe-hybrid'].includes(game);
 const kinds={
  message:'通常のお知らせ',install:'ホーム画面への追加手順付き',album:'旅のアルバム',
  video:'旅動画',gifts:'お土産コレクション',wardrobe:'着せ替え',
- records:'みんなの記録',mastery:'習熟度マップ'
+ records:'みんなの記録',mastery:'習熟度マップ',
+ promo_video:'購入版紹介・旅動画',promo_gifts:'購入版紹介・お土産',promo_friends:'購入版紹介・エージェント友達'
 };
 const character=!!titles[game];
 const available=new Set(['message','install','album']);
 if(character||learning)for(const k of ['records','mastery'])available.add(k);
-if(character)for(const k of ['video','gifts','wardrobe'])available.add(k);
+if(character)for(const k of ['video','gifts','wardrobe','promo_video','promo_gifts','promo_friends'])available.add(k);
 const prefix='quiz-news:'+game+':';
 const lastKey=prefix+'last';
 const usedKey=k=>'quiz-feature:'+(k==='album'?'shared':game)+':'+k;
@@ -250,13 +251,36 @@ function storageKey(id,version){
  // The original singleton used the edition alone.
  return prefix+(id===1?'':id+':')+version;
 }
+// Share the interval across character games in this browser. Only count impressions.
+const intervalKey='quiz-news:character:ordinary-left';
+const lastPromoKey='quiz-news:character:last-promo';
+const isPromo=k=>k.startsWith('promo_');
+function remaining(){
+ const value=read(intervalKey);
+ return /^[0-3]$/.test(value)?Number(value):Math.floor(Math.random()*4);
+}
+let ordinaryLeft;
+function recordImpression(){
+ save(lastKey,noticeId);
+ if(character){
+  if(isPromo(live.kind))save(lastPromoKey,noticeId);
+  save(intervalKey,isPromo(live.kind)?3:Math.max(0,ordinaryLeft-1));
+ }
+}
 function pick(items){
  const candidates=items.filter(({id,live:item,edition:v})=>item&&available.has(item.kind)&&
    !(item.kind==='install'&&(standalone()||hasUsed('install')))&&
    !(Number(read(storageKey(id,v)))>Date.now()));
- const fresh=candidates.filter(r=>r.live.kind==='message'||!hasUsed(r.live.kind));
- const pool=fresh.length?fresh:candidates;
- const last=Number(read(lastKey));
+ const promos=candidates.filter(r=>isPromo(r.live.kind));
+ const ordinary=candidates.filter(r=>!isPromo(r.live.kind));
+ ordinaryLeft=remaining();
+ const promote=ordinaryLeft===0&&promos.length>0;
+ const group=promote?promos:ordinary;
+ // Never fill an empty ordinary slot with a purchase suggestion.
+ if(!group.length)return;
+ const last=Number(read(promote?lastPromoKey:lastKey));
+ const fresh=group.filter(r=>!hasUsed(r.live.kind.replace(/^promo_/,'')));
+ const pool=fresh.length?fresh:group;
  const options=pool.length>1?pool.filter(r=>r.id!==last):pool;
  return options[Math.floor(Math.random()*options.length)];
 }
@@ -298,7 +322,7 @@ function tick(){
  }
  banner.hidden=false;
  if(seen!==edition&&banner.getClientRects().length){
-  seen=edition;save(lastKey,noticeId);track('view');
+  seen=edition;recordImpression();track('view');
   clearTimeout(fadeTimer);clearTimeout(hideTimer);
   banner.classList.remove('leaving');
   expires=Date.now()+displayMs;
@@ -386,6 +410,7 @@ async function manage(request){
   publish.disabled=n<12;stop.disabled=!active;
   status.textContent='配信中 '+rows.filter(r=>r.live).length+'件 ／ 登録 '+rows.length+'件';
   tip.textContent=({message:'全ゲーム向け',install:'全ゲーム向け（追加・起動を検知済みの場合は非表示）',album:'全ゲーム向け',records:'みんなの記録があるゲーム向け',mastery:'習熟度マップがあるゲーム向け'}[kind.value]||'キャラクター版5作品向け')+'。'+(kind.value==='message'?'':'未使用の方に優先して表示します。');
+  if(isPromo(kind.value))tip.textContent='キャラクター版5作品向け。購入版紹介は全種類を合わせて約4回に1回表示します。';
   tip.style.cssText='font-size:13px;color:#bfdef6';
  }
  function load(){
