@@ -18,6 +18,29 @@
   };
   const lang=new URLSearchParams(location.search).get('lang')||window.SAO8_LANG||document.documentElement.lang;
   const [title,pattern,edit,save,cancel,close,info,privacy,error]=words[lang]||words.en;
+  const animalText={
+    ja:'アイコンを選ぶ|イヌ|ネコ|ウサギ|パンダ|クマ|キツネ|コアラ|トラ|ライオン|サル|ハムスター|カエル|ブタ|ウシ|ペンギン|ヒヨコ|フクロウ|オオカミ|ネズミ|ドラゴン',
+    en:'Choose an icon|Dog|Cat|Rabbit|Panda|Bear|Fox|Koala|Tiger|Lion|Monkey|Hamster|Frog|Pig|Cow|Penguin|Chick|Owl|Wolf|Mouse|Dragon',
+    'zh-TW':'選擇頭像|狗|貓|兔子|貓熊|熊|狐狸|無尾熊|老虎|獅子|猴子|倉鼠|青蛙|豬|乳牛|企鵝|小雞|貓頭鷹|狼|老鼠|龍',
+    'zh-CN':'选择头像|狗|猫|兔子|熊猫|熊|狐狸|考拉|老虎|狮子|猴子|仓鼠|青蛙|猪|奶牛|企鹅|小鸡|猫头鹰|狼|老鼠|龙',
+    ko:'아이콘 선택|강아지|고양이|토끼|판다|곰|여우|코알라|호랑이|사자|원숭이|햄스터|개구리|돼지|젖소|펭귄|병아리|부엉이|늑대|쥐|용',
+    es:'Elige un icono|Perro|Gato|Conejo|Panda|Oso|Zorro|Koala|Tigre|León|Mono|Hámster|Rana|Cerdo|Vaca|Pingüino|Pollito|Búho|Lobo|Ratón|Dragón',
+    'pt-BR':'Escolha um ícone|Cachorro|Gato|Coelho|Panda|Urso|Raposa|Coala|Tigre|Leão|Macaco|Hamster|Sapo|Porco|Vaca|Pinguim|Pintinho|Coruja|Lobo|Rato|Dragão',
+    fr:'Choisir une icône|Chien|Chat|Lapin|Panda|Ours|Renard|Koala|Tigre|Lion|Singe|Hamster|Grenouille|Cochon|Vache|Manchot|Poussin|Hibou|Loup|Souris|Dragon',
+    de:'Symbol auswählen|Hund|Katze|Kaninchen|Panda|Bär|Fuchs|Koala|Tiger|Löwe|Affe|Hamster|Frosch|Schwein|Kuh|Pinguin|Küken|Eule|Wolf|Maus|Drache',
+    it:'Scegli un’icona|Cane|Gatto|Coniglio|Panda|Orso|Volpe|Koala|Tigre|Leone|Scimmia|Criceto|Rana|Maiale|Mucca|Pinguino|Pulcino|Gufo|Lupo|Topo|Drago',
+    id:'Pilih ikon|Anjing|Kucing|Kelinci|Panda|Beruang|Rubah|Koala|Harimau|Singa|Monyet|Hamster|Katak|Babi|Sapi|Penguin|Anak ayam|Burung hantu|Serigala|Tikus|Naga',
+    vi:'Chọn biểu tượng|Chó|Mèo|Thỏ|Gấu trúc|Gấu|Cáo|Gấu túi|Hổ|Sư tử|Khỉ|Chuột hamster|Ếch|Lợn|Bò sữa|Chim cánh cụt|Gà con|Cú mèo|Sói|Chuột|Rồng'
+  };
+  const [choose,...animalLabels]=(animalText[lang]||animalText.en).split('|');
+  const art=new URL('learner-animals.svg?v=1',document.currentScript.src).href;
+  const animalStyle=`.animal{display:block;flex:none;aspect-ratio:1;background:url("${art}") no-repeat;background-size:500% 400%;pointer-events:none}`;
+  function face(index){
+    const icon=make('b','animal');
+    icon.setAttribute('aria-hidden','true');
+    icon.style.backgroundPosition=(index%5*25)+'% '+Math.floor(index/5)*100/3+'%';
+    return icon;
+  }
   const label=id=>profile.name(id)||pattern.replace('%',id);
   const make=(tag,cls,text)=>{
     const el=document.createElement(tag);
@@ -42,24 +65,27 @@
     const trigger=button('trigger','',show);
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.setAttribute('aria-expanded','false');
-    trigger.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 26" fill="currentColor"><circle cx="14" cy="7" r="6"/><path d="M3 24v-2a11 8 0 0 1 22 0v2Z"/></svg><span></span><i></i>';
+    trigger.innerHTML='<span></span><i></i>';
     tree.append(make('style','',`
-      button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;
+      button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
         color:#143b60;background:linear-gradient(#fffef8,#fff1cb);border:1px solid #bf8b39;
         box-shadow:0 2px 0 #87521d,0 3px 6px #041f3826;cursor:pointer;padding:3px 2px;
         width:100%;box-sizing:border-box;height:var(--h);border-radius:22%;font:750 var(--f)/1.2 system-ui,sans-serif;touch-action:manipulation}
       :host([data-night]) button{color:#fff1c5;background:linear-gradient(#294e70,#10233c);box-shadow:0 2px 0 #725333}
       button:focus-visible{outline:3px solid #17bbd1;outline-offset:2px}
-      svg{height:38%;max-width:64%;color:#187982}
-      :host([data-night]) svg{color:#ffd67e}
+      ${animalStyle}
+      .animal{height:52%}
       span{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
       i{border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
     `),trigger);
     function update(){
       const name=label(profile.id);
       trigger.querySelector('span').textContent=profile.name(profile.id)||(lang==='ja'?name:profile.id);
-      trigger.title=name;
-      trigger.setAttribute('aria-label',title+' · '+name);
+      const index=profile.icon(profile.id);
+      trigger.querySelector('.animal')?.remove();
+      trigger.prepend(face(index));
+      trigger.title=name+' · '+animalLabels[index];
+      trigger.setAttribute('aria-label',title+' · '+trigger.title);
       host.toggleAttribute('data-night',document.documentElement.hasAttribute('data-hybrid-night'));
     }
     function position(){
@@ -97,6 +123,14 @@
       .row.active{background:#d8f1ed;color:#085c56}
       .name{text-align:left;display:flex;align-items:center;padding:6px 8px;gap:6px;overflow-wrap:anywhere}
       .mark{flex:0 0 21px;text-align:center}
+      ${animalStyle}
+      .avatar,.choice{border:1px solid #d6c49c;background:#fff;padding:3px;position:relative}
+      .avatar{width:44px;margin:2px 0 2px 3px;border-radius:50%}
+      .avatar:disabled{opacity:.5}
+      .animals{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+      .choice{aspect-ratio:1;min-width:0;min-height:0;border-radius:12px}
+      .choice[aria-pressed=true]{box-shadow:inset 0 0 0 2px #11746e;background:#d8f1ed;border-color:#11746e}
+      .choice[aria-pressed=true]::after{content:'✓';position:absolute;bottom:-1px;right:-1px;background:#11746e;color:white;border-radius:50%;width:17px;font:700 13px/17px system-ui}
       .pencil{font-size:22px;color:#176774}
       button:disabled{color:#666e76;cursor:default}
       button:enabled:hover{background:#4ba4b329}
@@ -142,6 +176,27 @@
       content.append(field,make('p','',privacy),actions);
       place();field.focus();field.select();
     }
+    function chooseIcon(id){
+      header(choose+' · '+id);
+      const grid=make('div','animals');
+      const selected=profile.icon(id);
+      profile.animals.forEach((animal,index)=>{
+        const option=button('choice','',()=>{
+          if(!profile.setIcon(id,animal))return fail();
+          update();list();
+          content.querySelectorAll('.avatar')['ABCDE'.indexOf(id)].focus();
+        });
+        option.title=animalLabels[index];
+        option.setAttribute('aria-label',option.title);
+        option.setAttribute('aria-pressed',String(index===selected));
+        option.append(face(index));
+        grid.append(option);
+      });
+      const actions=make('div','actions');
+      actions.append(button('',cancel,list));
+      content.append(grid,actions);
+      place();grid.children[selected].focus();
+    }
     function list(){
       header(title);
       for(const id of 'ABCDE'){
@@ -155,7 +210,13 @@
         pick.setAttribute('aria-pressed',String(current));
         const name=locked?pattern.replace('%',id):profile.name(id)?id+' · '+label(id):label(id);
         pick.append(make('span','mark',locked?'🔒':current?'✓':''),make('span','',name));
-        row.append(pick);
+        const avatar=button('avatar','',()=>chooseIcon(id));
+        avatar.disabled=locked;
+        const index=profile.icon(id);
+        avatar.title=choose+' · '+name+' · '+animalLabels[index];
+        avatar.setAttribute('aria-label',avatar.title);
+        avatar.append(face(index));
+        row.append(avatar,pick);
         if(!locked){
           const pen=button('pencil','✎',()=>rename(id));
           pen.setAttribute('aria-label',edit+' · '+name);

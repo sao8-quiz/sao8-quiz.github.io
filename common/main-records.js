@@ -20,6 +20,17 @@ window.studyLearner = (() => {
     location.reload();
     return true;
   }
+  // Store stable IDs, independent of language and display name.
+  const animals=Object.freeze('dog cat rabbit panda bear fox koala tiger lion monkey hamster frog pig cow penguin chick owl wolf mouse dragon'.split(' '));
+  const iconKey=letter=>base+'animal.'+letter;
+  function icon(letter){
+    const index=canUse(letter)?animals.indexOf(read(iconKey(letter))):-1;
+    return index<0?Math.max(0,'ABCDE'.indexOf(letter)):index;
+  }
+  function setIcon(letter,animal){
+    if(!canUse(letter)||!animals.includes(animal))return false;
+    try{localStorage.setItem(iconKey(letter),animal);return true}catch{return false}
+  }
   const nameKey=letter=>base+'name.'+letter;
   function rename(letter,name){
     if(!canUse(letter))return false;
@@ -34,7 +45,7 @@ window.studyLearner = (() => {
     if(window.hybridPurchase?.keys.some(([k])=>k===e.key||e.key===null))location.reload();
   });
   window.addEventListener('pageshow',e=>{if(e.persisted&&id!==active())location.reload()});
-  return Object.freeze({id,key,canUse,select,rename,name:letter=>read(nameKey(letter))});
+  return Object.freeze({id,key,canUse,select,rename,animals,icon,setIcon,name:letter=>read(nameKey(letter))});
 })();
 // The main quiz has its own store, independent of the blank map and user settings.
 window.mainRecords = (() => {
