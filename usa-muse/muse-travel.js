@@ -39,7 +39,7 @@
     const [name,note]=places[index];
     return {name,caption:()=>note,poster:id+'.webp',src:id+'.mp4'};
   }
-  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),trip];
+  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),freeTrip('muse-alaska',12),trip];
   const label=window.mountTravelPlayer({button,trips,locale,list});
   const help={
     ja:'旅動画から行き先を選ぶと、ミューちゃんの旅を楽しめます。',

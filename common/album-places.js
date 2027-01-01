@@ -47,6 +47,10 @@ window.albumPlaces = {
     [
       "ハワイ・ワイキキビーチ",
       "ワイキキビーチはオアフ島の南岸にあります。\n海辺から見えるダイヤモンドヘッドは、火山の噴火でできました。\nハワイ語では「レアヒ（Lēʻahi）」と呼ばれています。"
+    ],
+    [
+      "アラスカ・オーロラ",
+      "アラスカ内陸のフェアバンクスは、オーロラの名所です。\n宇宙から来た電気を帯びた粒子が、上空の酸素や窒素にぶつかると光が生まれます。\n緑の光を放つのは、主に酸素の原子です。"
     ]
   ],
   "en": [
@@ -97,6 +101,10 @@ window.albumPlaces = {
     [
       "Hawaiʻi · Waikīkī Beach",
       "Waikīkī Beach lies on the south shore of Oʻahu.\nThe distinctive ridge you see from the beach is Diamond Head, formed by a volcanic eruption.\nIts Hawaiian name is Lēʻahi."
+    ],
+    [
+      "Alaska · Northern Lights",
+      "Fairbanks, in the heart of Alaska, is a great place to see the northern lights.\nHigh above Earth, charged particles from space strike oxygen and nitrogen, making them glow.\nThe green light comes mainly from oxygen atoms."
     ]
   ],
   "ko": [
@@ -147,6 +155,10 @@ window.albumPlaces = {
     [
       "하와이 · 와이키키 해변",
       "와이키키 해변은 오아후섬 남쪽 해안에 있어요.\n해변에서 보이는 다이아몬드 헤드는 화산 폭발로 생겼어요.\n하와이어로는 레아히(Lēʻahi)라고 불러요."
+    ],
+    [
+      "알래스카의 오로라",
+      "알래스카 내륙의 페어뱅크스는 오로라 명소예요.\n우주에서 온 전하를 띤 입자가 높은 하늘에서 산소나 질소와 충돌하면 빛이 나요.\n초록빛은 주로 산소 원자가 내는 빛이에요."
     ]
   ],
   "zh-TW": [
@@ -197,6 +209,10 @@ window.albumPlaces = {
     [
       "夏威夷・威基基海灘",
       "威基基海灘位於歐胡島南岸。\n從海灘上可以看見鑽石頭山，這座山是由火山噴發形成的。\n當地人用夏威夷語稱它為 Lēʻahi。"
+    ],
+    [
+      "阿拉斯加・極光",
+      "阿拉斯加內陸的費爾班克斯是觀賞極光的好地方。\n來自太空的帶電粒子撞上高空中的氧和氮，就會讓它們發光。\n綠光主要來自氧原子。"
     ]
   ],
   "zh-CN": [
@@ -247,6 +263,10 @@ window.albumPlaces = {
     [
       "夏威夷・威基基海滩",
       "威基基海滩位于瓦胡岛南岸。\n从海滩上能看到钻石头山，它是火山喷发形成的。\n这座山的夏威夷语名字是 Lēʻahi。"
+    ],
+    [
+      "阿拉斯加·极光",
+      "阿拉斯加内陆的费尔班克斯是观赏极光的好地方。\n来自太空的带电粒子撞上高空中的氧和氮，就会让它们发光。\n绿光主要来自氧原子。"
     ]
   ],
   "es": [
@@ -297,6 +317,10 @@ window.albumPlaces = {
     [
       "Hawái · Playa de Waikīkī",
       "La playa de Waikīkī está en la costa sur de Oʻahu.\nDesde la playa se distingue la silueta de Diamond Head, que se formó durante una erupción volcánica.\nSu nombre en hawaiano es Lēʻahi."
+    ],
+    [
+      "Alaska · Auroras boreales",
+      "Fairbanks, en el interior de Alaska, es un lugar ideal para ver auroras boreales.\nEn las capas altas de la atmósfera, las partículas con carga eléctrica que llegan del espacio chocan con el oxígeno y el nitrógeno y los hacen brillar.\nLa luz verde proviene sobre todo de los átomos de oxígeno."
     ]
   ],
   "pt-BR": [
@@ -347,6 +371,10 @@ window.albumPlaces = {
     [
       "Havaí · Praia de Waikīkī",
       "A praia de Waikīkī fica no litoral sul de Oʻahu.\nDa praia, dá para ver o Diamond Head, que se formou durante uma erupção vulcânica.\nEm havaiano, seu nome é Lēʻahi."
+    ],
+    [
+      "Alasca · Aurora boreal",
+      "Fairbanks, no interior do Alasca, é um ótimo lugar para ver a aurora boreal.\nNo alto da atmosfera, partículas eletricamente carregadas vindas do espaço colidem com o oxigênio e o nitrogênio e fazem esses gases brilhar.\nA luz verde vem principalmente dos átomos de oxigênio."
     ]
   ],
   "fr": [
@@ -397,6 +425,10 @@ window.albumPlaces = {
     [
       "Hawaï · Plage de Waikīkī",
       "La plage de Waikīkī se trouve sur la côte sud de l’île d’Oʻahu.\nDepuis la plage, on distingue la silhouette de Diamond Head, né d’une éruption volcanique.\nSon nom hawaïen est Lēʻahi."
+    ],
+    [
+      "Alaska · Aurores boréales",
+      "Fairbanks, au cœur de l’Alaska, est un lieu idéal pour observer les aurores boréales.\nDans la haute atmosphère, des particules chargées venues de l’espace heurtent l’oxygène et l’azote et les font briller.\nLa lumière verte provient surtout des atomes d’oxygène."
     ]
   ],
   "de": [
@@ -447,6 +479,10 @@ window.albumPlaces = {
     [
       "Hawaii · Waikīkī Beach",
       "Der Strand von Waikīkī liegt an der Südküste von Oʻahu.\nVom Strand aus sieht man den Diamond Head, der bei einem Vulkanausbruch entstand.\nAuf Hawaiisch heißt er Lēʻahi."
+    ],
+    [
+      "Alaska · Nordlichter",
+      "In Fairbanks im Landesinneren Alaskas kann man besonders gut Nordlichter beobachten.\nHoch in der Atmosphäre treffen geladene Teilchen aus dem All auf Sauerstoff und Stickstoff und bringen sie zum Leuchten.\nDas grüne Licht stammt vor allem von Sauerstoffatomen."
     ]
   ],
   "it": [
@@ -497,6 +533,10 @@ window.albumPlaces = {
     [
       "Hawaii · Spiaggia di Waikīkī",
       "La spiaggia di Waikīkī si trova sulla costa meridionale di Oʻahu.\nDalla spiaggia si vede il profilo di Diamond Head, che si è formato durante un’eruzione vulcanica.\nIl suo nome hawaiano è Lēʻahi."
+    ],
+    [
+      "Alaska · Aurora boreale",
+      "Fairbanks, nell’entroterra dell’Alaska, è un luogo ideale per osservare l’aurora boreale.\nNell’alta atmosfera, le particelle cariche provenienti dallo spazio urtano l’ossigeno e l’azoto e li fanno brillare.\nLa luce verde proviene soprattutto dagli atomi di ossigeno."
     ]
   ],
   "id": [
@@ -547,6 +587,10 @@ window.albumPlaces = {
     [
       "Hawaii · Pantai Waikīkī",
       "Pantai Waikīkī berada di pesisir selatan Pulau Oʻahu.\nDari pantai ini terlihat Diamond Head yang terbentuk akibat letusan gunung berapi.\nDalam bahasa Hawaii, namanya Lēʻahi."
+    ],
+    [
+      "Alaska · Aurora borealis",
+      "Fairbanks di pedalaman Alaska adalah tempat yang tepat untuk melihat aurora borealis.\nDi lapisan atas atmosfer, partikel bermuatan listrik dari luar angkasa menumbuk oksigen dan nitrogen sehingga keduanya memancarkan cahaya.\nCahaya hijau terutama berasal dari atom oksigen."
     ]
   ],
   "vi": [
@@ -597,6 +641,10 @@ window.albumPlaces = {
     [
       "Hawaii · Bãi biển Waikīkī",
       "Bãi biển Waikīkī nằm ở bờ nam đảo Oʻahu.\nTừ bãi biển, bạn có thể nhìn thấy núi Diamond Head hình thành sau một đợt phun trào núi lửa.\nTrong tiếng Hawaii, ngọn núi này có tên là Lēʻahi."
+    ],
+    [
+      "Alaska · Bắc cực quang",
+      "Fairbanks, nằm sâu trong nội địa Alaska, là nơi lý tưởng để ngắm cực quang.\nỞ tầng cao của khí quyển, các hạt mang điện từ vũ trụ va chạm với ôxy và nitơ, khiến chúng phát sáng.\nÁnh sáng xanh lục chủ yếu do các nguyên tử ôxy phát ra."
     ]
   ]
 };
