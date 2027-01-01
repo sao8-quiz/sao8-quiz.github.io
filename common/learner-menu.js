@@ -41,6 +41,21 @@
     icon.style.backgroundPosition=(index%5*25)+'% '+Math.floor(index/5)*20+'%';
     return icon;
   }
+  const resetText={
+    ja:'完全リセット|このゲームの本編と白地図の学習記録を、全言語分すべて消去します。名前とアイコン、ほかの学習者の記録は残ります。元には戻せません。|記録を消去',
+    en:'Reset all records|Erase this learner’s main quiz and blank map records in all languages for this game? Their name, icon and other learners’ records will stay. This cannot be undone.|Erase records',
+    'zh-TW':'完全重設|要清除此學員在本遊戲所有語言版本中的主測驗和空白地圖紀錄嗎？姓名、頭像和其他學員的紀錄都會保留。此操作無法復原。|清除紀錄',
+    'zh-CN':'完全重置|要清除此学员在本游戏所有语言版本中的主测验和空白地图记录吗？姓名、头像和其他学员的记录会保留。此操作无法撤销。|清除记录',
+    ko:'기록 전체 초기화|이 게임의 모든 언어에서 이 학습자의 본편과 백지도 기록을 삭제할까요? 이름과 아이콘, 다른 학습자의 기록은 유지됩니다. 삭제 후 복구할 수 없습니다.|기록 삭제',
+    es:'Restablecer todo|¿Borrar los registros de este estudiante en el cuestionario principal y el mapa mudo de este juego en todos los idiomas? Se conservarán su nombre, su icono y los registros de los demás. Esta acción es irreversible.|Borrar registros',
+    'pt-BR':'Zerar registros|Apagar os registros deste aluno no quiz principal e no mapa mudo deste jogo em todos os idiomas? O nome, o ícone e os registros dos outros alunos serão mantidos. Não é possível desfazer esta ação.|Apagar registros',
+    fr:'Tout réinitialiser|Effacer les résultats de cet élève pour le quiz principal et la carte muette de ce jeu dans toutes les langues ? Son nom, son icône et les résultats des autres élèves seront conservés. Cette action est irréversible.|Effacer',
+    de:'Alles zurücksetzen|Alle Lernstände dieses Profils im Hauptquiz und auf der stummen Karte dieses Spiels in allen Sprachen löschen? Name, Symbol und die Lernstände anderer Profile bleiben erhalten. Dies lässt sich nicht rückgängig machen.|Daten löschen',
+    it:'Azzera i progressi|Cancellare i progressi di questo studente nel quiz principale e nella carta muta di questo gioco in tutte le lingue? Il nome, l’icona e i progressi degli altri studenti resteranno invariati. L’operazione è irreversibile.|Cancella',
+    id:'Atur ulang semua|Hapus semua catatan pelajar ini untuk kuis utama dan peta buta dalam semua bahasa di game ini? Nama, ikon, dan catatan pelajar lain tetap tersimpan. Tindakan ini tidak dapat dibatalkan.|Hapus catatan',
+    vi:'Đặt lại toàn bộ|Xóa kết quả của người học này trong phần đố chính và bản đồ trống của trò chơi này ở mọi ngôn ngữ? Tên, biểu tượng và kết quả của người học khác vẫn được giữ lại. Không thể hoàn tác.|Xóa kết quả'
+  };
+  const [resetTitle,warning,erase]=(resetText[lang]||resetText.en).split('|');
   const label=id=>profile.name(id)||pattern.replace('%',id);
   const make=(tag,cls,text)=>{
     const el=document.createElement(tag);
@@ -68,10 +83,10 @@
     trigger.innerHTML='<span></span><i></i>';
     tree.append(make('style','',`
       button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
-        color:#143b60;background:linear-gradient(#fffef8,#fff1cb);border:1px solid #bf8b39;
-        box-shadow:0 2px 0 #87521d,0 3px 6px #041f3826;cursor:pointer;padding:3px 2px;
+        color:#143b60;background:linear-gradient(#fffef880,#fff1cb66);border:1px solid #aa783b80;
+        box-shadow:0 1px 3px #041f3814;cursor:pointer;padding:3px 2px;
         width:100%;box-sizing:border-box;height:var(--h);border-radius:22%;font:750 var(--f)/1.2 system-ui,sans-serif;touch-action:manipulation}
-      :host([data-night]) button{color:#fff1c5;background:linear-gradient(#294e70,#10233c);box-shadow:0 2px 0 #725333}
+      :host([data-night]) button{color:#fff1c5;background:linear-gradient(#294e7059,#10233c73);border-color:#ffda8666;box-shadow:0 1px 3px #041f3826}
       button:focus-visible{outline:3px solid #17bbd1;outline-offset:2px}
       ${animalStyle}
       .animal{height:52%}
@@ -140,6 +155,11 @@
       .actions{margin-top:12px}
       .actions button{background:#e7edf2}
       .actions .save{background:#126e6b;color:white}
+      .reset{width:100%;margin-top:14px;background:#fff0f1;color:#a32341;border:1px solid #cd6980}
+      .actions .erase{background:#af2342;color:white}
+      .actions .erase:hover{background:#891732}
+      .target{display:flex;align-items:center;gap:8px;font-weight:bold}
+      .target .animal{width:40px}
       [role=alert]{color:#ae3227}
     `),content);
     function place(){
@@ -173,7 +193,28 @@
       field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)commit()};
       const actions=make('div','actions');
       actions.append(button('',cancel,list),button('save',save,commit));
-      content.append(field,make('p','',privacy),actions);
+      const reset=button('reset',resetTitle,()=>{
+        const previous=[...content.children];
+        header(resetTitle);
+        const target=make('div','target');
+        const saved=label(id);
+        target.append(face(profile.icon(id)),make('span','',profile.name(id)?id+' · '+saved:saved));
+        const buttons=make('div','actions');
+        const back=button('',cancel,()=>{
+          content.replaceChildren(...previous);
+          place();field.focus();
+        });
+        const remove=button('erase',erase,()=>{
+          if(label(id)!==saved||!profile.reset(id))return fail();
+          remove.disabled=true;
+          if(id===profile.id)location.reload();
+          else list();
+        });
+        buttons.append(back,remove);
+        content.append(target,make('p','',warning),buttons);
+        place();back.focus();
+      });
+      content.append(field,make('p','',privacy),actions,reset);
       place();field.focus();field.select();
     }
     function chooseIcon(id){

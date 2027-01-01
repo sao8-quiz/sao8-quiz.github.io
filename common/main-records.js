@@ -12,7 +12,36 @@ window.studyLearner = (() => {
     return paid()&&/^[B-E]$/.test(choice||'')?choice:'A';
   }
   const id=active();
-  const key=k=>id==='A'?k:k+':learner:'+id;
+  const scoped=(k,letter)=>letter==='A'?k:k+':learner:'+letter;
+  const key=k=>scoped(k,id);
+  // Older tabs must never save their in-memory rounds over a fresh start.
+  const revision=letter=>base+'reset.'+letter;
+  const opened=read(revision(id));
+  const current=()=>read(revision(id))===opened;
+  function reset(letter){
+    if(typeof letter!=='string'||!canUse(letter)||!current())return false;
+    const before=[];
+    try{
+      // Empty shared records also prevent importing earlier language-specific saves again.
+      const changes=[
+        [revision(letter),String(Number(read(revision(letter))||0)+1)],
+        [scoped('blank_records_'+game+'_v1',letter),'{}'],
+        [scoped('main_records_'+game+'_v1',letter),JSON.stringify(mainRecords.empty())],
+        [scoped('learning_records_'+game+'_v1',letter),JSON.stringify(learningRecords.empty())]
+      ];
+      for(const [k,value] of changes){
+        const old=localStorage.getItem(k);
+        localStorage.setItem(k,value);
+        before.push([k,old]);
+      }
+    }catch{
+      for(const [k,old] of before.reverse()){
+        try{if(old===null)localStorage.removeItem(k);else localStorage.setItem(k,old)}catch{}
+      }
+      return false;
+    }
+    return true;
+  }
   const canUse=letter=>letter==='A'||(/^[B-E]$/.test(letter)&&paid());
   function select(letter){
     if(!canUse(letter))return false;
@@ -42,10 +71,10 @@ window.studyLearner = (() => {
   }
   // An open tab continues writing its own slot. Invalidate it if the purchase is reset.
   window.addEventListener('storage',e=>{
-    if(window.hybridPurchase?.keys.some(([k])=>k===e.key||e.key===null))location.reload();
+    if(e.key===revision(id)||window.hybridPurchase?.keys.some(([k])=>k===e.key||e.key===null))location.reload();
   });
-  window.addEventListener('pageshow',e=>{if(e.persisted&&id!==active())location.reload()});
-  return Object.freeze({id,key,canUse,select,rename,animals,icon,setIcon,name:letter=>read(nameKey(letter))});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&(id!==active()||!current()))location.reload()});
+  return Object.freeze({id,key,canUse,select,rename,reset,current,animals,icon,setIcon,name:letter=>read(nameKey(letter))});
 })();
 // The main quiz has its own store, independent of the blank map and user settings.
 window.mainRecords = (() => {
@@ -74,8 +103,8 @@ window.mainRecords = (() => {
   function read(k) {
     try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
   }
-  function legacy(prefix) {
-    if(studyLearner.id!=='A')return {get:()=>({}),modes:{},area:'all'};
+  function legacy(prefix,empty) {
+    if(empty||studyLearner.id!=='A')return {get:()=>({}),modes:{},area:'all'};
     const get=name=>read(prefix+name+'_v1')||{};
     let state=get('state');
     if(game==='usa') {
@@ -91,8 +120,8 @@ window.mainRecords = (() => {
     return {get,modes,mode:state.mode||state.currentMode,area:region(typeof selected==='string'?selected:'all')};
   }
   const score=s=>Object.keys(s?.answered||{}).length*10000+(s?.idx||0)+(s?.wrong||s?.miss||0);
-  function migrate() {
-    const [a,b]=prefixes[game].map(legacy);
+  function migrate(empty=false) {
+    const [a,b]=prefixes[game].map(prefix=>legacy(prefix,empty));
     const result={}, modes={};
     // A saved queue, its timer and its answers must move together.
     const regionScore=s=>Math.max(...regionModes.map(m=>score(s.modes[m])));
@@ -153,6 +182,7 @@ window.mainRecords = (() => {
   // The shared object itself is the migration marker, including after a progress reset.
   let records=read(key);
   function persist() {
+    if(!studyLearner.current())return;
     try { localStorage.setItem(key,JSON.stringify(records)); } catch {}
   }
   if(!records) { records=migrate(); persist(); }
@@ -169,7 +199,7 @@ window.mainRecords = (() => {
   window.addEventListener('pageshow',event=>{
     if(event.persisted && JSON.stringify(read(key))!==JSON.stringify(records)) location.reload();
   });
-  return {get,set,region};
+  return {get,set,region,empty:()=>migrate(true)};
 })();
 // Learning editions only: a cumulative, language-independent learning journal.
 // Existing quiz progress, purchases and blank-map records remain untouched.
@@ -244,9 +274,9 @@ window.mainRecords = (() => {
   const copy=o=>JSON.parse(JSON.stringify(o??null));
   const read=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(_){return null;}};
   const stats=()=>({plays:0,clears:0,perfect:0,ms:0,correct:0,wrong:0,last:'',days:{},firstDays:{},states:{}});
-  const seed=()=>({v:1,all:stats(),byMode:{},history:{},active:{},best:{},legacyMap:hybrid?{}:copy(mainRecords.get('mastery')||{})});
+  const seed=(empty=false)=>({v:1,all:stats(),byMode:{},history:{},active:{},best:{},legacyMap:empty||hybrid?{}:copy(mainRecords.get('mastery')||{})});
   let memory=read(key)||seed(),failed=false;
-  const save=d=>{memory=d;try{localStorage.setItem(key,JSON.stringify(d));failed=false;}catch(_){failed=true;}};
+  const save=d=>{if(!studyLearner.current())return;memory=d;try{localStorage.setItem(key,JSON.stringify(d));failed=false;}catch(_){failed=true;}};
   const journal=()=>failed?memory:read(key)||memory;
   if(!read(key))save(memory);
   const stateMap=s=>hybrid?s||{}:s?.states||{};
@@ -328,7 +358,7 @@ window.mainRecords = (() => {
       previous=copy(value);
     }
   };
-  window.learningRecords={get:journal};
+  window.learningRecords={get:journal,empty:()=>seed(true)};
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
   const S='http://www.w3.org/2000/svg',svgEl=(tag,attrs)=>{const n=document.createElementNS(S,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;};
   const pct=(a,b)=>a+b?Math.round(100*a/(a+b)):null;

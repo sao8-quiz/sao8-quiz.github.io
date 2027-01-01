@@ -92,6 +92,7 @@ window.openBlankRecords = (() => {
       }
     } catch { /* Storage can be disabled. The current session still works in memory. */ }
     function save() {
+      if(window.studyLearner?.current?.()===false)return;
       try {
         // A tab left open before a reset must not restore its old copy.
         if(localStorage.getItem(key)===snapshot) {
