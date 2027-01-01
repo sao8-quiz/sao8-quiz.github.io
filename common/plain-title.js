@@ -240,6 +240,37 @@
       <use href="#pt-pine" x="24" y="12"/><use href="#pt-pine" x="341" y="-7"/><use href="#pt-pine" x="315" y="9"/>
       <path d="M-5 145Q115 177 210 161T400 148V190H-5Z"/></g>
     </svg>
+    <svg class="pt-land pt-fireflies" viewBox="0 0 390 190" aria-hidden="true" focusable="false">
+      <style>
+        #plainTitle .pt-fireflies{display:none;filter:none}
+        html[data-hybrid-night] #plainTitle .pt-fireflies{display:block}
+        @keyframes ptDrift{
+          0%,100%{transform:translate(0,0)}
+          27%{transform:translate(var(--dx),-7px)}
+          55%{transform:translate(2px,-12px)}
+          81%{transform:translate(calc(-.6 * var(--dx)),1px)}
+        }
+        @keyframes ptPulse{0%,100%{opacity:.06}38%{opacity:1}64%{opacity:.38}78%{opacity:.52}}
+        @media(prefers-reduced-motion:no-preference){
+          .pt-fireflies g>g{animation:ptDrift var(--period) ease-in-out var(--phase) infinite}
+          .pt-fireflies circle{animation:ptPulse var(--pulse) ease-in-out var(--phase) infinite}
+        }
+      </style>
+      <defs>
+        <radialGradient id="ptGlow">
+          <stop stop-color="#fffed0"/><stop offset=".12" stop-color="#faff8a"/>
+          <stop offset=".23" stop-color="#dfff55" stop-opacity=".68"/>
+          <stop offset=".55" stop-color="#a2ff54" stop-opacity=".19"/>
+          <stop offset="1" stop-color="#99ff49" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      ${[[12,128,6,7,8,3.2,1],[30,155,8,-9,11,4.1,5],[39,115,5,-6,9,3.7,2],
+         [35,179,6,8,13,4.8,7],[351,144,7,7,10,3.8,5],[377,122,5,-7,12,4.6,2],
+         [369,169,8,-10,9,3.9,1],[350,180,5,9,14,4.3,3]].map(([x,y,r,dx,period,pulse,phase])=>
+        `<g transform="translate(${x} ${y})" style="--dx:${dx}px;--period:${period}s;--pulse:${pulse}s;--phase:-${phase}s">
+          <g><circle r="${r}" fill="url(#ptGlow)"/></g>
+        </g>`).join('')}
+    </svg>
     <div class="pt-index" aria-hidden="true"><i></i> JAPAN　/　47 PREFECTURES</div>`;
   var A = ' <span aria-hidden="true">▶︎</span>';
   const english = document.documentElement.lang === "en";

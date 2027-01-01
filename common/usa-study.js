@@ -71,6 +71,39 @@
       <path fill="#132f49" d="M0 120Q87 128 168 148T480 122V165H0"/>
       <path fill="none" stroke="#132f49" stroke-width="8" stroke-linecap="round" d="M36 142V56M36 101Q17 101 17 87V75M36 87Q53 87 53 76V66M454 149V96M454 124Q441 124 441 111"/>
       <path fill="#f8cf88" d="M182 165L267 134 228 165M263 165L274 134 328 165"/>
+    </svg>
+    <svg class="us-land us-headlights" aria-hidden="true" focusable="false" viewBox="0 0 480 165" preserveAspectRatio="none">
+      <style>
+        #usaHome .us-headlights{display:none;filter:none;pointer-events:none}
+        html[data-hybrid-night] #usaHome .us-headlights{display:block}
+        /* The lane runs between the two ochre shoulders toward the lower left. */
+        @keyframes usApproach{
+          0%{transform:translate(268px,137px) scale(.18);opacity:0}
+          12%{opacity:1}
+          70%{transform:translate(251px,158px) scale(.88);opacity:1}
+          82%,100%{transform:translate(238px,174px) scale(1.42);opacity:0}
+        }
+        @media(prefers-reduced-motion:no-preference){
+          .us-headlights .us-car{animation:usApproach 10s cubic-bezier(.48,.1,.76,.52) -5s infinite}
+        }
+      </style>
+      <defs>
+        <radialGradient id="usLamp">
+          <stop stop-color="white"/><stop offset=".2" stop-color="#fff8d2"/>
+          <stop offset=".4" stop-color="#ffe6a0" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#ffbf63" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="usBeam" x2="0" y2="1">
+          <stop stop-color="#fff2bb" stop-opacity=".9"/><stop offset="1" stop-color="#ffda8a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="us-car" transform="translate(256 152) scale(.7)">
+        <path fill="url(#usBeam)" d="M-9 0H-5L-8 22H-37ZM5 0H9L10 22H-17Z" fill-rule="nonzero"/>
+        <path fill="#080f1c" d="M-10 2V-2L-7-3L-3-7H7L10-3V2Z"/>
+        <path fill="#40576e" d="M-5-3L-2-6H6L8-3Z"/>
+        <g fill="url(#usLamp)"><circle cx="-7" r="9"/><circle cx="7" r="9"/></g>
+        <path stroke="#fffdf2" stroke-width="2.4" stroke-linecap="round" d="M-8 0H-6M6 0H8"/>
+      </g>
     </svg></main>`;
   const compass=home.querySelector('.us-compass');
   compass.onclick=()=>{
