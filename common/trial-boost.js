@@ -1243,7 +1243,7 @@
     });
     var ref = document.querySelector(C.frameRefSel);
     var album = ['usa-muse','japan-sana','europe-rock'].includes(C.site) ? giftAlbum(art,giftCatalog) : null;
-    var FIRST = 6000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
+    var FIRST = 15000, SHOW = 9000, GAP = 11000, RATE = /[?&]gift=1/.test(location.search) ? 1 : 0.2;
     var force = (location.search.match(/[?&]friend=(\w+)/)||[])[1];
     var order = papuVisitors(FR()); var s0 = Math.floor(Math.random()*order.length);
     order = order.slice(s0).concat(order.slice(0, s0));
@@ -1268,6 +1268,9 @@
       if(key==="sana") return window.SanaGifts;
     }
     function visit(){
+      var wait=window.quizNews?.friendDelay?.()||0;
+      if(wait>0){schedule(wait);return;}
+      if(title.querySelector('.qs-title-latest:not([hidden])')){schedule(1500);return;}
       if (hidden()) { schedule(GAP); return; }
       var f = order[turn % order.length]; turn++; cur = f;
       var have = gifts.map(function(g){ return g.e; });

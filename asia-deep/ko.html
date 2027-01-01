@@ -6,7 +6,7 @@
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <link rel="stylesheet" href="../common/travel-album.css?v=7">
 <script defer src="../common/album-places.js?v=7"></script>
-<script defer src="../common/announcements.js?v=2"></script>
+<script defer src="../common/announcements.js?v=3"></script>
 <script defer src="../common/travel-album.js?v=17"></script>
 <script defer src="../common/game-navigation.js?v=1"></script>
 <script defer src="../common/pwa-analytics.js?v=1"></script>
@@ -3456,7 +3456,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     {k:"muse",name:"뮤",img:"./series-muse.webp",url:"https://sao8-quiz.github.io/usa-muse/en.html",gifts:[["햄버거 먹을래?🍔","미국의 맛!","🍔","미국 햄버거"],["뉴욕 핫도그🌭","길거리 음식의 정석!","🌭","뉴욕 핫도그"],["도넛 줄게🍩","간식으로 먹어!","🍩","도넛"],["패스! 받아!🏈","미식축구야!","🏈","미식축구공"],["애리조나 선인장🌵","선물이야!","🌵","애리조나 선인장"]],lines:[["안녕, 뮤야🇺🇸","미국 50개 주 어때?"],["캘리포니아에서🏄","서핑할래?"],["뉴욕의 밤🗽","같이 구경하자!"],["그랜드 캐니언🏜","정말 커!"],["하와이 훌라🌺","내가 가르쳐 줄게!"],["50개 주를 다 알아?","뮤와 도전해 봐!"],["텍사스 바비큐🤠","고기 다 익었어!"],["알래스카 오로라✨","보러 갈래?"],["플로리다의 로켓🚀","발사 장면을 보자!"],["안녕, 딥!","미국에 가자🇺🇸"],["딥과 함께","하와이에서 고래를 볼래🐳"],["딥, 저기 봐","자유의 여신상이야🗽"]]},
     {k:"rock",name:"록",img:"./series-rock.webp",url:"https://sao8-quiz.github.io/europe-rock/en.html",gifts:[["프레첼 먹어 봐🥨","독일 빵이야!","🥨","독일 프레첼"],["파리 크루아상🥐","갓 구웠어!","🥐","프랑스 크루아상"],["스위스 치즈🧀","살살 녹아!","🧀","스위스 치즈"],["튤립 줄게🌷","네덜란드 꽃이야!","🌷","튤립"],["경기 시작⚽","축구하자!","⚽","축구공"]],lines:[["안녕! 난 록이야","유럽에도 놀러 와!"],["파리의 크루아상🥐","아침 먹자!"],["스위스 알프스🏔","등산 갈래?"],["젤라토 먹자🍨","이탈리아 본고장의 맛!"],["런던의 시계탑🕰","빅벤 보러 가자!"],["몇 나라나 알아?","록과 도전해 봐!"],["독일의 고성🏰","동화 속 같아!"],["플라멩코를 추자💃","스페인의 열정!"],["네덜란드 풍차🌷","튤립밭으로 가자!"],["딥~!","유럽에 가자!"],["딥과 함께","고성 여행을 하고 싶어🏰"],["딥과 함께","파리에서 멋을 내고 싶어👗"]]}
   ];
-  var FIRST_DELAY=6000, SHOW_MS=9000, GAP_MS=11000, GIFT_RATE=0.2;
+  var FIRST_DELAY=15000, SHOW_MS=9000, GAP_MS=11000, GIFT_RATE=0.2;
   var gifts=[];
   function ga(n,f){ try{ gtag('event',n,{feature:f}); }catch(e){} }
   var art=document.querySelector("#deepTitle .deep-art"), title=document.getElementById("deepTitle"); if(!art||!title) return;
@@ -3476,6 +3476,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
   function hide(){ clearTimeout(hideTimer); if(!box.classList.contains("in")) return; box.classList.remove("in"); box.classList.add("out"); }
   function schedule(ms){ clearTimeout(timer); timer=setTimeout(visit, ms); }
   function visit(){
+    var wait=window.quizNews?.friendDelay?.()||0;
+    if(wait>0){schedule(wait);return;}
+    if(title.querySelector('.qs-title-latest:not([hidden])')){schedule(1500);return;}
     if(title.hidden || document.hidden){ schedule(GAP_MS); return; }
     var f=order[turn%order.length]; turn++; cur=f;
     var have=gifts.map(function(g){return g.e;});

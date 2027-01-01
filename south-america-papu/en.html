@@ -6,7 +6,7 @@
 <script>try{if(localStorage.getItem("sao8_own_visit")==="1")window["ga-disable-G-2HFKTQ0J86"]=true}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-2HFKTQ0J86"></script>
 <link rel="stylesheet" href="../common/travel-album.css?v=7">
 <script defer src="../common/album-places.js?v=7"></script>
-<script defer src="../common/announcements.js?v=2"></script>
+<script defer src="../common/announcements.js?v=3"></script>
 <script defer src="../common/travel-album.js?v=17"></script>
 <script defer src="../common/game-navigation.js?v=1"></script>
 <script defer src="../common/pwa-analytics.js?v=1"></script>
@@ -3397,7 +3397,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
       ["Greece's blue sea🌊","Let's walk the white town!"],
       ["Deeeep!","Let's go to Europe!"],["With you, Papu","I want to tour castles🏰"],["With you, Papu","Let's dress up in Paris👗"]]}
   ];
-  var FIRST_DELAY=6000, SHOW_MS=9000, GAP_MS=11000, GIFT_RATE=0.2;
+  var FIRST_DELAY=15000, SHOW_MS=9000, GAP_MS=11000, GIFT_RATE=0.2;
   var gifts=[];
   function ga(n,f){ try{ gtag('event',n,{feature:f}); }catch(e){} }
   var art=document.querySelector("#deepTitle .deep-art"), title=document.getElementById("deepTitle"); if(!art||!title) return;
@@ -3423,6 +3423,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventLis
     }
   const album=window.deepGiftAlbum?.(art,giftCatalog);
   function visit(){
+    var wait=window.quizNews?.friendDelay?.()||0;
+    if(wait>0){schedule(wait);return;}
+    if(title.querySelector('.qs-title-latest:not([hidden])')){schedule(1500);return;}
     if(title.hidden || document.hidden){ schedule(GAP_MS); return; }
     var f=order[turn%order.length]; turn++; cur=f;
     var have=gifts.map(function(g){return g.e;});
