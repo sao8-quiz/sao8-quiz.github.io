@@ -51,6 +51,10 @@ window.albumPlaces = {
     [
       "アラスカ・オーロラ",
       "アラスカ内陸のフェアバンクスは、オーロラの名所です。\n宇宙から来た電気を帯びた粒子が、上空の酸素や窒素にぶつかると光が生まれます。\n緑の光を放つのは、主に酸素の原子です。"
+    ],
+    [
+      "サンフランシスコ・ゴールデンゲートブリッジ",
+      "1937年に開通したゴールデンゲートブリッジ。\n名前の由来は、橋が架かる「金門海峡」です。\n橋の鮮やかな赤みがかったオレンジ色は、霧の中でも船から見えやすいように選ばれました。"
     ]
   ],
   "en": [
@@ -105,6 +109,10 @@ window.albumPlaces = {
     [
       "Alaska · Northern Lights",
       "Fairbanks, in the heart of Alaska, is a great place to see the northern lights.\nHigh above Earth, charged particles from space strike oxygen and nitrogen, making them glow.\nThe green light comes mainly from oxygen atoms."
+    ],
+    [
+      "San Francisco · Golden Gate Bridge",
+      "The Golden Gate Bridge opened in 1937.\nIt takes its name from the Golden Gate, the strait it spans.\nIts vivid reddish orange was chosen in part to help sailors spot the bridge in the fog."
     ]
   ],
   "ko": [
@@ -159,6 +167,10 @@ window.albumPlaces = {
     [
       "알래스카의 오로라",
       "알래스카 내륙의 페어뱅크스는 오로라 명소예요.\n우주에서 온 전하를 띤 입자가 높은 하늘에서 산소나 질소와 충돌하면 빛이 나요.\n초록빛은 주로 산소 원자가 내는 빛이에요."
+    ],
+    [
+      "샌프란시스코 · 금문교",
+      "금문교는 1937년에 개통했어요.\n다리 이름은 다리가 가로지르는 골든게이트 해협에서 따왔어요.\n선명한 붉은빛이 도는 주황색을 고른 이유 중 하나는 안개 속에서도 배에서 다리를 쉽게 알아볼 수 있기 때문이에요."
     ]
   ],
   "zh-TW": [
@@ -213,6 +225,10 @@ window.albumPlaces = {
     [
       "阿拉斯加・極光",
       "阿拉斯加內陸的費爾班克斯是觀賞極光的好地方。\n來自太空的帶電粒子撞上高空中的氧和氮，就會讓它們發光。\n綠光主要來自氧原子。"
+    ],
+    [
+      "舊金山・金門大橋",
+      "金門大橋於1937年通車。\n橋名來自它所橫跨的金門海峽。\n大橋漆成鮮豔的橘紅色，原因之一是讓船員在霧中也能看清橋身。"
     ]
   ],
   "zh-CN": [
@@ -267,6 +283,10 @@ window.albumPlaces = {
     [
       "阿拉斯加·极光",
       "阿拉斯加内陆的费尔班克斯是观赏极光的好地方。\n来自太空的带电粒子撞上高空中的氧和氮，就会让它们发光。\n绿光主要来自氧原子。"
+    ],
+    [
+      "旧金山·金门大桥",
+      "金门大桥于1937年通车。\n桥名来自它所横跨的金门海峡。\n大桥漆成鲜艳的橘红色，原因之一是让船员在雾中也能看清桥身。"
     ]
   ],
   "es": [
@@ -321,6 +341,10 @@ window.albumPlaces = {
     [
       "Alaska · Auroras boreales",
       "Fairbanks, en el interior de Alaska, es un lugar ideal para ver auroras boreales.\nEn las capas altas de la atmósfera, las partículas con carga eléctrica que llegan del espacio chocan con el oxígeno y el nitrógeno y los hacen brillar.\nLa luz verde proviene sobre todo de los átomos de oxígeno."
+    ],
+    [
+      "San Francisco · Puente Golden Gate",
+      "El puente Golden Gate se inauguró en 1937.\nLleva el nombre del estrecho que cruza.\nUno de los motivos para elegir ese naranja rojizo tan vivo fue que los navegantes pudieran distinguir el puente entre la niebla."
     ]
   ],
   "pt-BR": [
@@ -375,6 +399,10 @@ window.albumPlaces = {
     [
       "Alasca · Aurora boreal",
       "Fairbanks, no interior do Alasca, é um ótimo lugar para ver a aurora boreal.\nNo alto da atmosfera, partículas eletricamente carregadas vindas do espaço colidem com o oxigênio e o nitrogênio e fazem esses gases brilhar.\nA luz verde vem principalmente dos átomos de oxigênio."
+    ],
+    [
+      "São Francisco · Ponte Golden Gate",
+      "A ponte Golden Gate foi inaugurada em 1937.\nSeu nome vem do estreito que ela atravessa.\nUm dos motivos para escolher o tom vibrante de laranja avermelhado foi facilitar a identificação da ponte pelos navegantes em dias de neblina."
     ]
   ],
   "fr": [
@@ -429,6 +457,10 @@ window.albumPlaces = {
     [
       "Alaska · Aurores boréales",
       "Fairbanks, au cœur de l’Alaska, est un lieu idéal pour observer les aurores boréales.\nDans la haute atmosphère, des particules chargées venues de l’espace heurtent l’oxygène et l’azote et les font briller.\nLa lumière verte provient surtout des atomes d’oxygène."
+    ],
+    [
+      "San Francisco · Pont du Golden Gate",
+      "Le pont du Golden Gate a été inauguré en 1937.\nIl porte le nom du détroit qu’il enjambe.\nSa vive couleur rouge orangé a été choisie notamment pour que les marins puissent mieux le distinguer dans le brouillard."
     ]
   ],
   "de": [
@@ -483,6 +515,10 @@ window.albumPlaces = {
     [
       "Alaska · Nordlichter",
       "In Fairbanks im Landesinneren Alaskas kann man besonders gut Nordlichter beobachten.\nHoch in der Atmosphäre treffen geladene Teilchen aus dem All auf Sauerstoff und Stickstoff und bringen sie zum Leuchten.\nDas grüne Licht stammt vor allem von Sauerstoffatomen."
+    ],
+    [
+      "San Francisco · Golden Gate Bridge",
+      "Die Golden Gate Bridge wurde 1937 eröffnet.\nSie trägt den Namen der Meerenge, die sie überspannt.\nDas leuchtende Rotorange wurde auch deshalb gewählt, weil die Brücke so von Schiffen aus im Nebel besser zu sehen ist."
     ]
   ],
   "it": [
@@ -537,6 +573,10 @@ window.albumPlaces = {
     [
       "Alaska · Aurora boreale",
       "Fairbanks, nell’entroterra dell’Alaska, è un luogo ideale per osservare l’aurora boreale.\nNell’alta atmosfera, le particelle cariche provenienti dallo spazio urtano l’ossigeno e l’azoto e li fanno brillare.\nLa luce verde proviene soprattutto dagli atomi di ossigeno."
+    ],
+    [
+      "San Francisco · Golden Gate Bridge",
+      "Il Golden Gate Bridge è stato inaugurato nel 1937.\nPrende il nome dallo stretto che attraversa.\nIl vivace colore arancione tendente al rosso è stato scelto anche per rendere il ponte più visibile ai marinai nella nebbia."
     ]
   ],
   "id": [
@@ -591,6 +631,10 @@ window.albumPlaces = {
     [
       "Alaska · Aurora borealis",
       "Fairbanks di pedalaman Alaska adalah tempat yang tepat untuk melihat aurora borealis.\nDi lapisan atas atmosfer, partikel bermuatan listrik dari luar angkasa menumbuk oksigen dan nitrogen sehingga keduanya memancarkan cahaya.\nCahaya hijau terutama berasal dari atom oksigen."
+    ],
+    [
+      "San Francisco · Jembatan Golden Gate",
+      "Jembatan Golden Gate dibuka pada tahun 1937.\nNamanya diambil dari nama selat yang dilintasinya.\nWarna jingga kemerahan yang cerah dipilih antara lain agar para pelaut lebih mudah melihat jembatan saat berkabut."
     ]
   ],
   "vi": [
@@ -645,6 +689,10 @@ window.albumPlaces = {
     [
       "Alaska · Bắc cực quang",
       "Fairbanks, nằm sâu trong nội địa Alaska, là nơi lý tưởng để ngắm cực quang.\nỞ tầng cao của khí quyển, các hạt mang điện từ vũ trụ va chạm với ôxy và nitơ, khiến chúng phát sáng.\nÁnh sáng xanh lục chủ yếu do các nguyên tử ôxy phát ra."
+    ],
+    [
+      "San Francisco · Cầu Cổng Vàng",
+      "Cầu Cổng Vàng được khánh thành năm 1937.\nTên cầu bắt nguồn từ tên eo biển mà cầu bắc qua.\nMột trong những lý do người ta chọn màu cam đỏ rực rỡ là để các thủy thủ dễ nhận ra cây cầu trong sương mù."
     ]
   ]
 };

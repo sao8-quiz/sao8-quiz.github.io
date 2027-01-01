@@ -23,7 +23,7 @@
     fr:['Précédente','Suivante'],de:['Zurück','Weiter'],it:['Precedente','Successiva'],
     id:['Sebelumnya','Berikutnya'],vi:['Ảnh trước','Ảnh sau']
   }[lang];
-  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki','muse-alaska'];
+  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki','muse-alaska','muse-golden-gate'];
   // The event name identifies the trip even without custom dimensions in GA4.
   function track(action,id,params={}){
     if(action==='album_open')window.quizNews?.used?.('album');
