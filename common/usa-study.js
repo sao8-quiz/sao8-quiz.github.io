@@ -813,7 +813,8 @@
  const dir=location.pathname.split('/')[1].replace(/-en$/,'');
  if(!['japan','usa','europe-hybrid','asia','europe'].includes(dir))return;
  const en=document.documentElement.lang.startsWith('en');
- const tw=!en&&new URLSearchParams(location.search).get('lang')==='zh-TW';
+ const locale=new URLSearchParams(location.search).get('lang');
+ const tw=!en&&locale==='zh-TW';
  const single=dir==='asia'||dir==='europe';
  const next=tw?'ja':en||single?'zh-TW':'en';
  const name={ja:'日本語',en:'English','zh-TW':'繁體中文'}[next];
@@ -835,7 +836,7 @@
    a.textContent=map?{ja:'日',en:'EN','zh-TW':'繁中'}[next]:(a.matches('.us-top a')?'◎ ':'🌐 ')+name;
  }
  const badge=document.querySelector('.us-top b');
- if(badge)badge.textContent='★ JA / EN / 繁中 ★';
+ if(badge && locale && locale!=='ja' && locale!=='en')badge.textContent='★ JA / EN / 繁中 ★';
  if(!tw)return;
  const install=document.createElement('script');install.src='../common/plain-tw-install.js?v=1';install.async=false;document.head.append(install);
  const script=document.createElement('script');
