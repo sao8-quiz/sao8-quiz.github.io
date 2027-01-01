@@ -320,12 +320,14 @@
     if(list){
       queueMicrotask(()=>{
         const label=button.firstElementChild;
-        const second=lang==='ja'?'旅のアルバム':short;
+        const journal={
+          ja:'旅の記録',en:'Travel log',ko:'여행 기록','zh-TW':'旅行紀錄','zh-CN':'旅行记录',
+          es:'Mis viajes','pt-BR':'Viagens',fr:'Voyages',de:'Reisen',it:'Viaggi',id:'Catatan',vi:'Nhật ký'
+        }[lang];
         button.classList.add('ta-launch');
-        const first=label.textContent;
-        label.textContent=first+'\n'+second;
-        label.style.fontSize=(Math.max(first.length,second.length)>13?'1.94':first.length>8?'2.22':'2.88')+'cqw';
-        button.setAttribute('aria-label',first+' / '+second);
+        label.textContent=journal;
+        label.style.fontSize=(lang==='ja'?3.65:journal.length>8?2.8:3.2)+'cqw';
+        button.setAttribute('aria-label',journal);
       });
       const tabs=el('div',null,'ta-tabs');
       list.prepend(tabs);
