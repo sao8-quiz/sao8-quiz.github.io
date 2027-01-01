@@ -26,6 +26,8 @@
   const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki'];
   // The event name identifies the trip even without custom dimensions in GA4.
   function track(action,id,params={}){
+    if(action==='album_open')window.quizNews?.used?.('album');
+    if(action==='video_start')window.quizNews?.used?.('video');
     if(location.hostname!=='sao8-quiz.github.io' || window.top!==window)return;
     const tag='G-2HFKTQ0J86';
     if(window['ga-disable-'+tag] || (id && !ids.includes(id)))return;

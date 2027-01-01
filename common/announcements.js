@@ -118,6 +118,7 @@ button:hover{filter:brightness(.94)}
 :host(.hero) .card button:first-child{min-width:0;height:100%;padding:0 2.8cqw 1cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;font-size:3.85cqw;line-height:1.2}
 :host(.hero) .card strong{display:flex;align-items:center;justify-content:center;background:#091f3ff5;border-bottom:1px solid #f8ce7755;width:calc(100% + 5.6cqw);height:9cqw;flex:none;margin-top:-1px;font-size:3.75cqw;letter-spacing:.05em}
 :host(.hero) .card span{display:-webkit-box;text-wrap:balance;margin:auto 0;-webkit-line-clamp:3}
+:host(.hero) .card small{color:#d0e8ff;font-weight:500;font-size:3.15cqw;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2cqw;text-wrap:pretty}
 :host(.hero) .card .icons{display:flex;width:100%;margin:0 0 1.4cqw;gap:1.5%;justify-content:space-between}
 :host(.hero) .card img{width:9.65%;box-shadow:0 0 0 1px #fff4}
 :host(.hero) .x{position:absolute;top:0;right:0;width:11cqw;height:9cqw;min-height:0;color:#ffde93;font-size:5cqw!important}
@@ -181,14 +182,14 @@ function detail(item,l){
  }
  c.append(button(close,()=>d.close(),'gold'));d.showModal();return d;
 }
-let live,edition,seen,manager,preview,until=0,expires=0,fadeTimer,hideTimer,generation=0;
+let noticeId,live,edition,seen,manager,preview,until=0,expires=0,fadeTimer,hideTimer,generation=0;
 function track(name){
  try{
   const tag='G-2HFKTQ0J86';
-  if(!window['ga-disable-'+tag]&&localStorage.sao8_own_visit!=='1')window.gtag?.('event','notice_'+name,{send_to:tag,game_id:game,game_language:locale(),notice_edition:edition,notice_kind:live.kind});
+  if(!window['ga-disable-'+tag]&&localStorage.sao8_own_visit!=='1')window.gtag?.('event','notice_'+name,{send_to:tag,game_id:game,game_language:locale(),notice_id:noticeId,notice_edition:edition,notice_kind:live.kind});
  }catch{}
 }
-const key=()=> 'quiz-news:'+game+':'+edition;
+const key=()=>storageKey(noticeId,edition);
 function quiet(){
  expires=0;until=Date.now()+7*86400000;banner.hidden=true;
  try{localStorage.setItem(key(),String(until))}catch{}
@@ -204,6 +205,60 @@ document.addEventListener('click',event=>{
  if(event.target.closest?.('button,a,[role=button]')){expires=0;banner.hidden=true}
 },true);
 const learning=['usa','asia-hybrid','japan','europe-hybrid'].includes(game);
+const kinds={
+ message:'通常のお知らせ',install:'ホーム画面への追加手順付き',album:'旅のアルバム',
+ video:'旅動画',gifts:'お土産コレクション',wardrobe:'着せ替え',
+ records:'みんなの記録',mastery:'習熟度マップ'
+};
+const character=!!titles[game];
+const available=new Set(['message','install','album']);
+if(character||learning)for(const k of ['records','mastery'])available.add(k);
+if(character)for(const k of ['video','gifts','wardrobe'])available.add(k);
+const prefix='quiz-news:'+game+':';
+const lastKey=prefix+'last';
+const usedKey=k=>'quiz-feature:'+(k==='album'?'shared':game)+':'+k;
+function read(k){try{return localStorage.getItem(k)}catch{return null}}
+function save(k,value){try{localStorage.setItem(k,String(value))}catch{}}
+function used(k){if(available.has(k))save(usedKey(k),1)}
+const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)').matches;
+if(standalone())used('install');
+window.addEventListener('appinstalled',()=>{used('install');if(live?.kind==='install'){expires=0;banner.hidden=true}});
+const featureSelectors={
+ wardrobe:'#closet[open],#sanaCloset[open],#rockWardrobeDialog[open],#deepCloset[open]',
+ records:'#muSharedDialog[open]',
+ mastery:'[data-record-panel="map"][aria-pressed="true"],#masteryOverlay:not([hidden]).active,#learningRecordDialog[open] [data-view="map"][aria-pressed="true"]',
+ gifts:'#muGifts[open],#muGiftOpen[aria-expanded="true"]'
+};
+function checkFeatures(){
+ for(const [k,selector] of Object.entries(featureSelectors)){
+  if(available.has(k)&&document.querySelector(selector))used(k);
+ }
+}
+document.addEventListener('toggle',checkFeatures,true);
+document.addEventListener('click',e=>{
+ if(e.target.closest?.('#masteryBtn,[data-record-panel="map"],.lr-tabs [data-view="map"],#muGiftOpen')){
+  used(e.target.closest('#muGiftOpen')?'gifts':'mastery');
+ }
+ if(e.target.closest?.('button,summary,[role=button]'))setTimeout(checkFeatures,0);
+},true);
+function hasUsed(k){
+ if(read(usedKey(k)))return true;
+ return k==='install'&&!!read('sao8.pwa.v1.'+game+'.launch');
+}
+function storageKey(id,version){
+ // The original singleton used the edition alone.
+ return prefix+(id===1?'':id+':')+version;
+}
+function pick(items){
+ const candidates=items.filter(({id,live:item,edition:v})=>item&&available.has(item.kind)&&
+   !(item.kind==='install'&&(standalone()||hasUsed('install')))&&
+   !(Number(read(storageKey(id,v)))>Date.now()));
+ const fresh=candidates.filter(r=>r.live.kind==='message'||!hasUsed(r.live.kind));
+ const pool=fresh.length?fresh:candidates;
+ const last=Number(read(lastKey));
+ const options=pool.length>1?pool.filter(r=>r.id!==last):pool;
+ return options[Math.floor(Math.random()*options.length)];
+}
 function tick(){
  const now=Date.now();if(!live||(seen===edition&&now>=expires)){banner.hidden=true;return}const l=locale();
  const title=document.querySelector(titles[game]||'#plainTitle,#usaHome');
@@ -219,7 +274,9 @@ function tick(){
   const menu=art.querySelector('.deep-menu,.muse-splash-menu,.rock-splash-menu,.sana-splash-menu');
   if(!menu||!art.clientHeight)return hide();
   const frame=art.getBoundingClientRect();
-  const top=(menu.getBoundingClientRect().bottom-frame.top)/frame.height*100;
+  // Several titles split the start buttons and the last row across separate menus.
+  const bottom=Math.max(menu.getBoundingClientRect().bottom,art.querySelector('#muGiftOpen')?.getBoundingClientRect().bottom||0);
+  const top=Math.max(75.5,(bottom-frame.top)/frame.height*100);
   if(banner.parentNode!==art){
    banner.classList.add('hero');
    banner.style.cssText='position:absolute;z-index:12;inset:auto 3.5% 2%';
@@ -231,15 +288,16 @@ function tick(){
   if(!title&&anchor){banner.style.cssText='display:block;margin:4px auto;width:96%';anchor.before(banner)}
   else {banner.style.cssText='position:fixed;top:33vh;left:3%;width:94%;z-index:99999';document.body.append(banner)}
  }
- if(banner.lang!==l||banner.dataset.edition!==String(edition)){
+ if(banner.lang!==l||banner.dataset.edition!==String(edition)||banner.dataset.notice!==String(noticeId)){
+  banner.dataset.notice=noticeId;
   banner.lang=l;banner.dataset.edition=edition;
   open.replaceChildren(el('strong','📢 '+guide[l][0]),el('span',live.copy[l][0]));
-  if(art&&live.kind==='install')open.append(iconRow());
+  if(art)open.append(live.kind==='install'?iconRow():el('small',live.copy[l][1]));
   dismiss.ariaLabel=guide[l][1];
  }
  banner.hidden=false;
  if(seen!==edition&&banner.getClientRects().length){
-  seen=edition;track('view');
+  seen=edition;save(lastKey,noticeId);track('view');
   clearTimeout(fadeTimer);clearTimeout(hideTimer);
   banner.classList.remove('leaving');
   expires=Date.now()+8000;
@@ -248,14 +306,24 @@ function tick(){
  }
 }
 function apply(row){
- generation++;live=row.live;edition=row.edition;until=0;
- try{until=Number(localStorage.getItem(key()))||0}catch{}
+ generation++;
+ const items=row.items||[{...row,id:1}];
+ // Background refresh may withdraw an announcement but never start a second one.
+ if(seen!==undefined){
+  if(!items.some(r=>r.id===noticeId&&r.edition===edition&&r.live)){live=null;banner.hidden=true}
+  return;
+ }
+ const selected=pick(items);
+ live=selected?.live;
+ if(!live){banner.hidden=true;return}
+ noticeId=selected.id;edition=selected.edition;
+ until=Number(read(key()))||0;
  tick();
 }
 async function refresh(){
  const token=++generation;
  try{
-  const r=await fetch(api+'?notice=1',{headers,credentials:'omit',cache:'no-store'});
+  const r=await fetch(api+'?notice=2',{headers,credentials:'omit',cache:'no-store'});
   if(!r.ok)return;
   const row=await r.json();if(token===generation)apply(row);
  }catch{}
@@ -266,20 +334,45 @@ async function manage(request){
  manager=d;d.showModal();tick();
  const status=el('div','読み込み中…'),form=el('fieldset'),message=el('output');
  c.append(status,form,message);message.setAttribute('aria-live','polite');
- let revision,draft,active,dirty=false;
+ let id=0,revision=0,draft,active,dirty=false,rows=[];
+ const picker=field('登録済みのお知らせ','select');
+ const add=button('＋ 新規作成',()=>{
+  if(!discard())return;
+  selectRow(null);dirty=true;
+  message.textContent='保存または配信すると、新しいお知らせが追加されます。';
+ });
+ form.append(add);
+ function selectRow(row){
+  id=row?.id||0;revision=row?.revision||0;active=row?.live||null;dirty=false;
+  draft=row?structuredClone(row.draft):{kind:'message',copy:Object.fromEntries(languages.map(l=>[l,['','']]))};
+  language.value='ja';message.textContent='';
+  picker.replaceChildren();
+  if(!id)picker.add(new Option('新規のお知らせ','0'));
+  for(const r of rows){
+   const label=r.draft.copy.ja[0]||r.live?.copy.ja[0]||'無題';
+   const state=r.live?'配信中':r.edition?'停止中':'下書き';
+   picker.add(new Option('［'+state+'］'+label,r.id));
+  }
+  picker.value=String(id);load();
+ }
+ picker.onchange=()=>{
+  if(!discard()){picker.value=String(id);return}
+  selectRow(rows.find(r=>r.id===Number(picker.value)));
+ };
  const names=['日本語','English','繁體中文','简体中文','한국어','Español','Português (Brasil)','Français','Deutsch','Italiano','Bahasa Indonesia','Tiếng Việt'];
  function field(label,tag){
   const wrap=el('label',label),control=el(tag);wrap.append(control);form.append(wrap);return control;
  }
  const kind=field('案内の種類','select');
- kind.add(new Option('通常のお知らせ','message'));kind.add(new Option('ホーム画面への追加手順付き','install'));
+ for(const [value,label] of Object.entries(kinds))kind.add(new Option(label,value));
+ const tip=el('div');form.append(tip);
  const language=field('配信言語','select');
  languages.forEach((l,i)=>language.add(new Option(names[i],l)));
  const title=field('見出し（100文字まで）','input'),body=field('本文（600文字まで）','textarea');
  title.maxLength=100;body.maxLength=600;body.rows=5;
  const footer=el('footer'),count=el('p');
  form.append(count,footer);
- const publish=button('全ゲームに配信',()=>submit('publish'),'gold');
+ const publish=button('このお知らせを配信',()=>submit('publish'),'gold');
  const stop=button('配信停止',()=>submit('stop'));
  function update(){
   let n=0;
@@ -290,7 +383,9 @@ async function manage(request){
   });
   count.textContent=n+' / 12 言語 入力済み'+(n<12?'（全言語を入力すると配信できます）':'');
   publish.disabled=n<12;stop.disabled=!active;
-  status.textContent=active?'配信中 ／ '+active.copy.ja[0]:'現在は配信していません';
+  status.textContent='配信中 '+rows.filter(r=>r.live).length+'件 ／ 登録 '+rows.length+'件';
+  tip.textContent=({message:'全ゲーム向け',install:'全ゲーム向け（追加・起動を検知済みの場合は非表示）',album:'全ゲーム向け',records:'みんなの記録があるゲーム向け',mastery:'習熟度マップがあるゲーム向け'}[kind.value]||'キャラクター版5作品向け')+'。'+(kind.value==='message'?'':'未使用の方に優先して表示します。');
+  tip.style.cssText='font-size:13px;color:#bfdef6';
  }
  function load(){
   kind.value=draft.kind;
@@ -306,21 +401,27 @@ async function manage(request){
  d.querySelector('.x').onclick=()=>{if(discard())d.close()};
  footer.append(button('プレビュー',()=>{preview=detail(draft,language.value)}),
   button('下書き保存',()=>submit('draft')),publish,stop,
-  button('新規作成',()=>{
-   if(!discard())return;
-   draft={kind:'message',copy:Object.fromEntries(languages.map(l=>[l,['','']]))};
-   dirty=true;language.value='ja';message.textContent='保存すると既存の下書きを置き換えます。配信中の内容は変わりません。';load();
-  }),button('再読み込み',()=>{if(discard())submit('read')}));
+  button('再読み込み',()=>{if(discard())submit('read')}));
  async function submit(action){
-  if(action==='publish'&&!confirm('全ゲームの配信内容をこの12言語の原稿に切り替えますか？'))return;
-  if(action==='stop'&&!confirm('全ゲームへの配信を停止しますか？'))return;
+  if(action==='publish'&&!confirm('このお知らせを対象ゲームに12言語で配信しますか？ 他のお知らせの配信は続きます。'))return;
+  if(action==='stop'&&!confirm('このお知らせだけ配信を停止しますか？'))return;
   form.disabled=true;message.textContent='通信中…';
   try{
-   const row=await request({action,revision,...(['publish','draft'].includes(action)?{draft}:{})});
+   const row=await request({action,multi:true,id,revision,...(['publish','draft'].includes(action)?{draft}:{})});
    if(!d.open)return;
-   revision=row.revision;active=row.live;
-   if(action!=='stop'){draft=structuredClone(row.draft);dirty=false}
-   apply(row);load();form.hidden=false;
+   if(action==='read'){
+    if(!Array.isArray(row.items))throw Error('update required');
+    rows=row.items;selectRow(rows.find(r=>r.id===id)||rows[0]);
+   }else{
+    if(!row.id)throw Error('missing id');
+    const previous=rows.findIndex(r=>r.id===row.id);
+    if(previous<0)rows.push(row);else rows[previous]=row;
+    const pending=action==='stop'&&dirty?draft:null,l=language.value;
+    selectRow(row);language.value=l;
+    if(pending){draft=pending;dirty=true}
+    load();
+   }
+   apply({items:rows});form.hidden=false;
    message.textContent={read:'',draft:'下書きを保存しました。',publish:'配信を開始しました。',stop:'配信を停止しました。'+(dirty?' 編集内容は未保存です。':'')}[action];
   }catch(e){
    if(action==='read'&&!draft)status.textContent='読み込めませんでした。閉じてもう一度お試しください。';
@@ -330,7 +431,7 @@ async function manage(request){
  }
  form.hidden=true;await submit('read');
 }
-window.quizNews={manage,closeManager(){preview?.close();manager?.close()}};
+window.quizNews={manage,used,closeManager(){preview?.close();manager?.close()}};
 refresh();setInterval(tick,700);
 setInterval(()=>{if(!document.hidden)refresh()},300000);
 })();
