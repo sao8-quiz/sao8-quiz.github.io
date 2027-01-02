@@ -63,6 +63,10 @@ window.albumPlaces = {
     [
       "ラスベガス・夢の一夜",
       "ミューちゃんとロックちゃんがネバダ州のラスベガスへ！\n大通り「ストリップ」には個性豊かなホテルが並びます。\nベラージオの湖では、音楽に合わせて噴水が踊ります。"
+    ],
+    [
+      "ウィスコンシン州・クランベリー収穫体験",
+      "ミューちゃんとパプちゃんが訪れたウィスコンシン州は、クランベリーの生産量が全米一。\n水を使って収穫するときは、畑に水を張って実を枝から外します。\n実の中には空気の入った小さな部屋があるので、水に浮いて集めやすくなります。"
     ]
   ],
   "en": [
@@ -129,6 +133,10 @@ window.albumPlaces = {
     [
       "Las Vegas · A Night to Remember",
       "Mu and Rock visit Las Vegas, Nevada!\nThe Strip is lined with hotels, each with its own distinctive style.\nOn Lake Bellagio, the fountains dance to music."
+    ],
+    [
+      "Wisconsin · Cranberry Harvest",
+      "Mu and Papu visit Wisconsin, the top cranberry producer in the US.\nFor a wet harvest, growers flood the beds and loosen the berries from the vines.\nTiny air pockets inside each berry help it float, making it easy to gather."
     ]
   ],
   "ko": [
@@ -195,6 +203,10 @@ window.albumPlaces = {
     [
       "라스베이거스 · 꿈같은 하룻밤",
       "뮤와 록이 네바다주 라스베이거스에 왔어요!\n스트립 거리에는 저마다 개성 넘치는 호텔이 늘어서 있어요.\n벨라지오 호수에서는 분수가 음악에 맞춰 춤을 춰요."
+    ],
+    [
+      "위스콘신주 · 크랜베리 수확 체험",
+      "뮤와 파푸가 찾아간 위스콘신주는 미국에서 크랜베리를 가장 많이 생산해요.\n물로 수확할 때는 밭에 물을 채우고 줄기에서 열매를 떼어 내요.\n열매 속 작은 공간에 공기가 들어 있어 물에 둥둥 뜨기 때문에 모으기 쉬워요."
     ]
   ],
   "zh-TW": [
@@ -261,6 +273,10 @@ window.albumPlaces = {
     [
       "拉斯維加斯・夢幻之夜",
       "Mu 和 Rock 來到內華達州的拉斯維加斯！\n拉斯維加斯大道兩旁的飯店各具特色。\n百樂宮飯店前的湖上，噴泉隨著音樂翩翩起舞。"
+    ],
+    [
+      "威斯康辛州・採收蔓越莓",
+      "Mu 和帕普來到美國蔓越莓產量最高的威斯康辛州。\n採用水收法時，農人會先把田裡灌滿水，再讓果實脫離藤蔓。\n果實裡有充滿空氣的小空腔，因此會浮在水面上，方便集中採收。"
     ]
   ],
   "zh-CN": [
@@ -327,6 +343,10 @@ window.albumPlaces = {
     [
       "拉斯维加斯・梦幻之夜",
       "Mu 和 Rock 来到了内华达州的拉斯维加斯！\n拉斯维加斯大道两旁的酒店各具特色。\n百乐宫酒店前的湖面上，喷泉随着音乐翩翩起舞。"
+    ],
+    [
+      "威斯康星州・体验蔓越莓采收",
+      "Mu 和帕普来到了美国蔓越莓产量最高的威斯康星州。\n采用水收法时，农户会先往田里灌水，再让果实从藤蔓上脱落。\n果实内部有充满空气的小空腔，所以能浮在水面上，便于集中采收。"
     ]
   ],
   "es": [
@@ -393,6 +413,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Una noche de ensueño",
       "¡Mu y Rock visitan Las Vegas, en Nevada!\nA lo largo del Strip se alzan hoteles con estilos muy distintos.\nEn el lago del Bellagio, las fuentes bailan al ritmo de la música."
+    ],
+    [
+      "Wisconsin · Cosecha de arándanos rojos",
+      "Mu y Papu visitan Wisconsin, el mayor productor de arándanos rojos de EE. UU.\nEn la cosecha en húmedo, los agricultores inundan los campos y desprenden los frutos de las plantas.\nLas pequeñas bolsas de aire de los frutos hacen que floten y facilitan su recogida."
     ]
   ],
   "pt-BR": [
@@ -459,6 +483,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Uma noite dos sonhos",
       "Mu e Rock visitam Las Vegas, em Nevada!\nOs hotéis da Strip têm estilos bem diferentes entre si.\nNo lago do Bellagio, as fontes dançam ao som da música."
+    ],
+    [
+      "Wisconsin · Colheita de cranberries",
+      "Mu e Papu visitam Wisconsin, o maior produtor de cranberries dos EUA.\nNa colheita úmida, os agricultores inundam os canteiros e soltam os frutos das plantas.\nPequenas bolsas de ar fazem os frutos boiarem, o que facilita a coleta."
     ]
   ],
   "fr": [
@@ -525,6 +553,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Une nuit de rêve",
       "Mu et Rock découvrent Las Vegas, dans le Nevada !\nSur le Strip, chaque hôtel a son propre style.\nSur le lac du Bellagio, les fontaines dansent au rythme de la musique."
+    ],
+    [
+      "Wisconsin · Récolte des canneberges",
+      "Mu et Papu visitent le Wisconsin, premier producteur de canneberges des États-Unis.\nPour la récolte en eau, on inonde les parcelles et on détache les fruits des plants.\nDe petites poches d’air font flotter les fruits, ce qui permet de les rassembler facilement."
     ]
   ],
   "de": [
@@ -591,6 +623,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Eine traumhafte Nacht",
       "Mu und Rock besuchen Las Vegas in Nevada!\nEntlang des Strips reiht sich ein Hotel ans nächste, jedes mit seinem eigenen Stil.\nAuf dem See vor dem Bellagio tanzen die Wasserfontänen zur Musik."
+    ],
+    [
+      "Wisconsin · Cranberry-Ernte",
+      "Mu und Papu besuchen Wisconsin. Hier wachsen die meisten Cranberrys der USA.\nBei der Nassernte werden die Felder geflutet und die Beeren von den Pflanzen gelöst.\nDank kleiner Luftkammern schwimmen die Beeren an der Oberfläche und lassen sich leicht einsammeln."
     ]
   ],
   "it": [
@@ -657,6 +693,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Una notte da sogno",
       "Mu e Rock visitano Las Vegas, in Nevada!\nLungo la Strip si susseguono alberghi dagli stili più diversi.\nSul lago del Bellagio le fontane danzano a ritmo di musica."
+    ],
+    [
+      "Wisconsin · Raccolta dei mirtilli rossi",
+      "Mu e Papu visitano il Wisconsin, il maggior produttore di mirtilli rossi americani degli Stati Uniti.\nPer la raccolta in acqua, si allagano i campi e si staccano i frutti dalle piante.\nPiccole sacche d’aria fanno galleggiare i frutti, che così sono facili da radunare."
     ]
   ],
   "id": [
@@ -723,6 +763,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Malam Istimewa",
       "Mu dan Rock berkunjung ke Las Vegas, Nevada!\nDi sepanjang Strip berjajar hotel dengan gaya yang berbeda-beda.\nDi danau depan Bellagio, air mancur menari mengikuti irama musik."
+    ],
+    [
+      "Wisconsin · Panen kranberi",
+      "Mu dan Papu mengunjungi Wisconsin, penghasil kranberi terbesar di AS.\nSaat memanen dengan metode basah, petani menggenangi lahan lalu melepaskan buah dari tangkainya.\nRongga kecil berisi udara membuat buah mengapung sehingga mudah dikumpulkan."
     ]
   ],
   "vi": [
@@ -789,6 +833,10 @@ window.albumPlaces = {
     [
       "Las Vegas · Một đêm như mơ",
       "Mu và Rock đến Las Vegas, bang Nevada!\nDọc đại lộ Strip là những khách sạn mang phong cách riêng.\nTrên hồ trước khách sạn Bellagio, những tia nước nhảy múa theo điệu nhạc."
+    ],
+    [
+      "Wisconsin · Thu hoạch nam việt quất",
+      "Mu và Papu đến Wisconsin, bang trồng nhiều nam việt quất nhất nước Mỹ.\nKhi thu hoạch bằng phương pháp ngập nước, nông dân cho nước vào ruộng rồi đánh cho quả rời khỏi cây.\nNhững khoang nhỏ chứa không khí bên trong giúp quả nổi lên mặt nước nên rất dễ gom lại."
     ]
   ]
 };

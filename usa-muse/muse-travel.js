@@ -58,7 +58,26 @@
   const vegas={name:vegasName,caption:()=>vegasNote,poster:'muse-vegas.webp',src:'muse-vegas.bin',
     lock:vegasLock,position:'travel_las_vegas',
     friends:[{friend:'rock',game:'europe-rock',key:'sao8_europe_rock_unlock',linkLabel:rockLink}]};
-  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),freeTrip('muse-alaska',12),freeTrip('muse-golden-gate',13),trip,vegas];
+  const cranberryLabels={
+    "ja":["このブラウザでパプちゃんの南米地図クイズの購入版をアンロックすると観られます。", "パプちゃんの南米地図クイズへ"],
+    "en":["To watch, unlock the full version of Papu’s South America Map Quiz in this browser.", "Go to Papu’s South America Map Quiz"],
+    "ko":["이 브라우저에서 파푸의 남미 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.", "파푸의 남미 지도 퀴즈로 이동"],
+    "zh-TW":["在此瀏覽器解鎖帕普的南美洲地圖測驗完整版後，即可觀看。", "前往帕普的南美洲地圖測驗"],
+    "zh-CN":["在此浏览器中解锁帕普的南美洲地图测验完整版后即可观看。", "前往帕普的南美洲地图测验"],
+    "es":["Para ver el vídeo, desbloquea la versión completa del juego de mapas de Sudamérica de Papu en este navegador.", "Ir al juego de Sudamérica de Papu"],
+    "pt-BR":["Para assistir, desbloqueie a versão completa do jogo de mapas da América do Sul da Papu neste navegador.", "Ir para o jogo da América do Sul da Papu"],
+    "fr":["Pour voir la vidéo, débloquez la version complète du quiz de Papu sur la carte de l’Amérique du Sud dans ce navigateur.", "Quiz de Papu sur l’Amérique du Sud"],
+    "de":["Schalte in diesem Browser die Vollversion von Papus Südamerika-Quiz frei, um das Video anzusehen.", "Zu Papus Südamerika-Quiz"],
+    "it":["Per vedere il video, sblocca in questo browser la versione completa del quiz di Papu sulla mappa del Sud America.", "Quiz di Papu sul Sud America"],
+    "id":["Untuk menonton, buka akses ke versi lengkap kuis peta Amerika Selatan milik Papu di peramban ini.", "Ke kuis peta Amerika Selatan Papu"],
+    "vi":["Để xem, hãy mở khóa phiên bản đầy đủ của trò đố bản đồ Nam Mỹ của Papu trên trình duyệt này.", "Trò đố bản đồ Nam Mỹ của Papu"]
+  };
+  const [cranberryLock,papuLink]=cranberryLabels[locale]||cranberryLabels.en;
+  const [cranberryName,cranberryNote]=places[16];
+  const cranberry={name:cranberryName,caption:()=>cranberryNote,poster:'muse-cranberry.webp',src:'muse-cranberry.bin',
+    lock:cranberryLock,position:'travel_cranberry',
+    friends:[{friend:'papu',game:'south-america-papu',key:'sao8_south_america_papu_unlock',linkLabel:papuLink}]};
+  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),freeTrip('muse-alaska',12),freeTrip('muse-golden-gate',13),trip,vegas,cranberry];
   const label=window.mountTravelPlayer({button,trips,locale,list});
   const help={
     ja:'旅動画から行き先を選ぶと、ミューちゃんの旅を楽しめます。',
