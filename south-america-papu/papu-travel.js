@@ -24,7 +24,76 @@
   list.append(heading);
   const [uyuniName,uyuniCaption]=(window.albumPlaces[locale]||window.albumPlaces.en)[10];
   const uyuni={name:uyuniName,caption:()=>uyuniCaption,poster:'papu-uyuni.webp',src:'papu-uyuni.mp4'};
-  const label=window.mountTravelPlayer({button,trips:[uyuni,trip],locale,list});
+  const rioLabels={
+  "ja": [
+    "このブラウザでミューちゃんの全米地図クイズとロックちゃんのヨーロッパ地図クイズの購入版を両方アンロックすると観られます。",
+    "ミューちゃんの全米地図クイズへ",
+    "ロックちゃんのヨーロッパ地図クイズへ"
+  ],
+  "en": [
+    "To watch, unlock both Muse’s US Map Quiz and Rock’s Europe Map Quiz in this browser.",
+    "Go to Muse’s US Map Quiz",
+    "Go to Rock’s Europe Map Quiz"
+  ],
+  "ko": [
+    "이 브라우저에서 뮤의 미국 지도 퀴즈와 록의 유럽 지도 퀴즈 정식판을 모두 잠금 해제하면 볼 수 있어요.",
+    "뮤의 미국 지도 퀴즈로 이동",
+    "록의 유럽 지도 퀴즈로 이동"
+  ],
+  "zh-TW": [
+    "在此瀏覽器解鎖 Muse 的美國地圖測驗和 Rock 的歐洲地圖測驗兩款完整版後，即可觀看。",
+    "前往 Muse 的美國地圖測驗",
+    "前往 Rock 的歐洲地圖測驗"
+  ],
+  "zh-CN": [
+    "在此浏览器中解锁 Muse 的美国地图测验和 Rock 的欧洲地图测验两款完整版后即可观看。",
+    "前往 Muse 的美国地图测验",
+    "前往 Rock 的欧洲地图测验"
+  ],
+  "es": [
+    "Para verlo, desbloquea en este navegador las versiones completas de los dos juegos de mapas, el de EE. UU. de Muse y el de Europa de Rock.",
+    "Ir al juego de EE. UU. de Muse",
+    "Ir al juego de Europa de Rock"
+  ],
+  "pt-BR": [
+    "Para assistir, desbloqueie neste navegador as versões completas dos dois jogos de mapas, o dos EUA da Muse e o da Europa da Rock.",
+    "Ir para o jogo dos EUA da Muse",
+    "Ir para o jogo da Europa da Rock"
+  ],
+  "fr": [
+    "Pour voir la vidéo, débloquez les deux jeux complets dans ce navigateur, celui de Muse sur les États-Unis et celui de Rock sur l’Europe.",
+    "Jeu de Muse sur les États-Unis",
+    "Jeu de Rock sur l’Europe"
+  ],
+  "de": [
+    "Schalte in diesem Browser sowohl Muses USA-Quiz als auch Rocks Europa-Quiz in der Vollversion frei, um das Video anzusehen.",
+    "Zu Muses USA-Quiz",
+    "Zu Rocks Europa-Quiz"
+  ],
+  "it": [
+    "Per vedere il video, sblocca in questo browser le versioni complete di entrambi i quiz, quello di Muse sugli Stati Uniti e quello di Rock sull’Europa.",
+    "Quiz di Muse sugli Stati Uniti",
+    "Quiz di Rock sull’Europa"
+  ],
+  "id": [
+    "Untuk menonton, buka akses ke versi lengkap kedua kuis di peramban ini, yaitu kuis peta AS milik Muse dan kuis peta Eropa milik Rock.",
+    "Ke kuis peta AS Muse",
+    "Ke kuis peta Eropa Rock"
+  ],
+  "vi": [
+    "Để xem, hãy mở khóa cả hai phiên bản đầy đủ trên trình duyệt này gồm trò đố bản đồ Mỹ của Muse và trò đố bản đồ châu Âu của Rock.",
+    "Trò đố bản đồ Mỹ của Muse",
+    "Trò đố bản đồ châu Âu của Rock"
+  ]
+};
+  const [rioLock,museLink,rockLink]=rioLabels[locale]||rioLabels.en;
+  const [rioName,rioCaption]=(window.albumPlaces[locale]||window.albumPlaces.en)[14];
+  const rio={name:rioName,caption:()=>rioCaption,poster:'papu-rio.webp',src:'papu-rio.bin',
+    lock:rioLock,position:'travel_rio',friends:[
+      {friend:'muse',game:'usa-muse',key:'sao8_usamuse_unlock',linkLabel:museLink},
+      {friend:'rock',game:'europe-rock',key:'sao8_europe_rock_unlock',linkLabel:rockLink}
+    ]};
+  const label=window.mountTravelPlayer({button,trips:[uyuni,trip,rio],locale,list});
   heading.textContent=button.firstElementChild.textContent=label;
   if(label.length>11)button.style.fontSize='2.65cqw';
   uyuni.card.querySelector('strong').textContent=uyuniName.split(/ *[・·] */).pop();

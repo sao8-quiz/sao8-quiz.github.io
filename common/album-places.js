@@ -55,6 +55,10 @@ window.albumPlaces = {
     [
       "サンフランシスコ・ゴールデンゲートブリッジ",
       "1937年に開通したゴールデンゲートブリッジ。\n名前の由来は、橋が架かる「金門海峡」です。\n橋の鮮やかな赤みがかったオレンジ色は、霧の中でも船から見えやすいように選ばれました。"
+    ],
+    [
+      "ブラジル・リオのカーニバル",
+      "パプちゃんがミューちゃんとロックちゃんをリオへご案内！\nサンバのチームが専用会場「サンボードロモ」を行進します。\n華やかな山車や衣装で、チームごとに一つの物語を表現します。"
     ]
   ],
   "en": [
@@ -113,6 +117,10 @@ window.albumPlaces = {
     [
       "San Francisco · Golden Gate Bridge",
       "The Golden Gate Bridge opened in 1937.\nIt takes its name from the Golden Gate, the strait it spans.\nIts vivid reddish orange was chosen in part to help sailors spot the bridge in the fog."
+    ],
+    [
+      "Brazil · Rio Carnival",
+      "Papu takes Muse and Rock to Rio!\nSamba schools parade through a purpose-built venue called the Sambadrome.\nEach school tells a story through its floats and costumes."
     ]
   ],
   "ko": [
@@ -171,6 +179,10 @@ window.albumPlaces = {
     [
       "샌프란시스코 · 금문교",
       "금문교는 1937년에 개통했어요.\n다리 이름은 다리가 가로지르는 골든게이트 해협에서 따왔어요.\n선명한 붉은빛이 도는 주황색을 고른 이유 중 하나는 안개 속에서도 배에서 다리를 쉽게 알아볼 수 있기 때문이에요."
+    ],
+    [
+      "브라질 · 리우 카니발",
+      "파푸가 뮤와 록을 리우로 안내해요!\n삼바 학교들이 전용 공연장인 삼보드로무에서 행진해요.\n학교마다 화려한 의상과 대형 수레로 각자의 이야기를 들려줘요."
     ]
   ],
   "zh-TW": [
@@ -229,6 +241,10 @@ window.albumPlaces = {
     [
       "舊金山・金門大橋",
       "金門大橋於1937年通車。\n橋名來自它所橫跨的金門海峽。\n大橋漆成鮮豔的橘紅色，原因之一是讓船員在霧中也能看清橋身。"
+    ],
+    [
+      "巴西・里約嘉年華",
+      "帕普帶著 Muse 和 Rock 來到里約！\n各支森巴舞隊在專為遊行打造的森巴大道上登場。\n每支隊伍都用華麗的花車和服裝講述自己的故事。"
     ]
   ],
   "zh-CN": [
@@ -287,6 +303,10 @@ window.albumPlaces = {
     [
       "旧金山·金门大桥",
       "金门大桥于1937年通车。\n桥名来自它所横跨的金门海峡。\n大桥漆成鲜艳的橘红色，原因之一是让船员在雾中也能看清桥身。"
+    ],
+    [
+      "巴西・里约狂欢节",
+      "帕普带着 Muse 和 Rock 来到里约！\n各支桑巴舞队在专为巡游打造的桑巴大道上登场。\n每支队伍都用华丽的花车和服装讲述自己的故事。"
     ]
   ],
   "es": [
@@ -345,6 +365,10 @@ window.albumPlaces = {
     [
       "San Francisco · Puente Golden Gate",
       "El puente Golden Gate se inauguró en 1937.\nLleva el nombre del estrecho que cruza.\nUno de los motivos para elegir ese naranja rojizo tan vivo fue que los navegantes pudieran distinguir el puente entre la niebla."
+    ],
+    [
+      "Brasil · Carnaval de Río",
+      "¡Papu lleva a Muse y a Rock a Río!\nLas escuelas de samba desfilan por el Sambódromo, construido para estos desfiles.\nCada escuela cuenta una historia con sus carrozas y trajes."
     ]
   ],
   "pt-BR": [
@@ -403,6 +427,10 @@ window.albumPlaces = {
     [
       "São Francisco · Ponte Golden Gate",
       "A ponte Golden Gate foi inaugurada em 1937.\nSeu nome vem do estreito que ela atravessa.\nUm dos motivos para escolher o tom vibrante de laranja avermelhado foi facilitar a identificação da ponte pelos navegantes em dias de neblina."
+    ],
+    [
+      "Brasil · Carnaval do Rio",
+      "Papu leva Muse e Rock ao Rio!\nAs escolas de samba desfilam na Passarela do Samba, no Sambódromo da Marquês de Sapucaí.\nCada escola conta seu enredo com carros alegóricos e fantasias."
     ]
   ],
   "fr": [
@@ -461,6 +489,10 @@ window.albumPlaces = {
     [
       "San Francisco · Pont du Golden Gate",
       "Le pont du Golden Gate a été inauguré en 1937.\nIl porte le nom du détroit qu’il enjambe.\nSa vive couleur rouge orangé a été choisie notamment pour que les marins puissent mieux le distinguer dans le brouillard."
+    ],
+    [
+      "Brésil · Carnaval de Rio",
+      "Papu emmène Muse et Rock à Rio !\nLes écoles de samba défilent dans le Sambodrome, construit pour ces parades.\nChacune raconte une histoire avec ses chars et ses costumes."
     ]
   ],
   "de": [
@@ -519,6 +551,10 @@ window.albumPlaces = {
     [
       "San Francisco · Golden Gate Bridge",
       "Die Golden Gate Bridge wurde 1937 eröffnet.\nSie trägt den Namen der Meerenge, die sie überspannt.\nDas leuchtende Rotorange wurde auch deshalb gewählt, weil die Brücke so von Schiffen aus im Nebel besser zu sehen ist."
+    ],
+    [
+      "Brasilien · Karneval in Rio",
+      "Papu zeigt Muse und Rock den Karneval in Rio!\nDie Sambaschulen ziehen durch das eigens für die Umzüge gebaute Sambódromo.\nJede erzählt mit Festwagen und Kostümen eine Geschichte."
     ]
   ],
   "it": [
@@ -577,6 +613,10 @@ window.albumPlaces = {
     [
       "San Francisco · Golden Gate Bridge",
       "Il Golden Gate Bridge è stato inaugurato nel 1937.\nPrende il nome dallo stretto che attraversa.\nIl vivace colore arancione tendente al rosso è stato scelto anche per rendere il ponte più visibile ai marinai nella nebbia."
+    ],
+    [
+      "Brasile · Carnevale di Rio",
+      "Papu porta Muse e Rock a Rio!\nLe scuole di samba sfilano nel Sambodromo, costruito per queste parate.\nOgni scuola racconta una storia con carri allegorici e costumi."
     ]
   ],
   "id": [
@@ -635,6 +675,10 @@ window.albumPlaces = {
     [
       "San Francisco · Jembatan Golden Gate",
       "Jembatan Golden Gate dibuka pada tahun 1937.\nNamanya diambil dari nama selat yang dilintasinya.\nWarna jingga kemerahan yang cerah dipilih antara lain agar para pelaut lebih mudah melihat jembatan saat berkabut."
+    ],
+    [
+      "Brasil · Karnaval Rio",
+      "Papu mengajak Muse dan Rock ke Rio!\nSekolah-sekolah samba berparade di Sambadrom yang dibangun khusus untuk acara ini.\nSetiap sekolah menyampaikan kisah lewat kendaraan hias dan kostum."
     ]
   ],
   "vi": [
@@ -693,6 +737,10 @@ window.albumPlaces = {
     [
       "San Francisco · Cầu Cổng Vàng",
       "Cầu Cổng Vàng được khánh thành năm 1937.\nTên cầu bắt nguồn từ tên eo biển mà cầu bắc qua.\nMột trong những lý do người ta chọn màu cam đỏ rực rỡ là để các thủy thủ dễ nhận ra cây cầu trong sương mù."
+    ],
+    [
+      "Brazil · Lễ hội Carnival ở Rio",
+      "Papu dẫn Muse và Rock đến Rio!\nCác trường samba diễu hành tại Sambadrome, nơi được xây riêng cho các cuộc diễu hành.\nMỗi trường kể một câu chuyện qua những chiếc xe hoa và trang phục rực rỡ."
     ]
   ]
 };

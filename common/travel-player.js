@@ -58,31 +58,34 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
   };
   const friendLink=dialog.querySelector('#deepTravelFriend');
   let request,objectURL;
-  const unlocked=trip=>window.deepRareUnlocked?.(trip.friend)===true;
+  const required=trip=>trip.friends || (trip.friend?[trip]:[]);
+  const missing=trip=>required(trip).find(f=>window.deepRareUnlocked?.(f.friend)!==true);
+  const unlocked=trip=>!missing(trip);
   function showLock(trip){
     stop();
     video.hidden=true;
     note.hidden=false;
-    const deep=trip.friend==='deep';
+    const target=missing(trip);
+    const deep=target.friend==='deep';
     note.textContent='🔒 '+(trip.lock || lockedText);
-    friendLink.dataset.game=trip.friend;
+    friendLink.dataset.game=target.friend;
     friendLink.dataset.gamePosition=trip.position;
-    friendLink.querySelector('strong').textContent=trip.linkLabel || sanaLabels[lang];
-    friendLink.querySelector('img').src=deep?'../asia-deep/deep-wink-192.png':'./series-sana.webp';
+    friendLink.querySelector('strong').textContent=target.linkLabel || sanaLabels[lang];
+    friendLink.querySelector('img').src=trip.friends?'../asia-deep/series-'+target.friend+'.webp':deep?'../asia-deep/deep-wink-192.png':'./series-sana.webp';
     const suffix=['ja','zh-TW','zh-CN'].includes(lang)?'':'en.html';
     const page=deep && lang==='ko'?'ko.html':suffix;
-    const destination=new URL('../'+trip.game+'/'+page,location.href);
+    const destination=new URL('../'+target.game+'/'+page,location.href);
     if(lang!=='ja' && lang!=='en' && page!=='ko.html') destination.searchParams.set('lang',lang);
     friendLink.href=destination.href;
     friendLink.hidden=false;
   }
   function refresh(){
     for(const trip of trips){
-      if(!trip.friend) continue;
+      if(!required(trip).length) continue;
       const allowed=unlocked(trip);
       trip.card.querySelector('small').textContent=allowed?'▶ 0:10':'🔒 0:10';
       if(!dialog.open || selectedCard!==trip.card) continue;
-      if(!allowed && friendLink.hidden) showLock(trip);
+      if(!allowed && (friendLink.hidden || friendLink.dataset.game!==missing(trip).friend)) showLock(trip);
       else if(allowed && !friendLink.hidden) loadExclusive(trip);
     }
   }
@@ -96,12 +99,14 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
       video.hidden=true;
       note.hidden=false;
       note.textContent=loadingText;
-      const value=localStorage.getItem(trip.key);
-      const key=await crypto.subtle.importKey('raw',Uint8Array.from(value.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
       const response=await fetch(trip.src,{signal:controller.signal});
       if(!response.ok) throw Error('Video unavailable');
-      const bytes=await response.arrayBuffer();
-      const movie=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+      let movie=await response.arrayBuffer();
+      for(const target of required(trip)){
+        const value=localStorage.getItem(target.key);
+        const key=await crypto.subtle.importKey('raw',Uint8Array.from(value.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+        movie=await crypto.subtle.decrypt({name:'AES-GCM',iv:movie.slice(0,12)},key,movie.slice(12));
+      }
       if(!dialog.open || request!==controller) return;
       if(!unlocked(trip)){refresh();return;}
       objectURL=URL.createObjectURL(new Blob([movie],{type:'video/mp4'}));
@@ -154,7 +159,7 @@ window.mountTravelPlayer=function({button,trips,locale,list}){
       if(list) button.click(); // Close the shared title popover before opening the player.
       dialog.showModal();
       dialog.scrollTop=0;
-      if(trip.friend) loadExclusive(trip);
+      if(required(trip).length) loadExclusive(trip);
       else play(trip,trip.src);
     };
   }

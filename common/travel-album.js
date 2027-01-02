@@ -23,7 +23,7 @@
     fr:['Précédente','Suivante'],de:['Zurück','Weiter'],it:['Precedente','Successiva'],
     id:['Sebelumnya','Berikutnya'],vi:['Ảnh trước','Ảnh sau']
   }[lang];
-  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki','muse-alaska','muse-golden-gate'];
+  const ids=['deep-halong','deep-chiangmai','deep-kyoto','muse-canyon','rock-mont','papu-machu','sana-fuji','sana-itsukushima','muse-liberty','rock-venice','papu-uyuni','muse-waikiki','muse-alaska','muse-golden-gate','papu-rio'];
   // The event name identifies the trip even without custom dimensions in GA4.
   function track(action,id,params={}){
     if(action==='album_open')window.quizNews?.used?.('album');
@@ -48,12 +48,13 @@
     'muse-canyon':'sao8_asia_deep_unlock',
     'rock-mont':'sao8_asia_deep_unlock',
     'sana-itsukushima':'sao8_asia_deep_unlock',
+    'papu-rio':['sao8_usamuse_unlock','sao8_europe_rock_unlock'],
     'papu-machu':'sao8_asia_deep_unlock'
   };
   async function original(id){
     const keyName=protectedBy[id];
-    const value=keyName && localStorage.getItem(keyName);
-    if(keyName && !value)return null;
+    const values=keyName?[].concat(keyName).map(k=>localStorage.getItem(k)):[];
+    if(values.some(v=>!v))return null;
     const url=new URL(id+(keyName?'.bin':'.webp'),sourceDir);
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),15000);
@@ -61,7 +62,7 @@
       const response=await fetch(url,{signal:controller.signal});
       if(!response.ok)return null;
       let bytes=await response.arrayBuffer();
-      if(keyName){
+      for(const value of values){
         const raw=Uint8Array.from(value.match(/../g),x=>parseInt(x,16));
         const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
         bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
