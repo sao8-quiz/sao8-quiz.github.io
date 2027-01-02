@@ -39,7 +39,26 @@
     const [name,note]=places[index];
     return {name,caption:()=>note,poster:id+'.webp',src:id+'.mp4'};
   }
-  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),freeTrip('muse-alaska',12),freeTrip('muse-golden-gate',13),trip];
+  const vegasLabels={
+    "ja":["このブラウザでロックちゃんのヨーロッパ地図クイズの購入版をアンロックすると観られます。", "ロックちゃんのヨーロッパ地図クイズへ"],
+    "en":["To watch, unlock the full version of Rock’s Europe Map Quiz in this browser.", "Go to Rock’s Europe Map Quiz"],
+    "ko":["이 브라우저에서 록의 유럽 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.", "록의 유럽 지도 퀴즈로 이동"],
+    "zh-TW":["在此瀏覽器解鎖 Rock 的歐洲地圖測驗完整版後，即可觀看。", "前往 Rock 的歐洲地圖測驗"],
+    "zh-CN":["在此浏览器中解锁 Rock 的欧洲地图测验完整版后即可观看。", "前往 Rock 的欧洲地图测验"],
+    "es":["Para ver el vídeo, desbloquea la versión completa del juego de mapas de Europa de Rock en este navegador.", "Ir al juego de Europa de Rock"],
+    "pt-BR":["Para assistir, desbloqueie a versão completa do jogo de mapas da Europa da Rock neste navegador.", "Ir para o jogo da Europa da Rock"],
+    "fr":["Pour voir la vidéo, débloquez la version complète du quiz de Rock sur la carte de l’Europe dans ce navigateur.", "Jeu de Rock sur l’Europe"],
+    "de":["Schalte in diesem Browser die Vollversion von Rocks Europa-Quiz frei, um das Video anzusehen.", "Zu Rocks Europa-Quiz"],
+    "it":["Per vedere il video, sblocca in questo browser la versione completa del quiz di Rock sulla mappa dell’Europa.", "Quiz di Rock sull’Europa"],
+    "id":["Untuk menonton, buka akses ke versi lengkap kuis peta Eropa milik Rock di peramban ini.", "Ke kuis peta Eropa Rock"],
+    "vi":["Để xem, hãy mở khóa phiên bản đầy đủ của trò đố bản đồ châu Âu của Rock trên trình duyệt này.", "Trò đố bản đồ châu Âu của Rock"]
+  };
+  const [vegasLock,rockLink]=vegasLabels[locale]||vegasLabels.en;
+  const [vegasName,vegasNote]=places[15];
+  const vegas={name:vegasName,caption:()=>vegasNote,poster:'muse-vegas.webp',src:'muse-vegas.bin',
+    lock:vegasLock,position:'travel_las_vegas',
+    friends:[{friend:'rock',game:'europe-rock',key:'sao8_europe_rock_unlock',linkLabel:rockLink}]};
+  const trips=[freeTrip('muse-liberty',8),freeTrip('muse-waikiki',11),freeTrip('muse-alaska',12),freeTrip('muse-golden-gate',13),trip,vegas];
   const label=window.mountTravelPlayer({button,trips,locale,list});
   const help={
     ja:'旅動画から行き先を選ぶと、ミューちゃんの旅を楽しめます。',

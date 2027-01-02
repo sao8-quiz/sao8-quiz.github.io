@@ -1,6 +1,6 @@
 #museTitle #museTravel{position:absolute;z-index:7;left:27.15%;top:64.1%;width:22.85%;height:5.1%;min-height:0;display:flex;align-items:center;justify-content:center;gap:.35em;padding:0 .6cqw;border:1px solid #e4ce93;border-radius:1.5cqw;color:#fff4db;background:linear-gradient(#183e83,#081b49);cursor:pointer;font:800 3cqw/1.12 system-ui;box-sizing:border-box;text-wrap:balance}
 #museTravel span:last-child{color:#ffdb89;font-size:.83em}
-#museTitle #museTravelPanel:not([hidden]){display:block;position:absolute;z-index:15;left:51.4%;right:1.3%;top:46%;max-height:52%;overflow-y:auto;box-sizing:border-box;padding:2cqw;border:1px solid #edca76;border-radius:2cqw;color:#ffdf99;background:#0d1e48;box-shadow:0 4px 14px #0008;text-align:left;font:800 3.35cqw/1.25 system-ui}
+#museTitle #museTravelPanel:not([hidden]){display:block;position:absolute;z-index:15;left:51.4%;right:1.3%;top:41%;max-height:57%;overflow-y:auto;box-sizing:border-box;padding:2cqw;border:1px solid #edca76;border-radius:2cqw;color:#ffdf99;background:#0d1e48;box-shadow:0 4px 14px #0008;text-align:left;font:800 3.35cqw/1.25 system-ui}
 #museTravelPanel .trip{display:flex;align-items:center;gap:1.4cqw;padding:1.6cqw 0 0;width:100%;color:white;text-align:left;background:none;border:none;cursor:pointer;font:700 2.95cqw/1.25 system-ui;overflow-wrap:anywhere}
 #museTravelPanel .trip strong{word-break:keep-all;overflow-wrap:anywhere}
 #museTravelPanel .trip img{width:13.5cqw;height:auto;flex:none;border-radius:1cqw;border:1px solid #edca76;box-sizing:border-box}

@@ -59,6 +59,10 @@ window.albumPlaces = {
     [
       "ブラジル・リオのカーニバル",
       "パプちゃんがミューちゃんとロックちゃんをリオへご案内！\nサンバのチームが専用会場「サンボードロモ」を行進します。\n華やかな山車や衣装で、チームごとに一つの物語を表現します。"
+    ],
+    [
+      "ラスベガス・夢の一夜",
+      "ミューちゃんとロックちゃんがネバダ州のラスベガスへ！\n大通り「ストリップ」には個性豊かなホテルが並びます。\nベラージオの湖では、音楽に合わせて噴水が踊ります。"
     ]
   ],
   "en": [
@@ -121,6 +125,10 @@ window.albumPlaces = {
     [
       "Brazil · Rio Carnival",
       "Papu takes Muse and Rock to Rio!\nSamba schools parade through a purpose-built venue called the Sambadrome.\nEach school tells a story through its floats and costumes."
+    ],
+    [
+      "Las Vegas · A Night to Remember",
+      "Mu and Rock visit Las Vegas, Nevada!\nThe Strip is lined with hotels, each with its own distinctive style.\nOn Lake Bellagio, the fountains dance to music."
     ]
   ],
   "ko": [
@@ -183,6 +191,10 @@ window.albumPlaces = {
     [
       "브라질 · 리우 카니발",
       "파푸가 뮤와 록을 리우로 안내해요!\n삼바 학교들이 전용 공연장인 삼보드로무에서 행진해요.\n학교마다 화려한 의상과 대형 수레로 각자의 이야기를 들려줘요."
+    ],
+    [
+      "라스베이거스 · 꿈같은 하룻밤",
+      "뮤와 록이 네바다주 라스베이거스에 왔어요!\n스트립 거리에는 저마다 개성 넘치는 호텔이 늘어서 있어요.\n벨라지오 호수에서는 분수가 음악에 맞춰 춤을 춰요."
     ]
   ],
   "zh-TW": [
@@ -245,6 +257,10 @@ window.albumPlaces = {
     [
       "巴西・里約嘉年華",
       "帕普帶著 Muse 和 Rock 來到里約！\n各支森巴舞隊在專為遊行打造的森巴大道上登場。\n每支隊伍都用華麗的花車和服裝講述自己的故事。"
+    ],
+    [
+      "拉斯維加斯・夢幻之夜",
+      "Mu 和 Rock 來到內華達州的拉斯維加斯！\n拉斯維加斯大道兩旁的飯店各具特色。\n百樂宮飯店前的湖上，噴泉隨著音樂翩翩起舞。"
     ]
   ],
   "zh-CN": [
@@ -307,6 +323,10 @@ window.albumPlaces = {
     [
       "巴西・里约狂欢节",
       "帕普带着 Muse 和 Rock 来到里约！\n各支桑巴舞队在专为巡游打造的桑巴大道上登场。\n每支队伍都用华丽的花车和服装讲述自己的故事。"
+    ],
+    [
+      "拉斯维加斯・梦幻之夜",
+      "Mu 和 Rock 来到了内华达州的拉斯维加斯！\n拉斯维加斯大道两旁的酒店各具特色。\n百乐宫酒店前的湖面上，喷泉随着音乐翩翩起舞。"
     ]
   ],
   "es": [
@@ -369,6 +389,10 @@ window.albumPlaces = {
     [
       "Brasil · Carnaval de Río",
       "¡Papu lleva a Muse y a Rock a Río!\nLas escuelas de samba desfilan por el Sambódromo, construido para estos desfiles.\nCada escuela cuenta una historia con sus carrozas y trajes."
+    ],
+    [
+      "Las Vegas · Una noche de ensueño",
+      "¡Mu y Rock visitan Las Vegas, en Nevada!\nA lo largo del Strip se alzan hoteles con estilos muy distintos.\nEn el lago del Bellagio, las fuentes bailan al ritmo de la música."
     ]
   ],
   "pt-BR": [
@@ -431,6 +455,10 @@ window.albumPlaces = {
     [
       "Brasil · Carnaval do Rio",
       "Papu leva Muse e Rock ao Rio!\nAs escolas de samba desfilam na Passarela do Samba, no Sambódromo da Marquês de Sapucaí.\nCada escola conta seu enredo com carros alegóricos e fantasias."
+    ],
+    [
+      "Las Vegas · Uma noite dos sonhos",
+      "Mu e Rock visitam Las Vegas, em Nevada!\nOs hotéis da Strip têm estilos bem diferentes entre si.\nNo lago do Bellagio, as fontes dançam ao som da música."
     ]
   ],
   "fr": [
@@ -493,6 +521,10 @@ window.albumPlaces = {
     [
       "Brésil · Carnaval de Rio",
       "Papu emmène Muse et Rock à Rio !\nLes écoles de samba défilent dans le Sambodrome, construit pour ces parades.\nChacune raconte une histoire avec ses chars et ses costumes."
+    ],
+    [
+      "Las Vegas · Une nuit de rêve",
+      "Mu et Rock découvrent Las Vegas, dans le Nevada !\nSur le Strip, chaque hôtel a son propre style.\nSur le lac du Bellagio, les fontaines dansent au rythme de la musique."
     ]
   ],
   "de": [
@@ -555,6 +587,10 @@ window.albumPlaces = {
     [
       "Brasilien · Karneval in Rio",
       "Papu zeigt Muse und Rock den Karneval in Rio!\nDie Sambaschulen ziehen durch das eigens für die Umzüge gebaute Sambódromo.\nJede erzählt mit Festwagen und Kostümen eine Geschichte."
+    ],
+    [
+      "Las Vegas · Eine traumhafte Nacht",
+      "Mu und Rock besuchen Las Vegas in Nevada!\nEntlang des Strips reiht sich ein Hotel ans nächste, jedes mit seinem eigenen Stil.\nAuf dem See vor dem Bellagio tanzen die Wasserfontänen zur Musik."
     ]
   ],
   "it": [
@@ -617,6 +653,10 @@ window.albumPlaces = {
     [
       "Brasile · Carnevale di Rio",
       "Papu porta Muse e Rock a Rio!\nLe scuole di samba sfilano nel Sambodromo, costruito per queste parate.\nOgni scuola racconta una storia con carri allegorici e costumi."
+    ],
+    [
+      "Las Vegas · Una notte da sogno",
+      "Mu e Rock visitano Las Vegas, in Nevada!\nLungo la Strip si susseguono alberghi dagli stili più diversi.\nSul lago del Bellagio le fontane danzano a ritmo di musica."
     ]
   ],
   "id": [
@@ -679,6 +719,10 @@ window.albumPlaces = {
     [
       "Brasil · Karnaval Rio",
       "Papu mengajak Muse dan Rock ke Rio!\nSekolah-sekolah samba berparade di Sambadrom yang dibangun khusus untuk acara ini.\nSetiap sekolah menyampaikan kisah lewat kendaraan hias dan kostum."
+    ],
+    [
+      "Las Vegas · Malam Istimewa",
+      "Mu dan Rock berkunjung ke Las Vegas, Nevada!\nDi sepanjang Strip berjajar hotel dengan gaya yang berbeda-beda.\nDi danau depan Bellagio, air mancur menari mengikuti irama musik."
     ]
   ],
   "vi": [
@@ -741,6 +785,10 @@ window.albumPlaces = {
     [
       "Brazil · Lễ hội Carnival ở Rio",
       "Papu dẫn Muse và Rock đến Rio!\nCác trường samba diễu hành tại Sambadrome, nơi được xây riêng cho các cuộc diễu hành.\nMỗi trường kể một câu chuyện qua những chiếc xe hoa và trang phục rực rỡ."
+    ],
+    [
+      "Las Vegas · Một đêm như mơ",
+      "Mu và Rock đến Las Vegas, bang Nevada!\nDọc đại lộ Strip là những khách sạn mang phong cách riêng.\nTrên hồ trước khách sạn Bellagio, những tia nước nhảy múa theo điệu nhạc."
     ]
   ]
 };
