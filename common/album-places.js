@@ -67,6 +67,10 @@ window.albumPlaces = {
     [
       "ウィスコンシン州・クランベリー収穫体験",
       "ミューちゃんとパプちゃんが訪れたウィスコンシン州は、クランベリーの生産量が全米一。\n水を使って収穫するときは、畑に水を張って実を枝から外します。\n実の中には空気の入った小さな部屋があるので、水に浮いて集めやすくなります。"
+    ],
+    [
+      "タイ・マンゴー収穫体験",
+      "ディープちゃんとミューちゃんがタイのマンゴー農園へ！\n高い枝の実は、先に袋の付いた長い棒で受け止めながら収穫します。\n完熟マンゴーにココナッツミルクで甘く味付けしたもち米を添えた「カオニャオ・マムアン」も人気です。"
     ]
   ],
   "en": [
@@ -137,6 +141,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Cranberry Harvest",
       "Mu and Papu visit Wisconsin, the top cranberry producer in the US.\nFor a wet harvest, growers flood the beds and loosen the berries from the vines.\nTiny air pockets inside each berry help it float, making it easy to gather."
+    ],
+    [
+      "Thailand · Picking Mangoes",
+      "Deep takes Mu to a mango orchard in Thailand!\nPickers use a long pole with a bag at the tip to catch fruit from high branches.\nA popular Thai dessert, khao niao mamuang, pairs ripe mango with sticky rice sweetened with coconut milk and sugar."
     ]
   ],
   "ko": [
@@ -207,6 +215,10 @@ window.albumPlaces = {
     [
       "위스콘신주 · 크랜베리 수확 체험",
       "뮤와 파푸가 찾아간 위스콘신주는 미국에서 크랜베리를 가장 많이 생산해요.\n물로 수확할 때는 밭에 물을 채우고 줄기에서 열매를 떼어 내요.\n열매 속 작은 공간에 공기가 들어 있어 물에 둥둥 뜨기 때문에 모으기 쉬워요."
+    ],
+    [
+      "태국 · 망고 수확 체험",
+      "딥과 뮤가 태국의 망고 농장을 찾았어요!\n높은 가지에 달린 망고는 긴 장대 끝에 달린 주머니로 받아 가며 따요.\n잘 익은 망고에 코코넛 밀크와 설탕으로 맛을 낸 찹쌀밥을 곁들인 ‘카오니아오 마무앙’도 인기예요."
     ]
   ],
   "zh-TW": [
@@ -277,6 +289,10 @@ window.albumPlaces = {
     [
       "威斯康辛州・採收蔓越莓",
       "Mu 和帕普來到美國蔓越莓產量最高的威斯康辛州。\n採用水收法時，農人會先把田裡灌滿水，再讓果實脫離藤蔓。\n果實裡有充滿空氣的小空腔，因此會浮在水面上，方便集中採收。"
+    ],
+    [
+      "泰國・芒果採收體驗",
+      "小迪帶著 Mu 來到泰國的芒果園！\n摘取高處的芒果時，可以用長竿末端的網袋接住果實。\n香甜的熟芒果配上用椰奶和糖調味的糯米飯，就是廣受歡迎的泰式芒果糯米飯。"
     ]
   ],
   "zh-CN": [
@@ -347,6 +363,10 @@ window.albumPlaces = {
     [
       "威斯康星州・体验蔓越莓采收",
       "Mu 和帕普来到了美国蔓越莓产量最高的威斯康星州。\n采用水收法时，农户会先往田里灌水，再让果实从藤蔓上脱落。\n果实内部有充满空气的小空腔，所以能浮在水面上，便于集中采收。"
+    ],
+    [
+      "泰国・体验采摘芒果",
+      "小迪带着 Mu 来到了泰国的芒果园！\n采摘高处的芒果时，可以用长杆顶端的网袋接住果实。\n香甜的熟芒果配上用椰奶和糖调味的糯米饭，就是深受喜爱的泰式芒果糯米饭。"
     ]
   ],
   "es": [
@@ -417,6 +437,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Cosecha de arándanos rojos",
       "Mu y Papu visitan Wisconsin, el mayor productor de arándanos rojos de EE. UU.\nEn la cosecha en húmedo, los agricultores inundan los campos y desprenden los frutos de las plantas.\nLas pequeñas bolsas de aire de los frutos hacen que floten y facilitan su recogida."
+    ],
+    [
+      "Tailandia · Cosecha de mangos",
+      "¡Deep lleva a Mu a una plantación de mangos en Tailandia!\nPara recoger los mangos de las ramas altas se usa una vara larga con una bolsa en la punta.\nEl khao niao mamuang es un popular postre de mango maduro y arroz glutinoso con leche de coco y azúcar."
     ]
   ],
   "pt-BR": [
@@ -487,6 +511,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Colheita de cranberries",
       "Mu e Papu visitam Wisconsin, o maior produtor de cranberries dos EUA.\nNa colheita úmida, os agricultores inundam os canteiros e soltam os frutos das plantas.\nPequenas bolsas de ar fazem os frutos boiarem, o que facilita a coleta."
+    ],
+    [
+      "Tailândia · Colheita de mangas",
+      "Deep leva Mu a um pomar de mangas na Tailândia!\nPara colher as mangas dos galhos altos, usa-se uma vara comprida com um saco na ponta.\nO khao niao mamuang é uma sobremesa popular que combina manga madura e arroz glutinoso com leite de coco e açúcar."
     ]
   ],
   "fr": [
@@ -557,6 +585,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Récolte des canneberges",
       "Mu et Papu visitent le Wisconsin, premier producteur de canneberges des États-Unis.\nPour la récolte en eau, on inonde les parcelles et on détache les fruits des plants.\nDe petites poches d’air font flotter les fruits, ce qui permet de les rassembler facilement."
+    ],
+    [
+      "Thaïlande · Cueillette des mangues",
+      "Deep emmène Mu dans un verger de manguiers en Thaïlande !\nPour cueillir les fruits en hauteur, on utilise une longue perche munie d’un sac à son extrémité.\nLe khao niao mamuang, un dessert très apprécié, associe la mangue mûre au riz gluant au lait de coco sucré."
     ]
   ],
   "de": [
@@ -627,6 +659,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Cranberry-Ernte",
       "Mu und Papu besuchen Wisconsin. Hier wachsen die meisten Cranberrys der USA.\nBei der Nassernte werden die Felder geflutet und die Beeren von den Pflanzen gelöst.\nDank kleiner Luftkammern schwimmen die Beeren an der Oberfläche und lassen sich leicht einsammeln."
+    ],
+    [
+      "Thailand · Mangoernte",
+      "Deep zeigt Mu eine Mangoplantage in Thailand!\nZum Pflücken der Früchte an hohen Ästen dient eine lange Stange mit einem Beutel an der Spitze.\nEine beliebte Nachspeise ist Khao Niao Mamuang, reife Mango mit Klebreis in gesüßter Kokosmilch."
     ]
   ],
   "it": [
@@ -697,6 +733,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Raccolta dei mirtilli rossi",
       "Mu e Papu visitano il Wisconsin, il maggior produttore di mirtilli rossi americani degli Stati Uniti.\nPer la raccolta in acqua, si allagano i campi e si staccano i frutti dalle piante.\nPiccole sacche d’aria fanno galleggiare i frutti, che così sono facili da radunare."
+    ],
+    [
+      "Thailandia · Raccolta dei manghi",
+      "Deep porta Mu in una piantagione di manghi in Thailandia!\nPer cogliere i frutti sui rami alti si usa una lunga asta con un sacchetto in cima.\nIl khao niao mamuang è un dolce molto amato a base di mango maturo e riso glutinoso con latte di cocco e zucchero."
     ]
   ],
   "id": [
@@ -767,6 +807,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Panen kranberi",
       "Mu dan Papu mengunjungi Wisconsin, penghasil kranberi terbesar di AS.\nSaat memanen dengan metode basah, petani menggenangi lahan lalu melepaskan buah dari tangkainya.\nRongga kecil berisi udara membuat buah mengapung sehingga mudah dikumpulkan."
+    ],
+    [
+      "Thailand · Panen Mangga",
+      "Deep mengajak Mu ke kebun mangga di Thailand!\nMangga di dahan tinggi dipetik dengan galah panjang yang dilengkapi kantong di ujungnya.\nKhao niao mamuang adalah hidangan penutup populer berupa mangga matang dan ketan dengan santan manis."
     ]
   ],
   "vi": [
@@ -837,6 +881,10 @@ window.albumPlaces = {
     [
       "Wisconsin · Thu hoạch nam việt quất",
       "Mu và Papu đến Wisconsin, bang trồng nhiều nam việt quất nhất nước Mỹ.\nKhi thu hoạch bằng phương pháp ngập nước, nông dân cho nước vào ruộng rồi đánh cho quả rời khỏi cây.\nNhững khoang nhỏ chứa không khí bên trong giúp quả nổi lên mặt nước nên rất dễ gom lại."
+    ],
+    [
+      "Thái Lan · Trải nghiệm hái xoài",
+      "Deep dẫn Mu đến một vườn xoài ở Thái Lan!\nNgười ta dùng sào dài có gắn túi ở đầu để hái xoài trên cành cao.\nXôi xoài là món tráng miệng được yêu thích, kết hợp xoài chín với xôi dẻo và nước cốt dừa ngọt."
     ]
   ]
 };

@@ -59,10 +59,29 @@
     vi:['Kyoto · Kiyomizu-dera','Sana dẫn Deep tham quan chùa Kiyomizu-dera. Chính điện với sân khấu gỗ được xây lại năm 1633. Năm 1994, chùa được công nhận là Di sản thế giới cùng các di tích của cố đô Kyoto.']
   };
   const [kyotoName,kyotoNote]=kyoto[locale] || kyoto.en;
+  const mangoLabels={
+    "ja":["このブラウザでミューちゃんの全米地図クイズの購入版をアンロックすると観られます。", "ミューちゃんの全米地図クイズへ"],
+    "en":["To watch, unlock the full version of Mu’s US Map Quiz in this browser.", "Go to Mu’s US Map Quiz"],
+    "ko":["이 브라우저에서 뮤의 미국 지도 퀴즈 정식판을 잠금 해제하면 볼 수 있어요.", "뮤의 미국 지도 퀴즈로 이동"],
+    "zh-TW":["在此瀏覽器解鎖 Mu 的美國地圖測驗完整版後，即可觀看。", "前往 Mu 的美國地圖測驗"],
+    "zh-CN":["在此浏览器中解锁 Mu 的美国地图测验完整版后即可观看。", "前往 Mu 的美国地图测验"],
+    "es":["Para ver el vídeo, desbloquea la versión completa del juego de mapas de EE. UU. de Mu en este navegador.", "Ir al juego de EE. UU. de Mu"],
+    "pt-BR":["Para assistir, desbloqueie a versão completa do jogo de mapas dos EUA da Mu neste navegador.", "Ir para o jogo dos EUA da Mu"],
+    "fr":["Pour voir la vidéo, débloquez la version complète du quiz de Mu sur la carte des États-Unis dans ce navigateur.", "Quiz de Mu sur les États-Unis"],
+    "de":["Schalte in diesem Browser die Vollversion von Mus USA-Quiz frei, um das Video anzusehen.", "Zu Mus USA-Quiz"],
+    "it":["Per vedere il video, sblocca in questo browser la versione completa del quiz di Mu sulla mappa degli Stati Uniti.", "Quiz di Mu sugli Stati Uniti"],
+    "id":["Untuk menonton, buka akses ke versi lengkap kuis peta AS milik Mu di peramban ini.", "Ke kuis peta AS Mu"],
+    "vi":["Để xem, hãy mở khóa phiên bản đầy đủ của trò đố bản đồ Mỹ của Mu trên trình duyệt này.", "Trò đố bản đồ Mỹ của Mu"]
+  };
+  const [mangoLock,muLink]=mangoLabels[locale]||mangoLabels.en;
+  const [mangoName,mangoNote]=(window.albumPlaces[locale]||window.albumPlaces.en)[17];
   const trips=[
     {name:destinations[locale] || destinations.en,poster:'deep-halong.webp?v=2',src:'deep-halong.mp4?v=3',caption:()=>document.getElementById('deep-halong-caption')?.textContent || ''},
     {name:chiangMai,poster:'deep-chiangmai.webp',src:'deep-chiangmai.mp4?v=2',caption:()=>description},
     {name:kyotoName,poster:'deep-kyoto.webp',src:'deep-kyoto.bin?v=2',friend:'sana',game:'japan-sana',key:'sao8_japansana_unlock',position:'travel_kyoto',caption:()=>kyotoNote},
+    {name:mangoName,poster:'deep-mango.webp',src:'deep-mango.bin',caption:()=>mangoNote,
+      lock:mangoLock,position:'travel_mango',
+      friends:[{friend:'muse',game:'usa-muse',key:'sao8_usamuse_unlock',linkLabel:muLink}]},
   ];
   const list=document.getElementById('deepTravelPanel');
   const listTitle=document.createElement('strong');
